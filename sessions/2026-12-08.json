@@ -1,0 +1,60 @@
+{
+  "dateISO": "2026-12-08",
+  "dateCode": "1208",
+  "dateLabel": "Tuesday, 8 Dec 2026",
+  "unlockAtISO": "2026-12-08T10:00:00+08:00",
+  "players": {
+    "john": {
+      "code": "JHN",
+      "playerName": "John",
+      "displayName": "John (Std 4 Prep)",
+      "levelBadge": "Std 3 to Std 4",
+      "desc": "Weak-Spot Focus: Math + 20m Chinese Foundation + Bahasa Melayu & Science (12 Challenges)",
+      "rounds": [
+        { "id": "mth", "title": "1. Math" },
+        { "id": "chn", "title": "2. Chinese (20m)" },
+        { "id": "bms", "title": "3. BM & Science" }
+      ],
+      "questions": [
+        { "round": 0, "type": "mcq", "subject": "Math", "topic": "Multiplication", "prompt": "A box holds 8 pencils. How many pencils are in 7 boxes?", "options": ["48", "54", "56", "64"], "answer": 2, "explain": "7 × 8 = 56 pencils." },
+        { "round": 0, "type": "mcq", "subject": "Math", "topic": "Division", "prompt": "36 cookies are shared equally among 4 children. How many cookies does each child get?", "options": ["8", "9", "10", "12"], "answer": 1, "explain": "36 ÷ 4 = 9 cookies each." },
+        { "round": 0, "type": "mcq", "subject": "Math", "topic": "Word Problem", "prompt": "John has RM 50. He buys a storybook for RM 18 and a pencil case for RM 14. How much money is left?", "options": ["RM 16", "RM 18", "RM 22", "RM 32"], "answer": 1, "explain": "RM 18 + RM 14 = RM 32 spent. RM 50 − RM 32 = RM 18 left." },
+        { "round": 0, "type": "mcq", "subject": "Math", "topic": "Place Value", "prompt": "In the number 4,782, what is the value of the digit 7?", "options": ["7", "70", "700", "7,000"], "answer": 2, "explain": "The digit 7 is in the hundreds place, so its value is 700." },
+        { "round": 1, "type": "match", "subject": "Chinese", "topic": "Character Match", "prompt": "Tap a Chinese word on the left, then tap its matching Pinyin & meaning on the right:", "pairs": [{ "id": "p1", "left": "学校", "right": "xuéxiào (school)" }, { "id": "p2", "left": "朋友", "right": "péngyou (friend)" }, { "id": "p3", "left": "老师", "right": "lǎoshī (teacher)" }, { "id": "p4", "left": "读书", "right": "dúshū (read / study)" }], "explain": "学校 (school), 朋友 (friend), 老师 (teacher), 读书 (read/study)." },
+        { "round": 1, "type": "mcq", "subject": "Chinese", "topic": "Daily Sentence", "prompt": "How do you say 'I like to drink water' in Chinese?", "options": ["我喜欢喝水 (Wǒ xǐhuan hē shuǐ)", "我喜欢吃饭 (Wǒ xǐhuan chī fàn)", "我去睡觉 (Wǒ qù shuìjiào)", "我在看书 (Wǒ zài kàn shū)"], "answer": 0, "explain": "喝水 (hē shuǐ) means to drink water; 吃饭 means to eat a meal." },
+        { "round": 1, "type": "mcq", "subject": "Chinese", "topic": "Compound Words", "prompt": "Which character completes '早上___' (Good morning)?", "options": ["大 (dà)", "好 (hǎo)", "小 (xiǎo)", "来 (lái)"], "answer": 1, "explain": "早上好 (zǎoshang hǎo) means 'Good morning'." },
+        { "round": 1, "type": "builder", "subject": "Chinese", "topic": "Sentence Order", "prompt": "Build the Chinese sentence: 'Today I go to school' (今天我去学校):", "tiles": ["今天", "我", "去", "学校"], "answerText": "今天 我 去 学校", "explain": "Time (今天) + Person (我) + Action (去) + Place (学校)." },
+        { "round": 2, "type": "mcq", "subject": "Bahasa Melayu", "topic": "Kata Hubung", "prompt": "John menyapu lantai _____ adiknya mengelap meja.", "options": ["tetapi", "manakala", "kerana", "supaya"], "answer": 1, "explain": "'manakala' (while/whereas) connects two actions happening at the same time." },
+        { "round": 2, "type": "mcq", "subject": "Bahasa Melayu", "topic": "Kata Kerja", "prompt": "Emak _____ pakaian yang sudah kering di ruang tamu.", "options": ["melipat", "memasak", "menyiram", "memandu"], "answer": 0, "explain": "'melipat' means to fold (clothes)." },
+        { "round": 2, "type": "mcq", "subject": "Science", "topic": "Basic Needs of Plants", "prompt": "Which of the following do green plants need to make their own food?", "options": ["Moonlight and sand", "Sunlight, water, and carbon dioxide", "Salt and oil", "Plastic and wind"], "answer": 1, "explain": "Plants use sunlight, water, and carbon dioxide during photosynthesis." },
+        { "round": 2, "type": "mcq", "subject": "Science", "topic": "Magnets", "prompt": "What happens when the North pole of one magnet is brought close to the North pole of another magnet?", "options": ["They attract each other", "They repel (push away) each other", "They melt", "Nothing happens"], "answer": 1, "explain": "Like poles (North-North or South-South) repel each other." }
+      ]
+    },
+    "joseph": {
+      "code": "JSP",
+      "playerName": "Joseph",
+      "displayName": "Joseph (Form 1 Prep)",
+      "levelBadge": "S6 to Form 1",
+      "desc": "Weak-Spot Focus: Bahasa Melayu + 15m Chinese Connectors + Form 1 Science (12 Challenges)",
+      "rounds": [
+        { "id": "bm", "title": "1. Bahasa Melayu" },
+        { "id": "chn", "title": "2. Chinese (15m)" },
+        { "id": "sci", "title": "3. Science" }
+      ],
+      "questions": [
+        { "round": 0, "type": "mcq", "subject": "Bahasa Melayu", "topic": "Kata Hubung", "prompt": "Pilih ayat yang menggunakan kata hubung dengan BETUL:", "options": ["Dia rajin belajar kerana ingin berjaya dalam peperiksaan.", "Dia rajin belajar tetapi ingin berjaya dalam peperiksaan.", "Dia rajin belajar walaupun ingin berjaya dalam peperiksaan.", "Dia rajin belajar sambil ingin berjaya."], "answer": 0, "explain": "'kerana' (because) shows the reason why he studies hard." },
+        { "round": 0, "type": "mcq", "subject": "Bahasa Melayu", "topic": "Imbuhan", "prompt": "Joseph _____ baju yang basah itu di ampaian pada waktu pagi.", "options": ["menjemur", "dijemur", "terjemur", "penjemur"], "answer": 0, "explain": "'menjemur' (active verb) means to hang/dry clothes in the sun." },
+        { "round": 0, "type": "mcq", "subject": "Bahasa Melayu", "topic": "Pemahaman", "passage": "Pada musim cuti sekolah, Ali dan adiknya membantu ibu bapa mengemas rumah setiap pagi. Selepas mengulang kaji pelajaran selama sejam, barulah mereka dibenarkan bermain permainan video.", "prompt": "Bilakah Ali dan adiknya dibenarkan bermain permainan video?", "options": ["Sebaik sahaja bangun tidur", "Selepas mengemas rumah dan mengulang kaji", "Pada waktu tengah malam", "Sebelum bersarapan pagi"], "answer": 1, "explain": "Mereka hanya dibenarkan bermain selepas mengemas rumah dan mengulang kaji pelajaran." },
+        { "round": 0, "type": "builder", "subject": "Bahasa Melayu", "topic": "Bina Ayat", "prompt": "Susun perkataan berikut menjadi ayat yang gramatis:", "tiles": ["Kita", "mestilah", "menjaga", "kebersihan", "rumah", "setiap hari."], "answerText": "Kita mestilah menjaga kebersihan rumah setiap hari.", "explain": "Ayat lengkap: Subjek (Kita) + Predikat (mestilah menjaga kebersihan rumah setiap hari)." },
+        { "round": 1, "type": "match", "subject": "Chinese", "topic": "Sentence Connectors", "prompt": "Match each Chinese connector pair with its English meaning:", "pairs": [{ "id": "c1", "left": "因为……所以……", "right": "Because ... therefore ..." }, { "id": "c2", "left": "虽然……但是……", "right": "Although ... but ..." }, { "id": "c3", "left": "不但……而且……", "right": "Not only ... but also ..." }, { "id": "c4", "left": "如果……就……", "right": "If ... then ..." }], "explain": "Mastering these 4 connectors makes Chinese short essays much stronger!" },
+        { "round": 1, "type": "mcq", "subject": "Chinese", "topic": "Connector Fill-In", "prompt": "_____今天下雨，_____我们留在家里做功课。", "options": ["虽然……但是", "因为……所以", "如果……但是", "不但……所以"], "answer": 1, "explain": "Cause and effect: Because (因为) it is raining today, therefore (所以) we stay home." },
+        { "round": 1, "type": "mcq", "subject": "Chinese", "topic": "Reading Comprehension", "passage": "放假的时候，哥哥每天早上帮妈妈晒衣服，然后复习华语和科学。下午他有时间玩游戏，晚上十一点准时睡觉。", "prompt": "哥哥每天早上做什么？", "options": ["看电视和玩游戏", "帮妈妈晒衣服和复习功课", "去图书馆睡觉", "只玩电脑游戏"], "answer": 1, "explain": "The passage says every morning he helps Mum hang clothes (晒衣服) and revises Chinese & Science." },
+        { "round": 1, "type": "builder", "subject": "Chinese", "topic": "Guided Writing", "prompt": "Build the sentence: 'Although it is hot, he still sweeps the floor' (虽然天气很热，但是他还是扫地):", "tiles": ["虽然", "天气很热，", "但是", "他还是", "扫地。"], "answerText": "虽然 天气很热， 但是 他还是 扫地。", "explain": "Great use of 虽然……但是……!" },
+        { "round": 2, "type": "mcq", "subject": "Science", "topic": "Scientific Variables", "prompt": "In an experiment testing how sunlight affects plant growth, what is the MANIPULATED variable?", "options": ["Height of the plant", "Amount of sunlight given", "Type of soil used", "Amount of water given"], "answer": 1, "explain": "The manipulated variable is what you intentionally change—here, the amount of sunlight." },
+        { "round": 2, "type": "mcq", "subject": "Science", "topic": "Cell Organelles", "prompt": "Which organelle controls all activities of a cell, like the 'brain' of the cell?", "options": ["Vacuole", "Cell wall", "Nucleus", "Cytoplasm"], "answer": 2, "explain": "The nucleus contains genetic material and controls all cell activities." },
+        { "round": 2, "type": "mcq", "subject": "Science", "topic": "Density", "prompt": "An object has a mass of 40 g and a volume of 8 cm³. What is its density?", "options": ["0.2 g/cm³", "5 g/cm³", "32 g/cm³", "320 g/cm³"], "answer": 1, "explain": "Density = Mass ÷ Volume = 40 g ÷ 8 cm³ = 5 g/cm³." },
+        { "round": 2, "type": "mcq", "subject": "Science", "topic": "Plant vs Animal Cell", "prompt": "Which two structures are found in PLANT cells but NOT in animal cells?", "options": ["Nucleus and cytoplasm", "Cell wall and chloroplasts", "Cell membrane and nucleus", "Cytoplasm and cell membrane"], "answer": 1, "explain": "Plant cells have a rigid cell wall for support and chloroplasts for photosynthesis." }
+      ]
+    }
+  }
+}
