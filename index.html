@@ -1,0 +1,1600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Tuesday Study Quest — John &amp; Joseph</title>
+  <style>
+    :root {
+      --bg: #f0f4f8;
+      --card: #ffffff;
+      --primary: #1e3a5f;
+      --primary-soft: #e2e8f0;
+      --accent: #f59e0b;
+      --accent-dark: #b45309;
+      --john: #2563eb;
+      --john-soft: #dbeafe;
+      --joseph: #0d9488;
+      --joseph-soft: #ccfbf1;
+      --success: #16a34a;
+      --success-soft: #dcfce7;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans SC', sans-serif;
+      min-height: 100vh;
+    }
+
+    .app-shell {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 16px 14px 40px;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+
+    .date-tag {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .icon-btn {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      user-select: none;
+    }
+    .icon-btn:active { transform: scale(0.97); }
+
+    .gate-banner {
+      background: #fef3c7;
+      border: 1.5px solid #f59e0b;
+      color: #92400e;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .player-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 12px;
+    }
+    @media (max-width: 560px) {
+      .player-grid { grid-template-columns: 1fr; }
+    }
+
+    .player-card {
+      background: var(--card);
+      border: 2.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 18px;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      user-select: none;
+    }
+    .player-card:active { transform: scale(0.98); }
+    .player-card.john { border-color: #93c5fd; }
+    .player-card.joseph { border-color: #5eead4; }
+
+    .player-pill {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      width: fit-content;
+      text-transform: uppercase;
+    }
+    .john .player-pill { background: var(--john-soft); color: var(--john); }
+    .joseph .player-pill { background: var(--joseph-soft); color: var(--joseph); }
+
+    .player-name {
+      font-size: 24px;
+      font-weight: 800;
+      margin: 2px 0 0;
+    }
+    .player-desc {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.45;
+      margin: 0;
+    }
+    .player-cta {
+      margin-top: 8px;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--primary);
+    }
+
+    .hud {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .hud-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .hud-player {
+      font-weight: 800;
+      font-size: 17px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hud-stats {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .stat-chip {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .stat-chip.xp { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
+    .stat-chip.streak { background: #dcfce7; border-color: #22c55e; color: #166534; }
+    .stat-chip.timer { background: #e0f2fe; border-color: #38bdf8; color: #0369a1; }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--primary-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .round-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .round-tab {
+      flex: 1;
+      min-width: 110px;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      text-align: center;
+      cursor: pointer;
+      user-select: none;
+    }
+    .round-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    .round-tab.done {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .game-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 18px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .subject-tag {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      color: var(--primary);
+    }
+
+    .read-guard {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #f59e0b;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .q-passage {
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 15px;
+      line-height: 1.55;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    .q-prompt {
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.4;
+      margin: 0 0 16px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      min-height: 54px;
+      padding: 14px 16px;
+      background: #f8fafc;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      user-select: none;
+      transition: background 0.12s, border-color 0.12s;
+    }
+    .opt-btn:active { transform: scale(0.99); }
+    .opt-letter {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+    .opt-btn.correct {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: #14532d;
+    }
+    .opt-btn.wrong {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: #7f1d1d;
+    }
+    .opt-btn:disabled { cursor: default; opacity: 0.78; }
+
+    .match-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .match-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .match-tile {
+      min-height: 54px;
+      padding: 12px;
+      background: #f8fafc;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      user-select: none;
+    }
+    .match-tile.selected {
+      background: #dbeafe;
+      border-color: var(--john);
+      color: #1e40af;
+    }
+    .match-tile.matched {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: #14532d;
+      opacity: 0.75;
+      cursor: default;
+    }
+    .match-tile.shake {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+    }
+
+    .builder-answer {
+      min-height: 62px;
+      background: #f8fafc;
+      border: 2px dashed var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .builder-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .word-chip {
+      min-height: 44px;
+      padding: 8px 14px;
+      background: var(--card);
+      border: 2px solid var(--primary);
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary);
+      cursor: pointer;
+      user-select: none;
+    }
+    .word-chip.used { opacity: 0.35; cursor: default; }
+    .word-chip.placed { background: var(--primary); color: #fff; }
+
+    .feedback-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 15px;
+      line-height: 1.45;
+      font-weight: 600;
+    }
+    .feedback-box.ok { background: var(--success-soft); color: #14532d; border: 1.5px solid #86efac; }
+    .feedback-box.bad { background: var(--danger-soft); color: #7f1d1d; border: 1.5px solid #fca5a5; }
+
+    .primary-btn {
+      width: 100%;
+      min-height: 54px;
+      margin-top: 12px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+      user-select: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+    }
+    .primary-btn:active { transform: scale(0.99); }
+    .primary-btn:disabled { opacity: 0.45; cursor: default; }
+    .primary-btn.whatsapp { background: #16a34a; }
+    .primary-btn.secondary {
+      background: var(--bg);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+
+    .summary-card {
+      background: var(--card);
+      border: 2.5px solid var(--success);
+      border-radius: var(--radius);
+      padding: 24px 18px;
+      text-align: center;
+    }
+    .summary-card.locked {
+      border-color: var(--danger);
+    }
+    .unlock-badge {
+      display: inline-block;
+      background: #fef3c7;
+      border: 2px solid #f59e0b;
+      color: #92400e;
+      font-weight: 800;
+      font-size: 16px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      margin: 12px 0;
+    }
+    .unlock-badge.locked {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: #991b1b;
+    }
+    .summary-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 16px 0;
+    }
+    @media (max-width: 520px) {
+      .summary-stats { grid-template-columns: repeat(2, 1fr); }
+    }
+    .sum-box {
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 12px 8px;
+    }
+    .sum-val { font-size: 22px; font-weight: 800; color: var(--primary); }
+    .sum-lbl { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+
+    .verify-box {
+      background: #f8fafc;
+      border: 1.5px dashed var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      font-size: 13px;
+      color: var(--text);
+    }
+    .verify-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: 0.05em;
+    }
+    .rush-warn {
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 60;
+    }
+    .toast.show { opacity: 1; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 22px;
+      max-width: 380px;
+      width: 100%;
+      text-align: center;
+    }
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .modal-actions button {
+      flex: 1;
+      min-height: 46px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+    }
+    .modal-actions .confirm-btn {
+      background: var(--danger);
+      color: #fff;
+      border-color: var(--danger);
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+  <div id="toast" class="toast">Copied!</div>
+
+  <div class="app-shell">
+    <div class="top-bar">
+      <div class="brand">
+        <span class="brand-badge">Holiday Study Quest</span>
+        <span class="date-tag">Tuesday, 8 Dec 2026</span>
+      </div>
+      <div class="top-actions">
+        <button id="soundBtn" class="icon-btn" type="button">Sound: ON</button>
+        <button id="switchBtn" class="icon-btn hidden" type="button">Switch Player</button>
+      </div>
+    </div>
+
+    <section id="homeView">
+      <div class="game-card">
+        <h1 style="margin:0 0 6px; font-size:24px; font-weight:800;">Who is playing today?</h1>
+        <div class="gate-banner">
+          Passing Gate: Score at least 80% (10/12) to unlock your 11:15 AM – 1:15 PM gaming block!
+        </div>
+        <div class="player-grid">
+          <button id="pickJohnBtn" class="player-card john" type="button">
+            <span class="player-pill">Std 3 to Std 4</span>
+            <div class="player-name">John</div>
+            <p class="player-desc">Weak-Spot Focus: Math + 20m Chinese Foundation + Bahasa Melayu &amp; Science (12 Challenges)</p>
+            <span class="player-cta">Tap to Start &rarr;</span>
+          </button>
+          <button id="pickJosephBtn" class="player-card joseph" type="button">
+            <span class="player-pill">S6 to Form 1</span>
+            <div class="player-name">Joseph</div>
+            <p class="player-desc">Weak-Spot Focus: Bahasa Melayu + 15m Chinese Connectors + Form 1 Science (12 Challenges)</p>
+            <span class="player-cta">Tap to Start &rarr;</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="playView" class="hidden">
+      <div class="hud">
+        <div class="hud-top">
+          <div id="hudPlayer" class="hud-player">Player</div>
+          <div class="hud-stats">
+            <span id="hudTimer" class="stat-chip timer">00:00</span>
+            <span id="hudXp" class="stat-chip xp">0 XP</span>
+            <span id="hudStreak" class="stat-chip streak">Streak: 0</span>
+            <button id="resetBtn" class="icon-btn" type="button" style="min-height:34px; padding:4px 10px; font-size:12px;">Reset</button>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill" style="width:0%"></div>
+        </div>
+      </div>
+
+      <div id="roundTabs" class="round-tabs"></div>
+
+      <div id="questionCard" class="game-card"></div>
+
+      <div id="summaryCard" class="summary-card hidden">
+        <h2 id="summaryTitle" style="margin:0; font-size:25px; font-weight:800;">Mission Complete!</h2>
+        <div id="unlockBadge" class="unlock-badge">11:15 AM Gaming Block Unlocked — Show Dad!</div>
+        <div class="summary-stats">
+          <div class="sum-box">
+            <div id="sumAcc" class="sum-val">0%</div>
+            <div class="sum-lbl">Score</div>
+          </div>
+          <div class="sum-box">
+            <div id="sumXp" class="sum-val">0</div>
+            <div class="sum-lbl">Total XP</div>
+          </div>
+          <div class="sum-box">
+            <div id="sumStreak" class="sum-val">0</div>
+            <div class="sum-lbl">Best Streak</div>
+          </div>
+          <div class="sum-box">
+            <div id="sumDuration" class="sum-val">0m 0s</div>
+            <div class="sum-lbl">Time Spent</div>
+          </div>
+        </div>
+        <div id="verifyBox" class="verify-box hidden">
+          <div>Dad Verification Code: <span id="verifyCode" class="verify-code"></span></div>
+          <div id="sumTime" style="color:var(--muted); margin-top:4px;"></div>
+          <div id="rushWarn" class="rush-warn hidden">Heads up: Finished very fast — Dad may spot-check 2 questions!</div>
+        </div>
+        <p id="lockedHint" class="hidden" style="color:#991b1b; font-weight:700; font-size:15px; margin:10px 0;">
+          You need at least 80% (10/12) to unlock gaming. Tap below to retry the questions you missed (options will be shuffled)!
+        </p>
+        <button id="retryMissedBtn" class="primary-btn hidden" type="button">Retry Missed Questions (Shuffled)</button>
+        <a id="whatsappBtn" class="primary-btn whatsapp hidden" href="#" target="_blank" rel="noopener">Send Result to Dad (WhatsApp)</a>
+        <button id="copyReportBtn" class="primary-btn secondary hidden" type="button">Copy Result Text for Chat</button>
+        <button id="playAgainBtn" class="primary-btn secondary" type="button">Review or Play Again</button>
+      </div>
+    </section>
+  </div>
+
+  <div id="resetModal" class="modal-backdrop">
+    <div class="modal-box">
+      <h3 style="margin:0 0 8px; font-size:19px;">Reset today's progress?</h3>
+      <p style="margin:0; color:var(--muted); font-size:14px;">This will clear the current player's XP and answers for this session.</p>
+      <div class="modal-actions">
+        <button id="cancelResetBtn" type="button">Cancel</button>
+        <button id="confirmResetBtn" class="confirm-btn" type="button">Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const PASS_PCT = 80;
+      const MIN_READ_SECONDS = 3;
+      const DATE_CODE = "1208";
+      const DATE_LABEL = "Tue 8 Dec 2026";
+
+      const DATA = {
+        john: {
+          code: "JHN",
+          name: "John (Std 4 Prep)",
+          rounds: [
+            { id: "mth", title: "1. Math" },
+            { id: "chn", title: "2. Chinese (20m)" },
+            { id: "bms", title: "3. BM & Science" }
+          ],
+          questions: [
+            {
+              round: 0, type: "mcq", subject: "Math • Multiplication",
+              prompt: "A box holds 8 pencils. How many pencils are in 7 boxes?",
+              options: ["48", "54", "56", "64"],
+              answer: 2,
+              explain: "7 × 8 = 56 pencils."
+            },
+            {
+              round: 0, type: "mcq", subject: "Math • Division",
+              prompt: "36 cookies are shared equally among 4 children. How many cookies does each child get?",
+              options: ["8", "9", "10", "12"],
+              answer: 1,
+              explain: "36 ÷ 4 = 9 cookies each."
+            },
+            {
+              round: 0, type: "mcq", subject: "Math • Word Problem",
+              prompt: "John has RM 50. He buys a storybook for RM 18 and a pencil case for RM 14. How much money is left?",
+              options: ["RM 16", "RM 18", "RM 22", "RM 32"],
+              answer: 1,
+              explain: "RM 18 + RM 14 = RM 32 spent. RM 50 − RM 32 = RM 18 left."
+            },
+            {
+              round: 0, type: "mcq", subject: "Math • Place Value",
+              prompt: "In the number 4,782, what is the value of the digit 7?",
+              options: ["7", "70", "700", "7,000"],
+              answer: 2,
+              explain: "The digit 7 is in the hundreds place, so its value is 700."
+            },
+            {
+              round: 1, type: "match", subject: "Chinese • Character Match",
+              prompt: "Tap a Chinese word on the left, then tap its matching Pinyin & meaning on the right:",
+              pairs: [
+                { id: "p1", left: "学校", right: "xuéxiào (school)" },
+                { id: "p2", left: "朋友", right: "péngyou (friend)" },
+                { id: "p3", left: "老师", right: "lǎoshī (teacher)" },
+                { id: "p4", left: "读书", right: "dúshū (read / study)" }
+              ],
+              explain: "学校 (school), 朋友 (friend), 老师 (teacher), 读书 (read/study)."
+            },
+            {
+              round: 1, type: "mcq", subject: "Chinese • Daily Sentence",
+              prompt: "How do you say 'I like to drink water' in Chinese?",
+              options: ["我喜欢喝水 (Wǒ xǐhuan hē shuǐ)", "我喜欢吃饭 (Wǒ xǐhuan chī fàn)", "我去睡觉 (Wǒ qù shuìjiào)", "我在看书 (Wǒ zài kàn shū)"],
+              answer: 0,
+              explain: "喝水 (hē shuǐ) means to drink water; 吃饭 means to eat a meal."
+            },
+            {
+              round: 1, type: "mcq", subject: "Chinese • Compound Words (词语)",
+              prompt: "Which character completes '早上___' (Good morning)?",
+              options: ["大 (dà)", "好 (hǎo)", "小 (xiǎo)", "来 (lái)"],
+              answer: 1,
+              explain: "早上好 (zǎoshang hǎo) means 'Good morning'."
+            },
+            {
+              round: 1, type: "builder", subject: "Chinese • Sentence Order",
+              prompt: "Build the Chinese sentence: 'Today I go to school' (今天我去学校):",
+              tiles: ["今天", "我", "去", "学校"],
+              answerText: "今天 我 去 学校",
+              explain: "Time (今天) + Person (我) + Action (去) + Place (学校)."
+            },
+            {
+              round: 2, type: "mcq", subject: "Bahasa Melayu • Kata Hubung",
+              prompt: "John menyapu lantai _____ adiknya mengelap meja.",
+              options: ["tetapi", "manakala", "kerana", "supaya"],
+              answer: 1,
+              explain: "'manakala' (while/whereas) connects two actions happening at the same time."
+            },
+            {
+              round: 2, type: "mcq", subject: "Bahasa Melayu • Kata Kerja",
+              prompt: "Emak _____ pakaian yang sudah kering di ruang tamu.",
+              options: ["melipat", "memasak", "menyiram", "memandu"],
+              answer: 0,
+              explain: "'melipat' means to fold (clothes)."
+            },
+            {
+              round: 2, type: "mcq", subject: "Science • Basic Needs",
+              prompt: "Which of the following do green plants need to make their own food?",
+              options: ["Moonlight and sand", "Sunlight, water, and carbon dioxide", "Salt and oil", "Plastic and wind"],
+              answer: 1,
+              explain: "Plants use sunlight, water, and carbon dioxide during photosynthesis."
+            },
+            {
+              round: 2, type: "mcq", subject: "Science • Magnets",
+              prompt: "What happens when the North pole of one magnet is brought close to the North pole of another magnet?",
+              options: ["They attract each other", "They repel (push away) each other", "They melt", "Nothing happens"],
+              answer: 1,
+              explain: "Like poles (North-North or South-South) repel each other."
+            }
+          ]
+        },
+        joseph: {
+          code: "JSP",
+          name: "Joseph (Form 1 Prep)",
+          rounds: [
+            { id: "bm", title: "1. Bahasa Melayu" },
+            { id: "chn", title: "2. Chinese (15m)" },
+            { id: "sci", title: "3. Science" }
+          ],
+          questions: [
+            {
+              round: 0, type: "mcq", subject: "Bahasa Melayu • Kata Hubung",
+              prompt: "Pilih ayat yang menggunakan kata hubung dengan BETUL:",
+              options: [
+                "Dia rajin belajar kerana ingin berjaya dalam peperiksaan.",
+                "Dia rajin belajar tetapi ingin berjaya dalam peperiksaan.",
+                "Dia rajin belajar walaupun ingin berjaya dalam peperiksaan.",
+                "Dia rajin belajar sambil ingin berjaya."
+              ],
+              answer: 0,
+              explain: "'kerana' (because) shows the reason why he studies hard."
+            },
+            {
+              round: 0, type: "mcq", subject: "Bahasa Melayu • Imbuhan",
+              prompt: "Joseph _____ baju yang basah itu di ampaian pada waktu pagi.",
+              options: ["menjemur", "dijemur", "terjemur", "penjemur"],
+              answer: 0,
+              explain: "'menjemur' (active verb) means to hang/dry clothes in the sun."
+            },
+            {
+              round: 0, type: "mcq", subject: "Bahasa Melayu • Pemahaman",
+              passage: "Pada musim cuti sekolah, Ali dan adiknya membantu ibu bapa mengemas rumah setiap pagi. Selepas mengulang kaji pelajaran selama sejam, barulah mereka dibenarkan bermain permainan video.",
+              prompt: "Bilakah Ali dan adiknya dibenarkan bermain permainan video?",
+              options: ["Sebaik sahaja bangun tidur", "Selepas mengemas rumah dan mengulang kaji", "Pada waktu tengah malam", "Sebelum bersarapan pagi"],
+              answer: 1,
+              explain: "Mereka hanya dibenarkan bermain selepas mengemas rumah dan mengulang kaji pelajaran."
+            },
+            {
+              round: 0, type: "builder", subject: "Bahasa Melayu • Bina Ayat",
+              prompt: "Susun perkataan berikut menjadi ayat yang gramatis:",
+              tiles: ["Kita", "mestilah", "menjaga", "kebersihan", "rumah", "setiap hari."],
+              answerText: "Kita mestilah menjaga kebersihan rumah setiap hari.",
+              explain: "Ayat lengkap: Subjek (Kita) + Predikat (mestilah menjaga kebersihan rumah setiap hari)."
+            },
+            {
+              round: 1, type: "match", subject: "Chinese • Sentence Connectors (关联词)",
+              prompt: "Match each Chinese connector pair with its English meaning:",
+              pairs: [
+                { id: "c1", left: "因为……所以……", right: "Because ... therefore ..." },
+                { id: "c2", left: "虽然……但是……", right: "Although ... but ..." },
+                { id: "c3", left: "不但……而且……", right: "Not only ... but also ..." },
+                { id: "c4", left: "如果……就……", right: "If ... then ..." }
+              ],
+              explain: "Mastering these 4 connectors makes Chinese short essays much stronger!"
+            },
+            {
+              round: 1, type: "mcq", subject: "Chinese • Connector Fill-In",
+              prompt: "_____今天下雨，_____我们留在家里做功课。",
+              options: ["虽然……但是", "因为……所以", "如果……但是", "不但……所以"],
+              answer: 1,
+              explain: "Cause and effect: Because (因为) it is raining today, therefore (所以) we stay home."
+            },
+            {
+              round: 1, type: "mcq", subject: "Chinese • Reading",
+              passage: "放假的时候，哥哥每天早上帮妈妈晒衣服，然后复习华语和科学。下午他有时间玩游戏，晚上十一点准时睡觉。",
+              prompt: "哥哥每天早上做什么？",
+              options: ["看电视和玩游戏", "帮妈妈晒衣服和复习功课", "去图书馆睡觉", "只玩电脑游戏"],
+              answer: 1,
+              explain: "The passage says every morning he helps Mum hang clothes (晒衣服) and revises Chinese & Science."
+            },
+            {
+              round: 1, type: "builder", subject: "Chinese • Guided Writing",
+              prompt: "Build the sentence: 'Although it is hot, he still sweeps the floor' (虽然天气很热，但是他还是扫地):",
+              tiles: ["虽然", "天气很热，", "但是", "他还是", "扫地。"],
+              answerText: "虽然 天气很热， 但是 他还是 扫地。",
+              explain: "Great use of 虽然……但是……!"
+            },
+            {
+              round: 2, type: "mcq", subject: "Science • Form 1 Variables",
+              prompt: "In an experiment testing how sunlight affects plant growth, what is the MANIPULATED variable?",
+              options: ["Height of the plant", "Amount of sunlight given", "Type of soil used", "Amount of water given"],
+              answer: 1,
+              explain: "The manipulated variable is what you intentionally change—here, the amount of sunlight."
+            },
+            {
+              round: 2, type: "mcq", subject: "Science • Form 1 Cells",
+              prompt: "Which organelle controls all activities of a cell, like the 'brain' of the cell?",
+              options: ["Vacuole", "Cell wall", "Nucleus", "Cytoplasm"],
+              answer: 2,
+              explain: "The nucleus contains genetic material and controls all cell activities."
+            },
+            {
+              round: 2, type: "mcq", subject: "Science • Form 1 Density",
+              prompt: "An object has a mass of 40 g and a volume of 8 cm³. What is its density?",
+              options: ["0.2 g/cm³", "5 g/cm³", "32 g/cm³", "320 g/cm³"],
+              answer: 1,
+              explain: "Density = Mass ÷ Volume = 40 g ÷ 8 cm³ = 5 g/cm³."
+            },
+            {
+              round: 2, type: "mcq", subject: "Science • Plant vs Animal Cell",
+              prompt: "Which two structures are found in PLANT cells but NOT in animal cells?",
+              options: ["Nucleus and cytoplasm", "Cell wall and chloroplasts", "Cell membrane and nucleus", "Cytoplasm and cell membrane"],
+              answer: 1,
+              explain: "Plant cells have a rigid cell wall for support and chloroplasts for photosynthesis."
+            }
+          ]
+        }
+      };
+
+      const STORAGE_KEY = "holiday_study_tue_v2_20261208";
+      function freshPlayerProgress() {
+        return {
+          idx: 0,
+          xp: 0,
+          streak: 0,
+          bestStreak: 0,
+          answered: {},
+          attempts: 1,
+          elapsedSec: 0,
+          completedAt: null,
+          shuffleSeed: 1,
+          retryQueue: null
+        };
+      }
+
+      let state = {
+        sound: true,
+        player: null,
+        progress: {
+          john: freshPlayerProgress(),
+          joseph: freshPlayerProgress()
+        }
+      };
+
+      let audioCtx = null;
+      let matchState = { leftSel: null, matched: [] };
+      let builderSelected = [];
+      let readGuardLeft = 0;
+      let readGuardTimer = null;
+      let lastGuardedKey = null;
+      let sessionTimerInterval = null;
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && parsed.progress) state = parsed;
+          }
+        } catch (e) {}
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function showToast(msg) {
+        const t = document.getElementById("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        setTimeout(() => t.classList.remove("show"), 2000);
+      }
+
+      function formatDuration(sec) {
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        return `${m}m ${s}s`;
+      }
+
+      function formatClock(sec) {
+        const m = String(Math.floor(sec / 60)).padStart(2, "0");
+        const s = String(sec % 60).padStart(2, "0");
+        return `${m}:${s}`;
+      }
+
+      function seededShuffle(arr, seed) {
+        const copy = arr.slice();
+        let s = seed % 2147483647;
+        if (s <= 0) s += 2147483646;
+        for (let i = copy.length - 1; i > 0; i--) {
+          s = (s * 16807) % 2147483647;
+          const j = s % (i + 1);
+          const tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function computeVerifyCode(pData, pProg, accPct) {
+        const raw = `${pData.code}-${DATE_CODE}-${accPct}-${pProg.attempts}-${pProg.elapsedSec}`;
+        let hash = 7;
+        for (let i = 0; i < raw.length; i++) {
+          hash = (hash * 31 + raw.charCodeAt(i)) % 1296;
+        }
+        const tag = hash.toString(36).toUpperCase().padStart(2, "0");
+        return `${pData.code}-${DATE_CODE}-${accPct}P-T${pProg.attempts}-${tag}`;
+      }
+
+      function startSessionTimer() {
+        if (sessionTimerInterval) clearInterval(sessionTimerInterval);
+        sessionTimerInterval = setInterval(() => {
+          if (!state.player) return;
+          const pProg = state.progress[state.player];
+          const totalQ = DATA[state.player].questions.length;
+          const isFinished = Object.keys(pProg.answered).length === totalQ && pProg.idx >= totalQ;
+          if (!isFinished) {
+            pProg.elapsedSec += 1;
+            const el = document.getElementById("hudTimer");
+            if (el) el.textContent = formatClock(pProg.elapsedSec);
+            if (pProg.elapsedSec % 5 === 0) saveState();
+          }
+        }, 1000);
+      }
+
+      function startReadGuard(guardKey) {
+        if (lastGuardedKey === guardKey) return;
+        lastGuardedKey = guardKey;
+        if (readGuardTimer) clearInterval(readGuardTimer);
+        readGuardLeft = MIN_READ_SECONDS;
+        readGuardTimer = setInterval(() => {
+          readGuardLeft -= 1;
+          if (readGuardLeft <= 0) {
+            clearInterval(readGuardTimer);
+            readGuardTimer = null;
+            readGuardLeft = 0;
+          }
+          updateReadGuardUI();
+        }, 1000);
+      }
+
+      function updateReadGuardUI() {
+        const banner = document.getElementById("readGuardBanner");
+        const opts = document.querySelectorAll(".opt-btn[data-guarded='1']");
+        if (readGuardLeft > 0) {
+          if (banner) banner.textContent = `Read carefully... answers unlock in ${readGuardLeft}s`;
+          opts.forEach((b) => { b.disabled = true; });
+        } else {
+          if (banner) banner.classList.add("hidden");
+          opts.forEach((b) => { b.disabled = false; });
+        }
+      }
+
+      function playTone(type) {
+        if (!state.sound) return;
+        try {
+          if (!audioCtx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) audioCtx = new AC();
+          }
+          if (!audioCtx) return;
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          const now = audioCtx.currentTime;
+          if (type === "ok") {
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(523.25, now);
+            osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.14);
+            gain.gain.setValueAtTime(0.14, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+            osc.start(now);
+            osc.stop(now + 0.23);
+          } else if (type === "bad") {
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(220, now);
+            osc.frequency.linearRampToValueAtTime(160, now + 0.16);
+            gain.gain.setValueAtTime(0.14, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+            osc.start(now);
+            osc.stop(now + 0.21);
+          } else {
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(440, now);
+            gain.gain.setValueAtTime(0.08, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+            osc.start(now);
+            osc.stop(now + 0.09);
+          }
+        } catch (e) {}
+      }
+
+      function launchConfetti() {
+        const canvas = document.getElementById("confettiCanvas");
+        const ctx = canvas.getContext("2d");
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const colors = ["#2563eb", "#16a34a", "#f59e0b", "#0d9488", "#ec4899"];
+        const pieces = Array.from({ length: 70 }, () => ({
+          x: Math.random() * canvas.width,
+          y: -20 - Math.random() * 120,
+          w: 8 + Math.random() * 6,
+          h: 8 + Math.random() * 6,
+          vy: 3 + Math.random() * 4,
+          vx: (Math.random() - 0.5) * 3,
+          c: colors[Math.floor(Math.random() * colors.length)]
+        }));
+        let frames = 0;
+        function tick() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          pieces.forEach((p) => {
+            p.x += p.vx;
+            p.y += p.vy;
+            ctx.fillStyle = p.c;
+            ctx.fillRect(p.x, p.y, p.w, p.h);
+          });
+          frames++;
+          if (frames < 120) requestAnimationFrame(tick);
+          else ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+        tick();
+      }
+
+      function selectPlayer(key) {
+        state.player = key;
+        lastGuardedKey = null;
+        playTone("tap");
+        saveState();
+        render();
+      }
+
+      function getCorrectCount(pProg) {
+        return Object.values(pProg.answered).filter(Boolean).length;
+      }
+
+      function getNextUnansweredIdx(pProg, totalQ) {
+        if (pProg.retryQueue && pProg.retryQueue.length > 0) {
+          for (const qIdx of pProg.retryQueue) {
+            if (pProg.answered[qIdx] === undefined) return qIdx;
+          }
+          return totalQ;
+        }
+        for (let i = 0; i < totalQ; i++) {
+          if (pProg.answered[i] === undefined) return i;
+        }
+        return totalQ;
+      }
+
+      function render() {
+        const homeView = document.getElementById("homeView");
+        const playView = document.getElementById("playView");
+        const switchBtn = document.getElementById("switchBtn");
+        document.getElementById("soundBtn").textContent = state.sound ? "Sound: ON" : "Sound: OFF";
+
+        if (!state.player) {
+          homeView.classList.remove("hidden");
+          playView.classList.add("hidden");
+          switchBtn.classList.add("hidden");
+          return;
+        }
+
+        homeView.classList.add("hidden");
+        playView.classList.remove("hidden");
+        switchBtn.classList.remove("hidden");
+
+        const pData = DATA[state.player];
+        const pProg = state.progress[state.player];
+        const totalQ = pData.questions.length;
+        const answeredCount = Object.keys(pProg.answered).length;
+        const correctCount = getCorrectCount(pProg);
+        const accPct = Math.round((correctCount / totalQ) * 100);
+
+        document.getElementById("hudPlayer").textContent = pData.name;
+        document.getElementById("hudTimer").textContent = formatClock(pProg.elapsedSec);
+        document.getElementById("hudXp").textContent = pProg.xp + " XP";
+        document.getElementById("hudStreak").textContent = "Streak: " + pProg.streak;
+        document.getElementById("progressFill").style.width = Math.round((answeredCount / totalQ) * 100) + "%";
+
+        const currentQ = pData.questions[Math.min(pProg.idx, totalQ - 1)];
+        const tabsEl = document.getElementById("roundTabs");
+        tabsEl.innerHTML = "";
+        pData.rounds.forEach((r, rIdx) => {
+          const rQs = pData.questions.map((q, i) => ({ q, i })).filter((x) => x.q.round === rIdx);
+          const allDone = rQs.every((x) => pProg.answered[x.i] !== undefined);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "round-tab" + (allDone ? " done" : "") + (pProg.idx < totalQ && currentQ.round === rIdx ? " active" : "");
+          btn.textContent = r.title + (allDone ? " ✓" : "");
+          btn.addEventListener("click", () => {
+            pProg.idx = rQs[0].i;
+            matchState = { leftSel: null, matched: [] };
+            builderSelected = [];
+            lastGuardedKey = null;
+            saveState();
+            render();
+          });
+          tabsEl.appendChild(btn);
+        });
+
+        const qCard = document.getElementById("questionCard");
+        const sumCard = document.getElementById("summaryCard");
+
+        if (answeredCount === totalQ && pProg.idx >= totalQ) {
+          qCard.classList.add("hidden");
+          sumCard.classList.remove("hidden");
+
+          const passed = accPct >= PASS_PCT;
+          sumCard.classList.toggle("locked", !passed);
+
+          const badge = document.getElementById("unlockBadge");
+          badge.classList.toggle("locked", !passed);
+          badge.textContent = passed
+            ? "11:15 AM Gaming Block UNLOCKED — Show Dad!"
+            : `LOCKED — Need ${PASS_PCT}% to Unlock Gaming (Got ${accPct}%)`;
+
+          document.getElementById("summaryTitle").textContent = passed
+            ? `${pData.name} — Passed!`
+            : `${pData.name} — Almost There!`;
+
+          document.getElementById("sumAcc").textContent = `${correctCount}/${totalQ} (${accPct}%)`;
+          document.getElementById("sumXp").textContent = pProg.xp;
+          document.getElementById("sumStreak").textContent = pProg.bestStreak;
+          document.getElementById("sumDuration").textContent = formatDuration(pProg.elapsedSec);
+
+          const verifyBox = document.getElementById("verifyBox");
+          const lockedHint = document.getElementById("lockedHint");
+          const retryBtn = document.getElementById("retryMissedBtn");
+          const waBtn = document.getElementById("whatsappBtn");
+          const copyBtn = document.getElementById("copyReportBtn");
+
+          if (passed) {
+            verifyBox.classList.remove("hidden");
+            lockedHint.classList.add("hidden");
+            retryBtn.classList.add("hidden");
+            waBtn.classList.remove("hidden");
+            copyBtn.classList.remove("hidden");
+
+            const vCode = computeVerifyCode(pData, pProg, accPct);
+            document.getElementById("verifyCode").textContent = vCode;
+            document.getElementById("sumTime").textContent =
+              `${DATE_LABEL} • Completed at ${pProg.completedAt || ""} • Attempt #${pProg.attempts}`;
+            document.getElementById("rushWarn").classList.toggle("hidden", pProg.elapsedSec >= 120);
+
+            const reportText =
+              `Holiday Study Report (${DATE_LABEL})\n` +
+              `Player: ${pData.name}\n` +
+              `Score: ${correctCount}/${totalQ} (${accPct}%) — PASSED\n` +
+              `Time Spent: ${formatDuration(pProg.elapsedSec)} | Attempts: ${pProg.attempts}\n` +
+              `Verification Code: ${vCode}\n` +
+              `Status: 11:15 AM Gaming Block UNLOCKED`;
+
+            waBtn.href = "https://wa.me/?text=" + encodeURIComponent(reportText);
+            copyBtn.dataset.report = reportText;
+          } else {
+            verifyBox.classList.add("hidden");
+            lockedHint.classList.remove("hidden");
+            retryBtn.classList.remove("hidden");
+            waBtn.classList.add("hidden");
+            copyBtn.classList.add("hidden");
+          }
+          return;
+        }
+
+        sumCard.classList.add("hidden");
+        qCard.classList.remove("hidden");
+        renderQuestion(qCard, currentQ, pProg.idx, totalQ, pProg);
+      }
+
+      function recordAnswer(qIdx, isCorrect, pProg) {
+        if (pProg.answered[qIdx] !== undefined) return;
+        pProg.answered[qIdx] = isCorrect;
+        if (isCorrect) {
+          pProg.streak += 1;
+          if (pProg.streak > pProg.bestStreak) pProg.bestStreak = pProg.streak;
+          pProg.xp += 10 + (pProg.streak >= 2 ? 5 : 0);
+          playTone("ok");
+        } else {
+          pProg.streak = 0;
+          playTone("bad");
+        }
+        const totalQ = DATA[state.player].questions.length;
+        if (Object.keys(pProg.answered).length === totalQ) {
+          const accPct = Math.round((getCorrectCount(pProg) / totalQ) * 100);
+          pProg.completedAt = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+          if (accPct >= PASS_PCT) launchConfetti();
+        }
+        saveState();
+      }
+
+      function renderQuestion(container, q, qIdx, totalQ, pProg) {
+        container.innerHTML = "";
+        const meta = document.createElement("div");
+        meta.className = "q-meta";
+        const attemptTag = pProg.attempts > 1 ? ` • Attempt #${pProg.attempts}` : "";
+        meta.innerHTML = `<span class="subject-tag">${q.subject}</span><span>Question ${qIdx + 1} of ${totalQ}${attemptTag}</span>`;
+        container.appendChild(meta);
+
+        if (q.passage) {
+          const pass = document.createElement("div");
+          pass.className = "q-passage";
+          pass.textContent = q.passage;
+          container.appendChild(pass);
+        }
+
+        const prompt = document.createElement("h2");
+        prompt.className = "q-prompt";
+        prompt.textContent = q.prompt;
+        container.appendChild(prompt);
+
+        const prevResult = pProg.answered[qIdx];
+        const isDone = prevResult !== undefined;
+
+        if (q.type === "mcq") {
+          if (!isDone) {
+            const gKey = `${state.player}-${qIdx}-${pProg.attempts}`;
+            startReadGuard(gKey);
+            const guardBanner = document.createElement("div");
+            guardBanner.id = "readGuardBanner";
+            guardBanner.className = "read-guard" + (readGuardLeft <= 0 ? " hidden" : "");
+            guardBanner.textContent = `Read carefully... answers unlock in ${readGuardLeft}s`;
+            container.appendChild(guardBanner);
+          }
+
+          const list = document.createElement("div");
+          list.className = "options-list";
+          const letters = ["A", "B", "C", "D"];
+          const indexed = q.options.map((text, origIdx) => ({ text, origIdx }));
+          const shownOpts = seededShuffle(indexed, pProg.shuffleSeed * 97 + qIdx * 13 + 7);
+
+          shownOpts.forEach((optObj, displayIdx) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "opt-btn";
+            if (!isDone) {
+              btn.dataset.guarded = "1";
+              if (readGuardLeft > 0) btn.disabled = true;
+            } else {
+              btn.disabled = true;
+              if (optObj.origIdx === q.answer) btn.classList.add("correct");
+            }
+            btn.innerHTML = `<span class="opt-letter">${letters[displayIdx]}</span><span>${optObj.text}</span>`;
+            btn.addEventListener("click", () => {
+              const ok = optObj.origIdx === q.answer;
+              recordAnswer(qIdx, ok, pProg);
+              render();
+            });
+            list.appendChild(btn);
+          });
+          container.appendChild(list);
+        } else if (q.type === "match") {
+          if (isDone) {
+            const doneNote = document.createElement("div");
+            doneNote.className = "feedback-box ok";
+            doneNote.textContent = "All 4 pairs matched! " + q.explain;
+            container.appendChild(doneNote);
+          } else {
+            const grid = document.createElement("div");
+            grid.className = "match-grid";
+            const leftCol = document.createElement("div");
+            leftCol.className = "match-col";
+            const rightCol = document.createElement("div");
+            rightCol.className = "match-col";
+
+            const rightItems = seededShuffle(q.pairs, pProg.shuffleSeed * 53 + qIdx * 19 + 3);
+
+            q.pairs.forEach((p) => {
+              const b = document.createElement("button");
+              b.type = "button";
+              b.className = "match-tile" + (matchState.matched.includes(p.id) ? " matched" : "") + (matchState.leftSel === p.id ? " selected" : "");
+              b.textContent = p.left;
+              b.disabled = matchState.matched.includes(p.id);
+              b.addEventListener("click", () => {
+                playTone("tap");
+                matchState.leftSel = p.id;
+                render();
+              });
+              leftCol.appendChild(b);
+            });
+
+            rightItems.forEach((p) => {
+              const b = document.createElement("button");
+              b.type = "button";
+              b.className = "match-tile" + (matchState.matched.includes(p.id) ? " matched" : "");
+              b.textContent = p.right;
+              b.disabled = matchState.matched.includes(p.id);
+              b.addEventListener("click", () => {
+                if (!matchState.leftSel) return;
+                if (matchState.leftSel === p.id) {
+                  matchState.matched.push(p.id);
+                  matchState.leftSel = null;
+                  playTone("ok");
+                  if (matchState.matched.length === q.pairs.length) {
+                    recordAnswer(qIdx, true, pProg);
+                  }
+                  render();
+                } else {
+                  playTone("bad");
+                  b.classList.add("shake");
+                  setTimeout(() => b.classList.remove("shake"), 350);
+                }
+              });
+              rightCol.appendChild(b);
+            });
+
+            grid.appendChild(leftCol);
+            grid.appendChild(rightCol);
+            container.appendChild(grid);
+          }
+        } else if (q.type === "builder") {
+          if (isDone) {
+            const doneNote = document.createElement("div");
+            doneNote.className = "feedback-box " + (prevResult ? "ok" : "bad");
+            doneNote.textContent = (prevResult ? "Correct! " : "Answer: " + q.answerText + " — ") + q.explain;
+            container.appendChild(doneNote);
+          } else {
+            const ansBox = document.createElement("div");
+            ansBox.className = "builder-answer";
+            if (builderSelected.length === 0) {
+              const ph = document.createElement("span");
+              ph.style.color = "var(--muted)";
+              ph.style.fontSize = "14px";
+              ph.textContent = "Tap the tiles below in order...";
+              ansBox.appendChild(ph);
+            } else {
+              builderSelected.forEach((tileIdx, pos) => {
+                const chip = document.createElement("button");
+                chip.type = "button";
+                chip.className = "word-chip placed";
+                chip.textContent = q.tiles[tileIdx];
+                chip.addEventListener("click", () => {
+                  builderSelected.splice(pos, 1);
+                  playTone("tap");
+                  render();
+                });
+                ansBox.appendChild(chip);
+              });
+            }
+            container.appendChild(ansBox);
+
+            const bank = document.createElement("div");
+            bank.className = "builder-bank";
+            const order = seededShuffle(q.tiles.map((_, i) => i), pProg.shuffleSeed * 41 + qIdx * 11 + 5);
+            order.forEach((tileIdx) => {
+              const used = builderSelected.includes(tileIdx);
+              const chip = document.createElement("button");
+              chip.type = "button";
+              chip.className = "word-chip" + (used ? " used" : "");
+              chip.textContent = q.tiles[tileIdx];
+              chip.disabled = used;
+              chip.addEventListener("click", () => {
+                builderSelected.push(tileIdx);
+                playTone("tap");
+                render();
+              });
+              bank.appendChild(chip);
+            });
+            container.appendChild(bank);
+
+            const checkBtn = document.createElement("button");
+            checkBtn.type = "button";
+            checkBtn.className = "primary-btn";
+            checkBtn.textContent = "Check Sentence";
+            checkBtn.disabled = builderSelected.length !== q.tiles.length;
+            checkBtn.addEventListener("click", () => {
+              const built = builderSelected.map((i) => q.tiles[i]).join(" ");
+              const ok = built === q.answerText;
+              recordAnswer(qIdx, ok, pProg);
+              builderSelected = [];
+              render();
+            });
+            container.appendChild(checkBtn);
+          }
+        }
+
+        if (isDone && q.type === "mcq") {
+          const fb = document.createElement("div");
+          fb.className = "feedback-box " + (prevResult ? "ok" : "bad");
+          fb.textContent = (prevResult ? "Nice! " : "Not quite — ") + q.explain;
+          container.appendChild(fb);
+        }
+
+        if (isDone) {
+          const nextIdx = getNextUnansweredIdx(pProg, totalQ);
+          const nextBtn = document.createElement("button");
+          nextBtn.type = "button";
+          nextBtn.className = "primary-btn";
+          nextBtn.textContent = nextIdx < totalQ ? "Next Question →" : "Finish & Check Gate!";
+          nextBtn.addEventListener("click", () => {
+            pProg.idx = nextIdx;
+            matchState = { leftSel: null, matched: [] };
+            builderSelected = [];
+            lastGuardedKey = null;
+            saveState();
+            render();
+          });
+          container.appendChild(nextBtn);
+        }
+      }
+
+      document.getElementById("pickJohnBtn").addEventListener("click", () => selectPlayer("john"));
+      document.getElementById("pickJosephBtn").addEventListener("click", () => selectPlayer("joseph"));
+      document.getElementById("switchBtn").addEventListener("click", () => {
+        state.player = null;
+        lastGuardedKey = null;
+        saveState();
+        render();
+      });
+      document.getElementById("soundBtn").addEventListener("click", () => {
+        state.sound = !state.sound;
+        saveState();
+        render();
+      });
+      document.getElementById("resetBtn").addEventListener("click", () => {
+        document.getElementById("resetModal").classList.add("open");
+      });
+      document.getElementById("cancelResetBtn").addEventListener("click", () => {
+        document.getElementById("resetModal").classList.remove("open");
+      });
+      document.getElementById("confirmResetBtn").addEventListener("click", () => {
+        if (state.player) {
+          state.progress[state.player] = freshPlayerProgress();
+        }
+        matchState = { leftSel: null, matched: [] };
+        builderSelected = [];
+        lastGuardedKey = null;
+        document.getElementById("resetModal").classList.remove("open");
+        saveState();
+        render();
+      });
+      document.getElementById("retryMissedBtn").addEventListener("click", () => {
+        if (!state.player) return;
+        const pProg = state.progress[state.player];
+        const totalQ = DATA[state.player].questions.length;
+        const missed = [];
+        for (let i = 0; i < totalQ; i++) {
+          if (pProg.answered[i] === false) {
+            delete pProg.answered[i];
+            missed.push(i);
+          }
+        }
+        pProg.attempts += 1;
+        pProg.shuffleSeed += 1;
+        pProg.retryQueue = missed;
+        pProg.idx = missed.length > 0 ? missed[0] : 0;
+        matchState = { leftSel: null, matched: [] };
+        builderSelected = [];
+        lastGuardedKey = null;
+        saveState();
+        render();
+      });
+      document.getElementById("copyReportBtn").addEventListener("click", () => {
+        const text = document.getElementById("copyReportBtn").dataset.report || "";
+        if (!text) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast("Result copied — paste in chat to Dad!")).catch(() => fallbackCopy(text));
+        } else {
+          fallbackCopy(text);
+        }
+      });
+      function fallbackCopy(text) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); showToast("Result copied — paste in chat to Dad!"); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+      document.getElementById("playAgainBtn").addEventListener("click", () => {
+        if (state.player) {
+          state.progress[state.player].idx = 0;
+          lastGuardedKey = null;
+          saveState();
+          render();
+        }
+      });
+
+      loadState();
+      startSessionTimer();
+      render();
+    })();
+  </script>
+</body>
+</html>
