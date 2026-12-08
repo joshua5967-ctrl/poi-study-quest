@@ -168,7 +168,8 @@
           You need at least 80% (10/12) to unlock gaming. Tap below to retry the questions you missed (options will be shuffled)!
         </p>
         <button id="retryMissedBtn" class="primary-btn hidden" type="button">Retry Missed Questions (Shuffled)</button>
-        <a id="whatsappBtn" class="primary-btn whatsapp hidden" href="#" target="_blank" rel="noopener">Send Result to Dad (WhatsApp)</a>
+        <button id="shareMessengerBtn" class="primary-btn hidden" type="button" style="background:#0084ff;">Send Result to Dad (Messenger / Share)</button>
+        <a id="whatsappBtn" class="primary-btn whatsapp hidden" href="#" target="_blank" rel="noopener">Send Result via WhatsApp</a>
         <button id="copyReportBtn" class="primary-btn secondary hidden" type="button">Copy Result Text for Chat</button>
         <button id="playAgainBtn" class="primary-btn secondary" type="button">Review or Play Again</button>
       </div>
@@ -454,6 +455,7 @@
           document.getElementById("verifyBox").classList.toggle("hidden", !passed);
           document.getElementById("lockedHint").classList.toggle("hidden", passed);
           document.getElementById("retryMissedBtn").classList.toggle("hidden", passed);
+          document.getElementById("shareMessengerBtn").classList.toggle("hidden", !passed);
           document.getElementById("whatsappBtn").classList.toggle("hidden", !passed);
           document.getElementById("copyReportBtn").classList.toggle("hidden", !passed);
           if (passed) {
@@ -462,6 +464,7 @@
             document.getElementById("sumTime").textContent = `${SESSION.dateLabel} • Completed at ${pProg.completedAt || ""} • Attempt #${pProg.attempts}`;
             document.getElementById("rushWarn").classList.toggle("hidden", pProg.elapsedSec >= 120);
             const reportText = `Poi Study Quest (${SESSION.dateLabel})\nPlayer: ${pData.displayName}\nScore: ${correctCount}/${totalQ} (${accPct}%) — PASSED\nTime: ${formatDuration(pProg.elapsedSec)} | Attempts: ${pProg.attempts}\nCode: ${vCode}\nStatus: 11:15 AM Gaming Block UNLOCKED`;
+            document.getElementById("shareMessengerBtn").dataset.report = reportText;
             document.getElementById("whatsappBtn").href = "https://wa.me/?text=" + encodeURIComponent(reportText);
             document.getElementById("copyReportBtn").dataset.report = reportText;
           }
@@ -568,6 +571,16 @@
         for (let i = 0; i < totalQ; i++) if (pProg.answered[i] === false) { delete pProg.answered[i]; missed.push(i); }
         pProg.attempts += 1; pProg.shuffleSeed += 1; pProg.retryQueue = missed; pProg.idx = missed.length ? missed[0] : 0;
         matchState = { leftSel: null, matched: [] }; builderSelected = []; lastGuardedKey = null; saveState(); render();
+      });
+      document.getElementById("shareMessengerBtn").addEventListener("click", async () => {
+        const text = document.getElementById("shareMessengerBtn").dataset.report || "";
+        if (!text) return;
+        if (navigator.share) {
+          try { await navigator.share({ title: "Poi Study Quest Result", text }); return; } catch (e) {}
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast("Copied! Paste into Messenger (Poi Family Group Chat)")).catch(() => {});
+        }
       });
       document.getElementById("copyReportBtn").addEventListener("click", () => {
         const text = document.getElementById("copyReportBtn").dataset.report || "";
