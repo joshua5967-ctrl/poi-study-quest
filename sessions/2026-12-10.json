@@ -1,0 +1,107 @@
+{
+  "dateISO": "2026-12-10",
+  "dateCode": "1210",
+  "dateLabel": "Thursday, 10 Dec 2026 (v2 Tutor Pilot)",
+  "unlockAtISO": "2026-12-10T10:00:00+08:00",
+  "players": {
+    "john": {
+      "code": "JHN",
+      "playerName": "John",
+      "displayName": "John (Std 4 Tutor Pilot)",
+      "levelBadge": "Std 3 to Std 4",
+      "desc": "20 Core Qs (5/subject, Pass: 16/20) + Quick Tutor + Life Quest + Speaking Lab",
+      "rounds": [
+        { "id": "mth", "title": "1. Math (5)" },
+        { "id": "chn", "title": "2. Chinese (5)" },
+        { "id": "bm", "title": "3. BM (5)" },
+        { "id": "sci", "title": "4. Science (5)" }
+      ],
+      "lifeQuest": {
+        "theme": "Money Management",
+        "title": "The RM 5 Canteen Choice",
+        "scenario": "You have RM 5 pocket money today. You are hungry, and you also want to save RM 15 for a Lego set. A healthy noodle bowl costs RM 3, and a fancy sweet drink + candy costs RM 4.",
+        "options": [
+          "Buy the RM 3 noodle bowl and save RM 2 in my Lego jar.",
+          "Buy the RM 4 sweet drink & candy and skip real food.",
+          "Spend all RM 5 on snacks so nothing is left."
+        ],
+        "takeaway": "Smart money builders cover their real NEEDS first, then save the leftover toward a bigger goal!"
+      },
+      "speakingLab": [
+        { "id": "j-cn-1", "subject": "Chinese", "lang": "zh-CN", "phrase": "我每天早上帮妈妈擦桌子。", "guide": "Wǒ měitiān zǎoshang bāng māma cā zhuōzi.", "meaning": "I help Mum wipe the table every morning." },
+        { "id": "j-bm-1", "subject": "Bahasa Melayu", "lang": "ms-MY", "phrase": "Saya menyapu bilik tidur supaya bersih.", "guide": "Sa-ya me-nya-pu bi-lik ti-dur su-pa-ya ber-sih.", "meaning": "I sweep the bedroom so that it is clean." }
+      ],
+      "questions": [
+        { "id": "jm1", "round": 0, "type": "mcq", "subject": "Math", "topic": "Word Problem", "prompt": "John has RM 30. He buys a book for RM 11 and a ruler for RM 4. How much money is left?", "options": ["RM 13", "RM 15", "RM 17", "RM 19"], "answer": 1, "explain": "RM 11 + RM 4 = RM 15 spent. RM 30 − RM 15 = RM 15 left.", "tutor": { "svgId": "money-change", "concept": "For a 2-step shopping problem, ALWAYS add the items bought first, then subtract that total from the money you started with.", "workedExample": "Start RM 20, buy RM 6 + RM 5 → Total = RM 11 → Change = RM 20 − RM 11 = RM 9.", "microCheck": { "prompt": "If you have RM 25 and buy two things (RM 8 and RM 7), what do you do FIRST?", "options": ["Add RM 8 + RM 7 first", "Multiply RM 25 × 8"], "answer": 0 }, "retryVariant": { "prompt": "John has RM 45. He buys a comic for RM 16 and an eraser for RM 5. How much money is left?", "options": ["RM 21", "RM 24", "RM 26", "RM 29"], "answer": 1, "explain": "RM 16 + RM 5 = RM 21 spent. RM 45 − RM 21 = RM 24 left." } } },
+        { "id": "jm2", "round": 0, "type": "mcq", "subject": "Math", "topic": "Multiplication", "prompt": "There are 6 rows of chairs with 8 chairs in each row. How many chairs are there in total?", "options": ["42", "46", "48", "54"], "answer": 2, "explain": "6 × 8 = 48 chairs." },
+        { "id": "jm3", "round": 0, "type": "mcq", "subject": "Math", "topic": "Division", "prompt": "54 stickers are shared equally among 9 friends. How many stickers does each friend get?", "options": ["5", "6", "7", "8"], "answer": 1, "explain": "54 ÷ 9 = 6 stickers each." },
+        { "id": "jm4", "round": 0, "type": "mcq", "subject": "Math", "topic": "Fractions", "svgId": "fraction-bar", "prompt": "A chocolate bar has 8 equal pieces. John eats 3 pieces. What fraction is LEFT?", "options": ["3/8", "4/8", "5/8", "7/8"], "answer": 2, "explain": "8 − 3 = 5 pieces left out of 8, so 5/8." },
+        { "id": "jm5", "round": 0, "type": "mcq", "subject": "Math", "topic": "Word Problem", "prompt": "A bag of oranges costs RM 9. Dad buys 4 bags and pays RM 50. How much change does Dad get?", "options": ["RM 14", "RM 16", "RM 24", "RM 36"], "answer": 0, "explain": "4 × RM 9 = RM 36. RM 50 − RM 36 = RM 14.", "tutor": { "svgId": "money-change", "concept": "First multiply to find the total cost of all bags, then subtract from RM 50.", "workedExample": "3 bags × RM 5 = RM 15 → RM 20 − RM 15 = RM 5 change.", "microCheck": { "prompt": "How do you find the cost of 4 bags at RM 9 each?", "options": ["4 × RM 9 = RM 36", "4 + RM 9 = RM 13"], "answer": 0 }, "retryVariant": { "prompt": "A box of milk costs RM 7. Dad buys 5 boxes and pays RM 50. How much change does Dad get?", "options": ["RM 15", "RM 20", "RM 25", "RM 35"], "answer": 0, "explain": "5 × RM 7 = RM 35. RM 50 − RM 35 = RM 15." } } },
+
+        { "id": "jc1", "round": 1, "type": "match", "subject": "Chinese", "topic": "Character Match", "prompt": "Match each Chinese word with its Pinyin and meaning:", "pairs": [{ "id": "c1", "left": "星期四", "right": "xīngqīsì (Thursday)" }, { "id": "c2", "left": "房间", "right": "fángjiān (room)" }, { "id": "c3", "left": "浇花", "right": "jiāo huā (water plants)" }, { "id": "c4", "left": "认真", "right": "rènzhēn (careful / serious)" }], "explain": "星期四 (Thursday), 房间 (room), 浇花 (water plants), 认真 (serious)." },
+        { "id": "jc2", "round": 1, "type": "mcq", "subject": "Chinese", "topic": "Measure Words", "prompt": "Choose the right measure word: 两___苹果 (two apples)", "options": ["个 (gè)", "本 (běn)", "条 (tiáo)", "张 (zhāng)"], "answer": 0, "explain": "We use 个 (gè) for apples: 两个苹果." },
+        { "id": "jc3", "round": 1, "type": "mcq", "subject": "Chinese", "topic": "Reading", "passage": "星期四早上，弟弟先扫房间，然后认真做练习。下午四点，他和哥哥去图书馆看书。", "prompt": "弟弟下午四点去哪里？", "options": ["去超市", "去图书馆看书", "去游泳", "去睡觉"], "answer": 1, "explain": "短文说下午四点他和哥哥去图书馆看书。" },
+        { "id": "jc4", "round": 1, "type": "mcq", "subject": "Chinese", "topic": "Antonyms", "prompt": "What is the opposite of '新' (xīn — new)?", "options": ["旧 (jiù — old)", "大 (dà — big)", "高 (gāo — tall)", "热 (rè — hot)"], "answer": 0, "explain": "新 (new) ↔ 旧 (old)." },
+        { "id": "jc5", "round": 1, "type": "builder", "subject": "Chinese", "topic": "Sentence Order", "prompt": "Build: 'I go to the library in the afternoon' (我下午去图书馆):", "tiles": ["我", "下午", "去", "图书馆"], "answerText": "我 下午 去 图书馆", "acceptedAnswers": ["我 下午 去 图书馆", "下午 我 去 图书馆"], "explain": "Both 我下午去图书馆 and 下午我去图书馆 are natural Chinese!" },
+
+        { "id": "jb1", "round": 2, "type": "mcq", "subject": "Bahasa Melayu", "topic": "Kata Hubung", "prompt": "John menyapu bilik tidur _____ Joseph menyiram pokok bunga.", "options": ["kerana", "manakala", "supaya", "kecuali"], "answer": 1, "explain": "'manakala' connects two different people doing actions at the same time.", "tutor": { "svgId": "kata-hubung", "concept": "Use 'manakala' when TWO different people do different actions at the same time. Use 'sambil' when ONE person does two things.", "workedExample": "Ali membaca buku MANAKALA adiknya melukis.", "microCheck": { "prompt": "Which word fits when TWO people (John and Joseph) do two different chores?", "options": ["manakala", "kerana"], "answer": 0 }, "retryVariant": { "prompt": "Ibu melipat baju _____ ayah mencuci kereta di luar.", "options": ["kerana", "manakala", "supaya", "tetapi"], "answer": 1, "explain": "'manakala' connects Ibu and Ayah doing two actions at the same time." } } },
+        { "id": "jb2", "round": 2, "type": "mcq", "subject": "Bahasa Melayu", "topic": "Kata Hubung", "prompt": "Kita mesti tidur awal _____ badan kekal sihat.", "options": ["supaya", "tetapi", "atau", "lalu"], "answer": 0, "explain": "'supaya' means 'so that'." },
+        { "id": "jb3", "round": 2, "type": "mcq", "subject": "Bahasa Melayu", "topic": "Kata Kerja", "prompt": "Joseph _____ buku cerita di perpustakaan dengan senyap.", "options": ["membaca", "memasak", "menyapu", "menendang"], "answer": 0, "explain": "'membaca' means reading." },
+        { "id": "jb4", "round": 2, "type": "mcq", "subject": "Bahasa Melayu", "topic": "Penjodoh Bilangan", "prompt": "Ayah membeli tiga _____ buku cerita untuk John.", "options": ["buah", "ekor", "batang", "kuntum"], "answer": 0, "explain": "'buah' is used for books (tiga buah buku)." },
+        { "id": "jb5", "round": 2, "type": "builder", "subject": "Bahasa Melayu", "topic": "Bina Ayat", "prompt": "Susun perkataan menjadi ayat yang betul:", "tiles": ["Saya", "membaca", "buku", "di", "perpustakaan."], "answerText": "Saya membaca buku di perpustakaan.", "explain": "Subjek (Saya) + Kata Kerja (membaca) + Objek (buku) + Tempat (di perpustakaan)." },
+
+        { "id": "js1", "round": 3, "type": "mcq", "subject": "Science", "topic": "Magnets", "prompt": "Two North poles of two magnets are placed close together. What happens?", "options": ["They attract each other", "They repel (push away) each other", "They freeze", "Nothing happens"], "answer": 1, "explain": "Like poles (North + North) repel each other.", "tutor": { "svgId": "magnet-poles", "concept": "SAME poles (N+N or S+S) push away (REPEL). DIFFERENT poles (N+S) pull together (ATTRACT).", "workedExample": "South + South = same poles → REPEL.", "microCheck": { "prompt": "What do DIFFERENT poles (North + South) do?", "options": ["Attract (pull together)", "Repel (push away)"], "answer": 0 }, "retryVariant": { "prompt": "The South pole of Magnet A faces the North pole of Magnet B. What happens?", "options": ["They attract (pull together)", "They repel (push away)", "They melt", "Nothing happens"], "answer": 0, "explain": "Unlike poles (South + North) attract each other." } } },
+        { "id": "js2", "round": 3, "type": "mcq", "subject": "Science", "topic": "Magnets", "prompt": "Which item is NON-MAGNETIC (NOT attracted by a magnet)?", "options": ["Steel paperclip", "Iron nail", "Wooden toothpick", "Steel key"], "answer": 2, "explain": "Wood is non-magnetic." },
+        { "id": "js3", "round": 3, "type": "mcq", "subject": "Science", "topic": "States of Matter", "prompt": "When liquid water is placed in a freezer, it freezes into a _____.", "options": ["Gas", "Solid (ice)", "Cloud", "Steam"], "answer": 1, "explain": "Freezing turns liquid water into solid ice." },
+        { "id": "js4", "round": 3, "type": "mcq", "subject": "Science", "topic": "Plants", "prompt": "Which part of a plant makes food using sunlight?", "options": ["Roots", "Green leaves", "Seeds", "Bark"], "answer": 1, "explain": "Green leaves carry out photosynthesis." },
+        { "id": "js5", "round": 3, "type": "mcq", "subject": "Science", "topic": "Light", "prompt": "Which material lets almost ALL light pass through clearly?", "options": ["Clear glass window", "Cardboard box", "Wooden door", "Brick wall"], "answer": 0, "explain": "Clear glass is transparent." }
+      ]
+    },
+    "joseph": {
+      "code": "JSP",
+      "playerName": "Joseph",
+      "displayName": "Joseph (Form 1 Tutor Pilot)",
+      "levelBadge": "S6 to Form 1",
+      "desc": "15 Core Qs (5/subject, Pass: 12/15) + Quick Tutor + Life Quest + Speaking Lab",
+      "rounds": [
+        { "id": "bm", "title": "1. BM (5)" },
+        { "id": "chn", "title": "2. Chinese (5)" },
+        { "id": "sci", "title": "3. Science (5)" }
+      ],
+      "lifeQuest": {
+        "theme": "Money & Digital Traps",
+        "title": "The Limited-Time Game Skin",
+        "scenario": "A game pops up a '24-HOUR ONLY!' banner for a RM 45 weapon skin. It doesn't make your character stronger, only looks cool. You have RM 60 saved.",
+        "options": [
+          "Wait 48 hours on purpose — if it disappears, I still keep RM 60 for something real.",
+          "Buy it immediately because the countdown timer says 'Limited Time'.",
+          "Ask a friend to lend me money to buy two skins."
+        ],
+        "takeaway": "Countdown timers in games are designed to trigger impulse buying. Pausing 24–48 hours puts YOU in control, not the app!"
+      },
+      "speakingLab": [
+        { "id": "js-cn-1", "subject": "Chinese", "lang": "zh-CN", "phrase": "只要每天坚持复习，成绩就一定会进步。", "guide": "Zhǐyào měitiān jiānchí fùxí, chéngjì jiù yīdìng huì jìnbù.", "meaning": "As long as we keep revising daily, our results will definitely improve." },
+        { "id": "js-bm-1", "subject": "Bahasa Melayu", "lang": "ms-MY", "phrase": "Walaupun soalan itu sukar, saya tidak berputus asa.", "guide": "Wa-lau-pun so-a-lan i-tu su-kar, sa-ya ti-dak ber-pu-tus a-sa.", "meaning": "Although the question is difficult, I do not give up." }
+      ],
+      "questions": [
+        { "id": "sbm1", "round": 0, "type": "mcq", "subject": "Bahasa Melayu", "topic": "Kata Hubung", "prompt": "Pilih ayat yang menggunakan kata hubung dengan BETUL:", "options": ["Dia datang awal walaupun ingin membantu guru.", "Dia datang awal supaya dapat membantu guru.", "Dia datang awal tetapi dapat membantu guru.", "Dia datang awal kecuali guru."], "answer": 1, "explain": "'supaya' (so that) links an action to its purpose.", "tutor": { "svgId": "kata-hubung", "concept": "Match the connector to the relationship: kerana = reason (why), supaya = goal (so that), walaupun = contrast (although).", "workedExample": "Saya belajar rajin SUPAYA lulus peperiksaan (goal).", "microCheck": { "prompt": "Which connector shows CONTRAST (e.g., 'Although it rained, we played')?", "options": ["walaupun", "supaya"], "answer": 0 }, "retryVariant": { "prompt": "Pilih ayat yang BETUL:", "options": ["Joseph membawa payung supaya tidak basah terkena hujan.", "Joseph membawa payung walaupun tidak basah.", "Joseph membawa payung tetapi tidak basah.", "Joseph membawa payung kecuali hujan."], "answer": 0, "explain": "'supaya' shows the purpose of bringing an umbrella." } } },
+        { "id": "sbm2", "round": 0, "type": "mcq", "subject": "Bahasa Melayu", "topic": "Imbuhan", "prompt": "Bunga-bunga di halaman rumah itu _____ oleh Joseph setiap pagi.", "options": ["menyiram", "disiram", "penyiram", "siraman"], "answer": 1, "explain": "'oleh Joseph' signals passive voice → 'disiram'." },
+        { "id": "sbm3", "round": 0, "type": "mcq", "subject": "Bahasa Melayu", "topic": "Peribahasa", "prompt": "Apakah maksud 'sedikit-sedikit, lama-lama jadi bukit'?", "options": ["Suka mendaki gunung", "Usaha atau simpanan yang kecil jika konsisten akan menjadi besar", "Cepat marah", "Membazir masa"], "answer": 1, "explain": "Small consistent effort or savings grow huge over time." },
+        { "id": "sbm4", "round": 0, "type": "mcq", "subject": "Bahasa Melayu", "topic": "Pemahaman", "passage": "Pelajar yang membaca soalan dengan teliti sebelum menjawab biasanya membuat lebih sedikit kesilapan berbanding pelajar yang tergesa-gesa.", "prompt": "Apakah kebaikan membaca soalan dengan teliti?", "options": ["Membuat lebih sedikit kesilapan", "Boleh meneka tanpa membaca", "Tidak perlu mengulang kaji", "Jawapan sentiasa sama"], "answer": 0, "explain": "Petikan menyatakan mereka membuat lebih sedikit kesilapan." },
+        { "id": "sbm5", "round": 0, "type": "builder", "subject": "Bahasa Melayu", "topic": "Bina Ayat", "prompt": "Susun perkataan menjadi ayat yang gramatis:", "tiles": ["Kita", "perlu", "membaca", "soalan", "dengan", "teliti."], "answerText": "Kita perlu membaca soalan dengan teliti.", "explain": "Subjek (Kita) + Kata Bantu (perlu) + Kata Kerja (membaca) + Objek (soalan) + Keterangan (dengan teliti).", "tutor": { "concept": "Standard BM sentence order is: Subjek (Who) + Kata Bantu/Kerja (Action) + Objek (What) + Keterangan (How/When/Where).", "workedExample": "Saya (Who) + menulis (Action) + karangan (What) + dengan kemas (How).", "microCheck": { "prompt": "In BM sentence building, what usually comes FIRST?", "options": ["Subjek (Who)", "Keterangan (How/When)"], "answer": 0 }, "retryVariant": { "type": "builder", "prompt": "Susun perkataan menjadi ayat yang gramatis:", "tiles": ["Joseph", "menyimpan", "wang", "saku", "dengan", "bijak."], "answerText": "Joseph menyimpan wang saku dengan bijak.", "explain": "Subjek (Joseph) + Kata Kerja (menyimpan) + Objek (wang saku) + Keterangan (dengan bijak)." } } },
+
+        { "id": "scn1", "round": 1, "type": "match", "subject": "Chinese", "topic": "Sentence Connectors", "prompt": "Match each Form 1 Chinese connector with its English meaning:", "pairs": [{ "id": "fc1", "left": "不管……都……", "right": "No matter ... still ..." }, { "id": "fc2", "left": "既然……就……", "right": "Since ... then ..." }, { "id": "fc3", "left": "只有……才……", "right": "Only if ... then ..." }, { "id": "fc4", "left": "与其……不如……", "right": "Rather than A, better B" }], "explain": "Strong Form 1 connectors for argumentative & reflective writing!" },
+        { "id": "scn2", "round": 1, "type": "mcq", "subject": "Chinese", "topic": "Connector Fill-In", "prompt": "_____认真思考，_____能真正理解难题。", "options": ["只有……才", "虽然……但是", "一边……一边", "不是……而是"], "answer": 0, "explain": "只有……才…… (Only by thinking carefully can you truly understand hard problems)." },
+        { "id": "scn3", "round": 1, "type": "mcq", "subject": "Chinese", "topic": "Vocabulary", "prompt": "What does '独立' (dúlì) mean in '升上中一后要学会独立思考'?", "options": ["Independent", "Noisy", "Careless", "Expensive"], "answer": 0, "explain": "独立思考 means independent thinking." },
+        { "id": "scn4", "round": 1, "type": "mcq", "subject": "Chinese", "topic": "Reading Comprehension", "passage": "每次做错题时，如果只记住选项字母，下次换个数字还是会错；只有弄懂背后的原理，才能举一反三。", "prompt": "怎样才能在换了数字的新题中答对？", "options": ["背下答案字母", "弄懂背后的原理", "猜得越快越好", "跳过所有难题"], "answer": 1, "explain": "短文强调只有弄懂背后的原理，才能举一反三。" },
+        { "id": "scn5", "round": 1, "type": "builder", "subject": "Chinese", "topic": "Guided Writing", "prompt": "Build: 'No matter how hard it is, we will not give up' (不管多难，我们都不会放弃):", "tiles": ["不管", "多难，", "我们都", "不会", "放弃。"], "answerText": "不管 多难， 我们都 不会 放弃。", "explain": "不管……都…… (No matter ... still ...)." },
+
+        { "id": "ssc1", "round": 2, "type": "mcq", "subject": "Science", "topic": "Scientific Variables", "prompt": "In an experiment testing how the length of a pendulum string affects swing time, what is the MANIPULATED variable?", "options": ["Time for 10 swings", "Length of the string", "Mass of the bob", "Room temperature"], "answer": 1, "explain": "Length of the string is what you deliberately change (manipulated).", "tutor": { "svgId": "variables", "concept": "Manipulated = what YOU change on purpose. Responding = the result YOU measure. Constant = kept the SAME for a fair test.", "workedExample": "Testing sunlight on plant height → Change sunlight (Manipulated), measure height (Responding), keep water & soil same (Constant).", "microCheck": { "prompt": "In any experiment, what is the RESPONDING variable?", "options": ["The result you measure at the end", "The thing you keep the same"], "answer": 0 }, "retryVariant": { "prompt": "In an experiment testing how fertilizer amount affects tomato growth, what is the RESPONDING variable?", "options": ["Amount of fertilizer added", "Height/growth of the tomato plant", "Type of pot used", "Amount of sunlight"], "answer": 1, "explain": "Tomato plant growth is the outcome you measure (responding variable)." } } },
+        { "id": "ssc2", "round": 2, "type": "mcq", "subject": "Science", "topic": "Plant vs Animal Cell", "prompt": "Which structure is found ONLY in plant cells to give them a fixed shape?", "options": ["Cell membrane", "Cell wall", "Cytoplasm", "Nucleus"], "answer": 1, "explain": "The rigid cell wall gives plant cells their fixed shape.", "tutor": { "svgId": "plant-cell", "concept": "Both plant and animal cells have a nucleus, cytoplasm, and cell membrane. ONLY plant cells have a rigid CELL WALL and green CHLOROPLASTS.", "workedExample": "Onion skin cell (plant) has a cell wall; human cheek cell (animal) does NOT.", "microCheck": { "prompt": "Which pair exists ONLY in plant cells?", "options": ["Cell wall and chloroplasts", "Nucleus and cytoplasm"], "answer": 0 }, "retryVariant": { "prompt": "A microscope shows a cell with green chloroplasts and a thick outer wall. What kind of cell is it?", "options": ["Animal cheek cell", "Plant leaf cell", "Red blood cell", "Nerve cell"], "answer": 1, "explain": "Chloroplasts and a thick cell wall identify a plant leaf cell." } } },
+        { "id": "ssc3", "round": 2, "type": "mcq", "subject": "Science", "topic": "Density", "prompt": "A wooden cube has a mass of 24 g and a volume of 30 cm³. What is its density, and will it float on water (1.0 g/cm³)?", "options": ["0.8 g/cm³ — Floats", "0.8 g/cm³ — Sinks", "1.25 g/cm³ — Sinks", "54 g/cm³ — Sinks"], "answer": 0, "explain": "Density = 24 ÷ 30 = 0.8 g/cm³ (< 1.0, so it floats!)." },
+        { "id": "ssc4", "round": 2, "type": "mcq", "subject": "Science", "topic": "Cell Organelles", "prompt": "Which part of a cell controls what enters and leaves the cell?", "options": ["Cell membrane", "Vacuole", "Chloroplast", "Cell wall"], "answer": 0, "explain": "The cell membrane is semi-permeable and controls movement in and out." },
+        { "id": "ssc5", "round": 2, "type": "mcq", "subject": "Science", "topic": "SI Units", "prompt": "What is the standard SI unit for measuring MASS in Form 1 Science?", "options": ["Metre (m)", "Kilogram (kg)", "Second (s)", "Kelvin (K)"], "answer": 1, "explain": "Kilogram (kg) is the SI base unit for mass." }
+      ]
+    }
+  }
+}
