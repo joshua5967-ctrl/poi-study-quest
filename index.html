@@ -195,8 +195,7 @@
         </div>
         <p id="lockedHint" class="hidden" style="color:#991b1b; font-weight:700; font-size:15px; margin:10px 0;"></p>
         <button id="retryMissedBtn" class="primary-btn hidden" type="button">Retry Missed Questions (Fresh / Shuffled)</button>
-        <button id="shareMessengerBtn" class="primary-btn messenger hidden" type="button">Send Result to Dad (Messenger / Share)</button>
-        <a id="whatsappBtn" class="primary-btn whatsapp hidden" href="#" target="_blank" rel="noopener">Send Result via WhatsApp</a>
+        <button id="shareMessengerBtn" class="primary-btn messenger hidden" type="button">Share to Messenger (Pick Messenger &rarr; Poi Family Group Chat)</button>
         <button id="copyReportBtn" class="primary-btn secondary hidden" type="button">Copy Result Text for Chat</button>
         <button id="playAgainBtn" class="primary-btn secondary" type="button">Review Questions</button>
       </div>
@@ -280,7 +279,7 @@
       const STORAGE_KEY = "poi_study_quest_v2_" + SESSION.dateISO;
       const QUEUE_KEY = "poi_study_queue_v2";
       function freshProgress() {
-        return { idx: 0, xp: 0, streak: 0, bestStreak: 0, firstTry: {}, answered: {}, tutorDone: {}, usingVariant: {}, attempts: 1, elapsedSec: 0, completedAt: null, shuffleSeed: 1, retryQueue: null, activeMode: "quiz", lifeDone: false, lifeChoice: null, lifeReason: "", speakDone: {} };
+        return { idx: 0, xp: 0, streak: 0, bestStreak: 0, firstTry: {}, secondTry: {}, answered: {}, tutorDone: {}, usingVariant: {}, attempts: 1, elapsedSec: 0, completedAt: null, shuffleSeed: 1, retryQueue: null, activeMode: "quiz", lifeDone: false, lifeChoice: null, lifeReason: "", speakDone: {} };
       }
       let state = { sound: true, player: null, progress: {} };
       for (const k of Object.keys(SESSION.players)) state.progress[k] = freshProgress();
@@ -399,6 +398,11 @@
 
       function getCorrectCount(pProg) { return Object.values(pProg.answered).filter(Boolean).length; }
       function getFirstTryCount(pProg) { return Object.values(pProg.firstTry || {}).filter(Boolean).length; }
+      function getSecondTryStr(pProg) {
+        const vals = Object.values(pProg.secondTry || {});
+        if (vals.length === 0) return "-";
+        return Math.round((vals.filter(Boolean).length / vals.length) * 100) + "%";
+      }
       function getNextUnansweredIdx(pProg, totalQ) {
         if (pProg.retryQueue && pProg.retryQueue.length > 0) {
           for (const qIdx of pProg.retryQueue) if (pProg.answered[qIdx] === undefined) return qIdx;
@@ -436,6 +440,10 @@
         if (pProg.answered[qIdx] !== undefined) return;
         const pData = SESSION.players[state.player], totalQ = pData.questions.length;
         if (pProg.firstTry[qIdx] === undefined) pProg.firstTry[qIdx] = isCorrect;
+        else if (pProg.attempts === 2 && (pProg.secondTry || {})[qIdx] === undefined) {
+          if (!pProg.secondTry) pProg.secondTry = {};
+          pProg.secondTry[qIdx] = isCorrect;
+        }
         pProg.answered[qIdx] = isCorrect;
         if (isCorrect) { pProg.streak += 1; if (pProg.streak > pProg.bestStreak) pProg.bestStreak = pProg.streak; pProg.xp += 10 + (pProg.streak >= 2 ? 5 : 0); playTone("ok"); }
         else { pProg.streak = 0; playTone("bad"); }
@@ -652,16 +660,15 @@
           document.getElementById("lockedHint").classList.toggle("hidden", passed);
           document.getElementById("retryMissedBtn").classList.toggle("hidden", passed);
           document.getElementById("shareMessengerBtn").classList.toggle("hidden", !passed);
-          document.getElementById("whatsappBtn").classList.toggle("hidden", !passed);
           document.getElementById("copyReportBtn").classList.toggle("hidden", !passed);
           if (passed) {
             const vCode = computeVerifyCode(pData, pProg, accPct);
+            const secondTryStr = getSecondTryStr(pProg);
             document.getElementById("verifyCode").textContent = vCode;
             document.getElementById("sumTime").textContent = `${SESSION.dateLabel} • Completed at ${pProg.completedAt || ""} • Attempt #${pProg.attempts}`;
             document.getElementById("rushWarn").classList.toggle("hidden", pProg.elapsedSec >= 120);
-            const reportText = `Poi Study Quest (${SESSION.dateLabel})\nPlayer: ${pData.displayName}\nScore: ${correctCount}/${totalQ} (${accPct}%) | 1st-Try: ${firstPct}%\nTime: ${formatDuration(pProg.elapsedSec)} | Attempts: ${pProg.attempts}\nCode: ${vCode}\nStatus: 11:15 AM Gaming Block UNLOCKED`;
+            const reportText = `Poi Study Quest (${SESSION.dateLabel})\nPlayer: ${pData.displayName}\n1st-Try: ${firstPct}% | 2nd-Try: ${secondTryStr} | Final: ${correctCount}/${totalQ} (${accPct}%)\nTime: ${formatDuration(pProg.elapsedSec)} | Attempts: ${pProg.attempts}\nCode: ${vCode}\nStatus: 11:15 AM Gaming Block UNLOCKED`;
             document.getElementById("shareMessengerBtn").dataset.report = reportText;
-            document.getElementById("whatsappBtn").href = "https://wa.me/?text=" + encodeURIComponent(reportText);
             document.getElementById("copyReportBtn").dataset.report = reportText;
           }
           return;
