@@ -238,7 +238,8 @@
         return;
       }
 
-      document.getElementById("dateTag").textContent = SESSION.dateLabel;
+      const IS_DEMO = new URLSearchParams(window.location.search).get("demo") === "dad2026";
+      document.getElementById("dateTag").textContent = SESSION.dateLabel + (IS_DEMO ? " • PARENT DEMO (Not Logged)" : "");
       document.getElementById("gateBanner").textContent = `Passing Gate: Score at least ${CONFIG.passPct}% to unlock your 11:15 AM gaming block!`;
 
       async function syncNetworkTime() {
@@ -253,6 +254,7 @@
       function nowMs() { return Date.now() + timeOffsetMs; }
 
       function checkTimeLock() {
+        if (IS_DEMO) { document.getElementById("lockView").classList.add("hidden"); return false; }
         const unlockMs = Date.parse(SESSION.unlockAtISO);
         if (!isNaN(unlockMs) && nowMs() < unlockMs) {
           document.getElementById("lockView").classList.remove("hidden");
@@ -321,6 +323,7 @@
       }
 
       function enqueueEvent(payload) {
+        if (IS_DEMO) { setSyncTag("Demo Mode (Not Logged)", "ok"); return; }
         if (!payload.eventId) payload.eventId = `${SESSION.dateISO}-${payload.player || "sys"}-${payload.type}-${Date.now()}-${Math.random().toString(36).slice(2,6)}`;
         eventQueue.push(payload);
         saveQueue();
