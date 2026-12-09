@@ -240,7 +240,7 @@
 
       const IS_DEMO = new URLSearchParams(window.location.search).get("demo") === "dad2026";
       document.getElementById("dateTag").textContent = SESSION.dateLabel + (IS_DEMO ? " • PARENT DEMO (Not Logged)" : "");
-      document.getElementById("gateBanner").textContent = `Passing Gate: Score at least ${CONFIG.passPct}% to unlock your 11:15 AM gaming block!`;
+      document.getElementById("gateBanner").textContent = `Passing Gate: Score ${CONFIG.passPct}%+ on Core Quest AND finish Life Quest & Speaking Lab to unlock gaming!`;
 
       async function syncNetworkTime() {
         try {
@@ -406,6 +406,31 @@
         if (vals.length === 0) return "-";
         return Math.round((vals.filter(Boolean).length / vals.length) * 100) + "%";
       }
+      function getBonusMissing(pData, pProg) {
+        const missing = [];
+        if (pData.lifeQuest && !pProg.lifeDone) missing.push("Life Quest");
+        if (Array.isArray(pData.speakingLab) && pData.speakingLab.length > 0) {
+          const doneCount = Object.keys(pProg.speakDone || {}).length;
+          if (doneCount < pData.speakingLab.length) missing.push(`Speaking Lab (${doneCount}/${pData.speakingLab.length})`);
+        }
+        return missing;
+      }
+      function checkFullUnlockAfterBonus(pData, pProg) {
+        const totalQ = pData.questions.length;
+        const answeredCount = Object.keys(pProg.answered).length;
+        const accPct = Math.round((getCorrectCount(pProg) / totalQ) * 100);
+        if (answeredCount === totalQ && accPct >= CONFIG.passPct && getBonusMissing(pData, pProg).length === 0) {
+          if (!pProg.completedAt) pProg.completedAt = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+          const vCode = computeVerifyCode(pData, pProg, accPct);
+          launchConfetti();
+          enqueueEvent({
+            eventId: `${SESSION.dateISO}-${pData.playerName}-unlock-a${pProg.attempts}`,
+            type: "status", date: SESSION.dateISO, player: pData.playerName,
+            status: "UNLOCKED", progress: `${answeredCount}/${totalQ}`, scorePct: accPct,
+            attempt: pProg.attempts, elapsedSec: pProg.elapsedSec, verifyCode: vCode
+          });
+        }
+      }
       function getNextUnansweredIdx(pProg, totalQ) {
         if (pProg.retryQueue && pProg.retryQueue.length > 0) {
           for (const qIdx of pProg.retryQueue) if (pProg.answered[qIdx] === undefined) return qIdx;
@@ -455,7 +480,9 @@
         let status = "IN PROGRESS", vCode = "-";
         if (answeredCount === totalQ) {
           pProg.completedAt = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-          if (accPct >= CONFIG.passPct) { status = "UNLOCKED"; vCode = computeVerifyCode(pData, pProg, accPct); launchConfetti(); }
+          const missingBonus = getBonusMissing(pData, pProg);
+          if (accPct >= CONFIG.passPct && missingBonus.length === 0) { status = "UNLOCKED"; vCode = computeVerifyCode(pData, pProg, accPct); launchConfetti(); }
+          else if (accPct >= CONFIG.passPct) { status = "BONUS PENDING"; }
           else { status = "LOCKED (RETRY)"; }
         }
         const qId = activeQ.id || ("q" + qIdx);
@@ -495,7 +522,7 @@
         const lq = pData.lifeQuest;
         container.innerHTML = "";
         const meta = document.createElement("div"); meta.className = "q-meta";
-        meta.innerHTML = `<span class="subject-tag">Future Great Man • ${lq.theme}</span><span>5-Min Bonus (Ungraded)</span>`;
+        meta.innerHTML = `<span class="subject-tag">Future Great Man • ${lq.theme}</span><span>Required for Unlock</span>`;
         container.appendChild(meta);
         const title = document.createElement("h2"); title.className = "q-prompt"; title.textContent = lq.title; container.appendChild(title);
         const story = document.createElement("div"); story.className = "q-passage"; story.textContent = lq.scenario; container.appendChild(story);
@@ -532,6 +559,7 @@
             category: lq.theme, skill: lq.title, detail: lq.options[pProg.lifeChoice],
             response: pProg.lifeReason.trim() || "(Discuss at dinner)", outcome: "COMPLETED"
           });
+          checkFullUnlockAfterBonus(pData, pProg);
           saveState(); showToast("Life Quest saved for Dad!"); render();
         });
         container.appendChild(saveBtn);
@@ -553,7 +581,7 @@
       function renderSpeakingLab(container, pData, pProg) {
         container.innerHTML = "";
         const intro = document.createElement("div"); intro.className = "gate-banner";
-        intro.textContent = "Speaking Lab (Bonus Practice — does NOT block your gaming gate!). Listen first, then say it aloud!";
+        intro.textContent = "Speaking Lab (Required to Unlock Gaming!). Listen first, then tap Speak Aloud or Practised Aloud ✓!";
         container.appendChild(intro);
 
         pData.speakingLab.forEach((item, idx) => {
@@ -580,6 +608,7 @@
                   const heard = (ev.results[0] && ev.results[0][0]) ? ev.results[0][0].transcript : "";
                   pProg.speakDone[item.id] = "mic"; pProg.xp += 10; playTone("ok");
                   enqueueEvent({ eventId: `${SESSION.dateISO}-${pData.playerName}-speak-${item.id}`, type: "verbal", date: SESSION.dateISO, player: pData.playerName, category: item.subject, skill: item.id, detail: item.phrase, response: heard, outcome: "SPOKEN" });
+                  checkFullUnlockAfterBonus(pData, pProg);
                   saveState(); showToast("Nice speaking! Heard: " + heard); render();
                 };
                 rec.onerror = () => { micBtn.textContent = "🎤 Try Again"; micBtn.disabled = false; showToast("Mic didn't catch that — try again or tap Practised Aloud!"); };
@@ -594,6 +623,7 @@
             selfBtn.addEventListener("click", () => {
               pProg.speakDone[item.id] = "self"; pProg.xp += 10; playTone("ok");
               enqueueEvent({ eventId: `${SESSION.dateISO}-${pData.playerName}-speak-${item.id}`, type: "verbal", date: SESSION.dateISO, player: pData.playerName, category: item.subject, skill: item.id, detail: item.phrase, response: "(Practised aloud)", outcome: "PRACTISED_ALOUD" });
+              checkFullUnlockAfterBonus(pData, pProg);
               saveState(); showToast("Great practice! +10 XP"); render();
             });
             row.appendChild(selfBtn);
@@ -647,21 +677,29 @@
 
         if (answeredCount === totalQ && pProg.idx >= totalQ) {
           qCard.classList.add("hidden"); sumCard.classList.remove("hidden");
-          const passed = accPct >= CONFIG.passPct;
+          const passedCore = accPct >= CONFIG.passPct;
+          const missingBonus = getBonusMissing(pData, pProg);
+          const passed = passedCore && missingBonus.length === 0;
           const needed = Math.ceil((CONFIG.passPct / 100) * totalQ);
           sumCard.classList.toggle("locked", !passed);
           const badge = document.getElementById("unlockBadge");
           badge.classList.toggle("locked", !passed);
-          badge.textContent = passed ? "11:15 AM Gaming Block UNLOCKED — Show Dad!" : `LOCKED — Need ${CONFIG.passPct}% (${needed}/${totalQ}) to Unlock (Got ${accPct}%)`;
-          document.getElementById("summaryTitle").textContent = passed ? `${pData.displayName} — Passed!` : `${pData.displayName} — Almost There!`;
+          badge.textContent = passed
+            ? "11:15 AM Gaming Block UNLOCKED — Show Dad!"
+            : (passedCore ? `ALMOST UNLOCKED — Finish ${missingBonus.join(" & ")} first!` : `LOCKED — Need ${CONFIG.passPct}% (${needed}/${totalQ}) to Unlock (Got ${accPct}%)`);
+          document.getElementById("summaryTitle").textContent = passed
+            ? `${pData.displayName} — All Quests Passed!`
+            : (passedCore ? `${pData.displayName} — Core Passed! Finish ${missingBonus.join(" & ")}` : `${pData.displayName} — Almost There!`);
           document.getElementById("sumAcc").textContent = `${correctCount}/${totalQ} (${accPct}%)`;
           document.getElementById("sumFirst").textContent = `${firstPct}%`;
           document.getElementById("sumXp").textContent = pProg.xp;
           document.getElementById("sumDuration").textContent = formatDuration(pProg.elapsedSec);
-          document.getElementById("lockedHint").textContent = `You need at least ${CONFIG.passPct}% (${needed}/${totalQ}) to unlock gaming. Tap below to retry the skills you missed (fresh questions & shuffled options)!`;
+          document.getElementById("lockedHint").textContent = passedCore
+            ? `Tap the ${missingBonus.join(" and ")} tab(s) at the top to finish — then your 11:15 AM gaming unlock code will appear!`
+            : `You need at least ${CONFIG.passPct}% (${needed}/${totalQ}) to unlock gaming. Tap below to retry the skills you missed (fresh questions & shuffled options)!`;
           document.getElementById("verifyBox").classList.toggle("hidden", !passed);
           document.getElementById("lockedHint").classList.toggle("hidden", passed);
-          document.getElementById("retryMissedBtn").classList.toggle("hidden", passed);
+          document.getElementById("retryMissedBtn").classList.toggle("hidden", passed || passedCore);
           document.getElementById("shareMessengerBtn").classList.toggle("hidden", !passed);
           document.getElementById("copyReportBtn").classList.toggle("hidden", !passed);
           if (passed) {
