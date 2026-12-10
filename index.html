@@ -627,19 +627,35 @@
             });
             card.appendChild(optList);
 
-            const lbl = document.createElement("div"); lbl.style.cssText = "margin-top:12px;font-weight:700;font-size:13px;color:var(--muted);";
-            lbl.textContent = "Why did you pick this? (1 short sentence — optional, or share at dinner!)";
+            const lbl = document.createElement("div"); lbl.style.cssText = "margin-top:12px;font-weight:700;font-size:13px;color:var(--primary);";
+            lbl.textContent = "Why did you pick this? (Required — write 1 short sentence before saving)";
             card.appendChild(lbl);
 
             const ta = document.createElement("textarea"); ta.className = "reflect-input"; ta.placeholder = "I chose this because..."; ta.value = draft.reason || "";
-            ta.addEventListener("input", () => { pProg.lifeDraft[lq.id] = { choice: draft.choice, reason: ta.value }; });
             card.appendChild(ta);
+
+            const hasValidReason = (txt) => {
+              const clean = (txt || "").trim();
+              return clean.length >= 8 && clean.split(/\s+/).filter(Boolean).length >= 2;
+            };
+            const canSave = () => {
+              const cur = pProg.lifeDraft[lq.id] || draft;
+              return cur.choice !== null && cur.choice !== undefined && hasValidReason(cur.reason);
+            };
 
             const saveBtn = document.createElement("button"); saveBtn.type = "button"; saveBtn.className = "primary-btn tutor";
             saveBtn.textContent = `Save Scenario ${idx + 1} (+15 XP)`;
-            saveBtn.disabled = draft.choice === null || draft.choice === undefined;
+            saveBtn.disabled = !canSave();
+
+            ta.addEventListener("input", () => {
+              const prevChoice = (pProg.lifeDraft[lq.id] && pProg.lifeDraft[lq.id].choice !== undefined) ? pProg.lifeDraft[lq.id].choice : draft.choice;
+              pProg.lifeDraft[lq.id] = { choice: prevChoice, reason: ta.value };
+              saveBtn.disabled = !canSave();
+            });
+
             saveBtn.addEventListener("click", () => {
-              const reasonClean = (pProg.lifeDraft[lq.id]?.reason || "").trim() || "(Discuss at dinner)";
+              const reasonClean = (pProg.lifeDraft[lq.id]?.reason || "").trim();
+              if (!hasValidReason(reasonClean)) { showToast("Please write 1 short sentence explaining your choice!"); return; }
               pProg.lifeDoneMap[lq.id] = { choice: draft.choice, reason: reasonClean };
               pProg.xp += 15; playTone("ok");
               enqueueEvent({
