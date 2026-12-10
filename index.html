@@ -304,7 +304,7 @@
       let state = { sound: true, player: null, progress: {} };
       for (const k of Object.keys(SESSION.players)) state.progress[k] = freshProgress();
 
-      let audioCtx = null, matchState = { leftSel: null, matched: [], errors: 0 }, builderSelected = [], multiSelected = [];
+      let audioCtx = null, matchState = { leftSel: null, matched: [], errors: 0 }, builderSelected = [], multiSelected = [], micFailCount = {};
       let readGuardLeft = 0, readGuardTimer = null, lastGuardedKey = null, sessionTimerInterval = null;
       let eventQueue = [];
 
@@ -712,25 +712,40 @@
                 const rec = new SR(); rec.lang = item.lang; rec.interimResults = false; rec.maxAlternatives = 1;
                 micBtn.textContent = "Listening..."; micBtn.disabled = true;
                 rec.onresult = (ev) => {
-                  const heard = (ev.results[0] && ev.results[0][0]) ? ev.results[0][0].transcript : "";
+                  const heard = ((ev.results[0] && ev.results[0][0]) ? ev.results[0][0].transcript : "").trim();
+                  if (!heard) {
+                    micFailCount[item.id] = (micFailCount[item.id] || 0) + 1;
+                    showToast("Didn't hear words clearly — speak louder and try again!");
+                    render();
+                    return;
+                  }
                   pProg.speakDone[item.id] = "mic"; pProg.xp += 10; playTone("ok");
                   enqueueEvent({ eventId: `${SESSION.dateISO}-${pData.playerName}-speak-${item.id}`, type: "verbal", date: SESSION.dateISO, player: pData.playerName, category: item.subject, skill: item.id, detail: item.phrase, response: heard, outcome: "SPOKEN" });
                   checkFullUnlockAfterBonus(pData, pProg);
                   saveState(); showToast("Nice speaking! Heard: " + heard); render();
                 };
-                rec.onerror = () => { micBtn.textContent = "🎤 Try Again"; micBtn.disabled = false; showToast("Mic didn't catch that — try again or tap Practised Aloud!"); };
+                rec.onerror = () => {
+                  micFailCount[item.id] = (micFailCount[item.id] || 0) + 1;
+                  showToast(micFailCount[item.id] >= 2 ? "Mic had trouble twice — fallback button unlocked!" : "Mic didn't catch that — speak clearly and try once more!");
+                  render();
+                };
                 rec.start();
-              } catch (e) { showToast("Use Practised Aloud if mic is blocked."); }
+              } catch (e) {
+                micFailCount[item.id] = 2;
+                showToast("Mic blocked — fallback button unlocked.");
+                render();
+              }
             });
             row.appendChild(micBtn);
           }
 
-          if (!done) {
+          const showManualBtn = !done && (isDemo || !SR || (micFailCount[item.id] || 0) >= 2);
+          if (showManualBtn) {
             const selfBtn = document.createElement("button"); selfBtn.type = "button"; selfBtn.className = "primary-btn whatsapp";
-            selfBtn.textContent = isDemo ? "Practised Together ✓" : "Practised Aloud ✓";
+            selfBtn.textContent = isDemo ? "Practised Together ✓" : (SR ? "Practised Aloud ✓ (Mic Fallback)" : "Practised Aloud ✓");
             selfBtn.addEventListener("click", () => {
               pProg.speakDone[item.id] = "self"; pProg.xp += 10; playTone("ok");
-              enqueueEvent({ eventId: `${SESSION.dateISO}-${pData.playerName}-speak-${item.id}`, type: "verbal", date: SESSION.dateISO, player: pData.playerName, category: item.subject, skill: item.id, detail: item.phrase, response: isDemo ? "(Practised brothers demo)" : "(Practised aloud)", outcome: "PRACTISED_ALOUD" });
+              enqueueEvent({ eventId: `${SESSION.dateISO}-${pData.playerName}-speak-${item.id}`, type: "verbal", date: SESSION.dateISO, player: pData.playerName, category: item.subject, skill: item.id, detail: item.phrase, response: isDemo ? "(Practised brothers demo)" : "(Mic fallback — practised aloud)", outcome: "PRACTISED_ALOUD" });
               checkFullUnlockAfterBonus(pData, pProg);
               saveState(); showToast("Great practice! +10 XP"); render();
             });
