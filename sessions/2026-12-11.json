@@ -1,0 +1,252 @@
+{
+  "dateISO": "2026-12-11",
+  "dateCode": "1211",
+  "dateLabel": "Friday, 11 Dec 2026 (v3 Adaptive Tutor)",
+  "unlockAtISO": "2026-12-11T10:00:00+08:00",
+  "players": {
+    "john": {
+      "code": "JHN",
+      "playerName": "John",
+      "displayName": "John (Std 4 Adaptive v3)",
+      "levelBadge": "Std 3 to Std 4",
+      "desc": "20 Core Qs (Fill-in-the-Blank Math + Visuals) + 5 Life Quests + 5 Speaking Labs",
+      "rounds": [
+        { "id": "mth", "title": "1. Math (5)" },
+        { "id": "chn", "title": "2. Chinese (5)" },
+        { "id": "bm", "title": "3. BM (5)" },
+        { "id": "sci", "title": "4. Science (5)" }
+      ],
+      "lifeQuest": [
+        {
+          "id": "jlq1",
+          "theme": "Honesty & Integrity",
+          "title": "The Hard Question Choice",
+          "scenario": "You reach a tough Math question and feel tempted to guess randomly or look for a shortcut just to finish faster.",
+          "options": [
+            "Slow down, read the diagram, and try my best honestly — mistakes help me learn!",
+            "Type random numbers super fast just to get to the end.",
+            "Close the tablet and skip studying."
+          ],
+          "takeaway": "Real champions earn their score honestly. Every honest mistake shows your brain exactly what to level up next!"
+        },
+        {
+          "id": "jlq2",
+          "theme": "Money Management",
+          "title": "Saving for a RM 25 Lego Set",
+          "scenario": "You already saved RM 15 for a RM 25 Lego set. Today you receive RM 5. A toy keychain you don't really need costs RM 5.",
+          "options": [
+            "Save the RM 5 so I reach RM 20 — only RM 5 left to my Lego goal!",
+            "Spend the RM 5 on the keychain and stay stuck at RM 15.",
+            "Spend RM 5 now and ask Mum for extra money later."
+          ],
+          "takeaway": "Saying 'no' to small impulse toys today gets you to your bigger goal much faster!"
+        },
+        {
+          "id": "jlq3",
+          "theme": "Personal Responsibility",
+          "title": "Friday Shoe Rack Duty",
+          "scenario": "It is 9:45 AM chore time (tidy shoe rack & living room). Mum and Dad are working, so nobody is watching you right now.",
+          "options": [
+            "Line up all the shoes neatly and tidy the cushions properly right away.",
+            "Kick the shoes under the rack so it looks messy but quick.",
+            "Wait until Joseph reminds me three times."
+          ],
+          "takeaway": "Responsibility means doing the job properly even when Mum and Dad are not in the room!"
+        },
+        {
+          "id": "jlq4",
+          "theme": "Smart Tech & AI Habits",
+          "title": "Using Hints the Right Way",
+          "scenario": "You get a Quick Tutor Rescue card after missing a question. What is the smartest way to use it?",
+          "options": [
+            "Read the worked example and cartoon diagram so I can solve the next one by myself.",
+            "Tap buttons without reading until the card closes.",
+            "Ask someone else to type the answer for me."
+          ],
+          "takeaway": "Technology is a superpower only when YOU understand the rule behind the answer."
+        },
+        {
+          "id": "jlq5",
+          "theme": "Teamwork & Brothers",
+          "title": "Friday Board Game Fair Play",
+          "scenario": "During Friday afternoon chess/board games, you start losing a round to Joseph.",
+          "options": [
+            "Stay calm, finish the game fairly, and ask Joseph to show me his winning move.",
+            "Flip the board and quit because I'm losing.",
+            "Change the rules halfway so I can win."
+          ],
+          "takeaway": "Good sports learn from every loss — that's how you beat your brother fairly next round!"
+        }
+      ],
+      "speakingLab": [
+        { "id": "j-cn-1", "subject": "Chinese", "lang": "zh-CN", "phrase": "星期五早上，我先整理鞋架和客厅。", "guide": "Xīngqīwǔ zǎoshang, wǒ xiān zhěnglǐ xiéjià hé kètīng.", "meaning": "On Friday morning, I tidy the shoe rack and living room first." },
+        { "id": "j-cn-2", "subject": "Chinese", "lang": "zh-CN", "phrase": "做错题没关系，我再认真想一想。", "guide": "Zuò cuò tí méi guānxi, wǒ zài rènzhēn xiǎng yi xiǎng.", "meaning": "It's okay to get a question wrong; I will think carefully again." },
+        { "id": "j-bm-1", "subject": "Bahasa Melayu", "lang": "ms-MY", "phrase": "Saya mengemas rak kasut sebelum belajar.", "guide": "Sa-ya me-nge-mas rak ka-sut se-be-lum be-la-jar.", "meaning": "I tidy the shoe rack before studying." },
+        { "id": "j-bm-2", "subject": "Bahasa Melayu", "lang": "ms-MY", "phrase": "Saya suka bermain catur bersama abang pada hari Jumaat.", "guide": "Sa-ya su-ka ber-ma-in ca-tur ber-sa-ma a-bang pa-da ha-ri Ju-ma-at.", "meaning": "I like playing chess with my older brother on Friday." },
+        {
+          "id": "j-demo-1",
+          "subject": "Chinese & BM",
+          "lang": "zh-CN",
+          "isBrothersDemo": true,
+          "svgId": "brothers-chat",
+          "phrase": "哥哥，我整理好客厅了！下午我们一起下棋吧！",
+          "guide": "Gēge, wǒ zhěnglǐ hǎo kètīng le! Xiàwǔ wǒmen yīqǐ xiàqí ba!",
+          "meaning": "Older brother, I finished tidying the living room! Let's play chess together this afternoon!",
+          "dialogue": [
+            "<strong>John (Chinese):</strong> 哥哥，我整理好客厅了！下午我们一起下棋吧！ (Gēge, wǒ zhěnglǐ hǎo kètīng le! Xiàwǔ wǒmen yīqǐ xiàqí ba!)",
+            "<strong>Joseph (Chinese):</strong> 太棒了！只要我们认真做完功课，下午就可以一起玩。 (Tài bàng le! Zhǐyào wǒmen rènzhēn zuò wán gōngkè, xiàwǔ jiù kěyǐ yīqǐ wán.)",
+            "<strong>John (BM):</strong> Abang, saya sudah mengemas rak kasut. Boleh kita main catur petang ini?",
+            "<strong>Joseph (BM):</strong> Boleh, John! Mari kita habiskan ulang kaji dahulu supaya dapat bermain dengan gembira."
+          ]
+        }
+      ],
+      "questions": [
+        { "id": "jm1", "round": 0, "type": "input", "inputMode": "decimal", "prefix": "RM ", "placeholder": "e.g. 15", "subject": "Math", "topic": "Word Problem", "svgId": "money-change", "prompt": "John has RM 40. He buys a Lego mini-pack for RM 18 and a pencil case for RM 7. How much money is left?", "answerText": "15", "acceptedAnswers": ["15", "15.00"], "hint": "Step 1: Add RM 18 + RM 7. Step 2: Subtract from RM 40.", "explain": "RM 18 + RM 7 = RM 25 spent. RM 40 − RM 25 = RM 15 left.", "tutorNote": "Tests 2-step shopping without MCQ guessing. Typing 25 means he stopped after Step 1; typing 22 or 33 means he subtracted only one item.", "tutor": { "svgId": "money-change", "concept": "ALWAYS do 2 steps: (1) ADD the items bought, then (2) MINUS that total from your starting money.", "workedExample": "Start RM 30, buy RM 12 + RM 6 → Total = RM 18 → Change = RM 30 − RM 18 = RM 12.", "microCheck": { "prompt": "If you have RM 40 and buy RM 18 + RM 7, what is the TOTAL spent in Step 1?", "options": ["RM 25", "RM 11"], "answer": 0 }, "retryVariant": { "type": "input", "inputMode": "decimal", "prefix": "RM ", "prompt": "John has RM 50. He buys a storybook for RM 14 and markers for RM 9. How much money is left?", "answerText": "27", "acceptedAnswers": ["27", "27.00"], "explain": "RM 14 + RM 9 = RM 23 spent. RM 50 − RM 23 = RM 27 left." } } },
+        { "id": "jm2", "round": 0, "type": "input", "inputMode": "numeric", "placeholder": "Type a number", "subject": "Math", "topic": "Division", "svgId": "division-baskets", "prompt": "42 stickers are shared equally among 6 friends. How many stickers does each friend get?", "answerText": "7", "acceptedAnswers": ["7"], "hint": "Think: 6 × ? = 42", "explain": "42 ÷ 6 = 7 stickers each.", "tutorNote": "Checks times-table recall without MCQ guessing. Typing 36 means subtraction (42-6); typing 6 or 8 means off-by-one table error.", "tutor": { "svgId": "division-baskets", "concept": "Sharing equally means DIVISION (÷). Flip it into a times table: 6 × WHAT = 42?", "workedExample": "35 ÷ 5 → 5 × 7 = 35, so each friend gets 7.", "microCheck": { "prompt": "Which times-table fact solves 36 ÷ 6?", "options": ["6 × 6 = 36", "6 + 6 = 12"], "answer": 0 }, "retryVariant": { "type": "input", "inputMode": "numeric", "prompt": "56 marbles are shared equally among 7 boys. How many marbles does each boy get?", "answerText": "8", "acceptedAnswers": ["8"], "explain": "56 ÷ 7 = 8 marbles each." } } },
+        { "id": "jm3", "round": 0, "type": "input", "suffix": " PM", "placeholder": "e.g. 4:15", "subject": "Math", "topic": "Time", "svgId": "clock-jump", "prompt": "John starts building Lego at 3:35 PM and builds for 40 minutes. What time does he finish?", "answerText": "4:15", "acceptedAnswers": ["4:15", "4:15 pm", "4:15pm"], "hint": "Jump 25 mins from 3:35 to 4:00, then add the leftover 15 mins!", "explain": "3:35 + 25 mins = 4:00 PM, plus 15 more mins = 4:15 PM.", "tutorNote": "Checks crossing the hour mark. Typing 3:75 shows base-10 addition instead of 60-minute clock rollover.", "tutor": { "svgId": "clock-jump", "concept": "An hour has 60 minutes (never 100!). First jump to the next :00 hour, then add the leftover minutes.", "workedExample": "2:40 + 35 mins → +20 mins to 3:00 → +15 mins left = 3:15.", "microCheck": { "prompt": "From 3:35, how many minutes does it take to reach 4:00?", "options": ["25 minutes", "65 minutes"], "answer": 0 }, "retryVariant": { "type": "input", "suffix": " PM", "prompt": "John starts drawing at 2:45 PM and draws for 30 minutes. What time does he finish?", "answerText": "3:15", "acceptedAnswers": ["3:15", "3:15 pm", "3:15pm"], "explain": "2:45 + 15 mins = 3:00 PM, plus 15 more mins = 3:15 PM." } } },
+        { "id": "jm4", "round": 0, "type": "input", "placeholder": "e.g. 5/8", "subject": "Math", "topic": "Fractions", "svgId": "fraction-bar", "prompt": "A chocolate bar has 8 equal pieces. John eats 3 pieces. Write the fraction of the chocolate bar that is LEFT:", "answerText": "5/8", "acceptedAnswers": ["5/8"], "hint": "Count the GREEN pieces left over the total 8 pieces.", "explain": "8 − 3 = 5 pieces left out of 8, so 5/8.", "tutorNote": "Typing 3/8 reveals he read 'eats 3' without noticing 'LEFT'.", "tutor": { "svgId": "fraction-bar", "concept": "Check whether the question asks for TAKEN or LEFT! Total is 8; subtract the eaten pieces first.", "workedExample": "Pizza has 6 slices, 2 eaten → 6 − 2 = 4 left → 4/6.", "microCheck": { "prompt": "If 3 out of 8 pieces are eaten, how many pieces are LEFT?", "options": ["5 pieces", "3 pieces"], "answer": 0 }, "retryVariant": { "type": "input", "prompt": "A cake has 6 equal slices. John eats 1 slice. Write the fraction of the cake that is LEFT:", "answerText": "5/6", "acceptedAnswers": ["5/6"], "explain": "6 − 1 = 5 slices left out of 6, so 5/6." } } },
+        { "id": "jm5", "round": 0, "type": "input", "inputMode": "decimal", "prefix": "RM ", "placeholder": "e.g. 6", "subject": "Math", "topic": "Multiplication & Change", "svgId": "money-change", "prompt": "One pack of football cards costs RM 6. Dad buys 4 packs and pays with RM 30. How much change does Dad get?", "answerText": "6", "acceptedAnswers": ["6", "6.00"], "hint": "Step 1: 4 × RM 6 = ? Step 2: RM 30 − total.", "explain": "4 × RM 6 = RM 24. RM 30 − RM 24 = RM 6 change.", "tutorNote": "Tests multi-step multiply-then-subtract. Typing 24 means he forgot to subtract from RM 30; typing 20 means he did 30 - (6+4).", "tutor": { "svgId": "money-change", "concept": "When buying multiple packs at the same price, MULTIPLY first (packs × price), then subtract from the money paid.", "workedExample": "3 packs × RM 5 = RM 15 → RM 20 − RM 15 = RM 5 change.", "microCheck": { "prompt": "What is the total cost of 4 packs at RM 6 each?", "options": ["RM 24", "RM 10"], "answer": 0 }, "retryVariant": { "type": "input", "inputMode": "decimal", "prefix": "RM ", "prompt": "One bottle of juice costs RM 7. Dad buys 3 bottles and pays with RM 30. How much change does Dad get?", "answerText": "9", "acceptedAnswers": ["9", "9.00"], "explain": "3 × RM 7 = RM 21. RM 30 − RM 21 = RM 9 change." } } },
+
+        { "id": "jc1", "round": 1, "type": "match", "subject": "Chinese", "topic": "Character Match", "prompt": "Match each Chinese word with its Pinyin and meaning:", "pairs": [{ "id": "c1", "left": "星期五", "right": "xīngqīwǔ (Friday)" }, { "id": "c2", "left": "客厅", "right": "kètīng (living room)" }, { "id": "c3", "left": "下棋", "right": "xiàqí (play chess)" }, { "id": "c4", "left": "一起", "right": "yīqǐ (together)" }], "explain": "星期五 (Friday), 客厅 (living room), 下棋 (play chess), 一起 (together)." },
+        { "id": "jc2", "round": 1, "type": "input", "placeholder": "Type 本 or ben", "subject": "Chinese", "topic": "Measure Words", "prompt": "Fill in the right measure word (Chinese character or Pinyin): 一___故事书 (one storybook)", "answerText": "本 (běn)", "acceptedAnswers": ["本", "ben", "běn"], "hint": "Use the special measure word for books!", "explain": "We use 本 (běn) for books: 一本故事书.", "tutorNote": "Tests single-word measure word recall without MCQ options." },
+        { "id": "jc3", "round": 1, "type": "input", "placeholder": "Type 慢 or man", "subject": "Chinese", "topic": "Antonyms", "prompt": "What is the opposite of '快' (kuài — fast)? Type the Chinese character or Pinyin:", "answerText": "慢 (màn)", "acceptedAnswers": ["慢", "man", "màn"], "hint": "Means 'slow' — starts with m...", "explain": "快 (fast) ↔ 慢 (slow).", "tutorNote": "Verifies active recall of yesterday's antonym pair." },
+        { "id": "jc4", "round": 1, "type": "mcq", "subject": "Chinese", "topic": "Reading", "passage": "星期五早上，约翰先整理鞋架和客厅，然后认真做功课。下午四点，他和哥哥在客厅一起下棋。", "prompt": "约翰下午四点和哥哥一起做什么？", "options": ["一起去超市买菜", "在客厅一起下棋", "在房间睡觉", "在外面踢足球"], "answer": 1, "explain": "短文说下午四点，他和哥哥在客厅一起下棋。", "tutorNote": "Long-sentence reading comprehension (kept as MCQ per Dad's rule)." },
+        { "id": "jc5", "round": 1, "type": "builder", "subject": "Chinese", "topic": "Sentence Order", "prompt": "Build: 'I play chess together with my older brother' (我和哥哥一起下棋。):", "tiles": ["我", "和哥哥", "一起", "下棋。"], "answerText": "我 和哥哥 一起 下棋。", "acceptedAnswers": ["我 和哥哥 一起 下棋。"], "explain": "我 (I) + 和哥哥 (with older brother) + 一起 (together) + 下棋 (play chess).", "tutorNote": "Follows up on Thursday's missed Chinese sentence-order item." },
+
+        { "id": "jb1", "round": 2, "type": "input", "placeholder": "Type 1 BM word", "subject": "Bahasa Melayu", "topic": "Penjodoh Bilangan", "prompt": "Isi tempat kosong (1 perkataan): Ayah membeli dua _____ buku cerita untuk John.", "answerText": "buah", "acceptedAnswers": ["buah"], "hint": "Digunakan untuk buku, kereta, rumah (b _ _ h).", "explain": "'buah' ialah penjodoh bilangan untuk buku (dua buah buku).", "tutorNote": "Targets Thursday's missed Penjodoh Bilangan item via active recall.", "tutor": { "concept": "Use 'buah' for books, cars, and houses. Use 'ekor' for animals, and 'batang' for long objects like pencils.", "workedExample": "Tiga BUAH buku, dua EKOR kucing, seBATANG pensel.", "microCheck": { "prompt": "Which penjodoh bilangan is for 'buku' (books)?", "options": ["buah", "ekor"], "answer": 0 }, "retryVariant": { "type": "input", "prompt": "Isi tempat kosong (1 perkataan): Ibu membeli lima _____ buku latihan.", "answerText": "buah", "acceptedAnswers": ["buah"], "explain": "'buah' digunakan untuk buku latihan." } } },
+        { "id": "jb2", "round": 2, "type": "input", "placeholder": "Type 1 BM word", "subject": "Bahasa Melayu", "topic": "Kata Hubung", "svgId": "kata-hubung", "prompt": "Isi tempat kosong (1 perkataan): John mengemas ruang tamu _____ Joseph menyapu lantai.", "answerText": "manakala", "acceptedAnswers": ["manakala"], "hint": "Look at the purple box in the diagram (2 people doing actions at the same time)!", "explain": "'manakala' menghubungkan dua orang melakukan kerja pada masa yang sama.", "tutorNote": "Tests active recall of 'manakala' with visual bridge cue." },
+        { "id": "jb3", "round": 2, "type": "input", "placeholder": "Type 1 BM word", "subject": "Bahasa Melayu", "topic": "Kata Hubung", "svgId": "kata-hubung", "prompt": "Isi tempat kosong (1 perkataan): John tidak bermain di luar _____ hari hujan lebat.", "answerText": "kerana", "acceptedAnswers": ["kerana"], "hint": "Look at the blue box in the diagram (gives a reason / why)!", "explain": "'kerana' bermaksud 'because' (memberi sebab)." },
+        { "id": "jb4", "round": 2, "type": "mcq", "subject": "Bahasa Melayu", "topic": "Pemahaman Ayat", "prompt": "Pilih ayat yang paling BETUL dan sopan:", "options": ["Saya mengemas rak kasut supaya ruang tamu sentiasa kemas.", "Saya mengemas rak kasut walaupun ruang tamu sentiasa kemas.", "Saya mengemas rak kasut kecuali ruang tamu.", "Saya mengemas rak kasut tetapi bersih."], "answer": 0, "explain": "'supaya' menunjukkan tujuan (so that the living room stays neat).", "tutorNote": "Long-sentence grammar discrimination kept as MCQ." },
+        { "id": "jb5", "round": 2, "type": "builder", "subject": "Bahasa Melayu", "topic": "Bina Ayat", "prompt": "Susun perkataan menjadi ayat yang betul:", "tiles": ["John", "mengemas", "rak kasut", "di", "ruang tamu."], "answerText": "John mengemas rak kasut di ruang tamu.", "explain": "Subjek (John) + Kata Kerja (mengemas) + Objek (rak kasut) + Tempat (di ruang tamu)." },
+
+        { "id": "js1", "round": 3, "type": "input", "placeholder": "attract or repel?", "subject": "Science", "topic": "Magnets", "svgId": "magnet-poles", "prompt": "Two North poles (N + N) of two magnets are placed close together. Do they ATTRACT or REPEL? (Type 1 word)", "answerText": "repel", "acceptedAnswers": ["repel", "repels"], "hint": "Watch the bottom animated magnets (N facing N)!", "explain": "Like poles (N + N or S + S) push away (REPEL).", "tutorNote": "Directly re-tests Thursday's 5-second rushed miss on Magnets.", "tutor": { "svgId": "magnet-poles", "concept": "SAME poles (N+N or S+S) push away → REPEL. DIFFERENT poles (N+S) pull together → ATTRACT.", "workedExample": "South + South = same poles → REPEL.", "microCheck": { "prompt": "When North faces South (N + S), what do the magnets do?", "options": ["Attract (pull together)", "Repel (push away)"], "answer": 0 }, "retryVariant": { "type": "input", "prompt": "The South pole of Magnet A faces the North pole of Magnet B. Do they ATTRACT or REPEL? (Type 1 word)", "answerText": "attract", "acceptedAnswers": ["attract", "attracts"], "explain": "Unlike poles (S + N) pull together (ATTRACT)." } } },
+        { "id": "js2", "round": 3, "type": "input", "placeholder": "transparent or opaque?", "subject": "Science", "topic": "Light", "svgId": "light-beam", "prompt": "A material that lets almost ALL light pass through clearly (like clear glass) is called _____. (Type 1 word)", "answerText": "transparent", "acceptedAnswers": ["transparent"], "hint": "Look at the blue label under the glass in the animation!", "explain": "Clear glass is TRANSPARENT because light passes straight through.", "tutorNote": "Targets Thursday's missed Light question." },
+        { "id": "js3", "round": 3, "type": "input", "placeholder": "Type 1 word", "subject": "Science", "topic": "Animals", "prompt": "Animals that eat ONLY plants (like cows, goats, and rabbits) are called _____. (Type 1 word)", "answerText": "herbivores", "acceptedAnswers": ["herbivores", "herbivore"], "hint": "Starts with 'herb...' (plants/herbs).", "explain": "Herbivores eat only plants." },
+        { "id": "js4", "round": 3, "type": "multi", "subject": "Science", "topic": "Magnets Diagnostic", "svgId": "magnet-poles", "prompt": "Select ALL statements that are TRUE about magnets:", "options": ["North pole and South pole ATTRACT each other.", "Two South poles REPEL (push away) each other.", "Magnets attract iron paper clips.", "Magnets attract plastic spoons."], "answers": [0, 1, 2], "explain": "Magnets attract magnetic metals like iron/steel, unlike poles attract, and like poles repel — plastic is NOT magnetic!", "tutorNote": "Blended diagnostic Select-1-or-More: picking plastic spoons reveals the 'all shiny/solid objects stick' misconception; skipping S+S reveals only memorizing N+N." },
+        { "id": "js5", "round": 3, "type": "input", "placeholder": "solid, liquid, or gas?", "subject": "Science", "topic": "States of Matter", "prompt": "When liquid water is put in a freezer, it freezes into a _____. (solid / liquid / gas)", "answerText": "solid", "acceptedAnswers": ["solid"], "hint": "Ice is hard and keeps its shape!", "explain": "Freezing turns liquid water into solid ice." }
+      ]
+    },
+    "joseph": {
+      "code": "JSP",
+      "playerName": "Joseph",
+      "displayName": "Joseph (Form 1 Adaptive v3)",
+      "levelBadge": "S6 to Form 1",
+      "desc": "20 Core Qs (Fill-in-the-Blank Math + Visuals) + 5 Life Quests + 5 Speaking Labs",
+      "rounds": [
+        { "id": "mth", "title": "1. Math (5)" },
+        { "id": "bm", "title": "2. BM (5)" },
+        { "id": "chn", "title": "3. Chinese (5)" },
+        { "id": "sci", "title": "4. Science (5)" }
+      ],
+      "lifeQuest": [
+        {
+          "id": "jplq1",
+          "theme": "Honesty & Integrity",
+          "title": "Owning a Mistake Without Excuses",
+          "scenario": "You realize you rushed a Chinese question in 5 seconds and got it wrong, even though you knew you should have read the sentence twice.",
+          "options": [
+            "Admit I rushed, slow down on the next try, and learn the exact rule.",
+            "Blame the question for being unfair and skip reading the explanation.",
+            "Pretend I didn't notice and rush even faster."
+          ],
+          "takeaway": "Strong Form 1 leaders own their mistakes quickly — that's how you turn a weak spot into a strength!"
+        },
+        {
+          "id": "jplq2",
+          "theme": "Money Management",
+          "title": "Budgeting RM 80 Holiday Savings",
+          "scenario": "You have RM 80 saved. You want a RM 65 badminton racket next week, and your friend invites you to spend RM 35 on a limited-time game bundle today.",
+          "options": [
+            "Skip the RM 35 bundle so I can buy my real badminton racket and still keep RM 15 saved.",
+            "Buy the RM 35 game bundle now and hope someone gives me extra money next week.",
+            "Spend all RM 80 on digital items today."
+          ],
+          "takeaway": "Real-world goals (like sports gear or books) stay with you far longer than digital impulse buys."
+        },
+        {
+          "id": "jplq3",
+          "theme": "Personal Responsibility",
+          "title": "Leading by Example During Chores",
+          "scenario": "It is Friday 9:45 AM chore time (sweep & vacuum floor). John is watching how seriously you take your chore while Mum and Dad are at work.",
+          "options": [
+            "Sweep and vacuum thoroughly on time — my habits set the standard for John.",
+            "Do a 30-second half-job and tell John not to tell Mum.",
+            "Leave the vacuum out and wait until evening."
+          ],
+          "takeaway": "As the older brother, your actions teach John more than words ever will."
+        },
+        {
+          "id": "jplq4",
+          "theme": "Smart Tech & AI Habits",
+          "title": "AI as a Coach, Not a Crutch",
+          "scenario": "Next year in Form 1, you get stuck on a tough algebra or science homework problem and have access to an AI tool.",
+          "options": [
+            "Ask AI to explain the first step with a hint, then solve the rest myself.",
+            "Copy and paste the final answer without understanding how it works.",
+            "Never check my own working because AI is always right."
+          ],
+          "takeaway": "Great students use AI like a personal coach — if you can't solve it without the screen, you haven't learned it yet."
+        },
+        {
+          "id": "jplq5",
+          "theme": "Teamwork & Leadership",
+          "title": "Teaching John Without Losing Patience",
+          "scenario": "John gets stuck on his Chinese or BM speaking line while practising your brothers conversation demo for Mum and Dad.",
+          "options": [
+            "Slow down, break the sentence into two short parts, and encourage him until he nails it.",
+            "Laugh at him and say he's too slow.",
+            "Take over all his lines so I look better."
+          ],
+          "takeaway": "Real leadership makes the person beside you stronger and more confident!"
+        }
+      ],
+      "speakingLab": [
+        { "id": "js-cn-1", "subject": "Chinese", "lang": "zh-CN", "phrase": "只要我合理安排时间，学习和休息就能平衡。", "guide": "Zhǐyào wǒ hélǐ ānpái shíjiān, xuéxí hé xiūxi jiù néng pínghéng.", "meaning": "As long as I plan my time wisely, study and rest can stay balanced." },
+        { "id": "js-cn-2", "subject": "Chinese", "lang": "zh-CN", "phrase": "遇到难题时，我会先画图再一步一步计算。", "guide": "Yùdào nántí shí, wǒ huì xiān huàtú zài yībù yībù jìsuàn.", "meaning": "When facing a hard problem, I draw a diagram first and calculate step by step." },
+        { "id": "js-bm-1", "subject": "Bahasa Melayu", "lang": "ms-MY", "phrase": "Saya menyapu lantai ruang tamu supaya rumah sentiasa bersih.", "guide": "Sa-ya me-nya-pu lan-tai ru-ang ta-mu su-pa-ya ru-mah sen-ti-a-sa ber-sih.", "meaning": "I sweep the living room floor so that the house is always clean." },
+        { "id": "js-bm-2", "subject": "Bahasa Melayu", "lang": "ms-MY", "phrase": "Sebagai abang, saya ingin menunjukkan teladan yang baik kepada John.", "guide": "Se-ba-gai a-bang, sa-ya i-ngin me-nun-juk-kan te-la-dan yang ba-ik ke-pa-da John.", "meaning": "As the older brother, I want to set a good example for John." },
+        {
+          "id": "js-demo-1",
+          "subject": "Chinese & BM",
+          "lang": "zh-CN",
+          "isBrothersDemo": true,
+          "svgId": "brothers-chat",
+          "phrase": "太棒了！只要我们认真做完功课，下午就可以一起下棋。",
+          "guide": "Tài bàng le! Zhǐyào wǒmen rènzhēn zuò wán gōngkè, xiàwǔ jiù kěyǐ yīqǐ xiàqí.",
+          "meaning": "Awesome! As long as we finish our homework seriously, we can play chess together this afternoon.",
+          "dialogue": [
+            "<strong>John (Chinese):</strong> 哥哥，我整理好客厅了！下午我们一起下棋吧！ (Gēge, wǒ zhěnglǐ hǎo kètīng le! Xiàwǔ wǒmen yīqǐ xiàqí ba!)",
+            "<strong>Joseph (Chinese):</strong> 太棒了！只要我们认真做完功课，下午就可以一起玩。 (Tài bàng le! Zhǐyào wǒmen rènzhēn zuò wán gōngkè, xiàwǔ jiù kěyǐ yīqǐ wán.)",
+            "<strong>John (BM):</strong> Abang, saya sudah mengemas rak kasut. Boleh kita main catur petang ini?",
+            "<strong>Joseph (BM):</strong> Boleh, John! Mari kita habiskan ulang kaji dahulu supaya dapat bermain dengan gembira."
+          ]
+        }
+      ],
+      "questions": [
+        { "id": "jpm1", "round": 0, "type": "input", "inputMode": "decimal", "suffix": " m", "placeholder": "e.g. 5 or -5", "subject": "Math", "topic": "Integers", "svgId": "number-line", "prompt": "A submarine is at −9 m below sea level. It rises by 14 m. What is its new position relative to sea level?", "answerText": "5", "acceptedAnswers": ["5", "+5"], "hint": "Start at −9 on the number line and jump +14 steps to the RIGHT.", "explain": "−9 + 14 = +5 m above sea level.", "tutorNote": "Tests signed integer addition without MCQ. Typing 23 means he ignored the minus sign; typing -5 means he flipped the sign.", "tutor": { "svgId": "number-line", "concept": "Adding a positive number moves RIGHT on the number line. From −9, moving +9 reaches 0, and +5 more reaches +5.", "workedExample": "−7 + 12 = +5 (7 steps to 0, then 5 steps past 0).", "microCheck": { "prompt": "What is −6 + 10?", "options": ["4", "−16"], "answer": 0 }, "retryVariant": { "type": "input", "inputMode": "decimal", "suffix": " °C", "prompt": "A freezer is at −8 °C. Its temperature rises by 13 °C. What is the new temperature?", "answerText": "5", "acceptedAnswers": ["5", "+5"], "explain": "−8 + 13 = +5 °C." } } },
+        { "id": "jpm2", "round": 0, "type": "input", "inputMode": "decimal", "placeholder": "Type the number", "subject": "Math", "topic": "Order of Operations", "svgId": "number-line", "prompt": "Evaluate: 15 − 3 × (−4)", "answerText": "27", "acceptedAnswers": ["27", "+27"], "hint": "Multiply 3 × (−4) FIRST! Then remember: minus a negative (− −) becomes PLUS (+).", "explain": "3 × (−4) = −12. Then 15 − (−12) = 15 + 12 = 27.", "tutorNote": "Direct fill-in-the-blank follow-up on Thursday's missed BODMAS negative item. Typing -48 means left-to-right (15-3)*(-4); typing 3 means 15-12.", "tutor": { "svgId": "number-line", "concept": "Follow BODMAS: Multiply BEFORE subtracting, and remember subtracting a negative (− −) turns into PLUS (+).", "workedExample": "12 − 2 × (−5) = 12 − (−10) = 12 + 10 = 22.", "microCheck": { "prompt": "What is 15 − (−12)?", "options": ["27", "3"], "answer": 0 }, "retryVariant": { "type": "input", "inputMode": "decimal", "prompt": "Evaluate: 14 − 2 × (−6)", "answerText": "26", "acceptedAnswers": ["26", "+26"], "explain": "2 × (−6) = −12. Then 14 − (−12) = 14 + 12 = 26." } } },
+        { "id": "jpm3", "round": 0, "type": "input", "inputMode": "decimal", "prefix": "RM ", "placeholder": "e.g. 120", "subject": "Math", "topic": "Percentages", "svgId": "money-change", "prompt": "A pair of sports shoes originally costs RM 160. During a 25% discount sale, how much do you pay?", "answerText": "120", "acceptedAnswers": ["120", "120.00"], "hint": "Find 25% (one quarter) of RM 160, then subtract that discount from RM 160.", "explain": "25% of RM 160 = RM 40 discount. RM 160 − RM 40 = RM 120.", "tutorNote": "Typing 40 means he calculated the discount only and forgot to subtract from RM 160." },
+        { "id": "jpm4", "round": 0, "type": "input", "inputMode": "numeric", "placeholder": "Type the number", "subject": "Math", "topic": "Ratios", "prompt": "The ratio of chess players to badminton players in a school club is 2 : 5. If there are 12 chess players, how many badminton players are there?", "answerText": "30", "acceptedAnswers": ["30"], "hint": "2 parts = 12 → find 1 part first, then multiply by 5!", "explain": "2 parts = 12 → 1 part = 6 → 5 parts = 30 badminton players.", "tutorNote": "Tests unitary ratio method without MCQ." },
+        { "id": "jpm5", "round": 0, "type": "input", "inputMode": "decimal", "prefix": "x = ", "placeholder": "Type the value of x", "subject": "Math", "topic": "Linear Equations", "svgId": "balance-scale", "prompt": "Solve for x: 4x − 5 = 19", "answerText": "6", "acceptedAnswers": ["6"], "hint": "Add 5 to both sides first, then divide by 4!", "explain": "4x = 19 + 5 = 24, so x = 24 ÷ 4 = 6.", "tutorNote": "Typing 3.5 means he subtracted 5 instead of adding 5 to 19." },
+
+        { "id": "sbm1", "round": 1, "type": "input", "placeholder": "Type 1 BM word", "subject": "Bahasa Melayu", "topic": "Kata Hubung", "svgId": "kata-hubung", "prompt": "Isi tempat kosong (1 perkataan): Joseph belajar dengan tekun _____ mendapat keputusan yang cemerlang.", "answerText": "supaya", "acceptedAnswers": ["supaya", "agar"], "hint": "Look at the green box (Goal / So that)!", "explain": "'supaya' (atau 'agar') menghubungkan usaha dengan tujuan/matlamat.", "tutorNote": "Tests active recall of purpose connector 'supaya'." },
+        { "id": "sbm2", "round": 1, "type": "input", "placeholder": "Type 1 BM word", "subject": "Bahasa Melayu", "topic": "Imbuhan Pasif", "prompt": "Isi tempat kosong (1 perkataan — bentuk pasif bagi 'sapu'): Lantai ruang tamu itu _____ oleh Joseph setiap pagi Jumaat.", "answerText": "disapu", "acceptedAnswers": ["disapu"], "hint": "'oleh Joseph' = ayat pasif (di + sapu).", "explain": "'oleh Joseph' menandakan ayat pasif → 'disapu'." },
+        { "id": "sbm3", "round": 1, "type": "mcq", "subject": "Bahasa Melayu", "topic": "Peribahasa", "prompt": "Apakah maksud peribahasa 'bagai aur dengan tebing'?", "options": ["Suka bersaing secara tidak sihat", "Saling membantu dan bekerjasama antara satu sama lain", "Cepat lupa akan nasihat orang tua", "Membazir masa pada waktu lapang"], "answer": 1, "explain": "'Bagai aur dengan tebing' bermaksud saling membantu dan bekerjasama (seperti adik-beradik!).", "tutorNote": "Long-sentence proverb interpretation kept as MCQ." },
+        { "id": "sbm4", "round": 1, "type": "mcq", "subject": "Bahasa Melayu", "topic": "Pemahaman", "passage": "Sebelum menghantar kertas jawapan, pelajar yang cemerlang sentiasa menyemak langkah pengiraan mereka satu demi satu supaya kesilapan cuai dapat dikesan lebih awal.", "prompt": "Mengapakah pelajar cemerlang menyemak langkah pengiraan sebelum menghantar jawapan?", "options": ["Supaya dapat mengesan kesilapan cuai lebih awal", "Kerana mereka tidak tahu jawapan langsung", "Supaya dapat keluar dari dewan paling awal", "Kerana mereka mahu meniru rakan"], "answer": 0, "explain": "Petikan menyatakan semakan membantu mengesan kesilapan cuai lebih awal." },
+        { "id": "sbm5", "round": 1, "type": "builder", "subject": "Bahasa Melayu", "topic": "Bina Ayat", "prompt": "Susun perkataan menjadi ayat yang gramatis:", "tiles": ["Joseph", "menyapu", "lantai", "ruang tamu", "dengan", "bersih."], "answerText": "Joseph menyapu lantai ruang tamu dengan bersih.", "explain": "Subjek (Joseph) + Kata Kerja (menyapu) + Objek (lantai ruang tamu) + Keterangan (dengan bersih)." },
+
+        { "id": "scn1", "round": 2, "type": "match", "subject": "Chinese", "topic": "Sentence Connectors", "prompt": "Match each Form 1 Chinese connector with its exact meaning:", "pairs": [{ "id": "fc1", "left": "只要……就……", "right": "As long as ..., then ..." }, { "id": "fc2", "left": "虽然……但是……", "right": "Although ..., still ..." }, { "id": "fc3", "left": "不管……都……", "right": "No matter ..., still ..." }, { "id": "fc4", "left": "只有……才……", "right": "Only if ..., then ..." }], "explain": "Mastering these 4 connector pairs makes Form 1 Chinese reading & writing much easier!" },
+        { "id": "scn2", "round": 2, "type": "input", "placeholder": "Type 就 or jiu", "subject": "Chinese", "topic": "Connector Fill-In", "svgId": "chinese-bridge", "prompt": "Complete the connector pair (type 1 Chinese character or Pinyin): 只要每天坚持练习，成绩___一定会提高。", "answerText": "就 (jiù)", "acceptedAnswers": ["就", "jiu", "jiù"], "hint": "Look at the green side of the Chinese bridge diagram!", "explain": "只要……就…… (As long as you keep practising daily, your results will definitely improve).", "tutorNote": "Directly targets Thursday's repeated miss on 只要……就…….", "tutor": { "svgId": "chinese-bridge", "concept": "'只要' (as long as) ALWAYS pairs with '就' (then surely). Do NOT mix it with '但是' (which pairs with '虽然').", "workedExample": "只要认真读题，就不会犯粗心的错。", "microCheck": { "prompt": "Which word ALWAYS pairs with '只要'?", "options": ["就 (jiù)", "但是 (dànshì)"], "answer": 0 }, "retryVariant": { "type": "input", "placeholder": "Type 就 or jiu", "prompt": "Complete the pair: 只要我们团结合作，任务___能顺利完成。", "answerText": "就 (jiù)", "acceptedAnswers": ["就", "jiu", "jiù"], "explain": "只要……就…… (As long as we work together, the task can be completed smoothly)." } } },
+        { "id": "scn3", "round": 2, "type": "input", "placeholder": "Type 安排 or anpai", "subject": "Chinese", "topic": "Vocabulary", "prompt": "Fill in the Chinese word (or Pinyin) meaning 'plan / arrange': 放假时，我们要合理___时间。", "answerText": "安排 (ānpái)", "acceptedAnswers": ["安排", "anpai", "ānpái"], "hint": "Used in '安排时间' (arrange time) — starts with 'an...'", "explain": "安排时间 (ānpái shíjiān) means to plan/arrange time.", "tutorNote": "Targets Thursday's missed vocabulary item." },
+        { "id": "scn4", "round": 2, "type": "multi", "subject": "Chinese", "topic": "Connector Diagnostic", "svgId": "chinese-bridge", "prompt": "Select ALL sentences that use '只要……就……' (As long as ..., then ...) CORRECTLY:", "options": ["只要每天复习二十分钟，华语就会进步。", "只要我们合理安排时间，就能完成功课和玩游戏。", "只要今天下大雨，但是我们还是去公园。", "虽然他很累，就完成了所有功课。"], "answers": [0, 1], "explain": "Only the first two use the matching pair 只要……就…… for condition → result! The other two mix 只要/虽然 with the wrong partner.", "tutorNote": "Blended diagnostic Select-1-or-More: picking option 3 or 4 reveals confusion between condition (只要……就……) and contrast (虽然……但是……)." },
+        { "id": "scn5", "round": 2, "type": "builder", "subject": "Chinese", "topic": "Guided Writing", "prompt": "Build: 'As long as we revise carefully, our results will improve' (只要认真复习，成绩就会进步。):", "tiles": ["只要", "认真复习，", "成绩", "就会", "进步。"], "answerText": "只要 认真复习， 成绩 就会 进步。", "explain": "只要 (As long as) + 认真复习 (revise carefully) + 成绩 (results) + 就会 (will surely) + 进步 (improve)." },
+
+        { "id": "ssc1", "round": 3, "type": "input", "inputMode": "decimal", "suffix": " g/cm³", "placeholder": "e.g. 0.8", "subject": "Science", "topic": "Density", "svgId": "density-tank", "prompt": "A wooden block has a mass of 36 g and a volume of 45 cm³. Calculate its density (Mass ÷ Volume):", "answerText": "0.8", "acceptedAnswers": ["0.8", "0.80", ".8"], "hint": "Density = 36 ÷ 45 (simplify 36/45 by dividing both by 9 → 4/5 = ?).", "explain": "Density = 36 g ÷ 45 cm³ = 0.8 g/cm³.", "tutorNote": "Re-tests Thursday's missed Density question as fill-in-the-blank. Typing 1.25 means Volume ÷ Mass inversion; typing 81 means adding.", "tutor": { "svgId": "density-tank", "concept": "Density = Mass ÷ Volume (NEVER Volume ÷ Mass!). Tip: simplify the fraction first: 36/45 = 4/5 = 0.8.", "workedExample": "Mass 20 g, Volume 25 cm³ → 20 ÷ 25 = 4/5 = 0.8 g/cm³.", "microCheck": { "prompt": "What is the correct formula for Density?", "options": ["Mass ÷ Volume", "Volume ÷ Mass"], "answer": 0 }, "retryVariant": { "type": "input", "inputMode": "decimal", "suffix": " g/cm³", "prompt": "A plastic block has a mass of 18 g and a volume of 20 cm³. Calculate its density:", "answerText": "0.9", "acceptedAnswers": ["0.9", "0.90", ".9"], "explain": "Density = 18 ÷ 20 = 9/10 = 0.9 g/cm³." } } },
+        { "id": "ssc2", "round": 3, "type": "input", "placeholder": "float or sink?", "subject": "Science", "topic": "Density & Buoyancy", "svgId": "density-tank", "prompt": "The wooden block's density is 0.8 g/cm³ and water is 1.0 g/cm³. Will the block FLOAT or SINK in water? (Type 1 word)", "answerText": "float", "acceptedAnswers": ["float", "floats"], "hint": "Compare 0.8 with 1.0 — less dense than water goes UP!", "explain": "0.8 g/cm³ < 1.0 g/cm³, so it is less dense than water and FLOATS." },
+        { "id": "ssc3", "round": 3, "type": "multi", "subject": "Science", "topic": "Plant vs Animal Cell", "svgId": "plant-cell", "prompt": "Select ALL structures found ONLY in a plant cell (and NOT in an animal cell):", "options": ["Rigid cell wall", "Green chloroplasts", "Nucleus", "Cytoplasm"], "answers": [0, 1], "explain": "ONLY plant cells have a rigid cell wall and green chloroplasts. Both plant and animal cells have a nucleus and cytoplasm!", "tutorNote": "Blended diagnostic Select-1-or-More verifying Thursday's Plant Cell rescue." },
+        { "id": "ssc4", "round": 3, "type": "input", "placeholder": "manipulated / responding / constant", "subject": "Science", "topic": "Scientific Variables", "svgId": "variables", "prompt": "In an experiment testing how water temperature affects how fast sugar dissolves, the time taken for sugar to dissolve is the _____ variable. (Type 1 word)", "answerText": "responding", "acceptedAnswers": ["responding"], "hint": "Look at the green box: what YOU measure at the end!", "explain": "Time taken to dissolve is the result you measure → RESPONDING variable." },
+        { "id": "ssc5", "round": 3, "type": "input", "placeholder": "Type 1 word", "subject": "Science", "topic": "Cell Organelles", "prompt": "Which organelle produces energy through cellular respiration and is called the 'powerhouse' of the cell? (Type 1 word)", "answerText": "mitochondria", "acceptedAnswers": ["mitochondria", "mitochondrion"], "hint": "Starts with 'mito...'", "explain": "Mitochondria produce energy for the cell." }
+      ]
+    }
+  }
+}
