@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Poi Study Quest v2 — Family Tutor</title>
+  <title>Poi Study Quest v3 — Adaptive Family Tutor</title>
   <style>
     :root {
       --bg: #f0f4f8; --card: #ffffff; --primary: #1e3a5f; --primary-soft: #e2e8f0;
@@ -59,18 +59,26 @@
     .game-card { background: var(--card); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 20px 18px; }
     .q-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 13px; font-weight: 700; color: var(--muted); gap: 8px; flex-wrap: wrap; }
     .subject-tag { background: var(--bg); border: 1px solid var(--border); padding: 4px 10px; border-radius: 999px; color: var(--primary); }
+    .format-pill { background: #e0f2fe; color: #0369a1; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; }
     .variant-pill { background: var(--tutor-soft); color: var(--tutor); padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; }
     .read-guard { background: var(--amber-soft); color: #92400e; border: 1px solid #f59e0b; border-radius: 10px; padding: 8px 12px; font-size: 13px; font-weight: 700; margin-bottom: 12px; text-align: center; }
     .q-passage { background: #f8fafc; border-left: 4px solid var(--primary); padding: 12px 14px; border-radius: 8px; font-size: 15px; line-height: 1.55; margin-bottom: 14px; }
     .q-prompt { font-size: 19px; font-weight: 700; line-height: 1.4; margin: 0 0 16px; }
-    .svg-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 10px; margin: 12px 0; text-align: center; }
-    .svg-box svg { max-width: 100%; height: auto; }
+    .svg-box { background: linear-gradient(180deg, #f8fafc 0%, #eff6ff 100%); border: 1.5px solid #bfdbfe; border-radius: 14px; padding: 12px; margin: 12px 0 16px; text-align: center; overflow: hidden; }
+    .svg-box svg, .svg-box img { max-width: 100%; height: auto; display: inline-block; }
     .options-list { display: flex; flex-direction: column; gap: 10px; }
     .opt-btn { width: 100%; min-height: 54px; padding: 14px 16px; background: #f8fafc; border: 2px solid var(--border); border-radius: 14px; font-size: 16px; font-weight: 600; color: var(--text); text-align: left; cursor: pointer; display: flex; align-items: center; gap: 12px; }
     .opt-letter { width: 30px; height: 30px; border-radius: 50%; background: var(--card); border: 1.5px solid var(--border); display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; flex-shrink: 0; }
+    .opt-check { width: 28px; height: 28px; border-radius: 8px; background: var(--card); border: 2px solid var(--border); display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; flex-shrink: 0; }
+    .opt-btn.selected { background: #dbeafe; border-color: var(--john); color: #1e3a8a; }
+    .opt-btn.selected .opt-check { background: var(--john); border-color: var(--john); color: #fff; }
     .opt-btn.correct { background: var(--success-soft); border-color: var(--success); color: #14532d; }
     .opt-btn.wrong { background: var(--danger-soft); border-color: var(--danger); color: #7f1d1d; }
-    .opt-btn:disabled { cursor: default; opacity: 0.8; }
+    .opt-btn:disabled { cursor: default; opacity: 0.85; }
+    .blank-wrap { display: flex; align-items: center; gap: 10px; background: #f8fafc; border: 2.5px solid var(--primary); border-radius: 14px; padding: 10px 14px; margin-bottom: 10px; }
+    .blank-affix { font-size: 18px; font-weight: 800; color: var(--primary); white-space: nowrap; }
+    .blank-input { flex: 1; min-width: 120px; border: none; background: transparent; font-size: 20px; font-weight: 700; color: var(--text); outline: none; font-family: inherit; }
+    .blank-hint { font-size: 13px; color: var(--muted); margin: 0 0 8px; font-weight: 600; }
     .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .match-col { display: flex; flex-direction: column; gap: 10px; }
     .match-tile { min-height: 54px; padding: 12px; background: #f8fafc; border: 2px solid var(--border); border-radius: 12px; font-size: 16px; font-weight: 700; text-align: center; cursor: pointer; }
@@ -108,20 +116,35 @@
     .verify-box { background: #f8fafc; border: 1.5px dashed var(--border); border-radius: 12px; padding: 12px 14px; margin: 12px 0; font-size: 13px; }
     .verify-code { font-family: ui-monospace, Menlo, monospace; font-size: 16px; font-weight: 800; color: var(--primary); }
     .rush-warn { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; border-radius: 10px; padding: 8px 12px; font-size: 13px; font-weight: 700; margin-top: 8px; }
-    .reflect-input { width: 100%; min-height: 76px; padding: 12px; border: 2px solid var(--border); border-radius: 12px; font-size: 15px; font-family: inherit; margin-top: 10px; }
-    .speak-card { background: #f8fafc; border: 1.5px solid var(--border); border-radius: 14px; padding: 16px; margin-bottom: 14px; }
-    .speak-phrase { font-size: 22px; font-weight: 800; color: var(--primary); margin: 4px 0; }
+    .reflect-input { width: 100%; min-height: 70px; padding: 12px; border: 2px solid var(--border); border-radius: 12px; font-size: 15px; font-family: inherit; margin-top: 10px; }
+    .life-card, .speak-card { background: #f8fafc; border: 1.5px solid var(--border); border-radius: 14px; padding: 16px; margin-bottom: 14px; }
+    .life-card.done, .speak-card.done { border-color: #86efac; background: #f0fdf4; }
+    .speak-card.demo-card { border: 2px solid var(--tutor); background: #faf5ff; }
+    .speak-phrase { font-size: 21px; font-weight: 800; color: var(--primary); margin: 4px 0; line-height: 1.35; }
     .speak-sub { font-size: 14px; color: var(--muted); margin-bottom: 10px; }
+    .dialogue-box { background: #fff; border: 1.5px solid #d8b4fe; border-radius: 12px; padding: 12px; margin: 10px 0; font-size: 15px; line-height: 1.6; }
+    .dialogue-line { margin: 4px 0; }
     .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 14px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 60; }
     .toast.show { opacity: 1; }
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
-    .modal-backdrop.open { display: flex; }
-    .modal-box { background: var(--card); border-radius: var(--radius); padding: 22px; max-width: 380px; width: 100%; text-align: center; }
-    .modal-actions { display: flex; gap: 10px; margin-top: 16px; }
-    .modal-actions button { flex: 1; min-height: 46px; border-radius: 12px; font-weight: 700; font-size: 15px; cursor: pointer; border: 1.5px solid var(--border); background: var(--bg); }
-    .modal-actions .confirm-btn { background: var(--danger); color: #fff; border-color: var(--danger); }
     #confettiCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 40; }
     .hidden { display: none !important; }
+    /* Cartoon SVG Animations */
+    @keyframes floatBob { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-4px); } }
+    @keyframes pulseGlow { 0%, 100% { opacity: 0.72; } 50% { opacity: 1; } }
+    @keyframes pullRight { 0%, 100% { transform: translateX(0px); } 50% { transform: translateX(6px); } }
+    @keyframes pullLeft { 0%, 100% { transform: translateX(0px); } 50% { transform: translateX(-6px); } }
+    @keyframes pushLeft { 0%, 100% { transform: translateX(0px); } 50% { transform: translateX(-6px); } }
+    @keyframes pushRight { 0%, 100% { transform: translateX(0px); } 50% { transform: translateX(6px); } }
+    @keyframes hopJump { 0%, 100% { transform: translate(0px, 0px); } 50% { transform: translate(26px, -12px); } }
+    @keyframes swayScale { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+    .anim-bob { animation: floatBob 2.2s ease-in-out infinite; }
+    .anim-pulse { animation: pulseGlow 1.8s ease-in-out infinite; }
+    .anim-pull-r { animation: pullRight 1.6s ease-in-out infinite; }
+    .anim-pull-l { animation: pullLeft 1.6s ease-in-out infinite; }
+    .anim-push-l { animation: pushLeft 1.6s ease-in-out infinite; }
+    .anim-push-r { animation: pushRight 1.6s ease-in-out infinite; }
+    .anim-hop { animation: hopJump 2.1s ease-in-out infinite; }
+    .anim-sway { transform-origin: 180px 44px; animation: swayScale 2.6s ease-in-out infinite; }
   </style>
 </head>
 <body>
@@ -131,7 +154,7 @@
   <div class="app-shell">
     <div class="top-bar">
       <div class="brand">
-        <span class="brand-badge">Poi Study Quest v2</span>
+        <span class="brand-badge">Poi Study Quest v3</span>
         <span id="dateTag" class="date-tag">Loading...</span>
         <span id="syncTag" class="sync-tag">Ready</span>
       </div>
@@ -154,7 +177,7 @@
     <section id="homeView" class="hidden">
       <div class="game-card">
         <h1 style="margin:0 0 6px; font-size:24px; font-weight:800;">Who is playing today?</h1>
-        <div id="gateBanner" class="gate-banner">Passing Gate: Score at least 80% to unlock your 11:15 AM gaming block!</div>
+        <div id="gateBanner" class="gate-banner">Passing Gate: Score 80%+ on Core Quest AND finish all 5 Life Quests &amp; 5 Speaking Labs to unlock gaming!</div>
         <div id="playerGrid" class="player-grid"></div>
       </div>
     </section>
@@ -167,7 +190,6 @@
             <span id="hudTimer" class="stat-chip timer">00:00</span>
             <span id="hudXp" class="stat-chip xp">0 XP</span>
             <span id="hudStreak" class="stat-chip streak">Streak: 0</span>
-            <button id="resetBtn" class="icon-btn" type="button" style="min-height:34px; padding:4px 10px; font-size:12px;">Reset</button>
           </div>
         </div>
         <div class="progress-track"><div id="progressFill" class="progress-fill" style="width:0%"></div></div>
@@ -201,30 +223,26 @@
       </div>
     </section>
   </div>
-
-  <div id="resetModal" class="modal-backdrop">
-    <div class="modal-box">
-      <h3 style="margin:0 0 8px; font-size:19px;">Reset today's progress?</h3>
-      <p style="margin:0; color:var(--muted); font-size:14px;">This clears your current answers (Dad's tracker logs a Reset marker).</p>
-      <div class="modal-actions">
-        <button id="cancelResetBtn" type="button">Cancel</button>
-        <button id="confirmResetBtn" class="confirm-btn" type="button">Reset</button>
-      </div>
-    </div>
-  </div>
-
   <script>
     (async function () {
       const SVG_LIB = {
-        "money-change": `<svg viewBox="0 0 360 90" width="360" height="90"><rect x="8" y="14" width="100" height="58" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="58" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a5f">STEP 1: ADD</text><text x="58" y="56" text-anchor="middle" font-size="11" fill="#1e40af">Item 1 + Item 2</text><text x="122" y="48" text-anchor="middle" font-size="18" font-weight="800" fill="#1e3a5f">→</text><rect x="136" y="14" width="110" height="58" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="191" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">STEP 2: MINUS</text><text x="191" y="56" text-anchor="middle" font-size="11" fill="#92400e">Money − Total</text><text x="260" y="48" text-anchor="middle" font-size="18" font-weight="800" fill="#1e3a5f">→</text><rect x="274" y="14" width="78" height="58" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="313" y="47" text-anchor="middle" font-size="12" font-weight="800" fill="#166534">CHANGE</text></svg>`,
-        "magnet-poles": `<svg viewBox="0 0 360 92" width="360" height="92"><rect x="14" y="12" width="60" height="28" fill="#ef4444"/><rect x="74" y="12" width="60" height="28" fill="#3b82f6"/><text x="44" y="31" text-anchor="middle" fill="#fff" font-weight="800">N</text><text x="104" y="31" text-anchor="middle" fill="#fff" font-weight="800">S</text><text x="155" y="31" text-anchor="middle" font-size="13" font-weight="800" fill="#16a34a">→←</text><rect x="176" y="12" width="60" height="28" fill="#ef4444"/><rect x="236" y="12" width="60" height="28" fill="#3b82f6"/><text x="206" y="31" text-anchor="middle" fill="#fff" font-weight="800">N</text><text x="266" y="31" text-anchor="middle" fill="#fff" font-weight="800">S</text><text x="328" y="30" text-anchor="middle" font-size="11" font-weight="800" fill="#16a34a">ATTRACT</text><rect x="14" y="54" width="60" height="28" fill="#3b82f6"/><rect x="74" y="54" width="60" height="28" fill="#ef4444"/><text x="44" y="73" text-anchor="middle" fill="#fff" font-weight="800">S</text><text x="104" y="73" text-anchor="middle" fill="#fff" font-weight="800">N</text><text x="155" y="73" text-anchor="middle" font-size="13" font-weight="800" fill="#dc2626">←→</text><rect x="176" y="54" width="60" height="28" fill="#ef4444"/><rect x="236" y="54" width="60" height="28" fill="#3b82f6"/><text x="206" y="73" text-anchor="middle" fill="#fff" font-weight="800">N</text><text x="266" y="73" text-anchor="middle" fill="#fff" font-weight="800">S</text><text x="328" y="72" text-anchor="middle" font-size="11" font-weight="800" fill="#dc2626">REPEL</text></svg>`,
-        "plant-cell": `<svg viewBox="0 0 360 110" width="360" height="110"><rect x="20" y="12" width="140" height="86" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="5"/><rect x="30" y="22" width="120" height="66" rx="6" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/><circle cx="62" cy="54" r="14" fill="#a855f7"/><ellipse cx="112" cy="40" rx="14" ry="8" fill="#16a34a"/><ellipse cx="114" cy="70" rx="16" ry="10" fill="#bae6fd"/><text x="90" y="107" text-anchor="middle" font-size="11" font-weight="800" fill="#166534">PLANT: Cell Wall + Chloroplast</text><ellipse cx="268" cy="55" rx="64" ry="38" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/><circle cx="255" cy="54" r="14" fill="#a855f7"/><text x="268" y="107" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e">ANIMAL: No Wall, No Chloroplast</text></svg>`,
-        "variables": `<svg viewBox="0 0 360 88" width="360" height="88"><rect x="6" y="14" width="108" height="60" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="60" y="36" text-anchor="middle" font-size="11" font-weight="800" fill="#1e40af">MANIPULATED</text><text x="60" y="54" text-anchor="middle" font-size="11" fill="#1e3a5f">What YOU change</text><rect x="126" y="14" width="108" height="60" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="180" y="36" text-anchor="middle" font-size="11" font-weight="800" fill="#166534">RESPONDING</text><text x="180" y="54" text-anchor="middle" font-size="11" fill="#14532d">What YOU measure</text><rect x="246" y="14" width="108" height="60" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="300" y="36" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e">CONSTANT</text><text x="300" y="54" text-anchor="middle" font-size="11" fill="#78350f">Kept the SAME</text></svg>`,
-        "kata-hubung": `<svg viewBox="0 0 360 86" width="360" height="86"><rect x="6" y="10" width="82" height="66" rx="8" fill="#dbeafe" stroke="#2563eb"/><text x="47" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="#1e40af">kerana</text><text x="47" y="54" text-anchor="middle" font-size="10" fill="#1e3a5f">Reason (Why)</text><rect x="94" y="10" width="82" height="66" rx="8" fill="#dcfce7" stroke="#16a34a"/><text x="135" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="#166534">supaya</text><text x="135" y="54" text-anchor="middle" font-size="10" fill="#14532d">Goal (So that)</text><rect x="182" y="10" width="82" height="66" rx="8" fill="#fef3c7" stroke="#f59e0b"/><text x="223" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">walaupun</text><text x="223" y="54" text-anchor="middle" font-size="10" fill="#78350f">Contrast</text><rect x="270" y="10" width="84" height="66" rx="8" fill="#f3e8ff" stroke="#7c3aed"/><text x="312" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="#6d28d9">manakala</text><text x="312" y="54" text-anchor="middle" font-size="10" fill="#4c1d95">2 people at once</text></svg>`,
-        "fraction-bar": `<svg viewBox="0 0 360 72" width="360" height="72"><rect x="20" y="14" width="40" height="32" fill="#2563eb" stroke="#1e3a5f"/><rect x="60" y="14" width="40" height="32" fill="#2563eb" stroke="#1e3a5f"/><rect x="100" y="14" width="40" height="32" fill="#2563eb" stroke="#1e3a5f"/><rect x="140" y="14" width="40" height="32" fill="#e2e8f0" stroke="#1e3a5f"/><rect x="180" y="14" width="40" height="32" fill="#e2e8f0" stroke="#1e3a5f"/><rect x="220" y="14" width="40" height="32" fill="#e2e8f0" stroke="#1e3a5f"/><rect x="260" y="14" width="40" height="32" fill="#e2e8f0" stroke="#1e3a5f"/><rect x="300" y="14" width="40" height="32" fill="#e2e8f0" stroke="#1e3a5f"/><text x="180" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a5f">Shaded = Taken (3/8) • Unshaded = Left (5/8)</text></svg>`
+        "money-change": `<svg viewBox="0 0 360 102" width="360" height="102"><rect x="8" y="16" width="102" height="68" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="59" y="38" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a5f">STEP 1: ADD</text><circle class="anim-bob" cx="42" cy="58" r="11" fill="#fbbf24" stroke="#b45309" stroke-width="1.5"/><text x="42" y="62" text-anchor="middle" font-size="9" font-weight="800" fill="#78350f">RM</text><text x="60" y="62" text-anchor="middle" font-size="13" font-weight="800" fill="#1e40af">+</text><circle class="anim-bob" cx="78" cy="58" r="11" fill="#fbbf24" stroke="#b45309" stroke-width="1.5"/><text x="78" y="62" text-anchor="middle" font-size="9" font-weight="800" fill="#78350f">RM</text><text x="122" y="54" text-anchor="middle" font-size="18" font-weight="800" fill="#1e3a5f">→</text><rect x="134" y="16" width="112" height="68" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="190" y="38" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e">STEP 2: MINUS</text><text x="190" y="58" text-anchor="middle" font-size="11" font-weight="700" fill="#78350f">Wallet − Total</text><text x="190" y="74" text-anchor="middle" font-size="10" fill="#b45309">Check subtraction!</text><text x="258" y="54" text-anchor="middle" font-size="18" font-weight="800" fill="#1e3a5f">→</text><rect class="anim-pulse" x="270" y="16" width="82" height="68" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/><text x="311" y="47" text-anchor="middle" font-size="12" font-weight="800" fill="#166534">CHANGE</text><text x="311" y="65" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">RM ?</text></svg>`,
+        "division-baskets": `<svg viewBox="0 0 360 100" width="360" height="100"><text x="180" y="18" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a5f">SHARE EQUALLY = DIVIDE (÷)</text><g class="anim-bob"><circle cx="65" cy="40" r="8" fill="#f59e0b"/><circle cx="85" cy="40" r="8" fill="#f59e0b"/><circle cx="170" cy="40" r="8" fill="#f59e0b"/><circle cx="190" cy="40" r="8" fill="#f59e0b"/><circle cx="275" cy="40" r="8" fill="#f59e0b"/><circle cx="295" cy="40" r="8" fill="#f59e0b"/></g><rect x="36" y="52" width="78" height="34" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="75" y="73" text-anchor="middle" font-size="11" font-weight="800" fill="#1e40af">Group 1</text><rect x="141" y="52" width="78" height="34" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="180" y="73" text-anchor="middle" font-size="11" font-weight="800" fill="#166534">Group 2</text><rect x="246" y="52" width="78" height="34" rx="10" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/><text x="285" y="73" text-anchor="middle" font-size="11" font-weight="800" fill="#6d28d9">Group 3 ...</text></svg>`,
+        "clock-jump": `<svg viewBox="0 0 360 98" width="360" height="98"><circle cx="62" cy="49" r="36" fill="#fff" stroke="#2563eb" stroke-width="3"/><circle cx="62" cy="49" r="3" fill="#1e3a5f"/><line x1="62" y1="49" x2="62" y2="24" stroke="#ef4444" stroke-width="3" stroke-linecap="round"/><line x1="62" y1="49" x2="82" y2="56" stroke="#1e3a5f" stroke-width="3" stroke-linecap="round"/><rect x="118" y="20" width="106" height="58" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="171" y="42" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e">JUMP TO :00</text><text x="171" y="61" text-anchor="middle" font-size="11" fill="#78350f">Fill 60 mins first!</text><text x="237" y="54" text-anchor="middle" font-size="18" font-weight="800" fill="#1e3a5f">→</text><rect class="anim-pulse" x="250" y="20" width="100" height="58" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="300" y="44" text-anchor="middle" font-size="11" font-weight="800" fill="#166534">ADD EXTRA</text><text x="300" y="62" text-anchor="middle" font-size="11" fill="#15803d">Remaining mins</text></svg>`,
+        "fraction-bar": `<svg viewBox="0 0 360 80" width="360" height="80"><rect x="20" y="14" width="40" height="34" fill="#94a3b8" stroke="#1e3a5f" stroke-width="1.5"/><rect x="60" y="14" width="40" height="34" fill="#94a3b8" stroke="#1e3a5f" stroke-width="1.5"/><rect x="100" y="14" width="40" height="34" fill="#94a3b8" stroke="#1e3a5f" stroke-width="1.5"/><g class="anim-pulse"><rect x="140" y="14" width="40" height="34" fill="#22c55e" stroke="#14532d" stroke-width="1.5"/><rect x="180" y="14" width="40" height="34" fill="#22c55e" stroke="#14532d" stroke-width="1.5"/><rect x="220" y="14" width="40" height="34" fill="#22c55e" stroke="#14532d" stroke-width="1.5"/><rect x="260" y="14" width="40" height="34" fill="#22c55e" stroke="#14532d" stroke-width="1.5"/><rect x="300" y="14" width="40" height="34" fill="#22c55e" stroke="#14532d" stroke-width="1.5"/></g><text x="180" y="68" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a5f">Grey = Eaten / Used • Green = Fraction LEFT</text></svg>`,
+        "magnet-poles": `<svg viewBox="0 0 360 100" width="360" height="100"><g class="anim-pull-r"><rect x="16" y="12" width="56" height="30" rx="4" fill="#ef4444"/><rect x="72" y="12" width="56" height="30" rx="4" fill="#3b82f6"/><text x="44" y="32" text-anchor="middle" fill="#fff" font-weight="800">N</text><text x="100" y="32" text-anchor="middle" fill="#fff" font-weight="800">S</text></g><text x="154" y="32" text-anchor="middle" font-size="14" font-weight="800" fill="#16a34a">→←</text><g class="anim-pull-l"><rect x="180" y="12" width="56" height="30" rx="4" fill="#ef4444"/><rect x="236" y="12" width="56" height="30" rx="4" fill="#3b82f6"/><text x="208" y="32" text-anchor="middle" fill="#fff" font-weight="800">N</text><text x="264" y="32" text-anchor="middle" fill="#fff" font-weight="800">S</text></g><text x="328" y="31" text-anchor="middle" font-size="11" font-weight="800" fill="#16a34a">ATTRACT</text><g class="anim-push-l"><rect x="16" y="58" width="56" height="30" rx="4" fill="#3b82f6"/><rect x="72" y="58" width="56" height="30" rx="4" fill="#ef4444"/><text x="44" y="78" text-anchor="middle" fill="#fff" font-weight="800">S</text><text x="100" y="78" text-anchor="middle" fill="#fff" font-weight="800">N</text></g><text x="154" y="78" text-anchor="middle" font-size="14" font-weight="800" fill="#dc2626">←→</text><g class="anim-push-r"><rect x="180" y="58" width="56" height="30" rx="4" fill="#ef4444"/><rect x="236" y="58" width="56" height="30" rx="4" fill="#3b82f6"/><text x="208" y="78" text-anchor="middle" fill="#fff" font-weight="800">N</text><text x="264" y="78" text-anchor="middle" fill="#fff" font-weight="800">S</text></g><text x="328" y="77" text-anchor="middle" font-size="11" font-weight="800" fill="#dc2626">REPEL</text></svg>`,
+        "light-beam": `<svg viewBox="0 0 360 96" width="360" height="96"><rect x="14" y="32" width="48" height="28" rx="6" fill="#475569"/><polygon class="anim-pulse" points="62,36 165,24 165,68 62,56" fill="#fef08a" opacity="0.85"/><rect x="165" y="16" width="16" height="62" rx="3" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/><polygon class="anim-pulse" points="181,26 268,20 268,72 181,66" fill="#fef08a" opacity="0.6"/><text x="173" y="92" text-anchor="middle" font-size="10" font-weight="800" fill="#0369a1">Transparent (Passes!)</text><rect x="292" y="16" width="22" height="62" rx="3" fill="#92400e"/><text x="303" y="92" text-anchor="middle" font-size="10" font-weight="800" fill="#92400e">Opaque (Blocked)</text></svg>`,
+        "number-line": `<svg viewBox="0 0 360 96" width="360" height="96"><line x1="20" y1="62" x2="340" y2="62" stroke="#1e3a5f" stroke-width="3"/><text x="50" y="82" text-anchor="middle" font-size="12" font-weight="800" fill="#dc2626">−10</text><text x="115" y="82" text-anchor="middle" font-size="12" font-weight="800" fill="#dc2626">−5</text><text x="180" y="82" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a5f">0</text><text x="245" y="82" text-anchor="middle" font-size="12" font-weight="800" fill="#16a34a">+5</text><text x="310" y="82" text-anchor="middle" font-size="12" font-weight="800" fill="#16a34a">+10</text><circle class="anim-hop" cx="115" cy="46" r="11" fill="#7c3aed"/><text x="180" y="20" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a5f">Add (+) moves RIGHT → • Minus (−) moves LEFT ←</text></svg>`,
+        "balance-scale": `<svg viewBox="0 0 360 100" width="360" height="100"><polygon points="180,44 164,88 196,88" fill="#475569"/><g class="anim-sway"><line x1="76" y1="44" x2="284" y2="44" stroke="#1e3a5f" stroke-width="5" stroke-linecap="round"/><rect x="52" y="18" width="76" height="24" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="90" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="#1e40af">LEFT SIDE</text><rect x="232" y="18" width="76" height="24" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="270" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="#166534">RIGHT SIDE</text></g><text x="180" y="98" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a5f">Do the SAME operation to both sides to find x!</text></svg>`,
+        "density-tank": `<svg viewBox="0 0 360 102" width="360" height="102"><rect x="40" y="16" width="280" height="70" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/><rect class="anim-bob" x="84" y="10" width="54" height="26" rx="5" fill="#d97706" stroke="#78350f" stroke-width="2"/><text x="111" y="27" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">FLOAT</text><rect x="220" y="54" width="54" height="28" rx="5" fill="#475569" stroke="#0f172a" stroke-width="2"/><text x="247" y="72" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">SINK</text><text x="180" y="99" text-anchor="middle" font-size="11" font-weight="800" fill="#0369a1">Density = Mass ÷ Volume (Water = 1.0 g/cm³)</text></svg>`,
+        "plant-cell": `<svg viewBox="0 0 360 112" width="360" height="112"><rect x="20" y="12" width="140" height="84" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="5"/><rect x="30" y="22" width="120" height="64" rx="6" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/><circle cx="62" cy="54" r="14" fill="#a855f7"/><ellipse class="anim-pulse" cx="112" cy="40" rx="14" ry="8" fill="#16a34a"/><ellipse cx="114" cy="70" rx="16" ry="10" fill="#bae6fd"/><text x="90" y="108" text-anchor="middle" font-size="11" font-weight="800" fill="#166534">PLANT: Cell Wall + Chloroplast</text><ellipse cx="268" cy="54" rx="64" ry="38" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/><circle cx="255" cy="54" r="14" fill="#a855f7"/><text x="268" y="108" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e">ANIMAL: No Wall, No Chloroplast</text></svg>`,
+        "variables": `<svg viewBox="0 0 360 92" width="360" height="92"><rect class="anim-bob" x="6" y="14" width="108" height="62" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="60" y="38" text-anchor="middle" font-size="11" font-weight="800" fill="#1e40af">MANIPULATED</text><text x="60" y="56" text-anchor="middle" font-size="11" fill="#1e3a5f">What YOU change</text><rect class="anim-pulse" x="126" y="14" width="108" height="62" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="180" y="38" text-anchor="middle" font-size="11" font-weight="800" fill="#166534">RESPONDING</text><text x="180" y="56" text-anchor="middle" font-size="11" fill="#14532d">What YOU measure</text><rect x="246" y="14" width="108" height="62" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="300" y="38" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e">CONSTANT</text><text x="300" y="56" text-anchor="middle" font-size="11" fill="#78350f">Kept the SAME</text></svg>`,
+        "kata-hubung": `<svg viewBox="0 0 360 88" width="360" height="88"><rect x="6" y="10" width="82" height="68" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/><text x="47" y="35" text-anchor="middle" font-size="12" font-weight="800" fill="#1e40af">kerana</text><text x="47" y="55" text-anchor="middle" font-size="10" fill="#1e3a5f">Reason (Why)</text><rect x="94" y="10" width="82" height="68" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/><text x="135" y="35" text-anchor="middle" font-size="12" font-weight="800" fill="#166534">supaya</text><text x="135" y="55" text-anchor="middle" font-size="10" fill="#14532d">Goal (So that)</text><rect x="182" y="10" width="82" height="68" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/><text x="223" y="35" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">walaupun</text><text x="223" y="55" text-anchor="middle" font-size="10" fill="#78350f">Contrast</text><rect x="270" y="10" width="84" height="68" rx="10" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.5"/><text x="312" y="35" text-anchor="middle" font-size="12" font-weight="800" fill="#6d28d9">manakala</text><text x="312" y="55" text-anchor="middle" font-size="10" fill="#4c1d95">2 people</text></svg>`,
+        "chinese-bridge": `<svg viewBox="0 0 360 94" width="360" height="94"><rect class="anim-bob" x="14" y="16" width="136" height="58" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="82" y="40" text-anchor="middle" font-size="15" font-weight="800" fill="#1e40af">只要 (zhǐyào)</text><text x="82" y="60" text-anchor="middle" font-size="11" fill="#1e3a5f">Condition: As long as</text><text x="180" y="50" text-anchor="middle" font-size="20" font-weight="800" fill="#7c3aed">⟹</text><rect class="anim-pulse" x="210" y="16" width="136" height="58" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="278" y="40" text-anchor="middle" font-size="15" font-weight="800" fill="#166534">就 (jiù)</text><text x="278" y="60" text-anchor="middle" font-size="11" fill="#14532d">Result: Then surely</text></svg>`,
+        "brothers-chat": `<svg viewBox="0 0 360 96" width="360" height="96"><g class="anim-bob"><rect x="14" y="14" width="150" height="50" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="89" y="36" text-anchor="middle" font-size="12" font-weight="800" fill="#1e40af">JOHN SPEAKS</text><text x="89" y="52" text-anchor="middle" font-size="11" fill="#1e3a5f">Ask / Reply clearly!</text></g><g class="anim-pulse"><rect x="196" y="30" width="150" height="50" rx="14" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/><text x="271" y="52" text-anchor="middle" font-size="12" font-weight="800" fill="#115e59">JOSEPH REPLIES</text><text x="271" y="68" text-anchor="middle" font-size="11" fill="#134e4a">Demo to Mum &amp; Dad!</text></g></svg>`
       };
 
-      let CONFIG = { activeSession: "sessions/2026-12-09.json", webhookUrl: "", passPct: 80, minReadSeconds: 3 };
+      let CONFIG = { activeSession: "sessions/2026-12-11.json", webhookUrl: "", passPct: 80, minReadSeconds: 3 };
       let SESSION = null, timeOffsetMs = 0, lockInterval = null;
 
       try {
@@ -240,7 +258,7 @@
 
       const IS_DEMO = new URLSearchParams(window.location.search).get("demo") === "dad2026";
       document.getElementById("dateTag").textContent = SESSION.dateLabel + (IS_DEMO ? " • PARENT DEMO (Not Logged)" : "");
-      document.getElementById("gateBanner").textContent = `Passing Gate: Score ${CONFIG.passPct}%+ on Core Quest AND finish Life Quest & Speaking Lab to unlock gaming!`;
+      document.getElementById("gateBanner").textContent = `Passing Gate: Score ${CONFIG.passPct}%+ on Core Quest AND finish ALL Life Quests & Speaking Labs to unlock gaming!`;
 
       async function syncNetworkTime() {
         try {
@@ -278,22 +296,30 @@
         document.getElementById("lockCountdown").textContent = `${String(Math.floor(d/3600)).padStart(2,"0")}:${String(Math.floor((d%3600)/60)).padStart(2,"0")}:${String(d%60).padStart(2,"0")}`;
       }
 
-      const STORAGE_KEY = "poi_study_quest_v2_" + SESSION.dateISO;
-      const QUEUE_KEY = "poi_study_queue_v2";
+      const STORAGE_KEY = "poi_study_quest_v3_" + SESSION.dateISO + (IS_DEMO ? "_demo" : "");
+      const QUEUE_KEY = "poi_study_queue_v3";
       function freshProgress() {
-        return { idx: 0, xp: 0, streak: 0, bestStreak: 0, firstTry: {}, secondTry: {}, answered: {}, tutorDone: {}, usingVariant: {}, attempts: 1, elapsedSec: 0, completedAt: null, shuffleSeed: 1, retryQueue: null, activeMode: "quiz", lifeDone: false, lifeChoice: null, lifeReason: "", speakDone: {} };
+        return { idx: 0, xp: 0, streak: 0, bestStreak: 0, firstTry: {}, secondTry: {}, answered: {}, typedAnswers: {}, multiAnswers: {}, tutorDone: {}, usingVariant: {}, attempts: 1, elapsedSec: 0, completedAt: null, shuffleSeed: 1, retryQueue: null, activeMode: "quiz", lifeDoneMap: {}, lifeDraft: {}, speakDone: {} };
       }
       let state = { sound: true, player: null, progress: {} };
       for (const k of Object.keys(SESSION.players)) state.progress[k] = freshProgress();
 
-      let audioCtx = null, matchState = { leftSel: null, matched: [], errors: 0 }, builderSelected = [];
+      let audioCtx = null, matchState = { leftSel: null, matched: [], errors: 0 }, builderSelected = [], multiSelected = [];
       let readGuardLeft = 0, readGuardTimer = null, lastGuardedKey = null, sessionTimerInterval = null;
       let eventQueue = [];
 
       function loadState() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
-          if (raw) { const p = JSON.parse(raw); if (p && p.progress) state = p; }
+          if (raw) {
+            const p = JSON.parse(raw);
+            if (p && p.progress) {
+              state = p;
+              for (const k of Object.keys(SESSION.players)) {
+                state.progress[k] = Object.assign(freshProgress(), state.progress[k] || {});
+              }
+            }
+          }
           const qRaw = localStorage.getItem(QUEUE_KEY);
           if (qRaw) eventQueue = JSON.parse(qRaw) || [];
         } catch (e) {}
@@ -309,6 +335,7 @@
       }
 
       async function flushQueue() {
+        if (IS_DEMO) { setSyncTag("Demo Mode (Not Logged)", "ok"); return; }
         if (!CONFIG.webhookUrl || eventQueue.length === 0) return;
         if (!navigator.onLine) { setSyncTag(`Offline (${eventQueue.length} queued)`, "warn"); return; }
         const batch = eventQueue.slice(0, 10);
@@ -332,7 +359,7 @@
       window.addEventListener("online", () => flushQueue());
       setInterval(() => flushQueue(), 12000);
 
-      function showToast(msg) { const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 2200); }
+      function showToast(msg) { const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 2400); }
       function formatDuration(sec) { return `${Math.floor(sec / 60)}m ${sec % 60}s`; }
       function formatClock(sec) { return `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`; }
 
@@ -342,6 +369,34 @@
         return copy;
       }
 
+      function normalizeInput(str, q) {
+        let s = String(str || "").trim().toLowerCase();
+        s = s.replace(/[−–—]/g, "-").replace(/\s+/g, " ");
+        s = s.replace(/\s*\/\s*/g, "/").replace(/\s*:\s*/g, ":");
+        if (q && q.prefix) {
+          const p = String(q.prefix).trim().toLowerCase();
+          if (p && s.startsWith(p)) s = s.slice(p.length).trim();
+        }
+        if (q && q.suffix) {
+          const sx = String(q.suffix).trim().toLowerCase();
+          if (sx && s.endsWith(sx)) s = s.slice(0, -sx.length).trim();
+        }
+        s = s.replace(/^rm\s*/i, "").replace(/^\+/, "").trim();
+        return s;
+      }
+
+      function checkInputAnswer(rawInput, q) {
+        const normUser = normalizeInput(rawInput, q);
+        if (!normUser) return false;
+        const accepted = Array.isArray(q.acceptedAnswers) ? q.acceptedAnswers : [q.answerText];
+        return accepted.some((ans) => normalizeInput(ans, q) === normUser);
+      }
+
+      function getLifeQuests(pData) {
+        if (!pData.lifeQuest) return [];
+        if (Array.isArray(pData.lifeQuest)) return pData.lifeQuest;
+        return [Object.assign({ id: "lq1" }, pData.lifeQuest)];
+      }
       function computeVerifyCode(pData, pProg, accPct) {
         const raw = `${pData.code}-${SESSION.dateCode}-${accPct}-${pProg.attempts}-${pProg.elapsedSec}`;
         let h = 7; for (let i = 0; i < raw.length; i++) h = (h * 31 + raw.charCodeAt(i)) % 1296;
@@ -393,7 +448,7 @@
           readGuardLeft -= 1;
           if (readGuardLeft <= 0) { clearInterval(readGuardTimer); readGuardTimer = null; readGuardLeft = 0; }
           const banner = document.getElementById("readGuardBanner");
-          const opts = document.querySelectorAll(".opt-btn[data-guarded='1']");
+          const opts = document.querySelectorAll("[data-guarded='1']");
           if (readGuardLeft > 0) { if (banner) banner.textContent = `Read carefully... answers unlock in ${readGuardLeft}s`; opts.forEach((b) => { b.disabled = true; }); }
           else { if (banner) banner.classList.add("hidden"); opts.forEach((b) => { b.disabled = false; }); }
         }, 1000);
@@ -406,9 +461,18 @@
         if (vals.length === 0) return "-";
         return Math.round((vals.filter(Boolean).length / vals.length) * 100) + "%";
       }
+      function getLifeDoneCount(pData, pProg) {
+        const list = getLifeQuests(pData);
+        const map = pProg.lifeDoneMap || {};
+        return list.filter((lq) => !!map[lq.id]).length;
+      }
       function getBonusMissing(pData, pProg) {
         const missing = [];
-        if (pData.lifeQuest && !pProg.lifeDone) missing.push("Life Quest");
+        const lifeList = getLifeQuests(pData);
+        if (lifeList.length > 0) {
+          const doneCount = getLifeDoneCount(pData, pProg);
+          if (doneCount < lifeList.length) missing.push(`Life Quest (${doneCount}/${lifeList.length})`);
+        }
         if (Array.isArray(pData.speakingLab) && pData.speakingLab.length > 0) {
           const doneCount = Object.keys(pProg.speakDone || {}).length;
           if (doneCount < pData.speakingLab.length) missing.push(`Speaking Lab (${doneCount}/${pData.speakingLab.length})`);
@@ -455,7 +519,7 @@
           btn.type = "button"; btn.className = `player-card ${key}`;
           btn.innerHTML = `<span class="player-pill">${pData.levelBadge}</span><div class="player-name">${pData.playerName}</div><p class="player-desc">${pData.desc}</p><span class="player-cta">Tap to Start &rarr;</span>`;
           btn.addEventListener("click", () => {
-            state.player = key; lastGuardedKey = null; playTone("tap"); saveState();
+            state.player = key; lastGuardedKey = null; multiSelected = []; playTone("tap"); saveState();
             const pProg = state.progress[key], totalQ = pData.questions.length;
             enqueueEvent({ eventId: `${SESSION.dateISO}-${pData.playerName}-start-${pProg.attempts}`, type: "status", date: SESSION.dateISO, player: pData.playerName, status: "IN PROGRESS", progress: `${Object.keys(pProg.answered).length}/${totalQ}`, scorePct: Math.round((getCorrectCount(pProg) / totalQ) * 100), attempt: pProg.attempts, elapsedSec: pProg.elapsedSec });
             render();
@@ -498,16 +562,20 @@
 
       function renderModeTabs(pData, pProg) {
         const el = document.getElementById("modeTabs");
-        const hasLife = !!pData.lifeQuest;
+        const lifeList = getLifeQuests(pData);
+        const hasLife = lifeList.length > 0;
         const hasSpeak = Array.isArray(pData.speakingLab) && pData.speakingLab.length > 0;
         if (!hasLife && !hasSpeak) { el.classList.add("hidden"); pProg.activeMode = "quiz"; return; }
         el.classList.remove("hidden");
         el.innerHTML = "";
         const tabs = [{ id: "quiz", label: "Core Quest", cls: "" }];
-        if (hasLife) tabs.push({ id: "life", label: "Life Quest" + (pProg.lifeDone ? " ✓" : ""), cls: "bonus" });
+        if (hasLife) {
+          const lCount = getLifeDoneCount(pData, pProg);
+          tabs.push({ id: "life", label: `Life Quest (${lCount}/${lifeList.length})` + (lCount === lifeList.length ? " ✓" : ""), cls: "bonus" });
+        }
         if (hasSpeak) {
           const sCount = Object.keys(pProg.speakDone || {}).length;
-          tabs.push({ id: "speak", label: `Speaking Lab (${sCount}/${pData.speakingLab.length})`, cls: "bonus" });
+          tabs.push({ id: "speak", label: `Speaking Lab (${sCount}/${pData.speakingLab.length})` + (sCount === pData.speakingLab.length ? " ✓" : ""), cls: "bonus" });
         }
         tabs.forEach((t) => {
           const b = document.createElement("button");
@@ -519,50 +587,74 @@
       }
 
       function renderLifeQuest(container, pData, pProg) {
-        const lq = pData.lifeQuest;
+        const list = getLifeQuests(pData);
         container.innerHTML = "";
-        const meta = document.createElement("div"); meta.className = "q-meta";
-        meta.innerHTML = `<span class="subject-tag">Future Great Man • ${lq.theme}</span><span>Required for Unlock</span>`;
-        container.appendChild(meta);
-        const title = document.createElement("h2"); title.className = "q-prompt"; title.textContent = lq.title; container.appendChild(title);
-        const story = document.createElement("div"); story.className = "q-passage"; story.textContent = lq.scenario; container.appendChild(story);
+        const intro = document.createElement("div"); intro.className = "gate-banner";
+        intro.textContent = `Life Quest (${getLifeDoneCount(pData, pProg)}/${list.length} completed) — Complete all ${list.length} scenarios to unlock gaming!`;
+        container.appendChild(intro);
 
-        if (pProg.lifeDone) {
-          const ok = document.createElement("div"); ok.className = "feedback-box ok";
-          ok.innerHTML = `<strong>Saved for Dad!</strong><br>Your choice: ${lq.options[pProg.lifeChoice]}<br>Your reason: "${pProg.lifeReason || "(To discuss at dinner)"}"<br><br><em>Coach Note: ${lq.takeaway}</em>`;
-          container.appendChild(ok);
-          return;
-        }
-        const list = document.createElement("div"); list.className = "options-list";
-        lq.options.forEach((opt, idx) => {
-          const b = document.createElement("button"); b.type = "button"; b.className = "opt-btn" + (pProg.lifeChoice === idx ? " correct" : "");
-          b.innerHTML = `<span class="opt-letter">${["A","B","C","D"][idx]}</span><span>${opt}</span>`;
-          b.addEventListener("click", () => { pProg.lifeChoice = idx; playTone("tap"); saveState(); render(); });
-          list.appendChild(b);
+        if (!pProg.lifeDoneMap) pProg.lifeDoneMap = {};
+        if (!pProg.lifeDraft) pProg.lifeDraft = {};
+
+        list.forEach((lq, idx) => {
+          const saved = pProg.lifeDoneMap[lq.id];
+          const draft = pProg.lifeDraft[lq.id] || { choice: null, reason: "" };
+          const card = document.createElement("div"); card.className = "life-card" + (saved ? " done" : "");
+
+          const meta = document.createElement("div"); meta.className = "q-meta";
+          meta.innerHTML = `<span class="subject-tag">${idx + 1}/${list.length} • ${lq.theme}</span><span>${saved ? "Saved ✓" : "Required"}</span>`;
+          card.appendChild(meta);
+
+          const title = document.createElement("h3"); title.style.cssText = "margin:4px 0 10px; font-size:18px; font-weight:800;";
+          title.textContent = lq.title; card.appendChild(title);
+
+          const story = document.createElement("div"); story.className = "q-passage"; story.textContent = lq.scenario; card.appendChild(story);
+
+          if (saved) {
+            const ok = document.createElement("div"); ok.className = "feedback-box ok";
+            ok.innerHTML = `<strong>Saved for Mum &amp; Dad!</strong><br>Your choice: ${lq.options[saved.choice]}<br>Your reason: "${saved.reason || "(Discuss at dinner)"}"<br><br><em>Coach Note: ${lq.takeaway}</em>`;
+            card.appendChild(ok);
+          } else {
+            const optList = document.createElement("div"); optList.className = "options-list";
+            lq.options.forEach((opt, oIdx) => {
+              const b = document.createElement("button"); b.type = "button"; b.className = "opt-btn" + (draft.choice === oIdx ? " selected" : "");
+              b.innerHTML = `<span class="opt-letter">${["A","B","C","D"][oIdx]}</span><span>${opt}</span>`;
+              b.addEventListener("click", () => {
+                pProg.lifeDraft[lq.id] = { choice: oIdx, reason: draft.reason || "" };
+                playTone("tap"); saveState(); render();
+              });
+              optList.appendChild(b);
+            });
+            card.appendChild(optList);
+
+            const lbl = document.createElement("div"); lbl.style.cssText = "margin-top:12px;font-weight:700;font-size:13px;color:var(--muted);";
+            lbl.textContent = "Why did you pick this? (1 short sentence — optional, or share at dinner!)";
+            card.appendChild(lbl);
+
+            const ta = document.createElement("textarea"); ta.className = "reflect-input"; ta.placeholder = "I chose this because..."; ta.value = draft.reason || "";
+            ta.addEventListener("input", () => { pProg.lifeDraft[lq.id] = { choice: draft.choice, reason: ta.value }; });
+            card.appendChild(ta);
+
+            const saveBtn = document.createElement("button"); saveBtn.type = "button"; saveBtn.className = "primary-btn tutor";
+            saveBtn.textContent = `Save Scenario ${idx + 1} (+15 XP)`;
+            saveBtn.disabled = draft.choice === null || draft.choice === undefined;
+            saveBtn.addEventListener("click", () => {
+              const reasonClean = (pProg.lifeDraft[lq.id]?.reason || "").trim() || "(Discuss at dinner)";
+              pProg.lifeDoneMap[lq.id] = { choice: draft.choice, reason: reasonClean };
+              pProg.xp += 15; playTone("ok");
+              enqueueEvent({
+                eventId: `${SESSION.dateISO}-${pData.playerName}-lifequest-${lq.id}`,
+                type: "life_quest", date: SESSION.dateISO, player: pData.playerName,
+                category: lq.theme, skill: lq.title, detail: lq.options[draft.choice],
+                response: reasonClean, outcome: "COMPLETED"
+              });
+              checkFullUnlockAfterBonus(pData, pProg);
+              saveState(); showToast(`Life Quest ${idx + 1} saved!`); render();
+            });
+            card.appendChild(saveBtn);
+          }
+          container.appendChild(card);
         });
-        container.appendChild(list);
-
-        const lbl = document.createElement("div"); lbl.style.cssText = "margin-top:14px;font-weight:700;font-size:14px;";
-        lbl.textContent = "In 1 short sentence, why did you choose that? (Optional — or tell Dad at dinner!)";
-        container.appendChild(lbl);
-        const ta = document.createElement("textarea"); ta.className = "reflect-input"; ta.placeholder = "I chose this because..."; ta.value = pProg.lifeReason || "";
-        ta.addEventListener("input", () => { pProg.lifeReason = ta.value; });
-        container.appendChild(ta);
-
-        const saveBtn = document.createElement("button"); saveBtn.type = "button"; saveBtn.className = "primary-btn tutor"; saveBtn.textContent = "Save My Life Quest (+15 XP)";
-        saveBtn.disabled = pProg.lifeChoice === null;
-        saveBtn.addEventListener("click", () => {
-          pProg.lifeDone = true; pProg.xp += 15; playTone("ok");
-          enqueueEvent({
-            eventId: `${SESSION.dateISO}-${pData.playerName}-lifequest`,
-            type: "life_quest", date: SESSION.dateISO, player: pData.playerName,
-            category: lq.theme, skill: lq.title, detail: lq.options[pProg.lifeChoice],
-            response: pProg.lifeReason.trim() || "(Discuss at dinner)", outcome: "COMPLETED"
-          });
-          checkFullUnlockAfterBonus(pData, pProg);
-          saveState(); showToast("Life Quest saved for Dad!"); render();
-        });
-        container.appendChild(saveBtn);
       }
 
       function speakText(text, lang, rate) {
@@ -580,16 +672,31 @@
 
       function renderSpeakingLab(container, pData, pProg) {
         container.innerHTML = "";
+        const sCount = Object.keys(pProg.speakDone || {}).length;
         const intro = document.createElement("div"); intro.className = "gate-banner";
-        intro.textContent = "Speaking Lab (Required to Unlock Gaming!). Listen first, then tap Speak Aloud or Practised Aloud ✓!";
+        intro.textContent = `Speaking Lab (${sCount}/${pData.speakingLab.length} completed) — Listen, speak aloud, and practise the Brothers Demo for Mum & Dad!`;
         container.appendChild(intro);
 
         pData.speakingLab.forEach((item, idx) => {
-          const card = document.createElement("div"); card.className = "speak-card";
           const done = pProg.speakDone && pProg.speakDone[item.id];
-          card.innerHTML = `<div class="q-meta"><span class="subject-tag">${item.subject}</span><span>${done ? "Completed ✓" : `Phrase ${idx + 1}`}</span></div><div class="speak-phrase">${item.phrase}</div><div class="speak-sub">${item.guide} — <em>${item.meaning}</em></div>`;
-          const row = document.createElement("div"); row.className = "btn-row";
+          const isDemo = !!item.isBrothersDemo;
+          const card = document.createElement("div");
+          card.className = "speak-card" + (done ? " done" : "") + (isDemo ? " demo-card" : "");
+          card.innerHTML = `<div class="q-meta"><span class="subject-tag">${item.subject}${isDemo ? " • 🤝 Brothers Demo for Mum & Dad" : ""}</span><span>${done ? "Completed ✓" : `Item ${idx + 1} of ${pData.speakingLab.length}`}</span></div>`;
+          if (item.svgId && SVG_LIB[item.svgId]) {
+            const sb = document.createElement("div"); sb.className = "svg-box"; sb.innerHTML = SVG_LIB[item.svgId]; card.appendChild(sb);
+          }
+          const ph = document.createElement("div"); ph.className = "speak-phrase"; ph.textContent = item.phrase; card.appendChild(ph);
+          const sub = document.createElement("div"); sub.className = "speak-sub"; sub.innerHTML = `${item.guide} — <em>${item.meaning}</em>`; card.appendChild(sub);
 
+          if (Array.isArray(item.dialogue) && item.dialogue.length > 0) {
+            const dBox = document.createElement("div"); dBox.className = "dialogue-box";
+            dBox.innerHTML = `<div style="font-weight:800;color:var(--tutor);margin-bottom:6px;">Practise together with your brother &amp; demo to Mum &amp; Dad tonight:</div>` +
+              item.dialogue.map((line) => `<div class="dialogue-line">${line}</div>`).join("");
+            card.appendChild(dBox);
+          }
+
+          const row = document.createElement("div"); row.className = "btn-row";
           const listenBtn = document.createElement("button"); listenBtn.type = "button"; listenBtn.className = "primary-btn secondary"; listenBtn.textContent = "🔊 Listen";
           listenBtn.addEventListener("click", () => speakText(item.phrase, item.lang, 1.0));
           const slowBtn = document.createElement("button"); slowBtn.type = "button"; slowBtn.className = "primary-btn secondary"; slowBtn.textContent = "🐢 Slow";
@@ -619,10 +726,11 @@
           }
 
           if (!done) {
-            const selfBtn = document.createElement("button"); selfBtn.type = "button"; selfBtn.className = "primary-btn whatsapp"; selfBtn.textContent = "Practised Aloud ✓";
+            const selfBtn = document.createElement("button"); selfBtn.type = "button"; selfBtn.className = "primary-btn whatsapp";
+            selfBtn.textContent = isDemo ? "Practised Together ✓" : "Practised Aloud ✓";
             selfBtn.addEventListener("click", () => {
               pProg.speakDone[item.id] = "self"; pProg.xp += 10; playTone("ok");
-              enqueueEvent({ eventId: `${SESSION.dateISO}-${pData.playerName}-speak-${item.id}`, type: "verbal", date: SESSION.dateISO, player: pData.playerName, category: item.subject, skill: item.id, detail: item.phrase, response: "(Practised aloud)", outcome: "PRACTISED_ALOUD" });
+              enqueueEvent({ eventId: `${SESSION.dateISO}-${pData.playerName}-speak-${item.id}`, type: "verbal", date: SESSION.dateISO, player: pData.playerName, category: item.subject, skill: item.id, detail: item.phrase, response: isDemo ? "(Practised brothers demo)" : "(Practised aloud)", outcome: "PRACTISED_ALOUD" });
               checkFullUnlockAfterBonus(pData, pProg);
               saveState(); showToast("Great practice! +10 XP"); render();
             });
@@ -653,7 +761,7 @@
         const rTabs = document.getElementById("roundTabs"), qCard = document.getElementById("questionCard"), sumCard = document.getElementById("summaryCard");
         const lCard = document.getElementById("lifeQuestCard"), sCard = document.getElementById("speakingCard");
 
-        if (pProg.activeMode === "life" && pData.lifeQuest) {
+        if (pProg.activeMode === "life" && getLifeQuests(pData).length > 0) {
           rTabs.classList.add("hidden"); qCard.classList.add("hidden"); sumCard.classList.add("hidden"); sCard.classList.add("hidden"); lCard.classList.remove("hidden");
           renderLifeQuest(lCard, pData, pProg); return;
         }
@@ -671,7 +779,7 @@
           const btn = document.createElement("button");
           btn.type = "button"; btn.className = "round-tab" + (allDone ? " done" : "") + (pProg.idx < totalQ && currentQ.round === rIdx ? " active" : "");
           btn.textContent = r.title + (allDone ? " ✓" : "");
-          btn.addEventListener("click", () => { pProg.idx = rQs[0].i; matchState = { leftSel: null, matched: [], errors: 0 }; builderSelected = []; lastGuardedKey = null; saveState(); render(); });
+          btn.addEventListener("click", () => { pProg.idx = rQs[0].i; matchState = { leftSel: null, matched: [], errors: 0 }; builderSelected = []; multiSelected = []; lastGuardedKey = null; saveState(); render(); });
           rTabs.appendChild(btn);
         });
 
@@ -720,15 +828,109 @@
 
       function renderQuestion(container, q, origQ, qIdx, totalQ, pProg) {
         container.innerHTML = "";
+        const fmtLabel = q.type === "input" ? "Fill in the Blank" : (q.type === "multi" ? "Select 1 or More" : (q.type === "builder" ? "Sentence Builder" : (q.type === "match" ? "Match Pairs" : "Choose 1")));
         const meta = document.createElement("div"); meta.className = "q-meta";
-        meta.innerHTML = `<span class="subject-tag">${q.subject}${q.topic ? " • " + q.topic : ""}</span><span>${q._isVariant ? '<span class="variant-pill">Fresh Variant</span> ' : ""}Question ${qIdx + 1} of ${totalQ}${pProg.attempts > 1 ? " • Try #" + pProg.attempts : ""}</span>`;
+        meta.innerHTML = `<span class="subject-tag">${q.subject}${q.topic ? " • " + q.topic : ""}</span><span class="format-pill">${fmtLabel}</span><span>${q._isVariant ? '<span class="variant-pill">Fresh Variant</span> ' : ""}Q${qIdx + 1}/${totalQ}${pProg.attempts > 1 ? " • Try #" + pProg.attempts : ""}</span>`;
         container.appendChild(meta);
-        if (q.svgId && SVG_LIB[q.svgId]) { const sb = document.createElement("div"); sb.className = "svg-box"; sb.innerHTML = SVG_LIB[q.svgId]; container.appendChild(sb); }
+
+        if (q.imageUrl) {
+          const sb = document.createElement("div"); sb.className = "svg-box";
+          sb.innerHTML = `<img src="${q.imageUrl}" alt="${q.topic || "Visual diagram"}">`;
+          container.appendChild(sb);
+        } else if (q.svgId && SVG_LIB[q.svgId]) {
+          const sb = document.createElement("div"); sb.className = "svg-box"; sb.innerHTML = SVG_LIB[q.svgId]; container.appendChild(sb);
+        }
         if (q.passage) { const pass = document.createElement("div"); pass.className = "q-passage"; pass.textContent = q.passage; container.appendChild(pass); }
         const prompt = document.createElement("h2"); prompt.className = "q-prompt"; prompt.textContent = q.prompt; container.appendChild(prompt);
         const prevResult = pProg.answered[qIdx], isDone = prevResult !== undefined;
 
-        if (q.type === "mcq") {
+        if (q.type === "input") {
+          if (isDone) {
+            const typed = (pProg.typedAnswers && pProg.typedAnswers[qIdx]) || "";
+            const fb = document.createElement("div"); fb.className = "feedback-box " + (prevResult ? "ok" : "bad");
+            const dispAns = (q.prefix || "") + (q.answerText || (q.acceptedAnswers && q.acceptedAnswers[0]) || "") + (q.suffix || "");
+            fb.innerHTML = prevResult
+              ? `<strong>Correct!</strong> You wrote: <code>${typed}</code> — ${q.explain}`
+              : `<strong>Not quite.</strong> You wrote: <code>${typed || "(blank)"}</code>. Correct answer: <strong>${dispAns}</strong> — ${q.explain}`;
+            container.appendChild(fb);
+          } else {
+            if (q.hint) { const h = document.createElement("p"); h.className = "blank-hint"; h.textContent = "Tip: " + q.hint; container.appendChild(h); }
+            const wrap = document.createElement("div"); wrap.className = "blank-wrap";
+            if (q.prefix) { const pf = document.createElement("span"); pf.className = "blank-affix"; pf.textContent = q.prefix; wrap.appendChild(pf); }
+            const inp = document.createElement("input");
+            inp.type = "text"; inp.className = "blank-input";
+            inp.placeholder = q.placeholder || "Type your answer here...";
+            if (q.inputMode) inp.setAttribute("inputmode", q.inputMode);
+            inp.autocomplete = "off"; inp.autocapitalize = "off"; inp.spellcheck = false;
+            wrap.appendChild(inp);
+            if (q.suffix) { const sf = document.createElement("span"); sf.className = "blank-affix"; sf.textContent = q.suffix; wrap.appendChild(sf); }
+            container.appendChild(wrap);
+
+            const chk = document.createElement("button"); chk.type = "button"; chk.className = "primary-btn"; chk.textContent = "Check Answer"; chk.disabled = true;
+            inp.addEventListener("input", () => { chk.disabled = inp.value.trim().length === 0; });
+            const submitInput = () => {
+              const val = inp.value.trim();
+              if (!val) return;
+              if (!pProg.typedAnswers) pProg.typedAnswers = {};
+              pProg.typedAnswers[qIdx] = (q.prefix || "") + val + (q.suffix || "");
+              const ok = checkInputAnswer(val, q);
+              recordAnswer(qIdx, ok, pProg, q); render();
+            };
+            chk.addEventListener("click", submitInput);
+            inp.addEventListener("keydown", (e) => { if (e.key === "Enter" && inp.value.trim()) submitInput(); });
+            container.appendChild(chk);
+            setTimeout(() => { try { inp.focus(); } catch (e) {} }, 60);
+          }
+        } else if (q.type === "multi") {
+          if (!isDone) {
+            startReadGuard(`${state.player}-${qIdx}-${pProg.attempts}`);
+            const gb = document.createElement("div"); gb.id = "readGuardBanner"; gb.className = "read-guard" + (readGuardLeft <= 0 ? " hidden" : "");
+            gb.textContent = `Read carefully... answers unlock in ${readGuardLeft}s`; container.appendChild(gb);
+            const tip = document.createElement("p"); tip.className = "blank-hint"; tip.textContent = "Tap ALL statements that are true (1 or more), then tap Check Selection:"; container.appendChild(tip);
+          }
+          const list = document.createElement("div"); list.className = "options-list";
+          const correctSet = new Set(q.answers || []);
+          const chosenSet = new Set(isDone ? ((pProg.multiAnswers && pProg.multiAnswers[qIdx]) || []) : multiSelected);
+          q.options.forEach((optText, oIdx) => {
+            const btn = document.createElement("button"); btn.type = "button"; btn.className = "opt-btn";
+            const isPicked = chosenSet.has(oIdx);
+            if (!isDone) {
+              btn.dataset.guarded = "1";
+              if (readGuardLeft > 0) btn.disabled = true;
+              if (isPicked) btn.classList.add("selected");
+            } else {
+              btn.disabled = true;
+              if (correctSet.has(oIdx)) btn.classList.add("correct");
+              else if (isPicked) btn.classList.add("wrong");
+            }
+            btn.innerHTML = `<span class="opt-check">${isPicked ? "✓" : ""}</span><span>${optText}</span>`;
+            btn.addEventListener("click", () => {
+              const pos = multiSelected.indexOf(oIdx);
+              if (pos >= 0) multiSelected.splice(pos, 1); else multiSelected.push(oIdx);
+              playTone("tap"); render();
+            });
+            list.appendChild(btn);
+          });
+          container.appendChild(list);
+          if (!isDone) {
+            const chk = document.createElement("button"); chk.type = "button"; chk.className = "primary-btn"; chk.textContent = "Check Selection";
+            chk.dataset.guarded = "1"; chk.disabled = readGuardLeft > 0 || multiSelected.length === 0;
+            chk.addEventListener("click", () => {
+              const sortedUser = multiSelected.slice().sort((a, b) => a - b);
+              const sortedAns = (q.answers || []).slice().sort((a, b) => a - b);
+              const ok = sortedUser.length === sortedAns.length && sortedUser.every((v, i) => v === sortedAns[i]);
+              if (!pProg.multiAnswers) pProg.multiAnswers = {};
+              pProg.multiAnswers[qIdx] = sortedUser;
+              multiSelected = [];
+              recordAnswer(qIdx, ok, pProg, q); render();
+            });
+            container.appendChild(chk);
+          } else {
+            const fb = document.createElement("div"); fb.className = "feedback-box " + (prevResult ? "ok" : "bad");
+            fb.textContent = (prevResult ? "Spot on! " : "Good try — look at the green boxes: ") + q.explain;
+            container.appendChild(fb);
+          }
+        } else if (q.type === "mcq") {
           if (!isDone) {
             startReadGuard(`${state.player}-${qIdx}-${pProg.attempts}`);
             const gb = document.createElement("div"); gb.id = "readGuardBanner"; gb.className = "read-guard" + (readGuardLeft <= 0 ? " hidden" : "");
@@ -806,7 +1008,6 @@
           container.appendChild(fb);
         }
 
-        // Phase 1 Socratic Micro-Tutor Rescue Panel on wrong answer
         let needsTutor = isDone && prevResult === false && origQ.tutor && !pProg.tutorDone[qIdx];
         if (needsTutor) {
           const t = origQ.tutor;
@@ -848,25 +1049,14 @@
         if (isDone && !needsTutor) {
           const nextIdx = getNextUnansweredIdx(pProg, totalQ), nb = document.createElement("button"); nb.type = "button"; nb.className = "primary-btn";
           nb.textContent = nextIdx < totalQ ? "Next Question →" : "Finish & Check Gate!";
-          nb.addEventListener("click", () => { pProg.idx = nextIdx; matchState = { leftSel: null, matched: [], errors: 0 }; builderSelected = []; lastGuardedKey = null; saveState(); render(); });
+          nb.addEventListener("click", () => { pProg.idx = nextIdx; matchState = { leftSel: null, matched: [], errors: 0 }; builderSelected = []; multiSelected = []; lastGuardedKey = null; saveState(); render(); });
           container.appendChild(nb);
         }
       }
 
       document.getElementById("recheckLockBtn").addEventListener("click", async () => { await syncNetworkTime(); render(); });
-      document.getElementById("switchBtn").addEventListener("click", () => { state.player = null; lastGuardedKey = null; saveState(); render(); });
+      document.getElementById("switchBtn").addEventListener("click", () => { state.player = null; lastGuardedKey = null; multiSelected = []; saveState(); render(); });
       document.getElementById("soundBtn").addEventListener("click", () => { state.sound = !state.sound; saveState(); render(); });
-      document.getElementById("resetBtn").addEventListener("click", () => document.getElementById("resetModal").classList.add("open"));
-      document.getElementById("cancelResetBtn").addEventListener("click", () => document.getElementById("resetModal").classList.remove("open"));
-      document.getElementById("confirmResetBtn").addEventListener("click", () => {
-        if (state.player) {
-          const pData = SESSION.players[state.player];
-          enqueueEvent({ eventId: `${SESSION.dateISO}-${pData.playerName}-reset-${Date.now()}`, type: "reset", date: SESSION.dateISO, player: pData.playerName, category: "Session", skill: "Manual Reset", detail: "Player tapped Reset", response: "", outcome: "RESET" });
-          state.progress[state.player] = freshProgress();
-        }
-        matchState = { leftSel: null, matched: [], errors: 0 }; builderSelected = []; lastGuardedKey = null;
-        document.getElementById("resetModal").classList.remove("open"); saveState(); render();
-      });
       document.getElementById("retryMissedBtn").addEventListener("click", () => {
         if (!state.player) return;
         const pProg = state.progress[state.player], pData = SESSION.players[state.player], totalQ = pData.questions.length, missed = [];
@@ -878,7 +1068,7 @@
           }
         }
         pProg.attempts += 1; pProg.shuffleSeed += 1; pProg.retryQueue = missed; pProg.idx = missed.length ? missed[0] : 0;
-        matchState = { leftSel: null, matched: [], errors: 0 }; builderSelected = []; lastGuardedKey = null; saveState(); render();
+        matchState = { leftSel: null, matched: [], errors: 0 }; builderSelected = []; multiSelected = []; lastGuardedKey = null; saveState(); render();
       });
       document.getElementById("shareMessengerBtn").addEventListener("click", async () => {
         const text = document.getElementById("shareMessengerBtn").dataset.report || "";
@@ -890,7 +1080,7 @@
         const text = document.getElementById("copyReportBtn").dataset.report || "";
         if (text && navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => showToast("Result copied!")).catch(() => {});
       });
-      document.getElementById("playAgainBtn").addEventListener("click", () => { if (state.player) { state.progress[state.player].idx = 0; lastGuardedKey = null; saveState(); render(); } });
+      document.getElementById("playAgainBtn").addEventListener("click", () => { if (state.player) { state.progress[state.player].idx = 0; lastGuardedKey = null; multiSelected = []; saveState(); render(); } });
 
       loadState();
       await syncNetworkTime();
