@@ -9,12 +9,13 @@
       "playerName": "John",
       "displayName": "John (Std 4 Adaptive v3)",
       "levelBadge": "Std 3 to Std 4",
-      "desc": "20 Core Qs (Fill-in-the-Blank Math + Visuals) + 5 Life Quests + 5 Speaking Labs",
+      "desc": "25 Core Qs (5 subjects incl. English, Pass: 20/25) + 5 Life Quests + 12 Speaking Labs",
       "rounds": [
         { "id": "mth", "title": "1. Math (5)" },
         { "id": "chn", "title": "2. Chinese (5)" },
         { "id": "bm", "title": "3. BM (5)" },
-        { "id": "sci", "title": "4. Science (5)" }
+        { "id": "sci", "title": "4. Science (5)" },
+        { "id": "eng", "title": "5. English (5)" }
       ],
       "lifeQuest": [
         {
@@ -67,7 +68,7 @@
         },
         {
           "id": "jlq5",
-          "theme": "Teamwork & Brothers",
+          "theme": "Teamwork & Leadership",
           "title": "Friday Board Game Fair Play",
           "scenario": "During Friday afternoon chess/board games, you start losing a round to Joseph.",
           "options": [
@@ -79,13 +80,20 @@
         }
       ],
       "speakingLab": [
-        { "id": "j-cn-1", "subject": "Chinese", "lang": "zh-CN", "phrase": "星期五早上，我先整理鞋架和客厅。", "guide": "Xīngqīwǔ zǎoshang, wǒ xiān zhěnglǐ xiéjià hé kètīng.", "meaning": "On Friday morning, I tidy the shoe rack and living room first." },
-        { "id": "j-cn-2", "subject": "Chinese", "lang": "zh-CN", "phrase": "做错题没关系，我再认真想一想。", "guide": "Zuò cuò tí méi guānxi, wǒ zài rènzhēn xiǎng yi xiǎng.", "meaning": "It's okay to get a question wrong; I will think carefully again." },
-        { "id": "j-bm-1", "subject": "Bahasa Melayu", "lang": "ms-MY", "phrase": "Saya mengemas rak kasut sebelum belajar.", "guide": "Sa-ya me-nge-mas rak ka-sut se-be-lum be-la-jar.", "meaning": "I tidy the shoe rack before studying." },
-        { "id": "j-bm-2", "subject": "Bahasa Melayu", "lang": "ms-MY", "phrase": "Saya suka bermain catur bersama abang pada hari Jumaat.", "guide": "Sa-ya su-ka ber-ma-in ca-tur ber-sa-ma a-bang pa-da ha-ri Ju-ma-at.", "meaning": "I like playing chess with my older brother on Friday." },
+        { "id": "j-cn-1", "group": "chinese", "subject": "Chinese", "lang": "zh-CN", "phrase": "星期五早上，我先整理鞋架和客厅。", "guide": "Xīngqīwǔ zǎoshang, wǒ xiān zhěnglǐ xiéjià hé kètīng.", "meaning": "On Friday morning, I tidy the shoe rack and living room first." },
+        { "id": "j-cn-2", "group": "chinese", "subject": "Chinese", "lang": "zh-CN", "phrase": "做错题没关系，我再认真想一想。", "guide": "Zuò cuò tí méi guānxi, wǒ zài rènzhēn xiǎng yi xiǎng.", "meaning": "It's okay to get a question wrong; I will think carefully again." },
+        { "id": "j-cn-3", "group": "chinese", "subject": "Chinese", "lang": "zh-CN", "phrase": "我每天认真复习华语、数学和科学。", "guide": "Wǒ měitiān rènzhēn fùxí Huáyǔ, shùxué hé kēxué.", "meaning": "I revise Chinese, Math, and Science carefully every day." },
+        { "id": "j-cn-4", "group": "chinese", "subject": "Chinese", "lang": "zh-CN", "phrase": "妈妈辛苦工作，我要乖乖听话。", "guide": "Māma xīnkǔ gōngzuò, wǒ yào guāiguāi tīnghuà.", "meaning": "Mum works hard, so I will be good and listen well." },
+        { "id": "j-cn-5", "group": "chinese", "subject": "Chinese", "lang": "zh-CN", "phrase": "吃完午饭后，我会自己收拾碗筷。", "guide": "Chī wán wǔfàn hòu, wǒ huì zìjǐ shōushi wǎnkuài.", "meaning": "After finishing lunch, I will clear my own bowl and chopsticks." },
+        { "id": "j-bm-1", "group": "bahasa", "subject": "Bahasa Melayu", "lang": "ms-MY", "phrase": "Saya mengemas rak kasut sebelum belajar.", "guide": "Sa-ya me-nge-mas rak ka-sut se-be-lum be-la-jar.", "meaning": "I tidy the shoe rack before studying." },
+        { "id": "j-bm-2", "group": "bahasa", "subject": "Bahasa Melayu", "lang": "ms-MY", "phrase": "Saya suka bermain catur bersama abang pada hari Jumaat.", "guide": "Sa-ya su-ka ber-ma-in ca-tur ber-sa-ma a-bang pa-da ha-ri Ju-ma-at.", "meaning": "I like playing chess with my older brother on Friday." },
+        { "id": "j-bm-3", "group": "bahasa", "subject": "Bahasa Melayu", "lang": "ms-MY", "phrase": "Saya membaca soalan dengan teliti supaya tidak cuai.", "guide": "Sa-ya mem-ba-ca so-a-lan de-ngan te-li-ti su-pa-ya ti-dak cu-ai.", "meaning": "I read the questions carefully so that I am not careless." },
+        { "id": "j-bm-4", "group": "bahasa", "subject": "Bahasa Melayu", "lang": "ms-MY", "phrase": "Saya menabung wang saku untuk membeli mainan Lego.", "guide": "Sa-ya me-na-bung wang sa-ku un-tuk mem-be-li ma-i-nan Le-go.", "meaning": "I save my pocket money to buy a Lego toy." },
+        { "id": "j-bm-5", "group": "bahasa", "subject": "Bahasa Melayu", "lang": "ms-MY", "phrase": "Terima kasih ibu dan ayah kerana menjaga kami.", "guide": "Te-ri-ma ka-sih i-bu dan a-yah ke-ra-na men-ja-ga ka-mi.", "meaning": "Thank you Mum and Dad for taking care of us." },
         {
           "id": "j-demo-1",
-          "subject": "Chinese & BM",
+          "group": "together",
+          "subject": "Chinese Dialogue",
           "lang": "zh-CN",
           "isBrothersDemo": true,
           "svgId": "brothers-chat",
@@ -93,10 +101,27 @@
           "guide": "Gēge, wǒ zhěnglǐ hǎo kètīng le! Xiàwǔ wǒmen yīqǐ xiàqí ba!",
           "meaning": "Older brother, I finished tidying the living room! Let's play chess together this afternoon!",
           "dialogue": [
-            "<strong>John (Chinese):</strong> 哥哥，我整理好客厅了！下午我们一起下棋吧！ (Gēge, wǒ zhěnglǐ hǎo kètīng le! Xiàwǔ wǒmen yīqǐ xiàqí ba!)",
-            "<strong>Joseph (Chinese):</strong> 太棒了！只要我们认真做完功课，下午就可以一起玩。 (Tài bàng le! Zhǐyào wǒmen rènzhēn zuò wán gōngkè, xiàwǔ jiù kěyǐ yīqǐ wán.)",
-            "<strong>John (BM):</strong> Abang, saya sudah mengemas rak kasut. Boleh kita main catur petang ini?",
-            "<strong>Joseph (BM):</strong> Boleh, John! Mari kita habiskan ulang kaji dahulu supaya dapat bermain dengan gembira."
+            "<strong>John:</strong> 哥哥，我整理好客厅了！下午我们一起下棋吧！ (Gēge, wǒ zhěnglǐ hǎo kètīng le! Xiàwǔ wǒmen yīqǐ xiàqí ba!)",
+            "<strong>Joseph:</strong> 太棒了！只要我们认真做完功课，下午就可以一起下棋。 (Tài bàng le! Zhǐyào wǒmen rènzhēn zuò wán gōngkè, xiàwǔ jiù kěyǐ yīqǐ xiàqí.)",
+            "<strong>John:</strong> 好！如果我有不会的华语题，你可以教我吗？ (Hǎo! Rúguǒ wǒ yǒu bù huì de Huáyǔ tí, nǐ kěyǐ jiāo wǒ ma?)",
+            "<strong>Joseph:</strong> 当然可以，我们兄弟俩一起进步！ (Dāngrán kěyǐ, wǒmen xiōngdì liǎ yīqǐ jìnbù!)"
+          ]
+        },
+        {
+          "id": "j-demo-2",
+          "group": "together",
+          "subject": "Bahasa Melayu Dialogue",
+          "lang": "ms-MY",
+          "isBrothersDemo": true,
+          "svgId": "brothers-chat",
+          "phrase": "Abang, saya sudah mengemas rak kasut. Boleh kita main catur petang ini?",
+          "guide": "A-bang, sa-ya su-dah me-nge-mas rak ka-sut. Bo-leh ki-ta ma-in ca-tur pe-tang i-ni?",
+          "meaning": "Older brother, I have tidied the shoe rack. Can we play chess this afternoon?",
+          "dialogue": [
+            "<strong>John:</strong> Abang, saya sudah mengemas rak kasut. Boleh kita main catur petang ini?",
+            "<strong>Joseph:</strong> Bagus, John! Mari kita habiskan ulang kaji dahulu supaya dapat bermain dengan gembira.",
+            "<strong>John:</strong> Baiklah, abang. Selepas makan tengah hari, saya juga akan tidur siang tepat pada waktunya.",
+            "<strong>Joseph:</strong> Hebat! Ibu dan ayah pasti berbangga dengan kita berdua."
           ]
         }
       ],
@@ -123,7 +148,13 @@
         { "id": "js2", "round": 3, "type": "input", "placeholder": "transparent or opaque?", "subject": "Science", "topic": "Light", "svgId": "light-beam", "prompt": "A material that lets almost ALL light pass through clearly (like clear glass) is called _____. (Type 1 word)", "answerText": "transparent", "acceptedAnswers": ["transparent"], "hint": "Look at the blue label under the glass in the animation!", "explain": "Clear glass is TRANSPARENT because light passes straight through.", "tutorNote": "Targets Thursday's missed Light question." },
         { "id": "js3", "round": 3, "type": "input", "placeholder": "Type 1 word", "subject": "Science", "topic": "Animals", "prompt": "Animals that eat ONLY plants (like cows, goats, and rabbits) are called _____. (Type 1 word)", "answerText": "herbivores", "acceptedAnswers": ["herbivores", "herbivore"], "hint": "Starts with 'herb...' (plants/herbs).", "explain": "Herbivores eat only plants." },
         { "id": "js4", "round": 3, "type": "multi", "subject": "Science", "topic": "Magnets Diagnostic", "svgId": "magnet-poles", "prompt": "Select ALL statements that are TRUE about magnets:", "options": ["North pole and South pole ATTRACT each other.", "Two South poles REPEL (push away) each other.", "Magnets attract iron paper clips.", "Magnets attract plastic spoons."], "answers": [0, 1, 2], "explain": "Magnets attract magnetic metals like iron/steel, unlike poles attract, and like poles repel — plastic is NOT magnetic!", "tutorNote": "Blended diagnostic Select-1-or-More: picking plastic spoons reveals the 'all shiny/solid objects stick' misconception; skipping S+S reveals only memorizing N+N." },
-        { "id": "js5", "round": 3, "type": "input", "placeholder": "solid, liquid, or gas?", "subject": "Science", "topic": "States of Matter", "prompt": "When liquid water is put in a freezer, it freezes into a _____. (solid / liquid / gas)", "answerText": "solid", "acceptedAnswers": ["solid"], "hint": "Ice is hard and keeps its shape!", "explain": "Freezing turns liquid water into solid ice." }
+        { "id": "js5", "round": 3, "type": "input", "placeholder": "solid, liquid, or gas?", "subject": "Science", "topic": "States of Matter", "prompt": "When liquid water is put in a freezer, it freezes into a _____. (solid / liquid / gas)", "answerText": "solid", "acceptedAnswers": ["solid"], "hint": "Ice is hard and keeps its shape!", "explain": "Freezing turns liquid water into solid ice." },
+
+        { "id": "je1", "round": 4, "type": "input", "placeholder": "Type 1 English word", "subject": "English", "topic": "Subject-Verb Agreement", "svgId": "english-fix", "prompt": "Fill in the correct present-tense verb (1 word): Every morning, John _____ (tidy) the living room before starting his quest.", "answerText": "tidies", "acceptedAnswers": ["tidies"], "hint": "John = 1 person (he/she/it). Change 'y' to 'ies'!", "explain": "With a singular subject (John) in the present tense, 'tidy' becomes 'tidies'.", "tutorNote": "Targets broken singular verb omission ('John tidy').", "tutor": { "svgId": "english-fix", "concept": "When ONE person (he, she, John) does something every day, the verb needs -s, -es, or -ies! Words ending in consonant + y change to -ies.", "workedExample": "Every day, she carries (carry → carries) her bag to school.", "microCheck": { "prompt": "Which sentence is grammatically CORRECT?", "options": ["John tidies his desk every morning.", "John tidy his desk every morning."], "answer": 0 }, "retryVariant": { "type": "input", "placeholder": "Type 1 English word", "prompt": "Fill in the correct present-tense verb (1 word): Every evening, Mum _____ (cook) a healthy dinner for the family.", "answerText": "cooks", "acceptedAnswers": ["cooks"], "explain": "Mum is singular, so 'cook' becomes 'cooks'." } } },
+        { "id": "je2", "round": 4, "type": "input", "placeholder": "Type 1 English word", "subject": "English", "topic": "Past Tense Verbs", "svgId": "english-fix", "prompt": "Fill in the correct PAST tense verb (1 word): Yesterday afternoon, John _____ (build) a giant Lego spaceship with Joseph.", "answerText": "built", "acceptedAnswers": ["built"], "hint": "'Yesterday' means past tense — irregular verb (not 'builded')!", "explain": "The past tense of 'build' is 'built'.", "tutorNote": "Fixes common spoken habit of using base verbs with 'yesterday' ('Yesterday John build...')." },
+        { "id": "je3", "round": 4, "type": "mcq", "subject": "English", "topic": "Fix Broken English", "prompt": "Choose the sentence written in CORRECT, complete standard English:", "options": ["Why you never bring your workbook today?", "Why didn't you bring your workbook today?", "Why you didn't brought your workbook today?", "Why never bring your workbook today?"], "answer": 1, "explain": "Standard English questions need the helping verb 'didn't' + base verb 'bring': 'Why didn't you bring your workbook today?'", "tutorNote": "Directly targets local broken-English phrasing ('Why you never bring...')." },
+        { "id": "je4", "round": 4, "type": "multi", "subject": "English", "topic": "Sentence Check Diagnostic", "svgId": "english-fix", "prompt": "Select ALL sentences that are written in CORRECT standard English:", "options": ["My brother does not like eating bitter vegetables.", "Yesterday, we went to the library together.", "He don't want to finish his homework yet.", "Last night, John sleep very early already."], "answers": [0, 1], "explain": "'does not' matches singular 'brother', and 'went' is past tense! 'He don't' should be 'He doesn't', and 'sleep... already' should be 'slept'.", "tutorNote": "Blended diagnostic: selecting option 3 or 4 exposes subconscious acceptance of 'He don't' and 'already' tense-dropping." },
+        { "id": "je5", "round": 4, "type": "builder", "subject": "English", "topic": "Sentence Construction", "prompt": "Build a complete, grammatically correct English sentence:", "tiles": ["Although", "it was", "raining heavily,", "John finished", "his chores", "on time."], "answerText": "Although it was raining heavily, John finished his chores on time.", "explain": "Notice we use 'Although' WITHOUT 'but' — clean, complete complex English!" }
       ]
     },
     "joseph": {
@@ -131,12 +162,13 @@
       "playerName": "Joseph",
       "displayName": "Joseph (Form 1 Adaptive v3)",
       "levelBadge": "S6 to Form 1",
-      "desc": "20 Core Qs (Fill-in-the-Blank Math + Visuals) + 5 Life Quests + 5 Speaking Labs",
+      "desc": "25 Core Qs (5 subjects incl. English, Pass: 20/25) + 5 Life Quests + 12 Speaking Labs",
       "rounds": [
         { "id": "mth", "title": "1. Math (5)" },
         { "id": "bm", "title": "2. BM (5)" },
         { "id": "chn", "title": "3. Chinese (5)" },
-        { "id": "sci", "title": "4. Science (5)" }
+        { "id": "sci", "title": "4. Science (5)" },
+        { "id": "eng", "title": "5. English (5)" }
       ],
       "lifeQuest": [
         {
@@ -201,13 +233,20 @@
         }
       ],
       "speakingLab": [
-        { "id": "js-cn-1", "subject": "Chinese", "lang": "zh-CN", "phrase": "只要我合理安排时间，学习和休息就能平衡。", "guide": "Zhǐyào wǒ hélǐ ānpái shíjiān, xuéxí hé xiūxi jiù néng pínghéng.", "meaning": "As long as I plan my time wisely, study and rest can stay balanced." },
-        { "id": "js-cn-2", "subject": "Chinese", "lang": "zh-CN", "phrase": "遇到难题时，我会先画图再一步一步计算。", "guide": "Yùdào nántí shí, wǒ huì xiān huàtú zài yībù yībù jìsuàn.", "meaning": "When facing a hard problem, I draw a diagram first and calculate step by step." },
-        { "id": "js-bm-1", "subject": "Bahasa Melayu", "lang": "ms-MY", "phrase": "Saya menyapu lantai ruang tamu supaya rumah sentiasa bersih.", "guide": "Sa-ya me-nya-pu lan-tai ru-ang ta-mu su-pa-ya ru-mah sen-ti-a-sa ber-sih.", "meaning": "I sweep the living room floor so that the house is always clean." },
-        { "id": "js-bm-2", "subject": "Bahasa Melayu", "lang": "ms-MY", "phrase": "Sebagai abang, saya ingin menunjukkan teladan yang baik kepada John.", "guide": "Se-ba-gai a-bang, sa-ya i-ngin me-nun-juk-kan te-la-dan yang ba-ik ke-pa-da John.", "meaning": "As the older brother, I want to set a good example for John." },
+        { "id": "js-cn-1", "group": "chinese", "subject": "Chinese", "lang": "zh-CN", "phrase": "只要我合理安排时间，学习和休息就能平衡。", "guide": "Zhǐyào wǒ hélǐ ānpái shíjiān, xuéxí hé xiūxi jiù néng pínghéng.", "meaning": "As long as I plan my time wisely, study and rest can stay balanced." },
+        { "id": "js-cn-2", "group": "chinese", "subject": "Chinese", "lang": "zh-CN", "phrase": "遇到难题时，我会先画图再一步一步计算。", "guide": "Yùdào nántí shí, wǒ huì xiān huàtú zài yībù yībù jìsuàn.", "meaning": "When facing a hard problem, I draw a diagram first and calculate step by step." },
+        { "id": "js-cn-3", "group": "chinese", "subject": "Chinese", "lang": "zh-CN", "phrase": "虽然中学课程更难，但是我不会轻易放弃。", "guide": "Suīrán zhōngxué kèchéng gèng nán, dànshì wǒ bù huì qīngyì fàngqì.", "meaning": "Although secondary school subjects are harder, I will not give up easily." },
+        { "id": "js-cn-4", "group": "chinese", "subject": "Chinese", "lang": "zh-CN", "phrase": "只有弄懂背后的原理，才能真正举一反三。", "guide": "Zhǐyǒu nòng dǒng bèihòu de yuánlǐ, cái néng zhēnzhèng jǔyīfǎnsān.", "meaning": "Only by understanding the underlying principle can you truly apply it to new problems." },
+        { "id": "js-cn-5", "group": "chinese", "subject": "Chinese", "lang": "zh-CN", "phrase": "作为哥哥，我要在家里为弟弟树立好榜样。", "guide": "Zuòwéi gēge, wǒ yào zài jiālǐ wèi dìdi shùlì hǎo bǎngyàng.", "meaning": "As the older brother, I want to set a good example for my younger brother at home." },
+        { "id": "js-bm-1", "group": "bahasa", "subject": "Bahasa Melayu", "lang": "ms-MY", "phrase": "Saya menyapu lantai ruang tamu supaya rumah sentiasa bersih.", "guide": "Sa-ya me-nya-pu lan-tai ru-ang ta-mu su-pa-ya ru-mah sen-ti-a-sa ber-sih.", "meaning": "I sweep the living room floor so that the house is always clean." },
+        { "id": "js-bm-2", "group": "bahasa", "subject": "Bahasa Melayu", "lang": "ms-MY", "phrase": "Sebagai abang, saya ingin menunjukkan teladan yang baik kepada John.", "guide": "Se-ba-gai a-bang, sa-ya i-ngin me-nun-juk-kan te-la-dan yang ba-ik ke-pa-da John.", "meaning": "As the older brother, I want to set a good example for John." },
+        { "id": "js-bm-3", "group": "bahasa", "subject": "Bahasa Melayu", "lang": "ms-MY", "phrase": "Walaupun soalan Matematik mencabar, saya menyemak langkah dengan teliti.", "guide": "Wa-lau-pun so-a-lan Ma-te-ma-tik men-ca-bar, sa-ya me-nye-mak lang-kah de-ngan te-li-ti.", "meaning": "Although the Math question is challenging, I check each step carefully." },
+        { "id": "js-bm-4", "group": "bahasa", "subject": "Bahasa Melayu", "lang": "ms-MY", "phrase": "Saya merancang jadual harian agar masa belajar dan bermain seimbang.", "guide": "Sa-ya me-ran-cang ja-du-al ha-ri-an a-gar ma-sa be-la-jar dan ber-ma-in se-im-bang.", "meaning": "I plan my daily schedule so that study time and play time are balanced." },
+        { "id": "js-bm-5", "group": "bahasa", "subject": "Bahasa Melayu", "lang": "ms-MY", "phrase": "Amalan menabung sejak kecil membantu kita mencapai matlamat masa hadapan.", "guide": "A-ma-lan me-na-bung se-jak ke-cil mem-ban-tu ki-ta men-ca-pai mat-la-mat ma-sa ha-da-pan.", "meaning": "The habit of saving from a young age helps us reach future goals." },
         {
           "id": "js-demo-1",
-          "subject": "Chinese & BM",
+          "group": "together",
+          "subject": "Chinese Dialogue",
           "lang": "zh-CN",
           "isBrothersDemo": true,
           "svgId": "brothers-chat",
@@ -215,10 +254,27 @@
           "guide": "Tài bàng le! Zhǐyào wǒmen rènzhēn zuò wán gōngkè, xiàwǔ jiù kěyǐ yīqǐ xiàqí.",
           "meaning": "Awesome! As long as we finish our homework seriously, we can play chess together this afternoon.",
           "dialogue": [
-            "<strong>John (Chinese):</strong> 哥哥，我整理好客厅了！下午我们一起下棋吧！ (Gēge, wǒ zhěnglǐ hǎo kètīng le! Xiàwǔ wǒmen yīqǐ xiàqí ba!)",
-            "<strong>Joseph (Chinese):</strong> 太棒了！只要我们认真做完功课，下午就可以一起玩。 (Tài bàng le! Zhǐyào wǒmen rènzhēn zuò wán gōngkè, xiàwǔ jiù kěyǐ yīqǐ wán.)",
-            "<strong>John (BM):</strong> Abang, saya sudah mengemas rak kasut. Boleh kita main catur petang ini?",
-            "<strong>Joseph (BM):</strong> Boleh, John! Mari kita habiskan ulang kaji dahulu supaya dapat bermain dengan gembira."
+            "<strong>John:</strong> 哥哥，我整理好客厅了！下午我们一起下棋吧！ (Gēge, wǒ zhěnglǐ hǎo kètīng le! Xiàwǔ wǒmen yīqǐ xiàqí ba!)",
+            "<strong>Joseph:</strong> 太棒了！只要我们认真做完功课，下午就可以一起下棋。 (Tài bàng le! Zhǐyào wǒmen rènzhēn zuò wán gōngkè, xiàwǔ jiù kěyǐ yīqǐ xiàqí.)",
+            "<strong>John:</strong> 好！如果我有不会的华语题，你可以教我吗？ (Hǎo! Rúguǒ wǒ yǒu bù huì de Huáyǔ tí, nǐ kěyǐ jiāo wǒ ma?)",
+            "<strong>Joseph:</strong> 当然可以，我们兄弟俩一起进步！ (Dāngrán kěyǐ, wǒmen xiōngdì liǎ yīqǐ jìnbù!)"
+          ]
+        },
+        {
+          "id": "js-demo-2",
+          "group": "together",
+          "subject": "Bahasa Melayu Dialogue",
+          "lang": "ms-MY",
+          "isBrothersDemo": true,
+          "svgId": "brothers-chat",
+          "phrase": "Bagus, John! Mari kita habiskan ulang kaji dahulu supaya dapat bermain dengan gembira.",
+          "guide": "Ba-gus, John! Ma-ri ki-ta ha-bis-kan u-lang ka-ji da-hu-lu su-pa-ya da-pat ber-ma-in de-ngan gem-bi-ra.",
+          "meaning": "Great, John! Let's finish our revision first so we can play happily.",
+          "dialogue": [
+            "<strong>John:</strong> Abang, saya sudah mengemas rak kasut. Boleh kita main catur petang ini?",
+            "<strong>Joseph:</strong> Bagus, John! Mari kita habiskan ulang kaji dahulu supaya dapat bermain dengan gembira.",
+            "<strong>John:</strong> Baiklah, abang. Selepas makan tengah hari, saya juga akan tidur siang tepat pada waktunya.",
+            "<strong>Joseph:</strong> Hebat! Ibu dan ayah pasti berbangga dengan kita berdua."
           ]
         }
       ],
@@ -245,7 +301,13 @@
         { "id": "ssc2", "round": 3, "type": "input", "placeholder": "float or sink?", "subject": "Science", "topic": "Density & Buoyancy", "svgId": "density-tank", "prompt": "The wooden block's density is 0.8 g/cm³ and water is 1.0 g/cm³. Will the block FLOAT or SINK in water? (Type 1 word)", "answerText": "float", "acceptedAnswers": ["float", "floats"], "hint": "Compare 0.8 with 1.0 — less dense than water goes UP!", "explain": "0.8 g/cm³ < 1.0 g/cm³, so it is less dense than water and FLOATS." },
         { "id": "ssc3", "round": 3, "type": "multi", "subject": "Science", "topic": "Plant vs Animal Cell", "svgId": "plant-cell", "prompt": "Select ALL structures found ONLY in a plant cell (and NOT in an animal cell):", "options": ["Rigid cell wall", "Green chloroplasts", "Nucleus", "Cytoplasm"], "answers": [0, 1], "explain": "ONLY plant cells have a rigid cell wall and green chloroplasts. Both plant and animal cells have a nucleus and cytoplasm!", "tutorNote": "Blended diagnostic Select-1-or-More verifying Thursday's Plant Cell rescue." },
         { "id": "ssc4", "round": 3, "type": "input", "placeholder": "manipulated / responding / constant", "subject": "Science", "topic": "Scientific Variables", "svgId": "variables", "prompt": "In an experiment testing how water temperature affects how fast sugar dissolves, the time taken for sugar to dissolve is the _____ variable. (Type 1 word)", "answerText": "responding", "acceptedAnswers": ["responding"], "hint": "Look at the green box: what YOU measure at the end!", "explain": "Time taken to dissolve is the result you measure → RESPONDING variable." },
-        { "id": "ssc5", "round": 3, "type": "input", "placeholder": "Type 1 word", "subject": "Science", "topic": "Cell Organelles", "prompt": "Which organelle produces energy through cellular respiration and is called the 'powerhouse' of the cell? (Type 1 word)", "answerText": "mitochondria", "acceptedAnswers": ["mitochondria", "mitochondrion"], "hint": "Starts with 'mito...'", "explain": "Mitochondria produce energy for the cell." }
+        { "id": "ssc5", "round": 3, "type": "input", "placeholder": "Type 1 word", "subject": "Science", "topic": "Cell Organelles", "prompt": "Which organelle produces energy through cellular respiration and is called the 'powerhouse' of the cell? (Type 1 word)", "answerText": "mitochondria", "acceptedAnswers": ["mitochondria", "mitochondrion"], "hint": "Starts with 'mito...'", "explain": "Mitochondria produce energy for the cell." },
+
+        { "id": "jpe1", "round": 4, "type": "input", "placeholder": "is or are?", "subject": "English", "topic": "Subject-Verb Agreement", "svgId": "english-fix", "prompt": "Fill in the correct verb (1 word — is / are): The pile of Form 1 science notebooks on the desk _____ neatly arranged.", "answerText": "is", "acceptedAnswers": ["is"], "hint": "Find the TRUE subject: 'pile' (singular), NOT 'notebooks'!", "explain": "The main subject is 'The pile' (singular), so the verb must be 'is'.", "tutorNote": "Tests prepositional-phrase subject trap common in secondary English.", "tutor": { "svgId": "english-fix", "concept": "Ignore phrases starting with 'of / on / with' when matching the verb. Match the verb to the MAIN subject before 'of'!", "workedExample": "A box [of chocolates] IS on the table (subject = box).", "microCheck": { "prompt": "In 'The stack of library books ___ heavy', what is the main subject?", "options": ["The stack (singular → is)", "library books (plural → are)"], "answer": 0 }, "retryVariant": { "type": "input", "placeholder": "is or are?", "prompt": "Fill in the correct verb (1 word — is / are): A set of chess pieces _____ missing from the box.", "answerText": "is", "acceptedAnswers": ["is"], "explain": "The main subject is 'A set' (singular), so use 'is'." } } },
+        { "id": "jpe2", "round": 4, "type": "input", "placeholder": "Type 1 English word", "subject": "English", "topic": "Auxiliary + Base Verb", "svgId": "english-fix", "prompt": "Fill in the correct verb form (1 word): Joseph did not _____ (realise) he had missed a minus sign until he checked his working.", "answerText": "realise", "acceptedAnswers": ["realise", "realize"], "hint": "After 'did not', ALWAYS use the base verb (never past tense '-ed')!", "explain": "'did not' already carries the past tense, so the main verb stays in base form: 'did not realise'.", "tutorNote": "Fixes the super common 'didn't realised / didn't knew' double-past error." },
+        { "id": "jpe3", "round": 4, "type": "mcq", "subject": "English", "topic": "Fix Broken Sentence", "prompt": "Choose the sentence written in CORRECT, polished standard English:", "options": ["I already finish my homework, now I want to play game already.", "I have already finished my homework, so I would like to play games now.", "Because I already finish my homework, so I want play games now.", "I finished already my homework, then play games now."], "answer": 1, "explain": "'I have already finished my homework, so I would like to play games now.' uses correct tense ('have finished'), plural noun ('games'), and clean conjunction ('so').", "tutorNote": "Targets broken Manglish/Singlish phrasing and run-on structure." },
+        { "id": "jpe4", "round": 4, "type": "multi", "subject": "English", "topic": "Sentence Structure Diagnostic", "svgId": "english-fix", "prompt": "Select ALL sentences with CORRECT English grammar and sentence construction:", "options": ["Although the Chinese passage was long, Joseph read it carefully.", "Neither Joseph nor John was late for dinner.", "Because he revised every morning, so his results improved.", "Although the problem looked hard, but he still solved it."], "answers": [0, 1], "explain": "Never pair 'Because ... so' or 'Although ... but' in English — use ONLY ONE conjunction per sentence! And 'Neither ... nor' with two singular nouns takes singular 'was'.", "tutorNote": "Blended diagnostic: picking option 3 or 4 exposes the #1 Malaysian bilingual interference error (translating 因为……所以 / 虽然……但是 directly into English)." },
+        { "id": "jpe5", "round": 4, "type": "builder", "subject": "English", "topic": "Complex Sentence Construction", "prompt": "Build a polished, grammatically accurate Form 1 English sentence:", "tiles": ["Although", "the algebra problem", "looked difficult,", "Joseph solved it", "by checking", "each step carefully."], "answerText": "Although the algebra problem looked difficult, Joseph solved it by checking each step carefully.", "explain": "Clean complex sentence: subordinate clause ('Although...') + main clause + method phrase ('by checking...')." }
       ]
     }
   }
