@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Daily Gentle Knee Care — 7-Day Program</title>
+  <style>
+    :root {
+      --bg: #f6f9f8;
+      --card: #ffffff;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-soft: #ccfbf1;
+      --ink: #0f172a;
+      --muted: #475569;
+      --ok: #15803d;
+      --ok-soft: #dcfce7;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --border: #cbd5e1;
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 18px;
+      line-height: 1.5;
+      padding: 14px 12px 48px;
+    }
+    .app { max-width: 560px; margin: 0 auto; }
+    .hero {
+      background: linear-gradient(135deg, #0f766e, #0d9488);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 20px 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 18px rgba(15, 118, 110, 0.18);
+    }
+    .hero h1 { margin: 0 0 6px; font-size: 25px; line-height: 1.25; }
+    .hero p { margin: 0; font-size: 17px; opacity: 0.96; }
+    .phone-tip {
+      background: #fffbeb;
+      border: 2px solid #f59e0b;
+      color: #78350f;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .section-title { font-size: 20px; font-weight: 800; color: var(--primary-dark); margin: 0 0 10px; }
+    .checkin-btns { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .big-btn {
+      width: 100%;
+      min-height: 54px;
+      border: 2px solid transparent;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.1s ease;
+    }
+    .big-btn:active { transform: scale(0.98); }
+    .btn-ok { background: var(--ok-soft); color: #14532d; border-color: #22c55e; }
+    .btn-ok.active { background: #16a34a; color: #fff; }
+    .btn-warn { background: var(--warn-soft); color: #78350f; border-color: #f59e0b; }
+    .btn-warn.active { background: #d97706; color: #fff; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-secondary { background: #e2e8f0; color: #0f172a; }
+    .btn-done { background: #16a34a; color: #fff; }
+
+    .week-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .day-pill {
+      border: 2px solid var(--border);
+      background: #fff;
+      border-radius: 12px;
+      padding: 8px 2px;
+      text-align: center;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--ink);
+    }
+    .day-pill.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary-dark); }
+    .day-pill.complete { background: var(--ok-soft); border-color: #16a34a; color: #14532d; }
+    .day-pill span { display: block; font-size: 16px; margin-top: 2px; }
+
+    .prog-bar { background: #e2e8f0; border-radius: 999px; height: 14px; overflow: hidden; margin: 10px 0 6px; }
+    .prog-fill { background: #16a34a; height: 100%; width: 0%; transition: width 0.3s ease; }
+    .prog-text { font-size: 16px; font-weight: 700; color: var(--muted); }
+
+    .ex-card {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .ex-card.done { border-color: #22c55e; background: #f0fdf4; }
+    .ex-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .ex-num { background: var(--primary-soft); color: var(--primary-dark); font-size: 14px; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
+    .ex-time { font-size: 15px; font-weight: 800; color: var(--muted); }
+    .ex-title { font-size: 22px; font-weight: 800; margin: 4px 0 10px; color: var(--ink); }
+
+    .svg-stage {
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+    .svg-stage svg { max-width: 100%; height: auto; display: block; }
+
+    .ex-steps { margin: 0 0 12px; padding-left: 22px; font-size: 18px; }
+    .ex-steps li { margin-bottom: 6px; }
+    .ex-tip { background: #eff6ff; border-left: 4px solid #2563eb; padding: 9px 12px; border-radius: 8px; font-size: 16px; color: #1e3a8a; margin-bottom: 12px; }
+
+    .timer-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+    .timer-display {
+      text-align: center;
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--primary-dark);
+      background: #f1f5f9;
+      border-radius: 12px;
+      padding: 8px;
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+    }
+
+    .rest-box {
+      background: #fffbeb;
+      border: 2px solid #f59e0b;
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .rest-box h2 { margin: 0 0 8px; color: #92400e; font-size: 22px; }
+    .rest-box ul { padding-left: 22px; font-size: 18px; margin: 8px 0 12px; }
+    .rest-box li { margin-bottom: 8px; }
+    .hidden { display: none !important; }
+    .celebrate {
+      background: #dcfce7;
+      border: 2px solid #16a34a;
+      color: #14532d;
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+    .footer-reset { text-align: center; margin-top: 18px; }
+    .reset-link { background: none; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 8px 14px; font-size: 15px; font-weight: 700; color: var(--muted); cursor: pointer; }
+
+    @keyframes ankleRock { 0%, 100% { transform: rotate(-18deg); } 50% { transform: rotate(22deg); } }
+    .anim-ankle { transform-origin: 185px 108px; animation: ankleRock 2.4s ease-in-out infinite; }
+    @keyframes heelSlide { 0%, 100% { transform: translateX(0px); } 50% { transform: translateX(-34px); } }
+    .anim-slide { animation: heelSlide 3.2s ease-in-out infinite; }
+    @keyframes softPulse { 0%, 100% { opacity: 0.35; transform: scale(0.95); } 50% { opacity: 1; transform: scale(1.08); } }
+    .anim-pulse { transform-origin: center; transform-box: fill-box; animation: softPulse 2.4s ease-in-out infinite; }
+    @keyframes legLift { 0%, 100% { transform: rotate(28deg); } 50% { transform: rotate(-4deg); } }
+    .anim-raise { transform-origin: 138px 92px; animation: legLift 3.4s ease-in-out infinite; }
+    @keyframes marchL { 0%, 50%, 100% { transform: translateY(0px); } 25% { transform: translateY(-16px); } }
+    @keyframes marchR { 0%, 50%, 100% { transform: translateY(0px); } 75% { transform: translateY(-16px); } }
+    .anim-march-l { animation: marchL 2.8s ease-in-out infinite; }
+    .anim-march-r { animation: marchR 2.8s ease-in-out infinite; }
+    @keyframes sitRise { 0%, 100% { transform: translateY(16px); } 50% { transform: translateY(-12px); } }
+    .anim-rise { animation: sitRise 3.4s ease-in-out infinite; }
+    @keyframes tipToe { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-12px); } }
+    .anim-tiptoe { animation: tipToe 2.8s ease-in-out infinite; }
+    @keyframes walkMove { 0%, 100% { transform: translateX(-18px); } 50% { transform: translateX(18px); } }
+    .anim-walk { animation: walkMove 3.2s ease-in-out infinite; }
+    @keyframes leanGentle { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(8deg); } }
+    .anim-lean { transform-origin: 120px 100px; animation: leanGentle 3.2s ease-in-out infinite; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="hero">
+      <h1>Daily Gentle Knee Care</h1>
+      <p>10 to 12 minutes a day &bull; Simple moves &bull; Go slow &amp; stop if it hurts</p>
+    </div>
+
+    <div class="phone-tip">
+      Hourly Phone Break: Try not to sit for more than 1 hour. Stand up and walk gently for 2 minutes!
+    </div>
+
+    <div class="card">
+      <div class="section-title">Step 1: How does your knee feel today?</div>
+      <div class="checkin-btns">
+        <button id="btnFeelOk" type="button" class="big-btn btn-ok">Feels okay or a little stiff (Start Today's Moves)</button>
+        <button id="btnFeelRest" type="button" class="big-btn btn-warn">Very swollen, hot, or sharp pain (Rest Day Mode)</button>
+      </div>
+    </div>
+
+    <div id="restPanel" class="rest-box hidden">
+      <h2>Gentle Rest Day (5 Minutes)</h2>
+      <p style="margin:0 0 8px;font-size:18px;">When your knee is very swollen, hot, or has sharp pain, take a rest from walking and bending:</p>
+      <ul>
+        <li><strong>Rest &amp; Lift:</strong> Sit or lie down with a pillow under your ankle to lift your leg gently.</li>
+        <li><strong>Cool Pack:</strong> Place a cool towel or wrapped ice pack on the knee for 15 minutes.</li>
+        <li><strong>Gentle Ankle Pumps Only:</strong> Slowly point toes up and down 10 times to help blood flow.</li>
+      </ul>
+      <p style="margin:0;font-size:17px;font-weight:700;color:#92400e;">If the knee is hot, red, or swelling gets worse, please tell family and check with the doctor.</p>
+    </div>
+
+    <div id="programPanel">
+      <div class="card">
+        <div class="section-title">7-Day Weekly Checklist</div>
+        <div id="weekGrid" class="week-grid"></div>
+        <div class="prog-bar"><div id="progFill" class="prog-fill"></div></div>
+        <div id="progText" class="prog-text"></div>
+      </div>
+
+      <div id="dayBanner" class="card" style="background:#f0fdfa;border-color:#5eead4;">
+        <div id="dayTitle" class="section-title" style="margin-bottom:4px;"></div>
+        <div id="daySub" style="font-size:17px;color:#115e59;font-weight:700;"></div>
+      </div>
+
+      <div id="doneBanner" class="celebrate hidden">
+        Well done! You finished all of today's gentle knee exercises!
+      </div>
+
+      <div id="exerciseList"></div>
+
+      <div class="footer-reset">
+        <button id="resetWeekBtn" type="button" class="reset-link">Start a Fresh New Week (Clear Checkmarks)</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const SVGS = {
+        "ankle-pumps": `<svg viewBox="0 0 320 150" width="320" height="150"><rect x="10" y="128" width="300" height="6" rx="3" fill="#cbd5e1"/><rect x="35" y="75" width="75" height="53" rx="8" fill="#94a3b8"/><rect x="92" y="75" width="96" height="22" rx="10" fill="#0f766e"/><g class="anim-ankle"><rect x="182" y="84" width="44" height="16" rx="8" fill="#0d9488"/><path d="M236 66 L246 54 L256 66" fill="none" stroke="#16a34a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M236 112 L246 124 L256 112" fill="none" stroke="#2563eb" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g><text x="160" y="26" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Point toes UP, then gently DOWN</text></svg>`,
+        "heel-slides": `<svg viewBox="0 0 320 150" width="320" height="150"><rect x="10" y="130" width="300" height="6" rx="3" fill="#cbd5e1"/><rect x="46" y="64" width="58" height="66" rx="8" fill="#94a3b8"/><circle cx="75" cy="36" r="14" fill="#0f766e"/><rect x="64" y="52" width="24" height="36" rx="10" fill="#0f766e"/><line x1="82" y1="82" x2="145" y2="82" stroke="#0f766e" stroke-width="14" stroke-linecap="round"/><g class="anim-slide"><line x1="145" y1="82" x2="195" y2="124" stroke="#0d9488" stroke-width="13" stroke-linecap="round"/><ellipse cx="204" cy="126" rx="14" ry="7" fill="#115e59"/><text x="200" y="105" text-anchor="middle" font-size="14" font-weight="800" fill="#16a34a">← Slide →</text></g><text x="160" y="20" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Slide heel back, then forward slowly</text></svg>`,
+        "quad-squeeze": `<svg viewBox="0 0 320 150" width="320" height="150"><rect x="10" y="130" width="300" height="6" rx="3" fill="#cbd5e1"/><rect x="40" y="72" width="56" height="58" rx="8" fill="#94a3b8"/><circle cx="68" cy="40" r="14" fill="#0f766e"/><rect x="57" y="56" width="24" height="34" rx="10" fill="#0f766e"/><line x1="78" y1="88" x2="215" y2="88" stroke="#0f766e" stroke-width="16" stroke-linecap="round"/><rect x="198" y="98" width="28" height="32" rx="6" fill="#cbd5e1"/><ellipse class="anim-pulse" cx="142" cy="88" rx="28" ry="15" fill="#22c55e" opacity="0.7"/><text x="160" y="22" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Tighten thigh muscle for 5 seconds, then relax</text></svg>`,
+        "leg-raise": `<svg viewBox="0 0 320 150" width="320" height="150"><rect x="10" y="130" width="300" height="6" rx="3" fill="#cbd5e1"/><rect x="56" y="72" width="56" height="58" rx="8" fill="#94a3b8"/><circle cx="84" cy="36" r="14" fill="#0f766e"/><rect x="73" y="52" width="24" height="38" rx="10" fill="#0f766e"/><line x1="92" y1="88" x2="140" y2="88" stroke="#0f766e" stroke-width="14" stroke-linecap="round"/><g class="anim-raise"><line x1="138" y1="92" x2="218" y2="92" stroke="#0d9488" stroke-width="13" stroke-linecap="round"/><ellipse cx="224" cy="88" rx="11" ry="7" fill="#115e59"/></g><text x="160" y="20" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Lift foot straight up, hold 3s, lower slowly</text></svg>`,
+        "seated-march": `<svg viewBox="0 0 320 150" width="320" height="150"><rect x="10" y="130" width="300" height="6" rx="3" fill="#cbd5e1"/><rect x="105" y="74" width="110" height="56" rx="10" fill="#94a3b8"/><circle cx="160" cy="36" r="14" fill="#0f766e"/><rect x="142" y="52" width="36" height="38" rx="12" fill="#0f766e"/><g class="anim-march-l"><rect x="122" y="88" width="18" height="40" rx="8" fill="#0d9488"/></g><g class="anim-march-r"><rect x="180" y="88" width="18" height="40" rx="8" fill="#14b8a6"/></g><text x="160" y="20" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Lift Left knee, then Right knee slowly</text></svg>`,
+        "sit-stand": `<svg viewBox="0 0 320 150" width="320" height="150"><rect x="10" y="132" width="300" height="6" rx="3" fill="#cbd5e1"/><rect x="74" y="86" width="54" height="46" rx="8" fill="#94a3b8"/><g class="anim-rise"><circle cx="152" cy="44" r="14" fill="#0f766e"/><rect x="139" y="60" width="26" height="38" rx="10" fill="#0f766e"/><line x1="145" y1="96" x2="142" y2="128" stroke="#0d9488" stroke-width="11" stroke-linecap="round"/><line x1="159" y1="96" x2="162" y2="128" stroke="#0d9488" stroke-width="11" stroke-linecap="round"/></g><text x="235" y="84" text-anchor="middle" font-size="14" font-weight="800" fill="#16a34a">↑ Stand Up</text><text x="235" y="104" text-anchor="middle" font-size="13" font-weight="700" fill="#475569">Use hands!</text><text x="160" y="20" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Stand up slowly, then sit back down gently</text></svg>`,
+        "heel-raise": `<svg viewBox="0 0 320 150" width="320" height="150"><rect x="10" y="132" width="300" height="6" rx="3" fill="#cbd5e1"/><rect x="86" y="66" width="12" height="66" rx="4" fill="#64748b"/><rect x="52" y="96" width="46" height="10" rx="4" fill="#94a3b8"/><g class="anim-tiptoe"><circle cx="155" cy="40" r="14" fill="#0f766e"/><rect x="142" y="56" width="26" height="40" rx="10" fill="#0f766e"/><line x1="142" y1="68" x2="96" y2="74" stroke="#0d9488" stroke-width="8" stroke-linecap="round"/><line x1="150" y1="96" x2="150" y2="128" stroke="#0d9488" stroke-width="11" stroke-linecap="round"/><line x1="162" y1="96" x2="162" y2="128" stroke="#0d9488" stroke-width="11" stroke-linecap="round"/></g><text x="235" y="96" text-anchor="middle" font-size="14" font-weight="800" fill="#16a34a">↑ Lift Heels</text><text x="160" y="20" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Hold chair back • Lift heels gently up &amp; down</text></svg>`,
+        "indoor-walk": `<svg viewBox="0 0 320 150" width="320" height="150"><rect x="10" y="132" width="300" height="6" rx="3" fill="#cbd5e1"/><g class="anim-walk"><circle cx="160" cy="42" r="14" fill="#0f766e"/><rect x="148" y="58" width="24" height="38" rx="10" fill="#0f766e"/><line x1="154" y1="96" x2="140" y2="128" stroke="#0d9488" stroke-width="10" stroke-linecap="round"/><line x1="166" y1="96" x2="180" y2="128" stroke="#14b8a6" stroke-width="10" stroke-linecap="round"/></g><text x="160" y="20" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Walk slowly around the house on flat floor</text></svg>`,
+        "calf-stretch": `<svg viewBox="0 0 320 150" width="320" height="150"><rect x="10" y="132" width="300" height="6" rx="3" fill="#cbd5e1"/><rect x="78" y="66" width="12" height="66" rx="4" fill="#64748b"/><circle cx="145" cy="42" r="14" fill="#0f766e"/><rect x="132" y="58" width="24" height="38" rx="10" fill="#0f766e"/><line x1="134" y1="68" x2="88" y2="74" stroke="#0d9488" stroke-width="8" stroke-linecap="round"/><line x1="140" y1="96" x2="124" y2="128" stroke="#0d9488" stroke-width="10" stroke-linecap="round"/><line x1="150" y1="96" x2="196" y2="128" stroke="#0f766e" stroke-width="10" stroke-linecap="round"/><circle class="anim-pulse" cx="182" cy="118" r="12" fill="#22c55e" opacity="0.75"/><text x="160" y="20" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Hold chair • Step 1 foot back, keep heel flat</text></svg>`,
+        "hamstring-stretch": `<svg viewBox="0 0 320 150" width="320" height="150"><rect x="10" y="132" width="300" height="6" rx="3" fill="#cbd5e1"/><rect x="66" y="84" width="58" height="48" rx="8" fill="#94a3b8"/><g class="anim-lean"><circle cx="116" cy="42" r="14" fill="#0f766e"/><rect x="104" y="58" width="24" height="36" rx="10" fill="#0f766e"/></g><line x1="118" y1="92" x2="208" y2="126" stroke="#0d9488" stroke-width="12" stroke-linecap="round"/><circle class="anim-pulse" cx="166" cy="112" r="12" fill="#22c55e" opacity="0.75"/><text x="160" y="20" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Sit near edge • 1 heel out • Lean forward slightly</text></svg>`
+      };
+
+      const MOVES = {
+        ankle: {
+          title: "Ankle Pumps (Warm-Up)",
+          svg: "ankle-pumps",
+          sec: 60,
+          timeLabel: "1 min (10-15 times)",
+          steps: ["Sit comfortably on a sturdy chair.", "Slowly point your toes UP toward you, then DOWN.", "Move both feet slowly to wake up blood flow."],
+          tip: "Great for reducing knee stiffness before standing up."
+        },
+        slides: {
+          title: "Seated Heel Slides",
+          svg: "heel-slides",
+          sec: 120,
+          timeLabel: "2 mins (8-10 times each leg)",
+          steps: ["Sit upright on a sturdy chair.", "Slide one heel gently back under the chair as far as feels comfortable.", "Slide it slowly forward again. Switch legs."],
+          tip: "Never force a deep bend — stop if you feel sharp pain."
+        },
+        quad: {
+          title: "Seated Thigh Squeeze",
+          svg: "quad-squeeze",
+          sec: 120,
+          timeLabel: "2 mins (8 times each leg)",
+          steps: ["Sit with one leg resting straight out on a low stool or floor.", "Gently tighten the front thigh muscle and hold for 5 seconds.", "Relax completely for 3 seconds, then repeat."],
+          tip: "Strong thigh muscles protect the knee joint without impact."
+        },
+        raise: {
+          title: "Seated Straight Leg Lift",
+          svg: "leg-raise",
+          sec: 120,
+          timeLabel: "2 mins (6-8 times each leg)",
+          steps: ["Sit tall with your back supported on a chair.", "Slowly straighten one leg out in front of you.", "Hold for 3 seconds, then lower your foot gently down."],
+          tip: "Move slowly — no swinging or rushing."
+        },
+        march: {
+          title: "Gentle Seated Marching",
+          svg: "seated-march",
+          sec: 120,
+          timeLabel: "2 mins (Slow & steady)",
+          steps: ["Sit tall on a sturdy chair with feet flat on the floor.", "Lift your left knee up a little, then put it down.", "Lift your right knee up a little, then put it down."],
+          tip: "Keep your breathing calm and steady."
+        },
+        sitstand: {
+          title: "Chair Stand-Up (With Hands)",
+          svg: "sit-stand",
+          sec: 120,
+          timeLabel: "2 mins (5-8 slow times)",
+          steps: ["Sit on a sturdy chair with armrests (or near a table).", "Use your hands to help push up slowly to standing.", "Pause 2 seconds, then sit back down gently."],
+          tip: "Rest 10 seconds between stands if your legs feel tired."
+        },
+        heelraise: {
+          title: "Chair-Supported Heel Raises",
+          svg: "heel-raise",
+          sec: 120,
+          timeLabel: "2 mins (8-10 slow times)",
+          steps: ["Stand behind a sturdy chair and hold the backrest with BOTH hands.", "Slowly lift both heels a little off the floor.", "Lower your heels slowly back down."],
+          tip: "Always keep both hands on the chair for safe balance."
+        },
+        walk2: {
+          title: "Gentle Indoor Walk (2 Mins)",
+          svg: "indoor-walk",
+          sec: 120,
+          timeLabel: "2 mins (Flat floor)",
+          steps: ["Walk slowly around the living room or hallway.", "Take comfortable, easy steps — no rushing.", "Stop and sit down if your knee starts to throb."],
+          tip: "Wear comfortable non-slip slippers or shoes."
+        },
+        walk3: {
+          title: "Gentle Indoor Walk (3 Mins)",
+          svg: "indoor-walk",
+          sec: 180,
+          timeLabel: "3 mins (Flat floor)",
+          steps: ["Walk slowly around the living room or hallway.", "Keep your shoulders relaxed and look forward.", "You can break this into two short walks if you prefer."],
+          tip: "Short gentle walks beat sitting for hours!"
+        },
+        walk4: {
+          title: "Gentle Indoor Walk (4 Mins)",
+          svg: "indoor-walk",
+          sec: 240,
+          timeLabel: "4 mins (Flat floor)",
+          steps: ["Walk at an easy, steady pace around the house.", "Swing your arms lightly and breathe normally.", "Sit and rest anytime you need a break."],
+          tip: "You can do 2 mins now and 2 mins later if needed."
+        },
+        walk5: {
+          title: "Gentle Indoor Walk (5 Mins)",
+          svg: "indoor-walk",
+          sec: 300,
+          timeLabel: "5 mins (Flat floor)",
+          steps: ["Walk slowly on a flat, clear floor inside the house.", "Take steady steps and keep your knees soft (not locked).", "Rest on a chair anytime if your knee feels tight."],
+          tip: "Great job staying active instead of sitting!"
+        },
+        calf: {
+          title: "Standing Calf Stretch (Hold Chair)",
+          svg: "calf-stretch",
+          sec: 120,
+          timeLabel: "2 mins (20s each side x 2)",
+          steps: ["Stand behind a sturdy chair and hold it with both hands.", "Step one foot back slightly and keep that back heel flat on the floor.", "Feel a gentle stretch in your calf for 20 seconds, then switch sides."],
+          tip: "It should feel like a light stretch, never painful."
+        },
+        hamstring: {
+          title: "Seated Back-of-Leg Stretch",
+          svg: "hamstring-stretch",
+          sec: 120,
+          timeLabel: "2 mins (20s each side x 2)",
+          steps: ["Sit near the front edge of a sturdy chair.", "Stretch one leg straight out with your heel on the floor.", "Keep your back tall and lean forward just a tiny bit for 20 seconds."],
+          tip: "Keep your knee soft and breathe out gently."
+        }
+      };
+
+      const DAYS = [
+        { day: 1, title: "Day 1: Gentle Start", mins: "10 mins total", items: ["ankle", "slides", "quad", "walk3", "calf"] },
+        { day: 2, title: "Day 2: Easy Leg Strength", mins: "10 mins total", items: ["march", "raise", "sitstand", "walk2", "hamstring"] },
+        { day: 3, title: "Day 3: Smooth Mobility & Walk", mins: "12 mins total", items: ["ankle", "slides", "heelraise", "walk5", "calf"] },
+        { day: 4, title: "Day 4: Light Stretch & Flow", mins: "10 mins total", items: ["ankle", "quad", "march", "hamstring", "walk2"] },
+        { day: 5, title: "Day 5: Steady Support", mins: "12 mins total", items: ["slides", "raise", "sitstand", "walk4", "calf"] },
+        { day: 6, title: "Day 6: Balance & Walk", mins: "12 mins total", items: ["ankle", "heelraise", "march", "walk5", "hamstring"] },
+        { day: 7, title: "Day 7: Relaxed Sunday Stretch", mins: "10 mins total", items: ["slides", "quad", "walk4", "calf"] }
+      ];
+
+      const STORAGE_KEY = "poi_knee_care_v1";
+      let state = { activeDay: 1, mode: "ok", done: {} };
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+        if (saved && typeof saved === "object") state = Object.assign(state, saved);
+      } catch (e) {}
+
+      let activeTimer = null, activeTimerKey = null, activeLeft = 0;
+
+      function save() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
+
+      function beep() {
+        try {
+          const ctx = new (window.AudioContext || window.webkitAudioContext)();
+          const osc = ctx.createOscillator(), gain = ctx.createGain();
+          osc.type = "sine"; osc.frequency.value = 528;
+          gain.gain.setValueAtTime(0.15, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.6);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(); osc.stop(ctx.currentTime + 0.6);
+        } catch (e) {}
+      }
+
+      function readAloud(text) {
+        try {
+          if (!("speechSynthesis" in window)) return;
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = "en-US"; u.rate = 0.85;
+          window.speechSynthesis.speak(u);
+        } catch (e) {}
+      }
+
+      function fmtTime(sec) {
+        const m = Math.floor(sec / 60), s = sec % 60;
+        return m + ":" + (s < 10 ? "0" : "") + s;
+      }
+
+      function stopTimer() {
+        if (activeTimer) { clearInterval(activeTimer); activeTimer = null; }
+        activeTimerKey = null;
+      }
+
+      function isDayComplete(dayObj) {
+        return dayObj.items.every((_, idx) => !!state.done[dayObj.day + "-" + idx]);
+      }
+
+      function render() {
+        const okBtn = document.getElementById("btnFeelOk");
+        const restBtn = document.getElementById("btnFeelRest");
+        okBtn.className = "big-btn btn-ok" + (state.mode === "ok" ? " active" : "");
+        restBtn.className = "big-btn btn-warn" + (state.mode === "rest" ? " active" : "");
+
+        document.getElementById("restPanel").classList.toggle("hidden", state.mode !== "rest");
+        document.getElementById("programPanel").classList.toggle("hidden", state.mode === "rest");
+        if (state.mode === "rest") return;
+
+        const weekGrid = document.getElementById("weekGrid");
+        weekGrid.innerHTML = "";
+        let daysFinished = 0;
+        DAYS.forEach((d) => {
+          const done = isDayComplete(d);
+          if (done) daysFinished++;
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "day-pill" + (state.activeDay === d.day ? " active" : "") + (done ? " complete" : "");
+          b.innerHTML = "Day " + d.day + "<span>" + (done ? "\u2705" : "\u25CB") + "</span>";
+          b.addEventListener("click", () => { stopTimer(); state.activeDay = d.day; save(); render(); });
+          weekGrid.appendChild(b);
+        });
+
+        const curDay = DAYS.find((d) => d.day === state.activeDay) || DAYS[0];
+        const doneToday = curDay.items.filter((_, i) => !!state.done[curDay.day + "-" + i]).length;
+        document.getElementById("progFill").style.width = Math.round((doneToday / curDay.items.length) * 100) + "%";
+        document.getElementById("progText").textContent = "Today: " + doneToday + " of " + curDay.items.length + " moves done  \u2022  Week: " + daysFinished + " of 7 days complete";
+
+        document.getElementById("dayTitle").textContent = curDay.title;
+        document.getElementById("daySub").textContent = "Daily time: " + curDay.mins + " \u2022 Tap each box when finished";
+        document.getElementById("doneBanner").classList.toggle("hidden", doneToday < curDay.items.length);
+
+        const list = document.getElementById("exerciseList");
+        list.innerHTML = "";
+
+        curDay.items.forEach((moveKey, idx) => {
+          const mv = MOVES[moveKey];
+          const key = curDay.day + "-" + idx;
+          const isDone = !!state.done[key];
+          const isRunning = activeTimerKey === key;
+          const shownSec = isRunning ? activeLeft : mv.sec;
+
+          const card = document.createElement("div");
+          card.className = "ex-card" + (isDone ? " done" : "");
+
+          card.innerHTML =
+            '<div class="ex-head"><span class="ex-num">Move ' + (idx + 1) + ' of ' + curDay.items.length + '</span><span class="ex-time">' + mv.timeLabel + '</span></div>' +
+            '<div class="ex-title">' + mv.title + '</div>' +
+            '<div class="svg-stage">' + SVGS[mv.svg] + '</div>' +
+            '<ol class="ex-steps">' + mv.steps.map((s) => '<li>' + s + '</li>').join("") + '</ol>' +
+            '<div class="ex-tip"><strong>Tip:</strong> ' + mv.tip + '</div>' +
+            '<div class="timer-display" id="td-' + key + '">' + fmtTime(shownSec) + '</div>';
+
+          const tRow = document.createElement("div");
+          tRow.className = "timer-row";
+
+          const tBtn = document.createElement("button");
+          tBtn.type = "button";
+          tBtn.className = "big-btn " + (isRunning ? "btn-warn" : "btn-primary");
+          tBtn.textContent = isRunning ? "Pause Timer" : "Start Timer";
+          tBtn.addEventListener("click", () => {
+            if (activeTimerKey === key) {
+              stopTimer(); render();
+            } else {
+              stopTimer();
+              activeTimerKey = key;
+              activeLeft = mv.sec;
+              render();
+              activeTimer = setInterval(() => {
+                activeLeft -= 1;
+                const el = document.getElementById("td-" + key);
+                if (el) el.textContent = fmtTime(Math.max(0, activeLeft));
+                if (activeLeft <= 0) {
+                  stopTimer();
+                  beep();
+                  readAloud("Time is up! Well done.");
+                  state.done[key] = true;
+                  save();
+                  render();
+                }
+              }, 1000);
+            }
+          });
+
+          const speakBtn = document.createElement("button");
+          speakBtn.type = "button";
+          speakBtn.className = "big-btn btn-secondary";
+          speakBtn.textContent = "Listen";
+          speakBtn.addEventListener("click", () => {
+            readAloud(mv.title + ". " + mv.steps.join(" "));
+          });
+
+          tRow.appendChild(tBtn);
+          tRow.appendChild(speakBtn);
+          card.appendChild(tRow);
+
+          const chkBtn = document.createElement("button");
+          chkBtn.type = "button";
+          chkBtn.className = "big-btn " + (isDone ? "btn-done" : "btn-ok");
+          chkBtn.textContent = isDone ? "\u2705 Completed (Tap to undo)" : "Mark This Move Done";
+          chkBtn.addEventListener("click", () => {
+            if (activeTimerKey === key) stopTimer();
+            state.done[key] = !isDone;
+            if (state.done[key]) beep();
+            save();
+            render();
+          });
+          card.appendChild(chkBtn);
+          list.appendChild(card);
+        });
+      }
+
+      document.getElementById("btnFeelOk").addEventListener("click", () => { state.mode = "ok"; save(); render(); });
+      document.getElementById("btnFeelRest").addEventListener("click", () => { stopTimer(); state.mode = "rest"; save(); render(); });
+      document.getElementById("resetWeekBtn").addEventListener("click", () => {
+        if (confirm("Clear all checkmarks and start a fresh new week?")) {
+          stopTimer(); state.done = {}; state.activeDay = 1; save(); render();
+        }
+      });
+      render();
+    })();
+  </script>
+</body>
+</html>
