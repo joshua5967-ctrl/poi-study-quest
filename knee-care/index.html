@@ -80,6 +80,8 @@
     .big-btn:active { transform: scale(0.98); }
     .btn-ok { background: var(--ok-soft); color: #14532d; border-color: #22c55e; }
     .btn-ok.active { background: #16a34a; color: #fff; }
+    .btn-seated { background: #e0f2fe; color: #075985; border-color: #38bdf8; }
+    .btn-seated.active { background: #0284c7; color: #fff; }
     .btn-warn { background: var(--warn-soft); color: #78350f; border-color: #f59e0b; }
     .btn-warn.active { background: #d97706; color: #fff; }
     .btn-primary { background: var(--primary); color: #fff; }
@@ -228,7 +230,8 @@
     <div class="card">
       <div class="section-title">Step 1: How does your knee feel today?</div>
       <div class="checkin-btns">
-        <button id="btnFeelOk" type="button" class="big-btn btn-ok">Feels okay or a little stiff (Start Today's Moves)</button>
+        <button id="btnFeelOk" type="button" class="big-btn btn-ok">Feels okay or a little stiff (Full Gentle Moves)</button>
+        <button id="btnFeelSeated" type="button" class="big-btn btn-seated">Knee feels sensitive today (Seated-Only Moves)</button>
         <button id="btnFeelRest" type="button" class="big-btn btn-warn">Very swollen, hot, or sharp pain (Rest Day Mode)</button>
       </div>
     </div>
@@ -656,14 +659,22 @@
       };
 
       const DAYS = [
-        { day: 1, title: "Day 1: Gentle Start", mins: "10 mins total", items: ["ankle", "slides", "quad", "walk3", "calf"] },
-        { day: 2, title: "Day 2: Easy Leg Strength", mins: "10 mins total", items: ["march", "raise", "sitstand", "walk2", "hamstring"] },
-        { day: 3, title: "Day 3: Smooth Mobility & Walk", mins: "12 mins total", items: ["ankle", "slides", "heelraise", "walk5", "calf"] },
-        { day: 4, title: "Day 4: Light Stretch & Flow", mins: "10 mins total", items: ["ankle", "quad", "march", "hamstring", "walk2"] },
-        { day: 5, title: "Day 5: Steady Support", mins: "12 mins total", items: ["slides", "raise", "sitstand", "walk4", "calf"] },
-        { day: 6, title: "Day 6: Balance & Walk", mins: "12 mins total", items: ["ankle", "heelraise", "march", "walk5", "hamstring"] },
-        { day: 7, title: "Day 7: Relaxed Sunday Stretch", mins: "10 mins total", items: ["slides", "quad", "walk4", "calf"] }
+        { day: 1, title: "Day 1: Gentle Start", mins: "10 mins total", seatedMins: "7 mins total (All Seated)", items: ["ankle", "slides", "quad", "walk3", "calf"], seatedItems: ["ankle", "slides", "quad", "hamstring"] },
+        { day: 2, title: "Day 2: Easy Leg Strength", mins: "10 mins total", seatedMins: "7 mins total (All Seated)", items: ["march", "raise", "sitstand", "walk2", "hamstring"], seatedItems: ["ankle", "march", "raise", "hamstring"] },
+        { day: 3, title: "Day 3: Smooth Mobility & Walk", mins: "12 mins total", seatedMins: "7 mins total (All Seated)", items: ["ankle", "slides", "heelraise", "walk5", "calf"], seatedItems: ["ankle", "slides", "quad", "march"] },
+        { day: 4, title: "Day 4: Light Stretch & Flow", mins: "10 mins total", seatedMins: "7 mins total (All Seated)", items: ["ankle", "quad", "march", "hamstring", "walk2"], seatedItems: ["ankle", "quad", "march", "hamstring"] },
+        { day: 5, title: "Day 5: Steady Support", mins: "12 mins total", seatedMins: "7 mins total (All Seated)", items: ["slides", "raise", "sitstand", "walk4", "calf"], seatedItems: ["ankle", "slides", "raise", "hamstring"] },
+        { day: 6, title: "Day 6: Balance & Walk", mins: "12 mins total", seatedMins: "7 mins total (All Seated)", items: ["ankle", "heelraise", "march", "walk5", "hamstring"], seatedItems: ["ankle", "slides", "march", "quad"] },
+        { day: 7, title: "Day 7: Relaxed Sunday Stretch", mins: "10 mins total", seatedMins: "7 mins total (All Seated)", items: ["slides", "quad", "walk4", "calf"], seatedItems: ["ankle", "slides", "quad", "hamstring"] }
       ];
+
+      function getDayItems(dayObj) {
+        return state.mode === "seated" ? dayObj.seatedItems : dayObj.items;
+      }
+
+      function moveDoneKey(dayNum, moveKey) {
+        return dayNum + "-" + moveKey;
+      }
 
       const STORAGE_KEY = "poi_knee_care_v1";
       let state = { activeDay: 1, mode: "ok", done: {} };
@@ -763,13 +774,20 @@
       }
 
       function isDayComplete(dayObj) {
-        return dayObj.items.every((_, idx) => !!state.done[dayObj.day + "-" + idx]);
+        const items = getDayItems(dayObj);
+        return items.every((m, idx) => !!state.done[moveDoneKey(dayObj.day, m)] || !!state.done[dayObj.day + "-" + idx]);
+      }
+
+      function isMoveDone(dayNum, moveKey, idx) {
+        return !!state.done[moveDoneKey(dayNum, moveKey)] || (state.mode === "ok" && !!state.done[dayNum + "-" + idx]);
       }
 
       function render() {
         const okBtn = document.getElementById("btnFeelOk");
+        const seatedBtn = document.getElementById("btnFeelSeated");
         const restBtn = document.getElementById("btnFeelRest");
         okBtn.className = "big-btn btn-ok" + (state.mode === "ok" ? " active" : "");
+        seatedBtn.className = "big-btn btn-seated" + (state.mode === "seated" ? " active" : "");
         restBtn.className = "big-btn btn-warn" + (state.mode === "rest" ? " active" : "");
 
         document.getElementById("restPanel").classList.toggle("hidden", state.mode !== "rest");
@@ -791,21 +809,26 @@
         });
 
         const curDay = DAYS.find((d) => d.day === state.activeDay) || DAYS[0];
-        const doneToday = curDay.items.filter((_, i) => !!state.done[curDay.day + "-" + i]).length;
-        document.getElementById("progFill").style.width = Math.round((doneToday / curDay.items.length) * 100) + "%";
-        document.getElementById("progText").textContent = "Today: " + doneToday + " of " + curDay.items.length + " moves done  \u2022  Week: " + daysFinished + " of 7 days complete";
+        const items = getDayItems(curDay);
+        const doneToday = items.filter((m, i) => isMoveDone(curDay.day, m, i)).length;
+        document.getElementById("progFill").style.width = Math.round((doneToday / items.length) * 100) + "%";
+        document.getElementById("progText").textContent = "Today: " + doneToday + " of " + items.length + " moves done  \u2022  Week: " + daysFinished + " of 7 days complete";
 
-        document.getElementById("dayTitle").textContent = curDay.title;
-        document.getElementById("daySub").textContent = "Daily time: " + curDay.mins + " \u2022 Tap each box when finished";
-        document.getElementById("doneBanner").classList.toggle("hidden", doneToday < curDay.items.length);
+        const isSeated = state.mode === "seated";
+        const banner = document.getElementById("dayBanner");
+        banner.style.background = isSeated ? "#f0f9ff" : "#f0fdfa";
+        banner.style.borderColor = isSeated ? "#38bdf8" : "#5eead4";
+        document.getElementById("dayTitle").textContent = curDay.title + (isSeated ? " (Seated-Only)" : "");
+        document.getElementById("daySub").textContent = (isSeated ? "Seated-Only Mode: standing & walking moves hidden \u2022 " + curDay.seatedMins : "Daily time: " + curDay.mins + " \u2022 Tap each box when finished");
+        document.getElementById("doneBanner").classList.toggle("hidden", doneToday < items.length);
 
         const list = document.getElementById("exerciseList");
         list.innerHTML = "";
 
-        curDay.items.forEach((moveKey, idx) => {
+        items.forEach((moveKey, idx) => {
           const mv = MOVES[moveKey];
-          const key = curDay.day + "-" + idx;
-          const isDone = !!state.done[key];
+          const key = moveDoneKey(curDay.day, moveKey);
+          const isDone = isMoveDone(curDay.day, moveKey, idx);
           const isRunning = activeTimerKey === key;
           const shownSec = isRunning ? activeLeft : mv.sec;
 
@@ -813,7 +836,7 @@
           card.className = "ex-card" + (isDone ? " done" : "");
 
           card.innerHTML =
-            '<div class="ex-head"><span class="ex-num">Move ' + (idx + 1) + ' of ' + curDay.items.length + '</span><span class="ex-time">' + mv.timeLabel + '</span></div>' +
+            '<div class="ex-head"><span class="ex-num">Move ' + (idx + 1) + ' of ' + items.length + '</span><span class="ex-time">' + mv.timeLabel + '</span></div>' +
             '<div class="ex-title">' + mv.title + '</div>' +
             '<div class="svg-stage">' + SVGS[mv.svg] + '</div>' +
             '<ol class="ex-steps">' + mv.steps.map((s) => '<li>' + s + '</li>').join("") + '</ol>' +
@@ -845,8 +868,8 @@
                   readAloud("Time is up! Well done.");
                   state.done[key] = true;
                   save();
-                  const newDoneCount = curDay.items.filter((_, i) => !!state.done[curDay.day + "-" + i]).length;
-                  logKneeEvent("Day " + curDay.day + " — " + mv.title, newDoneCount + "/" + curDay.items.length + " moves done (Timer)", "Day " + curDay.day, newDoneCount === curDay.items.length ? "DAY_COMPLETE" : "MOVE_DONE");
+                  const newDoneCount = items.filter((m, i) => isMoveDone(curDay.day, m, i)).length;
+                  logKneeEvent("Day " + curDay.day + " — " + mv.title, newDoneCount + "/" + items.length + " moves done (Timer" + (isSeated ? ", Seated-Only" : "") + ")", "Day " + curDay.day, newDoneCount === items.length ? "DAY_COMPLETE" : "MOVE_DONE");
                   render();
                 }
               }, 1000);
@@ -881,10 +904,11 @@
           chkBtn.addEventListener("click", () => {
             if (activeTimerKey === key) stopTimer();
             state.done[key] = !isDone;
+            if (!state.done[key]) delete state.done[curDay.day + "-" + idx];
             if (state.done[key]) {
               beep();
-              const newDoneCount = curDay.items.filter((_, i) => !!state.done[curDay.day + "-" + i]).length;
-              logKneeEvent("Day " + curDay.day + " — " + mv.title, newDoneCount + "/" + curDay.items.length + " moves done", "Day " + curDay.day, newDoneCount === curDay.items.length ? "DAY_COMPLETE" : "MOVE_DONE");
+              const newDoneCount = items.filter((m, i) => isMoveDone(curDay.day, m, i)).length;
+              logKneeEvent("Day " + curDay.day + " — " + mv.title, newDoneCount + "/" + items.length + " moves done" + (isSeated ? " (Seated-Only)" : ""), "Day " + curDay.day, newDoneCount === items.length ? "DAY_COMPLETE" : "MOVE_DONE");
             }
             save();
             render();
@@ -894,7 +918,8 @@
         });
       }
 
-      document.getElementById("btnFeelOk").addEventListener("click", () => { state.mode = "ok"; save(); logKneeEvent("Daily Check-In", "Feels okay / mild stiff", "Day " + state.activeDay, "CHECKIN_OK"); render(); });
+      document.getElementById("btnFeelOk").addEventListener("click", () => { stopTimer(); state.mode = "ok"; save(); logKneeEvent("Daily Check-In", "Feels okay / mild stiff (Full Gentle Moves)", "Day " + state.activeDay, "CHECKIN_OK"); render(); });
+      document.getElementById("btnFeelSeated").addEventListener("click", () => { stopTimer(); state.mode = "seated"; save(); logKneeEvent("Daily Check-In", "Sensitive knee (Seated-Only Mode)", "Day " + state.activeDay, "CHECKIN_OK"); render(); });
       document.getElementById("btnFeelRest").addEventListener("click", () => { stopTimer(); state.mode = "rest"; save(); logKneeEvent("Daily Check-In", "Very swollen, hot, or sharp pain (Rest Day Mode)", "Day " + state.activeDay, "REST_DAY"); render(); });
       document.getElementById("resetWeekBtn").addEventListener("click", () => {
         if (confirm("Clear all checkmarks and start a fresh new week?")) {
