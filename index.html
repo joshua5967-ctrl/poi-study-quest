@@ -149,6 +149,15 @@
     .read-twice-box.checked { background: #ecfdf5; border-color: #34d399; color: #065f46; }
     .read-twice-box input { width: 18px; height: 18px; accent-color: #059669; cursor: pointer; flex-shrink: 0; }
     .listen-first-note { background: #fef3c7; border: 1.5px solid #f59e0b; color: #92400e; border-radius: 10px; padding: 7px 11px; font-size: 12.5px; font-weight: 700; margin: 8px 0 6px; }
+    .builder-banner { background: linear-gradient(135deg, #eef2ff, #ecfeff); border: 2px solid #818cf8; border-radius: 14px; padding: 14px; margin-bottom: 14px; }
+    .builder-badge { display: inline-block; background: #4f46e5; color: #fff; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px; margin-bottom: 6px; }
+    .builder-title { font-size: 18px; font-weight: 800; color: #1e1b4b; margin: 4px 0 6px; }
+    .builder-goal { font-size: 13.5px; color: #334155; margin: 0 0 10px; line-height: 1.45; }
+    .builder-tool-link { display: inline-block; background: #2563eb; color: #fff; text-decoration: none; font-weight: 800; font-size: 13px; padding: 9px 14px; border-radius: 10px; }
+    .builder-step { display: flex; align-items: flex-start; gap: 10px; background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; cursor: pointer; font-size: 13.5px; color: #1e293b; }
+    .builder-step.done { background: #ecfdf5; border-color: #34d399; color: #065f46; }
+    .builder-step input { width: 18px; height: 18px; margin-top: 2px; accent-color: #059669; flex-shrink: 0; }
+    .builder-ai-tip { background: #fef3c7; border: 1.5px solid #f59e0b; border-radius: 12px; padding: 10px 12px; font-size: 13px; color: #92400e; margin: 12px 0; }
   </style>
 </head>
 <body>
@@ -204,6 +213,7 @@
       <div id="questionCard" class="game-card"></div>
       <div id="lifeQuestCard" class="game-card hidden"></div>
       <div id="speakingCard" class="game-card hidden"></div>
+      <div id="builderCard" class="game-card hidden"></div>
 
       <div id="summaryCard" class="summary-card hidden">
         <h2 id="summaryTitle" style="margin:0; font-size:25px; font-weight:800;">Mission Complete!</h2>
@@ -597,7 +607,8 @@
         const lifeList = getLifeQuests(pData);
         const hasLife = lifeList.length > 0;
         const hasSpeak = Array.isArray(pData.speakingLab) && pData.speakingLab.length > 0;
-        if (!hasLife && !hasSpeak) { el.classList.add("hidden"); pProg.activeMode = "quiz"; return; }
+        const hasBuilder = !!(pData.builderLab && pData.builderLab.title);
+        if (!hasLife && !hasSpeak && !hasBuilder) { el.classList.add("hidden"); pProg.activeMode = "quiz"; return; }
         el.classList.remove("hidden");
         el.innerHTML = "";
         const tabs = [{ id: "quiz", label: "Core Quest", cls: "" }];
@@ -608,6 +619,10 @@
         if (hasSpeak) {
           const sCount = Object.keys(pProg.speakDone || {}).length;
           tabs.push({ id: "speak", label: `Speaking Lab (${sCount}/${pData.speakingLab.length})` + (sCount === pData.speakingLab.length ? " ✓" : ""), cls: "bonus" });
+        }
+        if (hasBuilder) {
+          const bDemo = !!(pProg.builderState && pProg.builderState.demoDone);
+          tabs.push({ id: "builder", label: "🛠️ Builder Lab" + (bDemo ? " ✓" : ""), cls: "bonus" });
         }
         tabs.forEach((t) => {
           const b = document.createElement("button");
@@ -895,6 +910,103 @@
         });
       }
 
+      function renderBuilderLab(container, rTabs, pData, pProg) {
+        rTabs.classList.add("hidden");
+        container.innerHTML = "";
+        const bl = pData.builderLab;
+        if (!bl) return;
+        if (!pProg.builderState) pProg.builderState = { steps: {}, bugText: "", demoDone: false, savedAt: "" };
+        const bs = pProg.builderState;
+        const steps = Array.isArray(bl.steps) ? bl.steps : [];
+        const doneSteps = steps.filter((_, i) => !!bs.steps[i]).length;
+
+        const ban = document.createElement("div"); ban.className = "builder-banner";
+        ban.innerHTML = `<div class="builder-badge">${bl.week || "Weekend Builder Hour"} • ${bl.phase || "Fri–Sun Afternoon"}</div><div class="builder-title">${bl.title}</div><p class="builder-goal">${bl.goal || ""}</p>`;
+        if (bl.toolUrl) {
+          const a = document.createElement("a");
+          a.className = "builder-tool-link"; a.href = bl.toolUrl; a.target = "_blank"; a.rel = "noopener noreferrer";
+          a.textContent = "Open " + (bl.toolName || "Builder Tool") + " ↗";
+          ban.appendChild(a);
+        }
+        container.appendChild(ban);
+
+        const stHdr = document.createElement("div");
+        stHdr.style.cssText = "font-weight:800;font-size:14px;color:var(--primary);margin:6px 0 8px;";
+        stHdr.textContent = `Build Steps (${doneSteps}/${steps.length} done) — afternoon mission (does not lock morning gaming):`;
+        container.appendChild(stHdr);
+
+        steps.forEach((stepTxt, idx) => {
+          const isStepDone = !!bs.steps[idx];
+          const lbl = document.createElement("label");
+          lbl.className = "builder-step" + (isStepDone ? " done" : "");
+          const cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = isStepDone;
+          cb.addEventListener("change", () => {
+            bs.steps[idx] = cb.checked;
+            playTone("tap"); saveState(); render();
+          });
+          const sp = document.createElement("span"); sp.textContent = `${idx + 1}. ${stepTxt}`;
+          lbl.appendChild(cb); lbl.appendChild(sp);
+          container.appendChild(lbl);
+        });
+
+        const tip = document.createElement("div"); tip.className = "builder-ai-tip";
+        tip.innerHTML = `<strong>🤖 AI Coach Rule:</strong> ${bl.aiRule || "Stuck? Ask Gemini for a hint why it is not working — never copy-paste the whole code!"}`;
+        container.appendChild(tip);
+
+        const bLbl = document.createElement("div");
+        bLbl.style.cssText = "font-weight:800;font-size:13.5px;color:var(--primary);margin:10px 0 6px;";
+        bLbl.textContent = "1 Bug I Fixed (or 1 Cool Upgrade I Added):";
+        container.appendChild(bLbl);
+
+        const ta = document.createElement("textarea");
+        ta.className = "reflect-input";
+        ta.placeholder = "Example: My fruit kept falling in the same spot, so I used a random X block...";
+        ta.value = bs.bugText || "";
+        ta.addEventListener("input", () => { bs.bugText = ta.value; saveState(); });
+        container.appendChild(ta);
+
+        const demoLbl = document.createElement("label");
+        demoLbl.className = "read-twice-box" + (bs.demoDone ? " checked" : "");
+        const demoCb = document.createElement("input"); demoCb.type = "checkbox"; demoCb.checked = !!bs.demoDone;
+        demoCb.addEventListener("change", () => {
+          bs.demoDone = demoCb.checked;
+          demoLbl.className = "read-twice-box" + (bs.demoDone ? " checked" : "");
+          playTone("tap"); saveState();
+        });
+        const demoSp = document.createElement("span");
+        demoSp.textContent = "I gave my 2-minute Sunday demo to Mum & Dad ✓";
+        demoLbl.appendChild(demoCb); demoLbl.appendChild(demoSp);
+        container.appendChild(demoLbl);
+
+        const saveBtn = document.createElement("button");
+        saveBtn.type = "button"; saveBtn.className = "primary-btn tutor";
+        saveBtn.textContent = bs.savedAt ? "Update Builder Progress (Saved " + bs.savedAt + ")" : "Save Builder Progress (+25 XP)";
+        saveBtn.addEventListener("click", () => {
+          const cleanBug = (bs.bugText || "").trim();
+          if (cleanBug.length < 5) { showToast("Write 1 short note on a bug you fixed or what you built!"); return; }
+          if (!bs.savedAt) pProg.xp += 25;
+          bs.savedAt = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+          playTone("ok");
+          if (bs.demoDone) launchConfetti();
+          const curDone = steps.filter((_, i) => !!bs.steps[i]).length;
+          enqueueEvent({
+            eventId: `${SESSION.dateISO}-${pData.playerName}-builder-${bs.demoDone ? "demo" : "wip"}-${Date.now()}`,
+            type: "tutor",
+            date: SESSION.dateISO,
+            player: pData.playerName,
+            category: "Builder Lab",
+            skill: `${bl.week || "Week 1"} — ${bl.title}`,
+            detail: `Steps: ${curDone}/${steps.length} | Demo: ${bs.demoDone ? "Yes" : "In Progress"}`,
+            response: cleanBug,
+            outcome: bs.demoDone ? "BUILDER_DEMO_DONE" : "BUILDER_IN_PROGRESS"
+          });
+          saveState();
+          showToast(bs.demoDone ? "Awesome Builder Demo logged! +25 XP" : "Builder progress saved!");
+          render();
+        });
+        container.appendChild(saveBtn);
+      }
+
       function render() {
         if (checkTimeLock()) return;
         const homeView = document.getElementById("homeView"), playView = document.getElementById("playView"), switchBtn = document.getElementById("switchBtn");
@@ -913,17 +1025,21 @@
 
         renderModeTabs(pData, pProg);
         const rTabs = document.getElementById("roundTabs"), qCard = document.getElementById("questionCard"), sumCard = document.getElementById("summaryCard");
-        const lCard = document.getElementById("lifeQuestCard"), sCard = document.getElementById("speakingCard");
+        const lCard = document.getElementById("lifeQuestCard"), sCard = document.getElementById("speakingCard"), bCard = document.getElementById("builderCard");
 
         if (pProg.activeMode === "life" && getLifeQuests(pData).length > 0) {
-          qCard.classList.add("hidden"); sumCard.classList.add("hidden"); sCard.classList.add("hidden"); lCard.classList.remove("hidden");
+          qCard.classList.add("hidden"); sumCard.classList.add("hidden"); sCard.classList.add("hidden"); bCard.classList.add("hidden"); lCard.classList.remove("hidden");
           renderLifeQuest(lCard, rTabs, pData, pProg); return;
         }
         if (pProg.activeMode === "speak" && pData.speakingLab) {
-          qCard.classList.add("hidden"); sumCard.classList.add("hidden"); lCard.classList.add("hidden"); sCard.classList.remove("hidden");
+          qCard.classList.add("hidden"); sumCard.classList.add("hidden"); lCard.classList.add("hidden"); bCard.classList.add("hidden"); sCard.classList.remove("hidden");
           renderSpeakingLab(sCard, rTabs, pData, pProg); return;
         }
-        lCard.classList.add("hidden"); sCard.classList.add("hidden"); rTabs.classList.remove("hidden");
+        if (pProg.activeMode === "builder" && pData.builderLab) {
+          qCard.classList.add("hidden"); sumCard.classList.add("hidden"); lCard.classList.add("hidden"); sCard.classList.add("hidden"); bCard.classList.remove("hidden");
+          renderBuilderLab(bCard, rTabs, pData, pProg); return;
+        }
+        lCard.classList.add("hidden"); sCard.classList.add("hidden"); bCard.classList.add("hidden"); rTabs.classList.remove("hidden");
 
         const currentQ = pData.questions[Math.min(pProg.idx, totalQ - 1)];
         rTabs.innerHTML = "";
