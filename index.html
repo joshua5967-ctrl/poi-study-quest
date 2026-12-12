@@ -145,6 +145,10 @@
     .anim-push-r { animation: pushRight 1.6s ease-in-out infinite; }
     .anim-hop { animation: hopJump 2.1s ease-in-out infinite; }
     .anim-sway { transform-origin: 180px 44px; animation: swayScale 2.6s ease-in-out infinite; }
+    .read-twice-box { display: flex; align-items: center; gap: 10px; background: #eff6ff; border: 2px solid #93c5fd; border-radius: 12px; padding: 10px 12px; margin: 10px 0; cursor: pointer; font-size: 13px; font-weight: 700; color: #1e40af; user-select: none; }
+    .read-twice-box.checked { background: #ecfdf5; border-color: #34d399; color: #065f46; }
+    .read-twice-box input { width: 18px; height: 18px; accent-color: #059669; cursor: pointer; flex-shrink: 0; }
+    .listen-first-note { background: #fef3c7; border: 1.5px solid #f59e0b; color: #92400e; border-radius: 10px; padding: 7px 11px; font-size: 12.5px; font-weight: 700; margin: 8px 0 6px; }
   </style>
 </head>
 <body>
@@ -240,7 +244,8 @@
         "kata-hubung": `<svg viewBox="0 0 360 88" width="360" height="88"><rect x="6" y="10" width="82" height="68" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/><text x="47" y="35" text-anchor="middle" font-size="12" font-weight="800" fill="#1e40af">kerana</text><text x="47" y="55" text-anchor="middle" font-size="10" fill="#1e3a5f">Reason (Why)</text><rect x="94" y="10" width="82" height="68" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/><text x="135" y="35" text-anchor="middle" font-size="12" font-weight="800" fill="#166534">supaya</text><text x="135" y="55" text-anchor="middle" font-size="10" fill="#14532d">Goal (So that)</text><rect x="182" y="10" width="82" height="68" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/><text x="223" y="35" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">walaupun</text><text x="223" y="55" text-anchor="middle" font-size="10" fill="#78350f">Contrast</text><rect x="270" y="10" width="84" height="68" rx="10" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.5"/><text x="312" y="35" text-anchor="middle" font-size="12" font-weight="800" fill="#6d28d9">manakala</text><text x="312" y="55" text-anchor="middle" font-size="10" fill="#4c1d95">2 people</text></svg>`,
         "chinese-bridge": `<svg viewBox="0 0 360 94" width="360" height="94"><rect class="anim-bob" x="14" y="16" width="136" height="58" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="82" y="40" text-anchor="middle" font-size="15" font-weight="800" fill="#1e40af">只要 (zhǐyào)</text><text x="82" y="60" text-anchor="middle" font-size="11" fill="#1e3a5f">Condition: As long as</text><text x="180" y="50" text-anchor="middle" font-size="20" font-weight="800" fill="#7c3aed">⟹</text><rect class="anim-pulse" x="210" y="16" width="136" height="58" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="278" y="40" text-anchor="middle" font-size="15" font-weight="800" fill="#166534">就 (jiù)</text><text x="278" y="60" text-anchor="middle" font-size="11" fill="#14532d">Result: Then surely</text></svg>`,
         "brothers-chat": `<svg viewBox="0 0 360 96" width="360" height="96"><g class="anim-bob"><rect x="14" y="14" width="150" height="50" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="89" y="36" text-anchor="middle" font-size="12" font-weight="800" fill="#1e40af">JOHN SPEAKS</text><text x="89" y="52" text-anchor="middle" font-size="11" fill="#1e3a5f">Ask / Reply clearly!</text></g><g class="anim-pulse"><rect x="196" y="30" width="150" height="50" rx="14" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/><text x="271" y="52" text-anchor="middle" font-size="12" font-weight="800" fill="#115e59">JOSEPH REPLIES</text><text x="271" y="68" text-anchor="middle" font-size="11" fill="#134e4a">Demo to Mum &amp; Dad!</text></g></svg>`,
-        "english-fix": `<svg viewBox="0 0 360 94" width="360" height="94"><rect class="anim-bob" x="10" y="16" width="102" height="58" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="61" y="40" text-anchor="middle" font-size="12" font-weight="800" fill="#1e40af">1. SUBJECT</text><text x="61" y="58" text-anchor="middle" font-size="10" fill="#1e3a5f">Who / What (1 or 2+)</text><text x="124" y="50" text-anchor="middle" font-size="16" font-weight="800" fill="#1e3a5f">+</text><rect class="anim-pulse" x="136" y="16" width="102" height="58" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="187" y="40" text-anchor="middle" font-size="12" font-weight="800" fill="#166534">2. VERB TENSE</text><text x="187" y="58" text-anchor="middle" font-size="10" fill="#14532d">Matches who &amp; when</text><text x="250" y="50" text-anchor="middle" font-size="16" font-weight="800" fill="#1e3a5f">+</text><rect x="262" y="16" width="88" height="58" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="306" y="40" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">3. DETAIL</text><text x="306" y="58" text-anchor="middle" font-size="10" fill="#78350f">Clear &amp; complete!</text></svg>`
+        "english-fix": `<svg viewBox="0 0 360 94" width="360" height="94"><rect class="anim-bob" x="10" y="16" width="102" height="58" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="61" y="40" text-anchor="middle" font-size="12" font-weight="800" fill="#1e40af">1. SUBJECT</text><text x="61" y="58" text-anchor="middle" font-size="10" fill="#1e3a5f">Who / What (1 or 2+)</text><text x="124" y="50" text-anchor="middle" font-size="16" font-weight="800" fill="#1e3a5f">+</text><rect class="anim-pulse" x="136" y="16" width="102" height="58" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="187" y="40" text-anchor="middle" font-size="12" font-weight="800" fill="#166534">2. VERB TENSE</text><text x="187" y="58" text-anchor="middle" font-size="10" fill="#14532d">Matches who &amp; when</text><text x="250" y="50" text-anchor="middle" font-size="16" font-weight="800" fill="#1e3a5f">+</text><rect x="262" y="16" width="88" height="58" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="306" y="40" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">3. DETAIL</text><text x="306" y="58" text-anchor="middle" font-size="10" fill="#78350f">Clear &amp; complete!</text></svg>`,
+        "lab-safety": `<svg viewBox="0 0 360 110" width="360" height="110"><rect x="8" y="10" width="166" height="90" rx="12" fill="#ecfdf5" stroke="#16a34a" stroke-width="2"/><text x="91" y="28" text-anchor="middle" font-size="11" font-weight="800" fill="#166534">✓ SAFE LAB HABITS</text><g class="anim-bob"><rect x="24" y="38" width="22" height="14" rx="5" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/><rect x="52" y="38" width="22" height="14" rx="5" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/><line x1="46" y1="45" x2="52" y2="45" stroke="#0284c7" stroke-width="2"/></g><polygon points="126,38 140,38 152,72 114,72" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><rect x="128" y="32" width="10" height="6" fill="#93c5fd" stroke="#2563eb" stroke-width="1.5"/><circle class="anim-pulse" cx="133" cy="58" r="4" fill="#22c55e"/><circle class="anim-bob" cx="127" cy="64" r="3" fill="#38bdf8"/><text x="91" y="90" text-anchor="middle" font-size="10" font-weight="700" fill="#14532d">Wear goggles • Report spills</text><rect x="186" y="10" width="166" height="90" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/><text x="269" y="28" text-anchor="middle" font-size="11" font-weight="800" fill="#991b1b">✗ LAB DANGERS (NO!)</text><circle class="anim-pulse" cx="230" cy="54" r="16" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/><line x1="219" y1="43" x2="241" y2="65" stroke="#dc2626" stroke-width="2.5"/><text x="230" y="58" text-anchor="middle" font-size="11" font-weight="800" fill="#991b1b">🍔</text><circle class="anim-pulse" cx="308" cy="54" r="16" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/><line x1="297" y1="43" x2="319" y2="65" stroke="#dc2626" stroke-width="2.5"/><text x="308" y="58" text-anchor="middle" font-size="11" font-weight="800" fill="#991b1b">🏃</text><text x="269" y="90" text-anchor="middle" font-size="10" font-weight="700" fill="#991b1b">No eating, running, or sniffing</text></svg>`
       };
 
       let CONFIG = { activeSession: "sessions/2026-12-11.json", webhookUrl: "", passPct: 80, minReadSeconds: 3 };
@@ -305,7 +310,7 @@
       let state = { sound: true, player: null, progress: {} };
       for (const k of Object.keys(SESSION.players)) state.progress[k] = freshProgress();
 
-      let audioCtx = null, matchState = { leftSel: null, matched: [], errors: 0 }, builderSelected = [], multiSelected = [], micFailCount = {};
+      let audioCtx = null, matchState = { leftSel: null, matched: [], errors: 0 }, builderSelected = [], multiSelected = [], micFailCount = {}, spokenListenedMap = {}, readTwiceChecked = {};
       let readGuardLeft = 0, readGuardTimer = null, lastGuardedKey = null, sessionTimerInterval = null;
       let eventQueue = [];
 
@@ -451,8 +456,34 @@
           const banner = document.getElementById("readGuardBanner");
           const opts = document.querySelectorAll("[data-guarded='1']");
           if (readGuardLeft > 0) { if (banner) banner.textContent = `Read carefully... answers unlock in ${readGuardLeft}s`; opts.forEach((b) => { b.disabled = true; }); }
-          else { if (banner) banner.classList.add("hidden"); opts.forEach((b) => { b.disabled = false; }); }
+          else { if (banner) banner.classList.add("hidden"); opts.forEach((b) => { b.disabled = (b.dataset.rtLocked === "1" || b.dataset.emptyLocked === "1"); }); }
         }, 1000);
+      }
+
+      function needsReadTwice(q) {
+        if (q.requireReadTwice) return true;
+        if (state.player !== "joseph") return false;
+        if (q.type === "multi") return true;
+        const hay = ((q.topic || "") + " " + (q.subject || "") + " " + (q.prompt || "")).toLowerCase();
+        return /pemahaman|comprehension|passage|petikan|baca petikan|reading/.test(hay);
+      }
+
+      function buildReadTwiceBox(rtKey, labelText, onToggle) {
+        const isChecked = !!readTwiceChecked[rtKey];
+        const lbl = document.createElement("label");
+        lbl.className = "read-twice-box" + (isChecked ? " checked" : "");
+        const cb = document.createElement("input");
+        cb.type = "checkbox"; cb.checked = isChecked;
+        cb.addEventListener("change", () => {
+          readTwiceChecked[rtKey] = cb.checked;
+          lbl.className = "read-twice-box" + (cb.checked ? " checked" : "");
+          playTone("tap");
+          if (onToggle) onToggle(cb.checked); else render();
+        });
+        const sp = document.createElement("span");
+        sp.textContent = labelText;
+        lbl.appendChild(cb); lbl.appendChild(sp);
+        return lbl;
       }
 
       function getCorrectCount(pProg) { return Object.values(pProg.answered).filter(Boolean).length; }
@@ -663,10 +694,14 @@
         container.appendChild(optList);
 
         const lbl = document.createElement("div"); lbl.style.cssText = "margin-top:12px;font-weight:700;font-size:13px;color:var(--primary);";
-        lbl.textContent = "Why did you pick this? (Required — write 1 short sentence before saving)";
+        lbl.textContent = lq.reasonPrompt || (state.player === "john"
+          ? 'Why did you pick this? Finish: "Because... and then what will happen next..."'
+          : "Why did you pick this? (Required — write 1 short sentence before saving)");
         container.appendChild(lbl);
 
-        const ta = document.createElement("textarea"); ta.className = "reflect-input"; ta.placeholder = "I chose this because..."; ta.value = draft.reason || "";
+        const ta = document.createElement("textarea"); ta.className = "reflect-input";
+        ta.placeholder = lq.reasonPlaceholder || (state.player === "john" ? "Because... and then what will happen next is..." : "I chose this because...");
+        ta.value = draft.reason || "";
         container.appendChild(ta);
 
         const hasValidReason = (txt) => {
@@ -779,16 +814,36 @@
             card.appendChild(dBox);
           }
 
+          const needsListenFirst = !done && !isDemo && (item.requireListenFirst || (state.player === "john" && item.group === "chinese"));
+          const hasListened = !!spokenListenedMap[item.id];
+          if (needsListenFirst && !hasListened) {
+            const ln = document.createElement("div"); ln.className = "listen-first-note";
+            ln.textContent = "Step 1: Tap 🔊 Listen (or 🐢 Slow) first to hear the model sound, then speak!";
+            card.appendChild(ln);
+          }
+
           const row = document.createElement("div"); row.className = "btn-row";
           const listenBtn = document.createElement("button"); listenBtn.type = "button"; listenBtn.className = "primary-btn secondary"; listenBtn.textContent = "🔊 Listen";
-          listenBtn.addEventListener("click", () => speakText(item.phrase, item.lang, 1.0));
+          listenBtn.addEventListener("click", () => {
+            const wasFirst = needsListenFirst && !spokenListenedMap[item.id];
+            spokenListenedMap[item.id] = true;
+            speakText(item.phrase, item.lang, 1.0);
+            if (wasFirst) render();
+          });
           const slowBtn = document.createElement("button"); slowBtn.type = "button"; slowBtn.className = "primary-btn secondary"; slowBtn.textContent = "🐢 Slow";
-          slowBtn.addEventListener("click", () => speakText(item.phrase, item.lang, 0.78));
+          slowBtn.addEventListener("click", () => {
+            const wasFirst = needsListenFirst && !spokenListenedMap[item.id];
+            spokenListenedMap[item.id] = true;
+            speakText(item.phrase, item.lang, 0.78);
+            if (wasFirst) render();
+          });
           row.appendChild(listenBtn); row.appendChild(slowBtn);
 
           const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
           if (SR && !done) {
-            const micBtn = document.createElement("button"); micBtn.type = "button"; micBtn.className = "primary-btn tutor"; micBtn.textContent = "🎤 Speak Aloud";
+            const micBtn = document.createElement("button"); micBtn.type = "button"; micBtn.className = "primary-btn tutor";
+            micBtn.textContent = (needsListenFirst && !hasListened) ? "🔒 Listen First" : "🎤 Speak Aloud";
+            if (needsListenFirst && !hasListened) micBtn.disabled = true;
             micBtn.addEventListener("click", () => {
               try {
                 if ("speechSynthesis" in window) window.speechSynthesis.cancel();
@@ -826,6 +881,7 @@
           if (showManualBtn) {
             const selfBtn = document.createElement("button"); selfBtn.type = "button"; selfBtn.className = "primary-btn whatsapp";
             selfBtn.textContent = isDemo ? "Practised Together ✓" : (SR ? "Practised Aloud ✓ (Mic Fallback)" : "Practised Aloud ✓");
+            if (needsListenFirst && !hasListened) selfBtn.disabled = true;
             selfBtn.addEventListener("click", () => {
               pProg.speakDone[item.id] = "self"; pProg.xp += 10; playTone("ok");
               enqueueEvent({ eventId: `${SESSION.dateISO}-${pData.playerName}-speak-${item.id}`, type: "verbal", date: SESSION.dateISO, player: pData.playerName, category: item.subject, skill: item.id, detail: item.phrase, response: isDemo ? "(Practised brothers demo)" : "(Mic fallback — practised aloud)", outcome: "PRACTISED_ALOUD" });
@@ -964,18 +1020,22 @@
             if (q.suffix) { const sf = document.createElement("span"); sf.className = "blank-affix"; sf.textContent = q.suffix; wrap.appendChild(sf); }
             container.appendChild(wrap);
 
+            const needRTInput = needsReadTwice(q);
+            const rtKeyInput = `${state.player}-${qIdx}-${pProg.attempts}`;
             const chk = document.createElement("button"); chk.type = "button"; chk.className = "primary-btn"; chk.textContent = "Check Answer"; chk.disabled = true;
-            inp.addEventListener("input", () => { chk.disabled = inp.value.trim().length === 0; });
+            const syncInputBtn = () => { chk.disabled = inp.value.trim().length === 0 || (needRTInput && !readTwiceChecked[rtKeyInput]); };
+            if (needRTInput) container.appendChild(buildReadTwiceBox(rtKeyInput, "I read the passage and question twice before submitting", syncInputBtn));
+            inp.addEventListener("input", syncInputBtn);
             const submitInput = () => {
               const val = inp.value.trim();
-              if (!val) return;
+              if (!val || (needRTInput && !readTwiceChecked[rtKeyInput])) return;
               if (!pProg.typedAnswers) pProg.typedAnswers = {};
               pProg.typedAnswers[qIdx] = (q.prefix || "") + val + (q.suffix || "");
               const ok = checkInputAnswer(val, q);
               recordAnswer(qIdx, ok, pProg, q); render();
             };
             chk.addEventListener("click", submitInput);
-            inp.addEventListener("keydown", (e) => { if (e.key === "Enter" && inp.value.trim()) submitInput(); });
+            inp.addEventListener("keydown", (e) => { if (e.key === "Enter" && inp.value.trim() && (!needRTInput || readTwiceChecked[rtKeyInput])) submitInput(); });
             container.appendChild(chk);
             setTimeout(() => { try { inp.focus(); } catch (e) {} }, 60);
           }
@@ -1011,8 +1071,15 @@
           });
           container.appendChild(list);
           if (!isDone) {
+            const needRTMulti = needsReadTwice(q);
+            const rtKeyMulti = `${state.player}-${qIdx}-${pProg.attempts}`;
+            const rtDoneMulti = !needRTMulti || !!readTwiceChecked[rtKeyMulti];
+            if (needRTMulti) container.appendChild(buildReadTwiceBox(rtKeyMulti, "I read the question and ALL choices twice before submitting"));
             const chk = document.createElement("button"); chk.type = "button"; chk.className = "primary-btn"; chk.textContent = "Check Selection";
-            chk.dataset.guarded = "1"; chk.disabled = readGuardLeft > 0 || multiSelected.length === 0;
+            chk.dataset.guarded = "1";
+            chk.dataset.rtLocked = rtDoneMulti ? "0" : "1";
+            chk.dataset.emptyLocked = multiSelected.length === 0 ? "1" : "0";
+            chk.disabled = readGuardLeft > 0 || multiSelected.length === 0 || !rtDoneMulti;
             chk.addEventListener("click", () => {
               const sortedUser = multiSelected.slice().sort((a, b) => a - b);
               const sortedAns = (q.answers || []).slice().sort((a, b) => a - b);
@@ -1034,12 +1101,16 @@
             const gb = document.createElement("div"); gb.id = "readGuardBanner"; gb.className = "read-guard" + (readGuardLeft <= 0 ? " hidden" : "");
             gb.textContent = `Read carefully... answers unlock in ${readGuardLeft}s`; container.appendChild(gb);
           }
+          const needRTMcq = !isDone && needsReadTwice(q);
+          const rtKeyMcq = `${state.player}-${qIdx}-${pProg.attempts}`;
+          const rtDoneMcq = !needRTMcq || !!readTwiceChecked[rtKeyMcq];
+          if (needRTMcq) container.appendChild(buildReadTwiceBox(rtKeyMcq, "I read the passage and question twice before answering"));
           const list = document.createElement("div"); list.className = "options-list";
           const letters = ["A", "B", "C", "D"];
           const shownOpts = seededShuffle(q.options.map((text, origIdx) => ({ text, origIdx })), pProg.shuffleSeed * 97 + qIdx * 13 + 7);
           shownOpts.forEach((optObj, dIdx) => {
             const btn = document.createElement("button"); btn.type = "button"; btn.className = "opt-btn";
-            if (!isDone) { btn.dataset.guarded = "1"; if (readGuardLeft > 0) btn.disabled = true; }
+            if (!isDone) { btn.dataset.guarded = "1"; btn.dataset.rtLocked = rtDoneMcq ? "0" : "1"; if (readGuardLeft > 0 || !rtDoneMcq) btn.disabled = true; }
             else { btn.disabled = true; if (optObj.origIdx === q.answer) btn.classList.add("correct"); }
             btn.innerHTML = `<span class="opt-letter">${letters[dIdx]}</span><span>${optObj.text}</span>`;
             btn.addEventListener("click", () => { recordAnswer(qIdx, optObj.origIdx === q.answer, pProg, q); render(); });
