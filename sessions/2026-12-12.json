@@ -718,19 +718,19 @@
         }
       ],
       "builderLab": {
-        "week": "Week 1 • Coding & Logic",
+        "week": "Level 0 • Week 1 (Total Beginner)",
         "phase": "Sat–Sun 4:00 PM Builder Hour",
-        "title": "Catch the Falling Fruit Game (Scratch)",
-        "goal": "Build your own playable 1-level game in Scratch where you move a catcher left/right to catch falling fruit and score points!",
-        "toolName": "Scratch Editor",
-        "toolUrl": "https://scratch.mit.edu/projects/editor/",
-        "aiRule": "If your blocks don't work, ask Gemini for a hint why — don't ask it to build the whole game for you!",
+        "title": "Minecraft Coding Puzzles (Zero Experience Needed!)",
+        "goal": "No typing and no coding knowledge needed! Just snap colorful puzzle blocks together to help your Minecraft character walk, turn, and complete fun mini-levels.",
+        "toolName": "Code.org Minecraft (Free Puzzles)",
+        "toolUrl": "https://studio.code.org/s/mc/lessons/1/levels/1",
+        "aiRule": "Take your time! If a puzzle fails, watch where your character stopped and change just ONE block at a time.",
         "steps": [
-          "Pick a catcher sprite (bowl or cat) and code Left / Right arrow keys to move it.",
-          "Add a fruit sprite that starts at a random X spot at the top and falls down.",
-          "Make a Score variable that adds +1 and plays a sound when the catcher touches the fruit.",
-          "Sunday Upgrade: Add a 30-second countdown timer OR a falling rock/bomb to dodge!",
-          "Give a 2-minute demo to Mum & Dad: show your game, name 1 bug you fixed, and 1 future idea."
+          "Tap the blue 'Open Code.org Minecraft' button above (no login needed — just close any pop-up and pick Steve or Alex).",
+          "Finish Level 1 and Level 2 by dragging 'move forward' blocks under 'when run', then tap Run!",
+          "Keep going at your own pace up to Level 5 (or Level 6 if you're having fun!).",
+          "Sunday Play: Try 2 more levels (Level 6 to Level 8) and see how the 'repeat' block saves you clicks!",
+          "2-Minute Family Demo: Show Mum & Dad your favorite level and explain which block made it work."
         ]
       }
     },
@@ -1437,19 +1437,19 @@
         }
       ],
       "builderLab": {
-        "week": "Week 1 • Coding & Logic",
+        "week": "Level 0 • Week 1 (Total Beginner)",
         "phase": "Sat–Sun 4:00 PM Builder Hour",
-        "title": "Number Guesser or 5-Question Mini Quiz (Python / HTML+JS)",
-        "goal": "Build an interactive game in Python (or HTML/JS) with score/attempts tracking and clean error handling so bad input never crashes it.",
-        "toolName": "Online Python Editor",
-        "toolUrl": "https://www.programiz.com/python-programming/online-compiler/",
-        "aiRule": "Use AI as a debugging coach: paste your error and ask 'Why did this happen?' instead of copy-pasting full solutions.",
+        "title": "Minecraft Hero's Journey Puzzles (Zero Experience Needed!)",
+        "goal": "Start from zero with zero typing! Snap visual logic blocks to guide the Agent through guided puzzles that teach how computers follow step-by-step instructions.",
+        "toolName": "Code.org Hero's Journey (Free Puzzles)",
+        "toolUrl": "https://studio.code.org/s/hero/lessons/1/levels/1",
+        "aiRule": "If the Agent gets stuck, hit Reset and watch step-by-step where it went wrong — fixing mistakes is how real builders learn!",
         "steps": [
-          "Build the core game: computer picks a random number (1–50) with Higher/Lower hints, OR asks 5 custom trivia questions.",
-          "Track total attempts or score and display a clear result message at the end.",
-          "Add input validation so typing letters or blank spaces doesn't crash the game.",
-          "Sunday Upgrade: Add Easy/Hard difficulty modes OR a 'Play Again?' loop with a best-score tracker.",
-          "Give a 2-minute demo to Mum & Dad: explain how it works, 1 bug you fixed, and 1 upgrade you'd add."
+          "Tap the blue 'Open Code.org Hero's Journey' button above (no account needed — close any intro pop-up and start Level 1).",
+          "Complete Levels 1 to 3 by snapping movement blocks together and tapping Run.",
+          "Try Levels 4 to 6 — notice how the 'repeat' block lets you avoid dragging the same block 5 times.",
+          "Sunday Challenge: Push to Level 8 (or tap 'Show Code' at the top right to peek at the real JavaScript behind your blocks!).",
+          "2-Minute Family Demo: Show Mum & Dad 1 tricky level you solved and explain how you fixed a mistake."
         ]
       }
     }
