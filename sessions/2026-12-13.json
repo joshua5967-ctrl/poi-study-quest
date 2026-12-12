@@ -1,0 +1,1544 @@
+{
+  "dateISO": "2026-12-13",
+  "dateCode": "1213",
+  "dateLabel": "Sunday, 13 Dec 2026 (v3 Adaptive Tutor)",
+  "unlockAtISO": "2026-12-13T10:00:00+08:00",
+  "players": {
+    "john": {
+      "code": "JHN",
+      "playerName": "John",
+      "displayName": "John (Std 4 Adaptive v3)",
+      "levelBadge": "Std 3 to Std 4",
+      "desc": "25 Core Qs (5 subjects incl. English, Pass: 20/25) + 5 Life Quests + 12 Speaking Labs",
+      "rounds": [
+        {
+          "id": "mth",
+          "title": "1. Math (5)"
+        },
+        {
+          "id": "chn",
+          "title": "2. Chinese (5)"
+        },
+        {
+          "id": "bm",
+          "title": "3. BM (5)"
+        },
+        {
+          "id": "sci",
+          "title": "4. Science (5)"
+        },
+        {
+          "id": "eng",
+          "title": "5. English (5)"
+        }
+      ],
+      "lifeQuest": [
+        {
+          "id": "jlq1",
+          "theme": "Honesty & Integrity",
+          "title": "Checking My Own Work",
+          "scenario": "On Sunday morning, you finish a tricky Math word problem quickly and want to rush to play.",
+          "options": [
+            "Double-check my addition and subtraction steps honestly before tapping Submit.",
+            "Guess the answer quickly so I can finish faster.",
+            "Ask Joseph to tell me the final number."
+          ],
+          "takeaway": "Checking your own steps builds real skill and honest confidence!"
+        },
+        {
+          "id": "jlq2",
+          "theme": "Money Management",
+          "title": "Three-Item Sunday Market Budget",
+          "scenario": "You have RM 30 for Sunday snacks and stationery. You want a RM 12 notebook, a RM 6 pen, and a RM 15 keychain.",
+          "options": [
+            "Add all three prices first (12 + 6 + 15 = RM 33), see it is over RM 30, and skip the keychain.",
+            "Buy the keychain first and hope the cashier gives a discount.",
+            "Ask Mum to top up RM 3 without checking the total."
+          ],
+          "takeaway": "Adding all prices BEFORE buying keeps you in control of your budget!"
+        },
+        {
+          "id": "jlq3",
+          "theme": "Personal Responsibility",
+          "title": "Sunday Prep for the New Week",
+          "scenario": "It is Sunday evening and tomorrow is Monday. Your school bag, stationery, and clothes are still scattered.",
+          "options": [
+            "Pack my stationery, books, and clothes neatly tonight so Monday morning is calm.",
+            "Leave everything until Monday morning when everyone is rushing.",
+            "Only tidy my desk and leave my bag messy."
+          ],
+          "takeaway": "Preparing the night before makes the whole week smoother!"
+        },
+        {
+          "id": "jlq4",
+          "theme": "Smart Tech & AI Habits",
+          "title": "Listening Before Speaking",
+          "scenario": "In Chinese Speaking Lab, a phrase has a tone you are not sure how to pronounce.",
+          "options": [
+            "Tap Listen (or Slow) first, copy the tones carefully, and then tap Speak Aloud.",
+            "Tap Speak Aloud immediately and mumble quickly.",
+            "Skip listening and say it in English."
+          ],
+          "takeaway": "Listening to the model voice first trains your ear and sharpens your Mandarin tones!"
+        },
+        {
+          "id": "jlq5",
+          "theme": "Teamwork & Leadership",
+          "title": "Sunday Builder Demo Together",
+          "scenario": "At 4:00 PM Builder Hour, it is time to polish your Code.org Minecraft level and demo it to Mum and Dad.",
+          "options": [
+            "Practise explaining which block fixed my bug, and cheer Joseph on during his demo too.",
+            "Only watch Joseph's demo and hide my screen.",
+            "Say my level is boring and refuse to show it."
+          ],
+          "takeaway": "Sharing what you built—and cheering for your brother—makes family demos awesome!"
+        }
+      ],
+      "speakingLab": [
+        {
+          "id": "j-cn-1",
+          "group": "chinese",
+          "subject": "Chinese",
+          "lang": "zh-CN",
+          "phrase": "今天星期天。",
+          "guide": "Jīntiān xīngqītiān.",
+          "meaning": "Today is Sunday."
+        },
+        {
+          "id": "j-cn-2",
+          "group": "chinese",
+          "subject": "Chinese",
+          "lang": "zh-CN",
+          "phrase": "我帮妈妈扫地。",
+          "guide": "Wǒ bāng māma sǎodì.",
+          "meaning": "I help Mum sweep the floor."
+        },
+        {
+          "id": "j-cn-3",
+          "group": "chinese",
+          "subject": "Chinese",
+          "lang": "zh-CN",
+          "phrase": "我喜欢打羽球。",
+          "guide": "Wǒ xǐhuan dǎ yǔqiú.",
+          "meaning": "I like playing badminton."
+        },
+        {
+          "id": "j-cn-4",
+          "group": "chinese",
+          "subject": "Chinese",
+          "lang": "zh-CN",
+          "phrase": "我每天存钱。",
+          "guide": "Wǒ měitiān cúnqián.",
+          "meaning": "I save money every day."
+        },
+        {
+          "id": "j-cn-5",
+          "group": "chinese",
+          "subject": "Chinese",
+          "lang": "zh-CN",
+          "phrase": "我认真做功课。",
+          "guide": "Wǒ rènzhēn zuò gōngkè.",
+          "meaning": "I do my homework carefully."
+        },
+        {
+          "id": "j-bm-1",
+          "group": "bahasa",
+          "subject": "Bahasa Melayu",
+          "lang": "ms-MY",
+          "phrase": "Pada hari Ahad, saya mengemas meja belajar saya.",
+          "guide": "Pa-da ha-ri A-had, sa-ya me-nge-mas me-ja be-la-jar sa-ya.",
+          "meaning": "On Sunday, I tidy my study desk."
+        },
+        {
+          "id": "j-bm-2",
+          "group": "bahasa",
+          "subject": "Bahasa Melayu",
+          "lang": "ms-MY",
+          "phrase": "Saya menukar cadar katil supaya bilik bersih.",
+          "guide": "Sa-ya me-nu-kar ca-dar ka-til su-pa-ya bi-lik ber-sih.",
+          "meaning": "I change the bedsheet so the room is clean."
+        },
+        {
+          "id": "j-bm-3",
+          "group": "bahasa",
+          "subject": "Bahasa Melayu",
+          "lang": "ms-MY",
+          "phrase": "Saya menyediakan alat tulis untuk hari esok.",
+          "guide": "Sa-ya me-nye-di-a-kan a-lat tu-lis un-tuk ha-ri e-sok.",
+          "meaning": "I prepare my stationery for tomorrow."
+        },
+        {
+          "id": "j-bm-4",
+          "group": "bahasa",
+          "subject": "Bahasa Melayu",
+          "lang": "ms-MY",
+          "phrase": "Saya menyiram pokok bunga di halaman rumah.",
+          "guide": "Sa-ya me-nyi-ram po-kok bu-nga di ha-la-man ru-mah.",
+          "meaning": "I water the flowers in the house yard."
+        },
+        {
+          "id": "j-bm-5",
+          "group": "bahasa",
+          "subject": "Bahasa Melayu",
+          "lang": "ms-MY",
+          "phrase": "Kami sekeluarga makan malam bersama-sama.",
+          "guide": "Ka-mi se-ke-lu-ar-ga ma-kan ma-lam ber-sa-ma-sa-ma.",
+          "meaning": "Our family has dinner together."
+        },
+        {
+          "id": "j-demo-1",
+          "group": "together",
+          "isBrothersDemo": true,
+          "svgId": "brothers-chat",
+          "subject": "Chinese Dialogue",
+          "lang": "zh-CN",
+          "phrase": "哥哥，我准备好星期天的乐高拼图了，你呢？",
+          "guide": "Gēge, wǒ zhǔnbèi hǎo xīngqītiān de Lègāo pīntú le, nǐ ne?",
+          "meaning": "Brother, I'm ready for Sunday's Lego/coding puzzle—how about you?",
+          "dialogue": [
+            "John: 哥哥，我准备好星期天的任务了，你呢？",
+            "Joseph: 我也准备好了！下午四点我们一起做电脑拼图，再示范给爸爸妈妈看。",
+            "John: 太好了！我们一起加油！"
+          ]
+        },
+        {
+          "id": "j-demo-2",
+          "group": "together",
+          "isBrothersDemo": true,
+          "svgId": "brothers-chat",
+          "subject": "Bahasa Melayu Dialogue",
+          "lang": "ms-MY",
+          "phrase": "Abang, saya sudah mengemas alat tulis untuk hari esok!",
+          "guide": "A-bang, sa-ya su-dah me-nge-mas a-lat tu-lis un-tuk ha-ri e-sok!",
+          "meaning": "Brother, I have packed my stationery for tomorrow!",
+          "dialogue": [
+            "John: Abang, saya sudah mengemas alat tulis untuk hari esok!",
+            "Joseph: Bagus, John! Saya juga sudah menyusun buku dan beg sekolah.",
+            "John: Hebat! Mari kita tunjukkan projek kita kepada ayah dan emak petang ini."
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "jm1",
+          "round": 0,
+          "type": "input",
+          "placeholder": "Type the number (RM)",
+          "subject": "Math",
+          "topic": "3-Step Word Problem",
+          "svgId": "money-change",
+          "prompt": "LEVEL UP (3-Step): John has RM 60. He buys a notebook for RM 12, a pen for RM 5, and a badminton shuttlecock tube for RM 18. How much money does he have left? (Type number only)",
+          "answerText": "25",
+          "acceptedAnswers": [
+            "25",
+            "rm25",
+            "rm 25"
+          ],
+          "hint": "Step 1: Add all 3 items (12 + 5 + 18). Step 2: Subtract that total from 60.",
+          "explain": "Step 1: RM 12 + RM 5 + RM 18 = RM 35. Step 2: RM 60 − RM 35 = RM 25.",
+          "tutorNote": "Level-up from 12 Dec: John scored 2/2 first-try on 2-step money problems, so today introduces a 3-item addition before subtraction.",
+          "tutor": {
+            "svgId": "money-change",
+            "concept": "For a 3-step shopping problem, ADD all three items first (12 + 5 + 18 = 35), then SUBTRACT from your wallet (60 − 35 = 25).",
+            "workedExample": "Wallet RM 50, buy RM 10 + RM 8 + RM 7 → Total = 25 → Left = 50 − 25 = RM 25.",
+            "microCheck": {
+              "prompt": "If you buy items costing RM 10, RM 6, and RM 4, what is the total spent?",
+              "options": [
+                "RM 20 (10 + 6 + 4)",
+                "RM 14 (10 + 4 only)"
+              ],
+              "answer": 0
+            },
+            "retryVariant": {
+              "type": "input",
+              "placeholder": "Type the number (RM)",
+              "prompt": "John has RM 50. He buys stickers for RM 8, a ruler for RM 4, and a water bottle for RM 15. How much money is left? (Type number only)",
+              "answerText": "23",
+              "acceptedAnswers": [
+                "23",
+                "rm23",
+                "rm 23"
+              ],
+              "explain": "Step 1: 8 + 4 + 15 = RM 27. Step 2: 50 − 27 = RM 23."
+            }
+          }
+        },
+        {
+          "id": "jm2",
+          "round": 0,
+          "type": "input",
+          "placeholder": "Type fraction (e.g. 5/8)",
+          "subject": "Math",
+          "topic": "Fractions",
+          "svgId": "fraction-bar",
+          "prompt": "A pizza is cut into 8 equal slices. John eats 3 slices and Joseph eats 2 slices. What fraction of the pizza is LEFT? (Type like 3/8)",
+          "answerText": "3/8",
+          "acceptedAnswers": [
+            "3/8",
+            "3 / 8"
+          ],
+          "hint": "Total eaten = 3 + 2 = 5 slices. How many slices out of 8 are LEFT?",
+          "explain": "8 − 5 = 3 slices left, so the fraction left is 3/8.",
+          "tutorNote": "3-day delayed check on Fractions (missed on 10 Dec). Checks whether John reads 'LEFT' vs 'EATEN'.",
+          "tutor": {
+            "svgId": "fraction-bar",
+            "concept": "Read carefully! 'Eaten' = 3 + 2 = 5/8. 'LEFT' = 8 − 5 = 3/8.",
+            "workedExample": "6 equal pieces, 2 eaten → 6 − 2 = 4 left → 4/6.",
+            "microCheck": {
+              "prompt": "If 5 out of 8 slices are eaten, how many slices are LEFT?",
+              "options": [
+                "3 slices (3/8)",
+                "5 slices (5/8)"
+              ],
+              "answer": 0
+            },
+            "retryVariant": {
+              "type": "input",
+              "placeholder": "Type fraction (e.g. 4/10)",
+              "prompt": "A cake has 10 equal slices. John eats 2 slices and Joseph eats 3 slices. What fraction of the cake is LEFT? (Type like 5/10)",
+              "answerText": "5/10",
+              "acceptedAnswers": [
+                "5/10",
+                "5 / 10",
+                "1/2"
+              ],
+              "explain": "10 − (2 + 3) = 5 slices left → 5/10 (or 1/2)."
+            }
+          }
+        },
+        {
+          "id": "jm3",
+          "round": 0,
+          "type": "input",
+          "placeholder": "Type minutes (e.g. 45)",
+          "subject": "Math",
+          "topic": "Time",
+          "svgId": "clock-jump",
+          "prompt": "Sunday Builder Hour Demo starts at 4:35 PM and ends at 5:15 PM. How many minutes long is it? (Type number only)",
+          "answerText": "40",
+          "acceptedAnswers": [
+            "40",
+            "40 min",
+            "40 minutes"
+          ],
+          "hint": "From 4:35 to 5:00 is 25 minutes. Then add 15 more minutes!",
+          "explain": "25 minutes (to 5:00) + 15 minutes = 40 minutes.",
+          "tutorNote": "Delayed reinforcement on Time duration across the hour."
+        },
+        {
+          "id": "jm4",
+          "round": 0,
+          "type": "input",
+          "placeholder": "Type the number",
+          "subject": "Math",
+          "topic": "Division",
+          "svgId": "division-baskets",
+          "prompt": "63 marbles are shared equally into 7 bags. How many marbles are in each bag? (Type number only)",
+          "answerText": "9",
+          "acceptedAnswers": [
+            "9"
+          ],
+          "hint": "Think: 7 × ? = 63",
+          "explain": "63 ÷ 7 = 9 marbles in each bag.",
+          "tutorNote": "Consolidates 7-times table division."
+        },
+        {
+          "id": "jm5",
+          "round": 0,
+          "type": "input",
+          "placeholder": "Type the number",
+          "subject": "Math",
+          "topic": "Multiplication",
+          "prompt": "Each Lego tray holds 8 bricks. How many bricks are in 9 trays? (Type number only)",
+          "answerText": "72",
+          "acceptedAnswers": [
+            "72"
+          ],
+          "hint": "8 × 9 = ?",
+          "explain": "8 × 9 = 72 bricks."
+        },
+        {
+          "id": "jc1",
+          "round": 1,
+          "type": "match",
+          "subject": "Chinese",
+          "topic": "Character Match",
+          "prompt": "Match each Chinese word with its exact Pinyin & meaning:",
+          "pairs": [
+            {
+              "left": "干净",
+              "right": "gānjìng (clean)"
+            },
+            {
+              "left": "整齐",
+              "right": "zhěngqí (neat & tidy)"
+            },
+            {
+              "left": "帮忙",
+              "right": "bāngmáng (to help)"
+            },
+            {
+              "left": "星期天",
+              "right": "xīngqītiān (Sunday)"
+            }
+          ],
+          "explain": "干净 (clean), 整齐 (neat & tidy), 帮忙 (to help), 星期天 (Sunday).",
+          "tutorNote": "Reinforces 干净 which John missed on 12 Dec Attempt 1."
+        },
+        {
+          "id": "jc2",
+          "round": 1,
+          "type": "input",
+          "placeholder": "Type 1 character or Pinyin",
+          "subject": "Chinese",
+          "topic": "Compound Words",
+          "prompt": "Complete the Chinese word for 'clean' (type 1 character or Pinyin): 干___",
+          "answerText": "净",
+          "acceptedAnswers": [
+            "净",
+            "jing",
+            "jìng"
+          ],
+          "hint": "gān jìng = 干净 (clean).",
+          "explain": "干净 (gānjìng) means clean.",
+          "tutorNote": "Targeted re-test of 12 Dec Attempt-1 miss (干净)."
+        },
+        {
+          "id": "jc3",
+          "round": 1,
+          "type": "builder",
+          "subject": "Chinese",
+          "topic": "Sentence Order",
+          "prompt": "Build the Chinese sentence: 'Today I help Mum sweep the floor' (今天我帮妈妈扫地。):",
+          "tiles": [
+            "今天",
+            "我",
+            "帮",
+            "妈妈",
+            "扫地。"
+          ],
+          "answerText": "今天我帮妈妈扫地。",
+          "explain": "Time (今天) + Subject (我) + Verb (帮) + Person (妈妈) + Action (扫地。)."
+        },
+        {
+          "id": "jc4",
+          "round": 1,
+          "type": "mcq",
+          "subject": "Chinese",
+          "topic": "Reading",
+          "prompt": "读短文回答问题：\n「星期天下午，约翰和哥哥先测试电脑拼图，再示范给爸爸妈妈看。」\n约翰和哥哥星期天下午先做什么？",
+          "options": [
+            "先测试电脑拼图",
+            "先去公园踢足球",
+            "先去睡觉",
+            "先吃晚饭"
+          ],
+          "answer": 0,
+          "explain": "短文里写着「先测试电脑拼图，再示范给爸爸妈妈看」。",
+          "tutorNote": "Targets 12 Dec Attempt-1 miss on Chinese Reading sequence ('先……再……')."
+        },
+        {
+          "id": "jc5",
+          "round": 1,
+          "type": "input",
+          "placeholder": "Type Chinese or Pinyin",
+          "subject": "Chinese",
+          "topic": "Daily Sentence",
+          "prompt": "Fill in the Chinese word (or Pinyin) meaning 'sweep': 我帮妈妈___地。",
+          "answerText": "扫",
+          "acceptedAnswers": [
+            "扫",
+            "sao",
+            "sǎo"
+          ],
+          "hint": "sǎo dì = 扫地 (sweep the floor).",
+          "explain": "扫 (sǎo) means to sweep: 扫地 = sweep the floor."
+        },
+        {
+          "id": "jb1",
+          "round": 2,
+          "type": "input",
+          "placeholder": "Type 1 BM word",
+          "subject": "Bahasa Melayu",
+          "topic": "Kata Kerja",
+          "prompt": "Isi tempat kosong (1 perkataan): Pada pagi Ahad, John _____ cadar katilnya dengan kemas supaya biliknya bersih.",
+          "answerText": "menukar",
+          "acceptedAnswers": [
+            "menukar",
+            "tukar"
+          ],
+          "hint": "Tukar → me + nukar = menukar (change the bedsheet).",
+          "explain": "Kata kerja yang betul ialah 'menukar' (menukar cadar katil).",
+          "tutorNote": "Priority #1 BM: John missed 'menukar cadar' on BOTH Attempt 1 and Attempt 2 on 12 Dec. Repeat today + 3-day check on 16 Dec.",
+          "tutor": {
+            "svgId": "kata-hubung",
+            "concept": "When changing a bedsheet, the root word is 'tukar'. With prefix 'me-', 't' drops and becomes 'menukar' (menukar cadar).",
+            "workedExample": "tulis → menulis | tolong → menolong | tukar → menukar",
+            "microCheck": {
+              "prompt": "Which prefix form is correct for 'tukar' (change)?",
+              "options": [
+                "menukar",
+                "mentukar"
+              ],
+              "answer": 0
+            },
+            "retryVariant": {
+              "type": "input",
+              "placeholder": "Type 1 BM word",
+              "prompt": "Isi tempat kosong (1 perkataan): Setiap hujung minggu, ibu _____ sarung bantal yang baharu.",
+              "answerText": "menukar",
+              "acceptedAnswers": [
+                "menukar"
+              ],
+              "explain": "'tukar' + meN- = 'menukar' (huruf 't' digugurkan)."
+            }
+          }
+        },
+        {
+          "id": "jb2",
+          "round": 2,
+          "type": "input",
+          "placeholder": "Type 1 BM word",
+          "subject": "Bahasa Melayu",
+          "topic": "Kata Hubung",
+          "svgId": "kata-hubung",
+          "prompt": "Isi tempat kosong (1 perkataan — manakala / supaya): John menyapu lantai _____ Joseph menyusun buku di rak.",
+          "answerText": "manakala",
+          "acceptedAnswers": [
+            "manakala"
+          ],
+          "hint": "2 orang melakukan kerja yang berbeza pada masa yang sama → guna 'manakala'!",
+          "explain": "'manakala' digunakan apabila dua orang melakukan perbuatan berbeza pada masa yang sama.",
+          "tutorNote": "Targets 12 Dec Attempt-1 miss on 'manakala'."
+        },
+        {
+          "id": "jb3",
+          "round": 2,
+          "type": "input",
+          "placeholder": "Type 1 BM word",
+          "subject": "Bahasa Melayu",
+          "topic": "Penjodoh Bilangan",
+          "prompt": "Isi tempat kosong (1 perkataan — buah / batang / helai): Emak membeli dua _____ penyapu baharu di kedai.",
+          "answerText": "batang",
+          "acceptedAnswers": [
+            "batang"
+          ],
+          "hint": "Penyapu panjang dan bertangkai → guna 'batang'!",
+          "explain": "'batang' ialah penjodoh bilangan untuk benda panjang seperti penyapu, pensel, dan sungai.",
+          "tutorNote": "3-day delayed check on Penjodoh Bilangan (missed on 10 Dec)."
+        },
+        {
+          "id": "jb4",
+          "round": 2,
+          "type": "mcq",
+          "subject": "Bahasa Melayu",
+          "topic": "Pemahaman Ayat",
+          "prompt": "Pilih ayat yang paling BETUL dan gramatis:",
+          "options": [
+            "John mengemas beg sekolahnya sebelum tidur supaya tidak kelam-kabut esok.",
+            "John mengemas beg sekolahnya kerana tidak kelam-kabut esok.",
+            "John mengemas beg sekolah walaupun tidak kelam-kabut esok.",
+            "John mengemas beg sekolah pada masa esok."
+          ],
+          "answer": 0,
+          "explain": "'supaya' menunjukkan tujuan (so that he is not rushed tomorrow)."
+        },
+        {
+          "id": "jb5",
+          "round": 2,
+          "type": "builder",
+          "subject": "Bahasa Melayu",
+          "topic": "Bina Ayat",
+          "prompt": "Susun perkataan menjadi ayat yang betul:",
+          "tiles": [
+            "John",
+            "menyiapkan",
+            "tugasan",
+            "sebelum",
+            "bermain."
+          ],
+          "answerText": "John menyiapkan tugasan sebelum bermain.",
+          "explain": "Subjek (John) + Kata Kerja (menyiapkan) + Objek (tugasan) + Keterangan (sebelum bermain.)."
+        },
+        {
+          "id": "js1",
+          "round": 3,
+          "type": "input",
+          "placeholder": "Type 1 word (sunlight)",
+          "subject": "Science",
+          "topic": "Basic Needs of Plants",
+          "prompt": "Green plants need water, air, and _____ to make their own food. (Type 1 English word)",
+          "answerText": "sunlight",
+          "acceptedAnswers": [
+            "sunlight",
+            "light"
+          ],
+          "hint": "Plants get energy from the sun (s _ _ l _ g _ t).",
+          "explain": "Plants use water, air (carbon dioxide), and sunlight to make food through photosynthesis.",
+          "tutorNote": "Targets 12 Dec Attempt-1 miss on Basic Needs of Plants."
+        },
+        {
+          "id": "js2",
+          "round": 3,
+          "type": "multi",
+          "subject": "Science",
+          "topic": "Magnets",
+          "svgId": "magnet-poles",
+          "prompt": "Select ALL TRUE statements about magnets:",
+          "options": [
+            "North pole and South pole (N + S) attract each other.",
+            "Two South poles (S + S) repel each other.",
+            "Magnets attract plastic spoons and wooden rulers.",
+            "A magnet can attract iron nails and steel paperclips."
+          ],
+          "answers": [
+            0,
+            1,
+            3
+          ],
+          "explain": "Unlike poles attract (N+S), like poles repel (S+S), and magnets attract magnetic metals like iron and steel—not plastic or wood.",
+          "tutorNote": "2-day/3-day delayed check on Magnets (missed on 10 & 11 Dec)."
+        },
+        {
+          "id": "js3",
+          "round": 3,
+          "type": "input",
+          "placeholder": "Type transparent or opaque",
+          "subject": "Science",
+          "topic": "Light",
+          "svgId": "light-beam",
+          "prompt": "A clear glass window lets almost ALL light pass through so you can see outside clearly. Is it transparent or opaque? (Type 1 word)",
+          "answerText": "transparent",
+          "acceptedAnswers": [
+            "transparent"
+          ],
+          "hint": "Clear = trans _ _ _ _ _ _.",
+          "explain": "Transparent materials (clear glass, clean water) let almost all light pass through.",
+          "tutorNote": "2-day delayed check on Light (missed on 11 Dec)."
+        },
+        {
+          "id": "js4",
+          "round": 3,
+          "type": "mcq",
+          "subject": "Science",
+          "topic": "Variables",
+          "svgId": "variables",
+          "prompt": "John tests two toy cars on the same ramp: Car A is smooth plastic and Car B has rough sandpaper wheels. What is the MANIPULATED variable (what John changed)?",
+          "options": [
+            "The surface/type of the car wheels",
+            "The height of the ramp",
+            "How far the car rolls",
+            "The room temperature"
+          ],
+          "answer": 0,
+          "explain": "Manipulated = what YOU intentionally change (the wheels). Ramp height is kept constant; distance rolled is the responding variable."
+        },
+        {
+          "id": "js5",
+          "round": 3,
+          "type": "mcq",
+          "subject": "Science",
+          "topic": "Materials",
+          "prompt": "Why are cooking pot handles usually made of plastic or wood instead of metal?",
+          "options": [
+            "Plastic and wood are heat insulators so they do not burn your hand",
+            "Plastic and wood are heavier than metal",
+            "Metal melts when you touch it",
+            "Wood is transparent"
+          ],
+          "answer": 0,
+          "explain": "Pot bodies are metal (good heat conductors), while handles are plastic/wood (heat insulators) to keep hands safe."
+        },
+        {
+          "id": "jen1",
+          "round": 4,
+          "type": "input",
+          "placeholder": "Type does or do",
+          "subject": "English",
+          "topic": "Subject-Verb Agreement",
+          "svgId": "english-fix",
+          "prompt": "Fill in the correct verb (1 word — do / does): John _____ not forget to pack his school bag on Sunday night.",
+          "answerText": "does",
+          "acceptedAnswers": [
+            "does"
+          ],
+          "hint": "John = 1 person (he) → use 'does', NOT 'do'!",
+          "explain": "With a singular subject (John / he / she), always use 'does not' (never 'John don't').",
+          "tutorNote": "Targeted repeat of 12 Dec Attempt-1 miss on do/does."
+        },
+        {
+          "id": "jen2",
+          "round": 4,
+          "type": "input",
+          "placeholder": "Type on, in, or at",
+          "subject": "English",
+          "topic": "Prepositions",
+          "prompt": "Fill in the correct preposition (1 word — on / in / at): Our family demo starts _____ 4:00 PM today.",
+          "answerText": "at",
+          "acceptedAnswers": [
+            "at"
+          ],
+          "hint": "Clock times (4:00 PM, 10:00 AM) ALWAYS use 'at'!",
+          "explain": "Use 'at' for exact clock times ('at 4:00 PM'), 'on' for days ('on Sunday'), and 'in' for months/years.",
+          "tutorNote": "Targeted repeat of 12 Dec Attempt-1 miss on prepositions on/in/at."
+        },
+        {
+          "id": "jen3",
+          "round": 4,
+          "type": "input",
+          "placeholder": "Type 1 English word",
+          "subject": "English",
+          "topic": "Past Tense",
+          "prompt": "Fill in the correct past-tense verb (1 word): Yesterday, John _____ (build) a tower with his Lego bricks.",
+          "answerText": "built",
+          "acceptedAnswers": [
+            "built"
+          ],
+          "hint": "The past tense of 'build' ends with -t (not -ed!).",
+          "explain": "Irregular past tense: build → built."
+        },
+        {
+          "id": "jen4",
+          "round": 4,
+          "type": "multi",
+          "subject": "English",
+          "topic": "Sentence Check Diagnostic",
+          "svgId": "english-fix",
+          "prompt": "Select ALL sentences that are written in CORRECT standard English:",
+          "options": [
+            "Our family goes to the park on Sunday afternoon.",
+            "John does not leave his toys on the floor.",
+            "Yesterday he builded a big Lego house.",
+            "The Builder Hour starts on 4:00 PM."
+          ],
+          "answers": [
+            0,
+            1
+          ],
+          "explain": "Use 'built' (not 'builded') and 'at 4:00 PM' (not 'on 4:00 PM')!"
+        },
+        {
+          "id": "jen5",
+          "round": 4,
+          "type": "builder",
+          "subject": "English",
+          "topic": "Sentence Construction",
+          "prompt": "Build a grammatically correct English sentence:",
+          "tiles": [
+            "John",
+            "packs",
+            "his",
+            "school",
+            "bag",
+            "on",
+            "Sunday",
+            "night."
+          ],
+          "answerText": "John packs his school bag on Sunday night.",
+          "explain": "Subject (John) + Verb with -s (packs) + Object (his school bag) + Time phrase (on Sunday night.)."
+        }
+      ],
+      "builderLab": {
+        "week": "Level 0 • Week 1 (Total Beginner)",
+        "phase": "Sunday 4:00 PM — Polish & Demo",
+        "title": "Minecraft Coding Puzzles — Sunday Polish & Family Demo!",
+        "goal": "Zero typing! Finish 2 more Minecraft puzzle levels, fix 1 mistake on your own, and give a proud 2-minute demo to Mum & Dad.",
+        "toolName": "Code.org Minecraft (Free Puzzles)",
+        "toolUrl": "https://studio.code.org/s/mc/lessons/1/levels/1",
+        "aiRule": "If your character goes the wrong way, tap Reset and change just ONE block — fixing a bug is what makes you a real builder!",
+        "steps": [
+          "Tap the blue 'Open Code.org Minecraft' button above and jump to your next puzzle (Level 6 to Level 8).",
+          "Look for the pink 'repeat' block so you don't have to drag the same 'move forward' block 4 or 5 times.",
+          "If a level fails, spot the exact step where Steve/Alex stopped and fix that 1 block.",
+          "2-Minute Family Demo: Show Mum & Dad your favorite solved level and explain which block fixed your bug!"
+        ]
+      }
+    },
+    "joseph": {
+      "code": "JSP",
+      "playerName": "Joseph",
+      "displayName": "Joseph (Form 1 Adaptive v3)",
+      "levelBadge": "Std 6 to Form 1",
+      "desc": "25 Core Qs (5 subjects incl. Form 1 English, Pass: 20/25) + 5 Life Quests + 12 Speaking Labs",
+      "rounds": [
+        {
+          "id": "mth",
+          "title": "1. Math (5)"
+        },
+        {
+          "id": "bm",
+          "title": "2. BM (5)"
+        },
+        {
+          "id": "chn",
+          "title": "3. Chinese (5)"
+        },
+        {
+          "id": "sci",
+          "title": "4. Science (5)"
+        },
+        {
+          "id": "eng",
+          "title": "5. English (5)"
+        }
+      ],
+      "lifeQuest": [
+        {
+          "id": "jslq1",
+          "theme": "Honesty & Integrity",
+          "title": "Fixing Lab Safety Habits",
+          "scenario": "You missed the Form 1 Lab Safety multi-select twice yesterday because you tapped too quickly without checking every option.",
+          "options": [
+            "Tick the 'I read it twice' box seriously and check every single option one by one.",
+            "Tap fast and hope the 80% pass mark covers it.",
+            "Blame the question for having too many words."
+          ],
+          "takeaway": "Owning a rushing habit and slowing down turns a repeat miss into mastery!"
+        },
+        {
+          "id": "jslq2",
+          "theme": "Money Management",
+          "title": "Calculating Real Discount Value",
+          "scenario": "A RM 120 jacket is 25% off at Store A, while a similar RM 100 jacket is 10% off at Store B.",
+          "options": [
+            "Calculate both final prices (RM 90 vs RM 90) and compare quality before buying.",
+            "Pick Store A immediately just because 25% sounds bigger.",
+            "Buy both because they are on sale."
+          ],
+          "takeaway": "Always calculate the actual ringgit price—never let a big percentage sign fool you!"
+        },
+        {
+          "id": "jslq3",
+          "theme": "Personal Responsibility",
+          "title": "Sunday Reset for Monday",
+          "scenario": "It is Sunday evening. Your stationery, school uniform, and study materials need to be ready for Monday.",
+          "options": [
+            "Organize my bag, stationery, and uniform tonight so I start Monday sharp.",
+            "Wait until Monday morning to look for my pencil case.",
+            "Remind John to pack his bag while leaving mine messy."
+          ],
+          "takeaway": "Leading by example starts with having your own gear ready first!"
+        },
+        {
+          "id": "jslq4",
+          "theme": "Smart Tech & AI Habits",
+          "title": "Understanding 'Show Code' in Builder Lab",
+          "scenario": "In Code.org Hero's Journey, you finish a puzzle using visual blocks and see the 'Show Code' button.",
+          "options": [
+            "Peek at the JavaScript code to see how each visual block translates into real code.",
+            "Skip it because real code looks scary.",
+            "Copy random code without knowing what the blocks did."
+          ],
+          "takeaway": "Connecting visual logic to real code is the easiest bridge from Level 0 to real building!"
+        },
+        {
+          "id": "jslq5",
+          "theme": "Teamwork & Leadership",
+          "title": "Leading the Brothers' Sunday Demo",
+          "scenario": "It is time to rehearse the Sunday Chinese and BM dialogues and Builder Demo with John for Mum and Dad.",
+          "options": [
+            "Help John pace his lines, let him shine in his part, and present our demo smoothly together.",
+            "Talk over John so we finish the demo in 30 seconds.",
+            "Tell John to do his own part separately."
+          ],
+          "takeaway": "Great older brothers make their teammates look confident too!"
+        }
+      ],
+      "speakingLab": [
+        {
+          "id": "js-cn-1",
+          "group": "chinese",
+          "subject": "Chinese",
+          "lang": "zh-CN",
+          "phrase": "虽然这道数学题比较难，但是我一步一步算出来了。",
+          "guide": "Suīrán zhè dào shùxué tí bǐjiào nán, dànshì wǒ yībù yībù suàn chūlái le.",
+          "meaning": "Although this Math question was harder, I worked it out step by step."
+        },
+        {
+          "id": "js-cn-2",
+          "group": "chinese",
+          "subject": "Chinese",
+          "lang": "zh-CN",
+          "phrase": "只要认真读题两次，就能减少粗心的错误。",
+          "guide": "Zhǐyào rènzhēn dú tí liǎng cì, jiù néng jiǎnshǎo cūxīn de cuòwù.",
+          "meaning": "As long as I read the question twice carefully, I can reduce careless mistakes."
+        },
+        {
+          "id": "js-cn-3",
+          "group": "chinese",
+          "subject": "Chinese",
+          "lang": "zh-CN",
+          "phrase": "在科学实验室里，我们必须遵守安全规则。",
+          "guide": "Zài kēxué shíyànshì lǐ, wǒmen bìxū zūnshǒu ānquán guīzé.",
+          "meaning": "In the science laboratory, we must obey safety rules."
+        },
+        {
+          "id": "js-cn-4",
+          "group": "chinese",
+          "subject": "Chinese",
+          "lang": "zh-CN",
+          "phrase": "星期天晚上，我提前把明天要用的东西准备好。",
+          "guide": "Xīngqītiān wǎnshang, wǒ tíqián bǎ míngtiān yào yòng de dōngxi zhǔnbèi hǎo.",
+          "meaning": "On Sunday evening, I prepare the things needed for tomorrow ahead of time."
+        },
+        {
+          "id": "js-cn-5",
+          "group": "chinese",
+          "subject": "Chinese",
+          "lang": "zh-CN",
+          "phrase": "帮助弟弟练习华语对话，让我自己也更熟练。",
+          "guide": "Bāngzhù dìdi liànxí Huáyǔ duìhuà, ràng wǒ zìjǐ yě gèng shúliàn.",
+          "meaning": "Helping my younger brother practise Mandarin dialogues makes me more fluent too."
+        },
+        {
+          "id": "js-bm-1",
+          "group": "bahasa",
+          "subject": "Bahasa Melayu",
+          "lang": "ms-MY",
+          "phrase": "Saya membaca petikan pemahaman dua kali sebelum menjawab.",
+          "guide": "Sa-ya mem-ba-ca pe-ti-kan pe-ma-ha-man du-a ka-li se-be-lum men-ja-wab.",
+          "meaning": "I read the comprehension passage twice before answering."
+        },
+        {
+          "id": "js-bm-2",
+          "group": "bahasa",
+          "subject": "Bahasa Melayu",
+          "lang": "ms-MY",
+          "phrase": "Walaupun jadual hari Ahad santai, saya tetap membuat persediaan.",
+          "guide": "Wa-lau-pun ja-du-al ha-ri A-had san-tai, sa-ya te-tap mem-bu-at per-se-di-a-an.",
+          "meaning": "Although Sunday's schedule is relaxed, I still make preparations."
+        },
+        {
+          "id": "js-bm-3",
+          "group": "bahasa",
+          "subject": "Bahasa Melayu",
+          "lang": "ms-MY",
+          "phrase": "Di dalam makmal sains, pelajar dilarang berlari atau makan.",
+          "guide": "Di da-lam mak-mal sa-ins, pe-la-jar di-la-rang ber-la-ri a-tau ma-kan.",
+          "meaning": "Inside the science lab, students are prohibited from running or eating."
+        },
+        {
+          "id": "js-bm-4",
+          "group": "bahasa",
+          "subject": "Bahasa Melayu",
+          "lang": "ms-MY",
+          "phrase": "Saya menyusun buku dan pakaian seragam untuk hari Isnin.",
+          "guide": "Sa-ya me-nyu-sun bu-ku dan pa-kai-an se-ra-gam un-tuk ha-ri Is-nin.",
+          "meaning": "I arrange my books and uniform for Monday."
+        },
+        {
+          "id": "js-bm-5",
+          "group": "bahasa",
+          "subject": "Bahasa Melayu",
+          "lang": "ms-MY",
+          "phrase": "Kerjasama antara adik-beradik menjadikan tugasan lebih mudah.",
+          "guide": "Ker-ja-sa-ma an-ta-ra a-dik-be-ra-dik men-ja-di-kan tu-ga-san le-bih mu-dah.",
+          "meaning": "Cooperation between siblings makes tasks easier."
+        },
+        {
+          "id": "js-demo-1",
+          "group": "together",
+          "isBrothersDemo": true,
+          "svgId": "brothers-chat",
+          "subject": "Chinese Dialogue",
+          "lang": "zh-CN",
+          "phrase": "我也准备好了！下午四点我们一起做电脑拼图，再示范给爸爸妈妈看。",
+          "guide": "Wǒ yě zhǔnbèi hǎo le! Xiàwǔ sì diǎn wǒmen yīqǐ zuò diànnǎo pīntú, zài shìfàn gěi bàba māma kàn.",
+          "meaning": "I'm ready too! At 4 PM let's do our coding puzzles and demo to Mum and Dad.",
+          "dialogue": [
+            "John: 哥哥，我准备好星期天的任务了，你呢？",
+            "Joseph: 我也准备好了！下午四点我们一起做电脑拼图，再示范给爸爸妈妈看。",
+            "John: 太好了！我们一起加油！"
+          ]
+        },
+        {
+          "id": "js-demo-2",
+          "group": "together",
+          "isBrothersDemo": true,
+          "svgId": "brothers-chat",
+          "subject": "Bahasa Melayu Dialogue",
+          "lang": "ms-MY",
+          "phrase": "Bagus, John! Saya juga sudah menyusun buku dan beg sekolah.",
+          "guide": "Ba-gus, John! Sa-ya ju-ga su-dah me-nyu-sun bu-ku dan beg se-ko-lah.",
+          "meaning": "Good job, John! I have also arranged my books and school bag.",
+          "dialogue": [
+            "John: Abang, saya sudah mengemas alat tulis untuk hari esok!",
+            "Joseph: Bagus, John! Saya juga sudah menyusun buku dan beg sekolah.",
+            "John: Hebat! Mari kita tunjukkan projek kita kepada ayah dan emak petang ini."
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "jpm1",
+          "round": 0,
+          "type": "input",
+          "placeholder": "Type integer",
+          "subject": "Math",
+          "topic": "Order of Operations",
+          "svgId": "number-line",
+          "prompt": "LEVEL UP (BODMAS + Negatives): Evaluate 24 − 3 × (−4) + 5 = ? (Type integer only)",
+          "answerText": "41",
+          "acceptedAnswers": [
+            "41"
+          ],
+          "hint": "Multiply first: −3 × (−4) = +12. Then 24 + 12 + 5!",
+          "explain": "−3 × (−4) = +12 (negative × negative = positive). Then 24 + 12 + 5 = 41.",
+          "tutorNote": "Level-up from 12 Dec: Joseph aced BODMAS on 1st try, so today combines BODMAS with negative × negative."
+        },
+        {
+          "id": "jpm2",
+          "round": 0,
+          "type": "input",
+          "placeholder": "Type integer",
+          "subject": "Math",
+          "topic": "Integers",
+          "svgId": "number-line",
+          "prompt": "LEVEL UP (Multi-term Integers): Calculate −15 + 23 − 14 = ? (Type integer only)",
+          "answerText": "-6",
+          "acceptedAnswers": [
+            "-6",
+            "−6"
+          ],
+          "hint": "Step 1: −15 + 23 = +8. Step 2: 8 − 14 = ?",
+          "explain": "−15 + 23 = 8, then 8 − 14 = −6.",
+          "tutorNote": "Level-up from 12 Dec: 3-term integer arithmetic crossing zero twice."
+        },
+        {
+          "id": "jpm3",
+          "round": 0,
+          "type": "input",
+          "placeholder": "Type x value",
+          "subject": "Math",
+          "topic": "Linear Equations",
+          "svgId": "balance-scale",
+          "prompt": "LEVEL UP (Brackets): Solve for x: 4(x − 2) = 20. What is x? (Type number only)",
+          "answerText": "7",
+          "acceptedAnswers": [
+            "7",
+            "x=7",
+            "x = 7"
+          ],
+          "hint": "Divide both sides by 4 first: x − 2 = 5. Then add 2!",
+          "explain": "Divide by 4: x − 2 = 5 → x = 5 + 2 = 7.",
+          "tutorNote": "Level-up from 12 Dec: Form 1 linear equation with brackets."
+        },
+        {
+          "id": "jpm4",
+          "round": 0,
+          "type": "input",
+          "placeholder": "Type the number (RM)",
+          "subject": "Math",
+          "topic": "Ratio",
+          "prompt": "RM 96 is shared between Joseph and John in the ratio 5 : 3. How much MORE does Joseph get than John? (Type number only)",
+          "answerText": "24",
+          "acceptedAnswers": [
+            "24",
+            "rm24",
+            "rm 24"
+          ],
+          "hint": "Total parts = 5 + 3 = 8 parts. 1 part = 96 ÷ 8 = RM 12. Difference = 5 − 3 = 2 parts!",
+          "explain": "1 part = RM 96 ÷ 8 = RM 12. Difference = (5 − 3) = 2 parts = 2 × 12 = RM 24.",
+          "tutorNote": "Targets 12 Dec Attempt-1 miss on Ratio.",
+          "tutor": {
+            "svgId": "balance-scale",
+            "concept": "For Ratio sharing: Step 1: Add ratio parts (5 + 3 = 8). Step 2: Divide total by parts (96 ÷ 8 = 12 per part). Step 3: Multiply by the parts asked (difference = 5 − 3 = 2 parts → 24).",
+            "workedExample": "RM 70 in ratio 4 : 3 → 7 parts → 1 part = 10 → difference = 1 part = RM 10.",
+            "microCheck": {
+              "prompt": "If RM 96 is shared in ratio 5 : 3, how many parts in total?",
+              "options": [
+                "8 parts (5 + 3)",
+                "5 parts"
+              ],
+              "answer": 0
+            },
+            "retryVariant": {
+              "type": "input",
+              "placeholder": "Type the number (RM)",
+              "prompt": "RM 72 is shared in the ratio 5 : 4. How much is the LARGER share? (Type number only)",
+              "answerText": "40",
+              "acceptedAnswers": [
+                "40",
+                "rm40",
+                "rm 40"
+              ],
+              "explain": "Total parts = 5 + 4 = 9. 1 part = 72 ÷ 9 = 8. Larger share = 5 × 8 = RM 40."
+            }
+          }
+        },
+        {
+          "id": "jpm5",
+          "round": 0,
+          "type": "input",
+          "placeholder": "Type the number (RM)",
+          "subject": "Math",
+          "topic": "Percentages",
+          "prompt": "A school backpack costs RM 120. Today it has a 25% discount. What is the SALE price? (Type number only)",
+          "answerText": "90",
+          "acceptedAnswers": [
+            "90",
+            "rm90",
+            "rm 90"
+          ],
+          "hint": "Discount = 25% of 120 = 1/4 of 120 = RM 30. Subtract 30 from 120!",
+          "explain": "25% × RM 120 = RM 30 discount. Sale price = RM 120 − RM 30 = RM 90.",
+          "tutorNote": "Targets 12 Dec Attempt-1 miss on Percentages."
+        },
+        {
+          "id": "jpb1",
+          "round": 1,
+          "type": "multi",
+          "requireReadTwice": true,
+          "subject": "Bahasa Melayu",
+          "topic": "Pemahaman",
+          "prompt": "Baca petikan dengan teliti (Langkah 1 — Cari 2 isi penting dalam petikan):\n\"Amalan menyusun buku dan pakaian seragam pada malam Ahad membantu murid lebih bersedia menghadapi hari Isnin. Selain menjimatkan masa pada waktu pagi, tabiat ini juga dapat mengurangkan tekanan serta mengelakkan murid tertinggal barang penting.\"\n\nPilih DUA kebaikan menyusun barang pada malam Ahad berdasarkan petikan:",
+          "options": [
+            "Menjimatkan masa pada waktu pagi",
+            "Mengurangkan tekanan dan mengelakkan tertinggal barang penting",
+            "Membolehkan murid bangun lewat ke sekolah",
+            "Menghapuskan semua kerja rumah"
+          ],
+          "answers": [
+            0,
+            1
+          ],
+          "explain": "Dua isi tersurat dalam petikan ialah 'menjimatkan masa pada waktu pagi' dan 'mengurangkan tekanan serta mengelakkan murid tertinggal barang penting'.",
+          "tutorNote": "Priority #1 BM: Joseph missed Pemahaman on BOTH Attempt 1 and Attempt 2 on 12 Dec. Enforces 'read it twice' + find 2 points in the passage.",
+          "tutor": {
+            "svgId": "kata-hubung",
+            "concept": "Untuk soalan Pemahaman 'cari DUA isi', gariskan dua fakta tepat daripada petikan — jangan pilih andaian luar yang tiada dalam teks!",
+            "workedExample": "Teks menyebut 'menjimatkan masa' dan 'mengurangkan tekanan' → pilih kedua-duanya.",
+            "microCheck": {
+              "prompt": "Apakah peraturan utama semasa menjawab Pemahaman?",
+              "options": [
+                "Ambil jawapan terus daripada petikan",
+                "Teka berdasarkan pendapat sendiri"
+              ],
+              "answer": 0
+            },
+            "retryVariant": {
+              "type": "multi",
+              "requireReadTwice": true,
+              "prompt": "Baca semula petikan: \"Membaca soalan dua kali membantu pelajar memahami kehendak soalan dan mengurangkan kesilapan cuai.\"\nPilih DUA kebaikan membaca soalan dua kali:",
+              "options": [
+                "Membantu pelajar memahami kehendak soalan",
+                "Mengurangkan kesilapan cuai",
+                "Menambah markah tanpa menjawab",
+                "Menyiapkan ujian dalam satu saat"
+              ],
+              "answers": [
+                0,
+                1
+              ],
+              "explain": "Petikan menyatakan dua kebaikan: memahami kehendak soalan dan mengurangkan kesilapan cuai."
+            }
+          }
+        },
+        {
+          "id": "jpb2",
+          "round": 1,
+          "type": "builder",
+          "subject": "Bahasa Melayu",
+          "topic": "Bina Ayat",
+          "prompt": "Susun perkataan menjadi ayat yang gramatis:",
+          "tiles": [
+            "Pelajar",
+            "haruslah",
+            "mematuhi",
+            "peraturan",
+            "keselamatan",
+            "di makmal."
+          ],
+          "answerText": "Pelajar haruslah mematuhi peraturan keselamatan di makmal.",
+          "explain": "Subjek (Pelajar) + Kata Bantu (haruslah) + Kata Kerja (mematuhi) + Objek (peraturan keselamatan) + Keterangan Tempat (di makmal.)."
+        },
+        {
+          "id": "jpb3",
+          "round": 1,
+          "type": "builder",
+          "subject": "Bahasa Melayu",
+          "topic": "Bina Ayat Pasif",
+          "prompt": "Susun perkataan menjadi ayat pasif yang betul:",
+          "tiles": [
+            "Buku",
+            "latihan",
+            "itu",
+            "telah",
+            "disemak",
+            "oleh",
+            "Joseph."
+          ],
+          "answerText": "Buku latihan itu telah disemak oleh Joseph.",
+          "explain": "Objek (Buku latihan itu) + Kata Bantu (telah) + Kata Kerja Pasif (disemak) + oleh + Pelaku (Joseph.)."
+        },
+        {
+          "id": "jpb4",
+          "round": 1,
+          "type": "input",
+          "placeholder": "Type 1 BM word",
+          "subject": "Bahasa Melayu",
+          "topic": "Kata Hubung",
+          "svgId": "kata-hubung",
+          "prompt": "Isi tempat kosong (1 perkataan — Walaupun / Supaya): _____ projek itu mencabar, Joseph tetap berusaha memperbaikinya.",
+          "answerText": "Walaupun",
+          "acceptedAnswers": [
+            "Walaupun",
+            "walaupun"
+          ],
+          "hint": "Menunjukkan pertentangan (Although) → 'Walaupun'.",
+          "explain": "'Walaupun' (Although) menggabungkan dua keadaan yang bertentangan."
+        },
+        {
+          "id": "jpb5",
+          "round": 1,
+          "type": "mcq",
+          "subject": "Bahasa Melayu",
+          "topic": "Peribahasa",
+          "prompt": "Apakah maksud peribahasa 'bagai aur dengan tebing'?",
+          "options": [
+            "Saling membantu dan bekerjasama antara satu sama lain",
+            "Mengambil masa yang sangat lama untuk berjaya",
+            "Membuat kerja secara tergesa-gesa",
+            "Berjalan di tepi sungai pada waktu petang"
+          ],
+          "answer": 0,
+          "explain": "'Bagai aur dengan tebing' bermaksud tolong-menolong dan bekerjasama.",
+          "tutorNote": "2-day delayed check on Peribahasa (missed on 11 Dec)."
+        },
+        {
+          "id": "jpc1",
+          "round": 2,
+          "type": "match",
+          "subject": "Chinese",
+          "topic": "Sentence Connectors",
+          "svgId": "chinese-bridge",
+          "prompt": "Match each Form 1 Chinese connector with its exact English meaning:",
+          "pairs": [
+            {
+              "left": "虽然……但是……",
+              "right": "Although ..., ..."
+            },
+            {
+              "left": "只要……就……",
+              "right": "As long as ..., then ..."
+            },
+            {
+              "left": "不但……而且……",
+              "right": "Not only ..., but also ..."
+            },
+            {
+              "left": "因为……所以……",
+              "right": "Because ..., therefore ..."
+            }
+          ],
+          "explain": "虽然…但是 (Although), 只要…就 (As long as), 不但…而且 (Not only…but also), 因为…所以 (Because…therefore).",
+          "tutorNote": "Targets 12 Dec Attempt-1 miss on Chinese Sentence Connectors."
+        },
+        {
+          "id": "jpc2",
+          "round": 2,
+          "type": "input",
+          "placeholder": "Type Chinese or Pinyin",
+          "subject": "Chinese",
+          "topic": "Connector Fill-In",
+          "svgId": "chinese-bridge",
+          "prompt": "Complete the 'Not only ... but also ...' connector (type Chinese or Pinyin): 这个星期天的拼图不但有趣，___能锻炼思考能力。",
+          "answerText": "而且",
+          "acceptedAnswers": [
+            "而且",
+            "erqie",
+            "érqiě"
+          ],
+          "hint": "不但 (bùdàn) ALWAYS pairs with ___ (érqiě)!",
+          "explain": "不但……而且…… (not only ... but also ...)."
+        },
+        {
+          "id": "jpc3",
+          "round": 2,
+          "type": "input",
+          "placeholder": "Type Chinese or Pinyin",
+          "subject": "Chinese",
+          "topic": "Vocabulary",
+          "prompt": "Fill in the Chinese word (or Pinyin) meaning 'arrange / plan': 星期天晚上，我们要合理___时间，准备好明天的功课。",
+          "answerText": "安排",
+          "acceptedAnswers": [
+            "安排",
+            "anpai",
+            "ānpái"
+          ],
+          "hint": "ān pái = 安排 (arrange / plan).",
+          "explain": "安排 (ānpái) means to arrange or plan.",
+          "tutorNote": "3-day delayed check on 安排 (missed on 10 Dec)."
+        },
+        {
+          "id": "jpc4",
+          "round": 2,
+          "type": "multi",
+          "requireReadTwice": true,
+          "subject": "Chinese",
+          "topic": "Connector Diagnostic",
+          "svgId": "chinese-bridge",
+          "prompt": "Select ALL sentences that pair Chinese connectors CORRECTLY:",
+          "options": [
+            "只要我们认真读题两次，就能减少粗心的错误。",
+            "虽然数学题有点难，但是他没有放弃。",
+            "只要他每天练习，可是成绩就一定会进步。",
+            "虽然时间很紧张，所以他还是坚持检查。"
+          ],
+          "answers": [
+            0,
+            1
+          ],
+          "explain": "只要 pairs with 就 (never 可是); 虽然 pairs with 但是 (never 所以)."
+        },
+        {
+          "id": "jpc5",
+          "round": 2,
+          "type": "builder",
+          "subject": "Chinese",
+          "topic": "Guided Writing",
+          "prompt": "Build: 'Not only did Joseph finish his work, he also helped his brother' (约瑟不但完成了功课，而且还帮助弟弟。):",
+          "tiles": [
+            "约瑟",
+            "不但",
+            "完成了功课，",
+            "而且",
+            "还帮助弟弟。"
+          ],
+          "answerText": "约瑟不但完成了功课，而且还帮助弟弟。",
+          "explain": "Subject + 不但 + Clause 1 + 而且 + Clause 2."
+        },
+        {
+          "id": "jps1",
+          "round": 3,
+          "type": "multi",
+          "requireReadTwice": true,
+          "subject": "Science",
+          "topic": "Lab Safety",
+          "svgId": "lab-safety",
+          "prompt": "Look at the Science Lab picture. Select ALL SAFE rules to follow in a Form 1 Science laboratory:",
+          "options": [
+            "Wear safety goggles when heating or mixing chemicals.",
+            "Report broken glass or chemical spills to the teacher immediately.",
+            "Tie back long hair and keep your work area neat.",
+            "Taste or smell an unknown liquid directly to identify it."
+          ],
+          "answers": [
+            0,
+            1,
+            2
+          ],
+          "explain": "Wear goggles, report spills/broken glass immediately, and tie back hair. NEVER taste or directly smell unknown chemicals!",
+          "tutorNote": "Priority #1 Science: Joseph missed Lab Safety on BOTH Attempt 1 and Attempt 2 on 12 Dec. Repeat with lab-safety SVG + 'read it twice' box.",
+          "tutor": {
+            "svgId": "lab-safety",
+            "concept": "In a Science Lab: YES to goggles, reporting spills/broken glass, and neat workspace. NO to eating, drinking, running, or tasting/sniffing chemicals!",
+            "workedExample": "Safe = Wear goggles + Report spills. Unsafe = Taste unknown liquid / Run in lab.",
+            "microCheck": {
+              "prompt": "If a glass beaker breaks in the lab, what should you do FIRST?",
+              "options": [
+                "Tell the teacher immediately",
+                "Pick up sharp glass with bare hands"
+              ],
+              "answer": 0
+            },
+            "retryVariant": {
+              "type": "multi",
+              "requireReadTwice": true,
+              "svgId": "lab-safety",
+              "prompt": "Select ALL SAFE actions in the Science laboratory:",
+              "options": [
+                "Follow the teacher's instructions before lighting a Bunsen burner.",
+                "Point the mouth of a heated test tube away from yourself and friends.",
+                "Run across the lab carrying hot apparatus.",
+                "Wash your hands after handling specimens or chemicals."
+              ],
+              "answers": [
+                0,
+                1,
+                3
+              ],
+              "explain": "Follow instructions, point heated test tubes away from people, and wash hands—never run in the lab!"
+            }
+          }
+        },
+        {
+          "id": "jps2",
+          "round": 3,
+          "type": "mcq",
+          "subject": "Science",
+          "topic": "Cells",
+          "svgId": "plant-cell",
+          "prompt": "LEVEL UP (Form 1 Cells): A student views an unknown cell under a microscope. It has a rigid cell wall, a large central vacuole, and green chloroplasts. Which organelle proves it is from a LEAF (not an onion root) cell?",
+          "options": [
+            "Chloroplasts (for photosynthesis in sunlight)",
+            "Nucleus (controls cell activities)",
+            "Cell membrane (controls entry/exit)",
+            "Cytoplasm (jelly-like medium)"
+          ],
+          "answer": 0,
+          "explain": "Both leaf and root cells are plant cells with cell walls, but ONLY green above-ground cells (like leaves) contain chloroplasts for photosynthesis!",
+          "tutorNote": "Level-up from 12 Dec: Joseph mastered basic cell organelles and plant vs animal cells on 1st try."
+        },
+        {
+          "id": "jps3",
+          "round": 3,
+          "type": "input",
+          "placeholder": "Type density (e.g. 0.8)",
+          "subject": "Science",
+          "topic": "Density",
+          "svgId": "density-tank",
+          "prompt": "A metal block has a mass of 54 g and a volume of 20 cm³. Calculate its density in g/cm³. (Type number only)",
+          "answerText": "2.7",
+          "acceptedAnswers": [
+            "2.7",
+            "2.7 g/cm3",
+            "2.7 g/cm³"
+          ],
+          "hint": "Density = Mass ÷ Volume = 54 ÷ 20.",
+          "explain": "Density = 54 g ÷ 20 cm³ = 2.7 g/cm³ (heavier than water 1.0 g/cm³, so it sinks)."
+        },
+        {
+          "id": "jps4",
+          "round": 3,
+          "type": "mcq",
+          "subject": "Science",
+          "topic": "Variables",
+          "svgId": "variables",
+          "prompt": "In an experiment to test how water temperature affects how fast sugar dissolves, what is the RESPONDING variable?",
+          "options": [
+            "Time taken for the sugar to dissolve completely",
+            "Temperature of the water",
+            "Amount of sugar added to each beaker",
+            "Volume of water in each beaker"
+          ],
+          "answer": 0,
+          "explain": "Responding variable = what you measure (time to dissolve). Temperature is manipulated; sugar mass and water volume are constant."
+        },
+        {
+          "id": "jps5",
+          "round": 3,
+          "type": "mcq",
+          "subject": "Science",
+          "topic": "States of Matter",
+          "prompt": "Why do solids keep a fixed shape while liquids take the shape of their container?",
+          "options": [
+            "Solid particles are packed tightly in fixed positions and only vibrate",
+            "Solid particles have no mass",
+            "Liquid particles cannot move at all",
+            "Solid particles are much larger than liquid particles"
+          ],
+          "answer": 0,
+          "explain": "In solids, particles are tightly packed in an orderly arrangement and vibrate in fixed positions."
+        },
+        {
+          "id": "jpe1",
+          "round": 4,
+          "type": "input",
+          "placeholder": "Type is or are",
+          "subject": "English",
+          "topic": "Subject-Verb Agreement",
+          "svgId": "english-fix",
+          "prompt": "Fill in the correct verb (1 word — is / are): The collection of Form 1 science notes _____ kept neatly in Joseph's folder.",
+          "answerText": "is",
+          "acceptedAnswers": [
+            "is"
+          ],
+          "hint": "Find the TRUE subject BEFORE 'of' → 'The collection' (singular)!",
+          "explain": "The true subject is 'The collection' (singular), NOT 'notes' → use 'is'.",
+          "tutorNote": "Keeps Subject + 'of' (is/are) one more day per Parent Note (scored 1/2 1st-try on 12 Dec)."
+        },
+        {
+          "id": "jpe2",
+          "round": 4,
+          "type": "input",
+          "placeholder": "Type is or are",
+          "subject": "English",
+          "topic": "Subject-Verb Agreement",
+          "svgId": "english-fix",
+          "prompt": "Fill in the correct verb (1 word — is / are): Two boxes of badminton shuttlecocks _____ stored beside the cupboard.",
+          "answerText": "are",
+          "acceptedAnswers": [
+            "are"
+          ],
+          "hint": "Look BEFORE 'of': 'Two boxes' is PLURAL!",
+          "explain": "The true subject is 'Two boxes' (plural) → use 'are'."
+        },
+        {
+          "id": "jpe3",
+          "round": 4,
+          "type": "input",
+          "placeholder": "Type 1 English word",
+          "subject": "English",
+          "topic": "Auxiliary + Base Verb",
+          "svgId": "english-fix",
+          "prompt": "Fill in the correct verb form (1 word): Joseph did not _____ (choose) the fastest guess; he checked the passage twice.",
+          "answerText": "choose",
+          "acceptedAnswers": [
+            "choose"
+          ],
+          "hint": "After 'did not', ALWAYS use the base verb (never 'chose'!).",
+          "explain": "After 'did' / 'did not', always use the base verb: 'did not choose'."
+        },
+        {
+          "id": "jpe4",
+          "round": 4,
+          "type": "multi",
+          "requireReadTwice": true,
+          "subject": "English",
+          "topic": "Sentence Structure Diagnostic",
+          "svgId": "english-fix",
+          "prompt": "Select ALL sentences with CORRECT standard Form 1 English grammar:",
+          "options": [
+            "Although the lab safety rules looked long, Joseph read every option carefully.",
+            "Because he packed his bag on Sunday night, Monday morning was stress-free.",
+            "Although the ratio problem was tricky, but Joseph solved it.",
+            "Because the jacket had a 25% discount, so he checked the final price."
+          ],
+          "answers": [
+            0,
+            1
+          ],
+          "explain": "NEVER pair 'Although ... but' or 'Because ... so' in English—use only ONE conjunction!"
+        },
+        {
+          "id": "jpe5",
+          "round": 4,
+          "type": "builder",
+          "subject": "English",
+          "topic": "Sentence Construction",
+          "prompt": "Build a clean, grammatically accurate Form 1 English sentence:",
+          "tiles": [
+            "Because",
+            "Joseph",
+            "read",
+            "the",
+            "question",
+            "twice,",
+            "he",
+            "spotted",
+            "every",
+            "clue."
+          ],
+          "answerText": "Because Joseph read the question twice, he spotted every clue.",
+          "explain": "Notice there is NO 'so' after 'Because'—one conjunction connects both clauses cleanly!"
+        }
+      ],
+      "builderLab": {
+        "week": "Level 0 • Week 1 (Total Beginner)",
+        "phase": "Sunday 4:00 PM — Polish & Demo",
+        "title": "Minecraft Hero's Journey — Sunday Polish & Family Demo!",
+        "goal": "Zero typing! Push to Level 8–10, peek at 'Show Code' to see real JavaScript behind your blocks, fix 1 bug, and give a 2-minute demo to Mum & Dad.",
+        "toolName": "Code.org Hero's Journey (Free Puzzles)",
+        "toolUrl": "https://studio.code.org/s/hero/lessons/1/levels/1",
+        "aiRule": "If the Agent gets stuck, hit Reset and trace each step one block at a time — debugging is the #1 builder superpower!",
+        "steps": [
+          "Tap the blue 'Open Code.org Hero's Journey' button above and continue to Level 8–10.",
+          "Use the 'repeat' block to make your Agent's solution shorter and cleaner.",
+          "Tap 'Show Code' at the top right on one solved level to see what real JavaScript looks like.",
+          "2-Minute Family Demo: Show Mum & Dad 1 tricky level you solved and explain the bug you fixed!"
+        ]
+      }
+    }
+  }
+}
