@@ -263,6 +263,7 @@
 
       <div id="exerciseList"></div>
 
+      <div id="syncNote" style="text-align:center;font-size:13px;color:#64748b;margin-top:8px;">Family tracker: Ready</div>
       <div class="footer-reset">
         <button id="resetWeekBtn" type="button" class="reset-link">Start a Fresh New Week (Clear Checkmarks)</button>
       </div>
@@ -673,6 +674,60 @@
 
       let activeTimer = null, activeTimerKey = null, activeLeft = 0;
 
+      let WEBHOOK_URL = "";
+      const QUEUE_KEY = "poi_knee_care_queue_v1";
+      let pendingQ = [];
+      try { pendingQ = JSON.parse(localStorage.getItem(QUEUE_KEY) || "[]") || []; } catch (e) { pendingQ = []; }
+
+      function todayISO() {
+        const d = new Date();
+        const y = d.getFullYear(), m = String(d.getMonth() + 1).padStart(2, "0"), day = String(d.getDate()).padStart(2, "0");
+        return y + "-" + m + "-" + day;
+      }
+
+      function setSyncText(txt) {
+        const el = document.getElementById("syncNote");
+        if (el) el.textContent = txt;
+      }
+
+      async function flushQueue() {
+        if (!WEBHOOK_URL || !pendingQ.length) return;
+        const copy = pendingQ.slice();
+        for (const ev of copy) {
+          try {
+            await fetch(WEBHOOK_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(ev) });
+            pendingQ = pendingQ.filter((x) => x.eventId !== ev.eventId);
+            try { localStorage.setItem(QUEUE_KEY, JSON.stringify(pendingQ)); } catch (e) {}
+          } catch (e) { break; }
+        }
+        if (!pendingQ.length) setSyncText("Family tracker: Synced ✓");
+      }
+
+      function logKneeEvent(skill, detail, response, outcome) {
+        const ev = {
+          eventId: todayISO() + "-mum-knee-" + outcome + "-" + Date.now() + "-" + Math.floor(Math.random() * 1000),
+          type: "tutor",
+          date: todayISO(),
+          player: "Mum",
+          category: "Knee Care",
+          skill: skill,
+          detail: detail,
+          response: response,
+          outcome: outcome
+        };
+        pendingQ.push(ev);
+        try { localStorage.setItem(QUEUE_KEY, JSON.stringify(pendingQ)); } catch (e) {}
+        setSyncText("Family tracker: Syncing...");
+        flushQueue();
+      }
+
+      fetch("../config.json?t=" + Date.now())
+        .then((r) => r.ok ? r.json() : null)
+        .then((cfg) => { if (cfg && cfg.webhookUrl) { WEBHOOK_URL = cfg.webhookUrl; flushQueue(); } })
+        .catch(() => {});
+      window.addEventListener("online", () => flushQueue());
+
+
       function save() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
 
       function beep() {
@@ -790,6 +845,8 @@
                   readAloud("Time is up! Well done.");
                   state.done[key] = true;
                   save();
+                  const newDoneCount = curDay.items.filter((_, i) => !!state.done[curDay.day + "-" + i]).length;
+                  logKneeEvent("Day " + curDay.day + " — " + mv.title, newDoneCount + "/" + curDay.items.length + " moves done (Timer)", "Day " + curDay.day, newDoneCount === curDay.items.length ? "DAY_COMPLETE" : "MOVE_DONE");
                   render();
                 }
               }, 1000);
@@ -824,7 +881,11 @@
           chkBtn.addEventListener("click", () => {
             if (activeTimerKey === key) stopTimer();
             state.done[key] = !isDone;
-            if (state.done[key]) beep();
+            if (state.done[key]) {
+              beep();
+              const newDoneCount = curDay.items.filter((_, i) => !!state.done[curDay.day + "-" + i]).length;
+              logKneeEvent("Day " + curDay.day + " — " + mv.title, newDoneCount + "/" + curDay.items.length + " moves done", "Day " + curDay.day, newDoneCount === curDay.items.length ? "DAY_COMPLETE" : "MOVE_DONE");
+            }
             save();
             render();
           });
@@ -833,8 +894,8 @@
         });
       }
 
-      document.getElementById("btnFeelOk").addEventListener("click", () => { state.mode = "ok"; save(); render(); });
-      document.getElementById("btnFeelRest").addEventListener("click", () => { stopTimer(); state.mode = "rest"; save(); render(); });
+      document.getElementById("btnFeelOk").addEventListener("click", () => { state.mode = "ok"; save(); logKneeEvent("Daily Check-In", "Feels okay / mild stiff", "Day " + state.activeDay, "CHECKIN_OK"); render(); });
+      document.getElementById("btnFeelRest").addEventListener("click", () => { stopTimer(); state.mode = "rest"; save(); logKneeEvent("Daily Check-In", "Very swollen, hot, or sharp pain (Rest Day Mode)", "Day " + state.activeDay, "REST_DAY"); render(); });
       document.getElementById("resetWeekBtn").addEventListener("click", () => {
         if (confirm("Clear all checkmarks and start a fresh new week?")) {
           stopTimer(); state.done = {}; state.activeDay = 1; save(); render();
