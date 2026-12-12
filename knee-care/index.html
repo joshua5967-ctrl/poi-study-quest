@@ -66,14 +66,15 @@
       min-height: 54px;
       border: 2px solid transparent;
       border-radius: 14px;
-      padding: 12px 16px;
-      font-size: 18px;
+      padding: 12px 14px;
+      font-size: 17px;
       font-weight: 800;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 6px;
+      text-decoration: none;
       transition: transform 0.1s ease;
     }
     .big-btn:active { transform: scale(0.98); }
@@ -83,6 +84,7 @@
     .btn-warn.active { background: #d97706; color: #fff; }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-secondary { background: #e2e8f0; color: #0f172a; }
+    .btn-video { background: #eff6ff; color: #1d4ed8; border-color: #93c5fd; }
     .btn-done { background: #16a34a; color: #fff; }
 
     .week-grid {
@@ -124,13 +126,14 @@
     .ex-title { font-size: 22px; font-weight: 800; margin: 4px 0 10px; color: var(--ink); }
 
     .svg-stage {
-      background: #f8fafc;
-      border: 1.5px solid #e2e8f0;
-      border-radius: 14px;
-      padding: 10px;
+      background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+      border: 1.5px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 10px 6px 6px;
       display: flex;
       justify-content: center;
       margin-bottom: 12px;
+      overflow: hidden;
     }
     .svg-stage svg { max-width: 100%; height: auto; display: block; }
 
@@ -176,26 +179,39 @@
     .footer-reset { text-align: center; margin-top: 18px; }
     .reset-link { background: none; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 8px 14px; font-size: 15px; font-weight: 700; color: var(--muted); cursor: pointer; }
 
-    @keyframes ankleRock { 0%, 100% { transform: rotate(-18deg); } 50% { transform: rotate(22deg); } }
-    .anim-ankle { transform-origin: 185px 108px; animation: ankleRock 2.4s ease-in-out infinite; }
-    @keyframes heelSlide { 0%, 100% { transform: translateX(0px); } 50% { transform: translateX(-34px); } }
-    .anim-slide { animation: heelSlide 3.2s ease-in-out infinite; }
-    @keyframes softPulse { 0%, 100% { opacity: 0.35; transform: scale(0.95); } 50% { opacity: 1; transform: scale(1.08); } }
-    .anim-pulse { transform-origin: center; transform-box: fill-box; animation: softPulse 2.4s ease-in-out infinite; }
-    @keyframes legLift { 0%, 100% { transform: rotate(28deg); } 50% { transform: rotate(-4deg); } }
-    .anim-raise { transform-origin: 138px 92px; animation: legLift 3.4s ease-in-out infinite; }
-    @keyframes marchL { 0%, 50%, 100% { transform: translateY(0px); } 25% { transform: translateY(-16px); } }
-    @keyframes marchR { 0%, 50%, 100% { transform: translateY(0px); } 75% { transform: translateY(-16px); } }
-    .anim-march-l { animation: marchL 2.8s ease-in-out infinite; }
-    .anim-march-r { animation: marchR 2.8s ease-in-out infinite; }
-    @keyframes sitRise { 0%, 100% { transform: translateY(16px); } 50% { transform: translateY(-12px); } }
-    .anim-rise { animation: sitRise 3.4s ease-in-out infinite; }
-    @keyframes tipToe { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-12px); } }
-    .anim-tiptoe { animation: tipToe 2.8s ease-in-out infinite; }
-    @keyframes walkMove { 0%, 100% { transform: translateX(-18px); } 50% { transform: translateX(18px); } }
-    .anim-walk { animation: walkMove 3.2s ease-in-out infinite; }
-    @keyframes leanGentle { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(8deg); } }
-    .anim-lean { transform-origin: 120px 100px; animation: leanGentle 3.2s ease-in-out infinite; }
+    /* Realistic Articulated Physio Animations */
+    @keyframes footPump { 0%, 100% { transform: rotate(-22deg); } 50% { transform: rotate(28deg); } }
+    .anim-foot { transform-origin: 244px 140px; animation: footPump 2.6s ease-in-out infinite; }
+
+    @keyframes kneeSlide { 0%, 100% { transform: rotate(-18deg); } 50% { transform: rotate(30deg); } }
+    .anim-shin-slide { transform-origin: 184px 128px; animation: kneeSlide 3.2s ease-in-out infinite; }
+
+    @keyframes thighGlow { 0%, 100% { opacity: 0.25; transform: scale(0.94); } 50% { opacity: 0.95; transform: scale(1.06); } }
+    .anim-glow { transform-origin: center; transform-box: fill-box; animation: thighGlow 2.6s ease-in-out infinite; }
+
+    @keyframes legExtend { 0%, 100% { transform: rotate(68deg); } 45%, 60% { transform: rotate(0deg); } }
+    .anim-leg-ext { transform-origin: 182px 128px; animation: legExtend 3.8s ease-in-out infinite; }
+
+    @keyframes marchLeft { 0%, 45%, 100% { transform: translateY(0px); } 22% { transform: translateY(-20px); } }
+    @keyframes marchRight { 0%, 50%, 100% { transform: translateY(0px); } 75% { transform: translateY(-20px); } }
+    .anim-march-l { animation: marchLeft 2.8s ease-in-out infinite; }
+    .anim-march-r { animation: marchRight 2.8s ease-in-out infinite; }
+
+    @keyframes standUpBody { 0%, 15%, 100% { transform: translate(0px, 24px); } 45%, 65% { transform: translate(14px, -16px); } }
+    .anim-stand { animation: standUpBody 4.0s ease-in-out infinite; }
+
+    @keyframes heelLiftBody { 0%, 100% { transform: translateY(0px); } 45%, 60% { transform: translateY(-13px); } }
+    .anim-heels { animation: heelLiftBody 3.0s ease-in-out infinite; }
+
+    @keyframes walkStrL { 0%, 100% { transform: rotate(-16deg); } 50% { transform: rotate(18deg); } }
+    @keyframes walkStrR { 0%, 100% { transform: rotate(18deg); } 50% { transform: rotate(-16deg); } }
+    @keyframes walkBob { 0%, 50%, 100% { transform: translateY(0px); } 25%, 75% { transform: translateY(-4px); } }
+    .anim-walk-body { animation: walkBob 1.8s ease-in-out infinite; }
+    .anim-stride-l { transform-origin: 165px 116px; animation: walkStrL 1.8s ease-in-out infinite; }
+    .anim-stride-r { transform-origin: 165px 116px; animation: walkStrR 1.8s ease-in-out infinite; }
+
+    @keyframes gentleLean { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(12deg); } }
+    .anim-torso-lean { transform-origin: 132px 124px; animation: gentleLean 3.6s ease-in-out infinite; }
   </style>
 </head>
 <body>
@@ -255,17 +271,267 @@
 
   <script>
     (function () {
+      // Reusable wooden chair (side profile) & senior woman head/torso parts for clear, realistic physio visuals
+      const CHAIR_SIDE = `
+        <rect x="78" y="66" width="12" height="72" rx="5" fill="#b45309"/>
+        <rect x="82" y="128" width="76" height="12" rx="5" fill="#d97706"/>
+        <rect x="86" y="140" width="9" height="46" rx="3" fill="#92400e"/>
+        <rect x="144" y="140" width="9" height="46" rx="3" fill="#92400e"/>
+      `;
+      const SENIOR_SEATED_TOP = `
+        <!-- Hair bun + Head + Gentle smile -->
+        <circle cx="96" cy="54" r="9" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1.5"/>
+        <circle cx="116" cy="58" r="15" fill="#f5cba7" stroke="#d4a373" stroke-width="1.5"/>
+        <path d="M102 52 Q115 39 129 50 Q118 47 104 54 Z" fill="#cbd5e1"/>
+        <circle cx="122" cy="57" r="1.8" fill="#1e293b"/>
+        <path d="M121 64 Q125 66 128 63" fill="none" stroke="#92400e" stroke-width="1.6" stroke-linecap="round"/>
+        <!-- Teal Cardigan Torso -->
+        <path d="M102 74 Q116 70 130 76 L136 128 L100 128 Z" fill="#0d9488"/>
+        <!-- Arm resting comfortably -->
+        <path d="M114 82 L124 108 L146 112" fill="none" stroke="#0f766e" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="149" cy="112" r="5.5" fill="#f5cba7"/>
+      `;
+
       const SVGS = {
-        "ankle-pumps": `<svg viewBox="0 0 320 150" width="320" height="150"><rect x="10" y="128" width="300" height="6" rx="3" fill="#cbd5e1"/><rect x="35" y="75" width="75" height="53" rx="8" fill="#94a3b8"/><rect x="92" y="75" width="96" height="22" rx="10" fill="#0f766e"/><g class="anim-ankle"><rect x="182" y="84" width="44" height="16" rx="8" fill="#0d9488"/><path d="M236 66 L246 54 L256 66" fill="none" stroke="#16a34a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M236 112 L246 124 L256 112" fill="none" stroke="#2563eb" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g><text x="160" y="26" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Point toes UP, then gently DOWN</text></svg>`,
-        "heel-slides": `<svg viewBox="0 0 320 150" width="320" height="150"><rect x="10" y="130" width="300" height="6" rx="3" fill="#cbd5e1"/><rect x="46" y="64" width="58" height="66" rx="8" fill="#94a3b8"/><circle cx="75" cy="36" r="14" fill="#0f766e"/><rect x="64" y="52" width="24" height="36" rx="10" fill="#0f766e"/><line x1="82" y1="82" x2="145" y2="82" stroke="#0f766e" stroke-width="14" stroke-linecap="round"/><g class="anim-slide"><line x1="145" y1="82" x2="195" y2="124" stroke="#0d9488" stroke-width="13" stroke-linecap="round"/><ellipse cx="204" cy="126" rx="14" ry="7" fill="#115e59"/><text x="200" y="105" text-anchor="middle" font-size="14" font-weight="800" fill="#16a34a">← Slide →</text></g><text x="160" y="20" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Slide heel back, then forward slowly</text></svg>`,
-        "quad-squeeze": `<svg viewBox="0 0 320 150" width="320" height="150"><rect x="10" y="130" width="300" height="6" rx="3" fill="#cbd5e1"/><rect x="40" y="72" width="56" height="58" rx="8" fill="#94a3b8"/><circle cx="68" cy="40" r="14" fill="#0f766e"/><rect x="57" y="56" width="24" height="34" rx="10" fill="#0f766e"/><line x1="78" y1="88" x2="215" y2="88" stroke="#0f766e" stroke-width="16" stroke-linecap="round"/><rect x="198" y="98" width="28" height="32" rx="6" fill="#cbd5e1"/><ellipse class="anim-pulse" cx="142" cy="88" rx="28" ry="15" fill="#22c55e" opacity="0.7"/><text x="160" y="22" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Tighten thigh muscle for 5 seconds, then relax</text></svg>`,
-        "leg-raise": `<svg viewBox="0 0 320 150" width="320" height="150"><rect x="10" y="130" width="300" height="6" rx="3" fill="#cbd5e1"/><rect x="56" y="72" width="56" height="58" rx="8" fill="#94a3b8"/><circle cx="84" cy="36" r="14" fill="#0f766e"/><rect x="73" y="52" width="24" height="38" rx="10" fill="#0f766e"/><line x1="92" y1="88" x2="140" y2="88" stroke="#0f766e" stroke-width="14" stroke-linecap="round"/><g class="anim-raise"><line x1="138" y1="92" x2="218" y2="92" stroke="#0d9488" stroke-width="13" stroke-linecap="round"/><ellipse cx="224" cy="88" rx="11" ry="7" fill="#115e59"/></g><text x="160" y="20" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Lift foot straight up, hold 3s, lower slowly</text></svg>`,
-        "seated-march": `<svg viewBox="0 0 320 150" width="320" height="150"><rect x="10" y="130" width="300" height="6" rx="3" fill="#cbd5e1"/><rect x="105" y="74" width="110" height="56" rx="10" fill="#94a3b8"/><circle cx="160" cy="36" r="14" fill="#0f766e"/><rect x="142" y="52" width="36" height="38" rx="12" fill="#0f766e"/><g class="anim-march-l"><rect x="122" y="88" width="18" height="40" rx="8" fill="#0d9488"/></g><g class="anim-march-r"><rect x="180" y="88" width="18" height="40" rx="8" fill="#14b8a6"/></g><text x="160" y="20" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Lift Left knee, then Right knee slowly</text></svg>`,
-        "sit-stand": `<svg viewBox="0 0 320 150" width="320" height="150"><rect x="10" y="132" width="300" height="6" rx="3" fill="#cbd5e1"/><rect x="74" y="86" width="54" height="46" rx="8" fill="#94a3b8"/><g class="anim-rise"><circle cx="152" cy="44" r="14" fill="#0f766e"/><rect x="139" y="60" width="26" height="38" rx="10" fill="#0f766e"/><line x1="145" y1="96" x2="142" y2="128" stroke="#0d9488" stroke-width="11" stroke-linecap="round"/><line x1="159" y1="96" x2="162" y2="128" stroke="#0d9488" stroke-width="11" stroke-linecap="round"/></g><text x="235" y="84" text-anchor="middle" font-size="14" font-weight="800" fill="#16a34a">↑ Stand Up</text><text x="235" y="104" text-anchor="middle" font-size="13" font-weight="700" fill="#475569">Use hands!</text><text x="160" y="20" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Stand up slowly, then sit back down gently</text></svg>`,
-        "heel-raise": `<svg viewBox="0 0 320 150" width="320" height="150"><rect x="10" y="132" width="300" height="6" rx="3" fill="#cbd5e1"/><rect x="86" y="66" width="12" height="66" rx="4" fill="#64748b"/><rect x="52" y="96" width="46" height="10" rx="4" fill="#94a3b8"/><g class="anim-tiptoe"><circle cx="155" cy="40" r="14" fill="#0f766e"/><rect x="142" y="56" width="26" height="40" rx="10" fill="#0f766e"/><line x1="142" y1="68" x2="96" y2="74" stroke="#0d9488" stroke-width="8" stroke-linecap="round"/><line x1="150" y1="96" x2="150" y2="128" stroke="#0d9488" stroke-width="11" stroke-linecap="round"/><line x1="162" y1="96" x2="162" y2="128" stroke="#0d9488" stroke-width="11" stroke-linecap="round"/></g><text x="235" y="96" text-anchor="middle" font-size="14" font-weight="800" fill="#16a34a">↑ Lift Heels</text><text x="160" y="20" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Hold chair back • Lift heels gently up &amp; down</text></svg>`,
-        "indoor-walk": `<svg viewBox="0 0 320 150" width="320" height="150"><rect x="10" y="132" width="300" height="6" rx="3" fill="#cbd5e1"/><g class="anim-walk"><circle cx="160" cy="42" r="14" fill="#0f766e"/><rect x="148" y="58" width="24" height="38" rx="10" fill="#0f766e"/><line x1="154" y1="96" x2="140" y2="128" stroke="#0d9488" stroke-width="10" stroke-linecap="round"/><line x1="166" y1="96" x2="180" y2="128" stroke="#14b8a6" stroke-width="10" stroke-linecap="round"/></g><text x="160" y="20" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Walk slowly around the house on flat floor</text></svg>`,
-        "calf-stretch": `<svg viewBox="0 0 320 150" width="320" height="150"><rect x="10" y="132" width="300" height="6" rx="3" fill="#cbd5e1"/><rect x="78" y="66" width="12" height="66" rx="4" fill="#64748b"/><circle cx="145" cy="42" r="14" fill="#0f766e"/><rect x="132" y="58" width="24" height="38" rx="10" fill="#0f766e"/><line x1="134" y1="68" x2="88" y2="74" stroke="#0d9488" stroke-width="8" stroke-linecap="round"/><line x1="140" y1="96" x2="124" y2="128" stroke="#0d9488" stroke-width="10" stroke-linecap="round"/><line x1="150" y1="96" x2="196" y2="128" stroke="#0f766e" stroke-width="10" stroke-linecap="round"/><circle class="anim-pulse" cx="182" cy="118" r="12" fill="#22c55e" opacity="0.75"/><text x="160" y="20" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Hold chair • Step 1 foot back, keep heel flat</text></svg>`,
-        "hamstring-stretch": `<svg viewBox="0 0 320 150" width="320" height="150"><rect x="10" y="132" width="300" height="6" rx="3" fill="#cbd5e1"/><rect x="66" y="84" width="58" height="48" rx="8" fill="#94a3b8"/><g class="anim-lean"><circle cx="116" cy="42" r="14" fill="#0f766e"/><rect x="104" y="58" width="24" height="36" rx="10" fill="#0f766e"/></g><line x1="118" y1="92" x2="208" y2="126" stroke="#0d9488" stroke-width="12" stroke-linecap="round"/><circle class="anim-pulse" cx="166" cy="112" r="12" fill="#22c55e" opacity="0.75"/><text x="160" y="20" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Sit near edge • 1 heel out • Lean forward slightly</text></svg>`
+        "ankle-pumps": `<svg viewBox="0 0 340 205" width="340" height="205">
+          <text x="170" y="22" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Sit on chair &bull; Move foot UP and DOWN slowly</text>
+          <line x1="20" y1="186" x2="320" y2="186" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+          ${CHAIR_SIDE}
+          <!-- Footstool supporting leg -->
+          <rect x="206" y="152" width="44" height="34" rx="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+          ${SENIOR_SEATED_TOP}
+          <!-- Back leg resting on floor -->
+          <path d="M122 128 L166 134 L166 176" fill="none" stroke="#334155" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+          <ellipse cx="174" cy="180" rx="14" ry="6" fill="#475569"/>
+          <!-- Active leg resting straight on stool -->
+          <path d="M124 128 L244 140" fill="none" stroke="#1e3a5f" stroke-width="16" stroke-linecap="round"/>
+          <!-- Articulated Shoe / Foot pumping UP and DOWN -->
+          <g class="anim-foot">
+            <path d="M242 134 L254 134 L274 146 Q278 150 272 154 L240 150 Z" fill="#0f766e" stroke="#115e59" stroke-width="1.5"/>
+            <path d="M240 150 L273 154" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          <!-- Clear UP / DOWN curved arrows -->
+          <path d="M284 126 Q296 112 284 100" fill="none" stroke="#16a34a" stroke-width="3.5" stroke-linecap="round"/>
+          <polygon points="284,96 278,105 290,104" fill="#16a34a"/>
+          <text x="305" y="108" font-size="12" font-weight="800" fill="#16a34a">UP</text>
+          <path d="M284 156 Q296 168 284 178" fill="none" stroke="#2563eb" stroke-width="3.5" stroke-linecap="round"/>
+          <polygon points="284,182 278,173 290,174" fill="#2563eb"/>
+          <text x="300" y="178" font-size="12" font-weight="800" fill="#2563eb">DOWN</text>
+        </svg>`,
+
+        "heel-slides": `<svg viewBox="0 0 340 205" width="340" height="205">
+          <text x="170" y="22" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Slide one heel gently back and forward on floor</text>
+          <line x1="20" y1="186" x2="320" y2="186" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+          ${CHAIR_SIDE}
+          ${SENIOR_SEATED_TOP}
+          <!-- Thigh -->
+          <line x1="122" y1="128" x2="184" y2="128" stroke="#1e3a5f" stroke-width="16" stroke-linecap="round"/>
+          <!-- Animated lower leg + shoe sliding back/forward -->
+          <g class="anim-shin-slide">
+            <line x1="184" y1="128" x2="196" y2="177" stroke="#1e3a5f" stroke-width="14" stroke-linecap="round"/>
+            <path d="M190 175 L218 176 Q224 180 218 184 L188 184 Z" fill="#0f766e"/>
+            <line x1="188" y1="184" x2="219" y2="184" stroke="#ffffff" stroke-width="2.5"/>
+          </g>
+          <!-- Knee joint dot -->
+          <circle cx="184" cy="128" r="6" fill="#38bdf8" opacity="0.7"/>
+          <text x="236" y="164" font-size="13" font-weight="800" fill="#16a34a">&larr; Slide &rarr;</text>
+        </svg>`,
+
+        "quad-squeeze": `<svg viewBox="0 0 340 205" width="340" height="205">
+          <text x="170" y="22" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Tighten front thigh muscle 5 seconds, then relax</text>
+          <line x1="20" y1="186" x2="320" y2="186" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+          ${CHAIR_SIDE}
+          <rect x="220" y="152" width="46" height="34" rx="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+          ${SENIOR_SEATED_TOP}
+          <!-- Straight resting leg -->
+          <line x1="122" y1="128" x2="254" y2="142" stroke="#1e3a5f" stroke-width="16" stroke-linecap="round"/>
+          <path d="M252 134 L264 134 L274 150 L250 150 Z" fill="#0f766e"/>
+          <!-- Glowing quadriceps highlight -->
+          <ellipse class="anim-glow" cx="174" cy="133" rx="30" ry="14" fill="#22c55e" stroke="#15803d" stroke-width="2"/>
+          <text x="195" y="106" text-anchor="middle" font-size="12" font-weight="800" fill="#15803d">SQUEEZE THIGH (5s)</text>
+          <path d="M188 111 L178 122" stroke="#15803d" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>`,
+
+        "leg-raise": `<svg viewBox="0 0 340 205" width="340" height="205">
+          <text x="170" y="22" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Lift foot straight up, hold 3s, lower slowly</text>
+          <line x1="20" y1="186" x2="320" y2="186" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+          ${CHAIR_SIDE}
+          ${SENIOR_SEATED_TOP}
+          <!-- Supporting leg -->
+          <path d="M120 128 L174 132 L174 176" fill="none" stroke="#475569" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+          <ellipse cx="182" cy="180" rx="13" ry="6" fill="#475569"/>
+          <!-- Active thigh -->
+          <line x1="122" y1="128" x2="182" y2="128" stroke="#1e3a5f" stroke-width="16" stroke-linecap="round"/>
+          <!-- Articulated shin lifting to straight -->
+          <g class="anim-leg-ext">
+            <line x1="182" y1="128" x2="250" y2="128" stroke="#1e3a5f" stroke-width="14" stroke-linecap="round"/>
+            <path d="M248 119 L262 120 L264 136 L248 136 Z" fill="#0f766e"/>
+          </g>
+          <path d="M254 164 Q276 146 270 122" fill="none" stroke="#16a34a" stroke-width="3.5" stroke-linecap="round"/>
+          <polygon points="270,117 264,126 276,126" fill="#16a34a"/>
+          <text x="294" y="144" font-size="12" font-weight="800" fill="#16a34a">LIFT</text>
+        </svg>`,
+
+        "seated-march": `<svg viewBox="0 0 340 205" width="340" height="205">
+          <text x="170" y="22" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Lift Left knee, then Right knee slowly</text>
+          <line x1="20" y1="186" x2="320" y2="186" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+          <!-- Front view wooden chair -->
+          <rect x="112" y="64" width="116" height="62" rx="10" fill="#b45309"/>
+          <rect x="104" y="122" width="132" height="14" rx="5" fill="#d97706"/>
+          <rect x="112" y="136" width="10" height="50" rx="3" fill="#92400e"/>
+          <rect x="218" y="136" width="10" height="50" rx="3" fill="#92400e"/>
+          <!-- Senior woman front view -->
+          <circle cx="170" cy="40" r="10" fill="#cbd5e1"/>
+          <circle cx="170" cy="56" r="16" fill="#f5cba7" stroke="#d4a373" stroke-width="1.5"/>
+          <path d="M154 52 Q170 36 186 52 Q170 46 154 52 Z" fill="#cbd5e1"/>
+          <circle cx="164" cy="56" r="1.8" fill="#1e293b"/>
+          <circle cx="176" cy="56" r="1.8" fill="#1e293b"/>
+          <path d="M165 63 Q170 67 175 63" fill="none" stroke="#92400e" stroke-width="1.6" stroke-linecap="round"/>
+          <rect x="142" y="74" width="56" height="52" rx="14" fill="#0d9488"/>
+          <!-- Left leg marching -->
+          <g class="anim-march-l">
+            <rect x="142" y="120" width="20" height="56" rx="9" fill="#1e3a5f"/>
+            <ellipse cx="152" cy="179" rx="13" ry="7" fill="#0f766e"/>
+          </g>
+          <!-- Right leg marching -->
+          <g class="anim-march-r">
+            <rect x="178" y="120" width="20" height="56" rx="9" fill="#1e3a5f"/>
+            <ellipse cx="188" cy="179" rx="13" ry="7" fill="#0f766e"/>
+          </g>
+          <text x="82" y="148" text-anchor="middle" font-size="13" font-weight="800" fill="#16a34a">&uarr; Left</text>
+          <text x="258" y="148" text-anchor="middle" font-size="13" font-weight="800" fill="#2563eb">&uarr; Right</text>
+        </svg>`,
+
+        "sit-stand": `<svg viewBox="0 0 340 205" width="340" height="205">
+          <text x="170" y="22" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Use hands on chair &bull; Stand up slowly, sit gently</text>
+          <line x1="20" y1="186" x2="320" y2="186" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+          <!-- Sturdy armchair -->
+          <rect x="82" y="80" width="12" height="58" rx="4" fill="#b45309"/>
+          <rect x="86" y="132" width="66" height="12" rx="4" fill="#d97706"/>
+          <rect x="92" y="106" width="58" height="9" rx="4" fill="#b45309"/>
+          <rect x="88" y="144" width="9" height="42" rx="3" fill="#92400e"/>
+          <rect x="142" y="144" width="9" height="42" rx="3" fill="#92400e"/>
+          <!-- Person rising smoothly -->
+          <g class="anim-stand">
+            <circle cx="136" cy="54" r="9" fill="#cbd5e1"/>
+            <circle cx="154" cy="58" r="14" fill="#f5cba7" stroke="#d4a373" stroke-width="1.5"/>
+            <circle cx="160" cy="57" r="1.8" fill="#1e293b"/>
+            <path d="M140 74 L166 76 L162 126 L138 126 Z" fill="#0d9488"/>
+            <path d="M150 84 L136 112" stroke="#0f766e" stroke-width="9" stroke-linecap="round"/>
+            <circle cx="135" cy="114" r="5" fill="#f5cba7"/>
+            <line x1="150" y1="126" x2="170" y2="162" stroke="#1e3a5f" stroke-width="14" stroke-linecap="round"/>
+          </g>
+          <!-- Feet planted firmly on floor -->
+          <ellipse cx="182" cy="180" rx="16" ry="7" fill="#0f766e"/>
+          <path d="M242 150 L242 86" stroke="#16a34a" stroke-width="4" stroke-linecap="round"/>
+          <polygon points="242,78 234,90 250,90" fill="#16a34a"/>
+          <text x="278" y="114" text-anchor="middle" font-size="13" font-weight="800" fill="#16a34a">STAND UP</text>
+          <text x="278" y="132" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">Use hands</text>
+        </svg>`,
+
+        "heel-raise": `<svg viewBox="0 0 340 205" width="340" height="205">
+          <text x="170" y="22" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Hold chair back &bull; Lift heels gently up &amp; down</text>
+          <line x1="20" y1="186" x2="320" y2="186" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+          <!-- Chair in front to hold -->
+          <rect x="76" y="130" width="54" height="11" rx="4" fill="#d97706"/>
+          <rect x="120" y="84" width="11" height="102" rx="4" fill="#b45309"/>
+          <rect x="80" y="141" width="9" height="45" rx="3" fill="#92400e"/>
+          <!-- Senior woman holding backrest, lifting heels -->
+          <g class="anim-heels">
+            <circle cx="204" cy="52" r="9" fill="#cbd5e1"/>
+            <circle cx="186" cy="56" r="14" fill="#f5cba7" stroke="#d4a373" stroke-width="1.5"/>
+            <circle cx="180" cy="55" r="1.8" fill="#1e293b"/>
+            <rect x="174" y="72" width="24" height="50" rx="10" fill="#0d9488"/>
+            <!-- Arm holding chair back -->
+            <path d="M178 82 L132 88" stroke="#0f766e" stroke-width="9" stroke-linecap="round"/>
+            <circle cx="128" cy="88" r="5.5" fill="#f5cba7"/>
+            <!-- Straight standing legs -->
+            <line x1="186" y1="122" x2="186" y2="176" stroke="#1e3a5f" stroke-width="15" stroke-linecap="round"/>
+            <path d="M164 180 L194 176 L194 184 L164 184 Z" fill="#0f766e"/>
+          </g>
+          <path d="M242 168 L242 124" stroke="#16a34a" stroke-width="4" stroke-linecap="round"/>
+          <polygon points="242,116 235,128 249,128" fill="#16a34a"/>
+          <text x="278" y="148" text-anchor="middle" font-size="13" font-weight="800" fill="#16a34a">LIFT HEELS</text>
+        </svg>`,
+
+        "indoor-walk": `<svg viewBox="0 0 340 205" width="340" height="205">
+          <text x="170" y="22" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Walk slowly on a flat floor inside the house</text>
+          <line x1="20" y1="186" x2="320" y2="186" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+          <g class="anim-walk-body">
+            <!-- Back leg swinging -->
+            <g class="anim-stride-r">
+              <line x1="165" y1="116" x2="165" y2="176" stroke="#334155" stroke-width="14" stroke-linecap="round"/>
+              <ellipse cx="174" cy="180" rx="14" ry="6" fill="#475569"/>
+            </g>
+            <!-- Front leg swinging -->
+            <g class="anim-stride-l">
+              <line x1="165" y1="116" x2="165" y2="176" stroke="#1e3a5f" stroke-width="15" stroke-linecap="round"/>
+              <ellipse cx="175" cy="180" rx="15" ry="6.5" fill="#0f766e"/>
+            </g>
+            <!-- Head & Torso -->
+            <circle cx="147" cy="48" r="9" fill="#cbd5e1"/>
+            <circle cx="165" cy="52" r="14" fill="#f5cba7" stroke="#d4a373" stroke-width="1.5"/>
+            <circle cx="171" cy="51" r="1.8" fill="#1e293b"/>
+            <path d="M169 58 Q173 60 176 57" fill="none" stroke="#92400e" stroke-width="1.5" stroke-linecap="round"/>
+            <rect x="153" y="68" width="24" height="50" rx="10" fill="#0d9488"/>
+            <path d="M165 78 L182 108" stroke="#0f766e" stroke-width="8" stroke-linecap="round"/>
+            <circle cx="184" cy="111" r="5" fill="#f5cba7"/>
+          </g>
+          <path d="M222 108 L266 108" stroke="#16a34a" stroke-width="4" stroke-linecap="round"/>
+          <polygon points="274,108 262,101 262,115" fill="#16a34a"/>
+          <text x="248" y="96" text-anchor="middle" font-size="13" font-weight="800" fill="#16a34a">EASY STEPS</text>
+        </svg>`,
+
+        "calf-stretch": `<svg viewBox="0 0 340 205" width="340" height="205">
+          <text x="170" y="22" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Hold chair &bull; Step 1 foot back, keep heel flat</text>
+          <line x1="20" y1="186" x2="320" y2="186" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+          <!-- Sturdy chair -->
+          <rect x="64" y="130" width="54" height="11" rx="4" fill="#d97706"/>
+          <rect x="108" y="84" width="11" height="102" rx="4" fill="#b45309"/>
+          <rect x="68" y="141" width="9" height="45" rx="3" fill="#92400e"/>
+          <!-- Senior woman stretching back calf -->
+          <circle cx="192" cy="52" r="9" fill="#cbd5e1"/>
+          <circle cx="174" cy="56" r="14" fill="#f5cba7" stroke="#d4a373" stroke-width="1.5"/>
+          <circle cx="168" cy="55" r="1.8" fill="#1e293b"/>
+          <path d="M162 72 L186 74 L194 122 L170 122 Z" fill="#0d9488"/>
+          <path d="M168 82 L118 88" stroke="#0f766e" stroke-width="9" stroke-linecap="round"/>
+          <circle cx="115" cy="88" r="5.5" fill="#f5cba7"/>
+          <!-- Front bent leg -->
+          <path d="M178 122 L156 150 L162 178" fill="none" stroke="#334155" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+          <ellipse cx="154" cy="181" rx="14" ry="6" fill="#475569"/>
+          <!-- Back straight leg with heel flat -->
+          <line x1="184" y1="122" x2="238" y2="178" stroke="#1e3a5f" stroke-width="15" stroke-linecap="round"/>
+          <ellipse cx="234" cy="181" rx="15" ry="6.5" fill="#0f766e"/>
+          <!-- Pulsing stretch highlight on calf -->
+          <ellipse class="anim-glow" cx="222" cy="160" rx="14" ry="18" fill="#22c55e" stroke="#15803d" stroke-width="2"/>
+          <text x="278" y="146" text-anchor="middle" font-size="12" font-weight="800" fill="#15803d">GENTLE</text>
+          <text x="278" y="162" text-anchor="middle" font-size="12" font-weight="800" fill="#15803d">STRETCH</text>
+        </svg>`,
+
+        "hamstring-stretch": `<svg viewBox="0 0 340 205" width="340" height="205">
+          <text x="170" y="22" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Sit near edge &bull; 1 heel out &bull; Lean gently forward</text>
+          <line x1="20" y1="186" x2="320" y2="186" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+          ${CHAIR_SIDE}
+          <!-- Bent resting leg -->
+          <path d="M132 128 L168 134 L168 176" fill="none" stroke="#475569" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+          <ellipse cx="176" cy="180" rx="13" ry="6" fill="#475569"/>
+          <!-- Extended straight leg with heel on floor -->
+          <line x1="136" y1="128" x2="250" y2="178" stroke="#1e3a5f" stroke-width="15" stroke-linecap="round"/>
+          <path d="M248 166 L260 166 L256 184 L246 182 Z" fill="#0f766e"/>
+          <!-- Gently leaning upper body -->
+          <g class="anim-torso-lean">
+            <circle cx="110" cy="54" r="9" fill="#cbd5e1"/>
+            <circle cx="128" cy="58" r="14" fill="#f5cba7" stroke="#d4a373" stroke-width="1.5"/>
+            <circle cx="134" cy="57" r="1.8" fill="#1e293b"/>
+            <path d="M114 74 L140 76 L144 128 L112 128 Z" fill="#0d9488"/>
+            <path d="M128 84 L156 116" stroke="#0f766e" stroke-width="9" stroke-linecap="round"/>
+            <circle cx="159" cy="119" r="5" fill="#f5cba7"/>
+          </g>
+          <!-- Glowing stretch indicator behind leg -->
+          <ellipse class="anim-glow" cx="198" cy="156" rx="22" ry="11" transform="rotate(24 198 156)" fill="#22c55e" stroke="#15803d" stroke-width="2"/>
+          <text x="266" y="132" text-anchor="middle" font-size="12" font-weight="800" fill="#15803d">BACK OF LEG</text>
+          <text x="266" y="147" text-anchor="middle" font-size="12" font-weight="800" fill="#15803d">STRETCH</text>
+        </svg>`
       };
 
       const MOVES = {
@@ -274,6 +540,7 @@
           svg: "ankle-pumps",
           sec: 60,
           timeLabel: "1 min (10-15 times)",
+          videoQ: "senior seated ankle pumps exercise physical therapy",
           steps: ["Sit comfortably on a sturdy chair.", "Slowly point your toes UP toward you, then DOWN.", "Move both feet slowly to wake up blood flow."],
           tip: "Great for reducing knee stiffness before standing up."
         },
@@ -282,6 +549,7 @@
           svg: "heel-slides",
           sec: 120,
           timeLabel: "2 mins (8-10 times each leg)",
+          videoQ: "senior seated heel slides knee exercise physical therapy",
           steps: ["Sit upright on a sturdy chair.", "Slide one heel gently back under the chair as far as feels comfortable.", "Slide it slowly forward again. Switch legs."],
           tip: "Never force a deep bend — stop if you feel sharp pain."
         },
@@ -290,6 +558,7 @@
           svg: "quad-squeeze",
           sec: 120,
           timeLabel: "2 mins (8 times each leg)",
+          videoQ: "senior seated quad sets knee exercise physical therapy",
           steps: ["Sit with one leg resting straight out on a low stool or floor.", "Gently tighten the front thigh muscle and hold for 5 seconds.", "Relax completely for 3 seconds, then repeat."],
           tip: "Strong thigh muscles protect the knee joint without impact."
         },
@@ -298,6 +567,7 @@
           svg: "leg-raise",
           sec: 120,
           timeLabel: "2 mins (6-8 times each leg)",
+          videoQ: "senior seated knee extension exercise physical therapy",
           steps: ["Sit tall with your back supported on a chair.", "Slowly straighten one leg out in front of you.", "Hold for 3 seconds, then lower your foot gently down."],
           tip: "Move slowly — no swinging or rushing."
         },
@@ -306,6 +576,7 @@
           svg: "seated-march",
           sec: 120,
           timeLabel: "2 mins (Slow & steady)",
+          videoQ: "senior seated marching exercise physical therapy",
           steps: ["Sit tall on a sturdy chair with feet flat on the floor.", "Lift your left knee up a little, then put it down.", "Lift your right knee up a little, then put it down."],
           tip: "Keep your breathing calm and steady."
         },
@@ -314,6 +585,7 @@
           svg: "sit-stand",
           sec: 120,
           timeLabel: "2 mins (5-8 slow times)",
+          videoQ: "senior sit to stand chair exercise physical therapy",
           steps: ["Sit on a sturdy chair with armrests (or near a table).", "Use your hands to help push up slowly to standing.", "Pause 2 seconds, then sit back down gently."],
           tip: "Rest 10 seconds between stands if your legs feel tired."
         },
@@ -322,6 +594,7 @@
           svg: "heel-raise",
           sec: 120,
           timeLabel: "2 mins (8-10 slow times)",
+          videoQ: "senior standing heel raises holding chair physical therapy",
           steps: ["Stand behind a sturdy chair and hold the backrest with BOTH hands.", "Slowly lift both heels a little off the floor.", "Lower your heels slowly back down."],
           tip: "Always keep both hands on the chair for safe balance."
         },
@@ -330,6 +603,7 @@
           svg: "indoor-walk",
           sec: 120,
           timeLabel: "2 mins (Flat floor)",
+          videoQ: "gentle indoor walking for seniors knee osteoarthritis",
           steps: ["Walk slowly around the living room or hallway.", "Take comfortable, easy steps — no rushing.", "Stop and sit down if your knee starts to throb."],
           tip: "Wear comfortable non-slip slippers or shoes."
         },
@@ -338,6 +612,7 @@
           svg: "indoor-walk",
           sec: 180,
           timeLabel: "3 mins (Flat floor)",
+          videoQ: "gentle indoor walking for seniors knee osteoarthritis",
           steps: ["Walk slowly around the living room or hallway.", "Keep your shoulders relaxed and look forward.", "You can break this into two short walks if you prefer."],
           tip: "Short gentle walks beat sitting for hours!"
         },
@@ -346,6 +621,7 @@
           svg: "indoor-walk",
           sec: 240,
           timeLabel: "4 mins (Flat floor)",
+          videoQ: "gentle indoor walking for seniors knee osteoarthritis",
           steps: ["Walk at an easy, steady pace around the house.", "Swing your arms lightly and breathe normally.", "Sit and rest anytime you need a break."],
           tip: "You can do 2 mins now and 2 mins later if needed."
         },
@@ -354,6 +630,7 @@
           svg: "indoor-walk",
           sec: 300,
           timeLabel: "5 mins (Flat floor)",
+          videoQ: "gentle indoor walking for seniors knee osteoarthritis",
           steps: ["Walk slowly on a flat, clear floor inside the house.", "Take steady steps and keep your knees soft (not locked).", "Rest on a chair anytime if your knee feels tight."],
           tip: "Great job staying active instead of sitting!"
         },
@@ -362,6 +639,7 @@
           svg: "calf-stretch",
           sec: 120,
           timeLabel: "2 mins (20s each side x 2)",
+          videoQ: "senior standing calf stretch holding chair physical therapy",
           steps: ["Stand behind a sturdy chair and hold it with both hands.", "Step one foot back slightly and keep that back heel flat on the floor.", "Feel a gentle stretch in your calf for 20 seconds, then switch sides."],
           tip: "It should feel like a light stretch, never painful."
         },
@@ -370,6 +648,7 @@
           svg: "hamstring-stretch",
           sec: 120,
           timeLabel: "2 mins (20s each side x 2)",
+          videoQ: "senior seated hamstring stretch chair physical therapy",
           steps: ["Sit near the front edge of a sturdy chair.", "Stretch one leg straight out with your heel on the floor.", "Keep your back tall and lean forward just a tiny bit for 20 seconds."],
           tip: "Keep your knee soft and breathe out gently."
         }
@@ -528,6 +807,15 @@
           tRow.appendChild(tBtn);
           tRow.appendChild(speakBtn);
           card.appendChild(tRow);
+
+          const vidLink = document.createElement("a");
+          vidLink.className = "big-btn btn-video";
+          vidLink.style.marginBottom = "10px";
+          vidLink.href = "https://www.youtube.com/results?search_query=" + encodeURIComponent(mv.videoQ);
+          vidLink.target = "_blank";
+          vidLink.rel = "noopener noreferrer";
+          vidLink.textContent = "\u25B6 Watch Real Physio Video";
+          card.appendChild(vidLink);
 
           const chkBtn = document.createElement("button");
           chkBtn.type = "button";
