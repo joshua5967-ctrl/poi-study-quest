@@ -51,8 +51,11 @@ if (fs.existsSync(sessionsDir)) {
 orderedFiles.push(
   'recap/weekly-recap.json',
   'recap/recap-app.js',
+  'recap/recap-quiz.js',
   'recap/john/index.html',
+  'recap/john/quiz/index.html',
   'recap/joseph/index.html',
+  'recap/joseph/quiz/index.html',
   'knee-care/index.html',
   'index.html',
   'WORKFLOW.md',
@@ -69,4 +72,5 @@ for (const f of orderedFiles) {
 console.log('LIVE_URL=https://joshua5967-ctrl.github.io/poi-study-quest/');
 console.log('RECAP_JOHN=https://joshua5967-ctrl.github.io/poi-study-quest/recap/john/');
 console.log('RECAP_JOSEPH=https://joshua5967-ctrl.github.io/poi-study-quest/recap/joseph/');
-console.log('KNEE_CARE=https://joshua5967-ctrl.github.io/poi-study-quest/knee-care/');
+console.log('QUIZ_JOHN=https://joshua5967-ctrl.github.io/poi-study-quest/recap/john/quiz/');
+console.log('QUIZ_JOSEPH=https://joshua5967-ctrl.github.io/poi-study-quest/recap/joseph/quiz/');
