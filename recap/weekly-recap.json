@@ -26,7 +26,8 @@
               "Quick check: RM 32 + RM 18 = RM 50. Exact match!"
             ],
             "finalAnswer": "RM 18"
-          }
+          },
+          "anim": "money-2step"
         },
         {
           "id": "j-mth-2",
@@ -45,7 +46,8 @@
               "Step 3 (Add leftover after 5:00 PM): 5:00 PM + 5 minutes = 5:05 PM."
             ],
             "finalAnswer": "5:05 PM (and for 4:35 PM to 5:15 PM on Dec 13: 25 min + 15 min = 40 minutes)"
-          }
+          },
+          "anim": "clock-bridge"
         },
         {
           "id": "j-sci-1",
@@ -64,7 +66,8 @@
               "Step 3 (Apply the rule): Same poles always push away from each other → REPEL."
             ],
             "finalAnswer": "REPEL (while N + S on Dec 9 are different poles, so they ATTRACT)"
-          }
+          },
+          "anim": "magnet-poles"
         },
         {
           "id": "j-sci-2",
@@ -83,7 +86,8 @@
               "Step 3 (Pick the exact word): Transparent."
             ],
             "finalAnswer": "Transparent"
-          }
+          },
+          "anim": "light-beam"
         },
         {
           "id": "j-chn-1",
@@ -104,7 +108,12 @@
             ],
             "finalAnswer": "今天我帮妈妈扫地。(And from Dec 9–10: 我早上学华语 — Who + Time + Action)"
           },
-          "audio": { "label": "今天我帮妈妈扫地", "text": "今天我帮妈妈扫地", "lang": "zh-CN" }
+          "audio": {
+            "label": "今天我帮妈妈扫地",
+            "text": "今天我帮妈妈扫地",
+            "lang": "zh-CN"
+          },
+          "anim": "cn-train"
         },
         {
           "id": "j-chn-2",
@@ -124,7 +133,12 @@
             ],
             "finalAnswer": "净 → 干净 (gān jìng = clean). Also remember: 扫地 (sǎo dì) and 作业 (zuò yè)!"
           },
-          "audio": { "label": "干净、扫地、作业", "text": "干净，扫地，作业", "lang": "zh-CN" }
+          "audio": {
+            "label": "干净、扫地、作业",
+            "text": "干净，扫地，作业",
+            "lang": "zh-CN"
+          },
+          "anim": "cn-radical"
         },
         {
           "id": "j-bm-1",
@@ -144,7 +158,12 @@
             ],
             "finalAnswer": "kerana (And on Dec 12: 'John bermain badminton dengan Joseph' — dengan = with)"
           },
-          "audio": { "label": "Dia tidak pergi ke sekolah kerana demam panas", "text": "Dia tidak pergi ke sekolah kerana demam panas.", "lang": "ms-MY" }
+          "audio": {
+            "label": "Dia tidak pergi ke sekolah kerana demam panas",
+            "text": "Dia tidak pergi ke sekolah kerana demam panas.",
+            "lang": "ms-MY"
+          },
+          "anim": "bm-bridge"
         },
         {
           "id": "j-bm-2",
@@ -164,7 +183,12 @@
             ],
             "finalAnswer": "buah"
           },
-          "audio": { "label": "Ayah membeli tiga buah buku cerita untuk John", "text": "Ayah membeli tiga buah buku cerita untuk John.", "lang": "ms-MY" }
+          "audio": {
+            "label": "Ayah membeli tiga buah buku cerita untuk John",
+            "text": "Ayah membeli tiga buah buku cerita untuk John.",
+            "lang": "ms-MY"
+          },
+          "anim": "bm-classifier"
         },
         {
           "id": "j-eng-1",
@@ -184,7 +208,12 @@
             ],
             "finalAnswer": "at (And on Dec 12: 'on Saturday afternoon' because Saturday is a DAY)"
           },
-          "audio": { "label": "Our family demo starts at 4:00 PM today", "text": "Our family demo starts at 4:00 PM today.", "lang": "en-GB" }
+          "audio": {
+            "label": "Our family demo starts at 4:00 PM today",
+            "text": "Our family demo starts at 4:00 PM today.",
+            "lang": "en-GB"
+          },
+          "anim": "eng-triangle"
         },
         {
           "id": "j-eng-2",
@@ -204,7 +233,12 @@
             ],
             "finalAnswer": "does"
           },
-          "audio": { "label": "John does not rush when he checks his Math answers", "text": "John does not rush when he checks his Math answers.", "lang": "en-GB" }
+          "audio": {
+            "label": "John does not rush when he checks his Math answers",
+            "text": "John does not rush when he checks his Math answers.",
+            "lang": "en-GB"
+          },
+          "anim": "eng-does"
         }
       ]
     },
@@ -232,7 +266,12 @@
             ],
             "finalAnswer": "is (Contrast with Dec 13: 'Two boxes [of badminton shuttlecocks] ARE stored...' — main noun 'boxes' is plural → are)"
           },
-          "audio": { "label": "The list of Saturday chores is pinned on the fridge", "text": "The list of Saturday chores is pinned on the fridge.", "lang": "en-GB" }
+          "audio": {
+            "label": "The list of Saturday chores is pinned on the fridge",
+            "text": "The list of Saturday chores is pinned on the fridge.",
+            "lang": "en-GB"
+          },
+          "anim": "sva-of"
         },
         {
           "id": "p-eng-2",
@@ -252,7 +291,12 @@
             ],
             "finalAnswer": "realise"
           },
-          "audio": { "label": "Joseph did not realise he had missed a minus sign", "text": "Joseph did not realise he had missed a minus sign.", "lang": "en-GB" }
+          "audio": {
+            "label": "Joseph did not realise he had missed a minus sign",
+            "text": "Joseph did not realise he had missed a minus sign.",
+            "lang": "en-GB"
+          },
+          "anim": "did-base"
         },
         {
           "id": "p-mth-1",
@@ -272,7 +316,8 @@
               "Step 4 (Multiply): 2 parts × RM 12 = RM 24."
             ],
             "finalAnswer": "RM 24 (And on Dec 12: RM 80 in ratio 3 : 5 → 8 parts = 80 → 1 part = 10 → larger share 5 parts = RM 50)"
-          }
+          },
+          "anim": "ratio-bar"
         },
         {
           "id": "p-mth-2",
@@ -291,7 +336,8 @@
               "Step 3 (Subtract discount from original price): RM 90 − RM 18 = RM 72."
             ],
             "finalAnswer": "RM 72"
-          }
+          },
+          "anim": "pct-discount"
         },
         {
           "id": "p-sci-1",
@@ -310,7 +356,8 @@
               "Step 3 (Identify the plant-only rigid layer): Only a plant cell has a rigid cellulose CELL WALL."
             ],
             "finalAnswer": "Because a plant cell has a rigid cell wall, while an animal cell does not (and plant-only structures are cell wall + chloroplasts)."
-          }
+          },
+          "anim": "cell-compare"
         },
         {
           "id": "p-sci-2",
@@ -329,7 +376,8 @@
               "Step 3 (Visual check): Corrosive shows droplets eating into a hand and a metal bar."
             ],
             "finalAnswer": "Corrosive"
-          }
+          },
+          "anim": "lab-hazard"
         },
         {
           "id": "p-chn-1",
@@ -349,7 +397,12 @@
             ],
             "finalAnswer": "只要……就…… (And on Dec 13: 约瑟不但完成了功课，而且还帮助弟弟。)"
           },
-          "audio": { "label": "只要每天认真复习，成绩就一定会进步", "text": "只要每天认真复习，成绩就一定会进步。", "lang": "zh-CN" }
+          "audio": {
+            "label": "只要每天认真复习，成绩就一定会进步",
+            "text": "只要每天认真复习，成绩就一定会进步。",
+            "lang": "zh-CN"
+          },
+          "anim": "cn-connector"
         },
         {
           "id": "p-chn-2",
@@ -369,7 +422,12 @@
             ],
             "finalAnswer": "安排 (ān pái)"
           },
-          "audio": { "label": "放假时，我们要合理安排时间", "text": "放假时，我们要合理安排时间。", "lang": "zh-CN" }
+          "audio": {
+            "label": "放假时，我们要合理安排时间",
+            "text": "放假时，我们要合理安排时间。",
+            "lang": "zh-CN"
+          },
+          "anim": "cn-anpai"
         },
         {
           "id": "p-bm-1",
@@ -390,7 +448,12 @@
             ],
             "finalAnswer": "Nota sains itu disusun oleh Joseph dengan kemas."
           },
-          "audio": { "label": "Nota sains itu disusun oleh Joseph dengan kemas", "text": "Nota sains itu disusun oleh Joseph dengan kemas.", "lang": "ms-MY" }
+          "audio": {
+            "label": "Nota sains itu disusun oleh Joseph dengan kemas",
+            "text": "Nota sains itu disusun oleh Joseph dengan kemas.",
+            "lang": "ms-MY"
+          },
+          "anim": "bm-pasif"
         },
         {
           "id": "p-bm-2",
@@ -410,7 +473,8 @@
               "Step 4 (Combine BOTH points): Pick or write the answer that contains BOTH Benefit #1 AND Benefit #2."
             ],
             "finalAnswer": "Include BOTH points from the petikan (never stop at just 1 point when the question asks for DUA)."
-          }
+          },
+          "anim": "bm-dua"
         }
       ]
     }
