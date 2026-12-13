@@ -1239,23 +1239,24 @@
             const grid = document.createElement("div"); grid.className = "match-grid";
             const leftCol = document.createElement("div"); leftCol.className = "match-col";
             const rightCol = document.createElement("div"); rightCol.className = "match-col";
-            const rightItems = seededShuffle(q.pairs, pProg.shuffleSeed * 53 + qIdx * 19 + 3);
-            q.pairs.forEach((p) => {
+            const normPairs = q.pairs.map((p, i) => ({ ...p, _id: (p.id !== undefined && p.id !== null && String(p.id) !== "") ? String(p.id) : ("p" + i) }));
+            const rightItems = seededShuffle(normPairs, pProg.shuffleSeed * 53 + qIdx * 19 + 3);
+            normPairs.forEach((p) => {
               const b = document.createElement("button"); b.type = "button";
-              b.className = "match-tile" + (matchState.matched.includes(p.id) ? " matched" : "") + (matchState.leftSel === p.id ? " selected" : "");
-              b.textContent = p.left; b.disabled = matchState.matched.includes(p.id);
-              b.addEventListener("click", () => { playTone("tap"); matchState.leftSel = p.id; render(); });
+              b.className = "match-tile" + (matchState.matched.includes(p._id) ? " matched" : "") + (matchState.leftSel === p._id ? " selected" : "");
+              b.textContent = p.left; b.disabled = matchState.matched.includes(p._id);
+              b.addEventListener("click", () => { playTone("tap"); matchState.leftSel = p._id; render(); });
               leftCol.appendChild(b);
             });
             rightItems.forEach((p) => {
               const b = document.createElement("button"); b.type = "button";
-              b.className = "match-tile" + (matchState.matched.includes(p.id) ? " matched" : "");
-              b.textContent = p.right; b.disabled = matchState.matched.includes(p.id);
+              b.className = "match-tile" + (matchState.matched.includes(p._id) ? " matched" : "");
+              b.textContent = p.right; b.disabled = matchState.matched.includes(p._id);
               b.addEventListener("click", () => {
                 if (!matchState.leftSel) return;
-                if (matchState.leftSel === p.id) {
-                  matchState.matched.push(p.id); matchState.leftSel = null; playTone("ok");
-                  if (matchState.matched.length === q.pairs.length) recordAnswer(qIdx, matchState.errors <= 2, pProg, q);
+                if (matchState.leftSel === p._id) {
+                  matchState.matched.push(p._id); matchState.leftSel = null; playTone("ok");
+                  if (matchState.matched.length === normPairs.length) recordAnswer(qIdx, matchState.errors <= 2, pProg, q);
                   render();
                 } else { matchState.errors += 1; playTone("bad"); b.classList.add("shake"); setTimeout(() => b.classList.remove("shake"), 350); }
               });
