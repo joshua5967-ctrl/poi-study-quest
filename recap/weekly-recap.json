@@ -1,0 +1,418 @@
+{
+  "weekId": "2026-W50",
+  "weekLabel": "Week of 8–13 Dec 2026",
+  "updatedAt": "2026-12-13T20:30:00+08:00",
+  "students": {
+    "john": {
+      "name": "John",
+      "levelBadge": "Standard 4 Tutor Recap",
+      "intro": "This week's tricky spots explained calmly step by step. Read at your own pace — no quiz today!",
+      "lifeQuestNote": "Awesome job this week, John! You finished every single Life Quest with honest, thoughtful choices, so you don't need any Life Quest recap lesson this week.",
+      "lessons": [
+        {
+          "id": "j-mth-1",
+          "subject": "Math",
+          "subjectLessonNum": 1,
+          "title": "2-Step Money Word Problems (Add First, Then Subtract)",
+          "mistake": "On Dec 8, 9, 10, and 11, you sometimes subtracted only ONE item from the money in the wallet, or added the prices incorrectly before finding the change left.",
+          "whyItHappens": "When a story mentions two items (like a storybook AND a pencil case), it is tempting to grab the first number and subtract straight away — forgetting that you paid for BOTH items together.",
+          "howToGetItRight": "Always use the 2-Box Shopping Rule: Box 1 = ADD all the items bought to find the Total Spent. Box 2 = SUBTRACT that Total Spent from the money you started with.",
+          "workedExample": {
+            "sourceNote": "Your missed question from Mon 8 Dec:",
+            "question": "John has RM 50. He buys a storybook for RM 18 and a pencil case for RM 14. How much money is left?",
+            "steps": [
+              "Step 1 (Add the items bought): RM 18 + RM 14 = RM 32 spent in total.",
+              "Step 2 (Subtract from the wallet): RM 50 − RM 32 = RM 18.",
+              "Quick check: RM 32 + RM 18 = RM 50. Exact match!"
+            ],
+            "finalAnswer": "RM 18"
+          }
+        },
+        {
+          "id": "j-mth-2",
+          "subject": "Math",
+          "subjectLessonNum": 2,
+          "title": "Time Across the Hour (+45 Min & Minutes Between Two Times)",
+          "mistake": "On Dec 9, 10, and 13, adding 45 minutes across the hour (like 4:20 PM + 45 min) or counting minutes between 4:35 PM and 5:15 PM gave the wrong minute number.",
+          "whyItHappens": "Our brain is used to regular numbers where 100 makes the next column, so 4:20 + 45 feels like 4:65. But a clock resets at 60 minutes, not 100!",
+          "howToGetItRight": "Use the O'Clock Bridge! Always jump to the next exact o'clock (like 5:00 PM) first. For adding time, see how many minutes reach the o'clock, then add the leftover minutes. For finding duration (like 4:35 PM to 5:15 PM), add 'minutes to 5:00' (25) + 'minutes after 5:00' (15) = 40 minutes.",
+          "workedExample": {
+            "sourceNote": "Your missed question from Wed 10 Dec:",
+            "question": "John starts reading at 4:20 PM and reads for 45 minutes. What time does he finish?",
+            "steps": [
+              "Step 1 (Jump to the next o'clock): From 4:20 PM to 5:00 PM takes 40 minutes (60 − 20 = 40).",
+              "Step 2 (Find leftover minutes): You still need 45 − 40 = 5 more minutes.",
+              "Step 3 (Add leftover after 5:00 PM): 5:00 PM + 5 minutes = 5:05 PM."
+            ],
+            "finalAnswer": "5:05 PM (and for 4:35 PM to 5:15 PM on Dec 13: 25 min + 15 min = 40 minutes)"
+          }
+        },
+        {
+          "id": "j-sci-1",
+          "subject": "Science",
+          "subjectLessonNum": 1,
+          "title": "Magnets: Like Poles Repel, Unlike Poles Attract",
+          "mistake": "On Dec 9 and Dec 11, you mixed up ATTRACT (pull together) and REPEL (push away) when two magnet poles faced each other.",
+          "whyItHappens": "Both words sound like magnet words, so if you don't picture the letters N and S first, it is easy to pick the opposite word.",
+          "howToGetItRight": "Remember the rhyme: 'SAME poles push away (REPEL) — N+N or S+S. DIFFERENT poles stick together (ATTRACT) — N+S.' Think of REPEL = R-eject (push away)!",
+          "workedExample": {
+            "sourceNote": "Your missed question from Thu 11 Dec:",
+            "question": "Two North poles (N + N) of two magnets are placed close together. Do they ATTRACT or REPEL?",
+            "steps": [
+              "Step 1 (Check the two poles): Both are North (N and N).",
+              "Step 2 (Ask: Same or Different?): N + N are the SAME (like poles).",
+              "Step 3 (Apply the rule): Same poles always push away from each other → REPEL."
+            ],
+            "finalAnswer": "REPEL (while N + S on Dec 9 are different poles, so they ATTRACT)"
+          }
+        },
+        {
+          "id": "j-sci-2",
+          "subject": "Science",
+          "subjectLessonNum": 2,
+          "title": "Light: Transparent vs Translucent vs Opaque",
+          "mistake": "On Dec 11, you missed the science word for a material that lets almost ALL light pass through clearly (like clear glass).",
+          "whyItHappens": "Transparent and Translucent both start with 'Trans-', so they look very similar when reading quickly.",
+          "howToGetItRight": "Use the 3-Window Picture: (1) Trans-PA-rent = ALL light passes through clearly (clear glass, clean water — you can see your PA clearly!). (2) Translucent = only SOME blurry light (frosted glass, tracing paper). (3) Opaque = NO light at all, makes a dark shadow (wood, metal).",
+          "workedExample": {
+            "sourceNote": "Your missed question from Thu 11 Dec:",
+            "question": "A material that lets almost ALL light pass through clearly (like clear glass) is called _____.",
+            "steps": [
+              "Step 1 (Spot the clue words): 'almost ALL light' and 'clearly (like clear glass)'.",
+              "Step 2 (Match the 3 light words): Opaque = none; Translucent = blurry/some; Transparent = all light clearly.",
+              "Step 3 (Pick the exact word): Transparent."
+            ],
+            "finalAnswer": "Transparent"
+          }
+        },
+        {
+          "id": "j-chn-1",
+          "subject": "Chinese",
+          "subjectLessonNum": 1,
+          "title": "Chinese Sentence Order: Time Comes Before the Action",
+          "mistake": "On Dec 9, 10, and 13, when building Chinese sentences like 'I study Chinese in the morning' or 'Today I help Mum sweep the floor', the time word or helper phrase was placed in English order instead of Chinese order.",
+          "whyItHappens": "In English, we often put the time at the very END ('in the morning'). If you translate word-for-word from English, the Chinese sentence comes out backwards.",
+          "howToGetItRight": "Follow the Chinese Train Rule: [TIME] + [WHO] + [ACTION] (or [WHO] + [TIME] + [ACTION]). Time ALWAYS rides near the front of the train — NEVER at the back!",
+          "workedExample": {
+            "sourceNote": "Your missed question from Sun 13 Dec:",
+            "question": "Build the Chinese sentence: 'Today I help Mum sweep the floor.'",
+            "steps": [
+              "Step 1 (Put TIME first): 今天 (jīn tiān — Today).",
+              "Step 2 (Put WHO next): 我 (wǒ — I).",
+              "Step 3 (Put HELP WHO + ACTION): 帮妈妈 (bāng mā ma — help Mum) + 扫地 (sǎo dì — sweep the floor).",
+              "Step 4 (Read the whole train aloud): 今天我帮妈妈扫地。"
+            ],
+            "finalAnswer": "今天我帮妈妈扫地。(And from Dec 9–10: 我早上学华语 — Who + Time + Action)"
+          },
+          "audio": { "label": "今天我帮妈妈扫地", "text": "今天我帮妈妈扫地", "lang": "zh-CN" }
+        },
+        {
+          "id": "j-chn-2",
+          "subject": "Chinese",
+          "subjectLessonNum": 2,
+          "title": "Spotting Missing Characters in Words (干净, 扫地, 作业)",
+          "mistake": "On Dec 9, 12, and 13, you missed the missing character inside everyday 2-character Chinese words like 干净 (clean), 扫地 (sweep the floor), and 作业/功课 (homework).",
+          "whyItHappens": "Some Chinese characters sound identical (like 净 jìng and 静 jìng), so guessing by sound alone makes it easy to pick the wrong look-alike.",
+          "howToGetItRight": "Look at the PICTURE clue (radical) on the left side of the character! 净 (clean) has 冫 (two drops of water to wash clean). 扫 (sweep) has 扌 (a hand holding a broom 彐). And learn 作业 (zuò yè) together as a pair for 'homework'.",
+          "workedExample": {
+            "sourceNote": "Your missed question from Sat 12 Dec & Sun 13 Dec:",
+            "question": "Complete the Chinese word for 'clean': 干___",
+            "steps": [
+              "Step 1 (Say the word aloud): gān jìng (干净 = clean).",
+              "Step 2 (Check the radical clue): Water washes things clean, so look for the two water drops (冫) on the left.",
+              "Step 3 (Match the character): 净 (NOT 静 which means quiet)."
+            ],
+            "finalAnswer": "净 → 干净 (gān jìng = clean). Also remember: 扫地 (sǎo dì) and 作业 (zuò yè)!"
+          },
+          "audio": { "label": "干净、扫地、作业", "text": "干净，扫地，作业", "lang": "zh-CN" }
+        },
+        {
+          "id": "j-bm-1",
+          "subject": "Bahasa Melayu",
+          "subjectLessonNum": 1,
+          "title": "Kata Hubung: dan, kerana, dengan",
+          "mistake": "On Dec 8, 9, and 12, you mixed up which linking word (kata hubung) to put in the blank between two parts of a Malay sentence.",
+          "whyItHappens": "All three words join parts of a sentence, so if you don't check WHAT the second part is doing (adding an item, giving a reason, or doing something with someone), they feel interchangeable.",
+          "howToGetItRight": "Memorise the 3 Jobs: (1) kerana = BECAUSE (gives a reason). (2) dengan = WITH (doing something together with someone, e.g., bermain badminton dengan Joseph). (3) dan = AND (joins two similar things or actions).",
+          "workedExample": {
+            "sourceNote": "Your missed question from Tue 9 Dec:",
+            "question": "Dia tidak pergi ke sekolah _____ demam panas.",
+            "steps": [
+              "Step 1 (Read the first part): 'Dia tidak pergi ke sekolah' (He did not go to school).",
+              "Step 2 (Read the second part): 'demam panas' (high fever) — this is the REASON why!",
+              "Step 3 (Pick the 'reason' word): 'because' in Bahasa Melayu is kerana."
+            ],
+            "finalAnswer": "kerana (And on Dec 12: 'John bermain badminton dengan Joseph' — dengan = with)"
+          },
+          "audio": { "label": "Dia tidak pergi ke sekolah kerana demam panas", "text": "Dia tidak pergi ke sekolah kerana demam panas.", "lang": "ms-MY" }
+        },
+        {
+          "id": "j-bm-2",
+          "subject": "Bahasa Melayu",
+          "subjectLessonNum": 2,
+          "title": "Penjodoh Bilangan: buah (and Everyday Classifiers)",
+          "mistake": "On Dec 10, you chose the wrong penjodoh bilangan before 'buku cerita' (storybook).",
+          "whyItHappens": "English doesn't use counting words between a number and a noun ('three books'), so in Malay it is easy to guess the wrong classifier.",
+          "howToGetItRight": "Picture the shape of the object! Use 'buah' for books (buku), cars (kereta), houses (rumah), and big boxy things. Use 'batang' for long sticks/pencils (pensel). Use 'ekor' for animals (kucing, ikan).",
+          "workedExample": {
+            "sourceNote": "Your missed question from Wed 10 Dec:",
+            "question": "Ayah membeli tiga _____ buku cerita untuk John.",
+            "steps": [
+              "Step 1 (Look at the noun right after the blank): 'buku cerita' (storybook).",
+              "Step 2 (Check its group): Books ALWAYS take the penjodoh bilangan 'buah' (never ekor or batang).",
+              "Step 3 (Read the full sentence): Ayah membeli tiga buah buku cerita untuk John."
+            ],
+            "finalAnswer": "buah"
+          },
+          "audio": { "label": "Ayah membeli tiga buah buku cerita untuk John", "text": "Ayah membeli tiga buah buku cerita untuk John.", "lang": "ms-MY" }
+        },
+        {
+          "id": "j-eng-1",
+          "subject": "English",
+          "subjectLessonNum": 1,
+          "title": "Time Prepositions: AT (Clock Time) vs ON (Days) vs IN (Months)",
+          "mistake": "On Dec 12 and Dec 13, you mixed up 'at', 'on', and 'in' before clock times (like 4:00 PM) and days (like Saturday afternoon).",
+          "whyItHappens": "In everyday speech, these tiny 2-letter words go by fast, so it is easy to guess 'on' or 'in' for a clock time.",
+          "howToGetItRight": "Use the AT-ON-IN Triangle (Smallest to Biggest): AT = exact clock time (at 4:00 PM, at 7:30 AM). ON = one day or date (on Monday, on Saturday afternoon). IN = bigger chunks like months, years, or parts of the day (in December, in the morning).",
+          "workedExample": {
+            "sourceNote": "Your missed question from Sun 13 Dec:",
+            "question": "Our family demo starts _____ 4:00 PM today.",
+            "steps": [
+              "Step 1 (Look right after the blank): '4:00 PM'.",
+              "Step 2 (Ask: Clock time, Day, or Month?): 4:00 PM has a colon — it is an exact CLOCK TIME.",
+              "Step 3 (Apply the rule): Clock times ALWAYS use AT."
+            ],
+            "finalAnswer": "at (And on Dec 12: 'on Saturday afternoon' because Saturday is a DAY)"
+          },
+          "audio": { "label": "Our family demo starts at 4:00 PM today", "text": "Our family demo starts at 4:00 PM today.", "lang": "en-GB" }
+        },
+        {
+          "id": "j-eng-2",
+          "subject": "English",
+          "subjectLessonNum": 2,
+          "title": "Spotting Correct Sentences (do vs does + Base Verb)",
+          "mistake": "On Dec 11, 12, and 13, you picked 'do' instead of 'does' with a single person (John), or missed a small grammar error when checking which sentences were written in correct standard English.",
+          "whyItHappens": "When a sentence looks mostly fine, it is easy to miss one tiny word like 'do' instead of 'does', or an extra '-s' after 'does not'.",
+          "howToGetItRight": "Use the 1-Person Rule: 1 person (He / She / It / John) → DOES. More than 1 (We / They) or I / You → DO. And after 'does not', keep the action verb plain (John does not RUSH, never 'does not rushes').",
+          "workedExample": {
+            "sourceNote": "Your missed question from Sat 12 Dec:",
+            "question": "John _____ not rush when he checks his Math answers.",
+            "steps": [
+              "Step 1 (Count the subject): 'John' is 1 person (he).",
+              "Step 2 (Match do or does): 1 person (he/she/it) ALWAYS uses DOES.",
+              "Step 3 (Check the verb after it): 'rush' is plain (no -s). Full sentence: John does not rush when he checks his Math answers."
+            ],
+            "finalAnswer": "does"
+          },
+          "audio": { "label": "John does not rush when he checks his Math answers", "text": "John does not rush when he checks his Math answers.", "lang": "en-GB" }
+        }
+      ]
+    },
+    "joseph": {
+      "name": "Joseph",
+      "levelBadge": "Form 1 Tutor Recap",
+      "intro": "A focused walkthrough of your tricky spots from Dec 8–13. Read through each rule and worked example calmly — no quiz today!",
+      "lifeQuestNote": "Great consistency this week, Joseph! You completed every Life Quest with sensible, mature choices, so no Life Quest recap lesson is needed this week.",
+      "lessons": [
+        {
+          "id": "p-eng-1",
+          "subject": "English",
+          "subjectLessonNum": 1,
+          "title": "Subject-Verb Agreement (is / are) with 'of' Phrases",
+          "mistake": "On Dec 11, 12, and 13, you matched 'is' or 'are' to the noun right next to the blank (like 'chores', 'notes', or 'notebooks') instead of the true main noun BEFORE 'of'.",
+          "whyItHappens": "Your eyes naturally grab the plural word sitting right beside the blank ('of Saturday chores _____'), tricking your ear into thinking 'chores are' sounds right.",
+          "howToGetItRight": "Use the Bracket-Out Trick: put imaginary brackets around everything starting from 'of' up to the blank, and ignore it! Look ONLY at the main noun BEFORE 'of'. Singular noun (list, pile, collection, set) → IS. Plural noun (two boxes, three jars) → ARE.",
+          "workedExample": {
+            "sourceNote": "Your missed question from Sat 12 Dec:",
+            "question": "The list of Saturday chores _____ pinned on the fridge.",
+            "steps": [
+              "Step 1 (Bracket out the 'of' phrase): The list [of Saturday chores] _____ pinned on the fridge.",
+              "Step 2 (Find the main noun BEFORE 'of'): 'list'.",
+              "Step 3 (Check singular or plural): 'list' is 1 singular thing → use IS."
+            ],
+            "finalAnswer": "is (Contrast with Dec 13: 'Two boxes [of badminton shuttlecocks] ARE stored...' — main noun 'boxes' is plural → are)"
+          },
+          "audio": { "label": "The list of Saturday chores is pinned on the fridge", "text": "The list of Saturday chores is pinned on the fridge.", "lang": "en-GB" }
+        },
+        {
+          "id": "p-eng-2",
+          "subject": "English",
+          "subjectLessonNum": 2,
+          "title": "Past Negative: 'did not' + Base Verb (Never Past Tense Twice)",
+          "mistake": "On Dec 11, you wrote a past-tense verb ('realised') after 'did not' instead of the plain base verb ('realise').",
+          "whyItHappens": "Because the whole sentence happened in the past, your brain automatically wants to add '-ed' to the action verb too.",
+          "howToGetItRight": "Remember the One-Past-Mark Rule: the helper word 'did' ALREADY carries the past tense for the whole verb phrase! So the main verb right after 'did not' must stay in its plain BASE form (did not realise, did not notice, did not go — never 'did not realised').",
+          "workedExample": {
+            "sourceNote": "Your missed question from Thu 11 Dec:",
+            "question": "Joseph did not _____ (realise) he had missed a minus sign until he checked his working.",
+            "steps": [
+              "Step 1 (Spot the helper verb before the blank): 'did not'.",
+              "Step 2 (Check if past tense is already shown): Yes! 'did' is already past tense.",
+              "Step 3 (Keep the main verb plain): Drop any '-ed' → 'realise'."
+            ],
+            "finalAnswer": "realise"
+          },
+          "audio": { "label": "Joseph did not realise he had missed a minus sign", "text": "Joseph did not realise he had missed a minus sign.", "lang": "en-GB" }
+        },
+        {
+          "id": "p-mth-1",
+          "subject": "Math",
+          "subjectLessonNum": 1,
+          "title": "Ratio Sharing: Finding the Larger Share or the Difference",
+          "mistake": "On Dec 12 and Dec 13, you either divided the total by one side of the ratio instead of the TOTAL parts, or gave one person's share when the question asked 'how much MORE' (the difference).",
+          "whyItHappens": "When a ratio like 5 : 3 appears, rushing straight into dividing by 5 or 3 skips the crucial 'total parts' step — and 'how much MORE' is easy to misread as 'how much does Joseph get'.",
+          "howToGetItRight": "Always run the 3-Step Ratio Engine: Step 1: ADD the ratio numbers to get Total Parts. Step 2: DIVIDE the total money by Total Parts to find 1 Part. Step 3: Read the final question carefully — multiply 1 Part by the LARGER number (for larger share) OR by (Larger − Smaller) for 'how much MORE'.",
+          "workedExample": {
+            "sourceNote": "Your missed question from Sun 13 Dec:",
+            "question": "RM 96 is shared between Joseph and John in the ratio 5 : 3. How much MORE does Joseph get than John?",
+            "steps": [
+              "Step 1 (Find Total Parts): 5 + 3 = 8 parts.",
+              "Step 2 (Find 1 Part): RM 96 ÷ 8 = RM 12 per part.",
+              "Step 3 (Find the DIFFERENCE in parts): Joseph has 5 parts, John has 3 parts → 5 − 3 = 2 parts more.",
+              "Step 4 (Multiply): 2 parts × RM 12 = RM 24."
+            ],
+            "finalAnswer": "RM 24 (And on Dec 12: RM 80 in ratio 3 : 5 → 8 parts = 80 → 1 part = 10 → larger share 5 parts = RM 50)"
+          }
+        },
+        {
+          "id": "p-mth-2",
+          "subject": "Math",
+          "subjectLessonNum": 2,
+          "title": "Percentage Discount: Finding the Final Sale Price",
+          "mistake": "On Dec 12, when finding the sale price after a 20% discount on RM 90, you either stopped at the discount amount (RM 18) or subtracted 20 directly (90 − 20 = 70).",
+          "whyItHappens": "Two classic traps: (1) forgetting that 20% means '20 out of 100', NOT RM 20; and (2) stopping after Step 1 (the discount) instead of doing Step 2 (Original − Discount).",
+          "howToGetItRight": "Use the 2-Step Sale Price Formula: Step 1: Discount = (Percentage ÷ 100) × Original Price. (Fast mental hack: find 10% by dividing by 10, then double it for 20%!). Step 2: Sale Price = Original Price − Discount.",
+          "workedExample": {
+            "sourceNote": "Your missed question from Sat 12 Dec:",
+            "question": "A badminton racket costs RM 90. It has a 20% discount today. What is the sale price?",
+            "steps": [
+              "Step 1 (Find 10% first): 10% of RM 90 = RM 9.",
+              "Step 2 (Double it for 20%): 20% discount = 2 × RM 9 = RM 18.",
+              "Step 3 (Subtract discount from original price): RM 90 − RM 18 = RM 72."
+            ],
+            "finalAnswer": "RM 72"
+          }
+        },
+        {
+          "id": "p-sci-1",
+          "subject": "Science",
+          "subjectLessonNum": 1,
+          "title": "Plant Cell vs Animal Cell: Why Plant Cells Have a Fixed Shape",
+          "mistake": "On Dec 8, 9, and 10, you mixed up which structures belong ONLY to plant cells (cell wall & chloroplasts) vs structures found in BOTH plant and animal cells (cell membrane, nucleus, cytoplasm).",
+          "whyItHappens": "'Cell wall' and 'cell membrane' sound almost identical, so it is easy to pick cell membrane when asked about fixed shape.",
+          "howToGetItRight": "Picture a brick house vs a water balloon: BOTH cells have a thin skin (cell membrane), jelly (cytoplasm), and control centre (nucleus). ONLY a plant cell has the rigid brick wall around the outside (CELL WALL → gives fixed shape) plus solar panels (CHLOROPLASTS → photosynthesis).",
+          "workedExample": {
+            "sourceNote": "Your missed question from Tue 9 Dec & Wed 10 Dec:",
+            "question": "Why does a plant cell have a fixed, regular shape while an animal cell does not?",
+            "steps": [
+              "Step 1 (Spot the keyword): 'fixed, regular shape'.",
+              "Step 2 (Compare outer layers): Both cells have a flexible cell membrane, which cannot hold a rigid box shape.",
+              "Step 3 (Identify the plant-only rigid layer): Only a plant cell has a rigid cellulose CELL WALL."
+            ],
+            "finalAnswer": "Because a plant cell has a rigid cell wall, while an animal cell does not (and plant-only structures are cell wall + chloroplasts)."
+          }
+        },
+        {
+          "id": "p-sci-2",
+          "subject": "Science",
+          "subjectLessonNum": 2,
+          "title": "Lab Safety: Hazard Symbols & Safe Lab Rules",
+          "mistake": "On Dec 9 and Dec 12, you mixed up the 'Corrosive' hazard symbol and missed one of the safe lab rules in a multi-select safety question.",
+          "whyItHappens": "Lab hazard words (corrosive, flammable, toxic, irritant) are technical Form 1 vocabulary, and in multi-select questions it is easy to miss one safe rule if you read too quickly.",
+          "howToGetItRight": "Lock in the 4 Key Symbols: (1) Corrosive = liquid dripping on hand & metal bar (burns skin / corrodes metal, like concentrated acid). (2) Flammable = flame (catches fire, like alcohol). (3) Toxic = skull (poisonous). (4) Irritant = exclamation mark. And for rules: goggles on, test tube mouth pointed AWAY from everyone, never taste/run, report spills immediately.",
+          "workedExample": {
+            "sourceNote": "Your missed question from Tue 9 Dec:",
+            "question": "Which hazard symbol warns that a chemical can burn skin or corrode metal (like concentrated acid)?",
+            "steps": [
+              "Step 1 (Spot the exact clue words): 'burn skin' and 'corrode metal' (concentrated acid).",
+              "Step 2 (Match the root word): 'corrode' → CORROSIVE.",
+              "Step 3 (Visual check): Corrosive shows droplets eating into a hand and a metal bar."
+            ],
+            "finalAnswer": "Corrosive"
+          }
+        },
+        {
+          "id": "p-chn-1",
+          "subject": "Chinese",
+          "subjectLessonNum": 1,
+          "title": "Chinese Connectors: 只要……就…… vs 不但……而且……",
+          "mistake": "On Dec 9, 10, and 13, you mixed up the condition pair 只要……就…… ('as long as... then...') and the placement of 不但……而且…… ('not only... but also...').",
+          "whyItHappens": "Form 1 Chinese has several 2-part connector pairs that look similar in structure, so if you don't check the logic between Clause 1 and Clause 2, they blur together.",
+          "howToGetItRight": "Check the relationship between the two halves: (1) 只要……就…… = As long as [Condition], then [Result]. (2) 不但……而且…… = Not only [Fact 1], but also [Even stronger Fact 2]. When BOTH halves share the SAME person (like 约瑟), put the person BEFORE 不但: 约瑟 + 不但……，而且……",
+          "workedExample": {
+            "sourceNote": "Your missed question from Tue 9 Dec & Wed 10 Dec:",
+            "question": "_____每天认真复习，成绩_____一定会进步。",
+            "steps": [
+              "Step 1 (Read Clause 1): 每天认真复习 (revise seriously every day) → this is the CONDITION.",
+              "Step 2 (Read Clause 2): 成绩一定会进步 (results will definitely improve) → this is the RESULT.",
+              "Step 3 (Match Condition → Result): 只要 (as long as) …… 就 (then) ……"
+            ],
+            "finalAnswer": "只要……就…… (And on Dec 13: 约瑟不但完成了功课，而且还帮助弟弟。)"
+          },
+          "audio": { "label": "只要每天认真复习，成绩就一定会进步", "text": "只要每天认真复习，成绩就一定会进步。", "lang": "zh-CN" }
+        },
+        {
+          "id": "p-chn-2",
+          "subject": "Chinese",
+          "subjectLessonNum": 2,
+          "title": "Key Vocabulary: 安排 (ān pái — Arrange / Plan)",
+          "mistake": "On Dec 9 and Dec 10, you missed the word 安排 in the sentence about planning holiday time reasonably.",
+          "whyItHappens": "Many useful Chinese words start with 安 (安静 quiet, 安全 safe, 安排 arrange/plan), so it is easy to confuse them when skimming.",
+          "howToGetItRight": "Remember the 排 in 安排: 排 means 'line up in order' (like lining up your schedule in order!). So 安排 (ān pái) = plan / arrange. Always pair it with 时间 (time), 计划 (plan), or 活动 (activities): 合理安排时间 = plan time reasonably.",
+          "workedExample": {
+            "sourceNote": "Your missed question from Tue 9 Dec & Wed 10 Dec:",
+            "question": "Which word best completes: 放假时，我们要合理_____时间。(plan/arrange time)",
+            "steps": [
+              "Step 1 (Look at the object after the blank): 时间 (time) and the English clue 'plan/arrange'.",
+              "Step 2 (Check the 安-words): 安静 = quiet; 安全 = safe; 安排 = arrange/plan in order.",
+              "Step 3 (Fit it in): 合理安排时间 (plan time reasonably)."
+            ],
+            "finalAnswer": "安排 (ān pái)"
+          },
+          "audio": { "label": "放假时，我们要合理安排时间", "text": "放假时，我们要合理安排时间。", "lang": "zh-CN" }
+        },
+        {
+          "id": "p-bm-1",
+          "subject": "Bahasa Melayu",
+          "subjectLessonNum": 1,
+          "title": "Bina Ayat: Susunan Ayat & Formula Ayat Pasif",
+          "mistake": "On Dec 13, when arranging Malay words into a grammatically correct sentence and into an ayat pasif, the object, 'di-' verb, and 'oleh' actor were placed in the wrong order.",
+          "whyItHappens": "In an active sentence, the PERSON comes first (Joseph menyusun nota). In an ayat pasif, the sentence flips so the OBJECT comes first — if you keep active order, the passive sentence breaks.",
+          "howToGetItRight": "Memorise the 4-Slot Ayat Pasif Formula (Orang Ketiga): [1. OBJEK] + [2. Kata Kerja 'di-'] + [3. oleh] + [4. PELAKU]. Never mix 'meN-' with 'oleh'! For normal active sentences, use S-K-O-P: Siapa → Buat apa → Apa → Di mana/Bila.",
+          "workedExample": {
+            "sourceNote": "Based on your missed Ayat Pasif word-order question from Sun 13 Dec:",
+            "question": "Susun perkataan menjadi ayat pasif yang betul: [oleh] [disusun] [Nota sains itu] [Joseph] [dengan kemas.]",
+            "steps": [
+              "Step 1 (Put OBJEK first): Nota sains itu.",
+              "Step 2 (Put Kata Kerja 'di-' next): disusun.",
+              "Step 3 (Put 'oleh' + PELAKU): oleh Joseph.",
+              "Step 4 (Add the manner/detail at the end): dengan kemas."
+            ],
+            "finalAnswer": "Nota sains itu disusun oleh Joseph dengan kemas."
+          },
+          "audio": { "label": "Nota sains itu disusun oleh Joseph dengan kemas", "text": "Nota sains itu disusun oleh Joseph dengan kemas.", "lang": "ms-MY" }
+        },
+        {
+          "id": "p-bm-2",
+          "subject": "Bahasa Melayu",
+          "subjectLessonNum": 2,
+          "title": "Pemahaman: Extracting DUA (2) Distinct Points from the Petikan",
+          "mistake": "On Dec 12, when the Pemahaman question asked for DUA (two) benefits from the passage, only one point was selected instead of both points.",
+          "whyItHappens": "When you spot the first correct fact in the petikan, it is tempting to stop reading immediately — missing the second fact sitting right after 'serta', 'dan', or 'selain itu'.",
+          "howToGetItRight": "Circle the number word in the question first ('DUA kebaikan' = 2 points!). Then hunt in the petikan for signpost words that introduce Point 2: 'Pertama... Kedua...', 'selain itu', 'di samping itu', or 'serta'. Never submit until you can count 1 AND 2 in your answer!",
+          "workedExample": {
+            "sourceNote": "Your missed question from Sat 12 Dec:",
+            "question": "Berdasarkan petikan, apakah DUA kebaikan menyemak semula struktur ayat?",
+            "steps": [
+              "Step 1 (Check how many points are required): DUA = 2 distinct benefits.",
+              "Step 2 (Find Benefit #1 in the petikan): Mengelakkan kesilapan tatabahasa / kehilangan markah.",
+              "Step 3 (Read past 'serta' / 'selain itu' for Benefit #2): Memastikan maksud ayat jelas dan mudah difahami oleh pembaca/pemeriksa.",
+              "Step 4 (Combine BOTH points): Pick or write the answer that contains BOTH Benefit #1 AND Benefit #2."
+            ],
+            "finalAnswer": "Include BOTH points from the petikan (never stop at just 1 point when the question asks for DUA)."
+          }
+        }
+      ]
+    }
+  }
+}
