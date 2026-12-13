@@ -661,6 +661,21 @@
       let readMap = {};
       try { readMap = JSON.parse(localStorage.getItem(storageKey) || '{}'); } catch {}
 
+      let webhookUrl = '';
+      fetch('../../config.json?v=' + Date.now()).then(r => r.json()).then(c => { webhookUrl = c.webhookUrl || ''; }).catch(() => {});
+      function todayMYT() {
+        try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kuala_Lumpur' }).format(new Date()); }
+        catch { return new Date().toISOString().slice(0, 10); }
+      }
+      function logRecapEvent(evt) {
+        if (!webhookUrl) return;
+        fetch(webhookUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ events: [evt] })
+        }).catch(() => {});
+      }
+
       let activeSubject = 'All';
       const subjects = ['All', ...Array.from(new Set(student.lessons.map((l) => l.subject)))];
 
@@ -783,6 +798,22 @@
             const id = btn.getAttribute('data-done');
             readMap[id] = !readMap[id];
             try { localStorage.setItem(storageKey, JSON.stringify(readMap)); } catch {}
+            if (readMap[id]) {
+              const lesson = student.lessons.find((x) => x.id === id);
+              const doneNow = student.lessons.filter((x) => readMap[x.id]).length;
+              const totNow = student.lessons.length;
+              logRecapEvent({
+                eventId: 'recap_read_' + data.weekId + '_' + studentKey + '_' + id + '_' + Date.now(),
+                type: 'tutor',
+                date: todayMYT(),
+                player: student.name,
+                category: 'Weekly Recap',
+                skill: lesson ? (lesson.subject + ' L' + lesson.subjectLessonNum + ': ' + lesson.title) : id,
+                detail: 'Read ' + doneNow + '/' + totNow + ' lessons (' + data.weekLabel + ')',
+                response: doneNow + '/' + totNow,
+                outcome: doneNow === totNow ? 'RECAP_ALL_READ' : 'RECAP_LESSON_READ'
+              });
+            }
             render();
           });
         });
