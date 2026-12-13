@@ -507,6 +507,47 @@
   const orderState = {};
   let submitted = false;
   let results = {};
+  let syncStatus = '';
+  let webhookUrl = '';
+  fetch('../../../config.json?v=' + Date.now()).then(r => r.json()).then(c => { webhookUrl = c.webhookUrl || ''; }).catch(() => {});
+  function todayMYT() {
+    try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kuala_Lumpur' }).format(new Date()); }
+    catch { return new Date().toISOString().slice(0, 10); }
+  }
+  function sendQuizToTracker(score, total, pct, passed, missedList) {
+    if (!webhookUrl) {
+      syncStatus = 'Tracker URL unavailable — please Copy & send to Dad.';
+      render();
+      return;
+    }
+    syncStatus = 'Saving score to Tracker...';
+    render();
+    const evt = {
+      eventId: 'recap_quiz_' + studentKey + '_' + Date.now(),
+      type: 'tutor',
+      date: todayMYT(),
+      player: quiz.name,
+      category: 'Recap Quiz',
+      skill: quiz.weekLabel + ' (10 Qs)',
+      detail: 'Missed: ' + missedList,
+      response: score + '/' + total + ' (' + pct + '%)',
+      outcome: passed ? 'RECAP_PASSED' : 'RECAP_RETRY'
+    };
+    fetch(webhookUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ events: [evt] })
+    })
+      .then(r => r.json())
+      .then(res => {
+        syncStatus = (res && res.ok) ? 'Saved to Tracker ✓' : 'Tracker did not confirm — please Copy & send to Dad.';
+        render();
+      })
+      .catch(() => {
+        syncStatus = 'Offline or blocked — please Copy & send to Dad.';
+        render();
+      });
+  }
 
   function esc(s) {
     return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -586,6 +627,7 @@
         : `
           <div class="result-box">
             <div class="result-score">${passed ? '&#127881; Great job!' : '&#128214; Re-read the Recap!'} Score: ${score} / ${total} (${Math.round((score / total) * 100)}%)</div>
+            ${syncStatus ? `<div style="font-size:13px;font-weight:800;margin-bottom:8px;color:${syncStatus.includes('✓') ? '#15803d' : '#b45309'};">${esc(syncStatus)}</div>` : ''}
             <div>${passed ? 'You proved you read and understood this week\'s tutor recap! Copy the report below and send it to Dad.' : 'Review the missed lessons in your recap, then tap Retry Quiz below.'}</div>
             <textarea class="copy-box" rows="4" readonly id="rep-box">${esc(reportText)}</textarea>
             <div style="display:flex;gap:10px;flex-wrap:wrap;">
@@ -651,7 +693,13 @@
           }
         }
         submitted = true;
+        const sc = Object.values(results).filter(Boolean).length;
+        const tot = quiz.questions.length;
+        const pct = Math.round((sc / tot) * 100);
+        const ok = sc >= 8;
+        const missed = quiz.questions.filter(q => !results[q.id]).map(q => q.subject).join(', ') || 'None!';
         render();
+        sendQuizToTracker(sc, tot, pct, ok, missed);
         window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
       });
     }
