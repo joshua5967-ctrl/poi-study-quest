@@ -2,7 +2,7 @@
   "dateISO": "2026-12-14",
   "dateCode": "1214",
   "dateLabel": "Monday, 14 Dec 2026 (v3 Adaptive Tutor)",
-  "unlockAtISO": "2026-12-14T08:00:00+08:00",
+  "unlockAtISO": "2026-12-14T10:00:00+08:00",
   "players": {
     "john": {
       "code": "JHN",
@@ -132,8 +132,17 @@
           "meaning": "I finish my homework first."
         },
         {
+          "id": "j-cn-5",
+          "group": "chinese",
+          "subject": "Chinese",
+          "lang": "zh-CN",
+          "phrase": "我下午和哥哥打羽球。",
+          "guide": "Wǒ xiàwǔ hé gēge dǎ yǔqiú.",
+          "meaning": "I play badminton with my older brother in the afternoon."
+        },
+        {
           "id": "j-bm-1",
-          "group": "bm",
+          "group": "bahasa",
           "subject": "Bahasa Melayu",
           "lang": "ms-MY",
           "phrase": "John menyapu lantai kerana rumah kotor.",
@@ -142,7 +151,7 @@
         },
         {
           "id": "j-bm-2",
-          "group": "bm",
+          "group": "bahasa",
           "subject": "Bahasa Melayu",
           "lang": "ms-MY",
           "phrase": "Saya bermain badminton dengan abang.",
@@ -151,7 +160,7 @@
         },
         {
           "id": "j-bm-3",
-          "group": "bm",
+          "group": "bahasa",
           "subject": "Bahasa Melayu",
           "lang": "ms-MY",
           "phrase": "Ayah membeli dua buah buku cerita.",
@@ -160,7 +169,7 @@
         },
         {
           "id": "j-bm-4",
-          "group": "bm",
+          "group": "bahasa",
           "subject": "Bahasa Melayu",
           "lang": "ms-MY",
           "phrase": "Kami membaca dan menulis bersama.",
@@ -168,40 +177,45 @@
           "meaning": "We read and write together."
         },
         {
-          "id": "j-en-1",
-          "group": "english",
-          "subject": "English",
-          "lang": "en-GB",
-          "phrase": "My study quest starts at 9:00 AM.",
-          "guide": "Use AT for exact clock times.",
-          "meaning": "Clock time uses AT."
+          "id": "j-bm-5",
+          "group": "bahasa",
+          "subject": "Bahasa Melayu",
+          "lang": "ms-MY",
+          "phrase": "Saya membawa tiga batang pensel ke sekolah.",
+          "guide": "Sa-ya mem-ba-wa ti-ga ba-tang pen-sel ke se-ko-lah.",
+          "meaning": "I bring three pencils to school."
         },
         {
-          "id": "j-en-2",
-          "group": "english",
-          "subject": "English",
-          "lang": "en-GB",
-          "phrase": "We eat dinner at 7:30 PM.",
-          "guide": "Use AT for 7:30 PM.",
-          "meaning": "Clock time uses AT."
+          "id": "j-demo-1",
+          "group": "together",
+          "isBrothersDemo": true,
+          "svgId": "brothers-chat",
+          "subject": "Chinese Dialogue",
+          "lang": "zh-CN",
+          "phrase": "哥哥，今天我先做完作业，然后帮妈妈扫地！",
+          "guide": "Gēge, jīntiān wǒ xiān zuòwán zuòyè, ránhòu bāng māma sǎodì!",
+          "meaning": "Brother, today I'll finish my homework first, then help Mum sweep the floor!",
+          "dialogue": [
+            "John: 哥哥，今天我先做完作业，然后帮妈妈扫地！",
+            "Joseph: 很好！只要我们合理安排时间，房间就会很干净。",
+            "John: 对！我们一起把任务完成吧！"
+          ]
         },
         {
-          "id": "j-en-3",
-          "group": "english",
-          "subject": "English",
-          "lang": "en-GB",
-          "phrase": "John does not rush his Math steps.",
-          "guide": "He / John + does not + base verb.",
-          "meaning": "Third-person singular uses does."
-        },
-        {
-          "id": "j-en-4",
-          "group": "english",
-          "subject": "English",
-          "lang": "en-GB",
-          "phrase": "Clear glass is transparent because light passes through.",
-          "guide": "Trans-pa-rent.",
-          "meaning": "Transparent materials let almost all light through."
+          "id": "j-demo-2",
+          "group": "together",
+          "isBrothersDemo": true,
+          "svgId": "brothers-chat",
+          "subject": "Bahasa Melayu Dialogue",
+          "lang": "ms-MY",
+          "phrase": "Abang, mari kita bermain badminton dengan ayah petang ini!",
+          "guide": "A-bang, ma-ri ki-ta ber-ma-in bad-min-ton de-ngan a-yah pe-tang i-ni!",
+          "meaning": "Brother, let's play badminton with Dad this afternoon!",
+          "dialogue": [
+            "John: Abang, mari kita bermain badminton dengan ayah petang ini!",
+            "Joseph: Boleh, John! Kita bersukan kerana mahu badan sihat dan cergas.",
+            "John: Ya, saya juga sudah menyiapkan dua buah buku latihan tadi."
+          ]
         }
       ],
       "questions": [
@@ -422,7 +436,7 @@
         {
           "id": "jc1",
           "round": 1,
-          "type": "mcq",
+          "type": "input",
           "subject": "Chinese",
           "topic": "Missing Character (干净)",
           "svgId": "chinese-bridge",
@@ -433,13 +447,6 @@
             "meaning": "clean (tidy and spotless)"
           },
           "prompt": "Look at the word card above. Which character completes the word for 'clean': 干___ ?",
-          "options": [
-            "净 (jìng)",
-            "静 (jìng — quiet)",
-            "进 (jìn — enter)",
-            "近 (jìn — near)"
-          ],
-          "answer": 0,
           "hint": "Look at the two dots (两点水 冫) on the left of 净 — like clean water!",
           "explain": "干净 (gān jìng) means clean. 净 has 冫 (water/ice radical) for washing clean.",
           "tutor": {
@@ -455,7 +462,7 @@
               "answer": 0
             },
             "retryVariant": {
-              "type": "mcq",
+              "type": "input",
               "wordPreview": {
                 "emoji": "✨🧹",
                 "word": "干净",
@@ -463,21 +470,26 @@
                 "meaning": "clean (tidy and spotless)"
               },
               "prompt": "Choose the correct Chinese word to complete: 我的书桌很_____。(My desk is very clean.)",
-              "options": [
-                "干净",
-                "安静",
-                "干静",
-                "甘净"
-              ],
-              "answer": 0,
-              "explain": "干净 (gān jìng) means clean. 我的书桌很干净。"
+              "explain": "干净 (gān jìng) means clean. 我的书桌很干净。",
+              "placeholder": "Type the 2-character word",
+              "answerText": "干净",
+              "acceptedAnswers": [
+                "干净"
+              ]
             }
-          }
+          },
+          "placeholder": "Type 1 character (e.g. 净)",
+          "answerText": "净",
+          "acceptedAnswers": [
+            "净",
+            "干净"
+          ],
+          "tutorNote": "Tuning #1: Missed 干净 on Dec 12-13; picture+pinyin shown first."
         },
         {
           "id": "jc2",
           "round": 1,
-          "type": "mcq",
+          "type": "input",
           "subject": "Chinese",
           "topic": "Missing Character (扫地)",
           "svgId": "chinese-bridge",
@@ -488,13 +500,6 @@
             "meaning": "sweep the floor"
           },
           "prompt": "Look at the word card above. Which character completes: 我帮妈妈___地。(I help Mum sweep the floor.)",
-          "options": [
-            "扫 (sǎo)",
-            "打 (dǎ)",
-            "拿 (ná)",
-            "写 (xiě)"
-          ],
-          "answer": 0,
           "hint": "扫 (sǎo) has 扌 (hand radical) holding a broom (彐)!",
           "explain": "扫地 (sǎo dì) = sweep the floor. 扌 = hand holding a broom.",
           "tutor": {
@@ -510,7 +515,7 @@
               "answer": 0
             },
             "retryVariant": {
-              "type": "mcq",
+              "type": "input",
               "wordPreview": {
                 "emoji": "🧹🏠",
                 "word": "扫地",
@@ -518,21 +523,26 @@
                 "meaning": "sweep the floor"
               },
               "prompt": "Which phrase means 'sweep the floor'?",
-              "options": [
-                "扫地 (sǎo dì)",
-                "作业 (zuò yè)",
-                "干净 (gān jìng)",
-                "早上 (zǎo shang)"
-              ],
-              "answer": 0,
-              "explain": "扫地 (sǎo dì) means sweep the floor."
+              "explain": "扫地 (sǎo dì) means sweep the floor.",
+              "placeholder": "Type the 2-character word",
+              "answerText": "扫地",
+              "acceptedAnswers": [
+                "扫地"
+              ]
             }
-          }
+          },
+          "placeholder": "Type 1 character (e.g. 扫)",
+          "answerText": "扫",
+          "acceptedAnswers": [
+            "扫",
+            "扫地"
+          ],
+          "tutorNote": "Tuning #1: Missed 扫地 on Dec 13; picture+pinyin shown first."
         },
         {
           "id": "jc3",
           "round": 1,
-          "type": "mcq",
+          "type": "input",
           "subject": "Chinese",
           "topic": "Missing Character (作业)",
           "svgId": "chinese-bridge",
@@ -543,13 +553,6 @@
             "meaning": "homework / schoolwork"
           },
           "prompt": "Look at the word card above. Which character completes the word for 'homework': 作___ ?",
-          "options": [
-            "业 (yè)",
-            "字 (zì)",
-            "书 (shū)",
-            "课 (kè)"
-          ],
-          "answer": 0,
           "hint": "作业 (zuò yè) = homework. Check the word card above!",
           "explain": "作业 (zuò yè) means homework. 做作业 = do homework.",
           "tutor": {
@@ -565,7 +568,7 @@
               "answer": 0
             },
             "retryVariant": {
-              "type": "mcq",
+              "type": "input",
               "wordPreview": {
                 "emoji": "📚✏️",
                 "word": "作业",
@@ -573,16 +576,21 @@
                 "meaning": "homework / schoolwork"
               },
               "prompt": "Complete the sentence: 放学后，我认真做_____。(After school, I carefully do homework.)",
-              "options": [
-                "作业",
-                "扫地",
-                "干净",
-                "天气"
-              ],
-              "answer": 0,
-              "explain": "做作业 (zuò zuò yè) means to do homework."
+              "explain": "做作业 (zuò zuò yè) means to do homework.",
+              "placeholder": "Type the 2-character word",
+              "answerText": "作业",
+              "acceptedAnswers": [
+                "作业"
+              ]
             }
-          }
+          },
+          "placeholder": "Type 1 character (e.g. 业)",
+          "answerText": "业",
+          "acceptedAnswers": [
+            "业",
+            "作业"
+          ],
+          "tutorNote": "Tuning #1: Missed 作业/功课 on Dec 9; picture+pinyin shown first."
         },
         {
           "id": "jc4",
@@ -717,18 +725,11 @@
         {
           "id": "jb1",
           "round": 2,
-          "type": "mcq",
+          "type": "input",
           "subject": "Bahasa Melayu",
           "topic": "Kata Hubung (kerana)",
           "svgId": "kata-hubung",
           "prompt": "John tidak dapat bermain di luar _____ hari hujan lebat.",
-          "options": [
-            "kerana",
-            "dan",
-            "tetapi",
-            "atau"
-          ],
-          "answer": 0,
           "hint": "'hari hujan lebat' is the REASON. Which word means 'because'?",
           "explain": "'kerana' means 'because' — used to give a reason.",
           "tutor": {
@@ -744,34 +745,31 @@
               "answer": 0
             },
             "retryVariant": {
-              "type": "mcq",
+              "type": "input",
               "prompt": "Joseph mendapat markah tinggi _____ dia rajin mengulang kaji.",
-              "options": [
-                "kerana",
-                "atau",
-                "sambil",
-                "dengan"
-              ],
-              "answer": 0,
-              "explain": "'kerana' (because) connects the result to the reason."
+              "explain": "'kerana' (because) connects the result to the reason.",
+              "placeholder": "Type 1 word",
+              "answerText": "kerana",
+              "acceptedAnswers": [
+                "kerana"
+              ]
             }
-          }
+          },
+          "placeholder": "Type 1 word (e.g. kerana)",
+          "answerText": "kerana",
+          "acceptedAnswers": [
+            "kerana"
+          ],
+          "tutorNote": "Delayed check on kata hubung (reason)."
         },
         {
           "id": "jb2",
           "round": 2,
-          "type": "mcq",
+          "type": "input",
           "subject": "Bahasa Melayu",
           "topic": "Kata Hubung (dengan)",
           "svgId": "kata-hubung",
           "prompt": "John bermain badminton _____ abangnya di gelanggang.",
-          "options": [
-            "dengan",
-            "kerana",
-            "tetapi",
-            "supaya"
-          ],
-          "answer": 0,
           "hint": "He plays badminton WITH his brother. Which word means 'with'?",
           "explain": "'dengan' means 'with' (doing an activity together with someone).",
           "tutor": {
@@ -787,34 +785,31 @@
               "answer": 0
             },
             "retryVariant": {
-              "type": "mcq",
+              "type": "input",
               "prompt": "Ibu pergi ke pasar _____ ayah pada pagi Ahad.",
-              "options": [
-                "dengan",
-                "kerana",
-                "tetapi",
-                "supaya"
-              ],
-              "answer": 0,
-              "explain": "Ibu pergi ke pasar dengan ayah (Mum goes to the market with Dad)."
+              "explain": "Ibu pergi ke pasar dengan ayah (Mum goes to the market with Dad).",
+              "placeholder": "Type 1 word",
+              "answerText": "dengan",
+              "acceptedAnswers": [
+                "dengan"
+              ]
             }
-          }
+          },
+          "placeholder": "Type 1 word (e.g. dengan)",
+          "answerText": "dengan",
+          "acceptedAnswers": [
+            "dengan"
+          ],
+          "tutorNote": "Delayed check on kata hubung (with)."
         },
         {
           "id": "jb3",
           "round": 2,
-          "type": "mcq",
+          "type": "input",
           "subject": "Bahasa Melayu",
           "topic": "Kata Hubung (dan)",
           "svgId": "kata-hubung",
           "prompt": "John menyusun buku _____ mengelap meja belajarnya.",
-          "options": [
-            "dan",
-            "kerana",
-            "tetapi",
-            "atau"
-          ],
-          "answer": 0,
           "hint": "Two actions joined together: arranges books AND wipes the desk.",
           "explain": "'dan' means 'and' — joins two similar actions or items.",
           "tutor": {
@@ -830,34 +825,31 @@
               "answer": 0
             },
             "retryVariant": {
-              "type": "mcq",
+              "type": "input",
               "prompt": "Adik suka makan epal _____ pisang setiap petang.",
-              "options": [
-                "dan",
-                "kerana",
-                "supaya",
-                "tetapi"
-              ],
-              "answer": 0,
-              "explain": "'dan' joins epal and pisang."
+              "explain": "'dan' joins epal and pisang.",
+              "placeholder": "Type 1 word",
+              "answerText": "dan",
+              "acceptedAnswers": [
+                "dan"
+              ]
             }
-          }
+          },
+          "placeholder": "Type 1 word (e.g. dan)",
+          "answerText": "dan",
+          "acceptedAnswers": [
+            "dan"
+          ],
+          "tutorNote": "Delayed check on kata hubung (and)."
         },
         {
           "id": "jb4",
           "round": 2,
-          "type": "mcq",
+          "type": "input",
           "subject": "Bahasa Melayu",
           "topic": "Penjodoh Bilangan (buah)",
           "svgId": "kata-hubung",
           "prompt": "Ibu membeli empat _____ buku latihan untuk John.",
-          "options": [
-            "buah",
-            "ekor",
-            "batang",
-            "keping"
-          ],
-          "answer": 0,
           "hint": "Books, cars, houses, and chairs use which penjodoh bilangan?",
           "explain": "'buah' is used for books (buku), cars (kereta), houses (rumah), and big/boxy objects.",
           "tutor": {
@@ -873,34 +865,31 @@
               "answer": 0
             },
             "retryVariant": {
-              "type": "mcq",
+              "type": "input",
               "prompt": "Datuk mempunyai sebuah kereta dan dua _____ rumah di kampung.",
-              "options": [
-                "buah",
-                "ekor",
-                "batang",
-                "helai"
-              ],
-              "answer": 0,
-              "explain": "'buah' is used for houses (rumah) and books (buku)."
+              "explain": "'buah' is used for houses (rumah) and books (buku).",
+              "placeholder": "Type 1 word",
+              "answerText": "buah",
+              "acceptedAnswers": [
+                "buah"
+              ]
             }
-          }
+          },
+          "placeholder": "Type 1 word (e.g. buah)",
+          "answerText": "buah",
+          "acceptedAnswers": [
+            "buah"
+          ],
+          "tutorNote": "Delayed check on penjodoh bilangan (buah)."
         },
         {
           "id": "jb5",
           "round": 2,
-          "type": "mcq",
+          "type": "input",
           "subject": "Bahasa Melayu",
           "topic": "Penjodoh Bilangan (batang)",
           "svgId": "kata-hubung",
           "prompt": "John membawa tiga _____ pensel ke sekolah.",
-          "options": [
-            "batang",
-            "buah",
-            "ekor",
-            "helai"
-          ],
-          "answer": 0,
           "hint": "A pencil is long and straight like a stick.",
           "explain": "'batang' is used for long, straight objects like pensel, pembaris, dan pokok.",
           "tutor": {
@@ -916,34 +905,31 @@
               "answer": 0
             },
             "retryVariant": {
-              "type": "mcq",
+              "type": "input",
               "prompt": "Cikgu menggunakan se_____ pembaris panjang di papan putih.",
-              "options": [
-                "batang",
-                "buah",
-                "ekor",
-                "biji"
-              ],
-              "answer": 0,
-              "explain": "Pembaris (ruler) is long and straight, so it uses 'batang'."
+              "explain": "Pembaris (ruler) is long and straight, so it uses 'batang'.",
+              "placeholder": "Type 1 word",
+              "answerText": "batang",
+              "acceptedAnswers": [
+                "batang"
+              ]
             }
-          }
+          },
+          "placeholder": "Type 1 word (e.g. batang)",
+          "answerText": "batang",
+          "acceptedAnswers": [
+            "batang"
+          ],
+          "tutorNote": "Reinforces penjodoh bilangan (batang)."
         },
         {
           "id": "js1",
           "round": 3,
-          "type": "mcq",
+          "type": "input",
           "subject": "Science",
           "topic": "Magnets (Like Poles Repel)",
           "svgId": "magnet-poles",
           "prompt": "Two South poles (S + S) of two magnets are brought close together. What happens?",
-          "options": [
-            "They REPEL (push away)",
-            "They ATTRACT (pull together)",
-            "They melt",
-            "Nothing happens"
-          ],
-          "answer": 0,
           "hint": "Same poles (N+N or S+S) push away from each other!",
           "explain": "Like poles (N+N or S+S) REPEL (push away). Unlike poles (N+S) ATTRACT.",
           "tutor": {
@@ -959,34 +945,35 @@
               "answer": 0
             },
             "retryVariant": {
-              "type": "mcq",
+              "type": "input",
               "prompt": "Two North poles (N + N) of two bar magnets face each other. Do they ATTRACT or REPEL?",
-              "options": [
-                "REPEL (push away)",
-                "ATTRACT (pull together)",
-                "Break in half",
-                "Turn into plastic"
-              ],
-              "answer": 0,
-              "explain": "Same poles (N + N) always REPEL."
+              "explain": "Same poles (N + N) always REPEL.",
+              "placeholder": "Type attract or repel",
+              "answerText": "repel",
+              "acceptedAnswers": [
+                "repel",
+                "they repel",
+                "repels"
+              ]
             }
-          }
+          },
+          "placeholder": "Type attract or repel",
+          "answerText": "repel",
+          "acceptedAnswers": [
+            "repel",
+            "they repel",
+            "repels"
+          ],
+          "tutorNote": "Delayed check on like poles repelling."
         },
         {
           "id": "js2",
           "round": 3,
-          "type": "mcq",
+          "type": "input",
           "subject": "Science",
           "topic": "Magnets (Unlike Poles Attract)",
           "svgId": "magnet-poles",
           "prompt": "A North pole (N) and a South pole (S) of two magnets face each other. What happens?",
-          "options": [
-            "They ATTRACT (pull together)",
-            "They REPEL (push away)",
-            "They stop working",
-            "They float away"
-          ],
-          "answer": 0,
           "hint": "Different poles (N + S) pull together!",
           "explain": "Unlike poles (N + S) ATTRACT each other.",
           "tutor": {
@@ -1002,34 +989,35 @@
               "answer": 0
             },
             "retryVariant": {
-              "type": "mcq",
+              "type": "input",
               "prompt": "You hold the South pole (S) of one magnet near the North pole (N) of another. What will you feel?",
-              "options": [
-                "A pulling force (ATTRACT)",
-                "A pushing force (REPEL)",
-                "No force at all",
-                "Heat"
-              ],
-              "answer": 0,
-              "explain": "S + N are unlike poles, so they ATTRACT (pull together)."
+              "explain": "S + N are unlike poles, so they ATTRACT (pull together).",
+              "placeholder": "Type attract or repel",
+              "answerText": "attract",
+              "acceptedAnswers": [
+                "attract",
+                "they attract",
+                "attracts"
+              ]
             }
-          }
+          },
+          "placeholder": "Type attract or repel",
+          "answerText": "attract",
+          "acceptedAnswers": [
+            "attract",
+            "they attract",
+            "attracts"
+          ],
+          "tutorNote": "Reinforces unlike poles attracting."
         },
         {
           "id": "js3",
           "round": 3,
-          "type": "mcq",
+          "type": "input",
           "subject": "Science",
           "topic": "Light (Transparent)",
           "svgId": "light-beam",
           "prompt": "Clear window glass lets almost ALL light pass through so you can see clearly. What kind of material is it?",
-          "options": [
-            "Transparent",
-            "Translucent",
-            "Opaque",
-            "Magnetic"
-          ],
-          "answer": 0,
           "hint": "ALL light passes through clearly = Trans-PA-rent!",
           "explain": "Transparent materials (like clear glass and clean water) let almost ALL light pass through clearly.",
           "tutor": {
@@ -1045,34 +1033,31 @@
               "answer": 0
             },
             "retryVariant": {
-              "type": "mcq",
+              "type": "input",
               "prompt": "Clean clear water in a glass tank lets almost all light pass through clearly. Clean water is _____.",
-              "options": [
-                "Transparent",
-                "Opaque",
-                "Translucent",
-                "Solid"
-              ],
-              "answer": 0,
-              "explain": "Clean water is transparent because light passes right through it clearly."
+              "explain": "Clean water is transparent because light passes right through it clearly.",
+              "placeholder": "Type 1 science word",
+              "answerText": "transparent",
+              "acceptedAnswers": [
+                "transparent"
+              ]
             }
-          }
+          },
+          "placeholder": "Type 1 science word",
+          "answerText": "transparent",
+          "acceptedAnswers": [
+            "transparent"
+          ],
+          "tutorNote": "Delayed check on transparent materials."
         },
         {
           "id": "js4",
           "round": 3,
-          "type": "mcq",
+          "type": "input",
           "subject": "Science",
           "topic": "Light (Opaque & Shadows)",
           "svgId": "light-beam",
           "prompt": "A wooden book blocks ALL light and makes a dark shadow. Wood is an _____ material.",
-          "options": [
-            "Opaque",
-            "Transparent",
-            "Translucent",
-            "Liquid"
-          ],
-          "answer": 0,
           "hint": "Blocks ALL light = Opaque!",
           "explain": "Opaque materials block all light, which creates a clear dark shadow.",
           "tutor": {
@@ -1088,18 +1073,22 @@
               "answer": 0
             },
             "retryVariant": {
-              "type": "mcq",
+              "type": "input",
               "prompt": "Why does a cardboard box make a dark shadow when you shine a torch on it?",
-              "options": [
-                "Because cardboard is opaque and blocks light",
-                "Because cardboard is transparent",
-                "Because cardboard makes its own light",
-                "Because light bends around it"
-              ],
-              "answer": 0,
-              "explain": "Cardboard is opaque — it blocks light from passing through."
+              "explain": "Cardboard is opaque — it blocks light from passing through.",
+              "placeholder": "Type 1 science word",
+              "answerText": "opaque",
+              "acceptedAnswers": [
+                "opaque"
+              ]
             }
-          }
+          },
+          "placeholder": "Type 1 science word",
+          "answerText": "opaque",
+          "acceptedAnswers": [
+            "opaque"
+          ],
+          "tutorNote": "Reinforces opaque materials."
         },
         {
           "id": "js5",
@@ -1147,17 +1136,11 @@
         {
           "id": "je1",
           "round": 4,
-          "type": "mcq",
+          "type": "input",
           "subject": "English",
           "topic": "Time Prepositions (Clock Time #1)",
           "svgId": "english-fix",
           "prompt": "John wakes up _____ 7:00 AM every weekday morning.",
-          "options": [
-            "at",
-            "on",
-            "in"
-          ],
-          "answer": 0,
           "hint": "7:00 AM is an exact clock time. Clock times ALWAYS use AT!",
           "explain": "Use AT for exact clock times (at 7:00 AM, at 4:00 PM).",
           "tutor": {
@@ -1174,32 +1157,31 @@
               "answer": 0
             },
             "retryVariant": {
-              "type": "mcq",
+              "type": "input",
               "prompt": "School assembly starts _____ 7:30 AM sharp.",
-              "options": [
-                "at",
-                "on",
-                "in"
-              ],
-              "answer": 0,
-              "explain": "7:30 AM is an exact clock time → use AT."
+              "explain": "7:30 AM is an exact clock time → use AT.",
+              "placeholder": "Type at, on, or in",
+              "answerText": "at",
+              "acceptedAnswers": [
+                "at"
+              ]
             }
-          }
+          },
+          "placeholder": "Type at, on, or in",
+          "answerText": "at",
+          "acceptedAnswers": [
+            "at"
+          ],
+          "tutorNote": "Tuning #2: Clock time #1 (at)."
         },
         {
           "id": "je2",
           "round": 4,
-          "type": "mcq",
+          "type": "input",
           "subject": "English",
           "topic": "Time Prepositions (Clock Time #2)",
           "svgId": "english-fix",
           "prompt": "Our badminton match begins _____ 4:30 PM today.",
-          "options": [
-            "at",
-            "on",
-            "in"
-          ],
-          "answer": 0,
           "hint": "4:30 PM is on a clock → AT!",
           "explain": "Always use AT before a clock time (at 4:30 PM).",
           "tutor": {
@@ -1216,32 +1198,31 @@
               "answer": 0
             },
             "retryVariant": {
-              "type": "mcq",
+              "type": "input",
               "prompt": "The cartoon movie starts _____ 5:15 PM.",
-              "options": [
-                "at",
-                "on",
-                "in"
-              ],
-              "answer": 0,
-              "explain": "5:15 PM is a clock time → AT."
+              "explain": "5:15 PM is a clock time → AT.",
+              "placeholder": "Type at, on, or in",
+              "answerText": "at",
+              "acceptedAnswers": [
+                "at"
+              ]
             }
-          }
+          },
+          "placeholder": "Type at, on, or in",
+          "answerText": "at",
+          "acceptedAnswers": [
+            "at"
+          ],
+          "tutorNote": "Tuning #2: Clock time #2 (at)."
         },
         {
           "id": "je3",
           "round": 4,
-          "type": "mcq",
+          "type": "input",
           "subject": "English",
           "topic": "Time Prepositions (Clock Time #3)",
           "svgId": "english-fix",
           "prompt": "John goes to bed _____ 9:30 PM every night.",
-          "options": [
-            "at",
-            "on",
-            "in"
-          ],
-          "answer": 0,
           "hint": "9:30 PM is a clock time → AT!",
           "explain": "9:30 PM is an exact clock time, so we use AT.",
           "tutor": {
@@ -1257,33 +1238,31 @@
               "answer": 0
             },
             "retryVariant": {
-              "type": "mcq",
+              "type": "input",
               "prompt": "Dad comes home from work _____ 6:45 PM.",
-              "options": [
-                "at",
-                "on",
-                "in"
-              ],
-              "answer": 0,
-              "explain": "6:45 PM is an exact clock time → AT."
+              "explain": "6:45 PM is an exact clock time → AT.",
+              "placeholder": "Type at, on, or in",
+              "answerText": "at",
+              "acceptedAnswers": [
+                "at"
+              ]
             }
-          }
+          },
+          "placeholder": "Type at, on, or in",
+          "answerText": "at",
+          "acceptedAnswers": [
+            "at"
+          ],
+          "tutorNote": "Tuning #2: Clock time #3 (at)."
         },
         {
           "id": "je4",
           "round": 4,
-          "type": "mcq",
+          "type": "input",
           "subject": "English",
           "topic": "Grammar (do / does)",
           "svgId": "english-fix",
           "prompt": "John _____ not forget to check his Math working.",
-          "options": [
-            "does",
-            "do",
-            "is",
-            "are"
-          ],
-          "answer": 0,
           "hint": "John = 1 person (he). With he/she/it, use DOES!",
           "explain": "He / She / It / John (singular) uses DOES not + base verb.",
           "tutor": {
@@ -1299,18 +1278,22 @@
               "answer": 0
             },
             "retryVariant": {
-              "type": "mcq",
+              "type": "input",
               "prompt": "Joseph _____ not give up when a Science question is hard.",
-              "options": [
-                "does",
-                "do",
-                "are",
-                "were"
-              ],
-              "answer": 0,
-              "explain": "Joseph is 1 person (he), so use DOES."
+              "explain": "Joseph is 1 person (he), so use DOES.",
+              "placeholder": "Type do or does",
+              "answerText": "does",
+              "acceptedAnswers": [
+                "does"
+              ]
             }
-          }
+          },
+          "placeholder": "Type do or does",
+          "answerText": "does",
+          "acceptedAnswers": [
+            "does"
+          ],
+          "tutorNote": "Delayed check on does not + base verb."
         },
         {
           "id": "je5",
@@ -1353,7 +1336,8 @@
               "answer": 0,
               "explain": "'My sister does not watch TV at 9:00 PM.' is completely correct."
             }
-          }
+          },
+          "tutorNote": "Diagnostic check: tests whether John combines does not + base verb AND at + clock time."
         }
       ]
     },
@@ -1485,8 +1469,17 @@
           "meaning": "As long as you practise speaking Chinese more, you will become more fluent."
         },
         {
+          "id": "p-cn-5",
+          "group": "chinese",
+          "subject": "Chinese",
+          "lang": "zh-CN",
+          "phrase": "打羽球不但能锻炼身体，而且能培养耐心。",
+          "guide": "Dǎ yǔqiú bùdàn néng duànliàn shēntǐ, érqiě néng péiyǎng nàixīn.",
+          "meaning": "Playing badminton not only exercises the body, but also builds patience."
+        },
+        {
           "id": "p-bm-1",
-          "group": "bm",
+          "group": "bahasa",
           "subject": "Bahasa Melayu",
           "lang": "ms-MY",
           "phrase": "Nota sains itu disusun oleh Joseph dengan kemas.",
@@ -1495,7 +1488,7 @@
         },
         {
           "id": "p-bm-2",
-          "group": "bm",
+          "group": "bahasa",
           "subject": "Bahasa Melayu",
           "lang": "ms-MY",
           "phrase": "Menyemak semula ayat dapat mengelakkan kesilapan tatabahasa.",
@@ -1504,7 +1497,7 @@
         },
         {
           "id": "p-bm-3",
-          "group": "bm",
+          "group": "bahasa",
           "subject": "Bahasa Melayu",
           "lang": "ms-MY",
           "phrase": "Kita perlu merancang jadual belajar setiap minggu.",
@@ -1513,7 +1506,7 @@
         },
         {
           "id": "p-bm-4",
-          "group": "bm",
+          "group": "bahasa",
           "subject": "Bahasa Melayu",
           "lang": "ms-MY",
           "phrase": "Latihan itu telah disiapkan oleh mereka semalam.",
@@ -1521,40 +1514,45 @@
           "meaning": "That exercise was completed by them yesterday."
         },
         {
-          "id": "p-en-1",
-          "group": "english",
-          "subject": "English",
-          "lang": "en-GB",
-          "phrase": "The list of Monday tasks is pinned on the board.",
-          "guide": "Main noun = list (singular) → is.",
-          "meaning": "Subject-verb agreement with 'of'."
+          "id": "p-bm-5",
+          "group": "bahasa",
+          "subject": "Bahasa Melayu",
+          "lang": "ms-MY",
+          "phrase": "Makmal sains itu dibersihkan oleh murid-murid selepas kelas.",
+          "guide": "Mak-mal sa-ins i-tu di-ber-sih-kan o-leh mu-rid-mu-rid.",
+          "meaning": "The science lab was cleaned by the students after class."
         },
         {
-          "id": "p-en-2",
-          "group": "english",
-          "subject": "English",
-          "lang": "en-GB",
-          "phrase": "Two boxes of shuttlecocks are stored in the cupboard.",
-          "guide": "Main noun = boxes (plural) → are.",
-          "meaning": "Plural noun before 'of' takes 'are'."
+          "id": "p-demo-1",
+          "group": "together",
+          "isBrothersDemo": true,
+          "svgId": "brothers-chat",
+          "subject": "Chinese Dialogue",
+          "lang": "zh-CN",
+          "phrase": "很好！只要我们合理安排时间，房间就会很干净。",
+          "guide": "Hěn hǎo! Zhǐyào wǒmen hélǐ ānpái shíjiān, fángjiān jiù huì hěn gānjìng.",
+          "meaning": "Great! As long as we plan our time well, the room will be very clean.",
+          "dialogue": [
+            "John: 哥哥，今天我先做完作业，然后帮妈妈扫地！",
+            "Joseph: 很好！只要我们合理安排时间，房间就会很干净。",
+            "John: 对！我们一起把任务完成吧！"
+          ]
         },
         {
-          "id": "p-en-3",
-          "group": "english",
-          "subject": "English",
-          "lang": "en-GB",
-          "phrase": "Joseph did not realise the sign had changed.",
-          "guide": "did not + base verb (realise).",
-          "meaning": "Never add -ed after 'did not'."
-        },
-        {
-          "id": "p-en-4",
-          "group": "english",
-          "subject": "English",
-          "lang": "en-GB",
-          "phrase": "A plant cell has a fixed shape because of its rigid cell wall.",
-          "guide": "Cell wall gives fixed shape.",
-          "meaning": "Plant vs animal cell key difference."
+          "id": "p-demo-2",
+          "group": "together",
+          "isBrothersDemo": true,
+          "svgId": "brothers-chat",
+          "subject": "Bahasa Melayu Dialogue",
+          "lang": "ms-MY",
+          "phrase": "Boleh, John! Kita bersukan kerana mahu badan sihat dan cergas.",
+          "guide": "Bo-leh, John! Ki-ta ber-su-kan ke-ra-na ma-hu ba-dan si-hat dan cer-gas.",
+          "meaning": "Sure, John! We exercise because we want a healthy and fit body.",
+          "dialogue": [
+            "John: Abang, mari kita bermain badminton dengan ayah petang ini!",
+            "Joseph: Boleh, John! Kita bersukan kerana mahu badan sihat dan cergas.",
+            "John: Ya, saya juga sudah menyiapkan dua buah buku latihan tadi."
+          ]
         }
       ],
       "questions": [
@@ -1874,18 +1872,11 @@
         {
           "id": "pc3",
           "round": 1,
-          "type": "mcq",
+          "type": "input",
           "subject": "Chinese",
           "topic": "Vocabulary (安排)",
           "svgId": "chinese-bridge",
           "prompt": "选择最合适的词语：新学期开始了，我们要合理_____学习和休息的时间。",
-          "options": [
-            "安排 (ān pái — arrange/plan)",
-            "安静 (ān jìng — quiet)",
-            "安全 (ān quán — safe)",
-            "安慰 (ān wèi — comfort)"
-          ],
-          "answer": 0,
           "hint": "Which word means 'plan / arrange (time or schedule)'?",
           "explain": "安排 (ān pái) means to arrange or plan (e.g., 安排时间 = plan time).",
           "tutor": {
@@ -1901,18 +1892,22 @@
               "answer": 0
             },
             "retryVariant": {
-              "type": "mcq",
+              "type": "input",
               "prompt": "选择最合适的词语：爸爸已经_____好了周末的家庭活动。",
-              "options": [
-                "安排",
-                "安全",
-                "安静",
-                "安心"
-              ],
-              "answer": 0,
-              "explain": "安排好活动 = arranged/planned the activities."
+              "explain": "安排好活动 = arranged/planned the activities.",
+              "placeholder": "Type 2 characters",
+              "answerText": "安排",
+              "acceptedAnswers": [
+                "安排"
+              ]
             }
-          }
+          },
+          "placeholder": "Type 2 characters (e.g. 安排)",
+          "answerText": "安排",
+          "acceptedAnswers": [
+            "安排"
+          ],
+          "tutorNote": "Delayed check on 安排 (missed Dec 9-10)."
         },
         {
           "id": "pc4",
@@ -2293,18 +2288,11 @@
         {
           "id": "ps2",
           "round": 3,
-          "type": "mcq",
+          "type": "input",
           "subject": "Science",
           "topic": "Plant vs Animal Cell (Chloroplasts)",
           "svgId": "plant-cell",
           "prompt": "Which structure inside a green leaf cell traps sunlight for photosynthesis?",
-          "options": [
-            "Chloroplast",
-            "Cell wall",
-            "Nucleus",
-            "Cytoplasm"
-          ],
-          "answer": 0,
           "hint": "It contains green chlorophyll to absorb light energy.",
           "explain": "Chloroplasts contain chlorophyll, which absorbs sunlight for photosynthesis.",
           "tutor": {
@@ -2320,34 +2308,32 @@
               "answer": 0
             },
             "retryVariant": {
-              "type": "mcq",
+              "type": "input",
               "prompt": "Which structure controls ALL activities of both plant and animal cells?",
-              "options": [
-                "Nucleus",
-                "Cell wall",
-                "Chloroplast",
-                "Vacuole"
-              ],
-              "answer": 0,
-              "explain": "The nucleus is the control centre of both plant and animal cells."
+              "explain": "The nucleus is the control centre of both plant and animal cells.",
+              "placeholder": "Type 1 science word",
+              "answerText": "nucleus",
+              "acceptedAnswers": [
+                "nucleus"
+              ]
             }
-          }
+          },
+          "placeholder": "Type 1 science word",
+          "answerText": "chloroplast",
+          "acceptedAnswers": [
+            "chloroplast",
+            "chloroplasts"
+          ],
+          "tutorNote": "Reinforces plant vs animal cell organelles."
         },
         {
           "id": "ps3",
           "round": 3,
-          "type": "mcq",
+          "type": "input",
           "subject": "Science",
           "topic": "Lab Safety (Hazard Symbols)",
           "svgId": "lab-safety",
           "prompt": "A bottle of concentrated hydrochloric acid shows a symbol of liquid dripping onto a hand and metal bar. What hazard is this?",
-          "options": [
-            "Corrosive",
-            "Flammable",
-            "Explosive",
-            "Radioactive"
-          ],
-          "answer": 0,
           "hint": "It eats away / burns skin and corrodes metal!",
           "explain": "Corrosive chemicals (like concentrated acids and alkalis) can burn skin and corrode metal.",
           "tutor": {
@@ -2363,18 +2349,22 @@
               "answer": 0
             },
             "retryVariant": {
-              "type": "mcq",
+              "type": "input",
               "prompt": "A bottle of ethanol (alcohol) in the lab has a FLAME symbol on its label. What does this warn?",
-              "options": [
-                "Flammable (catches fire easily — keep away from Bunsen burners)",
-                "Corrosive",
-                "Radioactive",
-                "Safe to drink"
-              ],
-              "answer": 0,
-              "explain": "The flame symbol means Flammable — keep away from open flames and sparks."
+              "explain": "The flame symbol means Flammable — keep away from open flames and sparks.",
+              "placeholder": "Type 1 hazard word",
+              "answerText": "flammable",
+              "acceptedAnswers": [
+                "flammable"
+              ]
             }
-          }
+          },
+          "placeholder": "Type 1 hazard word",
+          "answerText": "corrosive",
+          "acceptedAnswers": [
+            "corrosive"
+          ],
+          "tutorNote": "Delayed check on corrosive hazard symbol (missed Dec 9)."
         },
         {
           "id": "ps4",
@@ -2708,7 +2698,8 @@
               "answer": 0,
               "explain": "'did not leave' (base verb) + 'two trays ... are' (plural subject before 'of')."
             }
-          }
+          },
+          "tutorNote": "Diagnostic check: tests combined did not + base verb and SVA with of."
         }
       ]
     }
