@@ -30,7 +30,7 @@ function uploadFile(relPath) {
   console.log(`PUBLISHED: ${repoPath}`);
 }
 
-// Phase 0 safe publish order: sessions & engine first, active config.json pointer LAST
+// Phase 0 safe publish order: sessions, recap & engine first, active config.json pointer LAST
 const orderedFiles = [];
 const sessionsDir = path.join(rootDir, 'sessions');
 if (fs.existsSync(sessionsDir)) {
@@ -38,10 +38,22 @@ if (fs.existsSync(sessionsDir)) {
     if (f.endsWith('.json')) orderedFiles.push(path.join('sessions', f));
   }
 }
-orderedFiles.push('index.html', 'WORKFLOW.md', 'apps_script/Code.gs', 'publish.mjs', 'config.json');
+orderedFiles.push(
+  'recap/weekly-recap.json',
+  'recap/recap-app.js',
+  'recap/john/index.html',
+  'recap/joseph/index.html',
+  'index.html',
+  'WORKFLOW.md',
+  'apps_script/Code.gs',
+  'publish.mjs',
+  'config.json'
+);
 
 for (const f of orderedFiles) {
   uploadFile(f);
 }
 
 console.log('LIVE_URL=https://joshua5967-ctrl.github.io/poi-study-quest/');
+console.log('RECAP_JOHN=https://joshua5967-ctrl.github.io/poi-study-quest/recap/john/');
+console.log('RECAP_JOSEPH=https://joshua5967-ctrl.github.io/poi-study-quest/recap/joseph/');
