@@ -145,7 +145,25 @@
     .anim-push-r { animation: pushRight 1.6s ease-in-out infinite; }
     .anim-hop { animation: hopJump 2.1s ease-in-out infinite; }
     .anim-sway { transform-origin: 180px 44px; animation: swayScale 2.6s ease-in-out infinite; }
-    .read-twice-box { display: flex; align-items: center; gap: 10px; background: #eff6ff; border: 2px solid #93c5fd; border-radius: 12px; padding: 10px 12px; margin: 10px 0; cursor: pointer; font-size: 13px; font-weight: 700; color: #1e40af; user-select: none; }
+          .word-preview-card {
+        display: flex; align-items: center; gap: 14px; padding: 12px 14px; margin: 0 0 12px;
+        border-radius: 14px; background: linear-gradient(135deg, #fffbeb, #fef3c7);
+        border: 2px solid #f59e0b; color: #78350f;
+      }
+      .word-preview-pic { font-size: 2.2rem; line-height: 1; flex-shrink: 0; }
+      .word-preview-word { font-size: 1.35rem; font-weight: 900; color: #92400e; }
+      .word-preview-pinyin { font-size: 0.92rem; font-weight: 800; color: #b45309; }
+      .word-preview-meaning { font-size: 0.84rem; color: #78350f; }
+      .prestep-box {
+        background: #eff6ff; border: 2px solid #60a5fa; border-radius: 14px;
+        padding: 12px 14px; margin: 0 0 12px;
+      }
+      .prestep-box.passed { background: #ecfdf5; border-color: #34d399; }
+      .prestep-label { font-size: 0.88rem; font-weight: 800; color: #1e40af; margin-bottom: 6px; }
+      .prestep-box.passed .prestep-label { color: #065f46; }
+      .prestep-hint { font-size: 0.8rem; font-weight: 700; color: #b45309; margin-top: 6px; }
+      .mic-gate-note { font-size: 0.8rem; font-weight: 700; color: #0369a1; margin-top: 6px; }
+      .read-twice-box { display: flex; align-items: center; gap: 10px; background: #eff6ff; border: 2px solid #93c5fd; border-radius: 12px; padding: 10px 12px; margin: 10px 0; cursor: pointer; font-size: 13px; font-weight: 700; color: #1e40af; user-select: none; }
     .read-twice-box.checked { background: #ecfdf5; border-color: #34d399; color: #065f46; }
     .read-twice-box input { width: 18px; height: 18px; accent-color: #059669; cursor: pointer; flex-shrink: 0; }
     .listen-first-note { background: #fef3c7; border: 1.5px solid #f59e0b; color: #92400e; border-radius: 10px; padding: 7px 11px; font-size: 12.5px; font-weight: 700; margin: 8px 0 6px; }
@@ -892,7 +910,15 @@
             row.appendChild(micBtn);
           }
 
-          const showManualBtn = !done && (isDemo || !SR || (micFailCount[item.id] || 0) >= 2);
+          const micSpokenCount = Object.values(pProg.speakDone || {}).filter(v => v === "mic").length;
+          const josephMicLocked = (state.player === "joseph" && !isDemo && micSpokenCount < 3);
+          const showManualBtn = !done && (isDemo || (!josephMicLocked && (!SR || (micFailCount[item.id] || 0) >= 2)));
+          if (!done && josephMicLocked && (!SR || (micFailCount[item.id] || 0) >= 1)) {
+            const gateNote = document.createElement("div");
+            gateNote.className = "mic-gate-note";
+            gateNote.textContent = `Mic check: Speak at least 3 lines into the mic first (${micSpokenCount}/3 done) before "Practised Aloud" unlocks.`;
+            card.appendChild(gateNote);
+          }
           if (showManualBtn) {
             const selfBtn = document.createElement("button"); selfBtn.type = "button"; selfBtn.className = "primary-btn whatsapp";
             selfBtn.textContent = isDemo ? "Practised Together ✓" : (SR ? "Practised Aloud ✓ (Mic Fallback)" : "Practised Aloud ✓");
@@ -1111,6 +1137,14 @@
           const sb = document.createElement("div"); sb.className = "svg-box"; sb.innerHTML = SVG_LIB[q.svgId]; container.appendChild(sb);
         }
         if (q.passage) { const pass = document.createElement("div"); pass.className = "q-passage"; pass.textContent = q.passage; container.appendChild(pass); }
+        if (q.wordPreview) {
+          const wp = document.createElement("div"); wp.className = "word-preview-card";
+          wp.innerHTML = `<div class="word-preview-pic">${q.wordPreview.emoji || "&#128214;"}</div><div style="flex:1;"><div class="word-preview-word">${q.wordPreview.word} <span class="word-preview-pinyin">(${q.wordPreview.pinyin})</span></div><div class="word-preview-meaning">${q.wordPreview.meaning || ""}</div></div>`;
+          const spkBtn = document.createElement("button"); spkBtn.type = "button"; spkBtn.className = "primary-btn secondary"; spkBtn.style.padding = "6px 10px"; spkBtn.style.fontSize = "0.82rem"; spkBtn.textContent = "Listen";
+          spkBtn.addEventListener("click", () => speakText(q.wordPreview.word, q.wordPreview.lang || "zh-CN", 0.85));
+          wp.appendChild(spkBtn);
+          container.appendChild(wp);
+        }
         const prompt = document.createElement("h2"); prompt.className = "q-prompt"; prompt.textContent = q.prompt; container.appendChild(prompt);
         const prevResult = pProg.answered[qIdx], isDone = prevResult !== undefined;
 
@@ -1136,15 +1170,44 @@
             if (q.suffix) { const sf = document.createElement("span"); sf.className = "blank-affix"; sf.textContent = q.suffix; wrap.appendChild(sf); }
             container.appendChild(wrap);
 
+            let preStepPassed = !q.preStep;
             const needRTInput = needsReadTwice(q);
             const rtKeyInput = `${state.player}-${qIdx}-${pProg.attempts}`;
             const chk = document.createElement("button"); chk.type = "button"; chk.className = "primary-btn"; chk.textContent = "Check Answer"; chk.disabled = true;
-            const syncInputBtn = () => { chk.disabled = inp.value.trim().length === 0 || (needRTInput && !readTwiceChecked[rtKeyInput]); };
+            const syncInputBtn = () => {
+              inp.disabled = !preStepPassed;
+              chk.disabled = !preStepPassed || inp.value.trim().length === 0 || (needRTInput && !readTwiceChecked[rtKeyInput]);
+            };
+            if (q.preStep) {
+              const psBox = document.createElement("div"); psBox.className = "prestep-box";
+              const psLbl = document.createElement("div"); psLbl.className = "prestep-label"; psLbl.textContent = q.preStep.label || 'Step 1: Type the main noun BEFORE "of" first';
+              const psInp = document.createElement("input"); psInp.type = "text"; psInp.className = "blank-input"; psInp.style.marginBottom = "0"; psInp.placeholder = q.preStep.placeholder || 'Type main noun before "of"...';
+              const psHint = document.createElement("div"); psHint.className = "prestep-hint"; psHint.textContent = 'Tip: Find the word RIGHT BEFORE "of" to unlock Step 2 (is / are).';
+              const acceptedPre = (q.preStep.accepted || []).map(x => String(x).trim().toLowerCase());
+              psInp.addEventListener("input", () => {
+                const v = psInp.value.trim().toLowerCase();
+                if (acceptedPre.includes(v)) {
+                  preStepPassed = true;
+                  psBox.classList.add("passed");
+                  psHint.style.color = "#065f46";
+                  psHint.textContent = q.preStep.okText || `Nice! "${psInp.value.trim()}" is the main noun — now choose is or are below!`;
+                } else {
+                  preStepPassed = false;
+                  psBox.classList.remove("passed");
+                  psHint.style.color = "#b45309";
+                  psHint.textContent = v ? (q.preStep.hintWrong || 'Look BEFORE the word "of", not after it!') : 'Tip: Find the word RIGHT BEFORE "of" to unlock Step 2 (is / are).';
+                }
+                syncInputBtn();
+              });
+              psBox.appendChild(psLbl); psBox.appendChild(psInp); psBox.appendChild(psHint);
+              container.insertBefore(psBox, inp.parentElement);
+              inp.disabled = true;
+            }
             if (needRTInput) container.appendChild(buildReadTwiceBox(rtKeyInput, "I read the passage and question twice before submitting", syncInputBtn));
             inp.addEventListener("input", syncInputBtn);
             const submitInput = () => {
               const val = inp.value.trim();
-              if (!val || (needRTInput && !readTwiceChecked[rtKeyInput])) return;
+              if (!preStepPassed || !val || (needRTInput && !readTwiceChecked[rtKeyInput])) return;
               if (!pProg.typedAnswers) pProg.typedAnswers = {};
               pProg.typedAnswers[qIdx] = (q.prefix || "") + val + (q.suffix || "");
               const ok = checkInputAnswer(val, q);
