@@ -285,6 +285,22 @@
         const sesRes = await fetch(CONFIG.activeSession + "?t=" + Date.now());
         if (!sesRes.ok) throw new Error("Session file missing");
         SESSION = await sesRes.json();
+        (function normalizeSessionQuestions(s) {
+          if (!s || !s.players) return;
+          const fixQ = (q) => {
+            if (!q) return;
+            if (q.type === "order") {
+              q.type = "builder";
+              const ord = Array.isArray(q.answerOrder) ? q.answerOrder : (Array.isArray(q.tokens) ? q.tokens : []);
+              q.tiles = Array.isArray(q.tiles) ? q.tiles : (Array.isArray(q.tokens) ? q.tokens.slice() : ord.slice());
+              const ans = q.answerText || ord.join(" ");
+              q.answerText = ans;
+              if (!Array.isArray(q.acceptedAnswers) || !q.acceptedAnswers.length) q.acceptedAnswers = [ans];
+            }
+            if (q.secondTry) fixQ(q.secondTry);
+          };
+          Object.values(s.players).forEach((p) => (p.questions || []).forEach(fixQ));
+        })(SESSION);
       } catch (err) {
         document.getElementById("dateTag").textContent = "Load error — refresh page";
         return;
@@ -403,8 +419,17 @@
         return copy;
       }
 
+      const ZH_PAIRS = "淨净乾干掃扫業业學学習习華华語语漢汉國国馬马來来書书讀读寫写聽听說说講讲話话問问題题對对錯错開开關关門门間间時时點点鐘钟節节課课師师長长媽妈爺爷親亲愛爱歡欢樂乐興兴幫帮給给買买賣卖錢钱塊块東东這这個个們们為为麼么沒没會会經经過过還还進进運运动动飛飞機机車车電电脑脑視视畫画圖图紙纸筆笔顏颜紅红藍蓝綠绿黃黄氣气風风雲云陽阳陰阴熱热溫温涼凉飯饭麵面魚鱼飽饱餓饿鹹咸體体頭头臉脸齒齿腳脚醫医樹树葉叶鳥鸟貓猫雞鸡鴨鸭豬猪蟲虫螞蚂蟻蚁數数減减級级園园場场館馆廳厅衛卫廁厕廚厨燈灯褲裤襪袜帶带盤盘疊叠曬晒剝剥選选澤泽擇择決决準准備备計计劃划認认細细專专堅坚誠诚實实禮礼謝谢懷怀顧顾護护約约環环險险後后裡里裏里邊边終终總总结结雖虽卻却並并與与從从讓让於于著着嗎吗誰谁幾几樣样萬万億亿雙双隻只條条張张輛辆顆颗層层頁页頓顿陣阵隊队組组種种类类號号歲岁週周網网線线訊讯資资檔档軟软鍵键標标螢荧聲声劇剧戲戏遊游競竞賽赛獎奖勵励戰战勝胜敗败輸输贏赢積积极极態态慣惯規规则则紀纪責责務务義义權权價价觀观夢梦願愿變变發发創创驗验測测記记录录報报釋释證证据据論论離离達达歸归鄉乡鎮镇區区縣县島岛灣湾橋桥鐵铁診诊銀银郵邮軍军農农廠厂籃篮騎骑營营釣钓慶庆驚惊難难傷伤緊紧张张擔担鬆松滿满驕骄羨羡厭厌無无睏困覺觉見见聞闻嚐尝舉举掛挂貼贴塗涂唸念談谈彎弯轉转搖摇揮挥擁拥牽牵鉤钩龍龙龜龟麗丽齊齐齡龄響响頂顶順顺須须預预領领額额顯显飢饥飲饮飾饰餅饼養养餘余駐驻駕驾驶驶駝驼騙骗髮发鬧闹鬱郁鮮鲜鯨鲸鳴鸣鴉鸦鵝鹅鶴鹤鷹鹰麥麦黨党龐庞";
+      const ZH_MAP = Object.create(null);
+      for (let i = 0; i < ZH_PAIRS.length; i += 2) ZH_MAP[ZH_PAIRS[i]] = ZH_PAIRS[i + 1];
+      function toSimplifiedZh(str) {
+        let out = "";
+        for (const ch of String(str || "")) out += ZH_MAP[ch] || ch;
+        return out;
+      }
+
       function normalizeInput(str, q) {
-        let s = String(str || "").trim().toLowerCase();
+        let s = toSimplifiedZh(String(str || "").replace(/\u3000/g, " ")).trim().toLowerCase();
         s = s.replace(/[−–—]/g, "-").replace(/\s+/g, " ");
         s = s.replace(/\s*\/\s*/g, "/").replace(/\s*:\s*/g, ":");
         if (q && q.prefix) {
