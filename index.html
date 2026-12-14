@@ -1164,8 +1164,8 @@
         if (q.passage) { const pass = document.createElement("div"); pass.className = "q-passage"; pass.textContent = q.passage; container.appendChild(pass); }
         if (q.wordPreview) {
           const wp = document.createElement("div"); wp.className = "word-preview-card";
-          wp.innerHTML = `<div class="word-preview-pic">${q.wordPreview.emoji || "&#128214;"}</div><div style="flex:1;"><div class="word-preview-word">${q.wordPreview.word} <span class="word-preview-pinyin">(${q.wordPreview.pinyin})</span></div><div class="word-preview-meaning">${q.wordPreview.meaning || ""}</div></div>`;
-          const spkBtn = document.createElement("button"); spkBtn.type = "button"; spkBtn.className = "primary-btn secondary"; spkBtn.style.padding = "6px 10px"; spkBtn.style.fontSize = "0.82rem"; spkBtn.textContent = "Listen";
+          wp.innerHTML = `<div class="word-preview-pic">${q.wordPreview.emoji || "&#128214;"}</div><div style="flex:1;min-width:0;"><div class="word-preview-word">${q.wordPreview.word} <span class="word-preview-pinyin">(${q.wordPreview.pinyin})</span></div><div class="word-preview-meaning">${q.wordPreview.meaning || ""}</div></div>`;
+          const spkBtn = document.createElement("button"); spkBtn.type = "button"; spkBtn.className = "primary-btn secondary"; spkBtn.style.cssText = "width:auto;flex-shrink:0;white-space:nowrap;margin:0;padding:8px 14px;font-size:0.85rem;"; spkBtn.textContent = "🔊 Listen";
           spkBtn.addEventListener("click", () => speakText(q.wordPreview.word, q.wordPreview.lang || "zh-CN", 0.85));
           wp.appendChild(spkBtn);
           container.appendChild(wp);
