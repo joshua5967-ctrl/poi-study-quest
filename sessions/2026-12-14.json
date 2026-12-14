@@ -482,7 +482,9 @@
           "answerText": "净",
           "acceptedAnswers": [
             "净",
-            "干净"
+            "干净",
+            "淨",
+            "乾淨"
           ],
           "tutorNote": "Tuning #1: Missed 干净 on Dec 12-13; picture+pinyin shown first."
         },
@@ -535,7 +537,9 @@
           "answerText": "扫",
           "acceptedAnswers": [
             "扫",
-            "扫地"
+            "扫地",
+            "掃",
+            "掃地"
           ],
           "tutorNote": "Tuning #1: Missed 扫地 on Dec 13; picture+pinyin shown first."
         },
@@ -588,14 +592,16 @@
           "answerText": "业",
           "acceptedAnswers": [
             "业",
-            "作业"
+            "作业",
+            "業",
+            "作業"
           ],
           "tutorNote": "Tuning #1: Missed 作业/功课 on Dec 9; picture+pinyin shown first."
         },
         {
           "id": "jc4",
           "round": 1,
-          "type": "order",
+          "type": "builder",
           "subject": "Chinese",
           "topic": "Sentence Order (Time + Who + Action)",
           "svgId": "chinese-bridge",
@@ -606,18 +612,6 @@
             "meaning": "Today I help Mum sweep the floor"
           },
           "prompt": "Tap the blocks in order to build: 'Today I help Mum sweep the floor.'",
-          "tokens": [
-            "今天",
-            "我",
-            "帮妈妈",
-            "扫地。"
-          ],
-          "answerOrder": [
-            "今天",
-            "我",
-            "帮妈妈",
-            "扫地。"
-          ],
           "hint": "Chinese order: TIME (今天) + WHO (我) + HELP WHO (帮妈妈) + ACTION (扫地).",
           "explain": "今天我帮妈妈扫地。In Chinese, TIME comes at the start, before the action!",
           "tutor": {
@@ -655,12 +649,22 @@
               ],
               "explain": "我 (Who) + 早上 (Time) + 学华语 (Action) = 我早上学华语。"
             }
-          }
+          },
+          "tiles": [
+            "今天",
+            "我",
+            "帮妈妈",
+            "扫地。"
+          ],
+          "answerText": "今天 我 帮妈妈 扫地。",
+          "acceptedAnswers": [
+            "今天 我 帮妈妈 扫地。"
+          ]
         },
         {
           "id": "jc5",
           "round": 1,
-          "type": "order",
+          "type": "builder",
           "subject": "Chinese",
           "topic": "Sentence Order (Time before Action)",
           "svgId": "chinese-bridge",
@@ -671,18 +675,6 @@
             "meaning": "I do homework at night"
           },
           "prompt": "Tap the blocks in order to build: 'I do homework at night.'",
-          "tokens": [
-            "我",
-            "晚上",
-            "做",
-            "作业。"
-          ],
-          "answerOrder": [
-            "我",
-            "晚上",
-            "做",
-            "作业。"
-          ],
           "hint": "WHO (我) + TIME (晚上) + ACTION (做作业).",
           "explain": "我晚上做作业。Time (晚上) comes BEFORE the verb (做).",
           "tutor": {
@@ -720,7 +712,17 @@
               ],
               "explain": "我 (Who) + 下午 (Time) + 打羽球 (Action) = 我下午打羽球。"
             }
-          }
+          },
+          "tiles": [
+            "我",
+            "晚上",
+            "做",
+            "作业。"
+          ],
+          "answerText": "我 晚上 做 作业。",
+          "acceptedAnswers": [
+            "我 晚上 做 作业。"
+          ]
         },
         {
           "id": "jb1",
@@ -1815,25 +1817,11 @@
         {
           "id": "pc2",
           "round": 1,
-          "type": "order",
+          "type": "builder",
           "subject": "Chinese",
           "topic": "Connectors (不但……而且……)",
           "svgId": "chinese-bridge",
           "prompt": "Arrange the blocks to build: 'Not only does Joseph love Science, he also enjoys Math.'",
-          "tokens": [
-            "约瑟",
-            "不但",
-            "喜欢科学，",
-            "而且",
-            "也喜欢数学。"
-          ],
-          "answerOrder": [
-            "约瑟",
-            "不但",
-            "喜欢科学，",
-            "而且",
-            "也喜欢数学。"
-          ],
           "hint": "Subject (约瑟) + 不但 + first fact + 而且 + second fact.",
           "explain": "约瑟不但喜欢科学，而且也喜欢数学。(Not only..., but also...)",
           "tutor": {
@@ -1867,7 +1855,18 @@
               ],
               "explain": "他不但读完了书，而且还写了总结。"
             }
-          }
+          },
+          "tiles": [
+            "约瑟",
+            "不但",
+            "喜欢科学，",
+            "而且",
+            "也喜欢数学。"
+          ],
+          "answerText": "约瑟 不但 喜欢科学， 而且 也喜欢数学。",
+          "acceptedAnswers": [
+            "约瑟 不但 喜欢科学， 而且 也喜欢数学。"
+          ]
         },
         {
           "id": "pc3",
@@ -1998,25 +1997,11 @@
         {
           "id": "pb1",
           "round": 2,
-          "type": "order",
+          "type": "builder",
           "subject": "Bahasa Melayu",
           "topic": "Bina Ayat (Ayat Pasif)",
           "svgId": "kata-hubung",
           "prompt": "Susun perkataan berikut menjadi AYAT PASIF yang betul:",
-          "tokens": [
-            "Buku latihan",
-            "itu",
-            "disemak",
-            "oleh",
-            "Cikgu Ali."
-          ],
-          "answerOrder": [
-            "Buku latihan",
-            "itu",
-            "disemak",
-            "oleh",
-            "Cikgu Ali."
-          ],
           "hint": "Formula Ayat Pasif (Diri Ketiga): Objek + di- + oleh + Pelaku.",
           "explain": "Buku latihan itu (Objek) + disemak (di-) + oleh + Cikgu Ali (Pelaku).",
           "tutor": {
@@ -2050,30 +2035,27 @@
               ],
               "explain": "Bola itu (Objek) + ditendang (di-) + oleh + Joseph (Pelaku) + dengan kuat."
             }
-          }
+          },
+          "tiles": [
+            "Buku latihan",
+            "itu",
+            "disemak",
+            "oleh",
+            "Cikgu Ali."
+          ],
+          "answerText": "Buku latihan itu disemak oleh Cikgu Ali.",
+          "acceptedAnswers": [
+            "Buku latihan itu disemak oleh Cikgu Ali."
+          ]
         },
         {
           "id": "pb2",
           "round": 2,
-          "type": "order",
+          "type": "builder",
           "subject": "Bahasa Melayu",
           "topic": "Bina Ayat (Word Order)",
           "svgId": "kata-hubung",
           "prompt": "Susun perkataan menjadi ayat aktif yang gramatis:",
-          "tokens": [
-            "Joseph",
-            "menyusun",
-            "nota sainsnya",
-            "di dalam",
-            "fail biru."
-          ],
-          "answerOrder": [
-            "Joseph",
-            "menyusun",
-            "nota sainsnya",
-            "di dalam",
-            "fail biru."
-          ],
           "hint": "Subjek (Siapa) + Kata Kerja (Buat apa) + Objek + Tempat.",
           "explain": "Joseph (Siapa) + menyusun (Buat apa) + nota sainsnya (Apa) + di dalam fail biru (Di mana).",
           "tutor": {
@@ -2107,7 +2089,18 @@
               ],
               "explain": "Subjek (Mereka) + Kata Kerja (mengulang kaji) + Objek (pelajaran) + Tempat + Masa."
             }
-          }
+          },
+          "tiles": [
+            "Joseph",
+            "menyusun",
+            "nota sainsnya",
+            "di dalam",
+            "fail biru."
+          ],
+          "answerText": "Joseph menyusun nota sainsnya di dalam fail biru.",
+          "acceptedAnswers": [
+            "Joseph menyusun nota sainsnya di dalam fail biru."
+          ]
         },
         {
           "id": "pb3",
