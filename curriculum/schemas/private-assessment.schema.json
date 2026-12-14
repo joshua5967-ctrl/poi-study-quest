@@ -1,0 +1,201 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Worker-only pilot assessment",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["lessonId", "version", "language", "skillId", "prerequisite", "mastery", "questions"],
+  "properties": {
+    "lessonId": {"$ref": "#/definitions/id"},
+    "version": {"type": "integer", "minimum": 1, "maximum": 2147483647},
+    "language": {"enum": ["en", "ms", "zh"]},
+    "skillId": {"$ref": "#/definitions/id"},
+    "prerequisite": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["lessonId", "version"],
+          "properties": {
+            "lessonId": {"$ref": "#/definitions/id"},
+            "version": {"type": "integer", "minimum": 1, "maximum": 2147483647}
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["foundationCard"],
+          "properties": {"foundationCard": {"$ref": "#/definitions/text"}}
+        }
+      ]
+    },
+    "mastery": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["maxRescueCycles", "reviewDays", "requireTransfer", "xpPerIndependentCorrect"],
+      "properties": {
+        "maxRescueCycles": {"const": 2},
+        "reviewDays": {"const": [3, 7, 14]},
+        "requireTransfer": {"const": true},
+        "xpPerIndependentCorrect": {"type": "integer", "minimum": 0, "maximum": 100}
+      }
+    },
+    "questions": {"type": "array", "minItems": 1, "maxItems": 40, "items": {"$ref": "#/definitions/question"}}
+  },
+  "definitions": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500,
+      "pattern": "^[^<>\\u0000-\\u001F]+$",
+      "allOf": [{"pattern": "\\S"}]
+    },
+    "prompt": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "text"],
+          "properties": {"kind": {"const": "text"}, "text": {"$ref": "#/definitions/text"}}
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "text", "options"],
+          "properties": {
+            "kind": {"const": "choice"},
+            "text": {"$ref": "#/definitions/text"},
+            "options": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 6,
+              "items": {"$ref": "#/definitions/text"},
+              "uniqueItems": true
+            }
+          }
+        }
+      ]
+    },
+    "acceptedAnswers": {
+      "oneOf": [
+        {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {"$ref": "#/definitions/text"},
+          "uniqueItems": true
+        },
+        {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["simplified", "traditional", "reviewed"],
+            "properties": {
+              "simplified": {"$ref": "#/definitions/text"},
+              "traditional": {"$ref": "#/definitions/text"},
+              "reviewed": {"const": true}
+            }
+          },
+          "uniqueItems": true
+        }
+      ]
+    },
+    "question": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["questionId", "tag", "acceptedAnswers", "tutorNote", "rescueCards", "retryVariants"],
+      "properties": {
+        "questionId": {"$ref": "#/definitions/id"},
+        "tag": {"enum": ["diagnostic", "practice", "transfer", "retention"]},
+        "acceptedAnswers": {"$ref": "#/definitions/acceptedAnswers"},
+        "tutorNote": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["rationale", "source"],
+          "properties": {"rationale": {"$ref": "#/definitions/text"}, "source": {"$ref": "#/definitions/text"}}
+        },
+        "rescueCards": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 12,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["misconceptionId", "match", "hint"],
+            "properties": {
+              "misconceptionId": {"$ref": "#/definitions/id"},
+              "match": {
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 20,
+                "items": {"$ref": "#/definitions/text"},
+                "uniqueItems": true
+              },
+              "hint": {"$ref": "#/definitions/text"}
+            }
+          }
+        },
+        "retryVariants": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["variantId", "prompt", "acceptedAnswers", "misconceptions"],
+            "properties": {
+              "variantId": {"$ref": "#/definitions/id"},
+              "prompt": {"$ref": "#/definitions/prompt"},
+              "acceptedAnswers": {"$ref": "#/definitions/acceptedAnswers"},
+              "misconceptions": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 12,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["misconceptionId", "match"],
+                  "properties": {
+                    "misconceptionId": {"$ref": "#/definitions/id"},
+                    "match": {"type": "array", "minItems": 0, "maxItems": 20, "items": {"$ref": "#/definitions/text"}}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "if": {"properties": {"language": {"const": "zh"}}},
+  "then": {
+    "properties": {
+      "questions": {
+        "items": {
+          "properties": {
+            "acceptedAnswers": {"type": "array", "items": {"type": "object"}},
+            "retryVariants": {"items": {"properties": {"acceptedAnswers": {"type": "array", "items": {"type": "object"}}}}}
+          }
+        }
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "questions": {
+        "items": {
+          "properties": {
+            "acceptedAnswers": {"type": "array", "items": {"type": "string"}},
+            "retryVariants": {"items": {"properties": {"acceptedAnswers": {"type": "array", "items": {"type": "string"}}}}}
+          }
+        }
+      }
+    }
+  }
+}

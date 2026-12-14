@@ -1,0 +1,4 @@
+node_modules/
+.wrangler/
+PHASE1_SPEC_PROMPT.md
+PHASE1_SPEC_SUMMARY.md

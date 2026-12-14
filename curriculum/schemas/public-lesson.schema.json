@@ -1,0 +1,195 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Public pilot lesson",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "lessonId",
+    "version",
+    "curriculum",
+    "edition",
+    "yearLevel",
+    "subject",
+    "language",
+    "spCode",
+    "textbookRef",
+    "title",
+    "ui",
+    "widgets",
+    "questions"
+  ],
+  "properties": {
+    "lessonId": {"$ref": "#/definitions/id"},
+    "version": {"type": "integer", "minimum": 1, "maximum": 2147483647},
+    "curriculum": {"enum": ["KSSR Semakan", "KP2027"]},
+    "edition": {"$ref": "#/definitions/text"},
+    "yearLevel": {"enum": ["Standard 4", "Tingkatan 1"]},
+    "subject": {"enum": ["Mathematics", "Science", "Chinese", "Bahasa Melayu"]},
+    "language": {"enum": ["en", "ms", "zh"]},
+    "spCode": {"$ref": "#/definitions/text"},
+    "textbookRef": {"$ref": "#/definitions/text"},
+    "title": {"$ref": "#/definitions/text"},
+    "ui": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["textSize", "motion"],
+      "properties": {"textSize": {"enum": ["normal", "large"]}, "motion": {"enum": ["system", "reduced"]}}
+    },
+    "widgets": {"type": "array", "minItems": 1, "maxItems": 8, "items": {"$ref": "#/definitions/widget"}},
+    "questions": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 40,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["questionId", "role", "preStep", "prompt"],
+        "properties": {
+          "questionId": {"$ref": "#/definitions/id"},
+          "role": {"enum": ["diagnostic", "practice", "transfer", "retention"]},
+          "preStep": {"$ref": "#/definitions/text"},
+          "prompt": {"$ref": "#/definitions/prompt"}
+        }
+      }
+    }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "curriculum": {"const": "KSSR Semakan"},
+        "yearLevel": {"const": "Standard 4"},
+        "subject": {"enum": ["Mathematics", "Science", "Chinese"]}
+      }
+    },
+    {
+      "properties": {
+        "curriculum": {"const": "KP2027"},
+        "yearLevel": {"const": "Tingkatan 1"},
+        "subject": {"enum": ["Mathematics", "Science", "Bahasa Melayu"]}
+      }
+    }
+  ],
+  "allOf": [
+    {"properties": {"questions": {"contains": {"properties": {"role": {"const": "diagnostic"}}}}}},
+    {"properties": {"questions": {"contains": {"properties": {"role": {"const": "practice"}}}}}},
+    {"properties": {"questions": {"contains": {"properties": {"role": {"const": "transfer"}}}}}},
+    {"properties": {"questions": {"contains": {"properties": {"role": {"const": "retention"}}}}}},
+    {
+      "oneOf": [
+        {"properties": {"language": {"const": "en"}, "subject": {"enum": ["Mathematics", "Science"]}}},
+        {"properties": {"language": {"const": "ms"}, "subject": {"enum": ["Bahasa Melayu"]}}},
+        {"properties": {"language": {"const": "zh"}, "subject": {"enum": ["Chinese"]}}}
+      ]
+    }
+  ],
+  "definitions": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500,
+      "pattern": "^[^<>\\u0000-\\u001F]+$",
+      "allOf": [{"pattern": "\\S"}]
+    },
+    "prompt": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "text"],
+          "properties": {"kind": {"const": "text"}, "text": {"$ref": "#/definitions/text"}}
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "text", "options"],
+          "properties": {
+            "kind": {"const": "choice"},
+            "text": {"$ref": "#/definitions/text"},
+            "options": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 6,
+              "items": {"$ref": "#/definitions/text"},
+              "uniqueItems": true
+            }
+          }
+        }
+      ]
+    },
+    "widget": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id", "params"],
+          "properties": {
+            "id": {"const": "fraction-bars"},
+            "params": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["parts", "shaded"],
+              "properties": {
+                "parts": {"type": "integer", "minimum": 1, "maximum": 24},
+                "shaded": {"type": "integer", "minimum": 0, "maximum": 24}
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id", "params"],
+          "properties": {
+            "id": {"const": "balance-scale"},
+            "params": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["left", "right"],
+              "properties": {
+                "left": {"type": "integer", "minimum": 0, "maximum": 100},
+                "right": {"type": "integer", "minimum": 0, "maximum": 100}
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id", "params"],
+          "properties": {
+            "id": {"const": "science-process"},
+            "params": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["steps"],
+              "properties": {
+                "steps": {"type": "array", "minItems": 2, "maxItems": 12, "items": {"$ref": "#/definitions/text"}}
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id", "params"],
+          "properties": {
+            "id": {"const": "sentence-character-card"},
+            "params": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["language", "segments"],
+              "properties": {
+                "language": {"enum": ["en", "ms", "zh"]},
+                "segments": {"type": "array", "minItems": 1, "maxItems": 24, "items": {"$ref": "#/definitions/text"}}
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
