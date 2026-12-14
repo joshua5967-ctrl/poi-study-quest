@@ -1,0 +1,13 @@
+name = "poi-tuition-local"
+main = "src/index.ts"
+compatibility_date = "2025-12-01"
+workers_dev = false
+[vars]
+APP_ORIGIN = "http://localhost:5173"
+LOCAL_DEMO = "true"
+[[d1_databases]]
+binding = "DB"
+database_name = "poi-pilot"
+database_id = "00000000-0000-0000-0000-000000000000"
+[triggers]
+crons = ["0 * * * *"]

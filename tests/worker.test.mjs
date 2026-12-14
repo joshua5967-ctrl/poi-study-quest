@@ -1,0 +1,241 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {DatabaseSync} from 'node:sqlite'
+import {readFileSync} from 'node:fs'
+import {seed} from '../backend/database/seed.mjs'
+import worker from '../backend/src/index.ts'
+import {daily,item as render} from '../backend/src/lessons.ts'
+import {submit} from '../backend/src/grading.ts'
+import {sync} from '../backend/src/sync.ts'
+import {pilots,validatePair} from '../validation/validate-curriculum.mjs'
+import {parseUnique} from '../backend/src/json.ts'
+import {matches} from '../student-app/src/data.ts'
+
+const pairs=pilots(true)
+const setup=await seed({john:'synthetic',joseph:'synthetic'})
+const origin='https://test.invalid'
+function fixture(t){
+  const sql=new DatabaseSync(':memory:')
+  t.after(()=>sql.close())
+  sql.exec(readFileSync(new URL('../backend/database/schema.sql',import.meta.url),'utf8'))
+  sql.exec(setup)
+  const get=(q,...a)=>sql.prepare(q).get(...a)
+  const DB={
+    prepare(q){
+      const bind=(...args)=>{
+        const st=sql.prepare(q)
+        const run=()=>({results:st.all(...args)})
+        return {bind,execute:run,all:async()=>run(),run:async()=>run(),first:async()=>st.get(...args)??null}
+      }
+      return bind()
+    },
+    async batch(statements){
+      sql.exec('BEGIN')
+      try{const result=statements.map(x=>x.execute());sql.exec('COMMIT');return result}
+      catch(e){sql.exec('ROLLBACK');throw e}
+    }
+  }
+  const env={DB,APP_ORIGIN:origin,ATTEMPT_SECRET:crypto.randomUUID()}
+  let cookie=''
+  async function api(route,body,status=200){
+    const response=await worker.fetch(new Request(origin+'/api/'+route,{
+      method:body?'POST':'GET',headers:{Origin:origin,Cookie:cookie,'Content-Type':'application/json'},
+      body:body?JSON.stringify(body):undefined
+    }),env)
+    if(response.headers.has('set-cookie')) cookie=response.headers.get('set-cookie').split(';')[0]
+    const value=await response.json()
+    assert.equal(response.status,status,value.error?.code)
+    assert.equal(response.headers.get('cache-control'),'no-store')
+    assert.doesNotMatch(JSON.stringify(value),/acceptedAnswers|tutorNote|misconception|password_hash|rescueCards|retryVariants|private_json|xpPerIndependentCorrect|variantId/)
+    return value
+  }
+  const login=(loginName='john')=>api('auth/login',{loginName,password:'synthetic'})
+  const student=()=>get("SELECT * FROM students WHERE login_name='john'")
+  const work=async time=>(await daily(DB,student(),time)).item
+  const grade=(item,answer,time)=>submit(env,student(),body(item,answer),time)
+  return {sql,get,env,api,login,work,grade}
+}
+const body=(item,answer)=>({attemptId:crypto.randomUUID(),instanceId:item.instanceId,answer})
+function answer(item,traditional=false){
+  const key=pairs.find(x=>x.l.lessonId===item.lesson.lessonId).p.questions.find(x=>x.questionId===item.questionId)
+  const entry=(item.cycle?key.retryVariants[item.cycle-1]:key).acceptedAnswers[0]
+  return typeof entry==='string'?entry:traditional?entry.traditional:entry.simplified
+}
+const wrong=item=>item.prompt.options?.find(x=>x!==answer(item))??'unknown'
+
+test('schema, nested leak, duplicate JSON keys and Chinese review flags',()=>{
+  assert.throws(()=>parseUnique('{"x":1,"\\u0078":2}'))
+  const {l,p}=structuredClone(pairs[1])
+  l.widgets[0].params.acceptedAnswers=[]
+  assert.throws(()=>validatePair(l,p))
+  delete l.widgets[0].params.acceptedAnswers
+  p.questions[0].retryVariants[1].acceptedAnswers[0].reviewed=false
+  assert.throws(()=>validatePair(l,p))
+})
+test('queue accepts only a matching complete acknowledgement',()=>{
+  const a={attemptId:'a',instanceId:'i',answer:'input'}
+  const r={attemptId:'a',instanceId:'i',acknowledged:true,correct:false,xpDelta:0,next:{kind:'daily'}}
+  assert.equal(matches(r,a),true)
+  for(const mismatch of [{attemptId:'b'},{instanceId:'j'},{acknowledged:false},{next:null},{xpDelta:undefined}]){
+    assert.equal(matches({...r,...mismatch},a),false)
+  }
+})
+test('internal sync requires service scope, no browser origin or cookie',async t=>{
+  const {env}=fixture(t)
+  env.SYNC_TOKEN=crypto.randomUUID()
+  const call=(headers={})=>worker.fetch(new Request(origin+'/api/sync/sheets',{
+    method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+env.SYNC_TOKEN,...headers},body:'{"limit":10}'
+  }),env)
+  assert.equal((await call()).status,403)
+  env.SYNC_SCOPE='sheets:sync'
+  assert.equal((await call({Origin:origin})).status,403)
+  assert.equal((await call({Cookie:'student=1'})).status,403)
+  assert.equal((await call({Authorization:'Bearer incorrect'})).status,401)
+  assert.deepEqual(await (await call()).json(),{claimed:0,sent:0,deferred:0})
+})
+test('all 72 rendered prompts use only the selected fields and options',()=>{
+  let count=0
+  for(const {l,p} of pairs) for(const base of l.questions) {
+    const q=p.questions.find(x=>x.questionId===base.questionId)
+    for(const [cycle,prompt] of [base.prompt,...q.retryVariants.map(x=>x.prompt)].entries()){
+      const row={public_json:JSON.stringify(l),private_json:JSON.stringify(p),instance_id:crypto.randomUUID(),
+        cycle,question_id:q.questionId,expires_at:100}
+      const result=render(row,null)
+      const {questions,...lesson}=l
+      assert.deepEqual(result.lesson,lesson)
+      assert.deepEqual(Object.keys(result).sort(),['cycle','expiresAt','hint','instanceId','lesson','preStep','prompt','questionId','role'])
+      assert.deepEqual(result,render(row,null))
+      if(prompt.options){result.prompt.options.sort();prompt.options=[...prompt.options].sort()}
+      assert.deepEqual(result.prompt,prompt)
+      count++
+    }
+  }
+  assert.equal(count,72)
+})
+test('expiry, stale account tab, and replay after a lost receipt',async t=>{
+  const {api,login,sql,env}=fixture(t)
+  const {studentId}=await login()
+  const {item}=await api('session/daily',{})
+  const request=body(item,answer(item))
+  const first=await api('attempt/submit',request)
+  sql.exec("UPDATE question_instances SET issued_at=1,expires_at=2")
+  assert.deepEqual(await api('attempt/submit',request),first)
+  const next=(await api('session/daily',{})).item
+  sql.exec("UPDATE question_instances SET issued_at=1,expires_at=2")
+  await api('attempt/submit',body(next,answer(next)),410)
+  const other=await worker.fetch(new Request(origin+'/api/auth/login',{method:'POST',
+    headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify({loginName:'joseph',password:'synthetic'})}),env)
+  const result=await worker.fetch(new Request(origin+'/api/dashboard/summary',{headers:{
+    Cookie:other.headers.get('set-cookie').split(';')[0],'X-Poi-Student':studentId}}),env)
+  assert.equal(result.status,401)
+})
+test('public API, concurrent issuance, replay, XP, isolation and forged fields',async t=>{
+  const {api,login,get}=fixture(t)
+  await api('session/daily',{},401)
+  await login()
+  const [a,b]=await Promise.all([api('session/daily',{}),api('session/daily',{})])
+  assert.deepEqual(a,b)
+  assert.equal(a.item.lesson.questions,undefined)
+  const payload=body(a.item,answer(a.item))
+  const send=(data,status)=>api('attempt/submit',data,status)
+  await send({...payload,xp:50},400)
+  await send({...payload,answer:'not an option'},422)
+  const [one,two]=await Promise.all([send(payload),send(payload)])
+  assert.deepEqual(one,two)
+  assert.ok(one.correct && one.xpDelta>0)
+  assert.equal(get('SELECT count(*) n FROM xp_ledger').n,1)
+  assert.equal(get('SELECT count(*) n FROM sheets_sync_outbox').n,2)
+  assert.equal((await api('dashboard/summary')).xpTotal,one.xpDelta)
+  await send({...payload,answer:'changed'},409)
+  await send(body(a.item,'x'),409)
+  await login('joseph')
+  await send(payload,409)
+  await send(body(a.item,'x'),404)
+  assert.equal((await api('dashboard/summary')).xpTotal,0)
+})
+for(const traditional of [false,true]) test('Chinese text input, traditional='+traditional,async t=>{
+  const {api,login,sql}=fixture(t)
+  sql.exec("UPDATE lesson_versions SET retired_at=1 WHERE lesson_id!='j_zh_01'")
+  await login()
+  for(let i=0;i<2;i++){
+    const {item}=await api('session/daily',{})
+    const result=await api('attempt/submit',body(item,'  '+answer(item,i===1 && traditional)+' '))
+    assert.equal(result.correct,true)
+  }
+})
+test('two linked retry prompts, then foundation, no XP',async t=>{
+  const {api,login}=fixture(t)
+  await login()
+  let previous
+  for(let cycle=0;cycle<=2;cycle++){
+    const {item}=await api('session/daily',{})
+    assert.equal(item.cycle,cycle)
+    if(previous) assert.deepEqual(item,previous)
+    const result=await api('attempt/submit',body(item,wrong(item)))
+    assert.equal(result.xpDelta,0)
+    assert.equal(result.next.kind,cycle===2?'foundation':'retry')
+    previous=result.next.item
+    if(previous) assert.notEqual(previous.prompt.text,item.prompt.text)
+  }
+  assert.equal((await api('session/daily',{})).item.cycle,0)
+})
+test('declared prerequisite is assigned ahead of ordinary work',async t=>{
+  const {sql,work,grade}=fixture(t)
+  sql.exec("UPDATE lesson_versions SET private_json=json_set(private_json,'$.prerequisite',json_object('lessonId','j_zh_01','version',1)) WHERE lesson_id='j_math_01'")
+  const time=Math.floor(Date.now()/1000)
+  for(let i=0;i<3;i++){const q=await work(time);await grade(q,wrong(q),time)}
+  assert.equal((await work(time)).lesson.lessonId,'j_zh_01')
+})
+for(const miss of [false,true]) test('anchored 3/7/14 reviews, failed review='+miss,async t=>{
+  const {sql,work,grade,get}=fixture(t)
+  sql.exec("UPDATE lesson_versions SET retired_at=1 WHERE lesson_id!='j_math_01'")
+  const start=Math.floor(Date.now()/1000)
+  for(let i=0;i<3;i++){
+    const item=await work(start)
+    await grade(item,answer(item),start)
+  }
+  assert.equal(await work(start+3*86400-1),null)
+  for(const d of [3,7,14]){
+    const time=start+d*86400,item=await work(time)
+    assert.equal(item.role,'retention')
+    if(miss && d===7){
+      assert.equal((await grade(item,wrong(item),time)).mastery,'needs_review')
+      const retry=await work(time)
+      const guided=await grade(retry,answer(retry),time)
+      assert.equal(guided.xpDelta,0)
+      assert.equal(guided.mastery,'needs_review')
+      assert.equal(get('SELECT COUNT(*) n FROM review_schedule WHERE completed_at IS NULL').n,0)
+      const next=await work(time)
+      assert.equal(next.role,'transfer')
+      assert.equal((await grade(next,answer(next),time)).xpDelta,0)
+      assert.equal(get('SELECT MIN(due_at) due FROM review_schedule').due,time+3*86400)
+      return
+    }
+    const result=await grade(item,answer(item),time)
+    assert.equal(result.mastery,d===14?'mastered':'retained')
+    assert.ok(result.xpDelta>0)
+  }
+  assert.equal(await work(start+15*86400),null)
+})
+test('rollback on failed outbox insert, then fixed-range Sheets retry via mock only',async t=>{
+  const {sql,env,get,work,grade}=fixture(t)
+  const time=Math.floor(Date.now()/1000),q=await work(time)
+  sql.exec("CREATE TRIGGER block BEFORE INSERT ON sheets_sync_outbox BEGIN SELECT RAISE(ABORT,'test'); END;")
+  await assert.rejects(grade(q,answer(q),time),/test/)
+  assert.equal(get('SELECT count(*) n FROM attempts').n,0)
+  sql.exec('DROP TRIGGER block')
+  await grade(q,answer(q),time)
+  Object.assign(env,{PARENT_SHEET:'one',ARCHIVE_SHEET:'two',SHEETS_ACCESS_TOKEN:'fake'})
+  const ranges=[]
+  t.mock.method(globalThis,'fetch',async(url,options)=>{
+    const {data,valueInputOption}=JSON.parse(options.body)
+    assert.equal(valueInputOption,'RAW')
+    ranges.push(data[0].range)
+    if(ranges.length<=2) throw Error('uncertain')
+    return Response.json({spreadsheetId:url.split('/').at(-2),responses:data.map(x=>({updatedRange:x.range,updatedRows:1,updatedCells:x.values[0].length}))})
+  })
+  assert.equal((await sync(env,100)).deferred,2)
+  sql.exec('UPDATE sheets_sync_outbox SET available_at=0')
+  assert.equal((await sync(env,100)).sent,2)
+  assert.deepEqual(ranges,['Data!A2:F2','Data!A3:I3','Data!A2:F2','Data!A3:I3'])
+})

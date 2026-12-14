@@ -1,0 +1,85 @@
+{
+  "lessonId": "j_zh_01",
+  "version": 1,
+  "curriculum": "KSSR Semakan",
+  "edition": "KSSR Semakan 2017 BCSK",
+  "yearLevel": "Standard 4",
+  "subject": "Chinese",
+  "language": "zh",
+  "spCode": "SP 2.1.1 / 3.1.1",
+  "textbookRef": "Bahasa Cina Tahun 4 SK Unit 1: 我们的学校 (Our School)",
+  "title": "学校与日常词汇认读 (School and Everyday Vocabulary)",
+  "ui": {
+    "textSize": "large",
+    "motion": "system"
+  },
+  "widgets": [
+    {
+      "id": "sentence-character-card",
+      "params": {
+        "language": "zh",
+        "segments": [
+          "学",
+          "校",
+          "老",
+          "师",
+          "朋",
+          "友",
+          "图",
+          "书",
+          "馆"
+        ]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "q1_diag",
+      "role": "diagnostic",
+      "preStep": "先看字卡的笔画，再想一想：哪些字能组成表示地点的词语？",
+      "prompt": {
+        "kind": "choice",
+        "text": "哪一个词语的意思是 school？",
+        "options": [
+          "学校",
+          "老师",
+          "朋友",
+          "书包"
+        ]
+      }
+    },
+    {
+      "questionId": "q2_prac",
+      "role": "practice",
+      "preStep": "先想一想借书和看书的地方，再回忆每个字的写法。",
+      "prompt": {
+        "kind": "text",
+        "text": "请写出“library”的中文词语（简体或繁体都可以）："
+      }
+    },
+    {
+      "questionId": "q3_trans",
+      "role": "transfer",
+      "preStep": "把认识的词语放进完整句子里，选出最通顺的词语。",
+      "prompt": {
+        "kind": "choice",
+        "text": "下课时，我和好____一起去食堂吃东西。",
+        "options": [
+          "朋友",
+          "图书馆",
+          "课室",
+          "黑板"
+        ]
+      }
+    },
+    {
+      "questionId": "q4_ret",
+      "role": "retention",
+      "preStep": "回想在课室里教我们读书写字的人叫什么。",
+      "prompt": {
+        "kind": "text",
+        "text": "请写出“teacher”的中文词语（简体或繁体都可以）："
+      }
+    }
+  ]
+}

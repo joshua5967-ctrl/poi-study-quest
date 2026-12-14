@@ -1,0 +1,385 @@
+{
+  "lessonId": "j_math_01",
+  "version": 1,
+  "language": "en",
+  "skillId": "kssr_s4_math_equiv_fractions",
+  "prerequisite": {
+    "foundationCard": "A fraction shows equal parts of one whole: the bottom number counts total equal parts, and the top number counts shaded parts."
+  },
+  "mastery": {
+    "maxRescueCycles": 2,
+    "reviewDays": [
+      3,
+      7,
+      14
+    ],
+    "requireTransfer": true,
+    "xpPerIndependentCorrect": 25
+  },
+  "questions": [
+    {
+      "questionId": "q1_diag",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "1/2"
+      ],
+      "tutorNote": {
+        "rationale": "Checks whether John recognizes visual and numerical equivalence when dividing numerator and denominator by 2.",
+        "source": "KSSR Semakan Year 4 Mathematics DLP SP 2.1.1"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "inverted_fraction",
+          "match": [
+            "4/2"
+          ],
+          "hint": "Keep the part count on top. Divide both counts by the same factor."
+        },
+        {
+          "misconceptionId": "denominator_only_change",
+          "match": [
+            "1/4",
+            "2/6"
+          ],
+          "hint": "Draw the same bar again with fewer equal pieces. Keep the shaded length unchanged."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Keep the part count on top. Divide both counts by the same factor."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which fraction is equal to 3/6?",
+            "options": [
+              "1/2",
+              "1/3",
+              "3/12",
+              "6/3"
+            ]
+          },
+          "acceptedAnswers": [
+            "1/2"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "inverted_fraction",
+              "match": [
+                "6/3"
+              ]
+            },
+            {
+              "misconceptionId": "denominator_only_change",
+              "match": [
+                "1/3",
+                "3/12"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which fraction is equal to 4/8?",
+            "options": [
+              "1/2",
+              "1/4",
+              "2/8",
+              "8/4"
+            ]
+          },
+          "acceptedAnswers": [
+            "1/2"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "inverted_fraction",
+              "match": [
+                "8/4"
+              ]
+            },
+            {
+              "misconceptionId": "denominator_only_change",
+              "match": [
+                "1/4",
+                "2/8"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q2_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "3"
+      ],
+      "tutorNote": {
+        "rationale": "Tests multiplicative scaling of numerator and denominator instead of additive thinking.",
+        "source": "KSSR Semakan Year 4 Mathematics DLP SP 2.1.1"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "additive_scaling",
+          "match": [
+            "7",
+            "6"
+          ],
+          "hint": "Find the factor linking the two bottom numbers. Use multiplication."
+        },
+        {
+          "misconceptionId": "copied_numerator",
+          "match": [
+            "1",
+            "9"
+          ],
+          "hint": "Scale the top number by the same factor as the bottom number."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Find the factor linking the two bottom numbers. Use multiplication."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q2_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Complete the equivalent fraction: 1/4 = ?/12. Type only the missing top number."
+          },
+          "acceptedAnswers": [
+            "3"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "additive_scaling",
+              "match": [
+                "9",
+                "8"
+              ]
+            },
+            {
+              "misconceptionId": "copied_numerator",
+              "match": [
+                "1",
+                "12"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q2_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Complete the equivalent fraction: 2/5 = ?/10. Type only the missing top number."
+          },
+          "acceptedAnswers": [
+            "4"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "additive_scaling",
+              "match": [
+                "7",
+                "5"
+              ]
+            },
+            {
+              "misconceptionId": "copied_numerator",
+              "match": [
+                "2",
+                "10"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q3_trans",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "Ravi"
+      ],
+      "tutorNote": {
+        "rationale": "Applies equivalent fractions to compare real-world quantities with different denominators.",
+        "source": "KSSR Semakan Year 4 Mathematics DLP SP 2.1.1"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "smaller_denominator_misread",
+          "match": [
+            "Amina",
+            "Both ate the same"
+          ],
+          "hint": "Rename both fractions using the same bottom number before comparing."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Rename both fractions using the same bottom number before comparing."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Daniel drank 1/2 bottle of water and Mei drank 3/4 of an identical bottle. Who drank more?",
+            "options": [
+              "Mei",
+              "Daniel",
+              "Both drank the same",
+              "Cannot be compared"
+            ]
+          },
+          "acceptedAnswers": [
+            "Mei"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "smaller_denominator_misread",
+              "match": [
+                "Daniel",
+                "Both drank the same"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Farah painted 3/4 of a wall and Ken painted 5/8 of an identical wall. Who painted more?",
+            "options": [
+              "Farah",
+              "Ken",
+              "Both painted the same",
+              "Cannot be compared"
+            ]
+          },
+          "acceptedAnswers": [
+            "Farah"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "smaller_denominator_misread",
+              "match": [
+                "Ken",
+                "Both painted the same"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q4_ret",
+      "tag": "retention",
+      "acceptedAnswers": [
+        "3/4"
+      ],
+      "tutorNote": {
+        "rationale": "Delayed retention check for simplifying a fraction using common factors.",
+        "source": "KSSR Semakan Year 4 Mathematics DLP SP 2.1.1"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "incomplete_or_wrong_simplify",
+          "match": [
+            "6/8",
+            "2/4",
+            "1/2"
+          ],
+          "hint": "Find a factor shared by the top and bottom numbers. Divide both."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Find a factor shared by the top and bottom numbers. Divide both."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q4_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Write 4/6 in its simplest form (example format: 1/2)."
+          },
+          "acceptedAnswers": [
+            "2/3"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "incomplete_or_wrong_simplify",
+              "match": [
+                "4/6",
+                "1/3",
+                "1/2"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q4_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Write 6/10 in its simplest form (example format: 1/2)."
+          },
+          "acceptedAnswers": [
+            "3/5"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "incomplete_or_wrong_simplify",
+              "match": [
+                "6/10",
+                "2/5",
+                "1/2"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

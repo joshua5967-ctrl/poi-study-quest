@@ -1,0 +1,421 @@
+{
+  "lessonId": "j_zh_01",
+  "version": 1,
+  "language": "zh",
+  "skillId": "kssr_s4_bcsk_school_vocab",
+  "prerequisite": {
+    "foundationCard": "先认识每个汉字的读音和意思，再把两个或三个汉字组成日常词语。"
+  },
+  "mastery": {
+    "maxRescueCycles": 2,
+    "reviewDays": [
+      3,
+      7,
+      14
+    ],
+    "requireTransfer": true,
+    "xpPerIndependentCorrect": 25
+  },
+  "questions": [
+    {
+      "questionId": "q1_diag",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        {
+          "simplified": "学校",
+          "traditional": "學校",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Verifies basic recognition of 学校 (school) with reviewed Simplified and Traditional acceptance for Android tablet input.",
+        "source": "KSSR Semakan Bahasa Cina Tahun 4 SK Unit 1"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "person_vs_place_mixup",
+          "match": [
+            "老师",
+            "朋友"
+          ],
+          "hint": "先分清人物和地点，再读一遍问题。"
+        },
+        {
+          "misconceptionId": "object_vs_place_mixup",
+          "match": [
+            "书包"
+          ],
+          "hint": "想一想，题目问的是物品还是地点？"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "先分清人物和地点，再读一遍问题。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "我们每天早上背着书包去哪里上课？",
+            "options": [
+              "学校",
+              "朋友",
+              "老师",
+              "铅笔"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "学校",
+              "traditional": "學校",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "person_vs_place_mixup",
+              "match": [
+                "朋友",
+                "老师"
+              ]
+            },
+            {
+              "misconceptionId": "object_vs_place_mixup",
+              "match": [
+                "铅笔"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "哪一个词语表示“classroom”？",
+            "options": [
+              "课室",
+              "老师",
+              "朋友",
+              "书包"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "课室",
+              "traditional": "課室",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "person_vs_place_mixup",
+              "match": [
+                "老师",
+                "朋友"
+              ]
+            },
+            {
+              "misconceptionId": "object_vs_place_mixup",
+              "match": [
+                "书包"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q2_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        {
+          "simplified": "图书馆",
+          "traditional": "圖書館",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Tests writing/inputting a 3-character school location noun accepting both 图书馆 and 圖書館.",
+        "source": "KSSR Semakan Bahasa Cina Tahun 4 SK Unit 1"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "missing_guan_character",
+          "match": [
+            "图书",
+            "圖書",
+            "书馆",
+            "書館"
+          ],
+          "hint": "数一数词语里有几个字，再检查有没有漏字。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "数一数词语里有几个字，再检查有没有漏字。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q2_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "看书和借书的地方叫什么？请写出三个字的中文词语："
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "图书馆",
+              "traditional": "圖書館",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "missing_guan_character",
+              "match": [
+                "图书",
+                "圖書",
+                "书馆",
+                "書館"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q2_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "请写出“schoolbag”的中文词语（简体或繁体都可以）："
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "书包",
+              "traditional": "書包",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "missing_guan_character",
+              "match": [
+                "书",
+                "書",
+                "包"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q3_trans",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        {
+          "simplified": "朋友",
+          "traditional": "朋友",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Transfers vocabulary recognition into a contextual sentence completion task.",
+        "source": "KSSR Semakan Bahasa Cina Tahun 4 SK Unit 1"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "context_role_mismatch",
+          "match": [
+            "图书馆",
+            "课室",
+            "黑板"
+          ],
+          "hint": "读一读空格前后的词，判断要填人物、物品还是地点。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "读一读空格前后的词，判断要填人物、物品还是地点。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "放学后，我先和____说再见，再回家。",
+            "options": [
+              "老师",
+              "书包",
+              "黑板",
+              "图书馆"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "老师",
+              "traditional": "老師",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "context_role_mismatch",
+              "match": [
+                "书包",
+                "黑板",
+                "图书馆"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "午休时，小华在安静的____里看故事书。",
+            "options": [
+              "图书馆",
+              "朋友",
+              "老师",
+              "书包"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "图书馆",
+              "traditional": "圖書館",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "context_role_mismatch",
+              "match": [
+                "朋友",
+                "老师",
+                "书包"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q4_ret",
+      "tag": "retention",
+      "acceptedAnswers": [
+        {
+          "simplified": "老师",
+          "traditional": "老師",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Delayed retention check for writing 老师 / 老師 accurately.",
+        "source": "KSSR Semakan Bahasa Cina Tahun 4 SK Unit 1"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "homophone_or_incomplete",
+          "match": [
+            "老",
+            "师",
+            "師",
+            "同学",
+            "同學"
+          ],
+          "hint": "先想一想词语的读音，再检查每个字的部件。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "先想一想词语的读音，再检查每个字的部件。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q4_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "请写出“friend”的中文词语："
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "朋友",
+              "traditional": "朋友",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "homophone_or_incomplete",
+              "match": [
+                "朋",
+                "友",
+                "老师"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q4_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "请写出“school”的中文词语（简体或繁体都可以）："
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "学校",
+              "traditional": "學校",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "homophone_or_incomplete",
+              "match": [
+                "学",
+                "學",
+                "校"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

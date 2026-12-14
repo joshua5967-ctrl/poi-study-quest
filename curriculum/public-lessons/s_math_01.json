@@ -1,0 +1,76 @@
+{
+  "lessonId": "s_math_01",
+  "version": 1,
+  "curriculum": "KP2027",
+  "edition": "KP2027 DLP First Edition",
+  "yearLevel": "Tingkatan 1",
+  "subject": "Mathematics",
+  "language": "en",
+  "spCode": "KP2027 M1.1 / Linear Balance",
+  "textbookRef": "Mathematics Form 1 (DLP KP2027): Rational Numbers and Algebraic Balance",
+  "title": "Directed Numbers and Balancing Linear Equations",
+  "ui": {
+    "textSize": "normal",
+    "motion": "system"
+  },
+  "widgets": [
+    {
+      "id": "balance-scale",
+      "params": {
+        "left": 18,
+        "right": 18
+      }
+    },
+    {
+      "id": "fraction-bars",
+      "params": {
+        "parts": 8,
+        "shaded": 5
+      }
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "q1_diag",
+      "role": "diagnostic",
+      "preStep": "Think of a thermometer or lift: starting at -4 and moving up by 9 steps crosses 0 and lands on a positive number.",
+      "prompt": {
+        "kind": "text",
+        "text": "Evaluate: -4 + 9. Type only the final integer."
+      }
+    },
+    {
+      "questionId": "q2_prac",
+      "role": "practice",
+      "preStep": "A balance scale stays level when you perform the exact same inverse operation on both sides of the equation.",
+      "prompt": {
+        "kind": "text",
+        "text": "Solve for x: 2x + 5 = 17. Type only the value of x."
+      }
+    },
+    {
+      "questionId": "q3_trans",
+      "role": "transfer",
+      "preStep": "Translate the word scenario into a balanced equation first, then isolate the unknown.",
+      "prompt": {
+        "kind": "choice",
+        "text": "A diver is at -12 m below sea level, rises 7 m, then descends 4 m. What is the diver's final depth?",
+        "options": [
+          "-9 m",
+          "-1 m",
+          "-15 m",
+          "-23 m"
+        ]
+      }
+    },
+    {
+      "questionId": "q4_ret",
+      "role": "retention",
+      "preStep": "Remember the sign rule for subtracting a negative number: subtracting -b is the same as adding +b.",
+      "prompt": {
+        "kind": "text",
+        "text": "Evaluate: 6 - (-4). Type only the final integer."
+      }
+    }
+  ]
+}

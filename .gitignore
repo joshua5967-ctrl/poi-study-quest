@@ -1,4 +1,7 @@
 node_modules/
 .wrangler/
+dist/
 PHASE1_SPEC_PROMPT.md
 PHASE1_SPEC_SUMMARY.md
+PHASE1B_BUILD_PROMPT.md
+PHASE1B_BUILD_SUMMARY.md

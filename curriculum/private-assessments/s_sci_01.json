@@ -1,0 +1,393 @@
+{
+  "lessonId": "s_sci_01",
+  "version": 1,
+  "language": "en",
+  "skillId": "kp2027_t1_sci_variables_fair_test",
+  "prerequisite": {
+    "foundationCard": "Every fair scientific test has three variable roles: Manipulated (what you change), Responding (what you measure), and Constant (what stays the same)."
+  },
+  "mastery": {
+    "maxRescueCycles": 2,
+    "reviewDays": [
+      3,
+      7,
+      14
+    ],
+    "requireTransfer": true,
+    "xpPerIndependentCorrect": 30
+  },
+  "questions": [
+    {
+      "questionId": "q1_diag",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "Temperature of the water"
+      ],
+      "tutorNote": {
+        "rationale": "Diagnoses whether Joseph distinguishes the manipulated variable from responding and constant variables.",
+        "source": "KP2027 Science Form 1 Synergy Chapter 1"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "swapped_mv_and_rv",
+          "match": [
+            "Time taken for the sugar to dissolve"
+          ],
+          "hint": "Look for the factor deliberately set to different values before measuring."
+        },
+        {
+          "misconceptionId": "picked_constant_variable",
+          "match": [
+            "Mass of sugar added",
+            "Volume of water in each beaker"
+          ],
+          "hint": "Separate what stays constant from what changes between trials."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Look for the factor deliberately set to different values before measuring."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "A student tests how the length of a pendulum string (20 cm, 40 cm, 60 cm) affects the time for 10 swings. What is the manipulated variable?",
+            "options": [
+              "Length of the pendulum string",
+              "Time for 10 swings",
+              "Mass of the pendulum bob",
+              "Angle of release"
+            ]
+          },
+          "acceptedAnswers": [
+            "Length of the pendulum string"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "swapped_mv_and_rv",
+              "match": [
+                "Time for 10 swings"
+              ]
+            },
+            {
+              "misconceptionId": "picked_constant_variable",
+              "match": [
+                "Mass of the pendulum bob",
+                "Angle of release"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "A student tests how surface type (sandpaper, wood, glass) affects the distance a toy car rolls. What is the manipulated variable?",
+            "options": [
+              "Type of surface",
+              "Distance the toy car rolls",
+              "Mass of the toy car",
+              "Height of the ramp"
+            ]
+          },
+          "acceptedAnswers": [
+            "Type of surface"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "swapped_mv_and_rv",
+              "match": [
+                "Distance the toy car rolls"
+              ]
+            },
+            {
+              "misconceptionId": "picked_constant_variable",
+              "match": [
+                "Mass of the toy car",
+                "Height of the ramp"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q2_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Time taken for the sugar to dissolve"
+      ],
+      "tutorNote": {
+        "rationale": "Checks identification of the responding variable in an experiment.",
+        "source": "KP2027 Science Form 1 Synergy Chapter 1"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "confused_rv_with_mv_or_cv",
+          "match": [
+            "Temperature of the water",
+            "Type of sugar used",
+            "Size of the beaker"
+          ],
+          "hint": "What reading do you record after each change?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "What reading do you record after each change?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "A student adds 1, 2, or 3 batteries to a circuit and measures the brightness of a bulb. What is the responding variable?",
+            "options": [
+              "Brightness of the bulb",
+              "Number of batteries",
+              "Type of connecting wire",
+              "Brand of the bulb"
+            ]
+          },
+          "acceptedAnswers": [
+            "Brightness of the bulb"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "confused_rv_with_mv_or_cv",
+              "match": [
+                "Number of batteries",
+                "Type of connecting wire",
+                "Brand of the bulb"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "A student hangs 50 g, 100 g, and 150 g weights on a spring and measures its stretch in cm. What is the responding variable?",
+            "options": [
+              "Stretch of the spring in cm",
+              "Mass of the weights",
+              "Material of the spring",
+              "Original length of the spring"
+            ]
+          },
+          "acceptedAnswers": [
+            "Stretch of the spring in cm"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "confused_rv_with_mv_or_cv",
+              "match": [
+                "Mass of the weights",
+                "Material of the spring",
+                "Original length of the spring"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q3_trans",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "Two variables (light colour and water amount) were changed at the same time."
+      ],
+      "tutorNote": {
+        "rationale": "Transfers understanding of constant variables to diagnose an experimental design flaw.",
+        "source": "KP2027 Science Form 1 Synergy Chapter 1"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "missed_confounding_variable",
+          "match": [
+            "Plants cannot grow under coloured light.",
+            "The student did not measure the mass of the pot.",
+            "Red light is always hotter than blue light."
+          ],
+          "hint": "List every difference between the two trials. Can you isolate one cause?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "List every difference between the two trials. Can you isolate one cause?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "To compare which paper towel absorbs more water, Mia dips Brand A for 10 seconds and Brand B for 30 seconds. Why is this unfair?",
+            "options": [
+              "Dipping time was not kept constant between the two brands.",
+              "Water cannot be absorbed in 10 seconds.",
+              "Paper towels must be weighed dry only.",
+              "Both brands should be tested in oil."
+            ]
+          },
+          "acceptedAnswers": [
+            "Dipping time was not kept constant between the two brands."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "missed_confounding_variable",
+              "match": [
+                "Water cannot be absorbed in 10 seconds.",
+                "Paper towels must be weighed dry only.",
+                "Both brands should be tested in oil."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "To test if salt melts ice faster, Ali puts salt on a small ice cube and no salt on a huge block of ice. Why is this unfair?",
+            "options": [
+              "The size of the ice was not kept constant.",
+              "Salt never affects ice.",
+              "Huge ice blocks cannot melt.",
+              "He should have used sugar instead."
+            ]
+          },
+          "acceptedAnswers": [
+            "The size of the ice was not kept constant."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "missed_confounding_variable",
+              "match": [
+                "Salt never affects ice.",
+                "Huge ice blocks cannot melt.",
+                "He should have used sugar instead."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q4_ret",
+      "tag": "retention",
+      "acceptedAnswers": [
+        "kilogram",
+        "Kilogram",
+        "kg",
+        "KG"
+      ],
+      "tutorNote": {
+        "rationale": "Delayed retention check for SI base unit of mass (kilogram, not gram).",
+        "source": "KP2027 Science Form 1 Synergy Chapter 1 Physical Quantities"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "gram_instead_of_kilogram",
+          "match": [
+            "gram",
+            "g",
+            "newton",
+            "N"
+          ],
+          "hint": "Think about the quantity being measured and recall its base unit."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Think about the quantity being measured and recall its base unit."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q4_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "What is the SI unit for length? Type the full name or symbol."
+          },
+          "acceptedAnswers": [
+            "metre",
+            "meter",
+            "Metre",
+            "Meter",
+            "m"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "gram_instead_of_kilogram",
+              "match": [
+                "cm",
+                "centimetre",
+                "km",
+                "kilometre"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q4_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "What is the SI unit for time? Type the full name or symbol."
+          },
+          "acceptedAnswers": [
+            "second",
+            "Second",
+            "s"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "gram_instead_of_kilogram",
+              "match": [
+                "minute",
+                "min",
+                "hour",
+                "h"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

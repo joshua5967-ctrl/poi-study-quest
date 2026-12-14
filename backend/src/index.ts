@@ -1,0 +1,71 @@
+import {authenticate,login} from './auth.ts'
+import {digest,equal,fail,json,shape} from './core.ts'
+import type {Env,Row} from './core.ts'
+import {parseUnique} from './json.ts'
+import {daily,summary} from './lessons.ts'
+import {submit} from './grading.ts'
+import {sync} from './sync.ts'
+
+async function read(r:Request):Promise<Row>{
+  if(!/^application\/json(?:\s*;\s*charset=utf-8)?$/i.test(r.headers.get('Content-Type')??'')) fail(415,'UNSUPPORTED_MEDIA_TYPE')
+  const reader=r.body?.getReader()
+  if(!reader) fail(400,'INVALID_REQUEST')
+  const bytes=new Uint8Array(8192)
+  let length=0
+  while(true){
+    const {done,value}=await reader.read()
+    if(done) break
+    if(length+value.length>8192) fail(413,'TOO_LARGE')
+    bytes.set(value,length)
+    length+=value.length
+  }
+  try{
+    const body=parseUnique(new TextDecoder('utf-8',{fatal:true}).decode(bytes.subarray(0,length)))
+    if(body && typeof body==='object' && !Array.isArray(body)) return body
+  }catch {}
+  fail(400,'INVALID_REQUEST')
+}
+const routes=['/api/auth/login','/api/session/daily','/api/attempt/submit','/api/dashboard/summary','/api/sync/sheets']
+async function handle(r:Request,env:Env){
+  const url=new URL(r.url), route=routes.indexOf(url.pathname)
+  const local=env.LOCAL_DEMO==='true' && ['localhost','127.0.0.1'].includes(url.hostname)
+  if(!local && (url.protocol!=='https:' || url.origin!==env.APP_ORIGIN)) fail(403,'FORBIDDEN')
+  if(r.url.includes('?')) fail(400,'INVALID_REQUEST')
+  if(route<0) fail(404,'NOT_FOUND')
+  const Allow=route===3?'GET':'POST'
+  if(r.method!==Allow) fail(405,'METHOD_NOT_ALLOWED',{Allow})
+  const origin=r.headers.get('Origin')
+  if(route===4){
+    if(origin!==null || r.headers.has('Cookie')) fail(403,'FORBIDDEN')
+    if(!env.SYNC_TOKEN || !equal(await digest(r.headers.get('Authorization')??''),await digest('Bearer '+env.SYNC_TOKEN))) fail(401,'UNAUTHENTICATED')
+    if(env.SYNC_SCOPE!=='sheets:sync') fail(403,'FORBIDDEN')
+    const b=await read(r)
+    shape(b,'limit')
+    if(!Number.isInteger(b.limit)||b.limit<1||b.limit>100) fail(400,'INVALID_REQUEST')
+    return json(await sync(env,b.limit))
+  }
+  if((Allow==='POST'||origin!==null) && origin!==env.APP_ORIGIN) fail(403,'FORBIDDEN')
+  if(route===0) return login(env.DB,r,await read(r))
+  let s=await authenticate(env.DB,r)
+  // This optional header can only reject a stale tab, never select an account.
+  const expected=r.headers.get('X-Poi-Student')
+  if(expected!==null && expected!==s.student_id) fail(401,'UNAUTHENTICATED')
+  if(route===3) return json(await summary(env.DB,s))
+  const body=await read(r)
+  if(route===1) shape(body,'')
+  for(let n=0;n<2;n++){
+    try {return json(route===1?await daily(env.DB,s):await submit(env,s,body))}
+    catch(e){
+      if(e instanceof Response || !/constraint/i.test(String(e))) throw e
+      s=await authenticate(env.DB,r)
+    }
+  }
+  fail(503,'TEMPORARILY_UNAVAILABLE')
+}
+export default {
+  async fetch(r:Request,env:Env){
+    try{return await handle(r,env)}
+    catch(e){return e instanceof Response?e:json({error:{code:'INTERNAL_ERROR'}},{},500)}
+  },
+  async scheduled(_event:unknown,env:Env){await sync(env,100)}
+}

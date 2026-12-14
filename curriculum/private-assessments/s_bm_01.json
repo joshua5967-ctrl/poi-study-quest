@@ -1,0 +1,387 @@
+{
+  "lessonId": "s_bm_01",
+  "version": 1,
+  "language": "ms",
+  "skillId": "kp2027_t1_bm_kata_sendi_komsas",
+  "prerequisite": {
+    "foundationCard": "Kata sendi nama menghubungkan kata nama dengan bahagian ayat lain: 'di' untuk tempat, 'pada' untuk masa, 'dari' untuk arah/tempat/masa, dan 'daripada' untuk orang/asal."
+  },
+  "mastery": {
+    "maxRescueCycles": 2,
+    "reviewDays": [
+      3,
+      7,
+      14
+    ],
+    "requireTransfer": true,
+    "xpPerIndependentCorrect": 30
+  },
+  "questions": [
+    {
+      "questionId": "q1_diag",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "pada"
+      ],
+      "tutorNote": {
+        "rationale": "Checks whether Joseph avoids the common error of using 'di' before clock time.",
+        "source": "KP2027 Bahasa Melayu Tingkatan 1 Tatabahasa"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "di_for_time_error",
+          "match": [
+            "di"
+          ],
+          "hint": "Tanya diri sama ada frasa itu menjawab soalan bila atau di mana."
+        },
+        {
+          "misconceptionId": "direction_preposition_mixup",
+          "match": [
+            "ke",
+            "daripada"
+          ],
+          "hint": "Bezakan keterangan waktu daripada arah dan punca."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Tanya diri sama ada frasa itu menjawab soalan bila atau di mana."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pilih kata sendi nama yang betul: Perhimpunan pagi diadakan ____ hari Isnin.",
+            "options": [
+              "pada",
+              "di",
+              "ke",
+              "dari"
+            ]
+          },
+          "acceptedAnswers": [
+            "pada"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "di_for_time_error",
+              "match": [
+                "di"
+              ]
+            },
+            {
+              "misconceptionId": "direction_preposition_mixup",
+              "match": [
+                "ke",
+                "dari"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pilih kata sendi nama yang betul: Latihan bola keranjang tamat ____ waktu senja.",
+            "options": [
+              "pada",
+              "di",
+              "ke",
+              "daripada"
+            ]
+          },
+          "acceptedAnswers": [
+            "pada"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "di_for_time_error",
+              "match": [
+                "di"
+              ]
+            },
+            {
+              "misconceptionId": "direction_preposition_mixup",
+              "match": [
+                "ke",
+                "daripada"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q2_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Hadiah buku ini diterima daripada cikgu kelas kami."
+      ],
+      "tutorNote": {
+        "rationale": "Tests strict distinction between 'dari' (ATM: Arah, Tempat, Masa) and 'daripada' (orang/punca/perbandingan/asal).",
+        "source": "KP2027 Bahasa Melayu Tingkatan 1 Tatabahasa"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "daripada_for_atm_error",
+          "match": [
+            "Bas sekolah itu baru tiba daripada Johor Bahru.",
+            "Kami menunggu di dewan daripada pagi tadi.",
+            "Angin kencang bertiup daripada arah barat."
+          ],
+          "hint": "Perhatikan sama ada frasa itu menyatakan arah, tempat atau masa."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Perhatikan sama ada frasa itu menyatakan arah, tempat atau masa."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pilih ayat yang menggunakan kata sendi nama 'dari' dengan tepat:",
+            "options": [
+              "Kereta api itu bertolak dari stesen utama.",
+              "Baju ini lebih mahal dari baju biru itu.",
+              "Surat jemputan ini datang dari pengetua.",
+              "Kek itu dibuat dari tepung gandum."
+            ]
+          },
+          "acceptedAnswers": [
+            "Kereta api itu bertolak dari stesen utama."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "daripada_for_atm_error",
+              "match": [
+                "Baju ini lebih mahal dari baju biru itu.",
+                "Surat jemputan ini datang dari pengetua.",
+                "Kek itu dibuat dari tepung gandum."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pilih kata sendi nama yang betul: Markah ujian Amir lebih tinggi ____ markah minggu lepas.",
+            "options": [
+              "daripada",
+              "dari",
+              "di",
+              "pada"
+            ]
+          },
+          "acceptedAnswers": [
+            "daripada"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "daripada_for_atm_error",
+              "match": [
+                "dari",
+                "di",
+                "pada"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q3_trans",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "Kesyukuran dan menghargai jasa"
+      ],
+      "tutorNote": {
+        "rationale": "Transfers literary comprehension of KOMSAS Kuingin Berterima Kasih into identifying core moral values.",
+        "source": "Antologi KOMSAS Tingkatan 1 Kuingin Berterima Kasih"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "theme_mismatch_komsas",
+          "match": [
+            "Keberanian menentang musuh",
+            "Ketegasan dalam kepimpinan",
+            "Kebijaksanaan berniaga"
+          ],
+          "hint": "Baca semula tajuk sajak dan fikirkan tujuan penyajak."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Baca semula tajuk sajak dan fikirkan tujuan penyajak."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mengapakah penyajak ingin berterima kasih kepada hujan dalam sajak tersebut?",
+            "options": [
+              "Kerana hujan menyuburkan tanaman dan menyejukkan bumi.",
+              "Kerana hujan membatalkan latihan sukan sekolah.",
+              "Kerana hujan menjadikan jalan raya licin.",
+              "Kerana hujan menghasilkan ribut petir."
+            ]
+          },
+          "acceptedAnswers": [
+            "Kerana hujan menyuburkan tanaman dan menyejukkan bumi."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "theme_mismatch_komsas",
+              "match": [
+                "Kerana hujan membatalkan latihan sukan sekolah.",
+                "Kerana hujan menjadikan jalan raya licin.",
+                "Kerana hujan menghasilkan ribut petir."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Apakah pengajaran utama yang boleh kita amalkan daripada sajak 'Kuingin Berterima Kasih'?",
+            "options": [
+              "Kita mestilah sentiasa bersyukur dan menghargai nikmat serta jasa orang lain.",
+              "Kita hendaklah melupakan sejarah lama negara.",
+              "Kita perlu mengelakkan kerja berkumpulan di sekolah.",
+              "Kita harus membeli barang mahal sahaja."
+            ]
+          },
+          "acceptedAnswers": [
+            "Kita mestilah sentiasa bersyukur dan menghargai nikmat serta jasa orang lain."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "theme_mismatch_komsas",
+              "match": [
+                "Kita hendaklah melupakan sejarah lama negara.",
+                "Kita perlu mengelakkan kerja berkumpulan di sekolah.",
+                "Kita harus membeli barang mahal sahaja."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q4_ret",
+      "tag": "retention",
+      "acceptedAnswers": [
+        "daripada",
+        "Daripada"
+      ],
+      "tutorNote": {
+        "rationale": "Delayed retention check for using 'daripada' for material origin.",
+        "source": "KP2027 Bahasa Melayu Tingkatan 1 Tatabahasa"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "dari_for_material_error",
+          "match": [
+            "dari",
+            "Dari",
+            "pada",
+            "di"
+          ],
+          "hint": "Bezakan bahan asal daripada tempat asal."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Bezakan bahan asal daripada tempat asal."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q4_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Lengkapkan ayat dengan satu perkataan yang betul: Beg tangan ini diperbuat ____ kulit asli."
+          },
+          "acceptedAnswers": [
+            "daripada",
+            "Daripada"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "dari_for_material_error",
+              "match": [
+                "dari",
+                "Dari",
+                "pada",
+                "di"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q4_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Lengkapkan ayat dengan satu perkataan yang betul: Jus segar ini diperah ____ buah oren."
+          },
+          "acceptedAnswers": [
+            "daripada",
+            "Daripada"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "dari_for_material_error",
+              "match": [
+                "dari",
+                "Dari",
+                "pada",
+                "di"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

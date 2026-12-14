@@ -1,0 +1,86 @@
+{
+  "lessonId": "s_sci_01",
+  "version": 1,
+  "curriculum": "KP2027",
+  "edition": "KP2027 DLP Synergy",
+  "yearLevel": "Tingkatan 1",
+  "subject": "Science",
+  "language": "en",
+  "spCode": "KP2027 S1.1 / Scientific Investigation",
+  "textbookRef": "Science Form 1 Synergy (DLP KP2027) Chapter 1: Introduction to Scientific Investigation",
+  "title": "Variables, Fair Tests, and Scientific Investigation",
+  "ui": {
+    "textSize": "normal",
+    "motion": "system"
+  },
+  "widgets": [
+    {
+      "id": "science-process",
+      "params": {
+        "steps": [
+          "Identify the problem and form a hypothesis",
+          "Choose ONE manipulated variable to change",
+          "Measure the responding variable carefully",
+          "Keep all constant variables unchanged for a fair test",
+          "Analyse data and draw a conclusion"
+        ]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "q1_diag",
+      "role": "diagnostic",
+      "preStep": "In a fair experiment, the manipulated variable is the ONE factor you deliberately change to test its effect.",
+      "prompt": {
+        "kind": "choice",
+        "text": "A student tests how water temperature (20 C, 40 C, 60 C) affects how fast sugar dissolves. What is the manipulated variable?",
+        "options": [
+          "Temperature of the water",
+          "Time taken for the sugar to dissolve",
+          "Mass of sugar added",
+          "Volume of water in each beaker"
+        ]
+      }
+    },
+    {
+      "questionId": "q2_prac",
+      "role": "practice",
+      "preStep": "The responding variable is the outcome you observe or measure as a result of your change.",
+      "prompt": {
+        "kind": "choice",
+        "text": "In the same sugar-dissolving experiment, which factor is the responding variable?",
+        "options": [
+          "Time taken for the sugar to dissolve",
+          "Temperature of the water",
+          "Type of sugar used",
+          "Size of the beaker"
+        ]
+      }
+    },
+    {
+      "questionId": "q3_trans",
+      "role": "transfer",
+      "preStep": "A fair test changes only ONE variable at a time so you know for sure what caused the result.",
+      "prompt": {
+        "kind": "choice",
+        "text": "A student tests if plant A grows faster under red light than blue light, but also gives plant A double the water. Why is this test unfair?",
+        "options": [
+          "Two variables (light colour and water amount) were changed at the same time.",
+          "Plants cannot grow under coloured light.",
+          "The student did not measure the mass of the pot.",
+          "Red light is always hotter than blue light."
+        ]
+      }
+    },
+    {
+      "questionId": "q4_ret",
+      "role": "retention",
+      "preStep": "Recall the SI base unit for measuring mass in the science laboratory.",
+      "prompt": {
+        "kind": "text",
+        "text": "What is the SI unit for mass? Type the full name or symbol."
+      }
+    }
+  ]
+}

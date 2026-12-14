@@ -1,0 +1,99 @@
+import {day,now,stmt} from './core.ts'
+import type {Row,Student} from './core.ts'
+
+export const active = "published_at<=? AND retired_at IS NULL AND json_extract(public_json,'$.yearLevel')=?"
+export function guard(db:D1Database,s:Student,instance?:string){
+  // A stale revision or missing open row must abort the entire D1 batch.
+  return stmt(db,`UPDATE students SET revision=CASE WHEN revision=? AND active=1
+    AND (? IS NULL OR EXISTS(SELECT 1 FROM question_instances WHERE student_id=? AND instance_id=? AND closed_at IS NULL))
+    THEN revision+1 ELSE -1 END WHERE student_id=?`,s.revision,instance??null,s.student_id,instance??null,s.student_id)
+}
+export function issue(db:D1Database,id:string,l:Row,q:Row,t:number,review:number|null,previous?:Row){
+  const cycle=previous?previous.cycle+1:0
+  const instance_id=crypto.randomUUID()
+  const variant=cycle?q.retryVariants[cycle-1].variantId:null
+  return {
+    insert:stmt(db,'INSERT INTO question_instances VALUES (?,?,?,?,?,?,?,?,?,?,?,?,NULL)',
+      instance_id,id,l.lesson_id,l.version,l.skill_id,q.questionId,variant,cycle,previous?.instance_id??null,review,t,t+86400),
+    row:{...l,instance_id,question_id:q.questionId,cycle,expires_at:t+86400}
+  }
+}
+export function material(row:Row){
+  const lesson=JSON.parse(row.public_json), rules=JSON.parse(row.private_json)
+  const base=lesson.questions.find((q:Row)=>q.questionId===row.question_id)
+  const key=rules.questions.find((q:Row)=>q.questionId===row.question_id)
+  const variant=row.cycle?key.retryVariants[row.cycle-1]:null
+  return {lesson,rules,base,key,variant}
+}
+export function item(row:Row,hint:string|null){
+  const {lesson:l,base,variant}=material(row)
+  const {lessonId,version,curriculum,edition,yearLevel,subject,language,spCode,textbookRef,title,ui,widgets}=l
+  const {kind,text,options}=variant?.prompt??base.prompt
+  // Authored choices frequently put the answer first. Use the opaque instance
+  // as a stable shuffle seed so reconnects keep the same order.
+  const choices:string[]=options?.slice()??[]
+  for(let n=choices.length-1;n>0;n--){
+    const j=parseInt(row.instance_id.replaceAll('-','').slice(2*n,2*n+2),16)%(n+1)
+    ;[choices[n],choices[j]]=[choices[j],choices[n]]
+  }
+  return {instanceId:row.instance_id,expiresAt:row.expires_at,
+    lesson:{lessonId,version,curriculum,edition,yearLevel,subject,language,spCode,textbookRef,title,ui,widgets},
+    questionId:base.questionId,role:base.role,preStep:base.preStep,
+    prompt:kind==='choice'?{kind,text,options:choices}:{kind,text},hint,cycle:row.cycle}
+}
+export async function daily(db:D1Database,s:Student,t=now()){
+  const id=s.student_id
+  const open=await stmt(db,`SELECT i.*,l.public_json,l.private_json,l.retired_at,
+    json_extract(a.acknowledged_json,'$.next.item.hint') hint FROM question_instances i
+    JOIN lesson_versions l USING(lesson_id,version)
+    LEFT JOIN attempts a ON a.instance_id=i.previous_instance_id
+    WHERE i.student_id=? AND i.closed_at IS NULL`,id).first<Row>()
+  if(open && open.expires_at>t && open.retired_at===null) return {day:day(t),item:item(open,open.hint)}
+  const actions=[guard(db,s)]
+  if(open) actions.push(stmt(db,'UPDATE question_instances SET closed_at=? WHERE instance_id=?',t,open.instance_id))
+  const lessons=(await stmt(db,`SELECT l.*,m.state,r.day_offset,r.due_at FROM lesson_versions l
+    LEFT JOIN skill_mastery m ON m.skill_id=l.skill_id AND m.student_id=?
+    LEFT JOIN review_schedule r ON r.skill_id=l.skill_id AND r.student_id=? AND r.completed_at IS NULL
+    WHERE ${active} ORDER BY r.due_at IS NULL,r.due_at,l.lesson_id,l.version DESC`,id,id,t,s.year_level).all<Row>()).results
+  const history=(await stmt(db,`SELECT i.skill_id,i.question_id,i.cycle,i.review_day,a.correct,a.submitted_at,
+    json_extract(a.acknowledged_json,'$.next') follow FROM attempts a JOIN question_instances i USING(instance_id)
+    WHERE a.student_id=? ORDER BY a.rowid DESC`,id).all<Row>()).results
+  const target=history.length?JSON.parse(history[0].follow):null
+  const forced=target?.kind==='prerequisite'?lessons.find(l=>l.lesson_id===target.lessonId && l.version===target.version):null
+  if(forced && !forced.day_offset && forced.state!=='mastered') lessons.unshift(forced)
+  const due=lessons.find(l=>l.due_at!==null && l.due_at<=t)
+  const seen=new Set<string>()
+  for(const l of due?[due]:lessons){
+    if(seen.has(l.skill_id)) continue
+    seen.add(l.skill_id)
+    if(!due && (l.day_offset || l.state==='mastered')) continue
+    const questions:Row[]=JSON.parse(l.public_json).questions
+    const past=history.filter(h=>h.skill_id===l.skill_id)
+    const last=past[0]
+    if(!due && last && !last.correct && last.cycle===2 && day(last.submitted_at)===day(t) && forced!==l) continue
+    const sequence=['diagnostic','practice','transfer'].flatMap(role=>questions.filter(q=>q.role===role))
+    const retention=questions.filter(q=>q.role==='retention')
+    const q=due?retention[[3,7,14].indexOf(l.day_offset)%retention.length]:
+      sequence.find(q=>!past.some(h=>h.question_id===q.questionId && h.correct && !h.review_day &&
+        (q.role!=='transfer'||(!h.cycle && !['guided','needs_review'].includes(l.state)))))??sequence.at(-1)!
+    const next=issue(db,id,l,q,t,l.day_offset)
+    await db.batch([...actions,next.insert])
+    return {day:day(t),item:item(next.row,null)}
+  }
+  if(open) await db.batch(actions)
+  return {day:day(t),item:null}
+}
+export async function summary(db:D1Database,s:Student,t=now()){
+  const id=s.student_id,start=t-(t+28800)%86400
+  const [counts,skills]=await db.batch([
+    stmt(db,`SELECT COALESCE(SUM(delta),0) xpTotal,COUNT(*) FILTER(WHERE submitted_at>=?) attemptsToday,
+      COUNT(*) FILTER(WHERE submitted_at>=? AND correct=1) correctToday,
+      (SELECT COUNT(*) FROM review_schedule WHERE student_id=? AND completed_at IS NULL AND due_at<=?) reviewsDue
+      FROM attempts JOIN xp_ledger USING(attempt_id,student_id) WHERE student_id=?`,start,start,id,t,id),
+    stmt(db,`SELECT l.skill_id skillId,COALESCE(m.state,'new') mastery,MIN(r.due_at) nextDueAt
+      FROM lesson_versions l LEFT JOIN skill_mastery m ON m.skill_id=l.skill_id AND m.student_id=?
+      LEFT JOIN review_schedule r ON r.skill_id=l.skill_id AND r.student_id=? AND r.completed_at IS NULL
+      WHERE ${active} GROUP BY l.skill_id ORDER BY l.skill_id`,id,id,t,s.year_level)
+  ])
+  return {day:day(t),...counts.results[0],skills:skills.results}
+}

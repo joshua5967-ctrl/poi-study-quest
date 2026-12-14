@@ -1,0 +1,379 @@
+{
+  "lessonId": "s_math_01",
+  "version": 1,
+  "language": "en",
+  "skillId": "kp2027_t1_math_integers_balance",
+  "prerequisite": {
+    "foundationCard": "Positive numbers move right or up on the number line, negative numbers move left or down, and both sides of an equation must stay balanced."
+  },
+  "mastery": {
+    "maxRescueCycles": 2,
+    "reviewDays": [
+      3,
+      7,
+      14
+    ],
+    "requireTransfer": true,
+    "xpPerIndependentCorrect": 30
+  },
+  "questions": [
+    {
+      "questionId": "q1_diag",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "5",
+        "+5"
+      ],
+      "tutorNote": {
+        "rationale": "Diagnoses sign confusion when adding a larger positive integer to a negative integer.",
+        "source": "KP2027 Tingkatan 1 Mathematics DLP Unit 1"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "ignored_negative_sign",
+          "match": [
+            "13",
+            "-13"
+          ],
+          "hint": "Mark the negative starting point. Count how many steps you need to reach zero first."
+        },
+        {
+          "misconceptionId": "kept_negative_sign",
+          "match": [
+            "-5"
+          ],
+          "hint": "Since +9 has a larger magnitude than -4, the final answer must be positive, not negative."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Mark the negative starting point. Count how many steps you need to reach zero first."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q1_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Evaluate: -6 + 11. Type only the final integer."
+          },
+          "acceptedAnswers": [
+            "5",
+            "+5"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "ignored_negative_sign",
+              "match": [
+                "17",
+                "-17"
+              ]
+            },
+            {
+              "misconceptionId": "kept_negative_sign",
+              "match": [
+                "-5"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q1_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Evaluate: -8 + 15. Type only the final integer."
+          },
+          "acceptedAnswers": [
+            "7",
+            "+7"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "ignored_negative_sign",
+              "match": [
+                "23",
+                "-23"
+              ]
+            },
+            {
+              "misconceptionId": "kept_negative_sign",
+              "match": [
+                "-7"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q2_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "6"
+      ],
+      "tutorNote": {
+        "rationale": "Checks two-step inverse balancing (subtract 5, then divide by 2).",
+        "source": "KP2027 Tingkatan 1 Mathematics DLP Linear Balance"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "added_instead_of_subtracted",
+          "match": [
+            "11",
+            "22"
+          ],
+          "hint": "Undo the constant term on both sides first."
+        },
+        {
+          "misconceptionId": "forgot_final_division",
+          "match": [
+            "12"
+          ],
+          "hint": "After removing the constant, divide both sides by the coefficient of x."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Undo the constant term on both sides first."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q2_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Solve for x: 3x + 4 = 19. Type only the value of x."
+          },
+          "acceptedAnswers": [
+            "5"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "added_instead_of_subtracted",
+              "match": [
+                "23",
+                "7.67"
+              ]
+            },
+            {
+              "misconceptionId": "forgot_final_division",
+              "match": [
+                "15"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q2_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Solve for x: 2x - 3 = 11. Type only the value of x."
+          },
+          "acceptedAnswers": [
+            "7"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "added_instead_of_subtracted",
+              "match": [
+                "4",
+                "8"
+              ]
+            },
+            {
+              "misconceptionId": "forgot_final_division",
+              "match": [
+                "14"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q3_trans",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "-9 m"
+      ],
+      "tutorNote": {
+        "rationale": "Applies multi-step directed number addition and subtraction to a real-world elevation problem.",
+        "source": "KP2027 Tingkatan 1 Mathematics DLP Unit 1"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_direction_sign",
+          "match": [
+            "-1 m",
+            "-15 m",
+            "-23 m"
+          ],
+          "hint": "Mark the starting value. Move up for each rise and down for each fall."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Mark the starting value. Move up for each rise and down for each fall."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "A freezer starts at -10 C, warms by 6 C, then cools by 3 C. What is the final temperature?",
+            "options": [
+              "-7 C",
+              "-1 C",
+              "-13 C",
+              "-19 C"
+            ]
+          },
+          "acceptedAnswers": [
+            "-7 C"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_direction_sign",
+              "match": [
+                "-1 C",
+                "-13 C",
+                "-19 C"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "A submarine is at -20 m, rises 9 m, then descends 5 m. What is its final depth?",
+            "options": [
+              "-16 m",
+              "-6 m",
+              "-24 m",
+              "-34 m"
+            ]
+          },
+          "acceptedAnswers": [
+            "-16 m"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_direction_sign",
+              "match": [
+                "-6 m",
+                "-24 m",
+                "-34 m"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q4_ret",
+      "tag": "retention",
+      "acceptedAnswers": [
+        "10",
+        "+10"
+      ],
+      "tutorNote": {
+        "rationale": "Delayed retention check for subtracting a negative integer.",
+        "source": "KP2027 Tingkatan 1 Mathematics DLP Unit 1"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "double_negative_dropped",
+          "match": [
+            "2",
+            "-2",
+            "-10"
+          ],
+          "hint": "Rewrite the subtraction using the opposite of the second number."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Rewrite the subtraction using the opposite of the second number."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q4_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Evaluate: 8 - (-3). Type only the final integer."
+          },
+          "acceptedAnswers": [
+            "11",
+            "+11"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "double_negative_dropped",
+              "match": [
+                "5",
+                "-5",
+                "-11"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q4_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Evaluate: 5 - (-7). Type only the final integer."
+          },
+          "acceptedAnswers": [
+            "12",
+            "+12"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "double_negative_dropped",
+              "match": [
+                "-2",
+                "2",
+                "-12"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

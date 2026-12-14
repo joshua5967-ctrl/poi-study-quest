@@ -1,0 +1,407 @@
+{
+  "lessonId": "j_sci_01",
+  "version": 1,
+  "language": "en",
+  "skillId": "kssr_s4_sci_process_skills",
+  "prerequisite": {
+    "foundationCard": "Scientists use five senses to observe facts, inferences to explain why, and predictions to forecast what comes next."
+  },
+  "mastery": {
+    "maxRescueCycles": 2,
+    "reviewDays": [
+      3,
+      7,
+      14
+    ],
+    "requireTransfer": true,
+    "xpPerIndependentCorrect": 25
+  },
+  "questions": [
+    {
+      "questionId": "q1_diag",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "The leaves of the plant are droopy and yellow."
+      ],
+      "tutorNote": {
+        "rationale": "Distinguishes direct sensory observation from inference and prediction.",
+        "source": "KSSR Semakan Year 4 Science DLP SP 1.1.1"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "inference_as_observation",
+          "match": [
+            "The plant was not watered for five days."
+          ],
+          "hint": "Focus on what you can see right now. Leave out possible causes."
+        },
+        {
+          "misconceptionId": "prediction_as_observation",
+          "match": [
+            "The plant will die tomorrow morning.",
+            "The plant needs more fertilizer next week."
+          ],
+          "hint": "Look for what is happening now, without guessing the future."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Focus on what you can see right now. Leave out possible causes."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which statement is an observation about a cup of hot Milo?",
+            "options": [
+              "Steam is rising from the cup.",
+              "Someone just poured boiling water into it.",
+              "It will become cool in twenty minutes.",
+              "It was made by my mother."
+            ]
+          },
+          "acceptedAnswers": [
+            "Steam is rising from the cup."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "inference_as_observation",
+              "match": [
+                "Someone just poured boiling water into it.",
+                "It was made by my mother."
+              ]
+            },
+            {
+              "misconceptionId": "prediction_as_observation",
+              "match": [
+                "It will become cool in twenty minutes."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which statement is an observation about a metal nail left in the rain?",
+            "options": [
+              "The nail has a reddish-brown rough surface.",
+              "Water and air caused the nail to rust.",
+              "The nail will break if left out another month.",
+              "Someone forgot to keep the nail indoors."
+            ]
+          },
+          "acceptedAnswers": [
+            "The nail has a reddish-brown rough surface."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "inference_as_observation",
+              "match": [
+                "Water and air caused the nail to rust.",
+                "Someone forgot to keep the nail indoors."
+              ]
+            },
+            {
+              "misconceptionId": "prediction_as_observation",
+              "match": [
+                "The nail will break if left out another month."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q2_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Water vapour in the air cooled and condensed on the cold glass."
+      ],
+      "tutorNote": {
+        "rationale": "Checks ability to identify a scientific inference explaining an observed phenomenon.",
+        "source": "KSSR Semakan Year 4 Science DLP SP 1.1.4"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "observation_as_inference",
+          "match": [
+            "There are tiny clear drops on the glass surface.",
+            "The glass feels cold when I touch it."
+          ],
+          "hint": "Separate the visible clue from its possible cause."
+        },
+        {
+          "misconceptionId": "prediction_as_inference",
+          "match": [
+            "The ice inside will melt completely in ten minutes."
+          ],
+          "hint": "Look for a possible explanation of the clue."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Separate the visible clue from its possible cause."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "You see wet footprints leading from the front door. Which statement is an inference?",
+            "options": [
+              "Someone walked in with wet shoes from the rain.",
+              "There are muddy water marks on the floor tiles.",
+              "The footprints will dry in five minutes.",
+              "There are six footprints near the mat."
+            ]
+          },
+          "acceptedAnswers": [
+            "Someone walked in with wet shoes from the rain."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "observation_as_inference",
+              "match": [
+                "There are muddy water marks on the floor tiles.",
+                "There are six footprints near the mat."
+              ]
+            },
+            {
+              "misconceptionId": "prediction_as_inference",
+              "match": [
+                "The footprints will dry in five minutes."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "A bread slice has green fuzzy spots. Which statement is an inference?",
+            "options": [
+              "Mould grew because the bread was kept in a warm damp place.",
+              "The bread has green patches on its crust.",
+              "The bread smells sour.",
+              "The whole loaf will be covered in green spots in two days."
+            ]
+          },
+          "acceptedAnswers": [
+            "Mould grew because the bread was kept in a warm damp place."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "observation_as_inference",
+              "match": [
+                "The bread has green patches on its crust.",
+                "The bread smells sour."
+              ]
+            },
+            {
+              "misconceptionId": "prediction_as_inference",
+              "match": [
+                "The whole loaf will be covered in green spots in two days."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q3_trans",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "Predicting"
+      ],
+      "tutorNote": {
+        "rationale": "Transfers pattern recognition from a data table into identifying the Predicting skill.",
+        "source": "KSSR Semakan Year 4 Science DLP SP 1.1.5"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "confused_with_measuring",
+          "match": [
+            "Measuring",
+            "Observing",
+            "Classifying"
+          ],
+          "hint": "Check whether the outcome was measured or is still in the future."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Check whether the outcome was measured or is still in the future."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Dark grey clouds are gathering and the wind turns cool. Saying it is about to rain uses which skill?",
+            "options": [
+              "Predicting",
+              "Classifying",
+              "Measuring",
+              "Inferring"
+            ]
+          },
+          "acceptedAnswers": [
+            "Predicting"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "confused_with_measuring",
+              "match": [
+                "Classifying",
+                "Measuring",
+                "Inferring"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "A candle lost 2 cm of height every 10 minutes. Saying it will lose 4 cm after 20 minutes uses which skill?",
+            "options": [
+              "Predicting",
+              "Classifying",
+              "Observing",
+              "Communicating"
+            ]
+          },
+          "acceptedAnswers": [
+            "Predicting"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "confused_with_measuring",
+              "match": [
+                "Classifying",
+                "Observing",
+                "Communicating"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q4_ret",
+      "tag": "retention",
+      "acceptedAnswers": [
+        "Classifying",
+        "classifying",
+        "Classify",
+        "classify"
+      ],
+      "tutorNote": {
+        "rationale": "Delayed retention check for recalling the Classifying science process skill.",
+        "source": "KSSR Semakan Year 4 Science DLP SP 1.1.2"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_skill_term",
+          "match": [
+            "Observing",
+            "Predicting",
+            "Inferring",
+            "Measuring"
+          ],
+          "hint": "Think of the skill you use when you put similar objects together."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Think of the skill you use when you put similar objects together."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q4_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Grouping objects into 'magnetic' and 'non-magnetic' uses which one-word scientific skill?"
+          },
+          "acceptedAnswers": [
+            "Classifying",
+            "classifying",
+            "Classify",
+            "classify"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_skill_term",
+              "match": [
+                "Observing",
+                "Predicting",
+                "Inferring"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q4_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Sorting leaves into 'smooth edges' and 'jagged edges' uses which one-word scientific skill?"
+          },
+          "acceptedAnswers": [
+            "Classifying",
+            "classifying",
+            "Classify",
+            "classify"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_skill_term",
+              "match": [
+                "Observing",
+                "Predicting",
+                "Measuring"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

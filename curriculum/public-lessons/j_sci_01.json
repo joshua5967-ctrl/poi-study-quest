@@ -1,0 +1,85 @@
+{
+  "lessonId": "j_sci_01",
+  "version": 1,
+  "curriculum": "KSSR Semakan",
+  "edition": "KSSR Semakan 2017 DLP",
+  "yearLevel": "Standard 4",
+  "subject": "Science",
+  "language": "en",
+  "spCode": "SP 1.1.1 / 1.1.4",
+  "textbookRef": "Science Year 4 SK (DLP) Unit 1: Scientific Skills",
+  "title": "Observing, Making Inferences, and Predicting",
+  "ui": {
+    "textSize": "large",
+    "motion": "system"
+  },
+  "widgets": [
+    {
+      "id": "science-process",
+      "params": {
+        "steps": [
+          "Observe using your five senses",
+          "Classify objects by shared features",
+          "Make an inference to explain why",
+          "Predict what will happen next"
+        ]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "q1_diag",
+      "role": "diagnostic",
+      "preStep": "An observation states what you directly see, hear, smell, touch, or taste—without guessing the hidden reason yet.",
+      "prompt": {
+        "kind": "choice",
+        "text": "A potted plant has droopy yellow leaves. Which statement is an observation?",
+        "options": [
+          "The leaves of the plant are droopy and yellow.",
+          "The plant was not watered for five days.",
+          "The plant will die tomorrow morning.",
+          "The plant needs more fertilizer next week."
+        ]
+      }
+    },
+    {
+      "questionId": "q2_prac",
+      "role": "practice",
+      "preStep": "An inference gives a reasonable explanation for why an observation happened.",
+      "prompt": {
+        "kind": "choice",
+        "text": "You observe water droplets on the outside of a cold glass. Which statement is an inference?",
+        "options": [
+          "Water vapour in the air cooled and condensed on the cold glass.",
+          "There are tiny clear drops on the glass surface.",
+          "The glass feels cold when I touch it.",
+          "The ice inside will melt completely in ten minutes."
+        ]
+      }
+    },
+    {
+      "questionId": "q3_trans",
+      "role": "transfer",
+      "preStep": "Look at the time words. Has the event happened yet?",
+      "prompt": {
+        "kind": "choice",
+        "text": "A plant grew 2 cm in Week 1 and 4 cm in Week 2. Saying it will reach about 6 cm in Week 3 is which skill?",
+        "options": [
+          "Predicting",
+          "Classifying",
+          "Observing",
+          "Measuring"
+        ]
+      }
+    },
+    {
+      "questionId": "q4_ret",
+      "role": "retention",
+      "preStep": "Grouping objects based on similarities and differences is a key scientific process skill.",
+      "prompt": {
+        "kind": "text",
+        "text": "Sorting animals into 'lays eggs' and 'gives birth' uses which one-word scientific skill?"
+      }
+    }
+  ]
+}

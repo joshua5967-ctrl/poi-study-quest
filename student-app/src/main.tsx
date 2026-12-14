@@ -1,0 +1,198 @@
+import {useEffect,useRef,useState} from 'react'
+import {createRoot} from 'react-dom/client'
+import {motion,useReducedMotion} from 'motion/react'
+import {api,ApiError,list,load,matches,save,settle} from './data'
+import type {Attempt,Item,Receipt,Summary} from './data'
+import {Clock,Progress} from './Progress'
+import {Widget} from './Widgets'
+import './style.css'
+
+const demo=import.meta.env.DEV && import.meta.env.VITE_DEMO==='true'
+type Profile={id:string,name:string}
+function Brand(){
+  return <div className="brand"><svg width="42" height="42" viewBox="0 0 44 44" aria-hidden="true">
+    <rect width="44" height="44" fill="#165747" rx="14"/>
+    <path d="M8 15Q15 13 21 19V34Q14 28 8 30M36 15Q29 13 23 19V34Q30 28 36 30" fill="#f8f6e9"/>
+    <circle cx="22" cy="11" r="5" fill="#f4bb4d"/></svg>Poi <span>Study club</span></div>
+}
+function App(){
+  const [user,setUser]=useState<Profile|null>(null)
+  const [message,setMessage]=useState(''),[busy,setBusy]=useState(false)
+  if(user) return <Study key={user.id} user={user} leave={msg=>{setUser(null);setMessage(msg)}}/>
+  return <main className="welcome">
+    <Brand/>
+    <div className="grid md:grid-cols-2 gap-10 items-center flex-1">
+      <section>
+        <p className="tag">Your daily lesson</p>
+        <h1>Little steps.<br/><em>Big ideas.</em></h1>
+        <p className="text-xl">Read, explore and try it yourself.</p>
+        <svg viewBox="0 0 420 190" className="mt-6 max-w-sm" aria-hidden="true">
+          <circle cx="303" cy="73" r="60" fill="#f9c456"/>
+          <path d="M0 176Q100 -5 236 176" fill="#a9ceb4"/>
+          <path d="M125 176Q300 6 420 176" fill="#39846c"/>
+          <path d="M154 176H246L259 150H193L217 128H265L280 114H227L239 101H204L185 121H143L120 147H166Z" fill="#fffdf5"/>
+          <path d="M205 101V33" stroke="#173f36" strokeWidth="5"/>
+          <path d="M207 32L263 50L207 69" fill="#e9653d"/>
+        </svg>
+      </section>
+      <form className="paper space-y-5" onSubmit={async e=>{
+        e.preventDefault()
+        const data=new FormData(e.currentTarget)
+        const name=String(data.get('loginName'))
+        setBusy(true)
+        try{
+          const result=await api<{studentId:string}>('auth/login',Object.fromEntries(data))
+          if(!result.studentId) throw Error()
+          setUser({id:result.studentId,name})
+        }catch(err){setMessage(err instanceof ApiError && err.status===401?'Check your name and password.':'Sign-in unavailable. Please try again later.')}
+        finally{setBusy(false)}
+      }}>
+        <h2>Welcome back</h2>
+        {demo && <p className="notice">Local demo · john or joseph</p>}
+        <label>Student name<input autoComplete="username" name="loginName" required/></label>
+        <label>Password<input autoComplete="current-password" type="password" name="password" required/></label>
+        <p role="status">{message}</p>
+        <button disabled={busy} className="primary w-full">Start studying →</button>
+      </form>
+    </div>
+  </main>
+}
+
+function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
+  const [summary,setSummary]=useState<Summary>(),[history,setHistory]=useState<Summary[]>([])
+  const [item,setItem]=useState<Item|null>(),[answer,setAnswer]=useState('')
+  const [feedback,setFeedback]=useState(''),[status,setStatus]=useState('Loading your lesson…')
+  const [busy,setBusy]=useState(true),[blocked,setBlocked]=useState<(Attempt & {reason:string})[]>([])
+  const [minutes,setMinutes]=useState(0)
+  const controller=useRef(new AbortController()),running=useRef(false),retry=useRef(0),timer=useRef(0)
+  const draftSeq=useRef(0),retryAfter=useRef(0)
+  async function refresh(){
+    if(running.current) return
+    running.current=true
+    clearTimeout(timer.current)
+    const signal=controller.current.signal
+    setBusy(true)
+    try{
+      // Check the active cookie before reading any per-student work.
+      const progress=()=>api<Summary>('dashboard/summary',undefined,id,signal)
+      let current=await progress()
+      const pending=await list<Attempt>(id,'pending')
+      for(const a of pending){
+        if(signal.aborted) return
+        setStatus('Saved on this device · waiting for confirmation')
+        let receipt:Receipt
+        try {
+          receipt=await api<Receipt>('attempt/submit',a,id,signal)
+          if(!matches(receipt,a)) throw Error('Incomplete receipt')
+        }catch(e){
+          if(e instanceof ApiError && e.status>=400 && e.status<500 && ![401,429,408].includes(e.status)){
+            await settle(id,a,e.message)
+            continue
+          }
+          throw e
+        }
+        await settle(id,a)
+        setItem(undefined)
+        setAnswer('')
+        setFeedback(receipt.correct?(receipt.xpDelta?'Correct! +'+receipt.xpDelta+' XP':'Good work on the retry.'):
+          receipt.next.text??(receipt.next.kind==='retry'?'Let’s try another example.':'Let’s revisit an earlier skill.'))
+      }
+      if(pending.length) current=await progress()
+      setSummary(current)
+      await save([id,'history',current.day],current)
+      setHistory((await list<Summary>(id,'history')).slice(-14))
+      setBlocked(await list<Attempt & {reason:string}>(id,'blocked'))
+      const data=await api<{item:Item|null}>('session/daily',{},id,signal)
+      if(data.item){
+        setMinutes(data.item.lesson.yearLevel==='Standard 4'?72:85)
+        setAnswer(await load<string>([id,'draft',data.item.instanceId])??'')
+      }
+      setItem(data.item)
+      setStatus('')
+      setBusy(false)
+      retry.current=0
+    }catch(e){
+      if(signal.aborted) return
+      if(e instanceof ApiError && e.status===401){leave('Sign in again to resume your saved work.');return}
+      retryAfter.current=Date.now()+(e instanceof ApiError?e.delay:0)
+      const delay=Math.max(retryAfter.current-Date.now(),Math.min(300000,2000*2**retry.current++))
+      const issue=e instanceof DOMException && e.name!=='TimeoutError'?'Device storage unavailable':'Waiting for confirmation'
+      setStatus(issue+' · retrying in '+Math.ceil(delay/1000)+'s. Keep this tab open.')
+      timer.current=window.setTimeout(refresh,delay)
+    }finally{running.current=false}
+  }
+  useEffect(()=>{
+    void refresh()
+    const reconnect=()=>{if(retry.current && Date.now()>=retryAfter.current) void refresh()}
+    window.addEventListener('online',reconnect)
+    return ()=>{controller.current.abort();clearTimeout(timer.current);window.removeEventListener('online',reconnect)}
+  },[])
+  function change(value:string){
+    if(!item || busy) return
+    setAnswer(value)
+    const seq=++draftSeq.current
+    save([id,'draft',item.instanceId],value).then(()=>{
+      if(seq===draftSeq.current) setStatus('Draft saved here')
+    }).catch(()=>setStatus('Unsaved · device storage unavailable. Keep this page open.'))
+  }
+  async function send(){
+    if(!item || busy || !answer.trim()) return
+    setBusy(true)
+    draftSeq.current++
+    const attemptId=crypto.randomUUID()
+    try{
+      await save([id,'pending',attemptId],{attemptId,instanceId:item.instanceId,answer})
+    }catch{setStatus('Unsaved · check device storage and try again.');setBusy(false);return}
+    setStatus('Saved · pending confirmation')
+    await refresh()
+  }
+  return <main>
+    <header><Brand/>{minutes>0 && <Clock minutes={minutes}/>}
+      <button onClick={()=>leave('Sign in to continue.')}>Switch student</button></header>
+    <div className="grid lg:grid-cols-[minmax(0,1fr)_340px] gap-6 items-start">
+      <div className="space-y-4">
+        {feedback && <p role="status" className="notice">{feedback}</p>}
+        {blocked.map(a=><details key={a.attemptId}><summary>Answer needs review · {a.reason}</summary>
+          <p>{a.answer}</p><small>Keep for your parent · {a.attemptId}</small></details>)}
+        {item?<Lesson key={item.instanceId} item={item} answer={answer} change={change} send={send} busy={busy}/>:
+          item===null && <section className="paper"><h2>All caught up!</h2><p>Come back for your next review.</p></section>}
+        <p role="status">{status}</p>
+      </div>
+      <aside><h2 className="capitalize mb-3">{name}’s progress</h2>
+        {summary && <Progress summary={summary} history={history}/>}</aside>
+    </div>
+  </main>
+}
+
+function Lesson({item,answer,change,send,busy}:{item:Item,answer:string,change:(s:string)=>void,send:()=>void,busy:boolean}){
+  const [step,setStep]=useState(0)
+  const {lesson:l,prompt:p}=item
+  const reduced=useReducedMotion() || l.ui.motion==='reduced'
+  const cards=item.hint?[item.hint,item.preStep]:[item.preStep]
+  const widgets=item.hint?[]:l.widgets
+  const total=cards.length+widgets.length
+  return <section className={'paper lesson '+l.ui.textSize}>
+    <div className="flex flex-wrap justify-between gap-3"><span className="tag">{l.subject} · {item.role}</span>
+      <b>{item.cycle?'Retry '+item.cycle+' / 2':'Step '+(step+1)+' of '+(total+1)}</b></div>
+    <h2 className="my-5" lang={l.language}>{l.title}</h2>
+    <progress value={step+1} max={total+1} aria-label="Lesson progress"/>
+    <motion.div className="my-6" key={step} initial={reduced?false:{opacity:0,y:14}} animate={{opacity:1,y:0}} transition={{duration:reduced?0:0.28}}>
+      {step<cards.length?<article>
+        <span className="tag">{item.hint && !step?'A little hint':'Think first'}</span>
+        <p lang={l.language}>{cards[step]}</p>
+      </article>:step<total?<Widget reduced={!!reduced} w={widgets[step-cards.length]}/>:
+      <div lang={l.language}>
+        <p className="question">{p.text}</p>
+        {p.kind==='choice'?p.options!.map((o,i)=><button className="choice" key={o} aria-pressed={answer===o} disabled={busy} onClick={()=>change(o)}>
+          <b>{'ABCDEF'[i]}</b>{o}</button>):
+          <label>Your answer<input autoComplete="off" value={answer} disabled={busy} onChange={e=>change(e.target.value)}/></label>}
+      </div>}
+    </motion.div>
+    <div className="flex gap-3 justify-end">
+      {step>0 && <button disabled={busy} onClick={()=>setStep(step-1)}>Back</button>}
+      {step<total?<button className="primary" onClick={()=>setStep(step+1)}>{step+1===total?'Try the question':'Continue'} →</button>:
+        <button className="primary" disabled={busy || !answer.trim() || [...answer].length>500} onClick={send}>Check answer</button>}
+    </div>
+  </section>
+}
+createRoot(document.getElementById('root')!).render(<App/>)

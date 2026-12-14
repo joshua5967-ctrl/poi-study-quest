@@ -1,0 +1,87 @@
+{
+  "lessonId": "s_bm_01",
+  "version": 1,
+  "curriculum": "KP2027",
+  "edition": "KP2027 BDBT Bahasa Melayu",
+  "yearLevel": "Tingkatan 1",
+  "subject": "Bahasa Melayu",
+  "language": "ms",
+  "spCode": "KP2027 BM 2.1 / 5.1",
+  "textbookRef": "Bahasa Melayu Tingkatan 1 (KP2027) dan Antologi KOMSAS Kuingin Berterima Kasih",
+  "title": "Kata Sendi Nama dan Nilai Murni dalam KOMSAS",
+  "ui": {
+    "textSize": "normal",
+    "motion": "system"
+  },
+  "widgets": [
+    {
+      "id": "sentence-character-card",
+      "params": {
+        "language": "ms",
+        "segments": [
+          "di (tempat)",
+          "pada (masa/benda)",
+          "dari (arah/masa)",
+          "daripada (orang/asal)",
+          "nilai kesyukuran"
+        ]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "q1_diag",
+      "role": "diagnostic",
+      "preStep": "Kenal pasti jenis maklumat selepas tempat kosong, sama ada masa atau tempat.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Pilih kata sendi nama yang betul: Mesyuarat kelab sains akan bermula ____ pukul 3.00 petang.",
+        "options": [
+          "pada",
+          "di",
+          "ke",
+          "daripada"
+        ]
+      }
+    },
+    {
+      "questionId": "q2_prac",
+      "role": "practice",
+      "preStep": "Kenal pasti sama ada frasa menunjukkan arah, tempat, masa, orang atau perbandingan.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Pilih ayat yang menggunakan kata sendi nama 'daripada' dengan tepat:",
+        "options": [
+          "Hadiah buku ini diterima daripada cikgu kelas kami.",
+          "Bas sekolah itu baru tiba daripada Johor Bahru.",
+          "Kami menunggu di dewan daripada pagi tadi.",
+          "Angin kencang bertiup daripada arah barat."
+        ]
+      }
+    },
+    {
+      "questionId": "q3_trans",
+      "role": "transfer",
+      "preStep": "Fikirkan perasaan penyajak terhadap alam dan pejuang tanah air.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Apakah nilai murni utama yang ditonjolkan melalui sajak 'Kuingin Berterima Kasih'?",
+        "options": [
+          "Kesyukuran dan menghargai jasa",
+          "Keberanian menentang musuh",
+          "Ketegasan dalam kepimpinan",
+          "Kebijaksanaan berniaga"
+        ]
+      }
+    },
+    {
+      "questionId": "q4_ret",
+      "role": "retention",
+      "preStep": "Kenal pasti bahan asal barang itu sebelum memilih kata sendi nama.",
+      "prompt": {
+        "kind": "text",
+        "text": "Lengkapkan ayat dengan satu perkataan yang betul: Meja belajar ini diperbuat ____ kayu jati."
+      }
+    }
+  ]
+}
