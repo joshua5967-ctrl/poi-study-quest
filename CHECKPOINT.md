@@ -13,7 +13,7 @@
      2. John 3 daily `at`/`on`/`in` clock-time questions.
      3. Joseph `"of"` SVA pre-step (type main noun before `"of"` before `is`/`are`).
      4. Distinct `retryVariant` on Try #2 for all 50 questions (25 John + 25 Joseph).
-     5. Joseph Speaking Lab mic gate (≥3 lines spoken into mic before `"Practised Aloud"` counts).
+     5. Strict Speaking Lab mic gate for BOTH John & Joseph (all 10 solo lines require real mic recording with 4s cooldown; Messenger/in-app browsers blocked from fallback; emergency fallback unlocks only after 3 genuine failed mic attempts on regular browsers).
 
 2. **Boys' Weekly Tutor Recap (Animated, Tutoring-Only, No Quizzes)**
    - John (Std 4): https://joshua5967-ctrl.github.io/poi-study-quest/recap/john/
