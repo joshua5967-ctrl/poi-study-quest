@@ -266,11 +266,11 @@
           "id": "jm2",
           "round": 0,
           "type": "input",
-          "placeholder": "Type time (e.g. 4:10 PM)",
+          "placeholder": "Type time (e.g. 2:30 PM)",
           "subject": "Math",
           "topic": "Time (+45 min across hour)",
           "svgId": "clock-jump",
-          "prompt": "John starts drawing at 3:25 PM and draws for 45 minutes. What time does he finish? (Example: 4:10 PM)",
+          "prompt": "John starts drawing at 3:25 PM and draws for 45 minutes. What time does he finish? (Example: 2:30 PM)",
           "answerText": "4:10 PM",
           "acceptedAnswers": [
             "4:10 pm",
@@ -295,8 +295,8 @@
             },
             "retryVariant": {
               "type": "input",
-              "placeholder": "Type time (e.g. 6:15 PM)",
-              "prompt": "John starts building Lego at 5:30 PM and plays for 45 minutes. What time does he finish? (Example: 6:15 PM)",
+              "placeholder": "Type time (e.g. 5:00 PM)",
+              "prompt": "John starts building Lego at 5:30 PM and plays for 45 minutes. What time does he finish? (Example: 5:00 PM)",
               "answerText": "6:15 PM",
               "acceptedAnswers": [
                 "6:15 pm",
@@ -395,11 +395,11 @@
           "id": "jm5",
           "round": 0,
           "type": "input",
-          "placeholder": "Type fraction (e.g. 5/8)",
+          "placeholder": "Type fraction (e.g. 1/4)",
           "subject": "Math",
           "topic": "Fractions",
           "svgId": "fraction-bar",
-          "prompt": "A chocolate bar has 8 equal pieces. John eats 3 pieces. What fraction of the bar is LEFT? (Type like 5/8)",
+          "prompt": "A chocolate bar has 8 equal pieces. John eats 3 pieces. What fraction of the bar is LEFT? (Type like 1/4)",
           "answerText": "5/8",
           "acceptedAnswers": [
             "5/8",
@@ -421,8 +421,8 @@
             },
             "retryVariant": {
               "type": "input",
-              "placeholder": "Type fraction (e.g. 4/6)",
-              "prompt": "A pie is cut into 6 equal slices. Joseph eats 2 slices. What fraction of the pie is LEFT? (Type like 4/6)",
+              "placeholder": "Type fraction (e.g. 1/3)",
+              "prompt": "A pie is cut into 6 equal slices. Joseph eats 2 slices. What fraction of the pie is LEFT? (Type like 1/3)",
               "answerText": "4/6",
               "acceptedAnswers": [
                 "4/6",
@@ -627,7 +627,7 @@
               "answer": 0
             },
             "retryVariant": {
-              "type": "order",
+              "type": "builder",
               "wordPreview": {
                 "emoji": "🌅📖",
                 "word": "我早上学华语",
@@ -635,19 +635,17 @@
                 "meaning": "I study Chinese in the morning"
               },
               "prompt": "Tap the blocks in order to build: 'I study Chinese in the morning.'",
-              "tokens": [
+              "explain": "我 (Who) + 早上 (Time) + 学华语 (Action) = 我早上学华语。",
+              "tiles": [
                 "我",
                 "早上",
                 "学",
                 "华语。"
               ],
-              "answerOrder": [
-                "我",
-                "早上",
-                "学",
-                "华语。"
-              ],
-              "explain": "我 (Who) + 早上 (Time) + 学华语 (Action) = 我早上学华语。"
+              "answerText": "我 早上 学 华语。",
+              "acceptedAnswers": [
+                "我 早上 学 华语。"
+              ]
             }
           },
           "tiles": [
@@ -690,7 +688,7 @@
               "answer": 0
             },
             "retryVariant": {
-              "type": "order",
+              "type": "builder",
               "wordPreview": {
                 "emoji": "☀️🏸",
                 "word": "我下午打羽球",
@@ -698,19 +696,17 @@
                 "meaning": "I play badminton in the afternoon"
               },
               "prompt": "Tap the blocks in order to build: 'I play badminton in the afternoon.'",
-              "tokens": [
+              "explain": "我 (Who) + 下午 (Time) + 打羽球 (Action) = 我下午打羽球。",
+              "tiles": [
                 "我",
                 "下午",
                 "打",
                 "羽球。"
               ],
-              "answerOrder": [
-                "我",
-                "下午",
-                "打",
-                "羽球。"
-              ],
-              "explain": "我 (Who) + 下午 (Time) + 打羽球 (Action) = 我下午打羽球。"
+              "answerText": "我 下午 打 羽球。",
+              "acceptedAnswers": [
+                "我 下午 打 羽球。"
+              ]
             }
           },
           "tiles": [
@@ -1837,23 +1833,20 @@
               "answer": 0
             },
             "retryVariant": {
-              "type": "order",
+              "type": "builder",
               "prompt": "Arrange the blocks: 'Not only did he finish reading, he also wrote a summary.'",
-              "tokens": [
+              "explain": "他不但读完了书，而且还写了总结。",
+              "tiles": [
                 "他",
                 "不但",
                 "读完了书，",
                 "而且",
                 "还写了总结。"
               ],
-              "answerOrder": [
-                "他",
-                "不但",
-                "读完了书，",
-                "而且",
-                "还写了总结。"
-              ],
-              "explain": "他不但读完了书，而且还写了总结。"
+              "answerText": "他 不但 读完了书， 而且 还写了总结。",
+              "acceptedAnswers": [
+                "他 不但 读完了书， 而且 还写了总结。"
+              ]
             }
           },
           "tiles": [
@@ -2017,23 +2010,20 @@
               "answer": 0
             },
             "retryVariant": {
-              "type": "order",
+              "type": "builder",
               "prompt": "Susun perkataan menjadi AYAT PASIF yang betul:",
-              "tokens": [
+              "explain": "Bola itu (Objek) + ditendang (di-) + oleh + Joseph (Pelaku) + dengan kuat.",
+              "tiles": [
                 "Bola itu",
                 "ditendang",
                 "oleh",
                 "Joseph",
                 "dengan kuat."
               ],
-              "answerOrder": [
-                "Bola itu",
-                "ditendang",
-                "oleh",
-                "Joseph",
-                "dengan kuat."
-              ],
-              "explain": "Bola itu (Objek) + ditendang (di-) + oleh + Joseph (Pelaku) + dengan kuat."
+              "answerText": "Bola itu ditendang oleh Joseph dengan kuat.",
+              "acceptedAnswers": [
+                "Bola itu ditendang oleh Joseph dengan kuat."
+              ]
             }
           },
           "tiles": [
@@ -2071,23 +2061,20 @@
               "answer": 0
             },
             "retryVariant": {
-              "type": "order",
+              "type": "builder",
               "prompt": "Susun perkataan menjadi ayat yang gramatis:",
-              "tokens": [
+              "explain": "Subjek (Mereka) + Kata Kerja (mengulang kaji) + Objek (pelajaran) + Tempat + Masa.",
+              "tiles": [
                 "Mereka",
                 "mengulang kaji",
                 "pelajaran",
                 "di ruang tamu",
                 "setiap petang."
               ],
-              "answerOrder": [
-                "Mereka",
-                "mengulang kaji",
-                "pelajaran",
-                "di ruang tamu",
-                "setiap petang."
-              ],
-              "explain": "Subjek (Mereka) + Kata Kerja (mengulang kaji) + Objek (pelajaran) + Tempat + Masa."
+              "answerText": "Mereka mengulang kaji pelajaran di ruang tamu setiap petang.",
+              "acceptedAnswers": [
+                "Mereka mengulang kaji pelajaran di ruang tamu setiap petang."
+              ]
             }
           },
           "tiles": [
