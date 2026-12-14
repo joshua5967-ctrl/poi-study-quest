@@ -20,7 +20,7 @@ async function read(r:Request):Promise<Row>{
     length+=value.length
   }
   try{
-    const body=parseUnique(new TextDecoder('utf-8',{fatal:true}).decode(bytes.subarray(0,length)))
+    const body=parseUnique(new TextDecoder('utf-8',{fatal:true,ignoreBOM:false}).decode(bytes.subarray(0,length)))
     if(body && typeof body==='object' && !Array.isArray(body)) return body
   }catch {}
   fail(400,'INVALID_REQUEST')

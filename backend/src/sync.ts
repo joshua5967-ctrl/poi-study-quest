@@ -45,7 +45,7 @@ export async function sync(env:Env,limit:number){
           return stmt(db,'UPDATE sheets_sync_outbox SET lease_id=NULL,lease_until=NULL,'+update+' WHERE row_id=? AND lease_id=? AND lease_until>? RETURNING sent_at',
             ok?stamp:stamp+Math.min(86400,60*2**row.retry_count),row.row_id,lease,stamp)
         }))
-        sent+=changes.filter(c=>c.results[0]?.sent_at!=null).length
+        sent+=changes.filter(c=>(c.results[0] as Row | undefined)?.sent_at!=null).length
       }
     }
     return {claimed:results.length,sent,deferred:results.length-sent}

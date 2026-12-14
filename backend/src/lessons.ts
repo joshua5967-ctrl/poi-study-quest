@@ -95,5 +95,5 @@ export async function summary(db:D1Database,s:Student,t=now()){
       LEFT JOIN review_schedule r ON r.skill_id=l.skill_id AND r.student_id=? AND r.completed_at IS NULL
       WHERE ${active} GROUP BY l.skill_id ORDER BY l.skill_id`,id,id,t,s.year_level)
   ])
-  return {day:day(t),...counts.results[0],skills:skills.results}
+  return {day:day(t),...(counts.results[0] as Record<string,unknown>),skills:skills.results}
 }
