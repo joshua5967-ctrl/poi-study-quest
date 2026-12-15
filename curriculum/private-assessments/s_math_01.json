@@ -374,6 +374,388 @@
           ]
         }
       ]
+    },
+    {
+      "questionId": "q5_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "-12"
+      ],
+      "tutorNote": {
+        "rationale": "Practices subtracting a positive integer from a negative integer.",
+        "source": "KP2027 Tingkatan 1 Mathematics DLP Unit 1"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "subtracted_magnitudes",
+          "match": [
+            "-2",
+            "2",
+            "12"
+          ],
+          "hint": "Both movements go left on the number line, so combine their distances and keep the negative sign."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Start below zero and move further left."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q5_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Evaluate: -9 - 4. Type only the final integer."
+          },
+          "acceptedAnswers": [
+            "-13"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "subtracted_magnitudes",
+              "match": [
+                "-5",
+                "5",
+                "13"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q5_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Evaluate: -6 - 8. Type only the final integer."
+          },
+          "acceptedAnswers": [
+            "-14"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "subtracted_magnitudes",
+              "match": [
+                "-2",
+                "2",
+                "14"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q6_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "-11"
+      ],
+      "tutorNote": {
+        "rationale": "Practices adding two negative integers.",
+        "source": "KP2027 Tingkatan 1 Mathematics DLP Unit 1"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "sign_flip_error",
+          "match": [
+            "11",
+            "-5",
+            "5"
+          ],
+          "hint": "Adding a negative moves left, never right."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Combine the two negative moves in the same direction."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q6_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Evaluate: -5 + (-9). Type only the final integer."
+          },
+          "acceptedAnswers": [
+            "-14"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "sign_flip_error",
+              "match": [
+                "14",
+                "-4",
+                "4"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q6_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Evaluate: -4 + (-7). Type only the final integer."
+          },
+          "acceptedAnswers": [
+            "-11"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "sign_flip_error",
+              "match": [
+                "11",
+                "-3",
+                "3"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q7_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "7"
+      ],
+      "tutorNote": {
+        "rationale": "Practices two-step linear equation with subtraction constant.",
+        "source": "KP2027 Tingkatan 1 Mathematics DLP Linear Balance"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_inverse_op",
+          "match": [
+            "21",
+            "2"
+          ],
+          "hint": "Add the constant to both sides first, then divide by the coefficient of x."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Undo subtraction first, then undo multiplication."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q7_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Solve for x: 4x - 5 = 19. Type only the value of x."
+          },
+          "acceptedAnswers": [
+            "6"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_inverse_op",
+              "match": [
+                "24",
+                "3.5"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q7_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Solve for x: 5x - 8 = 17. Type only the value of x."
+          },
+          "acceptedAnswers": [
+            "5"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_inverse_op",
+              "match": [
+                "25",
+                "1.8"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q8_stretch",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "6"
+      ],
+      "tutorNote": {
+        "rationale": "HOTS stretch: linear equation with unknown x on both sides.",
+        "source": "KP2027 Tingkatan 1 Mathematics DLP HOTS"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "combined_terms_wrong_sign",
+          "match": [
+            "3",
+            "2",
+            "12"
+          ],
+          "hint": "Subtract 2x from both sides first, then add 3 to both sides."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Gather x terms on one side and constants on the other, keeping both sides balanced."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q8_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Solve for x: 5x - 4 = 2x + 11. Type only the value of x."
+          },
+          "acceptedAnswers": [
+            "5"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "combined_terms_wrong_sign",
+              "match": [
+                "15",
+                "2",
+                "7"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q8_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Solve for x: 6x + 2 = 3x + 14. Type only the value of x."
+          },
+          "acceptedAnswers": [
+            "4"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "combined_terms_wrong_sign",
+              "match": [
+                "12",
+                "16",
+                "5"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q9_stretch",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "-6"
+      ],
+      "tutorNote": {
+        "rationale": "HOTS stretch: multi-step directed number word problem crossing zero twice.",
+        "source": "KP2027 Tingkatan 1 Mathematics DLP HOTS"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "dropped_negative_step",
+          "match": [
+            "6",
+            "32",
+            "-62"
+          ],
+          "hint": "Compute step by step: first find the height after climbing, then subtract the descent."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Work one movement at a time on the number line."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q9_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "A lift starts at floor -3, goes up 11 floors, then down 10 floors. Which floor does it stop at? Type only the integer."
+          },
+          "acceptedAnswers": [
+            "-2"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "dropped_negative_step",
+              "match": [
+                "2",
+                "18",
+                "-24"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q9_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "A drone hovers at -8 m in a canyon, rises 20 m, then drops 15 m. What is its final height in metres? Type only the integer."
+          },
+          "acceptedAnswers": [
+            "-3"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "dropped_negative_step",
+              "match": [
+                "3",
+                "27",
+                "-43"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
     }
   ]
 }

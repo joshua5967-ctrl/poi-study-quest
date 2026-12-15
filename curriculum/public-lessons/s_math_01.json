@@ -108,6 +108,96 @@
           }
         }
       }
+    },
+    {
+      "questionId": "q5_prac",
+      "role": "practice",
+      "preStep": "Starting below zero and subtracting moves further left into the negatives.",
+      "prompt": {
+        "kind": "text",
+        "text": "Evaluate: -7 - 5. Type only the final integer.",
+        "visual": {
+          "kind": "number-line",
+          "caption": "Start at -7 and move 5 steps further left.",
+          "params": {
+            "start": -7,
+            "delta": -5,
+            "mode": "horizontal"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q6_prac",
+      "role": "practice",
+      "preStep": "Adding a negative number moves left on the number line, just like subtracting.",
+      "prompt": {
+        "kind": "text",
+        "text": "Evaluate: -3 + (-8). Type only the final integer.",
+        "visual": {
+          "kind": "number-line",
+          "caption": "Start at -3 and add -8 (move 8 steps left).",
+          "params": {
+            "start": -3,
+            "delta": -8,
+            "mode": "horizontal"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q7_prac",
+      "role": "practice",
+      "preStep": "Add 7 to both sides to undo -7, then divide both sides by 3.",
+      "prompt": {
+        "kind": "text",
+        "text": "Solve for x: 3x - 7 = 14. Type only the value of x.",
+        "visual": {
+          "kind": "equation-balance",
+          "caption": "Undo -7 by adding 7 to both sides, then divide by 3.",
+          "params": {
+            "leftExpr": "3x - 7",
+            "rightExpr": "14"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q8_stretch",
+      "role": "stretch",
+      "preStep": "When x appears on both sides, subtract the smaller x-term from both sides first.",
+      "prompt": {
+        "kind": "text",
+        "text": "Solve for x: 4x - 3 = 2x + 9. Type only the value of x.",
+        "visual": {
+          "kind": "equation-balance",
+          "caption": "Balance both sides: remove 2x from each pan first.",
+          "params": {
+            "leftExpr": "4x - 3",
+            "rightExpr": "2x + 9"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q9_stretch",
+      "role": "stretch",
+      "preStep": "Track each step in order: start at -15, add 28, then subtract 19.",
+      "prompt": {
+        "kind": "text",
+        "text": "A climber starts at -15 m in a valley, climbs 28 m, then descends 19 m. What is the final elevation in metres? Type only the integer.",
+        "visual": {
+          "kind": "number-line",
+          "caption": "Start at -15 m, climb +28 m, then descend -19 m.",
+          "params": {
+            "start": -15,
+            "delta": 28,
+            "delta2": -19,
+            "unit": "m",
+            "mode": "diver"
+          }
+        }
+      }
     }
   ]
 }

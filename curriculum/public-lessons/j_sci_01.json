@@ -108,6 +108,116 @@
           }
         }
       }
+    },
+    {
+      "questionId": "q5_prac",
+      "role": "practice",
+      "preStep": "Observations can use ANY of the five senses — not just sight.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Which statement is an observation when you shake a sealed box?",
+        "options": [
+          "A loud rattling sound comes from inside the box.",
+          "There must be marbles inside the box.",
+          "The box will break if dropped.",
+          "Someone hid coins inside yesterday."
+        ],
+        "visual": {
+          "kind": "science-scene",
+          "caption": "Use your senses directly — what can you hear right now?",
+          "params": {
+            "scene": "sort-baskets"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q6_prac",
+      "role": "practice",
+      "preStep": "An inference explains the hidden cause behind what you observe.",
+      "prompt": {
+        "kind": "choice",
+        "text": "A puddle in the school field disappears after a sunny afternoon. Which statement is an inference?",
+        "options": [
+          "Heat from the sun caused the water to evaporate.",
+          "The ground is dry now.",
+          "There is no water left on the tarmac.",
+          "It will rain again tomorrow afternoon."
+        ],
+        "visual": {
+          "kind": "science-scene",
+          "caption": "Which sentence explains WHY the puddle disappeared?",
+          "params": {
+            "scene": "cold-glass"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q7_prac",
+      "role": "practice",
+      "preStep": "Look at how much the temperature drops every 5 minutes, then continue the pattern.",
+      "prompt": {
+        "kind": "choice",
+        "text": "A beaker of warm water cools from 60 C to 50 C in 5 minutes, and to 40 C after 10 minutes. What is the best prediction for 15 minutes?",
+        "options": [
+          "About 30 C",
+          "About 70 C",
+          "About 55 C",
+          "About 0 C"
+        ],
+        "visual": {
+          "kind": "science-scene",
+          "caption": "Spot the cooling pattern every 5 minutes: 60 C, 50 C, 40 C, then ?",
+          "params": {
+            "scene": "temp-beakers"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q8_stretch",
+      "role": "stretch",
+      "preStep": "A strong scientific explanation states what happened AND gives a logical cause.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Two identical wet towels are placed outside: Towel A is folded and Towel B is spread flat. Towel B dries faster. Which statement combines observation and inference best?",
+        "options": [
+          "Towel B dried faster because a larger exposed surface area speeds up evaporation.",
+          "Towel B is blue so it dries faster.",
+          "Towel A will never dry.",
+          "Both towels had the same mass before drying."
+        ],
+        "visual": {
+          "kind": "science-scene",
+          "caption": "Link what you observed (faster drying) with the scientific reason why.",
+          "params": {
+            "scene": "unfair-plants"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q9_stretch",
+      "role": "stretch",
+      "preStep": "Break the sentence into two parts: what the student did first, and what the student did next.",
+      "prompt": {
+        "kind": "choice",
+        "text": "A student records: The shadow was 40 cm at 9 am and 20 cm at 11 am, so it will be shorter at 12 noon. Which TWO skills did the student use in order?",
+        "options": [
+          "Measuring, then predicting",
+          "Classifying, then inferring",
+          "Predicting, then classifying",
+          "Inferring, then classifying"
+        ],
+        "visual": {
+          "kind": "science-scene",
+          "caption": "First exact lengths in cm were recorded, then a future time was forecast.",
+          "params": {
+            "scene": "growth-chart"
+          }
+        }
+      }
     }
   ]
 }

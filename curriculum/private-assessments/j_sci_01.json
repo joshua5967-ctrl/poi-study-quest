@@ -402,6 +402,451 @@
           ]
         }
       ]
+    },
+    {
+      "questionId": "q5_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "A loud rattling sound comes from inside the box."
+      ],
+      "tutorNote": {
+        "rationale": "Reinforces non-visual sensory observation (hearing, taste, smell).",
+        "source": "KSSR Semakan Year 4 Science DLP SP 1.1.1"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "guessed_cause_or_future",
+          "match": [
+            "There must be marbles inside the box.",
+            "The box will break if dropped.",
+            "Someone hid coins inside yesterday."
+          ],
+          "hint": "Pick only what your senses detect directly, without guessing hidden objects."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Pick only what your senses detect directly."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q5_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which statement is an observation about a lemon slice?",
+            "options": [
+              "The lemon tastes sour and smells citrusy.",
+              "The lemon was picked from a farm yesterday.",
+              "The lemon will dry up by Friday.",
+              "It has vitamin C because it is yellow."
+            ]
+          },
+          "acceptedAnswers": [
+            "The lemon tastes sour and smells citrusy."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "guessed_cause_or_future",
+              "match": [
+                "The lemon was picked from a farm yesterday.",
+                "The lemon will dry up by Friday.",
+                "It has vitamin C because it is yellow."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q5_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which statement is an observation about a boiling kettle?",
+            "options": [
+              "Bubbles are forming and a whistling sound is heard.",
+              "Someone turned the stove on five minutes ago.",
+              "All the water will evaporate in half an hour.",
+              "The kettle is made of expensive steel."
+            ]
+          },
+          "acceptedAnswers": [
+            "Bubbles are forming and a whistling sound is heard."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "guessed_cause_or_future",
+              "match": [
+                "Someone turned the stove on five minutes ago.",
+                "All the water will evaporate in half an hour.",
+                "The kettle is made of expensive steel."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q6_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Heat from the sun caused the water to evaporate."
+      ],
+      "tutorNote": {
+        "rationale": "Applies inference to everyday evaporation and biological observations.",
+        "source": "KSSR Semakan Year 4 Science DLP SP 1.1.4"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "picked_obs_or_pred",
+          "match": [
+            "The ground is dry now.",
+            "There is no water left on the tarmac.",
+            "It will rain again tomorrow afternoon."
+          ],
+          "hint": "Look for the statement that gives a scientific reason WHY."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Look for the statement that gives a scientific reason WHY."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q6_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Fish in a dirty pond are floating near the surface gasping. Which statement is an inference?",
+            "options": [
+              "There is too little dissolved oxygen in the polluted water.",
+              "The pond water looks dark green.",
+              "Five fish are near the surface.",
+              "More fish will swim away next week."
+            ]
+          },
+          "acceptedAnswers": [
+            "There is too little dissolved oxygen in the polluted water."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "picked_obs_or_pred",
+              "match": [
+                "The pond water looks dark green.",
+                "Five fish are near the surface.",
+                "More fish will swim away next week."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q6_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "A potted plant leans sideways toward a sunny window. Which statement is an inference?",
+            "options": [
+              "The stem grew toward the sunlight to make food.",
+              "The stem is bent toward the window.",
+              "The leaves are dark green.",
+              "The plant will touch the glass next month."
+            ]
+          },
+          "acceptedAnswers": [
+            "The stem grew toward the sunlight to make food."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "picked_obs_or_pred",
+              "match": [
+                "The stem is bent toward the window.",
+                "The leaves are dark green.",
+                "The plant will touch the glass next month."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q7_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "About 30 C"
+      ],
+      "tutorNote": {
+        "rationale": "Uses numerical pattern recognition to make a quantitative prediction.",
+        "source": "KSSR Semakan Year 4 Science DLP SP 1.1.5"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_pattern_step",
+          "match": [
+            "About 70 C",
+            "About 55 C",
+            "About 0 C"
+          ],
+          "hint": "Find the steady change between each equal time step and apply it once more."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Find the steady change between each equal time step and apply it once more."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q7_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "A snail crawls 3 cm in 1 minute and 6 cm in 2 minutes. What is the best prediction for 3 minutes?",
+            "options": [
+              "About 9 cm",
+              "About 2 cm",
+              "About 6 cm",
+              "About 20 cm"
+            ]
+          },
+          "acceptedAnswers": [
+            "About 9 cm"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_pattern_step",
+              "match": [
+                "About 2 cm",
+                "About 6 cm",
+                "About 20 cm"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q7_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "A dripping tap fills 100 ml in 2 minutes and 200 ml in 4 minutes. What is the best prediction for 6 minutes?",
+            "options": [
+              "About 300 ml",
+              "About 150 ml",
+              "About 50 ml",
+              "About 600 ml"
+            ]
+          },
+          "acceptedAnswers": [
+            "About 300 ml"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_pattern_step",
+              "match": [
+                "About 150 ml",
+                "About 50 ml",
+                "About 600 ml"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q8_stretch",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "Towel B dried faster because a larger exposed surface area speeds up evaporation."
+      ],
+      "tutorNote": {
+        "rationale": "HOTS stretch: synthesizes observation with scientific causal inference.",
+        "source": "KSSR Semakan Year 4 Science DLP HOTS"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "non_scientific_explanation",
+          "match": [
+            "Towel B is blue so it dries faster.",
+            "Towel A will never dry.",
+            "Both towels had the same mass before drying."
+          ],
+          "hint": "Look for the answer that connects the visible result with a real scientific cause."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Look for the answer that connects the visible result with a real scientific cause."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q8_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Two identical ice cubes sit on a metal tray and a plastic tray. The cube on metal melts faster. Which explanation links observation and inference best?",
+            "options": [
+              "The ice on metal melted faster because metal conducts heat better than plastic.",
+              "Metal trays are always heavier than plastic trays.",
+              "The plastic tray will melt next.",
+              "Both ice cubes started as frozen water."
+            ]
+          },
+          "acceptedAnswers": [
+            "The ice on metal melted faster because metal conducts heat better than plastic."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "non_scientific_explanation",
+              "match": [
+                "Metal trays are always heavier than plastic trays.",
+                "The plastic tray will melt next.",
+                "Both ice cubes started as frozen water."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q8_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "A plant in a dark cupboard turns pale yellow while one by the window stays green. Which explanation links observation and inference best?",
+            "options": [
+              "The cupboard plant turned pale because it lacked sunlight to make chlorophyll.",
+              "The cupboard was too small for the pot.",
+              "The window plant will grow flowers tomorrow.",
+              "Both plants were watered on Monday."
+            ]
+          },
+          "acceptedAnswers": [
+            "The cupboard plant turned pale because it lacked sunlight to make chlorophyll."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "non_scientific_explanation",
+              "match": [
+                "The cupboard was too small for the pot.",
+                "The window plant will grow flowers tomorrow.",
+                "Both plants were watered on Monday."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q9_stretch",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "Measuring, then predicting"
+      ],
+      "tutorNote": {
+        "rationale": "HOTS stretch: identifies sequential scientific process skills in a multi-step scenario.",
+        "source": "KSSR Semakan Year 4 Science DLP HOTS"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_skill_sequence",
+          "match": [
+            "Classifying, then inferring",
+            "Predicting, then classifying",
+            "Inferring, then classifying"
+          ],
+          "hint": "Check what the student did in the first half of the sentence, then in the second half."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Check what the student did in the first half of the sentence, then in the second half."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q9_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "A student groups 12 rocks into smooth and rough, then explains that smooth rocks were worn by river water. Which TWO skills were used in order?",
+            "options": [
+              "Classifying, then inferring",
+              "Predicting, then measuring",
+              "Measuring, then classifying",
+              "Observing, then predicting"
+            ]
+          },
+          "acceptedAnswers": [
+            "Classifying, then inferring"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_skill_sequence",
+              "match": [
+                "Predicting, then measuring",
+                "Measuring, then classifying",
+                "Observing, then predicting"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q9_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "A student notices fuzzy green spots on damp bread and explains that moisture caused mould to grow. Which TWO skills were used in order?",
+            "options": [
+              "Observing, then inferring",
+              "Measuring, then classifying",
+              "Predicting, then classifying",
+              "Classifying, then measuring"
+            ]
+          },
+          "acceptedAnswers": [
+            "Observing, then inferring"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_skill_sequence",
+              "match": [
+                "Measuring, then classifying",
+                "Predicting, then classifying",
+                "Classifying, then measuring"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
     }
   ]
 }

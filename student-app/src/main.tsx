@@ -2,7 +2,7 @@ import {useEffect,useRef,useState} from 'react'
 import {createRoot} from 'react-dom/client'
 import {motion,useReducedMotion} from 'motion/react'
 import {api,ApiError,list,load,matches,save,settle} from './data'
-import type {Attempt,Item,Receipt,Summary} from './data'
+import type {Attempt,BlockProgress,Item,Receipt,Summary} from './data'
 import {Clock,Progress} from './Progress'
 import {Widget} from './Widgets'
 import {QuestionVisual} from './QuestionVisual'
@@ -60,14 +60,58 @@ function App(){
   </main>
 }
 
+function BrainBreak({completedSubject,nextSubject,onContinue}:{
+  completedSubject:string,nextSubject:string,onContinue:()=>void
+}){
+  const [left,setLeft]=useState(300)
+  useEffect(()=>{
+    if(left<=0) return
+    const id=window.setInterval(()=>setLeft(s=>Math.max(0,s-1)),1000)
+    return ()=>clearInterval(id)
+  },[left>0])
+  const mm=String(Math.floor(left/60)).padStart(2,'0')
+  const ss=String(left%60).padStart(2,'0')
+  return <section className="paper brain-break">
+    <span className="tag" role="status">5-Minute Brain Break</span>
+    <h2 className="my-3">Great job finishing {completedSubject}!</h2>
+    <p>Stand up, stretch your shoulders, drink some water, and rest your eyes before starting <strong>{nextSubject}</strong>.</p>
+    <div className="break-clock" aria-live="off" aria-label={`Break timer ${mm} minutes ${ss} seconds`}>{mm}:{ss}</div>
+    <div className="controls">
+      <button type="button" onClick={()=>setLeft(300)}>Reset 5:00</button>
+      <button type="button" className="primary" onClick={onContinue}>Start {nextSubject} →</button>
+    </div>
+  </section>
+}
+
+function DailyPlanBar({blocks,activeLessonId}:{blocks:BlockProgress[],activeLessonId?:string}){
+  if(!blocks.length) return null
+  return <nav className="plan-bar" aria-label="Today's tuition blocks">
+    {blocks.map(b=>{
+      const isActive=b.lessonId===activeLessonId
+      return <div key={b.lessonId} className={'plan-block'+(isActive?' active':'')+(b.completed?' done':'')}>
+        <div className="plan-head">
+          <strong>{b.subject}</strong>
+          <span className="plan-count">{b.completed?'✓ Done':`${b.done}/${b.total}`}</span>
+        </div>
+        <div className="plan-meta">
+          <span>{b.completed?'Completed':isActive?'In progress':'Up next'}</span>
+          {b.stretchUnlocked && <span className="stretch-chip">⭐ Level-Up</span>}
+        </div>
+      </div>
+    })}
+  </nav>
+}
+
 function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
   const [summary,setSummary]=useState<Summary>(),[history,setHistory]=useState<Summary[]>([])
-  const [item,setItem]=useState<Item|null>(),[answer,setAnswer]=useState('')
+  const [item,setItem]=useState<Item|null>(),[blocks,setBlocks]=useState<BlockProgress[]>([]),[answer,setAnswer]=useState('')
   const [feedback,setFeedback]=useState<{text:string,ok:boolean,id:number,reduced:boolean}|null>(null),[status,setStatus]=useState('Loading your lesson…')
   const [busy,setBusy]=useState(true),[blocked,setBlocked]=useState<(Attempt & {reason:string})[]>([])
   const [minutes,setMinutes]=useState(0)
+  const [brainBreak,setBrainBreak]=useState<{completedSubject:string,nextSubject:string}|null>(null)
   const reducedMotion=useReducedMotion()
   const lessonReduced=useRef(false)
+  const lastLesson=useRef<{lessonId:string,subject:string}|null>(null)
   const controller=useRef(new AbortController()),running=useRef(false),retry=useRef(0),timer=useRef(0)
   const draftSeq=useRef(0),retryAfter=useRef(0)
   async function refresh(){
@@ -111,11 +155,19 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
       await save([id,'history',current.day],current)
       setHistory((await list<Summary>(id,'history')).slice(-14))
       setBlocked(await list<Attempt & {reason:string}>(id,'blocked'))
-      const data=await api<{item:Item|null}>('session/daily',{},id,signal)
+      const data=await api<{item:Item|null,blocks?:BlockProgress[]}>('session/daily',{},id,signal)
+      const nextBlocks=data.blocks??[]
+      setBlocks(nextBlocks)
       if(data.item){
         lessonReduced.current=data.item.lesson.ui.motion==='reduced'
         setMinutes(data.item.lesson.yearLevel==='Standard 4'?72:85)
         setAnswer(await load<string>([id,'draft',data.item.instanceId])??'')
+        const prev=lastLesson.current
+        if(prev && prev.lessonId!==data.item.lesson.lessonId){
+          const prevBlock=nextBlocks.find(b=>b.lessonId===prev.lessonId)
+          if(prevBlock?.completed) setBrainBreak({completedSubject:prev.subject,nextSubject:data.item.lesson.subject})
+        }
+        lastLesson.current={lessonId:data.item.lesson.lessonId,subject:data.item.lesson.subject}
       }
       setItem(data.item)
       setStatus('')
@@ -161,6 +213,7 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
       <button onClick={async()=>{try{await api('auth/logout',{},id)}catch{}finally{leave('Sign in to continue.')}}}>Switch student</button></header>
     <div className="grid lg:grid-cols-[minmax(0,1fr)_340px] gap-6 items-start">
       <div className="space-y-4">
+        <DailyPlanBar blocks={blocks} activeLessonId={item?.lesson.lessonId}/>
         {feedback && <motion.p key={feedback.id} role="status"
           className={'notice '+(feedback.ok?'feedback-ok':'feedback-try')}
           initial={(reducedMotion || feedback.reduced || item?.lesson.ui.motion==='reduced')?false:(feedback.ok?{scale:0.9,opacity:0}:{x:-6,opacity:0})}
@@ -168,8 +221,9 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
           transition={(reducedMotion || feedback.reduced || item?.lesson.ui.motion==='reduced')?{duration:0}:{type:'spring',stiffness:280,damping:18}}>{feedback.text}</motion.p>}
         {blocked.map(a=><details key={a.attemptId}><summary>Answer needs review · {a.reason}</summary>
           <p>{a.answer}</p><small>Keep for your parent · {a.attemptId}</small></details>)}
-        {item?<Lesson key={item.instanceId} item={item} answer={answer} change={change} send={send} busy={busy}/>:
-          item===null && <section className="paper"><h2>All caught up!</h2><p>Come back for your next review.</p></section>}
+        {brainBreak?<BrainBreak completedSubject={brainBreak.completedSubject} nextSubject={brainBreak.nextSubject} onContinue={()=>setBrainBreak(null)}/>:
+          item?<Lesson key={item.instanceId} item={item} answer={answer} change={change} send={send} busy={busy}/>:
+          item===null && <section className="paper"><h2>All caught up!</h2><p>{blocks.length>0 && blocks.every(b=>b.completed)?'You completed all your tuition blocks for today. Come back for your next review.':'Good effort today! Come back tomorrow to continue your next block.'}</p></section>}
         <p role="status">{status}</p>
       </div>
       <aside><h2 className="capitalize mb-3">{name}’s progress</h2>
@@ -184,14 +238,16 @@ function Lesson({item,answer,change,send,busy}:{item:Item,answer:string,change:(
   const {lesson:l,prompt:p}=item
   const reduced=useReducedMotion() || l.ui.motion==='reduced'
   const isRetry=!!item.hint || item.cycle>0
+  const isStretch=item.role==='stretch'
   const showIntroWidgets=!isRetry && item.role==='diagnostic'
   const cards=item.hint?[item.hint]:item.role==='diagnostic' && !isRetry?[item.preStep]:[]
   const widgets=showIntroWidgets?l.widgets:[]
   const total=cards.length+widgets.length
-  const canRefresher=!showIntroWidgets && (item.role==='practice' || isRetry) && l.widgets.length>0
+  const canRefresher=!showIntroWidgets && (item.role==='practice' || isStretch || isRetry) && l.widgets.length>0
   return <section className={'paper lesson '+l.ui.textSize}>
-    <div className="flex flex-wrap justify-between gap-3"><span className="tag">{l.subject} · {item.role}</span>
+    <div className="flex flex-wrap justify-between gap-3"><span className="tag">{l.subject} · {isStretch?'level-up challenge':item.role}</span>
       <b>{item.cycle?'Retry '+item.cycle+' / 2':total>0?'Step '+(step+1)+' of '+(total+1):'Question'}</b></div>
+    {isStretch && <div className="stretch-banner" role="note">⭐ LEVEL-UP CHALLENGE — Unlocked for strong accuracy!</div>}
     <h2 className="my-5" lang={l.language}>{l.title}</h2>
     {total>0 && <progress value={step+1} max={total+1} aria-label="Lesson progress"/>}
     <motion.div className="my-6" key={step} initial={reduced?false:{opacity:0,y:14}} animate={{opacity:1,y:0}} transition={{duration:reduced?0:0.28}}>

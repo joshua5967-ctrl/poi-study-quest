@@ -112,7 +112,7 @@
       "required": ["questionId", "tag", "acceptedAnswers", "tutorNote", "rescueCards", "retryVariants"],
       "properties": {
         "questionId": {"$ref": "#/definitions/id"},
-        "tag": {"enum": ["diagnostic", "practice", "transfer", "retention"]},
+        "tag": {"enum": ["diagnostic", "practice", "stretch", "transfer", "retention"]},
         "acceptedAnswers": {"$ref": "#/definitions/acceptedAnswers"},
         "tutorNote": {
           "type": "object",

@@ -48,6 +48,48 @@ export function item(row:Row,hint:string|null,seedHex:string){
     questionId:base.questionId,role:base.role,preStep:base.preStep,
     prompt:promptOut,hint,cycle:row.cycle}
 }
+function planUnit(l:Row,past:Row[]){
+  const parsed=JSON.parse(l.public_json)
+  const questions:Row[]=parsed.questions
+  const diagPrac=['diagnostic','practice'].flatMap(role=>questions.filter(q=>q.role===role))
+  const stretchQs=questions.filter(q=>q.role==='stretch')
+  const transferQs=questions.filter(q=>q.role==='transfer')
+  const retention=questions.filter(q=>q.role==='retention')
+  const passed=(q:Row)=>past.some(h=>h.question_id===q.questionId && h.correct && !h.review_day &&
+    (q.role!=='transfer'||(!h.cycle && !['guided','needs_review'].includes(l.state))))
+  const diagPracDone=diagPrac.filter(passed).length
+  const firstTryOk=diagPrac.filter(q=>
+    past.some(h=>h.question_id===q.questionId && h.correct && h.cycle===0 && !h.review_day) &&
+    !past.some(h=>h.question_id===q.questionId && !h.correct && !h.review_day)
+  ).length
+  const stretchUnlocked=stretchQs.length>0 && diagPrac.length>0 && diagPracDone===diagPrac.length && (firstTryOk/diagPrac.length)>=0.75
+  const sequence=[...diagPrac,...(stretchUnlocked?stretchQs:[]),...transferQs]
+  return {parsed,sequence,retention,passed,stretchUnlocked}
+}
+function buildBlocks(lessons:Row[],history:Row[],t:number){
+  const seen=new Set<string>()
+  const blocks:{lessonId:string,subject:string,title:string,done:number,total:number,completed:boolean,stretchUnlocked:boolean}[]=[]
+  for(const l of lessons){
+    if(seen.has(l.skill_id)) continue
+    seen.add(l.skill_id)
+    const past=history.filter(h=>h.skill_id===l.skill_id)
+    const {parsed,sequence,passed,stretchUnlocked}=planUnit(l,past)
+    const isDue=l.due_at!==null && l.due_at<=t
+    const isScheduledLater=!isDue && (l.day_offset!==null || l.state==='mastered')
+    const total=isDue?1:sequence.length
+    const done=isDue?0:isScheduledLater?total:sequence.filter(passed).length
+    blocks.push({
+      lessonId:parsed.lessonId,
+      subject:parsed.subject,
+      title:parsed.title,
+      done,
+      total,
+      completed:isScheduledLater || (!isDue && done>=total),
+      stretchUnlocked
+    })
+  }
+  return blocks
+}
 export async function daily(env:Env,s:Student,t=now()){
   const {DB:db,ATTEMPT_SECRET:secret}=env
   const id=s.student_id
@@ -56,9 +98,6 @@ export async function daily(env:Env,s:Student,t=now()){
     JOIN lesson_versions l USING(lesson_id,version)
     LEFT JOIN attempts a ON a.instance_id=i.previous_instance_id
     WHERE i.student_id=? AND i.closed_at IS NULL`,id).first<Row>()
-  if(open && open.expires_at>t && open.retired_at===null) return {day:day(t),item:item(open,open.hint,await shuffleSeed(secret,open.instance_id))}
-  const actions=[guard(db,s)]
-  if(open) actions.push(stmt(db,'UPDATE question_instances SET closed_at=? WHERE instance_id=?',t,open.instance_id))
   const lessons=(await stmt(db,`SELECT l.*,m.state,r.day_offset,r.due_at FROM lesson_versions l
     LEFT JOIN skill_mastery m ON m.skill_id=l.skill_id AND m.student_id=?
     LEFT JOIN review_schedule r ON r.skill_id=l.skill_id AND r.student_id=? AND r.completed_at IS NULL
@@ -66,6 +105,10 @@ export async function daily(env:Env,s:Student,t=now()){
   const history=(await stmt(db,`SELECT i.skill_id,i.question_id,i.cycle,i.review_day,a.correct,a.submitted_at,
     json_extract(a.acknowledged_json,'$.next') follow FROM attempts a JOIN question_instances i USING(instance_id)
     WHERE a.student_id=? ORDER BY a.rowid DESC`,id).all<Row>()).results
+  const blocks=buildBlocks(lessons,history,t)
+  if(open && open.expires_at>t && open.retired_at===null) return {day:day(t),item:item(open,open.hint,await shuffleSeed(secret,open.instance_id)),blocks}
+  const actions=[guard(db,s)]
+  if(open) actions.push(stmt(db,'UPDATE question_instances SET closed_at=? WHERE instance_id=?',t,open.instance_id))
   const target=history.length?JSON.parse(history[0].follow):null
   const forced=target?.kind==='prerequisite'?lessons.find(l=>l.lesson_id===target.lessonId && l.version===target.version):null
   if(forced && !forced.day_offset && forced.state!=='mastered') lessons.unshift(forced)
@@ -75,21 +118,18 @@ export async function daily(env:Env,s:Student,t=now()){
     if(seen.has(l.skill_id)) continue
     seen.add(l.skill_id)
     if(!due && (l.day_offset || l.state==='mastered')) continue
-    const questions:Row[]=JSON.parse(l.public_json).questions
     const past=history.filter(h=>h.skill_id===l.skill_id)
     const last=past[0]
     if(!due && last && !last.correct && last.cycle===2 && day(last.submitted_at)===day(t) && forced!==l) continue
-    const sequence=['diagnostic','practice','transfer'].flatMap(role=>questions.filter(q=>q.role===role))
-    const retention=questions.filter(q=>q.role==='retention')
+    const {sequence,retention,passed}=planUnit(l,past)
     const q=due?retention[[3,7,14].indexOf(l.day_offset)%retention.length]:
-      sequence.find(q=>!past.some(h=>h.question_id===q.questionId && h.correct && !h.review_day &&
-        (q.role!=='transfer'||(!h.cycle && !['guided','needs_review'].includes(l.state)))))??sequence.at(-1)!
+      sequence.find(q=>!passed(q))??sequence.at(-1)!
     const next=issue(db,id,l,q,t,l.day_offset)
     await db.batch([...actions,next.insert])
-    return {day:day(t),item:item(next.row,null,await shuffleSeed(secret,next.row.instance_id))}
+    return {day:day(t),item:item(next.row,null,await shuffleSeed(secret,next.row.instance_id)),blocks}
   }
   if(open) await db.batch(actions)
-  return {day:day(t),item:null}
+  return {day:day(t),item:null,blocks}
 }
 export async function summary(db:D1Database,s:Student,t=now()){
   const id=s.student_id,start=t-(t+28800)%86400

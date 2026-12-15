@@ -109,6 +109,110 @@
           }
         }
       }
+    },
+    {
+      "questionId": "q5_prac",
+      "role": "practice",
+      "preStep": "Constant variables are every factor kept identical so the test stays fair.",
+      "prompt": {
+        "kind": "choice",
+        "text": "In the sugar-dissolving experiment (testing water at 20 C, 40 C, and 60 C), which factor MUST be kept constant for a fair test?",
+        "options": [
+          "Mass of sugar and volume of water",
+          "Time taken for sugar to dissolve",
+          "Temperature of the water",
+          "Final temperature of the room next day"
+        ],
+        "visual": {
+          "kind": "science-scene",
+          "caption": "Only water temperature should differ — what must stay identical across all 3 beakers?",
+          "params": {
+            "scene": "temp-beakers"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q6_prac",
+      "role": "practice",
+      "preStep": "A scientific hypothesis states a testable relationship between the manipulated variable and the responding variable.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Which statement is a testable scientific hypothesis for the sugar-dissolving experiment?",
+        "options": [
+          "The higher the water temperature, the shorter the time taken for sugar to dissolve.",
+          "Hot water looks clearer than cold water.",
+          "Sugar is sweeter than salt.",
+          "Beakers are made of borosilicate glass."
+        ],
+        "visual": {
+          "kind": "science-scene",
+          "caption": "A strong hypothesis links what you change to what you measure.",
+          "params": {
+            "scene": "stopwatch-beaker"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q7_prac",
+      "role": "practice",
+      "preStep": "Recall the metric prefix kilo- means 1000.",
+      "prompt": {
+        "kind": "text",
+        "text": "Convert 2.5 kg into grams (g). Type only the number.",
+        "visual": {
+          "kind": "science-scene",
+          "caption": "Standard lab mass balance — convert kilograms to grams.",
+          "params": {
+            "scene": "mass-balance"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q8_stretch",
+      "role": "stretch",
+      "preStep": "Think about human reaction time when starting and stopping a stopwatch.",
+      "prompt": {
+        "kind": "choice",
+        "text": "A student repeats the pendulum timing 3 times for each length and calculates the average. Why is repeating trials important?",
+        "options": [
+          "To reduce random human reaction-time errors and improve reliability.",
+          "To change the manipulated variable three times.",
+          "To avoid keeping constant variables the same.",
+          "To make the pendulum bob heavier."
+        ],
+        "visual": {
+          "kind": "science-scene",
+          "caption": "Why take 3 stopwatch readings and average them instead of relying on 1?",
+          "params": {
+            "scene": "stopwatch-beaker"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q9_stretch",
+      "role": "stretch",
+      "preStep": "Compare Pot 1 (with fertilizer) against Pot 2 (no fertilizer, same water and light).",
+      "prompt": {
+        "kind": "choice",
+        "text": "A student tests if fertilizer X makes bean plants grow taller. Pot 1 gets fertilizer X and 50 ml water daily; Pot 2 gets no fertilizer and 50 ml water daily under identical light. What is the role of Pot 2?",
+        "options": [
+          "It is the control setup used for comparison.",
+          "It is an unfair test because it has no fertilizer.",
+          "It is the responding variable.",
+          "It is a parallax error."
+        ],
+        "visual": {
+          "kind": "science-scene",
+          "caption": "Both pots get identical water and light — why keep Pot 2 without fertilizer?",
+          "params": {
+            "scene": "unfair-plants"
+          }
+        }
+      }
     }
   ]
 }

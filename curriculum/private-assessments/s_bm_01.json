@@ -382,6 +382,445 @@
           ]
         }
       ]
+    },
+    {
+      "questionId": "q5_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "di"
+      ],
+      "tutorNote": {
+        "rationale": "Practices using di before physical locations.",
+        "source": "KP2027 Bahasa Melayu Tingkatan 1 Tatabahasa"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_location_prep",
+          "match": [
+            "pada",
+            "dari",
+            "daripada"
+          ],
+          "hint": "Perhatikan sama ada kata nama selepas tempat kosong ialah tempat fizikal."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Kenal pasti fungsi kata nama selepas tempat kosong."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q5_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pilih kata sendi nama yang betul: Buku rujukan itu disimpan ____ perpustakaan.",
+            "options": [
+              "di",
+              "pada",
+              "ke",
+              "daripada"
+            ]
+          },
+          "acceptedAnswers": [
+            "di"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_location_prep",
+              "match": [
+                "pada",
+                "ke",
+                "daripada"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q5_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pilih kata sendi nama yang betul: Pameran sains diadakan ____ dewan besar.",
+            "options": [
+              "di",
+              "pada",
+              "dari",
+              "daripada"
+            ]
+          },
+          "acceptedAnswers": [
+            "di"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_location_prep",
+              "match": [
+                "pada",
+                "dari",
+                "daripada"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q6_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "dari"
+      ],
+      "tutorNote": {
+        "rationale": "Practices using dari for ATM (Arah, Tempat, Masa).",
+        "source": "KP2027 Bahasa Melayu Tingkatan 1 Tatabahasa"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "daripada_for_atm",
+          "match": [
+            "daripada",
+            "pada",
+            "di"
+          ],
+          "hint": "Semak sama ada frasa itu menyatakan arah, tempat atau masa."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Bezakan penggunaan untuk arah/tempat/masa daripada orang/bahan."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q6_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pilih kata sendi nama yang betul: Hujan lebat turun ____ pagi tadi.",
+            "options": [
+              "dari",
+              "daripada",
+              "di",
+              "ke"
+            ]
+          },
+          "acceptedAnswers": [
+            "dari"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "daripada_for_atm",
+              "match": [
+                "daripada",
+                "di",
+                "ke"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q6_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pilih kata sendi nama yang betul: Angin monsun bertiup ____ arah timur laut.",
+            "options": [
+              "dari",
+              "daripada",
+              "pada",
+              "di"
+            ]
+          },
+          "acceptedAnswers": [
+            "dari"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "daripada_for_atm",
+              "match": [
+                "daripada",
+                "pada",
+                "di"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q7_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "daripada",
+        "Daripada"
+      ],
+      "tutorNote": {
+        "rationale": "Practices using daripada for comparisons.",
+        "source": "KP2027 Bahasa Melayu Tingkatan 1 Tatabahasa"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "dari_for_comparison",
+          "match": [
+            "dari",
+            "Dari",
+            "pada",
+            "di"
+          ],
+          "hint": "Ayat ini membuat perbandingan antara dua perkara."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Kenal pasti kata sendi nama yang digunakan untuk perbandingan."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q7_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Lengkapkan ayat dengan satu kata sendi nama yang betul: Markah Ali lebih tinggi ____ markah bulan lalu."
+          },
+          "acceptedAnswers": [
+            "daripada",
+            "Daripada"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "dari_for_comparison",
+              "match": [
+                "dari",
+                "Dari",
+                "pada",
+                "di"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q7_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Lengkapkan ayat dengan satu kata sendi nama yang betul: Kotak ini lebih berat ____ kotak itu."
+          },
+          "acceptedAnswers": [
+            "daripada",
+            "Daripada"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "dari_for_comparison",
+              "match": [
+                "dari",
+                "Dari",
+                "pada",
+                "di"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q8_stretch",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "Surat penghargaan itu diterima daripada pengetua pada pagi tadi."
+      ],
+      "tutorNote": {
+        "rationale": "HOTS stretch: multi-clause grammatical error spotting across two prepositions per sentence.",
+        "source": "KP2027 Bahasa Melayu Tingkatan 1 KBAT"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "missed_double_error",
+          "match": [
+            "Surat penghargaan itu diterima dari pengetua di pagi tadi.",
+            "Meja itu diperbuat dari kayu di pukul lapan.",
+            "Kami bertolak daripada Melaka di hari Ahad."
+          ],
+          "hint": "Semak kedua-dua kata sendi nama dalam setiap ayat."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Pastikan setiap kata sendi nama dalam ayat sesuai dengan konteksnya."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q8_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pilih ayat yang betul tatabahasanya:",
+            "options": [
+              "Kereta api itu tiba dari utara pada pukul 9.00 pagi.",
+              "Kereta api itu tiba daripada utara di pukul 9.00 pagi.",
+              "Hadiah itu diberi dari guru di hari Selasa.",
+              "Beg ini diperbuat dari kulit di kilang itu."
+            ]
+          },
+          "acceptedAnswers": [
+            "Kereta api itu tiba dari utara pada pukul 9.00 pagi."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "missed_double_error",
+              "match": [
+                "Kereta api itu tiba daripada utara di pukul 9.00 pagi.",
+                "Hadiah itu diberi dari guru di hari Selasa.",
+                "Beg ini diperbuat dari kulit di kilang itu."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q8_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pilih ayat yang tepat penggunaan kata sendi namanya:",
+            "options": [
+              "Cawan ini diperbuat daripada kaca dan disimpan di almari.",
+              "Cawan ini diperbuat dari kaca dan disimpan pada almari.",
+              "Kami menunggu daripada petang di pukul lima.",
+              "Surat ini datang dari cikgu pada dewan."
+            ]
+          },
+          "acceptedAnswers": [
+            "Cawan ini diperbuat daripada kaca dan disimpan di almari."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "missed_double_error",
+              "match": [
+                "Cawan ini diperbuat dari kaca dan disimpan pada almari.",
+                "Kami menunggu daripada petang di pukul lima.",
+                "Surat ini datang dari cikgu pada dewan."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q9_stretch",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "Menghargai keamanan negara dan belajar bersungguh-sungguh."
+      ],
+      "tutorNote": {
+        "rationale": "HOTS stretch: applies KOMSAS moral value to real-life student citizenship.",
+        "source": "Antologi KOMSAS Tingkatan 1 Kuingin Berterima Kasih"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "negative_value_selected",
+          "match": [
+            "Melupakan jasa tokoh sejarah kerana sudah lama berlalu.",
+            "Hanya mementingkan diri sendiri tanpa membantu rakan.",
+            "Mengabaikan peraturan sekolah setiap hari."
+          ],
+          "hint": "Pilih tindakan positif yang selari dengan semangat menghargai jasa."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Pilih sikap murni yang mencerminkan kesyukuran."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q9_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mengapakah penyajak menghargai tanah dan hujan dalam sajak Kuingin Berterima Kasih?",
+            "options": [
+              "Kerana alam sekitar memberi rezeki dan kehidupan kepada manusia.",
+              "Kerana hujan membuatkan semua orang tidak perlu bekerja.",
+              "Kerana tanah hanya digunakan untuk membina bangunan tinggi.",
+              "Kerana alam tidak mempunyai kaitan dengan manusia."
+            ]
+          },
+          "acceptedAnswers": [
+            "Kerana alam sekitar memberi rezeki dan kehidupan kepada manusia."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "negative_value_selected",
+              "match": [
+                "Kerana hujan membuatkan semua orang tidak perlu bekerja.",
+                "Kerana tanah hanya digunakan untuk membina bangunan tinggi.",
+                "Kerana alam tidak mempunyai kaitan dengan manusia."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q9_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Bagaimanakah kita boleh menunjukkan nilai kesyukuran di sekolah seperti dalam sajak tersebut?",
+            "options": [
+              "Mengucapkan terima kasih kepada guru dan menjaga kemudahan sekolah.",
+              "Merosakkan kerusi meja di dalam kelas.",
+              "Enggan berkongsi nota dengan rakan sekelas.",
+              "Datang lewat ke perhimpunan setiap minggu."
+            ]
+          },
+          "acceptedAnswers": [
+            "Mengucapkan terima kasih kepada guru dan menjaga kemudahan sekolah."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "negative_value_selected",
+              "match": [
+                "Merosakkan kerusi meja di dalam kelas.",
+                "Enggan berkongsi nota dengan rakan sekelas.",
+                "Datang lewat ke perhimpunan setiap minggu."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
     }
   ]
 }

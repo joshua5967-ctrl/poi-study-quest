@@ -51,9 +51,21 @@
           "audioText": "哪一个词语的意思是 school？",
           "englishGuide": "Which Chinese word means \"school\"?",
           "glossary": [
-            { "term": "哪一个", "pinyin": "nǎ yī gè", "en": "which one" },
-            { "term": "词语", "pinyin": "cí yǔ", "en": "word / phrase" },
-            { "term": "的意思是", "pinyin": "de yì si shì", "en": "means" }
+            {
+              "term": "哪一个",
+              "pinyin": "nǎ yī gè",
+              "en": "which one"
+            },
+            {
+              "term": "词语",
+              "pinyin": "cí yǔ",
+              "en": "word / phrase"
+            },
+            {
+              "term": "的意思是",
+              "pinyin": "de yì si shì",
+              "en": "means"
+            }
           ]
         },
         "visual": {
@@ -77,10 +89,26 @@
           "audioText": "请写出 library 的中文词语，简体或繁体都可以。",
           "englishGuide": "Please write the Chinese word for \"library\" (Simplified or Traditional Chinese are both accepted).",
           "glossary": [
-            { "term": "请写出", "pinyin": "qǐng xiě chū", "en": "please write" },
-            { "term": "中文词语", "pinyin": "Zhōng wén cí yǔ", "en": "Chinese word" },
-            { "term": "简体或繁体", "pinyin": "jiǎn tǐ huò fán tǐ", "en": "Simplified or Traditional" },
-            { "term": "都可以", "pinyin": "dōu kě yǐ", "en": "both are OK" }
+            {
+              "term": "请写出",
+              "pinyin": "qǐng xiě chū",
+              "en": "please write"
+            },
+            {
+              "term": "中文词语",
+              "pinyin": "Zhōng wén cí yǔ",
+              "en": "Chinese word"
+            },
+            {
+              "term": "简体或繁体",
+              "pinyin": "jiǎn tǐ huò fán tǐ",
+              "en": "Simplified or Traditional"
+            },
+            {
+              "term": "都可以",
+              "pinyin": "dōu kě yǐ",
+              "en": "both are OK"
+            }
           ]
         },
         "visual": {
@@ -110,11 +138,31 @@
           "audioText": "下课时，我和好，空白，一起去食堂吃东西。",
           "englishGuide": "During recess, I go together with my good ____ to the canteen to eat.",
           "glossary": [
-            { "term": "下课时", "pinyin": "xià kè shí", "en": "during recess / after class" },
-            { "term": "我和好", "pinyin": "wǒ hé hǎo", "en": "I and my good ..." },
-            { "term": "一起", "pinyin": "yī qǐ", "en": "together" },
-            { "term": "食堂", "pinyin": "shí táng", "en": "canteen" },
-            { "term": "吃东西", "pinyin": "chī dōng xi", "en": "eat food" }
+            {
+              "term": "下课时",
+              "pinyin": "xià kè shí",
+              "en": "during recess / after class"
+            },
+            {
+              "term": "我和好",
+              "pinyin": "wǒ hé hǎo",
+              "en": "I and my good ..."
+            },
+            {
+              "term": "一起",
+              "pinyin": "yī qǐ",
+              "en": "together"
+            },
+            {
+              "term": "食堂",
+              "pinyin": "shí táng",
+              "en": "canteen"
+            },
+            {
+              "term": "吃东西",
+              "pinyin": "chī dōng xi",
+              "en": "eat food"
+            }
           ]
         },
         "visual": {
@@ -138,9 +186,21 @@
           "audioText": "请写出 teacher 的中文词语，简体或繁体都可以。",
           "englishGuide": "Please write the Chinese word for \"teacher\" (Simplified or Traditional Chinese are both accepted).",
           "glossary": [
-            { "term": "请写出", "pinyin": "qǐng xiě chū", "en": "please write" },
-            { "term": "中文词语", "pinyin": "Zhōng wén cí yǔ", "en": "Chinese word" },
-            { "term": "都可以", "pinyin": "dōu kě yǐ", "en": "both are OK" }
+            {
+              "term": "请写出",
+              "pinyin": "qǐng xiě chū",
+              "en": "please write"
+            },
+            {
+              "term": "中文词语",
+              "pinyin": "Zhōng wén cí yǔ",
+              "en": "Chinese word"
+            },
+            {
+              "term": "都可以",
+              "pinyin": "dōu kě yǐ",
+              "en": "both are OK"
+            }
           ]
         },
         "visual": {
@@ -148,6 +208,245 @@
           "caption": "Who teaches us in front of the classroom board?",
           "params": {
             "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q5_prac",
+      "role": "practice",
+      "preStep": "先听读音，再分辨哪一个词语表示人物。",
+      "prompt": {
+        "kind": "choice",
+        "text": "哪一个词语的意思是 teacher？",
+        "options": [
+          "老师",
+          "学校",
+          "图书馆",
+          "食堂"
+        ],
+        "support": {
+          "pinyin": "Nǎ yī gè cí yǔ de yì si shì teacher?",
+          "audioText": "哪一个词语的意思是 teacher？",
+          "englishGuide": "Which Chinese word means \"teacher\"?",
+          "glossary": [
+            {
+              "term": "哪一个",
+              "pinyin": "nǎ yī gè",
+              "en": "which one"
+            },
+            {
+              "term": "词语",
+              "pinyin": "cí yǔ",
+              "en": "word / phrase"
+            },
+            {
+              "term": "的意思是",
+              "pinyin": "de yì si shì",
+              "en": "means"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Look at the classroom scene — which word names this person?",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q6_prac",
+      "role": "practice",
+      "preStep": "先读懂句子的意思，再选出正确的学校地点。",
+      "prompt": {
+        "kind": "choice",
+        "text": "哪一个词语表示我们吃午饭和买食物的地方？",
+        "options": [
+          "食堂",
+          "课室",
+          "黑板",
+          "书包"
+        ],
+        "support": {
+          "pinyin": "Nǎ yī gè cí yǔ biǎo shì wǒ men chī wǔ fàn hé mǎi shí wù de dì fang?",
+          "audioText": "哪一个词语表示我们吃午饭和买食物的地方？",
+          "englishGuide": "Which Chinese word names the place where we eat lunch and buy food?",
+          "glossary": [
+            {
+              "term": "表示",
+              "pinyin": "biǎo shì",
+              "en": "means / refers to"
+            },
+            {
+              "term": "吃午饭",
+              "pinyin": "chī wǔ fàn",
+              "en": "eat lunch"
+            },
+            {
+              "term": "买食物",
+              "pinyin": "mǎi shí wù",
+              "en": "buy food"
+            },
+            {
+              "term": "地方",
+              "pinyin": "dì fang",
+              "en": "place"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Look at the food and drink on the table — which school place is this?",
+          "params": {
+            "scene": "canteen"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q7_prac",
+      "role": "practice",
+      "preStep": "想一想每天背去学校装书的物品，再写出两个汉字。",
+      "prompt": {
+        "kind": "text",
+        "text": "请写出“schoolbag”的中文词语（简体或繁体都可以）：",
+        "support": {
+          "pinyin": "Qǐng xiě chū \"schoolbag\" de Zhōng wén cí yǔ (jiǎn tǐ huò fán tǐ dōu kě yǐ):",
+          "audioText": "请写出 schoolbag 的中文词语，简体或繁体都可以。",
+          "englishGuide": "Please write the Chinese word for \"schoolbag\" (Simplified or Traditional Chinese are both accepted).",
+          "glossary": [
+            {
+              "term": "请写出",
+              "pinyin": "qǐng xiě chū",
+              "en": "please write"
+            },
+            {
+              "term": "中文词语",
+              "pinyin": "Zhōng wén cí yǔ",
+              "en": "Chinese word"
+            },
+            {
+              "term": "简体或繁体",
+              "pinyin": "jiǎn tǐ huò fán tǐ",
+              "en": "Simplified or Traditional"
+            },
+            {
+              "term": "都可以",
+              "pinyin": "dōu kě yǐ",
+              "en": "both are OK"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "What bag do you carry on your back to school every morning?",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q8_stretch",
+      "role": "stretch",
+      "preStep": "通读整句话，看动作“走进”后面应该搭配哪一个地方。",
+      "prompt": {
+        "kind": "choice",
+        "text": "上课铃响了，同学们快步走进____，准备听老师讲课。",
+        "options": [
+          "课室",
+          "食堂",
+          "书包",
+          "朋友"
+        ],
+        "support": {
+          "pinyin": "Shàng kè líng xiǎng le, tóng xué men kuài bù zǒu jìn ____, zhǔn bèi tīng lǎo shī jiǎng kè.",
+          "audioText": "上课铃响了，同学们快步走进，空白，准备听老师讲课。",
+          "englishGuide": "The class bell rang; classmates walk quickly into the ____, getting ready to listen to the teacher.",
+          "glossary": [
+            {
+              "term": "上课铃",
+              "pinyin": "shàng kè líng",
+              "en": "class bell"
+            },
+            {
+              "term": "同学们",
+              "pinyin": "tóng xué men",
+              "en": "classmates"
+            },
+            {
+              "term": "走进",
+              "pinyin": "zǒu jìn",
+              "en": "walk into"
+            },
+            {
+              "term": "准备",
+              "pinyin": "zhǔn bèi",
+              "en": "get ready"
+            },
+            {
+              "term": "讲课",
+              "pinyin": "jiǎng kè",
+              "en": "teach a lesson"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "The class bell just rang — which room do students walk into?",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q9_stretch",
+      "role": "stretch",
+      "preStep": "逐一读四个句子，挑出意思最合理、词语搭配最正确的一句。",
+      "prompt": {
+        "kind": "choice",
+        "text": "下列哪一个句子中的词语用得最正确？",
+        "options": [
+          "我在图书馆安静地看书。",
+          "我在书包里吃午饭。",
+          "我和黑板一起去食堂。",
+          "我背着课室去上学。"
+        ],
+        "support": {
+          "pinyin": "Xià liè nǎ yī gè jù zi zhōng de cí yǔ yòng de zuì zhèng què?",
+          "audioText": "下列哪一个句子中的词语用得最正确？",
+          "englishGuide": "Which of the following sentences uses the vocabulary word most correctly?",
+          "glossary": [
+            {
+              "term": "下列",
+              "pinyin": "xià liè",
+              "en": "the following"
+            },
+            {
+              "term": "句子",
+              "pinyin": "jù zi",
+              "en": "sentence"
+            },
+            {
+              "term": "用得",
+              "pinyin": "yòng de",
+              "en": "used"
+            },
+            {
+              "term": "最正确",
+              "pinyin": "zuì zhèng què",
+              "en": "most correct"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Read each sentence carefully — only one makes real-world sense!",
+          "params": {
+            "scene": "school"
           }
         }
       }

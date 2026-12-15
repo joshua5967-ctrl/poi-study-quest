@@ -108,6 +108,110 @@
           }
         }
       }
+    },
+    {
+      "questionId": "q5_prac",
+      "role": "practice",
+      "preStep": "Multiply both the top and bottom numbers by the same factor to reach denominator 12.",
+      "prompt": {
+        "kind": "text",
+        "text": "Complete the equivalent fraction: 2/3 = ?/12. Type only the missing top number.",
+        "visual": {
+          "kind": "fraction-bar",
+          "caption": "Match the shaded length of 2/3 on the 12-piece bar below.",
+          "params": {
+            "parts": 3,
+            "shaded": 2,
+            "targetParts": 12
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q6_prac",
+      "role": "practice",
+      "preStep": "For any fraction equal to 1/2, the bottom number is always double the top number.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Which fraction is NOT equal to 1/2?",
+        "options": [
+          "3/8",
+          "3/6",
+          "4/8",
+          "5/10"
+        ],
+        "visual": {
+          "kind": "fraction-bar",
+          "caption": "Check each choice against this 1/2 bar — which fraction does NOT match half?",
+          "params": {
+            "parts": 2,
+            "shaded": 1
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q7_prac",
+      "role": "practice",
+      "preStep": "Find the largest common factor of 4 and 12, then divide both top and bottom by it.",
+      "prompt": {
+        "kind": "text",
+        "text": "Write 4/12 in its simplest form (example format: 1/2).",
+        "visual": {
+          "kind": "fraction-bar",
+          "caption": "Group the 12 pieces in sets of 4 — how many groups are shaded?",
+          "params": {
+            "parts": 12,
+            "shaded": 4,
+            "groupSize": 4
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q8_stretch",
+      "role": "stretch",
+      "preStep": "Convert all three pizza fractions to denominator 8 so you can compare them directly.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Three friends share identical pizzas. Siti eats 3/4, Lim eats 5/8, and Kumar eats 1/2. Who ate the smallest share?",
+        "options": [
+          "Kumar",
+          "Lim",
+          "Siti",
+          "All ate the same"
+        ],
+        "visual": {
+          "kind": "fraction-compare",
+          "caption": "Compare Siti (3/4) and Lim (5/8), then compare both against half a pizza (1/2).",
+          "params": {
+            "aLabel": "Siti (3/4)",
+            "aParts": 4,
+            "aShaded": 3,
+            "bLabel": "Lim (5/8)",
+            "bParts": 8,
+            "bShaded": 5
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q9_stretch",
+      "role": "stretch",
+      "preStep": "First find how many of the 12 parts are painted blue (3/4 = ?/12), then find the remaining unshaded parts.",
+      "prompt": {
+        "kind": "text",
+        "text": "A ribbon is cut into 12 equal parts. 3/4 of the ribbon is painted blue. How many parts are NOT painted blue? Type only the number.",
+        "visual": {
+          "kind": "fraction-bar",
+          "caption": "Match 3/4 on the 12-part ribbon, then count the unshaded parts.",
+          "params": {
+            "parts": 4,
+            "shaded": 3,
+            "targetParts": 12
+          }
+        }
+      }
     }
   ]
 }

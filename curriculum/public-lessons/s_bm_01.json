@@ -46,10 +46,22 @@
           "audioText": "Pilih kata sendi nama yang betul: Mesyuarat kelab sains akan bermula, tempat kosong, pukul tiga petang.",
           "englishGuide": "Choose the correct preposition: The science club meeting will start ____ 3:00 pm.",
           "glossary": [
-            { "term": "kata sendi nama", "en": "preposition" },
-            { "term": "mesyuarat", "en": "meeting" },
-            { "term": "akan bermula", "en": "will start" },
-            { "term": "pukul 3.00 petang", "en": "3:00 in the afternoon (time)" }
+            {
+              "term": "kata sendi nama",
+              "en": "preposition"
+            },
+            {
+              "term": "mesyuarat",
+              "en": "meeting"
+            },
+            {
+              "term": "akan bermula",
+              "en": "will start"
+            },
+            {
+              "term": "pukul 3.00 petang",
+              "en": "3:00 in the afternoon (time)"
+            }
           ]
         },
         "visual": {
@@ -78,12 +90,30 @@
           "audioText": "Pilih ayat yang menggunakan kata sendi nama daripada dengan tepat.",
           "englishGuide": "Choose the sentence that uses the preposition 'daripada' accurately:",
           "glossary": [
-            { "term": "ayat", "en": "sentence" },
-            { "term": "menggunakan", "en": "uses" },
-            { "term": "dengan tepat", "en": "accurately / correctly" },
-            { "term": "hadiah", "en": "gift" },
-            { "term": "dewan", "en": "hall" },
-            { "term": "arah", "en": "direction" }
+            {
+              "term": "ayat",
+              "en": "sentence"
+            },
+            {
+              "term": "menggunakan",
+              "en": "uses"
+            },
+            {
+              "term": "dengan tepat",
+              "en": "accurately / correctly"
+            },
+            {
+              "term": "hadiah",
+              "en": "gift"
+            },
+            {
+              "term": "dewan",
+              "en": "hall"
+            },
+            {
+              "term": "arah",
+              "en": "direction"
+            }
           ]
         },
         "visual": {
@@ -112,10 +142,22 @@
           "audioText": "Apakah nilai murni utama yang ditonjolkan melalui sajak Kuingin Berterima Kasih?",
           "englishGuide": "What is the main moral value highlighted in the poem 'Kuingin Berterima Kasih' (I Want to Say Thank You)?",
           "glossary": [
-            { "term": "nilai murni", "en": "moral value" },
-            { "term": "utama", "en": "main / primary" },
-            { "term": "ditonjolkan", "en": "highlighted / shown" },
-            { "term": "sajak", "en": "poem" }
+            {
+              "term": "nilai murni",
+              "en": "moral value"
+            },
+            {
+              "term": "utama",
+              "en": "main / primary"
+            },
+            {
+              "term": "ditonjolkan",
+              "en": "highlighted / shown"
+            },
+            {
+              "term": "sajak",
+              "en": "poem"
+            }
           ]
         },
         "visual": {
@@ -138,11 +180,26 @@
           "audioText": "Lengkapkan ayat dengan satu perkataan yang betul: Meja belajar ini diperbuat, tempat kosong, kayu jati.",
           "englishGuide": "Complete the sentence with one correct word: This study desk is made ____ teak wood.",
           "glossary": [
-            { "term": "lengkapkan ayat", "en": "complete the sentence" },
-            { "term": "satu perkataan", "en": "one word" },
-            { "term": "meja belajar", "en": "study desk" },
-            { "term": "diperbuat", "en": "is made" },
-            { "term": "kayu jati", "en": "teak wood" }
+            {
+              "term": "lengkapkan ayat",
+              "en": "complete the sentence"
+            },
+            {
+              "term": "satu perkataan",
+              "en": "one word"
+            },
+            {
+              "term": "meja belajar",
+              "en": "study desk"
+            },
+            {
+              "term": "diperbuat",
+              "en": "is made"
+            },
+            {
+              "term": "kayu jati",
+              "en": "teak wood"
+            }
           ]
         },
         "visual": {
@@ -150,6 +207,212 @@
           "caption": "A wooden study desk crafted out of teak wood (kayu jati).",
           "params": {
             "scene": "teak-desk"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q5_prac",
+      "role": "practice",
+      "preStep": "Perhatikan jenis kata nama selepas tempat kosong sebelum memilih kata sendi nama.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Pilih kata sendi nama yang betul: Murid-murid berkumpul ____ padang sekolah sebelum acara bermula.",
+        "options": [
+          "di",
+          "pada",
+          "dari",
+          "daripada"
+        ],
+        "support": {
+          "audioText": "Pilih kata sendi nama yang betul: Murid-murid berkumpul, tempat kosong, padang sekolah sebelum acara bermula.",
+          "englishGuide": "Choose the correct preposition: The students gather ____ the school field before the event starts.",
+          "glossary": [
+            {
+              "term": "murid-murid",
+              "en": "students"
+            },
+            {
+              "term": "berkumpul",
+              "en": "gather"
+            },
+            {
+              "term": "padang sekolah",
+              "en": "school field"
+            },
+            {
+              "term": "sebelum acara bermula",
+              "en": "before the event starts"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Look at the noun right after the blank: padang sekolah (school field).",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q6_prac",
+      "role": "practice",
+      "preStep": "Kenal pasti sama ada frasa selepas tempat kosong menunjukkan arah, tempat, masa atau orang.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Pilih kata sendi nama yang betul: Bas ekspres itu baru bertolak ____ Johor Bahru.",
+        "options": [
+          "dari",
+          "daripada",
+          "pada",
+          "di"
+        ],
+        "support": {
+          "audioText": "Pilih kata sendi nama yang betul: Bas ekspres itu baru bertolak, tempat kosong, Johor Bahru.",
+          "englishGuide": "Choose the correct preposition: The express bus just departed ____ Johor Bahru.",
+          "glossary": [
+            {
+              "term": "bas ekspres",
+              "en": "express bus"
+            },
+            {
+              "term": "baru bertolak",
+              "en": "just departed"
+            },
+            {
+              "term": "Johor Bahru",
+              "en": "Johor Bahru (place name)"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Notice what follows the blank: Johor Bahru (a place of departure).",
+          "params": {
+            "scene": "preposition-strip"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q7_prac",
+      "role": "practice",
+      "preStep": "Perhatikan perkataan perbandingan dalam ayat ini sebelum melengkapkan tempat kosong.",
+      "prompt": {
+        "kind": "text",
+        "text": "Lengkapkan ayat dengan satu kata sendi nama yang betul: Lukisan ini lebih kemas ____ lukisan semalam.",
+        "support": {
+          "audioText": "Lengkapkan ayat dengan satu kata sendi nama yang betul: Lukisan ini lebih kemas, tempat kosong, lukisan semalam.",
+          "englishGuide": "Complete the sentence with one correct preposition: This drawing is neater ____ yesterday's drawing.",
+          "glossary": [
+            {
+              "term": "lukisan",
+              "en": "drawing"
+            },
+            {
+              "term": "lebih kemas",
+              "en": "neater"
+            },
+            {
+              "term": "semalam",
+              "en": "yesterday"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Notice the comparison clue: lebih kemas (neater).",
+          "params": {
+            "scene": "preposition-strip"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q8_stretch",
+      "role": "stretch",
+      "preStep": "Semak setiap kata sendi nama dalam keempat-empat ayat dengan teliti.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Pilih ayat yang TIDAK mempunyai kesalahan kata sendi nama:",
+        "options": [
+          "Surat penghargaan itu diterima daripada pengetua pada pagi tadi.",
+          "Surat penghargaan itu diterima dari pengetua di pagi tadi.",
+          "Meja itu diperbuat dari kayu di pukul lapan.",
+          "Kami bertolak daripada Melaka di hari Ahad."
+        ],
+        "support": {
+          "audioText": "Pilih ayat yang tidak mempunyai kesalahan kata sendi nama.",
+          "englishGuide": "Choose the sentence that has NO preposition errors:",
+          "glossary": [
+            {
+              "term": "tidak mempunyai kesalahan",
+              "en": "has no errors"
+            },
+            {
+              "term": "surat penghargaan",
+              "en": "appreciation letter"
+            },
+            {
+              "term": "pengetua",
+              "en": "principal"
+            },
+            {
+              "term": "bertolak",
+              "en": "departed"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Check EVERY preposition in each sentence — only one sentence gets both right.",
+          "params": {
+            "scene": "clock-club"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q9_stretch",
+      "role": "stretch",
+      "preStep": "Hubungkan mesej sajak KOMSAS dengan amalan harian murid di sekolah.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Dalam sajak Kuingin Berterima Kasih, penyajak ingin berterima kasih kepada pejuang negara. Apakah sikap yang wajar dicontohi oleh murid Tingkatan 1?",
+        "options": [
+          "Menghargai keamanan negara dan belajar bersungguh-sungguh.",
+          "Melupakan jasa tokoh sejarah kerana sudah lama berlalu.",
+          "Hanya mementingkan diri sendiri tanpa membantu rakan.",
+          "Mengabaikan peraturan sekolah setiap hari."
+        ],
+        "support": {
+          "audioText": "Dalam sajak Kuingin Berterima Kasih, penyajak ingin berterima kasih kepada pejuang negara. Apakah sikap yang wajar dicontohi oleh murid Tingkatan satu?",
+          "englishGuide": "In the poem Kuingin Berterima Kasih, the poet wants to thank the nation's heroes. What attitude should a Form 1 student emulate?",
+          "glossary": [
+            {
+              "term": "pejuang negara",
+              "en": "national heroes"
+            },
+            {
+              "term": "sikap",
+              "en": "attitude"
+            },
+            {
+              "term": "wajar dicontohi",
+              "en": "worth emulating / following"
+            },
+            {
+              "term": "penyajak",
+              "en": "poet"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Connect the poem's message about national heroes to your daily life as a student.",
+          "params": {
+            "scene": "komsas-poem"
           }
         }
       }

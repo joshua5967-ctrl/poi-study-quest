@@ -46,7 +46,7 @@
         "required": ["questionId", "role", "preStep", "prompt"],
         "properties": {
           "questionId": {"$ref": "#/definitions/id"},
-          "role": {"enum": ["diagnostic", "practice", "transfer", "retention"]},
+          "role": {"enum": ["diagnostic", "practice", "stretch", "transfer", "retention"]},
           "preStep": {"$ref": "#/definitions/text"},
           "prompt": {"$ref": "#/definitions/prompt"}
         }

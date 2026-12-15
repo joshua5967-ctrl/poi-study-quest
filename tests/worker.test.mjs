@@ -95,7 +95,7 @@ test('internal sync requires service scope, no browser origin or cookie',async t
   assert.equal((await call({Authorization:'Bearer incorrect'})).status,401)
   assert.deepEqual(await (await call()).json(),{claimed:0,sent:0,deferred:0})
 })
-test('all 72 rendered prompts use only the selected fields and options',async()=>{
+test('all 162 rendered prompts use only the selected fields and options',async()=>{
   let count=0
   const secret=crypto.randomUUID()
   for(const {l,p} of pairs) for(const base of l.questions) {
@@ -114,7 +114,7 @@ test('all 72 rendered prompts use only the selected fields and options',async()=
       count++
     }
   }
-  assert.equal(count,72)
+  assert.equal(count,162)
 })
 test('expiry, stale account tab, and replay after a lost receipt',async t=>{
   const {api,login,sql,env}=fixture(t)
@@ -194,8 +194,9 @@ for(const miss of [false,true]) test('anchored 3/7/14 reviews, failed review='+m
   const {sql,work,grade,get}=fixture(t)
   sql.exec("UPDATE lesson_versions SET retired_at=1 WHERE lesson_id!='j_math_01'")
   const start=Math.floor(Date.now()/1000)
-  for(let i=0;i<3;i++){
+  for(let i=0;i<12;i++){
     const item=await work(start)
+    if(!item) break
     await grade(item,answer(item),start)
   }
   assert.equal(await work(start+3*86400-1),null)
@@ -316,7 +317,7 @@ test('F-06: SYNC_TOKEN requires >= 32 chars and runtime grading enforces reviewe
   const res=await grade(q,answer(q,false),time)
   assert.equal(res.correct,false)
 })
-test('Phase 2A: all 24 pilot prompts include visuals and BM/Chinese prompts include leak-free support',async()=>{
+test('Phase 2A: all 54 pilot prompts include visuals and BM/Chinese prompts include leak-free support',async()=>{
   const secret=crypto.randomUUID()
   let visuals=0, langSupport=0
   for(const {l,p} of pairs) for(const base of l.questions) {
@@ -333,6 +334,64 @@ test('Phase 2A: all 24 pilot prompts include visuals and BM/Chinese prompts incl
       langSupport++
     }
   }
-  assert.equal(visuals,24)
-  assert.equal(langSupport,8)
+  assert.equal(visuals,54)
+  assert.equal(langSupport,18)
+})
+test('Phase 2B: adaptive stretch unlocks at >=75% first-try accuracy, skips below 75%, and returns blocks',async t=>{
+  // Case 1: Strong student (>=75% first-try accuracy on 1 diag + 4 prac) unlocks 2 stretch questions before transfer
+  {
+    const {api,login,sql}=fixture(t)
+    await login()
+    const first=await api('session/daily',{})
+    assert.equal(first.blocks.length,3)
+    sql.exec("UPDATE lesson_versions SET retired_at=1 WHERE lesson_id!='j_math_01'")
+    const roles=[]
+    for(let i=0;i<10;i++){
+      const res=await api('session/daily',{})
+      if(!res.item) break
+      roles.push(res.item.role)
+      await api('attempt/submit',body(res.item,answer(res.item)))
+    }
+    assert.deepEqual(roles,['diagnostic','practice','practice','practice','practice','stretch','stretch','transfer'])
+    const done=await api('session/daily',{})
+    assert.equal(done.item,null)
+    assert.equal(done.blocks[0].completed,true)
+    assert.equal(done.blocks[0].stretchUnlocked,true)
+  }
+  // Case 2: Struggling student (needs retries on 2 of 5 diag+prac -> 60% < 75%) skips stretch and goes straight to transfer
+  {
+    const {api,login,sql}=fixture(t)
+    sql.exec("UPDATE lesson_versions SET retired_at=1 WHERE lesson_id!='j_math_01'")
+    await login()
+    const roles=[]
+    for(let i=0;i<5;i++){
+      let res=await api('session/daily',{})
+      roles.push(res.item.role)
+      if(i<2){
+        await api('attempt/submit',body(res.item,wrong(res.item)))
+        res=await api('session/daily',{})
+      }
+      await api('attempt/submit',body(res.item,answer(res.item)))
+    }
+    const next=await api('session/daily',{})
+    assert.equal(next.item.role,'transfer')
+    assert.equal(next.blocks[0].stretchUnlocked,false)
+    assert.deepEqual(roles,['diagnostic','practice','practice','practice','practice'])
+  }
+  // Case 3: Multi-day retry after cycle 2 failure must not count as first-try correct
+  {
+    const {sql,work,grade}=fixture(t)
+    sql.exec("UPDATE lesson_versions SET retired_at=1 WHERE lesson_id!='j_math_01'")
+    const day1=Math.floor(Date.now()/1000)
+    // Fail q1_diag across cycles 0, 1, 2 on day 1
+    for(let c=0;c<=2;c++){const q=await work(day1);await grade(q,wrong(q),day1)}
+    // Fail q2_prac on cycle 0, pass cycle 1 on day 2; pass q1_diag on day 2 cycle 0 + remaining 3 practices
+    const day2=day1+86400
+    const q1=await work(day2); await grade(q1,answer(q1),day2)
+    const q2=await work(day2); await grade(q2,wrong(q2),day2)
+    const q2r=await work(day2); await grade(q2r,answer(q2r),day2)
+    for(let i=0;i<3;i++){const q=await work(day2);await grade(q,answer(q),day2)}
+    // True first-try accuracy is 3/5 (60% < 75%), so stretch must NOT unlock
+    assert.equal((await work(day2)).role,'transfer')
+  }
 })

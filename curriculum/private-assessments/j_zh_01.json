@@ -417,6 +417,499 @@
           ]
         }
       ]
+    },
+    {
+      "questionId": "q5_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        {
+          "simplified": "老师",
+          "traditional": "老師",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Recognizes 老师 (teacher) vs school location nouns.",
+        "source": "KSSR Semakan Bahasa Cina Tahun 4 SK Unit 1"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "place_vs_person",
+          "match": [
+            "学校",
+            "图书馆",
+            "食堂"
+          ],
+          "hint": "题目问的是人物，不是地点。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "先分清人物和地点，再选一次。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q5_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "在课室里教导我们读书的人是谁？",
+            "options": [
+              "老师",
+              "书包",
+              "黑板",
+              "食堂"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "老师",
+              "traditional": "老師",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "place_vs_person",
+              "match": [
+                "书包",
+                "黑板",
+                "食堂"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q5_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "哪一个词语的意思是 friend？",
+            "options": [
+              "朋友",
+              "课室",
+              "图书馆",
+              "学校"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "朋友",
+              "traditional": "朋友",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "place_vs_person",
+              "match": [
+                "课室",
+                "图书馆",
+                "学校"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q6_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        {
+          "simplified": "食堂",
+          "traditional": "食堂",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Identifies 食堂 (canteen) from functional description.",
+        "source": "KSSR Semakan Bahasa Cina Tahun 4 SK Unit 1"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_school_place",
+          "match": [
+            "课室",
+            "黑板",
+            "书包"
+          ],
+          "hint": "想一想我们在学校哪里买食物吃。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "注意句子里提到的活动，再选对应的地点。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q6_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "下课时，同学们排队买食物的地方是哪里？",
+            "options": [
+              "食堂",
+              "图书馆",
+              "老师",
+              "朋友"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "食堂",
+              "traditional": "食堂",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_school_place",
+              "match": [
+                "图书馆",
+                "老师",
+                "朋友"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q6_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "同学们安静阅读和借故事书的地方是哪里？",
+            "options": [
+              "图书馆",
+              "食堂",
+              "书包",
+              "黑板"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "图书馆",
+              "traditional": "圖書館",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_school_place",
+              "match": [
+                "食堂",
+                "书包",
+                "黑板"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q7_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        {
+          "simplified": "书包",
+          "traditional": "書包",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Tests writing/typing 书包/書包 with reviewed Simplified and Traditional acceptance.",
+        "source": "KSSR Semakan Bahasa Cina Tahun 4 SK Unit 1"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "incomplete_word",
+          "match": [
+            "书",
+            "書",
+            "包"
+          ],
+          "hint": "检查是不是写了完整的两个字。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "先念出词语的两个音节，再写出两个汉字。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q7_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "每天早上我们背着装课本的袋子叫什么？请写出两个字的中文词语："
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "书包",
+              "traditional": "書包",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "incomplete_word",
+              "match": [
+                "书",
+                "書",
+                "包"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q7_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "请写出“school”的中文词语（简体或繁体都可以）："
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "学校",
+              "traditional": "學校",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "incomplete_word",
+              "match": [
+                "学",
+                "學",
+                "校"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q8_stretch",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        {
+          "simplified": "课室",
+          "traditional": "課室",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "HOTS stretch: longer sentence cloze integrating school routine vocabulary.",
+        "source": "KSSR Semakan Bahasa Cina Tahun 4 SK Unit 1"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "cloze_mismatch",
+          "match": [
+            "食堂",
+            "书包",
+            "朋友"
+          ],
+          "hint": "看句子后面的动作，想一想在哪里听课。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "联系前后文意思，选出最合适的词语。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q8_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "午休时，小玲想借一本故事书，她应该去____。",
+            "options": [
+              "图书馆",
+              "食堂",
+              "黑板",
+              "书包"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "图书馆",
+              "traditional": "圖書館",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "cloze_mismatch",
+              "match": [
+                "食堂",
+                "黑板",
+                "书包"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q8_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "每天早上，我背着____开心地去学校。",
+            "options": [
+              "书包",
+              "图书馆",
+              "食堂",
+              "课室"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "书包",
+              "traditional": "書包",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "cloze_mismatch",
+              "match": [
+                "图书馆",
+                "食堂",
+                "课室"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q9_stretch",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        {
+          "simplified": "我在图书馆安静地看书。",
+          "traditional": "我在圖書館安靜地看書。",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "HOTS stretch: evaluates full-sentence semantic correctness across 4 options.",
+        "source": "KSSR Semakan Bahasa Cina Tahun 4 SK Unit 1"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "illogical_sentence",
+          "match": [
+            "我在书包里吃午饭。",
+            "我和黑板一起去食堂。",
+            "我背着课室去上学。"
+          ],
+          "hint": "把每个句子想象成画面，选出在真实生活中说得通的句子。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "把每个句子想象成画面，选出合情合理的句子。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q9_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "哪一个句子通顺又合理？",
+            "options": [
+              "老师在课室里教我们写字。",
+              "食堂在书包里看故事书。",
+              "朋友把学校吃完了。",
+              "黑板背着书包回家。"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "老师在课室里教我们写字。",
+              "traditional": "老師在課室裡教我們寫字。",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "illogical_sentence",
+              "match": [
+                "食堂在书包里看故事书。",
+                "朋友把学校吃完了。",
+                "黑板背着书包回家。"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q9_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "哪一个句子没有用错词语？",
+            "options": [
+              "下课时，我和朋友一起去食堂。",
+              "我把图书馆背在肩膀上。",
+              "老师在书包里上科学课。",
+              "黑板很喜欢吃面条。"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "下课时，我和朋友一起去食堂。",
+              "traditional": "下課時，我和朋友一起去食堂。",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "illogical_sentence",
+              "match": [
+                "我把图书馆背在肩膀上。",
+                "老师在书包里上科学课。",
+                "黑板很喜欢吃面条。"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
     }
   ]
 }

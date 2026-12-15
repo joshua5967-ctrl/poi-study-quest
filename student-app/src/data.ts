@@ -8,9 +8,12 @@ export type QuestionVisual=
   |{kind:'equation-balance',caption?:string,params:{leftExpr:string,rightExpr:string}}
   |{kind:'science-scene',caption?:string,params:{scene:'droopy-plant'|'cold-glass'|'growth-chart'|'sort-baskets'|'temp-beakers'|'stopwatch-beaker'|'unfair-plants'|'mass-balance'}}
   |{kind:'context-scene',caption?:string,params:{scene:'school'|'library'|'canteen'|'classroom'|'clock-club'|'preposition-strip'|'komsas-poem'|'teak-desk'}}
+export type BlockProgress={
+  lessonId:string,subject:string,title:string,done:number,total:number,completed:boolean,stretchUnlocked:boolean
+}
 export type Item={
   instanceId:string,questionId:string,role:string,preStep:string,hint:string|null,cycle:number,
-  lesson:{title:string,subject:string,yearLevel:string,language:string,widgets:WidgetReference[],ui:LessonUI},
+  lesson:{lessonId:string,title:string,subject:string,yearLevel:string,language:string,widgets:WidgetReference[],ui:LessonUI},
   prompt:{text:string,kind:'choice'|'text',options?:string[],support?:PromptSupport,visual?:QuestionVisual}
 }
 export type Summary={
