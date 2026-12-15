@@ -27,6 +27,15 @@ export function material(row:Row){
   const variant=row.cycle?key.retryVariants[row.cycle-1]:null
   return {lesson,rules,base,key,variant}
 }
+function shuffleOptions(options:string[],seedHex:string){
+  if(!/^[0-9a-f]{16,}$/i.test(seedHex)) fail(503,'TEMPORARILY_UNAVAILABLE')
+  const choices=options.slice()
+  for(let n=choices.length-1;n>0;n--){
+    const j=parseInt(seedHex.slice(2*n,2*n+2),16)%(n+1)
+    ;[choices[n],choices[j]]=[choices[j],choices[n]]
+  }
+  return choices
+}
 export function item(row:Row,hint:string|null,seedHex:string){
   if(!/^[0-9a-f]{16,}$/i.test(seedHex)) fail(503,'TEMPORARILY_UNAVAILABLE')
   const {lesson:l,base,variant}=material(row)
@@ -35,11 +44,7 @@ export function item(row:Row,hint:string|null,seedHex:string){
   const {kind,text,options,support,visual}=srcPrompt
   // Derive shuffle bytes from a server-keyed HMAC seed so reconnects keep the
   // same order while preventing client-side inversion from instanceId.
-  const choices:string[]=options?.slice()??[]
-  for(let n=choices.length-1;n>0;n--){
-    const j=parseInt(seedHex.slice(2*n,2*n+2),16)%(n+1)
-    ;[choices[n],choices[j]]=[choices[j],choices[n]]
-  }
+  const choices:string[]=options?shuffleOptions(options,seedHex):[]
   const promptOut:Record<string,unknown>=kind==='choice'?{kind,text,options:choices}:{kind,text}
   if(support) promptOut.support=support
   if(visual) promptOut.visual=visual
@@ -146,7 +151,7 @@ export async function summary(db:D1Database,s:Student,t=now()){
   return {day:day(t),...(counts.results[0] as Record<string,unknown>),skills:skills.results}
 }
 const roleOrder=['diagnostic','practice','stretch','transfer','retention']
-export async function demoLessons(db:D1Database,t=now()){
+export async function demoLessons(db:D1Database,secret:string,t=now()){
   const rows=(await stmt(db,`SELECT lesson_id,version,public_json FROM lesson_versions
     WHERE published_at<=? AND retired_at IS NULL ORDER BY lesson_id,version DESC`,t).all<Row>()).results
   const seen=new Set<string>()
@@ -156,13 +161,16 @@ export async function demoLessons(db:D1Database,t=now()){
     seen.add(r.lesson_id)
     const l=JSON.parse(r.public_json)
     const {lessonId,version,curriculum,edition,yearLevel,subject,language,spCode,textbookRef,title,ui,widgets}=l
-    const questions=roleOrder.flatMap(role=>(l.questions as Row[]).filter(q=>q.role===role)).map(q=>{
+    const ordered=roleOrder.flatMap(role=>(l.questions as Row[]).filter(q=>q.role===role))
+    const questions=await Promise.all(ordered.map(async q=>{
       const {kind,text,options,support,visual}=q.prompt
-      const prompt:Record<string,unknown>=kind==='choice'?{kind,text,options:options.slice()}:{kind,text}
+      const prompt:Record<string,unknown>=kind==='choice'
+        ?{kind,text,options:shuffleOptions(options,await shuffleSeed(secret,'demo:'+lessonId+':'+q.questionId))}
+        :{kind,text}
       if(support) prompt.support=support
       if(visual) prompt.visual=visual
       return {questionId:q.questionId,role:q.role,preStep:q.preStep,prompt}
-    })
+    }))
     lessons.push({lessonId,version,curriculum,edition,yearLevel,subject,language,spCode,textbookRef,title,ui,widgets,questions})
   }
   return {lessons}

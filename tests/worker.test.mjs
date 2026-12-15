@@ -395,15 +395,27 @@ test('Phase 2B: adaptive stretch unlocks at >=75% first-try accuracy, skips belo
     assert.equal((await work(day2)).role,'transfer')
   }
 })
-test('Demo preview endpoint is disabled by default, returns 54 public questions when enabled, and leaks zero private fields',async t=>{
+test('Demo preview endpoint is disabled by default, returns 54 shuffled public questions when enabled, and leaks zero private fields',async t=>{
   const {api,env}=fixture(t)
   await api('demo/lessons',undefined,404)
+  await api('demo/lessons',{},404)
   env.ALLOW_DEMO_PREVIEW='true'
   const res=await api('demo/lessons')
   assert.equal(res.lessons.length,6)
   const totalQs=res.lessons.reduce((sum,l)=>sum+l.questions.length,0)
   assert.equal(totalQs,54)
+  let choiceCount=0, movedCount=0
   for(const l of res.lessons){
     assert.deepEqual(l.questions.map(q=>q.role),['diagnostic','practice','practice','practice','practice','stretch','stretch','transfer','retention'])
+    const raw=JSON.parse(readFileSync(new URL(`../curriculum/public-lessons/${l.lessonId}.json`,import.meta.url),'utf8'))
+    for(const q of l.questions){
+      if(q.prompt.kind==='choice'){
+        choiceCount++
+        const rawOpts=raw.questions.find(rq=>rq.questionId===q.questionId).prompt.options
+        assert.deepEqual([...q.prompt.options].sort(),[...rawOpts].sort())
+        if(q.prompt.options[0]!==rawOpts[0]) movedCount++
+      }
+    }
   }
+  assert.ok(choiceCount>0 && movedCount>choiceCount/2,'demo choice options must be HMAC-shuffled so options[0] does not leak answer keys')
 })

@@ -31,14 +31,13 @@ async function handle(r:Request,env:Env){
   const local=env.LOCAL_DEMO==='true' && ['localhost','127.0.0.1'].includes(url.hostname)
   if(!local && (url.protocol!=='https:' || url.origin!==env.APP_ORIGIN)) fail(403,'FORBIDDEN')
   if(r.url.includes('?')) fail(400,'INVALID_REQUEST')
-  if(route<0) fail(404,'NOT_FOUND')
+  if(route<0 || (route===6 && env.ALLOW_DEMO_PREVIEW!=='true')) fail(404,'NOT_FOUND')
   const Allow=(route===3 || route===6)?'GET':'POST'
   if(r.method!==Allow) fail(405,'METHOD_NOT_ALLOWED',{Allow})
   const origin=r.headers.get('Origin')
   if(route===6){
-    if(env.ALLOW_DEMO_PREVIEW!=='true') fail(404,'NOT_FOUND')
     if(origin!==null && origin!==env.APP_ORIGIN) fail(403,'FORBIDDEN')
-    return json(await demoLessons(env.DB))
+    return json(await demoLessons(env.DB,env.ATTEMPT_SECRET))
   }
   if(route===4){
     if(origin!==null || r.headers.has('Cookie')) fail(403,'FORBIDDEN')

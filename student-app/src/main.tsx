@@ -19,7 +19,6 @@ function Brand(){
     <circle cx="22" cy="11" r="5" fill="#f4bb4d"/></svg>Poi <span>Study club</span></div>
 }
 function App(){
-  if(window.location.pathname==='/demo' || window.location.pathname==='/demo/') return <DemoPreview/>
   const [user,setUser]=useState<Profile|null>(null)
   const [message,setMessage]=useState(''),[busy,setBusy]=useState(false)
   if(user) return <Study key={user.id} user={user} leave={msg=>{setUser(null);setMessage(msg)}}/>
@@ -277,4 +276,5 @@ function Lesson({item,answer,change,send,busy}:{item:Item,answer:string,change:(
     </div>
   </section>
 }
-createRoot(document.getElementById('root')!).render(<App/>)
+const isDemoPath=window.location.pathname==='/demo' || window.location.pathname==='/demo/'
+createRoot(document.getElementById('root')!).render(isDemoPath?<DemoPreview/>:<App/>)
