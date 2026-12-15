@@ -1,0 +1,223 @@
+{
+  "lessonId": "s_life_sun_01",
+  "version": 1,
+  "curriculum": "KP2027",
+  "edition": "Weekend Life Quest 2027 · Tingkatan 1",
+  "yearLevel": "Tingkatan 1",
+  "subject": "Life Quest",
+  "language": "en",
+  "spCode": "LQ-SUN-02",
+  "textbookRef": "Weekend Life Quest · Sunday: Communication, Habits & Mini-Builder",
+  "title": "Communication, Systems & Mini-Builder",
+  "ui": {
+    "textSize": "normal",
+    "motion": "system"
+  },
+  "widgets": [
+    {
+      "id": "science-process",
+      "params": {
+        "steps": [
+          "Lead with your thesis, then evidence",
+          "Build systems that adjust friction",
+          "Ship a small working MVP first",
+          "Gather specific feedback and iterate"
+        ]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "q1_diag",
+      "role": "diagnostic",
+      "preStep": "Busy audiences respond best when you state your recommendation first, backed by evidence and a clear next step.",
+      "prompt": {
+        "kind": "choice",
+        "text": "You have 2 minutes to pitch a new after-school coding club to a teacher. Which structure is most persuasive?",
+        "options": [
+          "Lead with the proposal, back it with 2 clear benefits and student interest data, address one concern, and ask for a 1-month trial.",
+          "Read 10 minutes of computer history before mentioning the club.",
+          "Complain that existing clubs are boring.",
+          "Say \"Trust me, it will be cool\" with no plan."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Claim → Evidence → Address 1 Concern → Clear Next Step.",
+          "params": {
+            "scene": "pitch-stage"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q2_prac",
+      "role": "practice",
+      "preStep": "Make good habits effortless (low friction) and distractions annoying (high friction).",
+      "prompt": {
+        "kind": "choice",
+        "text": "You keep losing 30 minutes to phone notifications during evening study. Which friction design fixes the root cause?",
+        "options": [
+          "Leave the phone charging in another room on Silent until your 45-minute block ends.",
+          "Keep the phone face-up beside your workbook and try harder to ignore it.",
+          "Check every notification quickly so it goes away.",
+          "Promise yourself you will have stronger willpower tomorrow."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "High friction for distractions + low friction for focus beats willpower.",
+          "params": {
+            "scene": "habit-loop"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q3_prac",
+      "role": "practice",
+      "preStep": "Goals set direction, but repeatable daily systems actually produce the result.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Two students both want an A in Form 1 Mathematics. Student A writes \"Get an A\" on a poster. Student B builds a 20-minute daily error-log routine. Why does Student B win?",
+        "options": [
+          "A repeatable system turns improvement into an automatic daily process instead of wishful thinking.",
+          "Because posters are banned in Form 1.",
+          "Because 20 minutes is always longer than an exam.",
+          "Because goals do not matter at all."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Goal = destination. System = the daily engine that gets you there.",
+          "params": {
+            "scene": "habit-loop"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q4_prac",
+      "role": "practice",
+      "preStep": "Build the smallest working version (MVP) first, test it, and only add extras after the core works.",
+      "prompt": {
+        "kind": "choice",
+        "text": "You have 60 minutes on Sunday to build a study timer webpage or tool. Which scope follows the MVP rule?",
+        "options": [
+          "Build a working Start/Pause/Reset 25-minute timer first, test it, then add themes or sounds only if time remains.",
+          "Spend 55 minutes designing animated logos and finish with a timer that does not count down.",
+          "Try to build a full social network, calendar, and video chat in 60 minutes.",
+          "Spend the whole hour picking fonts."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Ship a working core first → test → add polish second.",
+          "params": {
+            "scene": "mini-builder"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q5_prac",
+      "role": "practice",
+      "preStep": "Useful feedback is specific, kind, and tells the person one concrete thing to improve.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Your classmate asks for feedback on their presentation slides, which have tiny walls of text. Which feedback helps them most?",
+        "options": [
+          "Your research is strong — trimming each slide to 3 short bullets in larger font will make it much easier to read from the back.",
+          "Your slides are terrible and boring.",
+          "Looks totally fine, change nothing! (even though you could not read it)",
+          "You are bad at making slides."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Good feedback = 1 real strength + 1 specific, actionable upgrade.",
+          "params": {
+            "scene": "pitch-stage"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q6_stretch",
+      "role": "stretch",
+      "preStep": "Work backward from the deadline and always include a buffer for surprises.",
+      "prompt": {
+        "kind": "choice",
+        "text": "A Form 1 Science project is due in 21 days. Which milestone plan avoids last-night panic?",
+        "options": [
+          "Day 5: topic & plan; Day 12: experiment & data; Day 17: draft poster/slides; Days 18-20: test, polish & buffer.",
+          "Days 1-19: relax; Day 20 midnight: start experiment and print poster.",
+          "Do all the research on Day 1 and never look at it again until Day 21.",
+          "Hope the teacher extends the deadline."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Break 21 days into clear checkpoints + a 3-day safety buffer.",
+          "params": {
+            "scene": "mini-builder"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q7_stretch",
+      "role": "stretch",
+      "preStep": "Honesty plus follow-through builds far more trust than bluffing.",
+      "prompt": {
+        "kind": "choice",
+        "text": "During Q&A after your class presentation, someone asks a sharp question you genuinely do not know the answer to. What builds the most credibility?",
+        "options": [
+          "Say clearly, \"Great question — I do not have that exact figure right now, so I will verify it and share it with you after class.\"",
+          "Make up a random number and hope nobody checks.",
+          "Pretend you did not hear the question and walk away.",
+          "Tell them their question is off-topic and rude."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Never bluff — acknowledge, state what you know, and follow up.",
+          "params": {
+            "scene": "pitch-stage"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q8_trans",
+      "role": "transfer",
+      "preStep": "Fix recurring problems by upgrading the system, not by scolding yourself.",
+      "prompt": {
+        "kind": "choice",
+        "text": "You forgot your Science lab worksheet at home twice this month. Which 3-step evening system prevents it from happening again?",
+        "options": [
+          "1) 8:30 pm alarm cue → 2) Check tomorrow’s timetable & pack every folder → 3) Place bag by the front door.",
+          "Tell yourself \"I must stop being forgetful\" every morning on the bus.",
+          "Carry every single book you own to school every day (15 kg bag).",
+          "Ask your parents to drive back home whenever you forget."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Cue (8:30 pm) → Checklist pack → Bag by door = zero forgotten work.",
+          "params": {
+            "scene": "habit-loop"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q9_ret",
+      "role": "retention",
+      "preStep": "Builders ship the smallest working first version before adding fancy features.",
+      "prompt": {
+        "kind": "text",
+        "text": "What 3-letter abbreviation (or one-word builder term) describes the simplest working first version of a project you can test right away?",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Smallest working version to test first = ___",
+          "params": {
+            "scene": "mini-builder"
+          }
+        }
+      }
+    }
+  ]
+}

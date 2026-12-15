@@ -7,7 +7,7 @@ export type QuestionVisual=
   |{kind:'number-line',caption?:string,params:{start:number,delta:number,delta2?:number,unit?:string,mode:'vertical'|'horizontal'|'diver'}}
   |{kind:'equation-balance',caption?:string,params:{leftExpr:string,rightExpr:string}}
   |{kind:'science-scene',caption?:string,params:{scene:'droopy-plant'|'cold-glass'|'growth-chart'|'sort-baskets'|'temp-beakers'|'stopwatch-beaker'|'unfair-plants'|'mass-balance'}}
-  |{kind:'context-scene',caption?:string,params:{scene:'school'|'library'|'canteen'|'classroom'|'clock-club'|'preposition-strip'|'komsas-poem'|'teak-desk'}}
+  |{kind:'context-scene',caption?:string,params:{scene:'school'|'library'|'canteen'|'classroom'|'clock-club'|'preposition-strip'|'komsas-poem'|'teak-desk'|'wallet-budget'|'pitch-stage'|'habit-loop'|'mini-builder'}}
 export type BlockProgress={
   lessonId:string,subject:string,title:string,done:number,total:number,completed:boolean,stretchUnlocked:boolean
 }

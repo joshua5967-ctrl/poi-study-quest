@@ -1,0 +1,819 @@
+{
+  "lessonId": "j_life_sat_01",
+  "version": 1,
+  "language": "en",
+  "skillId": "lq_s4_sat_money_decisions",
+  "prerequisite": {
+    "foundationCard": "Smart spenders pay for needs first, compare real prices, check their change, and save steadily for bigger goals."
+  },
+  "mastery": {
+    "maxRescueCycles": 2,
+    "reviewDays": [
+      3,
+      7,
+      14
+    ],
+    "requireTransfer": true,
+    "xpPerIndependentCorrect": 25
+  },
+  "questions": [
+    {
+      "questionId": "q1_diag",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "Buy lunch and the eraser first, then save the remaining RM3."
+      ],
+      "tutorNote": {
+        "rationale": "Distinguishes essential needs from discretionary wants within a fixed allowance.",
+        "source": "Weekend Life Quest Std 4 · Money Basics"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "common_trap",
+          "match": [
+            "Buy the trading cards first and skip lunch.",
+            "Spend all RM10 on snacks and borrow an eraser.",
+            "Buy the trading cards and ask a friend for RM5."
+          ],
+          "hint": "Check which items you truly need for school today before looking at extras."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Check which items you truly need for school today before looking at extras."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q1_diag_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "You have RM12 for a school trip. Bus water and lunch cost RM8, while a keychain costs RM7. What is the smartest choice?",
+            "options": [
+              "Pay RM8 for water and lunch first, and keep RM4 saved.",
+              "Buy the RM7 keychain first and skip lunch.",
+              "Spend RM12 on sweets before the bus leaves.",
+              "Buy two keychains and owe your friend RM2."
+            ]
+          },
+          "acceptedAnswers": [
+            "Pay RM8 for water and lunch first, and keep RM4 saved."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "common_trap",
+              "match": [
+                "Buy the RM7 keychain first and skip lunch.",
+                "Spend RM12 on sweets before the bus leaves.",
+                "Buy two keychains and owe your friend RM2."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q1_diag_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Your weekly allowance is RM15. Your notebook broke (RM4) and a sticker pack costs RM12. Which comes first?",
+            "options": [
+              "Buy the RM4 notebook first because you need it for class.",
+              "Buy the RM12 sticker pack and write on scrap paper.",
+              "Spend RM15 on arcade tokens instead.",
+              "Throw away the RM15 plan and borrow a notebook."
+            ]
+          },
+          "acceptedAnswers": [
+            "Buy the RM4 notebook first because you need it for class."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "common_trap",
+              "match": [
+                "Buy the RM12 sticker pack and write on scrap paper.",
+                "Spend RM15 on arcade tokens instead.",
+                "Throw away the RM15 plan and borrow a notebook."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q2_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "RM5"
+      ],
+      "tutorNote": {
+        "rationale": "Practices mental subtraction and verifying change in everyday RM transactions.",
+        "source": "Weekend Life Quest Std 4 · Canteen Change"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "common_trap",
+          "match": [
+            "RM6",
+            "RM4",
+            "RM3"
+          ],
+          "hint": "Add RM4 + RM1 first, then subtract that sum from RM10."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Add RM4 + RM1 first, then subtract that sum from RM10."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q2_prac_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "You buy mee goreng (RM4.50) and an apple (RM1.50) with a RM10 note. How much change should you receive?",
+            "options": [
+              "RM4",
+              "RM5",
+              "RM6",
+              "RM3"
+            ]
+          },
+          "acceptedAnswers": [
+            "RM4"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "common_trap",
+              "match": [
+                "RM5",
+                "RM6",
+                "RM3"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q2_prac_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "You buy a pencil case (RM7) and a ruler (RM2) with a RM20 note. How much change should you get?",
+            "options": [
+              "RM11",
+              "RM9",
+              "RM12",
+              "RM13"
+            ]
+          },
+          "acceptedAnswers": [
+            "RM11"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "common_trap",
+              "match": [
+                "RM9",
+                "RM12",
+                "RM13"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q3_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "7 weeks"
+      ],
+      "tutorNote": {
+        "rationale": "Connects regular weekly saving to reaching a concrete goal.",
+        "source": "Weekend Life Quest Std 4 · Saving Goals"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "common_trap",
+          "match": [
+            "5 weeks",
+            "6 weeks",
+            "8 weeks"
+          ],
+          "hint": "Count by 5s (5, 10, 15, ...) until you hit 35."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Count by 5s (5, 10, 15, ...) until you hit 35."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q3_prac_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "A board game costs RM48. If you save RM6 every week, how many weeks until you can buy it?",
+            "options": [
+              "8 weeks",
+              "6 weeks",
+              "7 weeks",
+              "9 weeks"
+            ]
+          },
+          "acceptedAnswers": [
+            "8 weeks"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "common_trap",
+              "match": [
+                "6 weeks",
+                "7 weeks",
+                "9 weeks"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q3_prac_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "A sketchbook set costs RM24. If you save RM4 every week, how many weeks will it take?",
+            "options": [
+              "6 weeks",
+              "5 weeks",
+              "4 weeks",
+              "8 weeks"
+            ]
+          },
+          "acceptedAnswers": [
+            "6 weeks"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "common_trap",
+              "match": [
+                "5 weeks",
+                "4 weeks",
+                "8 weeks"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q4_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Shop B saves RM2 because 3 pens at Shop A would cost RM9."
+      ],
+      "tutorNote": {
+        "rationale": "Introduces comparing total cost for equal quantities rather than looking at sticker price alone.",
+        "source": "Weekend Life Quest Std 4 · Smart Shopping"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "common_trap",
+          "match": [
+            "Shop A is cheaper because RM3 is smaller than RM7.",
+            "Both shops cost the exact same amount for 3 pens.",
+            "Shop A saves RM4 because you pay one pen at a time."
+          ],
+          "hint": "Multiply RM3 by 3 pens first, then compare with RM7."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Multiply RM3 by 3 pens first, then compare with RM7."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q4_prac_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "You need 4 exercise books. Store X sells 1 book for RM2. Store Y sells 4 books for RM6. Which is the better deal?",
+            "options": [
+              "Store Y saves RM2 because 4 books at Store X cost RM8.",
+              "Store X is cheaper because RM2 is less than RM6.",
+              "Both stores cost RM8 for 4 books.",
+              "Store X saves RM4."
+            ]
+          },
+          "acceptedAnswers": [
+            "Store Y saves RM2 because 4 books at Store X cost RM8."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "common_trap",
+              "match": [
+                "Store X is cheaper because RM2 is less than RM6.",
+                "Both stores cost RM8 for 4 books.",
+                "Store X saves RM4."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q4_prac_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "You need 2 bottles of glue. Stall A sells 1 bottle for RM4. Stall B sells 2 bottles for RM7. Which saves money?",
+            "options": [
+              "Stall B saves RM1 because 2 bottles at Stall A cost RM8.",
+              "Stall A is cheaper because RM4 is less than RM7.",
+              "Both stalls cost RM7.",
+              "Stall A saves RM3."
+            ]
+          },
+          "acceptedAnswers": [
+            "Stall B saves RM1 because 2 bottles at Stall A cost RM8."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "common_trap",
+              "match": [
+                "Stall A is cheaper because RM4 is less than RM7.",
+                "Both stalls cost RM7.",
+                "Stall A saves RM3."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q5_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Wait 24 hours and check tomorrow if you still really want it."
+      ],
+      "tutorNote": {
+        "rationale": "Builds an impulse-control cooling-off habit before unplanned spending.",
+        "source": "Weekend Life Quest Std 4 · Impulse Control"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "common_trap",
+          "match": [
+            "Buy it immediately before you think too much.",
+            "Buy two of them so you feel happier.",
+            "Spend the rest of your savings on candy too."
+          ],
+          "hint": "Which choice gives your brain time to cool down before spending?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Which choice gives your brain time to cool down before spending?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q5_prac_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "In a game app, a bright pop-up says \"BUY THIS HAT NOW — 5 MINUTES LEFT!\" What is the smartest move?",
+            "options": [
+              "Close the pop-up and wait a day before deciding.",
+              "Rush to buy it because the timer is counting down.",
+              "Ask to spend all your birthday money right away.",
+              "Click buy without checking the price."
+            ]
+          },
+          "acceptedAnswers": [
+            "Close the pop-up and wait a day before deciding."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "common_trap",
+              "match": [
+                "Rush to buy it because the timer is counting down.",
+                "Ask to spend all your birthday money right away.",
+                "Click buy without checking the price."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q5_prac_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "At a weekend mall, you spot a shiny keychain you did not plan to buy. What helps you make a smart choice?",
+            "options": [
+              "Take a photo, walk away, and decide tomorrow.",
+              "Buy it right away so you do not miss out.",
+              "Buy it plus a drink you are not thirsty for.",
+              "Ignore your savings goal completely."
+            ]
+          },
+          "acceptedAnswers": [
+            "Take a photo, walk away, and decide tomorrow."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "common_trap",
+              "match": [
+                "Buy it right away so you do not miss out.",
+                "Buy it plus a drink you are not thirsty for.",
+                "Ignore your savings goal completely."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q6_stretch",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "Your savings drop to RM12, so you now need RM38 more for the skateboard."
+      ],
+      "tutorNote": {
+        "rationale": "HOTS stretch: calculates concrete opportunity cost against a savings target.",
+        "source": "Weekend Life Quest Std 4 · Trade-Offs"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "common_trap",
+          "match": [
+            "You still have RM30 left for the skateboard.",
+            "The skateboard becomes RM18 cheaper.",
+            "There is no trade-off because RM18 is less than RM30."
+          ],
+          "hint": "Subtract RM18 from RM30 first, then check how far you are from RM50."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Subtract RM18 from RM30 first, then check how far you are from RM50."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q6_stretch_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "You have RM40 saved for a RM60 Lego set. If you spend RM15 on snacks today, how much more will you need to reach RM60?",
+            "options": [
+              "RM35 more, because only RM25 remains.",
+              "RM20 more, because you already had RM40.",
+              "RM15 more.",
+              "RM5 more."
+            ]
+          },
+          "acceptedAnswers": [
+            "RM35 more, because only RM25 remains."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "common_trap",
+              "match": [
+                "RM20 more, because you already had RM40.",
+                "RM15 more.",
+                "RM5 more."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q6_stretch_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "You have RM25 saved for a RM45 badminton racket. If you spend RM10 on arcade games, how much more do you still need?",
+            "options": [
+              "RM30 more, because your savings drop to RM15.",
+              "RM20 more, because nothing changed.",
+              "RM10 more.",
+              "RM15 more."
+            ]
+          },
+          "acceptedAnswers": [
+            "RM30 more, because your savings drop to RM15."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "common_trap",
+              "match": [
+                "RM20 more, because nothing changed.",
+                "RM10 more.",
+                "RM15 more."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q7_stretch",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "Shop B at RM9, because 50% off RM20 is RM10."
+      ],
+      "tutorNote": {
+        "rationale": "HOTS stretch: spots misleading discount framing by comparing final prices.",
+        "source": "Weekend Life Quest Std 4 · Spotting Fake Deals"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "common_trap",
+          "match": [
+            "Shop A, because 50% off is always the cheapest.",
+            "Both cost RM9.",
+            "Shop A, because RM20 is a bigger starting number."
+          ],
+          "hint": "Find half of RM20 first, then compare that final price with RM9."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Find half of RM20 first, then compare that final price with RM9."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q7_stretch_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "A cap costs RM30 with \"50% OFF\" at Stall 1, and RM14 regular price at Stall 2. Which stall is cheaper?",
+            "options": [
+              "Stall 2 at RM14, because half of RM30 is RM15.",
+              "Stall 1, because it has a big red 50% OFF sign.",
+              "Both stalls cost RM15.",
+              "Stall 1 saves RM16."
+            ]
+          },
+          "acceptedAnswers": [
+            "Stall 2 at RM14, because half of RM30 is RM15."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "common_trap",
+              "match": [
+                "Stall 1, because it has a big red 50% OFF sign.",
+                "Both stalls cost RM15.",
+                "Stall 1 saves RM16."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q7_stretch_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "A backpack costs RM80 with \"25% OFF\" at Shop X, and RM58 regular price at Shop Y. Which is cheaper?",
+            "options": [
+              "Shop Y at RM58, because 25% off RM80 is RM60.",
+              "Shop X, because 25% off beats no discount.",
+              "Both cost RM60.",
+              "Shop X saves RM22."
+            ]
+          },
+          "acceptedAnswers": [
+            "Shop Y at RM58, because 25% off RM80 is RM60."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "common_trap",
+              "match": [
+                "Shop X, because 25% off beats no discount.",
+                "Both cost RM60.",
+                "Shop X saves RM22."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q8_trans",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "Save RM12 for your big goal, keep RM5 for school needs, and use RM3 for a small treat."
+      ],
+      "tutorNote": {
+        "rationale": "Transfers budgeting principles into a balanced real-world allocation plan.",
+        "source": "Weekend Life Quest Std 4 · Mini-Budget"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "common_trap",
+          "match": [
+            "Spend all RM20 on snacks in one afternoon.",
+            "Hide RM20 and forget where you put it.",
+            "Spend RM19 on stickers and save RM1."
+          ],
+          "hint": "Look for the plan that saves the largest slice while still being realistic."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Look for the plan that saves the largest slice while still being realistic."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q8_trans_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "You receive RM30 angpow money. Which plan shows the smartest balance?",
+            "options": [
+              "Save RM20 toward a bigger goal, set aside RM5 for sharing or needs, and enjoy RM5.",
+              "Spend all RM30 on claw machines right away.",
+              "Spend RM28 on sweets and keep RM2.",
+              "Lend RM30 without tracking who borrowed it."
+            ]
+          },
+          "acceptedAnswers": [
+            "Save RM20 toward a bigger goal, set aside RM5 for sharing or needs, and enjoy RM5."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "common_trap",
+              "match": [
+                "Spend all RM30 on claw machines right away.",
+                "Spend RM28 on sweets and keep RM2.",
+                "Lend RM30 without tracking who borrowed it."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q8_trans_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "You earn RM10 helping wash the car. Which plan balances saving and fun best?",
+            "options": [
+              "Put RM7 into your savings jar and use RM3 for a small treat.",
+              "Spend all RM10 on one fancy drink.",
+              "Spend RM9 on gum and save RM1.",
+              "Spend RM12 by borrowing RM2 from your sibling."
+            ]
+          },
+          "acceptedAnswers": [
+            "Put RM7 into your savings jar and use RM3 for a small treat."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "common_trap",
+              "match": [
+                "Spend all RM10 on one fancy drink.",
+                "Spend RM9 on gum and save RM1.",
+                "Spend RM12 by borrowing RM2 from your sibling."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q9_ret",
+      "tag": "retention",
+      "acceptedAnswers": [
+        "saving",
+        "savings",
+        "save"
+      ],
+      "tutorNote": {
+        "rationale": "Delayed retention check for core financial literacy vocabulary.",
+        "source": "Weekend Life Quest Std 4 · Core Vocabulary"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_term",
+          "match": [
+            "spending",
+            "borrowing",
+            "discount",
+            "debt"
+          ],
+          "hint": "It starts with the letter S — the opposite of spending everything now."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "It starts with the letter S — the opposite of spending everything now."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q9_ret_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Putting RM5 into your money box every week for a future bicycle is called what one-word habit?"
+          },
+          "acceptedAnswers": [
+            "saving",
+            "savings",
+            "save"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_term",
+              "match": [
+                "spending",
+                "borrowing",
+                "discount",
+                "debt"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q9_ret_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Keeping part of your RM20 allowance for a future goal instead of spending it all is called what?"
+          },
+          "acceptedAnswers": [
+            "saving",
+            "savings",
+            "save"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_term",
+              "match": [
+                "spending",
+                "borrowing",
+                "discount",
+                "debt"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

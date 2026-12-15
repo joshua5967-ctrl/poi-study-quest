@@ -1,0 +1,223 @@
+{
+  "lessonId": "j_life_sun_01",
+  "version": 1,
+  "curriculum": "KSSR Semakan",
+  "edition": "Weekend Life Quest 2027 · Std 4",
+  "yearLevel": "Standard 4",
+  "subject": "Life Quest",
+  "language": "en",
+  "spCode": "LQ-SUN-01",
+  "textbookRef": "Weekend Life Quest · Sunday: Communication, Habits & Mini-Builder",
+  "title": "Clear Speaker, Habits & Mini-Builder",
+  "ui": {
+    "textSize": "large",
+    "motion": "system"
+  },
+  "widgets": [
+    {
+      "id": "science-process",
+      "params": {
+        "steps": [
+          "Start with your main point",
+          "Give one clear reason and example",
+          "Attach a habit to a daily cue",
+          "Plan, build small, and test"
+        ]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "q1_diag",
+      "role": "diagnostic",
+      "preStep": "Listeners follow best when they hear your main point first, then why, then an example.",
+      "prompt": {
+        "kind": "choice",
+        "text": "You want to explain why your class should have a reading corner. Which order makes your idea clearest?",
+        "options": [
+          "State your main idea first, give one clear reason, then share an example.",
+          "Start with a random story and never say your main idea.",
+          "Talk as fast as possible without pausing.",
+          "Repeat \"I want it\" five times without giving a reason."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "1. Main Point → 2. Reason → 3. Example",
+          "params": {
+            "scene": "pitch-stage"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q2_prac",
+      "role": "practice",
+      "preStep": "Good listeners check they understood the other person before jumping in.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Your partner explains their idea for a Lego tower. What shows active listening?",
+        "options": [
+          "Make eye contact, let them finish, and repeat back their main idea to check you understood.",
+          "Interrupt halfway to say your idea is better.",
+          "Stare at the ceiling and wait for your turn to talk.",
+          "Start taking apart their bricks while they are speaking."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Listen first, then reflect back what you heard.",
+          "params": {
+            "scene": "pitch-stage"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q3_prac",
+      "role": "practice",
+      "preStep": "You can disagree with an idea while still respecting the person.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Your teammate suggests using thin tissue paper to hold heavy coins on a bridge. How do you disagree politely?",
+        "options": [
+          "I like how light tissue paper is, and I think folded cardboard will hold heavier coins — shall we test both?",
+          "That is a silly idea, nobody uses tissue paper.",
+          "Fine, do whatever you want, I am not helping.",
+          "Grab the scissors and throw their paper away."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Respect the person, improve the idea, and test it.",
+          "params": {
+            "scene": "pitch-stage"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q4_prac",
+      "role": "practice",
+      "preStep": "A habit sticks best when you hook it right after something you already do every day.",
+      "prompt": {
+        "kind": "choice",
+        "text": "You want to remember to pack your school bag every night. Which habit plan is strongest?",
+        "options": [
+          "Right after I brush my teeth at night, I will pack my school bag.",
+          "I will try to remember sometime whenever I feel like it.",
+          "I will hope someone reminds me every single night.",
+          "I will pack my bag only on Mondays."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Cue (brush teeth) → Action (pack bag) → Win (calm morning).",
+          "params": {
+            "scene": "habit-loop"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q5_prac",
+      "role": "practice",
+      "preStep": "Change your room setup so the good habit is easy to see and easy to start.",
+      "prompt": {
+        "kind": "choice",
+        "text": "You want to read 10 pages before bed every night. What environment tweak makes this easiest?",
+        "options": [
+          "Place your book right on your pillow in the morning so it is waiting for you.",
+          "Hide your book at the bottom of a closed cupboard.",
+          "Leave a noisy tablet playing games next to your pillow.",
+          "Promise yourself you will look for a book at midnight."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Make good habits obvious and easy to reach.",
+          "params": {
+            "scene": "habit-loop"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q6_stretch",
+      "role": "stretch",
+      "preStep": "Good builders plan and measure before cutting so materials are not wasted.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Your Sunday Mini-Builder challenge is making a desk organizer from a cereal box in 45 minutes. What is the best build order?",
+        "options": [
+          "Sketch the compartments, measure and mark lines, cut and tape, then test with real pencils.",
+          "Cut random holes first and hope your pencils fit later.",
+          "Spend 40 minutes painting before checking if the box stands up.",
+          "Glue the box shut so nothing can go inside."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Plan → Measure → Build → Test with real items.",
+          "params": {
+            "scene": "mini-builder"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q7_stretch",
+      "role": "stretch",
+      "preStep": "When a test fails, treat it as a clue — change one thing and test again.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Your paper bridge bends and collapses when you place 5 coins on it. What does a strong Mini-Builder do next?",
+        "options": [
+          "Fold the paper into an accordion ridge for strength and test with 5 coins again.",
+          "Decide you are bad at building and throw the paper away.",
+          "Put 20 coins on the same flat sheet to see if magic happens.",
+          "Blame the coins for being too heavy."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Test failed? Spot the weak spot, upgrade one thing, re-test.",
+          "params": {
+            "scene": "mini-builder"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q8_trans",
+      "role": "transfer",
+      "preStep": "Combine clear speaking (Point + Reason + Example) with a real weekend plan.",
+      "prompt": {
+        "kind": "choice",
+        "text": "You want to pitch a 30-minute Sunday family game night. Which pitch is most persuasive?",
+        "options": [
+          "Let us play Uno at 8 pm tonight! It helps everyone relax together, and last month we laughed so much during the final round.",
+          "I am bored so everyone has to play with me right now.",
+          "Board games exist in shops and some cards are red.",
+          "Nobody ever plays with me."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Point + Reason + Example makes your family pitch clear and warm.",
+          "params": {
+            "scene": "pitch-stage"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q9_ret",
+      "role": "retention",
+      "preStep": "In a habit loop, there are three parts: the reminder that starts it, the action, and the win.",
+      "prompt": {
+        "kind": "text",
+        "text": "What short 3-letter word names the daily reminder that starts a habit (like brushing your teeth)?",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "? → Action → Win",
+          "params": {
+            "scene": "habit-loop"
+          }
+        }
+      }
+    }
+  ]
+}

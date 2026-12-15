@@ -46,10 +46,10 @@ export function validatePair(l,p) {
   }
 }
 export function pilots() {
-  const names=['j_math_01','j_zh_01','j_sci_01','s_math_01','s_bm_01','s_sci_01']
+  const names=['j_math_01','j_zh_01','j_sci_01','j_life_sat_01','j_life_sun_01','s_math_01','s_bm_01','s_sci_01','s_life_sat_01','s_life_sun_01']
   for(const dir of ['public-lessons','private-assessments']){
     const files=readdirSync(new URL(dir+'/',base))
-    check(files.length===6 && names.every(n=>files.includes(n+'.json')),dir+' inventory')
+    check(files.length===names.length && names.every(n=>files.includes(n+'.json')),dir+' inventory')
   }
   const errors=[]
   const pairs=names.map(n=>{

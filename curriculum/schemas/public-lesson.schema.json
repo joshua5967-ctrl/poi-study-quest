@@ -24,7 +24,7 @@
     "curriculum": {"enum": ["KSSR Semakan", "KP2027"]},
     "edition": {"$ref": "#/definitions/text"},
     "yearLevel": {"enum": ["Standard 4", "Tingkatan 1"]},
-    "subject": {"enum": ["Mathematics", "Science", "Chinese", "Bahasa Melayu"]},
+    "subject": {"enum": ["Mathematics", "Science", "Chinese", "Bahasa Melayu", "Life Quest"]},
     "language": {"enum": ["en", "ms", "zh"]},
     "spCode": {"$ref": "#/definitions/text"},
     "textbookRef": {"$ref": "#/definitions/text"},
@@ -58,14 +58,14 @@
       "properties": {
         "curriculum": {"const": "KSSR Semakan"},
         "yearLevel": {"const": "Standard 4"},
-        "subject": {"enum": ["Mathematics", "Science", "Chinese"]}
+        "subject": {"enum": ["Mathematics", "Science", "Chinese", "Life Quest"]}
       }
     },
     {
       "properties": {
         "curriculum": {"const": "KP2027"},
         "yearLevel": {"const": "Tingkatan 1"},
-        "subject": {"enum": ["Mathematics", "Science", "Bahasa Melayu"]}
+        "subject": {"enum": ["Mathematics", "Science", "Bahasa Melayu", "Life Quest"]}
       }
     }
   ],
@@ -76,7 +76,7 @@
     {"properties": {"questions": {"contains": {"properties": {"role": {"const": "retention"}}}}}},
     {
       "oneOf": [
-        {"properties": {"language": {"const": "en"}, "subject": {"enum": ["Mathematics", "Science"]}}},
+        {"properties": {"language": {"const": "en"}, "subject": {"enum": ["Mathematics", "Science", "Life Quest"]}}},
         {"properties": {"language": {"const": "ms"}, "subject": {"enum": ["Bahasa Melayu"]}}},
         {"properties": {"language": {"const": "zh"}, "subject": {"enum": ["Chinese"]}}}
       ]
@@ -263,7 +263,7 @@
               "additionalProperties": false,
               "required": ["scene"],
               "properties": {
-                "scene": {"enum": ["school", "library", "canteen", "classroom", "clock-club", "preposition-strip", "komsas-poem", "teak-desk"]}
+                "scene": {"enum": ["school", "library", "canteen", "classroom", "clock-club", "preposition-strip", "komsas-poem", "teak-desk", "wallet-budget", "pitch-stage", "habit-loop", "mini-builder"]}
               }
             }
           }

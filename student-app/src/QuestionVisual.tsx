@@ -237,6 +237,43 @@ function ContextScene({scene,reduced}:{scene:string,reduced:boolean}){
         <rect x="238" y="60" width="14" height="46" rx="3" fill="#a85f2a" stroke="#155947" strokeWidth="2"/>
         <rect x="150" y="24" width="60" height="16" rx="4" fill="#d9eef8" stroke="#155947" strokeWidth="2"/>
       </>}
+      {scene==='wallet-budget' && <>
+        <rect x="64" y="26" width="132" height="78" rx="14" fill="#155947" stroke="#0e3c30" strokeWidth="2.5"/>
+        <rect x="148" y="52" width="54" height="26" rx="8" fill="#efc457" stroke="#155947" strokeWidth="2.5"/>
+        <circle cx="164" cy="65" r="5" fill="#155947"/>
+        <text x="104" y="72" textAnchor="middle" fontSize="18" fontWeight="800" fill="#fffdf5">RM</text>
+        <rect x="220" y="26" width="84" height="34" rx="10" fill="#d7ece3" stroke="#155947" strokeWidth="2"/>
+        <text x="262" y="48" textAnchor="middle" fontSize="13" fontWeight="800" fill="#155947">Needs</text>
+        <rect x="220" y="70" width="84" height="34" rx="10" fill="#fff2cc" stroke="#c9571e" strokeWidth="2"/>
+        <text x="262" y="92" textAnchor="middle" fontSize="13" fontWeight="800" fill="#c9571e">Save</text>
+      </>}
+      {scene==='pitch-stage' && <>
+        <rect x="64" y="20" width="232" height="72" rx="14" fill="#fff2cc" stroke="#155947" strokeWidth="2.5"/>
+        <text x="114" y="62" textAnchor="middle" fontSize="13" fontWeight="800" fill="#155947">1. Point</text>
+        <text x="180" y="62" textAnchor="middle" fontSize="13" fontWeight="800" fill="#c9571e">2. Reason</text>
+        <text x="248" y="62" textAnchor="middle" fontSize="13" fontWeight="800" fill="#316fbb">3. Example</text>
+        <path d="M142 57 H148 M212 57 H218" stroke="#155947" strokeWidth="2.5" strokeLinecap="round"/>
+        <rect x="120" y="96" width="120" height="14" rx="7" fill="#155947"/>
+      </>}
+      {scene==='habit-loop' && <>
+        <rect x="44" y="40" width="82" height="44" rx="12" fill="#d9eef8" stroke="#155947" strokeWidth="2.5"/>
+        <text x="85" y="67" textAnchor="middle" fontSize="14" fontWeight="800" fill="#155947">Cue</text>
+        <path d="M128 62 H144" stroke="#155947" strokeWidth="3" strokeLinecap="round"/>
+        <rect x="146" y="40" width="84" height="44" rx="12" fill="#fff2cc" stroke="#155947" strokeWidth="2.5"/>
+        <text x="188" y="67" textAnchor="middle" fontSize="14" fontWeight="800" fill="#c9571e">Action</text>
+        <path d="M232 62 H248" stroke="#155947" strokeWidth="3" strokeLinecap="round"/>
+        <rect x="250" y="40" width="76" height="44" rx="12" fill="#d7ece3" stroke="#155947" strokeWidth="2.5"/>
+        <text x="288" y="67" textAnchor="middle" fontSize="14" fontWeight="800" fill="#155947">Win</text>
+      </>}
+      {scene==='mini-builder' && <>
+        <rect x="74" y="24" width="64" height="64" rx="12" fill="#ed8144" stroke="#155947" strokeWidth="2.5"/>
+        <text x="106" y="61" textAnchor="middle" fontSize="13" fontWeight="800" fill="#fffdf5">Plan</text>
+        <rect x="148" y="24" width="64" height="64" rx="12" fill="#efc457" stroke="#155947" strokeWidth="2.5"/>
+        <text x="180" y="61" textAnchor="middle" fontSize="13" fontWeight="800" fill="#155947">Build</text>
+        <rect x="222" y="24" width="64" height="64" rx="12" fill="#5da389" stroke="#155947" strokeWidth="2.5"/>
+        <text x="254" y="61" textAnchor="middle" fontSize="13" fontWeight="800" fill="#fffdf5">Test</text>
+        <rect x="96" y="96" width="168" height="12" rx="6" fill="#155947"/>
+      </>}
     </motion.g>
   </svg>
 }

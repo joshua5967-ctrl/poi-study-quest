@@ -120,10 +120,15 @@ export function DemoPreview(){
 
         {current ? <>
           <div className="demo-row" role="group" aria-label="Select subject">
-            {levelLessons.map(l=><button key={l.lessonId} type="button"
-              className={!showBreak && !showWeek && current.lessonId===l.lessonId?'primary':''}
-              aria-pressed={!showBreak && !showWeek && current.lessonId===l.lessonId}
-              onClick={()=>selectLesson(l.lessonId)}>{l.subject} ({l.questions.length} Qs)</button>)}
+            {levelLessons.map(l=>{
+              const label=l.subject==='Life Quest'
+                ?(l.lessonId.includes('_sat_')?'Life Quest · Sat':l.lessonId.includes('_sun_')?'Life Quest · Sun':l.subject)
+                :l.subject
+              return <button key={l.lessonId} type="button"
+                className={!showBreak && !showWeek && current.lessonId===l.lessonId?'primary':''}
+                aria-pressed={!showBreak && !showWeek && current.lessonId===l.lessonId}
+                onClick={()=>selectLesson(l.lessonId)}>{label} ({l.questions.length} Qs)</button>
+            })}
             <button type="button" className={showWeek?'primary':''} aria-pressed={showWeek}
               onClick={()=>{setShowWeek(w=>!w);setShowBreak(false)}}><span aria-hidden="true">📅</span> Weekly Schedule (Mon–Sun)</button>
             <button type="button" className={showBreak?'primary':''} aria-pressed={showBreak}
@@ -150,7 +155,7 @@ export function DemoPreview(){
               <strong>{d.dayName}</strong>
               <span className="tag">{d.mode==='life-quest'?'60m Life Quest':d.mode==='booster'?'Mastery Booster':'2 × 45m'}</span>
             </div>
-            {d.blocks.map((b,i)=><div key={b.subject} className={'slot-chip '+b.tier}>
+            {d.blocks.map((b,i)=><div key={b.subject+'-'+i} className={'slot-chip '+b.tier}>
               <div>{d.blocks.length>1?(i===0?'1. Prime (45m)':'2. Secondary (45m)'):'Life Quest (60m)'} · <strong>{b.subject}</strong></div>
               <small>{b.style}</small>
             </div>)}
@@ -192,7 +197,7 @@ export function DemoPreview(){
           <QuestionVisual key={current.lessonId+'-'+q.questionId} visual={q.prompt.visual} reduced={reduced}/>
           <p className="question">{q.prompt.text}</p>
           <LanguageSupport key={'lang-'+current.lessonId+'-'+q.questionId} language={current.language} text={q.prompt.text} support={q.prompt.support} requirePractice={current.language==='zh'}/>
-          {q.prompt.kind==='choice'?q.prompt.options!.map((o,i)=><button type="button" className="choice" key={o}
+          {q.prompt.kind==='choice'?(q.prompt.options??[]).map((o,i)=><button type="button" className="choice" key={o}
             aria-pressed={picked===o} onClick={()=>setPicked(o)}>
             <b>{'ABCDEF'[i]}</b>{o}</button>):
             <label lang="en">Student text input preview<input autoComplete="off" value={picked} placeholder="Demo preview — typing here is not graded or saved" onChange={e=>setPicked(e.target.value)}/></label>}

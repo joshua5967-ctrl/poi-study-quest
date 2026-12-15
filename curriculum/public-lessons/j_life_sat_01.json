@@ -1,0 +1,223 @@
+{
+  "lessonId": "j_life_sat_01",
+  "version": 1,
+  "curriculum": "KSSR Semakan",
+  "edition": "Weekend Life Quest 2027 · Std 4",
+  "yearLevel": "Standard 4",
+  "subject": "Life Quest",
+  "language": "en",
+  "spCode": "LQ-SAT-01",
+  "textbookRef": "Weekend Life Quest · Saturday: Real-World Thinking & Smart Decisions",
+  "title": "Smart Allowance & Money Choices",
+  "ui": {
+    "textSize": "large",
+    "motion": "system"
+  },
+  "widgets": [
+    {
+      "id": "science-process",
+      "params": {
+        "steps": [
+          "Cover Needs before Wants first",
+          "Compare real prices before paying",
+          "Count your change every time",
+          "Save a slice for bigger goals"
+        ]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "q1_diag",
+      "role": "diagnostic",
+      "preStep": "A need keeps you healthy or ready for school. A want is nice to have, not essential.",
+      "prompt": {
+        "kind": "choice",
+        "text": "You bring RM10 to school. You need lunch (RM5) and a new eraser (RM2), and you also see shiny trading cards (RM6). What should you buy first?",
+        "options": [
+          "Buy lunch and the eraser first, then save the remaining RM3.",
+          "Buy the trading cards first and skip lunch.",
+          "Spend all RM10 on snacks and borrow an eraser.",
+          "Buy the trading cards and ask a friend for RM5."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Cover your RM7 needs before deciding what to do with the rest.",
+          "params": {
+            "scene": "wallet-budget"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q2_prac",
+      "role": "practice",
+      "preStep": "Add what you spent, then subtract that total from the note you handed over.",
+      "prompt": {
+        "kind": "choice",
+        "text": "At the school canteen, you buy nasi lemak (RM4) and plain water (RM1). You pay with a RM10 note. How much change should you get back?",
+        "options": [
+          "RM5",
+          "RM6",
+          "RM4",
+          "RM3"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "RM10 paid minus (RM4 + RM1) spent = ?",
+          "params": {
+            "scene": "canteen"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q3_prac",
+      "role": "practice",
+      "preStep": "Divide the goal price by how much you save each week.",
+      "prompt": {
+        "kind": "choice",
+        "text": "You want a RM35 football. If you save RM5 from your allowance every week, how many weeks will it take to reach RM35?",
+        "options": [
+          "7 weeks",
+          "5 weeks",
+          "6 weeks",
+          "8 weeks"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "RM5 saved each week → how many weeks to reach RM35?",
+          "params": {
+            "scene": "wallet-budget"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q4_prac",
+      "role": "practice",
+      "preStep": "Compare the total cost for the same number of items.",
+      "prompt": {
+        "kind": "choice",
+        "text": "You need 3 blue pens for school. Shop A sells 1 pen for RM3. Shop B sells a pack of 3 identical pens for RM7. Which deal saves you money?",
+        "options": [
+          "Shop B saves RM2 because 3 pens at Shop A would cost RM9.",
+          "Shop A is cheaper because RM3 is smaller than RM7.",
+          "Both shops cost the exact same amount for 3 pens.",
+          "Shop A saves RM4 because you pay one pen at a time."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Compare 3 pens at Shop A (3 x RM3) against 3 pens at Shop B (RM7).",
+          "params": {
+            "scene": "wallet-budget"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q5_prac",
+      "role": "practice",
+      "preStep": "Excitement fades fast. Pausing helps you tell a real want from a passing impulse.",
+      "prompt": {
+        "kind": "choice",
+        "text": "You walk past a toy shop and feel a sudden urge to spend your saved RM25 on a fidget toy you never planned to buy. What is the best habit?",
+        "options": [
+          "Wait 24 hours and check tomorrow if you still really want it.",
+          "Buy it immediately before you think too much.",
+          "Buy two of them so you feel happier.",
+          "Spend the rest of your savings on candy too."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Pause before unplanned buys so your calm brain decides.",
+          "params": {
+            "scene": "habit-loop"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q6_stretch",
+      "role": "stretch",
+      "preStep": "Every ringgit spent on one thing cannot be used for another goal.",
+      "prompt": {
+        "kind": "choice",
+        "text": "You have RM30 saved toward a RM50 skateboard. Today you are tempted to spend RM18 on a plastic blaster. What is the real trade-off if you buy the blaster?",
+        "options": [
+          "Your savings drop to RM12, so you now need RM38 more for the skateboard.",
+          "You still have RM30 left for the skateboard.",
+          "The skateboard becomes RM18 cheaper.",
+          "There is no trade-off because RM18 is less than RM30."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "RM30 saved minus RM18 spent leaves RM12 toward a RM50 goal.",
+          "params": {
+            "scene": "wallet-budget"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q7_stretch",
+      "role": "stretch",
+      "preStep": "Always calculate the final price you actually pay — ignore big percentage signs.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Shop A sells a water bottle for RM20 with \"50% OFF!\". Shop B sells the exact same bottle for RM9 with no discount sign. Which bottle is cheaper?",
+        "options": [
+          "Shop B at RM9, because 50% off RM20 is RM10.",
+          "Shop A, because 50% off is always the cheapest.",
+          "Both cost RM9.",
+          "Shop A, because RM20 is a bigger starting number."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Calculate final price: 50% of RM20 vs. RM9.",
+          "params": {
+            "scene": "wallet-budget"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q8_trans",
+      "role": "transfer",
+      "preStep": "A balanced mini-budget sets aside savings first while still leaving room for small fun.",
+      "prompt": {
+        "kind": "choice",
+        "text": "You receive RM20 for helping with weekend chores. Which plan best balances saving for your future goal and enjoying a small treat?",
+        "options": [
+          "Save RM12 for your big goal, keep RM5 for school needs, and use RM3 for a small treat.",
+          "Spend all RM20 on snacks in one afternoon.",
+          "Hide RM20 and forget where you put it.",
+          "Spend RM19 on stickers and save RM1."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Split RM20 purposefully: Save + Needs + Small Fun.",
+          "params": {
+            "scene": "wallet-budget"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q9_ret",
+      "role": "retention",
+      "preStep": "Think of the simple word for keeping money aside today so you can buy something bigger later.",
+      "prompt": {
+        "kind": "text",
+        "text": "What one word describes putting part of your money aside for a future goal?",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Money kept aside today for tomorrow is called...",
+          "params": {
+            "scene": "wallet-budget"
+          }
+        }
+      }
+    }
+  ]
+}

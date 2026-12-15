@@ -112,12 +112,20 @@ export async function daily(env:Env,s:Student,t=now()){
     json_extract(a.acknowledged_json,'$.next') follow FROM attempts a JOIN question_instances i USING(instance_id)
     WHERE a.student_id=? ORDER BY a.rowid DESC`,id).all<Row>()).results
   const schedule=todaySchedule(s.year_level,t)
+  const isLife=(r:Row)=>JSON.parse(r.public_json).subject==='Life Quest'
+  const dayTag=schedule.today.dow===6?'_life_sat_':schedule.today.dow===0?'_life_sun_':''
+  const modeLessons=schedule.today.mode==='life-quest'
+    ?(lessons.some(isLife)?lessons.filter(isLife):lessons)
+    :(lessons.some(r=>!isLife(r))?lessons.filter(r=>!isLife(r)):lessons)
+  const scoped=dayTag && modeLessons.some(r=>String(r.lesson_id).includes(dayTag))
+    ?modeLessons.filter(r=>String(r.lesson_id).includes(dayTag))
+    :modeLessons
   const accuracyOf=(skillId:string)=>{
     const past=history.filter(h=>h.skill_id===skillId)
     if(!past.length) return 1
     return past.filter(h=>h.correct).length/past.length
   }
-  lessons.sort((a,b)=>{
+  scoped.sort((a,b)=>{
     const aDue=a.due_at!==null && a.due_at<=t?0:1, bDue=b.due_at!==null && b.due_at<=t?0:1
     if(aDue!==bDue) return aDue-bDue
     if(schedule.today.mode==='booster'){
@@ -129,16 +137,17 @@ export async function daily(env:Env,s:Student,t=now()){
     if(pa!==pb) return pa-pb
     return String(a.lesson_id).localeCompare(String(b.lesson_id))
   })
-  const blocks=buildBlocks(lessons,history,t)
-  if(open && open.expires_at>t && open.retired_at===null) return {day:day(t),item:item(open,open.hint,await shuffleSeed(secret,open.instance_id)),blocks,schedule}
+  const blocks=buildBlocks(scoped,history,t)
+  const openInScope=!!open && scoped.some(l=>l.lesson_id===open.lesson_id && l.version===open.version)
+  if(open && openInScope && open.expires_at>t && open.retired_at===null) return {day:day(t),item:item(open,open.hint,await shuffleSeed(secret,open.instance_id)),blocks,schedule}
   const actions=[guard(db,s)]
   if(open) actions.push(stmt(db,'UPDATE question_instances SET closed_at=? WHERE instance_id=?',t,open.instance_id))
   const target=history.length?JSON.parse(history[0].follow):null
-  const forced=target?.kind==='prerequisite'?lessons.find(l=>l.lesson_id===target.lessonId && l.version===target.version):null
-  if(forced && !forced.day_offset && forced.state!=='mastered') lessons.unshift(forced)
-  const due=lessons.find(l=>l.due_at!==null && l.due_at<=t)
+  const forced=target?.kind==='prerequisite'?scoped.find(l=>l.lesson_id===target.lessonId && l.version===target.version):null
+  if(forced && !forced.day_offset && forced.state!=='mastered') scoped.unshift(forced)
+  const due=scoped.find(l=>l.due_at!==null && l.due_at<=t)
   const seen=new Set<string>()
-  for(const l of due?[due]:lessons){
+  for(const l of due?[due]:scoped){
     if(seen.has(l.skill_id)) continue
     seen.add(l.skill_id)
     if(!due && (l.day_offset || l.state==='mastered')) continue

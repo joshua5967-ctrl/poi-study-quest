@@ -1,0 +1,822 @@
+{
+  "lessonId": "s_life_sun_01",
+  "version": 1,
+  "language": "en",
+  "skillId": "lq_f1_sun_comm_systems_builder",
+  "prerequisite": {
+    "foundationCard": "Strong communicators lead with evidence, effective learners design low-friction systems, and smart builders ship a simple working version first."
+  },
+  "mastery": {
+    "maxRescueCycles": 2,
+    "reviewDays": [
+      3,
+      7,
+      14
+    ],
+    "requireTransfer": true,
+    "xpPerIndependentCorrect": 25
+  },
+  "questions": [
+    {
+      "questionId": "q1_diag",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "Lead with the proposal, back it with 2 clear benefits and student interest data, address one concern, and ask for a 1-month trial."
+      ],
+      "tutorNote": {
+        "rationale": "Establishes executive-style persuasive pitch structure for Form 1 students.",
+        "source": "Weekend Life Quest Form 1 · Persuasive Pitching"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "common_trap",
+          "match": [
+            "Read 10 minutes of computer history before mentioning the club.",
+            "Complain that existing clubs are boring.",
+            "Say \"Trust me, it will be cool\" with no plan."
+          ],
+          "hint": "Look for the structure that respects time, uses evidence, and proposes a low-risk next step."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Look for the structure that respects time, uses evidence, and proposes a low-risk next step."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q1_diag_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "You want to convince your parents to let you manage a monthly RM100 personal budget. Which pitch is strongest?",
+            "options": [
+              "Propose a 1-month trial, show how you will track every RM in a sheet, and offer a Sunday check-in review.",
+              "Demand RM100 because your friends get more.",
+              "Talk vaguely about money for 5 minutes with no tracking plan.",
+              "Promise you will never spend a single cent."
+            ]
+          },
+          "acceptedAnswers": [
+            "Propose a 1-month trial, show how you will track every RM in a sheet, and offer a Sunday check-in review."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "common_trap",
+              "match": [
+                "Demand RM100 because your friends get more.",
+                "Talk vaguely about money for 5 minutes with no tracking plan.",
+                "Promise you will never spend a single cent."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q1_diag_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "You are opening a 2-minute group presentation in Form 1. What grabs attention immediately?",
+            "options": [
+              "One crisp question or surprising fact followed by your main thesis in the first 15 seconds.",
+              "Reading \"Good morning teachers and friends, today we will talk about...\" from a crumpled sheet.",
+              "Apologizing that your slides are not very good.",
+              "Jumping straight into slide 7 without context."
+            ]
+          },
+          "acceptedAnswers": [
+            "One crisp question or surprising fact followed by your main thesis in the first 15 seconds."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "common_trap",
+              "match": [
+                "Reading \"Good morning teachers and friends, today we will talk about...\" from a crumpled sheet.",
+                "Apologizing that your slides are not very good.",
+                "Jumping straight into slide 7 without context."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q2_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Leave the phone charging in another room on Silent until your 45-minute block ends."
+      ],
+      "tutorNote": {
+        "rationale": "Applies friction design to eliminate study distractions systematically.",
+        "source": "Weekend Life Quest Form 1 · Habit Friction"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "common_trap",
+          "match": [
+            "Keep the phone face-up beside your workbook and try harder to ignore it.",
+            "Check every notification quickly so it goes away.",
+            "Promise yourself you will have stronger willpower tomorrow."
+          ],
+          "hint": "Which choice changes your environment so you do not have to fight willpower every minute?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Which choice changes your environment so you do not have to fight willpower every minute?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q2_prac_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "You want to practice guitar for 15 minutes every afternoon. How do you lower friction?",
+            "options": [
+              "Keep the guitar tuned on a stand right in your study room instead of zipped inside a closet.",
+              "Lock the guitar in the storeroom to keep it dust-free.",
+              "Wait until you feel inspired once a month.",
+              "Watch 2 hours of guitar videos instead of holding the guitar."
+            ]
+          },
+          "acceptedAnswers": [
+            "Keep the guitar tuned on a stand right in your study room instead of zipped inside a closet."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "common_trap",
+              "match": [
+                "Lock the guitar in the storeroom to keep it dust-free.",
+                "Wait until you feel inspired once a month.",
+                "Watch 2 hours of guitar videos instead of holding the guitar."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q2_prac_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "You want to stop staying up late scrolling videos on school nights. Which friction rule works best?",
+            "options": [
+              "Charge devices outside the bedroom from 9:30 pm and use a simple alarm clock.",
+              "Keep the tablet under your pillow and promise to stop at 10 pm.",
+              "Turn the screen brightness down and keep scrolling.",
+              "Drink coffee at 9 pm."
+            ]
+          },
+          "acceptedAnswers": [
+            "Charge devices outside the bedroom from 9:30 pm and use a simple alarm clock."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "common_trap",
+              "match": [
+                "Keep the tablet under your pillow and promise to stop at 10 pm.",
+                "Turn the screen brightness down and keep scrolling.",
+                "Drink coffee at 9 pm."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q3_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "A repeatable system turns improvement into an automatic daily process instead of wishful thinking."
+      ],
+      "tutorNote": {
+        "rationale": "Distinguishes outcome-only goals from actionable daily systems.",
+        "source": "Weekend Life Quest Form 1 · Systems Thinking"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "common_trap",
+          "match": [
+            "Because posters are banned in Form 1.",
+            "Because 20 minutes is always longer than an exam.",
+            "Because goals do not matter at all."
+          ],
+          "hint": "Focus on what actually changes your skills every single week."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Focus on what actually changes your skills every single week."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q3_prac_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which statement describes a true system rather than just a wish?",
+            "options": [
+              "Review 3 missed questions every Friday at 4 pm and write the rule I forgot.",
+              "I really hope I get better at Science this term.",
+              "I want to be top 3 in class someday.",
+              "I will cram the entire textbook the night before exams."
+            ]
+          },
+          "acceptedAnswers": [
+            "Review 3 missed questions every Friday at 4 pm and write the rule I forgot."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "common_trap",
+              "match": [
+                "I really hope I get better at Science this term.",
+                "I want to be top 3 in class someday.",
+                "I will cram the entire textbook the night before exams."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q3_prac_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Your goal is to run 2.4 km faster in PJPK. Which system supports that goal best?",
+            "options": [
+              "Jog 15 minutes every Tuesday, Thursday, and Saturday morning and log your pace.",
+              "Buy expensive running shoes and leave them in the box.",
+              "Think about running faster right before the test day.",
+              "Sprint as hard as possible once a month until exhausted."
+            ]
+          },
+          "acceptedAnswers": [
+            "Jog 15 minutes every Tuesday, Thursday, and Saturday morning and log your pace."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "common_trap",
+              "match": [
+                "Buy expensive running shoes and leave them in the box.",
+                "Think about running faster right before the test day.",
+                "Sprint as hard as possible once a month until exhausted."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q4_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Build a working Start/Pause/Reset 25-minute timer first, test it, then add themes or sounds only if time remains."
+      ],
+      "tutorNote": {
+        "rationale": "Applies Minimum Viable Product (MVP) scoping to weekend builder projects.",
+        "source": "Weekend Life Quest Form 1 · MVP Scoping"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "common_trap",
+          "match": [
+            "Spend 55 minutes designing animated logos and finish with a timer that does not count down.",
+            "Try to build a full social network, calendar, and video chat in 60 minutes.",
+            "Spend the whole hour picking fonts."
+          ],
+          "hint": "Which plan guarantees you have something genuinely working by minute 60?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Which plan guarantees you have something genuinely working by minute 60?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q4_prac_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "You are designing a weekend board game with cardboard. What is the smartest MVP step?",
+            "options": [
+              "Play-test the core rules on plain paper with coins before spending hours drawing fancy art.",
+              "Paint an elaborate board first and invent the rules later.",
+              "Write a 30-page rulebook without playing a single turn.",
+              "Add 100 special cards before testing if 10 cards are fun."
+            ]
+          },
+          "acceptedAnswers": [
+            "Play-test the core rules on plain paper with coins before spending hours drawing fancy art."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "common_trap",
+              "match": [
+                "Paint an elaborate board first and invent the rules later.",
+                "Write a 30-page rulebook without playing a single turn.",
+                "Add 100 special cards before testing if 10 cards are fun."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q4_prac_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "You want to build a weekly chore tracker for your family. What is the best first version?",
+            "options": [
+              "A clean 1-page checklist tested for 1 week before adding points, badges, or charts.",
+              "A complex 12-tab spreadsheet nobody has time to open.",
+              "A decorative poster with no actual chore list.",
+              "Waiting 3 months until the design is \"perfect\"."
+            ]
+          },
+          "acceptedAnswers": [
+            "A clean 1-page checklist tested for 1 week before adding points, badges, or charts."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "common_trap",
+              "match": [
+                "A complex 12-tab spreadsheet nobody has time to open.",
+                "A decorative poster with no actual chore list.",
+                "Waiting 3 months until the design is \"perfect\"."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q5_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Your research is strong — trimming each slide to 3 short bullets in larger font will make it much easier to read from the back."
+      ],
+      "tutorNote": {
+        "rationale": "Teaches constructive, actionable peer feedback rather than vague praise or harsh criticism.",
+        "source": "Weekend Life Quest Form 1 · Giving Feedback"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "common_trap",
+          "match": [
+            "Your slides are terrible and boring.",
+            "Looks totally fine, change nothing! (even though you could not read it)",
+            "You are bad at making slides."
+          ],
+          "hint": "Look for the comment that stays respectful AND gives a concrete fix."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Look for the comment that stays respectful AND gives a concrete fix."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q5_prac_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "A friend shows you a short story with a great plot twist, but the ending feels rushed. What is the best feedback?",
+            "options": [
+              "The twist surprised me! Adding 3-4 sentences showing how the hero reacts at the end would make it land even harder.",
+              "The ending makes no sense, rewrite everything.",
+              "Nice story! (without mentioning the rushed ending)",
+              "I only read the first paragraph."
+            ]
+          },
+          "acceptedAnswers": [
+            "The twist surprised me! Adding 3-4 sentences showing how the hero reacts at the end would make it land even harder."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "common_trap",
+              "match": [
+                "The ending makes no sense, rewrite everything.",
+                "Nice story! (without mentioning the rushed ending)",
+                "I only read the first paragraph."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q5_prac_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Your teammate’s prototype wobbles on the left leg. How should you give feedback?",
+            "options": [
+              "The top platform is super sturdy — reinforcing the left leg with a triangle brace should stop the wobble.",
+              "You built it crooked!",
+              "Just pretend it does not wobble.",
+              "Take it away without saying why."
+            ]
+          },
+          "acceptedAnswers": [
+            "The top platform is super sturdy — reinforcing the left leg with a triangle brace should stop the wobble."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "common_trap",
+              "match": [
+                "You built it crooked!",
+                "Just pretend it does not wobble.",
+                "Take it away without saying why."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q6_stretch",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "Day 5: topic & plan; Day 12: experiment & data; Day 17: draft poster/slides; Days 18-20: test, polish & buffer."
+      ],
+      "tutorNote": {
+        "rationale": "HOTS stretch: applies backward milestone planning and buffer management.",
+        "source": "Weekend Life Quest Form 1 · Project Planning"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "common_trap",
+          "match": [
+            "Days 1-19: relax; Day 20 midnight: start experiment and print poster.",
+            "Do all the research on Day 1 and never look at it again until Day 21.",
+            "Hope the teacher extends the deadline."
+          ],
+          "hint": "Check which schedule finishes the main draft early enough to handle printer jams or missing data."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Check which schedule finishes the main draft early enough to handle printer jams or missing data."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q6_stretch_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "You have 14 days to prepare for a major quiz across 4 chapters. Which schedule is strongest?",
+            "options": [
+              "Days 1-8: 2 days per chapter; Days 9-12: mixed practice; Days 13-14: weak-spot review and early sleep.",
+              "Days 1-12: ignore it; Day 13: stay up until 2 am reading all 4 chapters.",
+              "Study only Chapter 1 for 14 days.",
+              "Read headings once on the bus to school."
+            ]
+          },
+          "acceptedAnswers": [
+            "Days 1-8: 2 days per chapter; Days 9-12: mixed practice; Days 13-14: weak-spot review and early sleep."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "common_trap",
+              "match": [
+                "Days 1-12: ignore it; Day 13: stay up until 2 am reading all 4 chapters.",
+                "Study only Chapter 1 for 14 days.",
+                "Read headings once on the bus to school."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q6_stretch_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Your team must build and demo a cardboard bridge by Friday. When should you finish the first testable build?",
+            "options": [
+              "By Wednesday, leaving Thursday to fix weak spots found during testing.",
+              "Five minutes before Friday’s demo.",
+              "Never test it so it cannot break before class.",
+              "Wait until Friday morning to buy glue."
+            ]
+          },
+          "acceptedAnswers": [
+            "By Wednesday, leaving Thursday to fix weak spots found during testing."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "common_trap",
+              "match": [
+                "Five minutes before Friday’s demo.",
+                "Never test it so it cannot break before class.",
+                "Wait until Friday morning to buy glue."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q7_stretch",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "Say clearly, \"Great question — I do not have that exact figure right now, so I will verify it and share it with you after class.\""
+      ],
+      "tutorNote": {
+        "rationale": "HOTS stretch: handles high-pressure Q&A with intellectual honesty and composure.",
+        "source": "Weekend Life Quest Form 1 · Executive Presence"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "common_trap",
+          "match": [
+            "Make up a random number and hope nobody checks.",
+            "Pretend you did not hear the question and walk away.",
+            "Tell them their question is off-topic and rude."
+          ],
+          "hint": "Which response keeps your audience’s trust instead of risking getting caught guessing?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Which response keeps your audience’s trust instead of risking getting caught guessing?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q7_stretch_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "You realize mid-presentation that one number on your slide has a typo. What is the most poised move?",
+            "options": [
+              "Calmly correct the number out loud in one sentence and keep flowing.",
+              "Freeze in silence for 30 seconds and apologize five times.",
+              "Hide the error even though it changes the conclusion.",
+              "Blame your teammate in front of the class."
+            ]
+          },
+          "acceptedAnswers": [
+            "Calmly correct the number out loud in one sentence and keep flowing."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "common_trap",
+              "match": [
+                "Freeze in silence for 30 seconds and apologize five times.",
+                "Hide the error even though it changes the conclusion.",
+                "Blame your teammate in front of the class."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q7_stretch_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "A teacher challenges an assumption in your mini-project. How do you respond best?",
+            "options": [
+              "Thank them for catching it, explain your current reasoning briefly, and note how you will test that edge case.",
+              "Argue loudly that you cannot be wrong.",
+              "Immediately abandon your entire project.",
+              "Stay silent and refuse to answer."
+            ]
+          },
+          "acceptedAnswers": [
+            "Thank them for catching it, explain your current reasoning briefly, and note how you will test that edge case."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "common_trap",
+              "match": [
+                "Argue loudly that you cannot be wrong.",
+                "Immediately abandon your entire project.",
+                "Stay silent and refuse to answer."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q8_trans",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "1) 8:30 pm alarm cue → 2) Check tomorrow’s timetable & pack every folder → 3) Place bag by the front door."
+      ],
+      "tutorNote": {
+        "rationale": "Transfers systems thinking to eliminate a recurring personal bottleneck.",
+        "source": "Weekend Life Quest Form 1 · Personal Systems"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "common_trap",
+          "match": [
+            "Tell yourself \"I must stop being forgetful\" every morning on the bus.",
+            "Carry every single book you own to school every day (15 kg bag).",
+            "Ask your parents to drive back home whenever you forget."
+          ],
+          "hint": "Look for a concrete cue + checklist + physical placement system."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Look for a concrete cue + checklist + physical placement system."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q8_trans_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "You keep rushing out the door late on weekday mornings. Which system solves the root cause?",
+            "options": [
+              "Lay out uniform, pack bag, and fill water bottle the night before right after dinner.",
+              "Set 12 snooze alarms and sprint to the car.",
+              "Skip breakfast every day.",
+              "Hope traffic is lighter tomorrow."
+            ]
+          },
+          "acceptedAnswers": [
+            "Lay out uniform, pack bag, and fill water bottle the night before right after dinner."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "common_trap",
+              "match": [
+                "Set 12 snooze alarms and sprint to the car.",
+                "Skip breakfast every day.",
+                "Hope traffic is lighter tomorrow."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q8_trans_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Your digital notes for 6 subjects are scattered across random desktop files. What simple system fixes it?",
+            "options": [
+              "Create one folder per subject and spend 2 minutes every Friday filing that week’s notes.",
+              "Leave everything on the desktop and search blindly before exams.",
+              "Delete old notes every week so the desktop looks clean.",
+              "Rename every file \"final_v2_new\"."
+            ]
+          },
+          "acceptedAnswers": [
+            "Create one folder per subject and spend 2 minutes every Friday filing that week’s notes."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "common_trap",
+              "match": [
+                "Leave everything on the desktop and search blindly before exams.",
+                "Delete old notes every week so the desktop looks clean.",
+                "Rename every file \"final_v2_new\"."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q9_ret",
+      "tag": "retention",
+      "acceptedAnswers": [
+        "mvp",
+        "MVP",
+        "prototype",
+        "Prototype"
+      ],
+      "tutorNote": {
+        "rationale": "Delayed retention check for MVP / prototype builder vocabulary.",
+        "source": "Weekend Life Quest Form 1 · Builder Vocabulary"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_term",
+          "match": [
+            "deadline",
+            "poster",
+            "slogan",
+            "budget"
+          ],
+          "hint": "3 letters: Minimum Viable Product (or the word \"prototype\")."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "3 letters: Minimum Viable Product (or the word \"prototype\")."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q9_ret_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Building a basic working timer before adding themes is an example of shipping an ___ (3 letters) or prototype."
+          },
+          "acceptedAnswers": [
+            "mvp",
+            "MVP",
+            "prototype",
+            "Prototype"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_term",
+              "match": [
+                "deadline",
+                "poster",
+                "slogan",
+                "budget"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q9_ret_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "What 3-letter builder term stands for Minimum Viable Product?"
+          },
+          "acceptedAnswers": [
+            "mvp",
+            "MVP",
+            "prototype",
+            "Prototype"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_term",
+              "match": [
+                "deadline",
+                "poster",
+                "slogan",
+                "budget"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
