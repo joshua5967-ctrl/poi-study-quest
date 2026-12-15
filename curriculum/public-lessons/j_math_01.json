@@ -20,13 +20,6 @@
         "parts": 4,
         "shaded": 2
       }
-    },
-    {
-      "id": "balance-scale",
-      "params": {
-        "left": 50,
-        "right": 50
-      }
     }
   ],
   "questions": [

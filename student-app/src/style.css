@@ -33,9 +33,16 @@ article p,.question,.widget strong{font-size:1.35rem;line-height:1.6;font-weight
 .choice b{color:#28654d}
 .choice[aria-pressed=true]{background:#d9efdf;border:2px solid #165747}
 .widget{text-align:center}
-.widget svg{max-width:400px;width:100%;margin:auto}
+.widget svg{max-width:440px;width:100%;margin:auto}
+.viz-caption{font-size:1.15rem;font-weight:700;color:#173f36;margin:12px auto 0;max-width:34rem}
+.step-pills{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.pill{min-width:48px;min-height:48px;padding:6px 12px;border-radius:999px;font-size:1rem}
+.pill.active{background:#165747;color:#fffefa;border-color:#165747}
+.pill.done{background:#cfe6d6;border-color:#537769}
+.viz-card{display:flex;align-items:center;justify-content:center;gap:16px;text-align:left;background:#fffefa;border:1px solid #cde0d3;border-radius:18px;padding:16px 20px;max-width:460px;margin:auto}
+.viz-icon{width:62px!important;height:62px;flex:0 0 62px;margin:0!important}
 .controls{justify-content:center;margin-top:16px}
-.trace{width:176px;height:176px;margin:12px auto;background:white;touch-action:none;border:1px dashed #537769}
+.trace{width:180px;height:180px;margin:12px auto;background:white;touch-action:none;border:1px dashed #537769}
 .timer{font-weight:700;font-variant-numeric:tabular-nums}
 .overlay{position:fixed;inset:0;background:#153b3080;display:grid;place-items:center;z-index:3}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

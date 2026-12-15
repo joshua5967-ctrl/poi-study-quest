@@ -166,22 +166,30 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
 
 function Lesson({item,answer,change,send,busy}:{item:Item,answer:string,change:(s:string)=>void,send:()=>void,busy:boolean}){
   const [step,setStep]=useState(0)
+  const [showVisual,setShowVisual]=useState(false)
   const {lesson:l,prompt:p}=item
   const reduced=useReducedMotion() || l.ui.motion==='reduced'
-  const cards=item.hint?[item.hint,item.preStep]:[item.preStep]
-  const widgets=item.hint?[]:l.widgets
+  const isRetry=!!item.hint || item.cycle>0
+  const showIntroWidgets=!isRetry && item.role==='diagnostic'
+  const cards=item.hint?[item.hint]:item.role==='diagnostic' && !isRetry?[item.preStep]:[]
+  const widgets=showIntroWidgets?l.widgets:[]
   const total=cards.length+widgets.length
+  const canRefresher=!showIntroWidgets && (item.role==='practice' || isRetry) && l.widgets.length>0
   return <section className={'paper lesson '+l.ui.textSize}>
     <div className="flex flex-wrap justify-between gap-3"><span className="tag">{l.subject} · {item.role}</span>
-      <b>{item.cycle?'Retry '+item.cycle+' / 2':'Step '+(step+1)+' of '+(total+1)}</b></div>
+      <b>{item.cycle?'Retry '+item.cycle+' / 2':total>0?'Step '+(step+1)+' of '+(total+1):'Question'}</b></div>
     <h2 className="my-5" lang={l.language}>{l.title}</h2>
-    <progress value={step+1} max={total+1} aria-label="Lesson progress"/>
+    {total>0 && <progress value={step+1} max={total+1} aria-label="Lesson progress"/>}
     <motion.div className="my-6" key={step} initial={reduced?false:{opacity:0,y:14}} animate={{opacity:1,y:0}} transition={{duration:reduced?0:0.28}}>
       {step<cards.length?<article>
         <span className="tag">{item.hint && !step?'A little hint':'Think first'}</span>
         <p lang={l.language}>{cards[step]}</p>
       </article>:step<total?<Widget reduced={!!reduced} w={widgets[step-cards.length]}/>:
       <div lang={l.language}>
+        {canRefresher && <div className="mb-4">
+          <button type="button" aria-expanded={showVisual} onClick={()=>setShowVisual(v=>!v)}>{showVisual?'Hide visual guide':'Show visual guide'}</button>
+          {showVisual && <div className="mt-3 space-y-3">{l.widgets.map((w,idx)=><Widget key={idx} reduced={!!reduced} w={w}/>)}</div>}
+        </div>}
         <p className="question">{p.text}</p>
         {p.kind==='choice'?p.options!.map((o,i)=><button className="choice" key={o} aria-pressed={answer===o} disabled={busy} onClick={()=>change(o)}>
           <b>{'ABCDEF'[i]}</b>{o}</button>):
