@@ -1,0 +1,63 @@
+name: Poi AI Tuition 2027 CI
+
+on:
+  push:
+    branches: [ai-tuition-2027]
+  pull_request:
+    branches: [ai-tuition-2027]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Strict curriculum validation (6 pilot units)
+        run: node validation/validate-curriculum.mjs
+
+      - name: Backend integration tests (13 tests)
+        run: node --test tests/worker.test.mjs
+
+      - name: Install backend dependencies
+        working-directory: backend
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Backend TypeScript typecheck
+        working-directory: backend
+        run: npm run typecheck
+
+      - name: Install student-app dependencies
+        working-directory: student-app
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Student-app TypeScript check and Vite production build
+        working-directory: student-app
+        run: npm run build
+
+      - name: Verify zero private grading keys in compiled student bundle
+        run: |
+          node -e "
+            const fs = require('fs');
+            const path = require('path');
+            const dir = 'student-app/dist/assets';
+            const files = fs.readdirSync(dir).filter(f => f.endsWith('.js'));
+            const forbidden = ['acceptedAnswers', 'retryVariants', 'tutorNote', 'private-assessments', 'misconceptionId'];
+            let hits = [];
+            for (const f of files) {
+              const content = fs.readFileSync(path.join(dir, f), 'utf8');
+              for (const word of forbidden) {
+                if (content.includes(word)) hits.push(f + ':' + word);
+              }
+            }
+            if (hits.length > 0) {
+              console.error('PRIVATE_FIELD_LEAK_DETECTED:', hits);
+              process.exit(1);
+            }
+            console.log('BUNDLE_LEAK_CHECK_PASS: 0 forbidden keys across', files.length, 'JS asset(s)');
+          "
