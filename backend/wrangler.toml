@@ -27,15 +27,22 @@ crons = ["0 * * * *"]
 [env.staging]
 name = "poi-tuition-staging"
 workers_dev = false
+routes = [
+  { pattern = "tuition-staging.joshuapoi.com", custom_domain = true }
+]
+
+[env.staging.assets]
+directory = "../student-app/dist"
+run_worker_first = ["/api/*"]
 
 [env.staging.vars]
-APP_ORIGIN = "https://staging.poi-tuition.pages.dev"
+APP_ORIGIN = "https://tuition-staging.joshuapoi.com"
 LOCAL_DEMO = "false"
 
 [[env.staging.d1_databases]]
 binding = "DB"
 database_name = "poi-pilot-staging"
-database_id = "REPLACE_WITH_STAGING_D1_DATABASE_ID"
+database_id = "db907068-df4e-47de-96e6-f77ba16325b1"
 
 [env.staging.triggers]
 crons = ["0 * * * *"]
