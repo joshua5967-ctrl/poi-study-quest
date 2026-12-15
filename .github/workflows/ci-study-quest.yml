@@ -1,0 +1,862 @@
+name: Poi Study Quest CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'sessions/*.json'
+      - 'config.json'
+      - 'index.html'
+      - '.github/workflows/ci-study-quest.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'sessions/*.json'
+      - 'config.json'
+      - 'index.html'
+      - '.github/workflows/ci-study-quest.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-study-quest:
+    name: Validate v3 Study Quest Gate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run Poi Study Quest Validation Matrix
+        run: |
+          node << 'EOF'
+          const fs = require('fs');
+          const path = require('path');
+          const crypto = require('crypto');
+
+          const errors = {
+            gate1: [],
+            gate2: [],
+            gate3: [],
+            gate4: [],
+            gate5: [],
+            gate6: [],
+          };
+
+          const addErr = (gate, msg) => errors[gate].push(msg);
+
+          const MOJIBAKE_RE = /(?:\uFFFD|ï»¿|Ã[\x80-\xBF]|Â[\x80-\xBF]|â€[™œ\x9d\x93\x94¦¢—–]|â†’|âˆ'|Ã—|Ã·|ä¸|å[\x80-\xBF]|æ[\x80-\xBF]|ç[\x80-\xBF])/;
+          const HTML_ENTITY_RE = /&(?:amp;amp|nbsp|lt|gt|#x?[0-9a-fA-F]+);/;
+          const SUSPECT_Q_PATTERNS = [
+            { name: 'double-?', re: /\?\?/ },
+            { name: '?-before-cjk', re: /\?[\u4e00-\u9fff]/ },
+            { name: 'cjk-?-cjk', re: /[\u4e00-\u9fff]\?[\u4e00-\u9fff]/ },
+            { name: 'word-internal-?', re: /[A-Za-z]\?[A-Za-z]/ },
+            { name: 'isolated-?-between-words', re: /[A-Za-z0-9\u4e00-\u9fff]\s+\?\s+[A-Za-z0-9\u4e00-\u9fff]/ },
+          ];
+
+          function readStrictUtf8(filePath, gate = 'gate1') {
+            let buf;
+            try {
+              buf = fs.readFileSync(filePath);
+            } catch (err) {
+              addErr(gate, `${filePath}: cannot read file (${err.message})`);
+              return null;
+            }
+            if (buf.length >= 3 && buf[0] === 0xEF && buf[1] === 0xBB && buf[2] === 0xBF) {
+              addErr(gate, `${filePath}: UTF-8 BOM detected (must be BOM-free UTF-8)`);
+            }
+            let text;
+            try {
+              text = new TextDecoder('utf-8', { fatal: true }).decode(buf);
+            } catch (err) {
+              addErr(gate, `${filePath}: invalid UTF-8 byte sequence (${err.message})`);
+              return null;
+            }
+            if (text.includes('\uFFFD')) {
+              addErr(gate, `${filePath}: contains Unicode replacement character U+FFFD`);
+            }
+            const moji = text.match(MOJIBAKE_RE);
+            if (moji) {
+              addErr(gate, `${filePath}: mojibake detected (${JSON.stringify(moji[0])})`);
+            }
+            const sha256 = crypto.createHash('sha256').update(buf).digest('hex').toUpperCase();
+            return { buf, text, bytes: buf.length, sha256 };
+          }
+
+          // =========================================================
+          // Parse index.html & config.json
+          // =========================================================
+          const indexFile = readStrictUtf8('index.html', 'gate1');
+          const configFile = readStrictUtf8('config.json', 'gate1');
+
+          let config = null;
+          if (configFile) {
+            try {
+              config = JSON.parse(configFile.text);
+            } catch (err) {
+              addErr('gate1', `config.json: invalid JSON (${err.message})`);
+            }
+          }
+
+          if (config) {
+            if (typeof config.activeSession !== 'string' || !/^sessions\/\d{4}-\d{2}-\d{2}\.json$/.test(config.activeSession)) {
+              addErr('gate1', `config.json: activeSession must match sessions/YYYY-MM-DD.json (got ${JSON.stringify(config.activeSession)})`);
+            } else if (!fs.existsSync(config.activeSession)) {
+              addErr('gate1', `config.json: activeSession file not found: ${config.activeSession}`);
+            }
+            if (typeof config.passPct !== 'number' || config.passPct <= 0 || config.passPct > 100) {
+              addErr('gate1', `config.json: passPct must be a number in (0, 100] (got ${JSON.stringify(config.passPct)})`);
+            }
+            if (typeof config.minReadSeconds !== 'number' || config.minReadSeconds < 0) {
+              addErr('gate1', `config.json: minReadSeconds must be >= 0 (got ${JSON.stringify(config.minReadSeconds)})`);
+            }
+            if (typeof config.webhookUrl !== 'string' || !config.webhookUrl.startsWith('https://')) {
+              addErr('gate1', `config.json: webhookUrl must start with https://`);
+            }
+          }
+
+          // Validate UTF-8 + JSON for all files under sessions/*.json
+          const allSessionFiles = fs.existsSync('sessions')
+            ? fs.readdirSync('sessions')
+                .filter((f) => f.endsWith('.json'))
+                .sort()
+                .map((f) => `sessions/${f}`)
+            : [];
+
+          const parsedAllSessions = new Map();
+          for (const f of allSessionFiles) {
+            const rf = readStrictUtf8(f, 'gate1');
+            if (!rf) continue;
+            try {
+              const obj = JSON.parse(rf.text);
+              parsedAllSessions.set(f, { ...rf, data: obj });
+            } catch (err) {
+              addErr('gate1', `${f}: invalid JSON (${err.message})`);
+            }
+          }
+
+          // Determine v3 target sessions
+          const targetOverride = (process.env.TARGET_SESSIONS || '')
+            .split(',')
+            .map((s) => s.trim())
+            .filter(Boolean);
+
+          const targetSet = new Set();
+          if (targetOverride.length > 0) {
+            for (const f of targetOverride) {
+              targetSet.add(f);
+              if (!parsedAllSessions.has(f)) {
+                const rf = readStrictUtf8(f, 'gate1');
+                if (rf) {
+                  try {
+                    parsedAllSessions.set(f, { ...rf, data: JSON.parse(rf.text) });
+                  } catch (err) {
+                    addErr('gate1', `${f}: invalid JSON (${err.message})`);
+                  }
+                }
+              }
+            }
+          } else {
+            if (config && typeof config.activeSession === 'string') {
+              targetSet.add(config.activeSession);
+            }
+            for (const f of allSessionFiles) {
+              const m = path.basename(f).match(/^(\d{4}-\d{2}-\d{2})\.json$/);
+              if (m && m[1] >= '2026-12-15') {
+                targetSet.add(f);
+              }
+            }
+          }
+
+          const targetSessions = [...targetSet].sort();
+          if (targetSessions.length === 0) {
+            addErr('gate1', 'No target v3 session files resolved for validation');
+          }
+
+          // =========================================================
+          // Inspect index.html DOM, JS syntax, SVG_LIB, ZH_PAIRS
+          // =========================================================
+          let svgKeys = new Set();
+          let zhPairsStr = '';
+
+          if (indexFile) {
+            const html = indexFile.text;
+            const scriptMatches = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)];
+            if (scriptMatches.length === 0) {
+              addErr('gate3', 'index.html: no inline <script> block found');
+            } else {
+              scriptMatches.forEach((m, idx) => {
+                try {
+                  new Function(m[1]);
+                } catch (err) {
+                  addErr('gate3', `index.html: inline <script> #${idx + 1} syntax error (${err.message})`);
+                }
+              });
+            }
+
+            for (const reqId of ['lockView', 'homeView', 'playView', 'lifeQuestCard', 'speakingCard', 'verifyBox']) {
+              if (!new RegExp(`id=["']${reqId}["']`).test(html)) {
+                addErr('gate3', `index.html: missing required DOM id="${reqId}"`);
+              }
+            }
+            for (const reqToken of ['seededShuffle', 'toSimplifiedZh', 'ZH_PAIRS', 'requireListenFirst']) {
+              if (!html.includes(reqToken)) {
+                addErr('gate3', `index.html: missing required symbol "${reqToken}"`);
+              }
+            }
+
+            if (!html.includes('pProg.shuffleSeed * 97 + qIdx * 13 + 7') || !html.includes('pProg.shuffleSeed += 1')) {
+              addErr('gate4', 'index.html: expected seededShuffle progression (pProg.shuffleSeed * 97 + qIdx * 13 + 7 and pProg.shuffleSeed += 1) not found');
+            }
+
+            const svgBlock = html.match(/const SVG_LIB\s*=\s*\{([\s\S]*?)\n\s*\};/);
+            if (!svgBlock) {
+              addErr('gate3', 'index.html: SVG_LIB definition not found');
+            } else {
+              const svgEntries = [...svgBlock[1].matchAll(/"([^"]+)"\s*:\s*`([\s\S]*?)`/g)];
+              if (svgEntries.length === 0) {
+                addErr('gate3', 'index.html: SVG_LIB contains zero entries');
+              }
+              for (const [, id, markup] of svgEntries) {
+                svgKeys.add(id);
+                if (!markup.includes('<svg') || !markup.includes('</svg>')) {
+                  addErr('gate3', `index.html: SVG_LIB["${id}"] does not contain valid <svg>...</svg> markup`);
+                }
+              }
+            }
+
+            const zhMatch = html.match(/const ZH_PAIRS\s*=\s*"([^"]+)";/);
+            if (!zhMatch) {
+              addErr('gate5', 'index.html: ZH_PAIRS string not found');
+            } else {
+              zhPairsStr = zhMatch[1];
+            }
+
+            // Gate 6: static GitHub Pages deployment readiness
+            if (/[A-Za-z]:\\Users\\/.test(html)) {
+              addErr('gate6', 'index.html: contains local Windows user path');
+            }
+            if (!html.includes('fetch("config.json') && !html.includes("fetch('config.json")) {
+              addErr('gate6', 'index.html: must fetch config.json via relative path');
+            }
+            if (!html.includes('fetch(CONFIG.activeSession')) {
+              addErr('gate6', 'index.html: must fetch CONFIG.activeSession via relative path');
+            }
+          }
+
+          if (config && config.activeSession && !fs.existsSync(config.activeSession)) {
+            addErr('gate6', `Missing activeSession file at root path: ${config.activeSession}`);
+          }
+          if (!fs.existsSync('index.html') || fs.statSync('index.html').size === 0) {
+            addErr('gate6', 'Missing or empty root index.html');
+          }
+          if (!fs.existsSync('config.json') || fs.statSync('config.json').size === 0) {
+            addErr('gate6', 'Missing or empty root config.json');
+          }
+
+          // =========================================================
+          // Gate 5 Helpers: Simplified & Traditional Chinese tables
+          // =========================================================
+          const EXTENDED_ZH_PAIRS =
+            '複复復复幹干歷历曆历盡尽儘尽係系繫系併并當当彙汇匯汇夥伙迴回捨舍採采衝冲範范製制臺台檯台颱台潔洁髒脏濕湿詞词練练試试確确設设處处譯译議议評评簡简單单獨独異异現现際际質质術术藝艺藥药奮奋憂忧慮虑訝讶懇恳謙谦虛虚壞坏惡恶優优醜丑窮穷貴贵賤贱賺赚賠赔費费幣币銅铜鋼钢鋁铝鉛铅錫锡礦矿產产漁渔鄰邻碼码軌轨輪轮艦舰艙舱遞递絡络庫库儲储傳传載载刪删頻频觸触壓压霧雾閃闪廢废棄弃輕轻緩缓遲迟遠远寬宽廣广狹狭淺浅圓圆亂乱補补閉闭鎖锁啟启續续斷断連连躍跃趕赶尋寻湯汤驢驴穀谷澆浇穫获燙烫頸颈膚肤鬚须淚泪癒愈療疗針针誦诵訴诉綁绑脫脱換换鈕钮釦扣櫃柜鏡镜錶表冊册爍烁識识夠够應应該该請请勸劝讚赞揚扬賞赏罰罚罵骂爭争鬥斗討讨煩烦悶闷憊惫彈弹賀贺嘆叹噴喷內内將将剛刚僅仅漸渐緻致恆恒舊旧';
+
+          const t2s = Object.create(null);
+          const s2t = Object.create(null);
+
+          function registerZhPairs(pairStr) {
+            for (let i = 0; i + 1 < pairStr.length; i += 2) {
+              const trad = pairStr[i];
+              const simp = pairStr[i + 1];
+              if (!t2s[trad]) t2s[trad] = simp;
+              if (!s2t[simp]) s2t[simp] = [];
+              if (!s2t[simp].includes(trad)) s2t[simp].push(trad);
+            }
+          }
+          registerZhPairs(zhPairsStr);
+          registerZhPairs(EXTENDED_ZH_PAIRS);
+
+          function toIndexSimp(str) {
+            const idxMap = Object.create(null);
+            for (let i = 0; i + 1 < zhPairsStr.length; i += 2) idxMap[zhPairsStr[i]] = zhPairsStr[i + 1];
+            let out = '';
+            for (const ch of String(str || '')) out += idxMap[ch] || ch;
+            return out;
+          }
+
+          function toFullSimp(str) {
+            let out = '';
+            for (const ch of String(str || '')) out += t2s[ch] || ch;
+            return out;
+          }
+
+          function normalizeInputLikeClient(str, q) {
+            let s = toIndexSimp(String(str || '').replace(/\u3000/g, ' ')).trim().toLowerCase();
+            s = s.replace(/[−–—]/g, '-').replace(/\s+/g, ' ');
+            s = s.replace(/\s*\/\s*/g, '/').replace(/\s*:\s*/g, ':');
+            if (q && q.prefix) {
+              const p = String(q.prefix).trim().toLowerCase();
+              if (p && s.startsWith(p)) s = s.slice(p.length).trim();
+            }
+            if (q && q.suffix) {
+              const sx = String(q.suffix).trim().toLowerCase();
+              if (sx && s.endsWith(sx)) s = s.slice(0, -sx.length).trim();
+            }
+            s = s.replace(/^rm\s*/i, '').replace(/^\+/, '').trim();
+            return s;
+          }
+
+          function seededShuffle(arr, seed) {
+            const copy = arr.slice();
+            let s = seed % 2147483647;
+            if (s <= 0) s += 2147483646;
+            for (let i = copy.length - 1; i > 0; i--) {
+              s = (s * 16807) % 2147483647;
+              const j = s % (i + 1);
+              [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+          }
+
+          function canBuildFromTiles(tiles, target) {
+            const counts = new Map();
+            for (const t of tiles) counts.set(t, (counts.get(t) || 0) + 1);
+            function dfs(rem, leftCount) {
+              if (leftCount === 0) return rem === '';
+              for (const [tile, cnt] of counts.entries()) {
+                if (cnt <= 0) continue;
+                const chunk = leftCount === tiles.length ? tile : ' ' + tile;
+                if (rem.startsWith(chunk)) {
+                  counts.set(tile, cnt - 1);
+                  if (dfs(rem.slice(chunk.length), leftCount - 1)) return true;
+                  counts.set(tile, cnt);
+                }
+              }
+              return false;
+            }
+            return dfs(target, tiles.length);
+          }
+
+          const ALLOWED_TYPES = new Set(['input', 'mcq', 'multi', 'builder', 'match']);
+          const EXPECTED_SUBJECTS = ['Math', 'Chinese', 'Bahasa Melayu', 'Science', 'English'];
+
+          function validateQuestionItem(item, effectiveType, ctx, svgContextPrefix) {
+            if (!ALLOWED_TYPES.has(effectiveType)) {
+              addErr('gate3', `${ctx}: unsupported question type ${JSON.stringify(effectiveType)}`);
+              return;
+            }
+            if (typeof item.prompt !== 'string' || !item.prompt.trim()) {
+              addErr('gate3', `${ctx}: missing non-empty prompt`);
+            }
+            if (typeof item.explain !== 'string' || !item.explain.trim()) {
+              addErr('gate3', `${ctx}: missing non-empty explain`);
+            }
+            if (item.svgId && String(item.svgId).trim() !== '' && !svgKeys.has(item.svgId)) {
+              addErr('gate3', `${svgContextPrefix}: unknown svgId ${JSON.stringify(item.svgId)}`);
+            }
+
+            if (effectiveType === 'input') {
+              const hasPrimary = typeof item.answerText === 'string' && item.answerText.trim().length > 0;
+              const hasAccepted = Array.isArray(item.acceptedAnswers) && item.acceptedAnswers.length > 0;
+              if (!hasPrimary && !hasAccepted) {
+                addErr('gate3', `${ctx}: input item must define non-empty answerText or acceptedAnswers[]`);
+              }
+              if (Array.isArray(item.acceptedAnswers)) {
+                item.acceptedAnswers.forEach((a, idx) => {
+                  if (typeof a !== 'string' || !a.trim()) {
+                    addErr('gate3', `${ctx}: acceptedAnswers[${idx}] must be a non-empty string`);
+                  } else if (/\?/.test(a)) {
+                    addErr('gate1', `${ctx}: acceptedAnswers[${idx}] contains suspect '?' (${JSON.stringify(a)})`);
+                  }
+                });
+              }
+              if (typeof item.answerText === 'string' && /\?/.test(item.answerText)) {
+                addErr('gate1', `${ctx}: answerText contains suspect '?' (${JSON.stringify(item.answerText)})`);
+              }
+              if (item.preStep !== undefined) {
+                if (!item.preStep || !Array.isArray(item.preStep.accepted) || item.preStep.accepted.length === 0) {
+                  addErr('gate3', `${ctx}: preStep.accepted must be a non-empty array`);
+                }
+              }
+            } else if (effectiveType === 'mcq') {
+              if (!Array.isArray(item.options) || item.options.length < 2) {
+                addErr('gate3', `${ctx}: mcq requires options[] with length >= 2`);
+              } else {
+                const seenOpts = new Set();
+                item.options.forEach((o, idx) => {
+                  if (typeof o !== 'string' || !o.trim()) {
+                    addErr('gate3', `${ctx}: mcq options[${idx}] must be a non-empty string`);
+                  } else {
+                    const norm = o.trim();
+                    if (seenOpts.has(norm)) addErr('gate3', `${ctx}: mcq has duplicate option ${JSON.stringify(norm)}`);
+                    seenOpts.add(norm);
+                  }
+                });
+                if (!Number.isInteger(item.answer) || item.answer < 0 || item.answer >= item.options.length) {
+                  addErr('gate3', `${ctx}: mcq answer index ${JSON.stringify(item.answer)} out of bounds`);
+                }
+              }
+            } else if (effectiveType === 'multi') {
+              if (!Array.isArray(item.options) || item.options.length < 2) {
+                addErr('gate3', `${ctx}: multi requires options[] with length >= 2`);
+              } else {
+                const seenOpts = new Set();
+                item.options.forEach((o, idx) => {
+                  if (typeof o !== 'string' || !o.trim()) {
+                    addErr('gate3', `${ctx}: multi options[${idx}] must be a non-empty string`);
+                  } else {
+                    const norm = o.trim();
+                    if (seenOpts.has(norm)) addErr('gate3', `${ctx}: multi has duplicate option ${JSON.stringify(norm)}`);
+                    seenOpts.add(norm);
+                  }
+                });
+                if (!Array.isArray(item.answers) || item.answers.length === 0) {
+                  addErr('gate3', `${ctx}: multi requires non-empty answers[]`);
+                } else {
+                  const seenAns = new Set();
+                  for (const idx of item.answers) {
+                    if (!Number.isInteger(idx) || idx < 0 || idx >= item.options.length) {
+                      addErr('gate3', `${ctx}: multi answers index ${JSON.stringify(idx)} out of bounds`);
+                    } else if (seenAns.has(idx)) {
+                      addErr('gate3', `${ctx}: multi answers[] contains duplicate index ${idx}`);
+                    }
+                    seenAns.add(idx);
+                  }
+                }
+              }
+            } else if (effectiveType === 'builder') {
+              if (!Array.isArray(item.tiles) || item.tiles.length < 2) {
+                addErr('gate3', `${ctx}: builder requires tiles[] with length >= 2`);
+              } else {
+                item.tiles.forEach((t, idx) => {
+                  if (typeof t !== 'string' || !t.trim()) {
+                    addErr('gate3', `${ctx}: builder tiles[${idx}] must be a non-empty string`);
+                  }
+                });
+                const accepted = Array.isArray(item.acceptedAnswers) && item.acceptedAnswers.length
+                  ? item.acceptedAnswers
+                  : (typeof item.answerText === 'string' && item.answerText.trim() ? [item.answerText] : []);
+                if (accepted.length === 0) {
+                  addErr('gate3', `${ctx}: builder requires non-empty answerText or acceptedAnswers[]`);
+                } else if (item.tiles.every((t) => typeof t === 'string' && t.trim())) {
+                  const solvable = accepted.some((ans) => canBuildFromTiles(item.tiles, ans));
+                  if (!solvable) {
+                    addErr('gate3', `${ctx}: builder tiles ${JSON.stringify(item.tiles)} cannot form any acceptedAnswer ${JSON.stringify(accepted)}`);
+                  }
+                }
+              }
+            } else if (effectiveType === 'match') {
+              if (!Array.isArray(item.pairs) || item.pairs.length < 2) {
+                addErr('gate3', `${ctx}: match requires pairs[] with length >= 2`);
+              } else {
+                item.pairs.forEach((p, idx) => {
+                  if (!p || typeof p.left !== 'string' || !p.left.trim() || typeof p.right !== 'string' || !p.right.trim()) {
+                    addErr('gate3', `${ctx}: match pairs[${idx}] must have non-empty left and right`);
+                  }
+                });
+              }
+            }
+          }
+
+          function extractNormalizedAnswerSet(item, effectiveType) {
+            if (effectiveType === 'input' || effectiveType === 'builder') {
+              const rawList = Array.isArray(item.acceptedAnswers) && item.acceptedAnswers.length
+                ? item.acceptedAnswers
+                : (item.answerText ? [item.answerText] : []);
+              const primary = normalizeInputLikeClient(item.answerText || rawList[0] || '', item);
+              const set = new Set(rawList.map((x) => normalizeInputLikeClient(x, item)).filter(Boolean));
+              if (primary) set.add(primary);
+              return { kind: 'text', primary, set };
+            }
+            if (effectiveType === 'mcq') {
+              const text = normalizeInputLikeClient((item.options && item.options[item.answer]) || '', item);
+              return { kind: 'mcq', primary: text, set: new Set(text ? [text] : []) };
+            }
+            if (effectiveType === 'multi') {
+              const list = (item.answers || [])
+                .map((i) => normalizeInputLikeClient((item.options && item.options[i]) || '', item))
+                .sort();
+              const sig = list.join(' || ');
+              return { kind: 'multi', primary: sig, set: new Set(sig ? [sig] : []) };
+            }
+            if (effectiveType === 'match') {
+              const sig = (item.pairs || [])
+                .map((p) => `${normalizeInputLikeClient(p.left, item)}->${normalizeInputLikeClient(p.right, item)}`)
+                .sort()
+                .join(' || ');
+              return { kind: 'match', primary: sig, set: new Set(sig ? [sig] : []) };
+            }
+            return { kind: 'unknown', primary: '', set: new Set() };
+          }
+
+          // =========================================================
+          // Validate Each Target v3 Session File
+          // =========================================================
+          for (const sessionPath of targetSessions) {
+            const entry = parsedAllSessions.get(sessionPath);
+            if (!entry) continue;
+            const session = entry.data;
+            console.log(`\n=== Validating ${sessionPath} (${entry.bytes} bytes, SHA256=${entry.sha256}) ===`);
+
+            // Gate 1: Recursive string inspection + schedule checks
+            (function walkStrings(val, jpath) {
+              if (typeof val === 'string') {
+                if (/^https?:\/\//.test(val.trim())) return;
+                if (HTML_ENTITY_RE.test(val)) {
+                  addErr('gate1', `${sessionPath} ${jpath}: corrupted HTML entity in ${JSON.stringify(val)}`);
+                }
+                for (const pat of SUSPECT_Q_PATTERNS) {
+                  if (pat.re.test(val)) {
+                    addErr('gate1', `${sessionPath} ${jpath}: suspect '?' (${pat.name}) in ${JSON.stringify(val)}`);
+                  }
+                }
+              } else if (Array.isArray(val)) {
+                val.forEach((v, i) => walkStrings(v, `${jpath}[${i}]`));
+              } else if (val && typeof val === 'object') {
+                for (const [k, v] of Object.entries(val)) walkStrings(v, `${jpath}.${k}`);
+              }
+            })(session, '$');
+
+            const fnMatch = path.basename(sessionPath).match(/^(\d{4}-\d{2}-\d{2})\.json$/);
+            if (typeof session.dateISO !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(session.dateISO)) {
+              addErr('gate1', `${sessionPath}: invalid dateISO (${JSON.stringify(session.dateISO)})`);
+            } else if (fnMatch && session.dateISO !== fnMatch[1]) {
+              addErr('gate1', `${sessionPath}: dateISO ${session.dateISO} does not match filename date ${fnMatch[1]}`);
+            }
+            if (typeof session.dateCode !== 'string' || !session.dateCode.trim()) {
+              addErr('gate1', `${sessionPath}: missing dateCode`);
+            }
+            if (typeof session.dateLabel !== 'string' || !session.dateLabel.trim()) {
+              addErr('gate1', `${sessionPath}: missing dateLabel`);
+            }
+            const expectedUnlock = `${session.dateISO}T10:00:00+08:00`;
+            if (session.unlockAtISO !== expectedUnlock || Number.isNaN(Date.parse(session.unlockAtISO))) {
+              addErr('gate1', `${sessionPath}: unlockAtISO must equal ${expectedUnlock} (got ${JSON.stringify(session.unlockAtISO)})`);
+            }
+
+            if (!session.players || !session.players.john || !session.players.joseph) {
+              addErr('gate2', `${sessionPath}: session.players must include both "john" and "joseph"`);
+              continue;
+            }
+
+            let totalMathItems = 0;
+            let totalReusedAnswers = 0;
+            let totalMcqPairs = 0;
+            let totalZhInputs = 0;
+
+            for (const boyKey of ['john', 'joseph']) {
+              const p = session.players[boyKey];
+              const pPrefix = `${sessionPath} players.${boyKey}`;
+
+              // Gate 2: rounds
+              if (!Array.isArray(p.rounds) || p.rounds.length !== 5) {
+                addErr('gate2', `${pPrefix}: rounds must have length 5 (got ${Array.isArray(p.rounds) ? p.rounds.length : typeof p.rounds})`);
+              }
+
+              // Gate 2: 25 core questions, 5 per subject, 5 per round
+              const qs = Array.isArray(p.questions) ? p.questions : [];
+              if (qs.length !== 25) {
+                addErr('gate2', `${pPrefix}: expected 25 core questions, got ${qs.length}`);
+              }
+
+              const seenQIds = new Set();
+              const bySubject = {};
+              const byRound = {};
+              let retryCount = 0;
+              let mcCount = 0;
+              let mc0 = 0;
+              let mc1 = 0;
+
+              qs.forEach((q, qIdx) => {
+                const qCtx = `${pPrefix}.questions[${qIdx}](${q && q.id})`;
+                if (!q || typeof q.id !== 'string' || !q.id.trim()) {
+                  addErr('gate2', `${qCtx}: missing question id`);
+                } else if (seenQIds.has(q.id)) {
+                  addErr('gate2', `${qCtx}: duplicate question id ${q.id}`);
+                } else {
+                  seenQIds.add(q.id);
+                }
+
+                bySubject[q.subject] = (bySubject[q.subject] || 0) + 1;
+                byRound[q.round] = (byRound[q.round] || 0) + 1;
+
+                // Validate original question
+                validateQuestionItem(q, q.type, `${qCtx}.orig`, `${qCtx}.svgId`);
+
+                // Validate tutor + microCheck + retryVariant
+                const t = q.tutor;
+                if (!t || typeof t !== 'object') {
+                  addErr('gate2', `${qCtx}: missing tutor object`);
+                } else {
+                  if (typeof t.concept !== 'string' || !t.concept.trim()) {
+                    addErr('gate2', `${qCtx}: tutor.concept must be non-empty`);
+                  }
+                  if (typeof t.workedExample !== 'string' || !t.workedExample.trim()) {
+                    addErr('gate2', `${qCtx}: tutor.workedExample must be non-empty`);
+                  }
+                  if (t.svgId && String(t.svgId).trim() !== '' && !svgKeys.has(t.svgId)) {
+                    addErr('gate3', `${qCtx}.tutor.svgId: unknown svgId ${JSON.stringify(t.svgId)}`);
+                  }
+
+                  const mc = t.microCheck;
+                  if (!mc || typeof mc !== 'object') {
+                    addErr('gate2', `${qCtx}: missing tutor.microCheck`);
+                  } else {
+                    mcCount++;
+                    if (typeof mc.prompt !== 'string' || !mc.prompt.trim()) {
+                      addErr('gate2', `${qCtx}: microCheck.prompt must be non-empty`);
+                    }
+                    if (!Array.isArray(mc.options) || mc.options.length < 2) {
+                      addErr('gate2', `${qCtx}: microCheck.options must have >= 2 entries`);
+                    } else if (!Number.isInteger(mc.answer) || mc.answer < 0 || mc.answer >= mc.options.length) {
+                      addErr('gate2', `${qCtx}: microCheck.answer ${JSON.stringify(mc.answer)} out of bounds`);
+                    } else {
+                      if (mc.answer === 0) mc0++;
+                      else if (mc.answer === 1) mc1++;
+                      else addErr('gate2', `${qCtx}: microCheck.answer expected 0 or 1 for 12/13 balance, got ${mc.answer}`);
+                    }
+                  }
+
+                  const rv = t.retryVariant;
+                  if (!rv || typeof rv !== 'object') {
+                    addErr('gate2', `${qCtx}: missing tutor.retryVariant`);
+                  } else {
+                    retryCount++;
+                    const rvType = rv.type || q.type;
+                    validateQuestionItem(rv, rvType, `${qCtx}.retry`, `${qCtx}.retry.svgId`);
+
+                    // Gate 3: Math strictly input-only
+                    if (/^math$/i.test(q.subject || '')) {
+                      if (q.type !== 'input') {
+                        addErr('gate3', `${qCtx}: Math original must be type="input" (got ${JSON.stringify(q.type)})`);
+                      } else {
+                        totalMathItems++;
+                      }
+                      if (rvType !== 'input') {
+                        addErr('gate3', `${qCtx}: Math retryVariant must be type="input" (got ${JSON.stringify(rvType)})`);
+                      } else {
+                        totalMathItems++;
+                      }
+                    }
+
+                    // Gate 4: Answer non-reuse between Attempt 1 and Attempt 2
+                    const a1 = extractNormalizedAnswerSet(q, q.type);
+                    const a2 = extractNormalizedAnswerSet(rv, rvType);
+                    let reused = false;
+                    if (a1.primary && a2.primary && a1.primary === a2.primary) {
+                      reused = true;
+                    } else if (a1.kind === 'text' && a2.kind === 'text') {
+                      for (const x of a1.set) {
+                        if (a2.set.has(x)) reused = true;
+                      }
+                    }
+                    if (reused) {
+                      totalReusedAnswers++;
+                      addErr('gate4', `${qCtx}: answer reused between Attempt 1 (${JSON.stringify(a1.primary)}) and Attempt 2 (${JSON.stringify(a2.primary)})`);
+                    }
+
+                    // Gate 4: seededShuffle check for MCQ pairs
+                    if (q.type === 'mcq' && rvType === 'mcq' && Array.isArray(q.options) && Array.isArray(rv.options)) {
+                      totalMcqPairs++;
+                      const s1 = seededShuffle(q.options.map((text, origIdx) => ({ text, origIdx })), 1 * 97 + qIdx * 13 + 7);
+                      const s2 = seededShuffle(rv.options.map((text, origIdx) => ({ text, origIdx })), 2 * 97 + qIdx * 13 + 7);
+                      const ord1 = s1.map((o) => o.origIdx).join(',');
+                      const ord2 = s2.map((o) => o.origIdx).join(',');
+                      const pos1 = s1.findIndex((o) => o.origIdx === q.answer);
+                      const pos2 = s2.findIndex((o) => o.origIdx === rv.answer);
+                      if (ord1 === ord2) {
+                        addErr('gate4', `${qCtx}: seededShuffle order identical between Attempt 1 and Attempt 2 (${ord1})`);
+                      }
+                      if (pos1 === pos2) {
+                        addErr('gate4', `${qCtx}: seededShuffle placed correct answer in identical slot ${pos1} on both Attempt 1 and Attempt 2`);
+                      }
+                    }
+
+                    // Gate 5: Simplified & Traditional Chinese coverage on Chinese fill-in-the-blank
+                    if (/^chinese$/i.test(q.subject || '')) {
+                      for (const [variantName, item, effType] of [['orig', q, q.type], ['retry', rv, rvType]]) {
+                        if (effType !== 'input') continue;
+                        totalZhInputs++;
+                        const acc = Array.isArray(item.acceptedAnswers) ? item.acceptedAnswers : [];
+                        if (acc.length === 0) {
+                          addErr('gate5', `${qCtx}.${variantName}: Chinese input question must define acceptedAnswers[]`);
+                          continue;
+                        }
+                        const accSet = new Set(acc);
+                        const groups = new Map();
+                        for (const ans of acc) {
+                          const simp = toFullSimp(ans);
+                          if (!groups.has(simp)) groups.set(simp, []);
+                          groups.get(simp).push(ans);
+                        }
+                        for (const [simp, variants] of groups.entries()) {
+                          if (!accSet.has(simp)) {
+                            addErr('gate5', `${qCtx}.${variantName}: missing Simplified Chinese equivalent ${JSON.stringify(simp)} for ${JSON.stringify(variants)}`);
+                          }
+                          const chars = [...simp];
+                          const hasTradDiff = chars.some((ch) => Boolean(s2t[ch]));
+                          if (hasTradDiff) {
+                            const hasFullTrad = variants.some((v) => {
+                              const vChars = [...v];
+                              if (vChars.length !== chars.length) return false;
+                              return chars.every((ch, i) => {
+                                if (!s2t[ch]) return vChars[i] === ch;
+                                return s2t[ch].includes(vChars[i]);
+                              });
+                            });
+                            if (!hasFullTrad) {
+                              addErr('gate5', `${qCtx}.${variantName}: missing Traditional Chinese equivalent in acceptedAnswers[] for ${JSON.stringify(simp)}`);
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              });
+
+              for (const subj of EXPECTED_SUBJECTS) {
+                if (bySubject[subj] !== 5) {
+                  addErr('gate2', `${pPrefix}: subject "${subj}" expected 5 questions, got ${bySubject[subj] || 0}`);
+                }
+              }
+              if (Object.keys(bySubject).length !== 5) {
+                addErr('gate2', `${pPrefix}: unexpected subject set ${JSON.stringify(bySubject)}`);
+              }
+              for (let r = 0; r < 5; r++) {
+                if (byRound[r] !== 5) {
+                  addErr('gate2', `${pPrefix}: round ${r} expected 5 questions, got ${byRound[r] || 0}`);
+                }
+              }
+              if (retryCount !== 25) {
+                addErr('gate2', `${pPrefix}: expected 25 retryVariants, got ${retryCount}`);
+              }
+              if (mcCount !== 25) {
+                addErr('gate2', `${pPrefix}: expected 25 microChecks, got ${mcCount}`);
+              }
+              if (!((mc0 === 12 && mc1 === 13) || (mc0 === 13 && mc1 === 12)) || mc0 + mc1 !== 25) {
+                addErr('gate2', `${pPrefix}: microCheck answer balance must be 12/13 (got answer=0: ${mc0}, answer=1: ${mc1})`);
+              }
+
+              // Gate 2: 5 Life Quests
+              const lqs = Array.isArray(p.lifeQuest) ? p.lifeQuest : [];
+              if (lqs.length !== 5) {
+                addErr('gate2', `${pPrefix}: expected 5 lifeQuest items, got ${lqs.length}`);
+              }
+              const seenLqIds = new Set();
+              lqs.forEach((lq, idx) => {
+                const lCtx = `${pPrefix}.lifeQuest[${idx}]`;
+                if (!lq || typeof lq.id !== 'string' || !lq.id.trim()) {
+                  addErr('gate2', `${lCtx}: missing lifeQuest id`);
+                } else if (seenLqIds.has(lq.id)) {
+                  addErr('gate2', `${lCtx}: duplicate lifeQuest id ${lq.id}`);
+                } else {
+                  seenLqIds.add(lq.id);
+                }
+                if (typeof lq.title !== 'string' || !lq.title.trim()) addErr('gate2', `${lCtx}: missing title`);
+                if (typeof lq.scenario !== 'string' || !lq.scenario.trim()) addErr('gate2', `${lCtx}: missing scenario`);
+                if (!Array.isArray(lq.options) || lq.options.length < 2) {
+                  addErr('gate2', `${lCtx}: options must have >= 2 choices`);
+                } else if (!Number.isInteger(lq.bestIndex) || lq.bestIndex < 0 || lq.bestIndex >= lq.options.length) {
+                  addErr('gate2', `${lCtx}: bestIndex ${JSON.stringify(lq.bestIndex)} out of bounds`);
+                }
+                if (typeof lq.takeaway !== 'string' || !lq.takeaway.trim()) addErr('gate2', `${lCtx}: missing takeaway`);
+                if (lq.svgId && String(lq.svgId).trim() !== '' && !svgKeys.has(lq.svgId)) {
+                  addErr('gate3', `${lCtx}.svgId: unknown svgId ${JSON.stringify(lq.svgId)}`);
+                }
+              });
+
+              // Gate 2: 12 Speaking Labs (5 Chinese, 5 BM, 2 Brother demos, 10 solo requireListenFirst)
+              const sls = Array.isArray(p.speakingLab) ? p.speakingLab : [];
+              if (sls.length !== 12) {
+                addErr('gate2', `${pPrefix}: expected 12 speakingLab items, got ${sls.length}`);
+              }
+              const seenSlIds = new Set();
+              let cnSolo = 0, bmSolo = 0, demoCount = 0, soloListenFirst = 0;
+              sls.forEach((sl, idx) => {
+                const sCtx = `${pPrefix}.speakingLab[${idx}](${sl && sl.id})`;
+                if (!sl || typeof sl.id !== 'string' || !sl.id.trim()) {
+                  addErr('gate2', `${sCtx}: missing speakingLab id`);
+                } else if (seenSlIds.has(sl.id)) {
+                  addErr('gate2', `${sCtx}: duplicate speakingLab id ${sl.id}`);
+                } else {
+                  seenSlIds.add(sl.id);
+                }
+                if (sl.svgId && String(sl.svgId).trim() !== '' && !svgKeys.has(sl.svgId)) {
+                  addErr('gate3', `${sCtx}.svgId: unknown svgId ${JSON.stringify(sl.svgId)}`);
+                }
+                if (sl.isBrothersDemo === true) {
+                  demoCount++;
+                  if (sl.group !== 'together') {
+                    addErr('gate2', `${sCtx}: brother demo must have group="together" (got ${JSON.stringify(sl.group)})`);
+                  }
+                  if (!Array.isArray(sl.dialogue) || sl.dialogue.length < 2) {
+                    addErr('gate2', `${sCtx}: brother demo must have dialogue[] with >= 2 lines`);
+                  }
+                } else {
+                  if (sl.group === 'chinese' && sl.lang === 'zh-CN') cnSolo++;
+                  else if (sl.group === 'bahasa' && sl.lang === 'ms-MY') bmSolo++;
+                  else addErr('gate2', `${sCtx}: unexpected solo speakingLab group/lang (${sl.group}/${sl.lang})`);
+
+                  if (sl.requireListenFirst === true) {
+                    soloListenFirst++;
+                  } else {
+                    addErr('gate2', `${sCtx}: solo speakingLab item must set requireListenFirst: true`);
+                  }
+                }
+              });
+              if (cnSolo !== 5 || bmSolo !== 5 || demoCount !== 2 || soloListenFirst !== 10) {
+                addErr(
+                  'gate2',
+                  `${pPrefix}: speakingLab breakdown mismatch (chinese=${cnSolo}/5, bahasa=${bmSolo}/5, demos=${demoCount}/2, requireListenFirst=${soloListenFirst}/10)`
+                );
+              }
+            }
+
+            if (totalMathItems !== 20) {
+              addErr('gate3', `${sessionPath}: expected 20/20 Math input-only items across both boys, verified ${totalMathItems}`);
+            }
+
+            console.log(
+              `Summary ${sessionPath}: Math input=${totalMathItems}/20, Reused answers=${totalReusedAnswers}/50, ` +
+              `MCQ shuffle shifts=${totalMcqPairs}/${totalMcqPairs}, Chinese input items=${totalZhInputs}, SVG library=${svgKeys.size} keys`
+            );
+          }
+
+          // =========================================================
+          // Final Report & Exit Status
+          // =========================================================
+          const gateLabels = [
+            ['gate1', 'Gate 1 — Encoding, Structure & Schedule'],
+            ['gate2', 'Gate 2 — Schema & Volumetrics (25/25/25/5/12, 12/13, 10 listen-first)'],
+            ['gate3', 'Gate 3 — Math Input-Only (20/20), Supported Types & DOM/SVG Integrity'],
+            ['gate4', 'Gate 4 — Answer Non-Reuse (0/50) & seededShuffle Shift'],
+            ['gate5', 'Gate 5 — Simplified & Traditional Chinese Coverage'],
+            ['gate6', 'Gate 6 — GitHub Pages Static Deployment Readiness'],
+          ];
+
+          console.log('\n=== Poi Study Quest Validation Matrix Results ===');
+          let totalErrors = 0;
+          for (const [key, label] of gateLabels) {
+            const list = errors[key];
+            totalErrors += list.length;
+            if (list.length === 0) {
+              console.log(`PASS: ${label}`);
+            } else {
+              console.error(`FAIL: ${label} (${list.length} error(s))`);
+              list.forEach((msg) => console.error(`  - ${msg}`));
+            }
+          }
+
+          if (totalErrors > 0) {
+            console.error(`\nVALIDATION FAILED with ${totalErrors} total error(s).`);
+            process.exit(1);
+          }
+          console.log('\nALL 6 VALIDATION GATES PASSED.');
+          EOF
