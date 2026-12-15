@@ -75,6 +75,30 @@ article p,.question,.widget strong{font-size:1.35rem;line-height:1.6;font-weight
 .demo-banner{background:#fff2cc;border:1.5px solid #d98a2b;color:#5a370a;font-size:1rem}
 .demo-row,.demo-qnav{display:flex;flex-wrap:wrap;gap:8px}
 .demo-meta{font-size:.9rem;color:#4f6f62;margin:0 0 8px}
+.student-grid{display:grid;gap:14px}
+.student-card{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:80px;padding:18px 22px;border:2px solid #96b9a8;background:#f7fbf8;border-radius:18px;text-align:left}
+.student-card strong{font-size:1.45rem;color:#165747}
+.student-card span{font-size:1rem;color:#4f6f62;font-weight:600}
+.student-card:hover{border-color:#165747;background:#e8f4ec}
+.pin-dots{display:flex;justify-content:center;gap:16px;padding:8px 0}
+.pin-dot{width:18px;height:18px;border-radius:999px;border:2px solid #165747;background:transparent;transition:background .12s}
+.pin-dot.filled{background:#165747}
+.pin-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:290px;margin:auto}
+.pin-key{min-height:58px;font-size:1.35rem;font-weight:800;border-radius:16px;background:#f7fbf8;border:1.5px solid #96b9a8}
+.pin-key:hover:enabled{background:#e3f2e8;border-color:#165747}
+.pin-util{font-size:1rem;font-weight:700;background:#fffdf5}
+.schedule-strip{padding:12px 16px;border-radius:18px;background:#edf7f1;border:1.5px solid #9bc4b1;display:grid;gap:8px}
+.schedule-day,.schedule-slots{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.schedule-slots{justify-content:flex-start}
+.schedule-note{font-size:.85rem;color:#4f6f62;font-weight:650}
+.slot-chip{padding:6px 12px;border-radius:12px;font-size:.9rem;background:#fffefa;border:1px solid #cde0d3;display:grid;gap:2px}
+.slot-chip.prime{border-left:4px solid #165747}
+.slot-chip.secondary{border-left:4px solid #d98a2b}
+.slot-chip.life-quest{border-left:4px solid #3c7a89}
+.week-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.week-card{padding:14px;border-radius:18px;background:#f9fbf9;border:1.5px solid #cde0d3;display:grid;gap:8px;align-content:start}
+.week-card.today{border:2px solid #165747;background:#edf7f1}
+.week-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .timer{font-weight:700;font-variant-numeric:tabular-nums}
 .overlay{position:fixed;inset:0;background:#153b3080;display:grid;place-items:center;z-index:3}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

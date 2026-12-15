@@ -1,7 +1,7 @@
 import {useEffect,useState} from 'react'
 import {useReducedMotion} from 'motion/react'
 import {api} from './data'
-import type {PromptSupport,QuestionVisual as QVis} from './data'
+import type {PromptSupport,QuestionVisual as QVis,ScheduleSummary} from './data'
 import type {LessonUI,WidgetReference} from '../animation-widgets/widget-interfaces'
 import {Widget} from './Widgets'
 import {QuestionVisual} from './QuestionVisual'
@@ -24,6 +24,7 @@ const LEVELS=[
 
 export function DemoPreview(){
   const [lessons,setLessons]=useState<DemoLesson[]>([])
+  const [schedules,setSchedules]=useState<Record<string,ScheduleSummary>>({})
   const [loading,setLoading]=useState(true)
   const [error,setError]=useState('')
   const [level,setLevel]=useState('Standard 4')
@@ -31,16 +32,18 @@ export function DemoPreview(){
   const [qIdx,setQIdx]=useState(0)
   const [showIntro,setShowIntro]=useState(false)
   const [showBreak,setShowBreak]=useState(false)
+  const [showWeek,setShowWeek]=useState(false)
   const [picked,setPicked]=useState('')
   const reducedMotion=useReducedMotion()
 
   useEffect(()=>{
     const c=new AbortController()
     setLoading(true)
-    api<{lessons:DemoLesson[]}>('demo/lessons',undefined,undefined,c.signal)
+    api<{lessons:DemoLesson[],schedules?:Record<string,ScheduleSummary>}>('demo/lessons',undefined,undefined,c.signal)
       .then(d=>{
         setError('')
         setLessons(d.lessons)
+        setSchedules(d.schedules??{})
         const first=d.lessons.find(l=>l.yearLevel==='Standard 4')??d.lessons[0]
         if(first){
           setLevel(first.yearLevel)
@@ -73,15 +76,18 @@ export function DemoPreview(){
   function selectLesson(id:string){
     setLessonId(id)
     setShowBreak(false)
+    setShowWeek(false)
     setShowIntro(false)
     setPicked('')
     setQIdx(0)
   }
   function selectQ(idx:number){
     setShowBreak(false)
+    setShowWeek(false)
     setQIdx(idx)
     setPicked('')
   }
+  const activeSchedule=schedules[level]
 
   return <main className="space-y-5">
     <header>
@@ -115,14 +121,16 @@ export function DemoPreview(){
         {current ? <>
           <div className="demo-row" role="group" aria-label="Select subject">
             {levelLessons.map(l=><button key={l.lessonId} type="button"
-              className={!showBreak && current.lessonId===l.lessonId?'primary':''}
-              aria-pressed={!showBreak && current.lessonId===l.lessonId}
+              className={!showBreak && !showWeek && current.lessonId===l.lessonId?'primary':''}
+              aria-pressed={!showBreak && !showWeek && current.lessonId===l.lessonId}
               onClick={()=>selectLesson(l.lessonId)}>{l.subject} ({l.questions.length} Qs)</button>)}
+            <button type="button" className={showWeek?'primary':''} aria-pressed={showWeek}
+              onClick={()=>{setShowWeek(w=>!w);setShowBreak(false)}}><span aria-hidden="true">📅</span> Weekly Schedule (Mon–Sun)</button>
             <button type="button" className={showBreak?'primary':''} aria-pressed={showBreak}
-              onClick={()=>setShowBreak(b=>!b)}><span aria-hidden="true">☕</span> Preview 5-Min Brain Break</button>
+              onClick={()=>{setShowBreak(b=>!b);setShowWeek(false)}}><span aria-hidden="true">☕</span> Preview 5-Min Brain Break</button>
           </div>
 
-          {!showBreak && <div className="demo-qnav" role="group" aria-label="Jump to question">
+          {!showBreak && !showWeek && <div className="demo-qnav" role="group" aria-label="Jump to question">
             {current.questions.map((item,idx)=><button key={item.questionId} type="button"
               className={'pill'+(qIdx===idx?' active':'')}
               aria-pressed={qIdx===idx}
@@ -131,7 +139,25 @@ export function DemoPreview(){
         </>:<p role="status">No published lessons found for {level}.</p>}
       </section>
 
-      {current && (showBreak?<section className="paper brain-break">
+      {showWeek && activeSchedule?<section className="paper space-y-4">
+        <div className="flex flex-wrap justify-between gap-2 items-center">
+          <span className="tag">{level} · Confirmed Mon–Sun Tuition Schedule</span>
+          <button type="button" onClick={()=>setShowWeek(false)}>Back to questions →</button>
+        </div>
+        <div className="week-grid">
+          {activeSchedule.week.map(d=><div key={d.dow} className={'week-card'+(d.dow===activeSchedule.today.dow?' today':'')}>
+            <div className="week-head">
+              <strong>{d.dayName}</strong>
+              <span className="tag">{d.mode==='life-quest'?'60m Life Quest':d.mode==='booster'?'Mastery Booster':'2 × 45m'}</span>
+            </div>
+            {d.blocks.map((b,i)=><div key={b.subject} className={'slot-chip '+b.tier}>
+              <div>{d.blocks.length>1?(i===0?'1. Prime (45m)':'2. Secondary (45m)'):'Life Quest (60m)'} · <strong>{b.subject}</strong></div>
+              <small>{b.style}</small>
+            </div>)}
+            {d.alternatingNote && <p className="schedule-note m-0">{d.alternatingNote}</p>}
+          </div>)}
+        </div>
+      </section>:current && (showBreak?<section className="paper brain-break">
         <span className="tag" role="status">5-Minute Brain Break (Preview)</span>
         <h2 className="my-3">Great job finishing {current.subject}!</h2>
         <p>Stand up, stretch your shoulders, drink some water, and rest your eyes before starting your next subject block.</p>

@@ -2,7 +2,7 @@ import {useEffect,useRef,useState} from 'react'
 import {createRoot} from 'react-dom/client'
 import {motion,useReducedMotion} from 'motion/react'
 import {api,ApiError,list,load,matches,save,settle} from './data'
-import type {Attempt,BlockProgress,Item,Receipt,Summary} from './data'
+import type {Attempt,BlockProgress,Item,Receipt,ScheduleSummary,Summary} from './data'
 import {Clock,Progress} from './Progress'
 import {Widget} from './Widgets'
 import {QuestionVisual} from './QuestionVisual'
@@ -18,10 +18,54 @@ function Brand(){
     <path d="M8 15Q15 13 21 19V34Q14 28 8 30M36 15Q29 13 23 19V34Q30 28 36 30" fill="#f8f6e9"/>
     <circle cx="22" cy="11" r="5" fill="#f4bb4d"/></svg>Poi <span>Study club</span></div>
 }
+const STUDENTS=[
+  {loginName:'john',label:'John',sub:'Standard 4 · KSSR'},
+  {loginName:'joseph',label:'Joseph',sub:'Tingkatan 1 · KP2027'}
+]
+
 function App(){
   const [user,setUser]=useState<Profile|null>(null)
+  const [selected,setSelected]=useState<typeof STUDENTS[number]|null>(null)
+  const [pin,setPin]=useState('')
   const [message,setMessage]=useState(''),[busy,setBusy]=useState(false)
-  if(user) return <Study key={user.id} user={user} leave={msg=>{setUser(null);setMessage(msg)}}/>
+
+  async function submitPin(student:typeof STUDENTS[number],code:string){
+    if(busy || code.length!==4) return
+    setBusy(true)
+    setMessage('')
+    try{
+      const result=await api<{studentId:string}>('auth/login',{loginName:student.loginName,password:code})
+      if(!result.studentId) throw Error()
+      setPin('')
+      setUser({id:result.studentId,name:student.label})
+    }catch(err){
+      setPin('')
+      if(err instanceof ApiError && err.status===429) setMessage('Too many tries. Wait a moment and try again.')
+      else if(err instanceof ApiError && err.status===401) setMessage('Wrong PIN. Please try again.')
+      else setMessage('Sign-in unavailable. Please try again later.')
+    }finally{setBusy(false)}
+  }
+
+  function pressDigit(d:string){
+    if(!selected || busy || pin.length>=4) return
+    const next=pin+d
+    setPin(next)
+    setMessage('')
+    if(next.length===4) void submitPin(selected,next)
+  }
+
+  useEffect(()=>{
+    if(!selected || user) return
+    const onKey=(e:KeyboardEvent)=>{
+      if(/^[0-9]$/.test(e.key)){e.preventDefault();pressDigit(e.key)}
+      else if(e.key==='Backspace'){e.preventDefault();setPin(p=>p.slice(0,-1))}
+      else if(e.key==='Escape'){e.preventDefault();setSelected(null);setPin('');setMessage('')}
+    }
+    window.addEventListener('keydown',onKey)
+    return ()=>window.removeEventListener('keydown',onKey)
+  },[selected,user,pin,busy])
+
+  if(user) return <Study key={user.id} user={user} leave={msg=>{setUser(null);setSelected(null);setPin('');setMessage(msg)}}/>
   return <main className="welcome">
     <Brand/>
     <div className="grid md:grid-cols-2 gap-10 items-center flex-1">
@@ -38,25 +82,37 @@ function App(){
           <path d="M207 32L263 50L207 69" fill="#e9653d"/>
         </svg>
       </section>
-      <form className="paper space-y-5" onSubmit={async e=>{
-        e.preventDefault()
-        const data=new FormData(e.currentTarget)
-        const name=String(data.get('loginName'))
-        setBusy(true)
-        try{
-          const result=await api<{studentId:string}>('auth/login',Object.fromEntries(data))
-          if(!result.studentId) throw Error()
-          setUser({id:result.studentId,name})
-        }catch(err){setMessage(err instanceof ApiError && err.status===401?'Check your name and password.':'Sign-in unavailable. Please try again later.')}
-        finally{setBusy(false)}
-      }}>
-        <h2>Welcome back</h2>
-        {demo && <p className="notice">Local demo · john or joseph</p>}
-        <label>Student name<input autoComplete="username" name="loginName" required/></label>
-        <label>Password<input autoComplete="current-password" type="password" name="password" required/></label>
-        <p role="status">{message}</p>
-        <button disabled={busy} className="primary w-full">Start studying →</button>
-      </form>
+      <section className="paper space-y-5" aria-label="Student sign in">
+        {!selected?<>
+          <h2>Who is studying today?</h2>
+          {demo && <p className="notice">Local demo mode</p>}
+          <div className="student-grid">
+            {STUDENTS.map(st=><button key={st.loginName} type="button" className="student-card"
+              onClick={()=>{setSelected(st);setPin('');setMessage('')}}>
+              <strong>{st.label}</strong>
+              <span>{st.sub}</span>
+            </button>)}
+          </div>
+          {message && <p role="status">{message}</p>}
+        </>:<>
+          <div className="flex items-center justify-between gap-2">
+            <h2>Hi, {selected.label}!</h2>
+            <button type="button" onClick={()=>{setSelected(null);setPin('');setMessage('')}}>← Switch</button>
+          </div>
+          <p className="m-0">Tap your 4-digit PIN to start</p>
+          <div className="pin-dots" aria-label={`${pin.length} of 4 digits entered`}>
+            {[0,1,2,3].map(i=><span key={i} className={'pin-dot'+(i<pin.length?' filled':'')} aria-hidden="true"/>)}
+          </div>
+          <div className="pin-pad" role="group" aria-label="PIN keypad">
+            {['1','2','3','4','5','6','7','8','9'].map(d=><button key={d} type="button" className="pin-key"
+              disabled={busy} onClick={()=>pressDigit(d)}>{d}</button>)}
+            <button type="button" className="pin-key pin-util" disabled={busy || !pin} onClick={()=>{setPin('');setMessage('')}}>Clear</button>
+            <button type="button" className="pin-key" disabled={busy} onClick={()=>pressDigit('0')}>0</button>
+            <button type="button" className="pin-key pin-util" disabled={busy || !pin} aria-label="Backspace" onClick={()=>setPin(p=>p.slice(0,-1))}>⌫</button>
+          </div>
+          <p role="status">{busy?'Signing in…':message}</p>
+        </>}
+      </section>
     </div>
   </main>
 }
@@ -84,28 +140,42 @@ function BrainBreak({completedSubject,nextSubject,onContinue}:{
   </section>
 }
 
-function DailyPlanBar({blocks,activeLessonId}:{blocks:BlockProgress[],activeLessonId?:string}){
-  if(!blocks.length) return null
-  return <nav className="plan-bar" aria-label="Today's tuition blocks">
-    {blocks.map(b=>{
-      const isActive=b.lessonId===activeLessonId
-      return <div key={b.lessonId} className={'plan-block'+(isActive?' active':'')+(b.completed?' done':'')}>
-        <div className="plan-head">
-          <strong>{b.subject}</strong>
-          <span className="plan-count">{b.completed?'✓ Done':`${b.done}/${b.total}`}</span>
-        </div>
-        <div className="plan-meta">
-          <span>{b.completed?'Completed':isActive?'In progress':'Up next'}</span>
-          {b.stretchUnlocked && <span className="stretch-chip">⭐ Level-Up</span>}
-        </div>
+function DailyPlanBar({blocks,schedule,activeLessonId}:{blocks:BlockProgress[],schedule?:ScheduleSummary,activeLessonId?:string}){
+  if(!blocks.length && !schedule) return null
+  const today=schedule?.today
+  return <div className="space-y-3">
+    {today && <div className="schedule-strip" role="region" aria-label="Today's study plan">
+      <div className="schedule-day">
+        <span className="tag">{today.dayName} · {today.mode==='life-quest'?'Weekend Life Quest (60m)':today.mode==='booster'?'Friday Mastery Booster':'2-Block Focus (2 × 45m)'}</span>
+        {today.alternatingNote && <span className="schedule-note">{today.alternatingNote}</span>}
       </div>
-    })}
-  </nav>
+      <div className="schedule-slots">
+        {today.blocks.map((sb,i)=><span key={sb.subject} className={'slot-chip '+sb.tier}>
+          {today.blocks.length>1?(i===0?'1. Prime':'2. Secondary'):'Life Quest'} · <strong>{sb.subject}</strong> ({sb.minutes}m)
+        </span>)}
+      </div>
+    </div>}
+    {blocks.length>0 && <nav className="plan-bar" aria-label="Today's tuition blocks">
+      {blocks.map(b=>{
+        const isActive=b.lessonId===activeLessonId
+        return <div key={b.lessonId} className={'plan-block'+(isActive?' active':'')+(b.completed?' done':'')}>
+          <div className="plan-head">
+            <strong>{b.subject}</strong>
+            <span className="plan-count">{b.completed?'✓ Done':`${b.done}/${b.total}`}</span>
+          </div>
+          <div className="plan-meta">
+            <span>{b.completed?'Completed':isActive?'In progress':'Up next'}</span>
+            {b.stretchUnlocked && <span className="stretch-chip">⭐ Level-Up</span>}
+          </div>
+        </div>
+      })}
+    </nav>}
+  </div>
 }
 
 function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
   const [summary,setSummary]=useState<Summary>(),[history,setHistory]=useState<Summary[]>([])
-  const [item,setItem]=useState<Item|null>(),[blocks,setBlocks]=useState<BlockProgress[]>([]),[answer,setAnswer]=useState('')
+  const [item,setItem]=useState<Item|null>(),[blocks,setBlocks]=useState<BlockProgress[]>([]),[schedule,setSchedule]=useState<ScheduleSummary>(),[answer,setAnswer]=useState('')
   const [feedback,setFeedback]=useState<{text:string,ok:boolean,id:number,reduced:boolean}|null>(null),[status,setStatus]=useState('Loading your lesson…')
   const [busy,setBusy]=useState(true),[blocked,setBlocked]=useState<(Attempt & {reason:string})[]>([])
   const [minutes,setMinutes]=useState(0)
@@ -156,12 +226,14 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
       await save([id,'history',current.day],current)
       setHistory((await list<Summary>(id,'history')).slice(-14))
       setBlocked(await list<Attempt & {reason:string}>(id,'blocked'))
-      const data=await api<{item:Item|null,blocks?:BlockProgress[]}>('session/daily',{},id,signal)
+      const data=await api<{item:Item|null,blocks?:BlockProgress[],schedule?:ScheduleSummary}>('session/daily',{},id,signal)
       const nextBlocks=data.blocks??[]
       setBlocks(nextBlocks)
+      setSchedule(data.schedule)
+      if(data.schedule) setMinutes(data.schedule.today.mode==='life-quest'?60:90)
       if(data.item){
         lessonReduced.current=data.item.lesson.ui.motion==='reduced'
-        setMinutes(data.item.lesson.yearLevel==='Standard 4'?72:85)
+        if(!data.schedule) setMinutes(data.item.lesson.yearLevel==='Standard 4'?72:85)
         setAnswer(await load<string>([id,'draft',data.item.instanceId])??'')
         const prev=lastLesson.current
         if(prev && prev.lessonId!==data.item.lesson.lessonId){
@@ -214,7 +286,7 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
       <button onClick={async()=>{try{await api('auth/logout',{},id)}catch{}finally{leave('Sign in to continue.')}}}>Switch student</button></header>
     <div className="grid lg:grid-cols-[minmax(0,1fr)_340px] gap-6 items-start">
       <div className="space-y-4">
-        <DailyPlanBar blocks={blocks} activeLessonId={item?.lesson.lessonId}/>
+        <DailyPlanBar blocks={blocks} schedule={schedule} activeLessonId={item?.lesson.lessonId}/>
         {feedback && <motion.p key={feedback.id} role="status"
           className={'notice '+(feedback.ok?'feedback-ok':'feedback-try')}
           initial={(reducedMotion || feedback.reduced || item?.lesson.ui.motion==='reduced')?false:(feedback.ok?{scale:0.9,opacity:0}:{x:-6,opacity:0})}

@@ -1,5 +1,6 @@
 import {day,fail,now,sign,stmt} from './core.ts'
 import type {Env,Row,Student} from './core.ts'
+import {subjectPriority,todaySchedule} from './schedule.ts'
 
 export const shuffleSeed=(secret:string,instanceId:string)=>sign(secret,'shuffle:'+instanceId)
 
@@ -110,8 +111,26 @@ export async function daily(env:Env,s:Student,t=now()){
   const history=(await stmt(db,`SELECT i.skill_id,i.question_id,i.cycle,i.review_day,a.correct,a.submitted_at,
     json_extract(a.acknowledged_json,'$.next') follow FROM attempts a JOIN question_instances i USING(instance_id)
     WHERE a.student_id=? ORDER BY a.rowid DESC`,id).all<Row>()).results
+  const schedule=todaySchedule(s.year_level,t)
+  const accuracyOf=(skillId:string)=>{
+    const past=history.filter(h=>h.skill_id===skillId)
+    if(!past.length) return 1
+    return past.filter(h=>h.correct).length/past.length
+  }
+  lessons.sort((a,b)=>{
+    const aDue=a.due_at!==null && a.due_at<=t?0:1, bDue=b.due_at!==null && b.due_at<=t?0:1
+    if(aDue!==bDue) return aDue-bDue
+    if(schedule.today.mode==='booster'){
+      const accDiff=accuracyOf(a.skill_id)-accuracyOf(b.skill_id)
+      if(Math.abs(accDiff)>0.001) return accDiff
+    }
+    const pa=subjectPriority(JSON.parse(a.public_json).subject,schedule.today)
+    const pb=subjectPriority(JSON.parse(b.public_json).subject,schedule.today)
+    if(pa!==pb) return pa-pb
+    return String(a.lesson_id).localeCompare(String(b.lesson_id))
+  })
   const blocks=buildBlocks(lessons,history,t)
-  if(open && open.expires_at>t && open.retired_at===null) return {day:day(t),item:item(open,open.hint,await shuffleSeed(secret,open.instance_id)),blocks}
+  if(open && open.expires_at>t && open.retired_at===null) return {day:day(t),item:item(open,open.hint,await shuffleSeed(secret,open.instance_id)),blocks,schedule}
   const actions=[guard(db,s)]
   if(open) actions.push(stmt(db,'UPDATE question_instances SET closed_at=? WHERE instance_id=?',t,open.instance_id))
   const target=history.length?JSON.parse(history[0].follow):null
@@ -131,10 +150,10 @@ export async function daily(env:Env,s:Student,t=now()){
       sequence.find(q=>!passed(q))??sequence.at(-1)!
     const next=issue(db,id,l,q,t,l.day_offset)
     await db.batch([...actions,next.insert])
-    return {day:day(t),item:item(next.row,null,await shuffleSeed(secret,next.row.instance_id)),blocks}
+    return {day:day(t),item:item(next.row,null,await shuffleSeed(secret,next.row.instance_id)),blocks,schedule}
   }
   if(open) await db.batch(actions)
-  return {day:day(t),item:null,blocks}
+  return {day:day(t),item:null,blocks,schedule}
 }
 export async function summary(db:D1Database,s:Student,t=now()){
   const id=s.student_id,start=t-(t+28800)%86400
@@ -173,5 +192,11 @@ export async function demoLessons(db:D1Database,secret:string,t=now()){
     }))
     lessons.push({lessonId,version,curriculum,edition,yearLevel,subject,language,spCode,textbookRef,title,ui,widgets,questions})
   }
-  return {lessons}
+  return {
+    lessons,
+    schedules:{
+      'Standard 4':todaySchedule('Standard 4',t),
+      'Tingkatan 1':todaySchedule('Tingkatan 1',t)
+    }
+  }
 }

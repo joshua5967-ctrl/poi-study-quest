@@ -418,4 +418,28 @@ test('Demo preview endpoint is disabled by default, returns 54 shuffled public q
     }
   }
   assert.ok(choiceCount>0 && movedCount>choiceCount/2,'demo choice options must be HMAC-shuffled so options[0] does not leak answer keys')
+  assert.equal(res.schedules['Standard 4'].week.length,7)
+  assert.equal(res.schedules['Tingkatan 1'].week.length,7)
+})
+test('Upgrade 3A: Mon-Sun 2-block Prime->Secondary schedule, alternating RBT/ASK weeks, and Friday booster priority',async t=>{
+  const {env,sql}=fixture(t)
+  const student=n=>sql.prepare('SELECT * FROM students WHERE login_name=?').get(n)
+  // Monday 2026-12-21 10:00 MYT (UTC+8) = 2026-12-21T02:00:00Z
+  const mon=Math.floor(Date.parse('2026-12-21T02:00:00Z')/1000)
+  const wed1=mon+2*86400, wed2=wed1+7*86400, fri=mon+4*86400, sat=mon+5*86400
+  const johnMon=await daily(env,student('john'),mon)
+  assert.equal(johnMon.schedule.today.dayName,'Monday')
+  assert.equal(johnMon.schedule.today.blocks[0].tier,'prime')
+  assert.equal(johnMon.schedule.today.blocks[1].tier,'secondary')
+  assert.equal(johnMon.item.lesson.subject,'Mathematics')
+  // Joseph alternating RBT / ASK on consecutive Wednesdays
+  const josephWed1=await daily(env,student('joseph'),wed1)
+  const josephWed2=await daily(env,student('joseph'),wed2)
+  assert.notEqual(josephWed1.schedule.today.blocks[1].subject,josephWed2.schedule.today.blocks[1].subject)
+  // Friday Mastery Booster & Saturday 60m Life Quest
+  const johnFri=await daily(env,student('john'),fri)
+  assert.equal(johnFri.schedule.today.mode,'booster')
+  const johnSat=await daily(env,student('john'),sat)
+  assert.equal(johnSat.schedule.today.mode,'life-quest')
+  assert.equal(johnSat.schedule.today.blocks[0].minutes,60)
 })

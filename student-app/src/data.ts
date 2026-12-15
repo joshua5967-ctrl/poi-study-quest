@@ -11,6 +11,13 @@ export type QuestionVisual=
 export type BlockProgress={
   lessonId:string,subject:string,title:string,done:number,total:number,completed:boolean,stretchUnlocked:boolean
 }
+export type ScheduleBlock={
+  tier:'prime'|'secondary'|'life-quest',subject:string,matchSubjects:string[],minutes:number,style:string
+}
+export type DayPlan={
+  dow:number,dayName:string,mode:'weekday'|'booster'|'life-quest',blocks:ScheduleBlock[],alternatingNote?:string
+}
+export type ScheduleSummary={today:DayPlan,week:DayPlan[]}
 export type Item={
   instanceId:string,questionId:string,role:string,preStep:string,hint:string|null,cycle:number,
   lesson:{lessonId:string,title:string,subject:string,yearLevel:string,language:string,widgets:WidgetReference[],ui:LessonUI},
