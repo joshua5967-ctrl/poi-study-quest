@@ -1425,7 +1425,14 @@
             grid.appendChild(leftCol); grid.appendChild(rightCol); container.appendChild(grid);
           }
         } else if (q.type === "builder") {
-          if (isDone) { const dn = document.createElement("div"); dn.className = "feedback-box " + (prevResult ? "ok" : "bad"); dn.textContent = (prevResult ? "Correct! " : "Answer: " + q.answerText + " — ") + q.explain; container.appendChild(dn); }
+          const hasCjk = (s) => /[\u4e00-\u9fff]/.test(String(s || ""));
+          const fmtBuilderDisp = (s) => hasCjk(s) ? String(s || "").replace(/([\u4e00-\u9fff\u3000-\u303f\uff00-\uffef])\s+(?=[\u4e00-\u9fff\u3000-\u303f\uff00-\uffef])/g, "$1") : String(s || "");
+          if (isDone) {
+            const dn = document.createElement("div"); dn.className = "feedback-box " + (prevResult ? "ok" : "bad");
+            const cleanAns = fmtBuilderDisp(q.answerText), cleanExp = String(q.explain || "").trim();
+            dn.textContent = prevResult ? ("Correct! " + cleanExp) : ("Answer: " + cleanAns + (cleanExp && cleanExp !== cleanAns ? " — " + cleanExp : ""));
+            container.appendChild(dn);
+          }
           else {
             const ansBox = document.createElement("div"); ansBox.className = "builder-answer";
             if (builderSelected.length === 0) ansBox.innerHTML = `<span style="color:var(--muted);font-size:14px;">Tap the tiles below in order...</span>`;
@@ -1441,7 +1448,8 @@
             chk.addEventListener("click", () => {
               const built = builderSelected.map((i) => q.tiles[i]).join(" ");
               const accepted = Array.isArray(q.acceptedAnswers) ? q.acceptedAnswers : [q.answerText];
-              const ok = accepted.includes(built);
+              const normCjk = (s) => toSimplifiedZh(String(s || "")).replace(/\s+/g, "");
+              const ok = accepted.some((a) => a === built || (hasCjk(a) && normCjk(a) === normCjk(built)));
               recordAnswer(qIdx, ok, pProg, q); builderSelected = []; render();
             });
             container.appendChild(chk);
