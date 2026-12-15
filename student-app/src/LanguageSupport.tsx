@@ -1,5 +1,6 @@
 import {useEffect,useState} from 'react'
 import type {GlossaryItem,PromptSupport} from './data'
+import {ChinesePractice} from './ChinesePractice'
 
 export function LanguageSupport({language,text,support}:{language:string,text:string,support?:PromptSupport}){
   const isLang=language==='zh' || language==='ms'
@@ -53,5 +54,6 @@ export function LanguageSupport({language,text,support}:{language:string,text:st
         {picked && <><strong lang={language}>{picked.term}</strong>{picked.pinyin?` (${picked.pinyin})`:''} = {picked.en}</>}
       </div>
     </div>}
+    {language==='zh' && <ChinesePractice promptText={text} audioText={support?.audioText??text} onSpeak={speak}/>}
   </div>
 }

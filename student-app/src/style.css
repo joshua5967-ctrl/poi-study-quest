@@ -50,6 +50,16 @@ article p,.question,.widget strong{font-size:1.35rem;line-height:1.6;font-weight
 .pinyin-line{font-size:1.1rem;font-weight:650;color:#28654d;margin:0;letter-spacing:0.01em}
 .lang-bar{display:flex;flex-wrap:wrap;gap:8px}
 .lang-btn{min-height:48px;padding:8px 14px;border-radius:999px;font-size:0.98rem;background:#fffdf5;border:1.5px solid #96b9a8}
+.lang-btn.active{background:#165747;color:#fffefa;border-color:#165747}
+.zh-practice{display:grid;gap:10px;margin-top:4px}
+.zh-panel{padding:14px 16px;border-radius:16px;background:#f5faf6;border:1.5px solid #9bc4b1;display:grid;gap:12px}
+.zh-panel-title{margin:0;font-size:1.05rem;line-height:1.5}
+.zh-status,.zh-hint{margin:0;font-size:0.95rem;color:#285443}
+.zh-write-top{display:grid;gap:8px}
+.zh-canvas-wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px}
+.tianzige{width:260px;height:260px;background:#fffefa;border-radius:14px;touch-action:none;cursor:crosshair;box-shadow:0 4px 12px #153b3012}
+.zh-write-actions{display:grid;gap:8px;min-width:120px}
+.zh-strokes{font-size:1rem;color:#173f36}
 .en-guide{margin:0;padding:12px 16px;border-radius:14px;background:#fff2cc;border:1px solid #e6c97a;font-size:1.05rem;line-height:1.5}
 .glossary-wrap{display:grid;gap:6px}
 .glossary-label{font-size:0.9rem;font-weight:700;color:#4f6f62}
