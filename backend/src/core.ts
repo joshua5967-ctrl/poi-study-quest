@@ -6,6 +6,8 @@ export interface Env {
   SYNC_TOKEN?:string
   SYNC_SCOPE?:string
   SHEETS_ACCESS_TOKEN?:string
+  GOOGLE_SERVICE_ACCOUNT_EMAIL?:string
+  GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY?:string
   PARENT_SHEET?:string
   ARCHIVE_SHEET?:string
 }
@@ -21,7 +23,7 @@ export function fail(status:number,code:string,headers:Record<string,string>={})
   throw json({error:{code}},headers,status)
 }
 export function json(value:unknown,headers:Record<string,string>={},status=200){
-  return Response.json(value,{status,headers:{'Cache-Control':'no-store',...headers}})
+  return Response.json(value,{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff',...headers}})
 }
 export function shape(body:Row,fields:string){
   const names=fields?fields.split(' '):[]

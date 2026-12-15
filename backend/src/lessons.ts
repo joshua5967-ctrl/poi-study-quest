@@ -1,5 +1,7 @@
-import {day,now,stmt} from './core.ts'
-import type {Row,Student} from './core.ts'
+import {day,fail,now,sign,stmt} from './core.ts'
+import type {Env,Row,Student} from './core.ts'
+
+export const shuffleSeed=(secret:string,instanceId:string)=>sign(secret,'shuffle:'+instanceId)
 
 export const active = "published_at<=? AND retired_at IS NULL AND json_extract(public_json,'$.yearLevel')=?"
 export function guard(db:D1Database,s:Student,instance?:string){
@@ -25,15 +27,16 @@ export function material(row:Row){
   const variant=row.cycle?key.retryVariants[row.cycle-1]:null
   return {lesson,rules,base,key,variant}
 }
-export function item(row:Row,hint:string|null){
+export function item(row:Row,hint:string|null,seedHex:string){
+  if(!/^[0-9a-f]{16,}$/i.test(seedHex)) fail(503,'TEMPORARILY_UNAVAILABLE')
   const {lesson:l,base,variant}=material(row)
   const {lessonId,version,curriculum,edition,yearLevel,subject,language,spCode,textbookRef,title,ui,widgets}=l
   const {kind,text,options}=variant?.prompt??base.prompt
-  // Authored choices frequently put the answer first. Use the opaque instance
-  // as a stable shuffle seed so reconnects keep the same order.
+  // Derive shuffle bytes from a server-keyed HMAC seed so reconnects keep the
+  // same order while preventing client-side inversion from instanceId.
   const choices:string[]=options?.slice()??[]
   for(let n=choices.length-1;n>0;n--){
-    const j=parseInt(row.instance_id.replaceAll('-','').slice(2*n,2*n+2),16)%(n+1)
+    const j=parseInt(seedHex.slice(2*n,2*n+2),16)%(n+1)
     ;[choices[n],choices[j]]=[choices[j],choices[n]]
   }
   return {instanceId:row.instance_id,expiresAt:row.expires_at,
@@ -41,14 +44,15 @@ export function item(row:Row,hint:string|null){
     questionId:base.questionId,role:base.role,preStep:base.preStep,
     prompt:kind==='choice'?{kind,text,options:choices}:{kind,text},hint,cycle:row.cycle}
 }
-export async function daily(db:D1Database,s:Student,t=now()){
+export async function daily(env:Env,s:Student,t=now()){
+  const {DB:db,ATTEMPT_SECRET:secret}=env
   const id=s.student_id
   const open=await stmt(db,`SELECT i.*,l.public_json,l.private_json,l.retired_at,
     json_extract(a.acknowledged_json,'$.next.item.hint') hint FROM question_instances i
     JOIN lesson_versions l USING(lesson_id,version)
     LEFT JOIN attempts a ON a.instance_id=i.previous_instance_id
     WHERE i.student_id=? AND i.closed_at IS NULL`,id).first<Row>()
-  if(open && open.expires_at>t && open.retired_at===null) return {day:day(t),item:item(open,open.hint)}
+  if(open && open.expires_at>t && open.retired_at===null) return {day:day(t),item:item(open,open.hint,await shuffleSeed(secret,open.instance_id))}
   const actions=[guard(db,s)]
   if(open) actions.push(stmt(db,'UPDATE question_instances SET closed_at=? WHERE instance_id=?',t,open.instance_id))
   const lessons=(await stmt(db,`SELECT l.*,m.state,r.day_offset,r.due_at FROM lesson_versions l
@@ -78,7 +82,7 @@ export async function daily(db:D1Database,s:Student,t=now()){
         (q.role!=='transfer'||(!h.cycle && !['guided','needs_review'].includes(l.state)))))??sequence.at(-1)!
     const next=issue(db,id,l,q,t,l.day_offset)
     await db.batch([...actions,next.insert])
-    return {day:day(t),item:item(next.row,null)}
+    return {day:day(t),item:item(next.row,null,await shuffleSeed(secret,next.row.instance_id))}
   }
   if(open) await db.batch(actions)
   return {day:day(t),item:null}

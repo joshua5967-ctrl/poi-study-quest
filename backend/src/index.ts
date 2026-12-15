@@ -1,4 +1,4 @@
-import {authenticate,login} from './auth.ts'
+import {authenticate,login,logout} from './auth.ts'
 import {digest,equal,fail,json,shape} from './core.ts'
 import type {Env,Row} from './core.ts'
 import {parseUnique} from './json.ts'
@@ -25,7 +25,7 @@ async function read(r:Request):Promise<Row>{
   }catch {}
   fail(400,'INVALID_REQUEST')
 }
-const routes=['/api/auth/login','/api/session/daily','/api/attempt/submit','/api/dashboard/summary','/api/sync/sheets']
+const routes=['/api/auth/login','/api/session/daily','/api/attempt/submit','/api/dashboard/summary','/api/sync/sheets','/api/auth/logout']
 async function handle(r:Request,env:Env){
   const url=new URL(r.url), route=routes.indexOf(url.pathname)
   const local=env.LOCAL_DEMO==='true' && ['localhost','127.0.0.1'].includes(url.hostname)
@@ -37,7 +37,7 @@ async function handle(r:Request,env:Env){
   const origin=r.headers.get('Origin')
   if(route===4){
     if(origin!==null || r.headers.has('Cookie')) fail(403,'FORBIDDEN')
-    if(!env.SYNC_TOKEN || !equal(await digest(r.headers.get('Authorization')??''),await digest('Bearer '+env.SYNC_TOKEN))) fail(401,'UNAUTHENTICATED')
+    if(!env.SYNC_TOKEN || env.SYNC_TOKEN.length<32 || !equal(await digest(r.headers.get('Authorization')??''),await digest('Bearer '+env.SYNC_TOKEN))) fail(401,'UNAUTHENTICATED')
     if(env.SYNC_SCOPE!=='sheets:sync') fail(403,'FORBIDDEN')
     const b=await read(r)
     shape(b,'limit')
@@ -46,6 +46,10 @@ async function handle(r:Request,env:Env){
   }
   if((Allow==='POST'||origin!==null) && origin!==env.APP_ORIGIN) fail(403,'FORBIDDEN')
   if(route===0) return login(env.DB,r,await read(r))
+  if(route===5){
+    shape(await read(r),'')
+    return logout(env.DB,r)
+  }
   let s=await authenticate(env.DB,r)
   // This optional header can only reject a stale tab, never select an account.
   const expected=r.headers.get('X-Poi-Student')
@@ -54,7 +58,7 @@ async function handle(r:Request,env:Env){
   const body=await read(r)
   if(route===1) shape(body,'')
   for(let n=0;n<2;n++){
-    try {return json(route===1?await daily(env.DB,s):await submit(env,s,body))}
+    try {return json(route===1?await daily(env,s):await submit(env,s,body))}
     catch(e){
       if(e instanceof Response || !/constraint/i.test(String(e))) throw e
       s=await authenticate(env.DB,r)

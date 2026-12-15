@@ -2,12 +2,40 @@ name = "poi-tuition-local"
 main = "src/index.ts"
 compatibility_date = "2025-12-01"
 workers_dev = false
+
 [vars]
 APP_ORIGIN = "http://localhost:5173"
 LOCAL_DEMO = "true"
+
 [[d1_databases]]
 binding = "DB"
 database_name = "poi-pilot"
 database_id = "00000000-0000-0000-0000-000000000000"
+
 [triggers]
+crons = ["0 * * * *"]
+
+# Staging environment (deploy only after Joshua's approval and real staging D1 ID + secrets):
+# Required Cloudflare Worker secrets (wrangler secret put <NAME> --env staging):
+#   ATTEMPT_SECRET                     (>= 32 chars random hex)
+#   SYNC_TOKEN                         (>= 32 chars random hex)
+#   SYNC_SCOPE                         ("sheets:sync")
+#   GOOGLE_SERVICE_ACCOUNT_EMAIL       (service account email with Sheets Editor access)
+#   GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY (PKCS#8 PEM private key)
+#   PARENT_SHEET                       (Parent Tracker 2027 spreadsheet ID)
+#   ARCHIVE_SHEET                      (Attempt Archive 2027 spreadsheet ID, distinct from PARENT_SHEET)
+[env.staging]
+name = "poi-tuition-staging"
+workers_dev = false
+
+[env.staging.vars]
+APP_ORIGIN = "https://staging.poi-tuition.pages.dev"
+LOCAL_DEMO = "false"
+
+[[env.staging.d1_databases]]
+binding = "DB"
+database_name = "poi-pilot-staging"
+database_id = "REPLACE_WITH_STAGING_D1_DATABASE_ID"
+
+[env.staging.triggers]
 crons = ["0 * * * *"]

@@ -31,3 +31,8 @@ export async function login(db:D1Database,r:Request,b:Row){
   ])
   return json({studentId:s.student_id,expiresAt},{'Set-Cookie':'__Host-poi='+token+'; Secure; HttpOnly; SameSite=Strict; Path=/; Max-Age=43200'})
 }
+export async function logout(db:D1Database,r:Request){
+  const token=cookie(r)
+  if(token) await stmt(db,'UPDATE auth_sessions SET revoked_at=? WHERE token_hash=? AND revoked_at IS NULL',now(),await digest(token)).run()
+  return json({loggedOut:true},{'Set-Cookie':'__Host-poi=; Secure; HttpOnly; SameSite=Strict; Path=/; Max-Age=0'})
+}

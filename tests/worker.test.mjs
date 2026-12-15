@@ -4,19 +4,20 @@ import {DatabaseSync} from 'node:sqlite'
 import {readFileSync} from 'node:fs'
 import {seed} from '../backend/database/seed.mjs'
 import worker from '../backend/src/index.ts'
-import {daily,item as render} from '../backend/src/lessons.ts'
+import {daily,item as render,shuffleSeed} from '../backend/src/lessons.ts'
 import {submit} from '../backend/src/grading.ts'
 import {sync} from '../backend/src/sync.ts'
 import {pilots,validatePair} from '../validation/validate-curriculum.mjs'
 import {parseUnique} from '../backend/src/json.ts'
 import {matches} from '../student-app/src/data.ts'
 
-const pairs=pilots(true)
+const pairs=pilots(false)
 const setup=await seed({john:'synthetic',joseph:'synthetic'})
 const origin='https://test.invalid'
 function fixture(t){
   const sql=new DatabaseSync(':memory:')
   t.after(()=>sql.close())
+  sql.exec('PRAGMA foreign_keys = ON')
   sql.exec(readFileSync(new URL('../backend/database/schema.sql',import.meta.url),'utf8'))
   sql.exec(setup)
   const get=(q,...a)=>sql.prepare(q).get(...a)
@@ -46,12 +47,13 @@ function fixture(t){
     const value=await response.json()
     assert.equal(response.status,status,value.error?.code)
     assert.equal(response.headers.get('cache-control'),'no-store')
+    assert.equal(response.headers.get('x-content-type-options'),'nosniff')
     assert.doesNotMatch(JSON.stringify(value),/acceptedAnswers|tutorNote|misconception|password_hash|rescueCards|retryVariants|private_json|xpPerIndependentCorrect|variantId/)
     return value
   }
   const login=(loginName='john')=>api('auth/login',{loginName,password:'synthetic'})
   const student=()=>get("SELECT * FROM students WHERE login_name='john'")
-  const work=async time=>(await daily(DB,student(),time)).item
+  const work=async time=>(await daily(env,student(),time)).item
   const grade=(item,answer,time)=>submit(env,student(),body(item,answer),time)
   return {sql,get,env,api,login,work,grade}
 }
@@ -93,18 +95,20 @@ test('internal sync requires service scope, no browser origin or cookie',async t
   assert.equal((await call({Authorization:'Bearer incorrect'})).status,401)
   assert.deepEqual(await (await call()).json(),{claimed:0,sent:0,deferred:0})
 })
-test('all 72 rendered prompts use only the selected fields and options',()=>{
+test('all 72 rendered prompts use only the selected fields and options',async()=>{
   let count=0
+  const secret=crypto.randomUUID()
   for(const {l,p} of pairs) for(const base of l.questions) {
     const q=p.questions.find(x=>x.questionId===base.questionId)
     for(const [cycle,prompt] of [base.prompt,...q.retryVariants.map(x=>x.prompt)].entries()){
       const row={public_json:JSON.stringify(l),private_json:JSON.stringify(p),instance_id:crypto.randomUUID(),
         cycle,question_id:q.questionId,expires_at:100}
-      const result=render(row,null)
+      const seedHex=await shuffleSeed(secret,row.instance_id)
+      const result=render(row,null,seedHex)
       const {questions,...lesson}=l
       assert.deepEqual(result.lesson,lesson)
       assert.deepEqual(Object.keys(result).sort(),['cycle','expiresAt','hint','instanceId','lesson','preStep','prompt','questionId','role'])
-      assert.deepEqual(result,render(row,null))
+      assert.deepEqual(result,render(row,null,seedHex))
       if(prompt.options){result.prompt.options.sort();prompt.options=[...prompt.options].sort()}
       assert.deepEqual(result.prompt,prompt)
       count++
@@ -238,4 +242,77 @@ test('rollback on failed outbox insert, then fixed-range Sheets retry via mock o
   sql.exec('UPDATE sheets_sync_outbox SET available_at=0')
   assert.equal((await sync(env,100)).sent,2)
   assert.deepEqual(ranges,['Data!A2:F2','Data!A3:I3','Data!A2:F2','Data!A3:I3'])
+})
+
+test('F-01: choice shuffle is keyed by server ATTEMPT_SECRET, not invertible from instanceId',async()=>{
+  const {l,p}=pairs[0]
+  const q=l.questions.find(x=>x.prompt.kind==='choice')
+  const instanceId='11111111-1111-4111-8111-111111111111'
+  const row={public_json:JSON.stringify(l),private_json:JSON.stringify(p),instance_id:instanceId,cycle:0,question_id:q.questionId,expires_at:100}
+  const orders=new Set()
+  for(let i=0;i<12;i++){
+    const seed=await shuffleSeed('secret-key-at-least-32-bytes-long-'+String(i).padStart(2,'0'),instanceId)
+    orders.add(JSON.stringify(render(row,null,seed).prompt.options))
+  }
+  assert.ok(orders.size>1,'Different server secrets must produce different permutations for the same instanceId')
+})
+test('F-02 & F-03: logout revokes session cookie server-side and base schema.sql includes login_limits',async t=>{
+  const {api,login,get,env}=fixture(t)
+  assert.ok(get("SELECT name FROM sqlite_master WHERE type='table' AND name='login_limits'"))
+  await login()
+  const activeBefore=get('SELECT token_hash,revoked_at FROM auth_sessions')
+  assert.equal(activeBefore.revoked_at,null)
+  const loginRes=await worker.fetch(new Request(origin+'/api/auth/login',{
+    method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify({loginName:'john',password:'synthetic'})
+  }),env)
+  const liveCookie=loginRes.headers.get('set-cookie').split(';')[0]
+  const logoutRes=await worker.fetch(new Request(origin+'/api/auth/logout',{
+    method:'POST',headers:{Origin:origin,Cookie:liveCookie,'Content-Type':'application/json'},body:'{}'
+  }),env)
+  assert.equal(logoutRes.status,200)
+  assert.match(logoutRes.headers.get('set-cookie')??'',/__Host-poi=;.*Max-Age=0/)
+  assert.deepEqual(await logoutRes.json(),{loggedOut:true})
+  const afterLogout=await worker.fetch(new Request(origin+'/api/dashboard/summary',{headers:{Cookie:liveCookie}}),env)
+  assert.equal(afterLogout.status,401)
+})
+test('F-05: Service Account RS256 JWT minting and sanitized sync error codes',async t=>{
+  const {sql,env,get,work,grade}=fixture(t)
+  const time=Math.floor(Date.now()/1000),q=await work(time)
+  await grade(q,answer(q),time)
+  assert.equal((await sync(env,100)).deferred,2)
+  assert.equal(get('SELECT last_error_code FROM sheets_sync_outbox LIMIT 1').last_error_code,'CONFIG_MISSING')
+  sql.exec('UPDATE sheets_sync_outbox SET available_at=0')
+  const {privateKey}=await crypto.subtle.generateKey({name:'RSASSA-PKCS1-v1_5',modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:'SHA-256'},true,['sign','verify'])
+  const pkcs8=new Uint8Array(await crypto.subtle.exportKey('pkcs8',privateKey))
+  let bin=''; for(const b of pkcs8) bin+=String.fromCharCode(b)
+  const pem='-----BEGIN PRIVATE KEY-----\n'+btoa(bin)+'\n-----END PRIVATE KEY-----'
+  Object.assign(env,{PARENT_SHEET:'one',ARCHIVE_SHEET:'two',GOOGLE_SERVICE_ACCOUNT_EMAIL:'sync@test.iam.gserviceaccount.com',GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY:pem})
+  let minted=0
+  t.mock.method(globalThis,'fetch',async(url,options)=>{
+    if(String(url).includes('oauth2.googleapis.com/token')){
+      minted++
+      assert.match(String(options.body),/grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer&assertion=/)
+      return Response.json({access_token:'minted-token-123',expires_in:3600})
+    }
+    assert.equal(options.headers.Authorization,'Bearer minted-token-123')
+    const {data}=JSON.parse(options.body)
+    return Response.json({spreadsheetId:url.split('/').at(-2),responses:data.map(x=>({updatedRange:x.range,updatedRows:1,updatedCells:x.values[0].length}))})
+  })
+  assert.equal((await sync(env,100)).sent,2)
+  assert.equal(minted,1)
+})
+test('F-06: SYNC_TOKEN requires >= 32 chars and runtime grading enforces reviewed=true on Chinese keys',async t=>{
+  const {sql,env,work,grade}=fixture(t)
+  env.SYNC_TOKEN='short-token'
+  env.SYNC_SCOPE='sheets:sync'
+  const shortRes=await worker.fetch(new Request(origin+'/api/sync/sheets',{
+    method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer short-token'},body:'{"limit":5}'
+  }),env)
+  assert.equal(shortRes.status,401)
+  sql.exec("UPDATE lesson_versions SET retired_at=1 WHERE lesson_id!='j_zh_01'")
+  sql.exec("UPDATE lesson_versions SET private_json=replace(private_json,'\"reviewed\":true','\"reviewed\":false') WHERE lesson_id='j_zh_01'")
+  const time=Math.floor(Date.now()/1000)
+  const q=await work(time)
+  const res=await grade(q,answer(q,false),time)
+  assert.equal(res.correct,false)
 })

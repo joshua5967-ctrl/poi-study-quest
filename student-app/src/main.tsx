@@ -148,7 +148,7 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
   }
   return <main>
     <header><Brand/>{minutes>0 && <Clock minutes={minutes}/>}
-      <button onClick={()=>leave('Sign in to continue.')}>Switch student</button></header>
+      <button onClick={async()=>{try{await api('auth/logout',{},id)}catch{}finally{leave('Sign in to continue.')}}}>Switch student</button></header>
     <div className="grid lg:grid-cols-[minmax(0,1fr)_340px] gap-6 items-start">
       <div className="space-y-4">
         {feedback && <p role="status" className="notice">{feedback}</p>}

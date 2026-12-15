@@ -123,3 +123,10 @@ CREATE TABLE sheets_sync_outbox (
   UNIQUE (attempt_id, destination)
 ) STRICT;
 CREATE INDEX outbox_ready ON sheets_sync_outbox(available_at, row_id) WHERE sent_at IS NULL;
+
+CREATE TABLE IF NOT EXISTS login_limits (
+  bucket TEXT PRIMARY KEY,
+  until_at INTEGER NOT NULL,
+  hits INTEGER NOT NULL
+) STRICT;
+CREATE INDEX IF NOT EXISTS expired_limits ON login_limits(until_at);

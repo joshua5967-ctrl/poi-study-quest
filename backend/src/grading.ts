@@ -1,6 +1,6 @@
-import {fail,now,shape,sign,stmt} from './core.ts'
+import {equal,fail,now,shape,sign,stmt} from './core.ts'
 import type {Env,Row,Student} from './core.ts'
-import {guard,issue,item,material} from './lessons.ts'
+import {guard,issue,item,material,shuffleSeed} from './lessons.ts'
 import {norm} from './json.ts'
 
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/
@@ -12,7 +12,7 @@ export async function submit(env:Env,s:Student,b:Row,t=now()){
   const hash=await sign(env.ATTEMPT_SECRET,JSON.stringify([id,instanceId,answer]))
   const old=await stmt(db,'SELECT * FROM attempts WHERE attempt_id=?',attemptId).first<Row>()
   if(old){
-    if(old.student_id!==id || old.request_hash!==hash) fail(409,'ATTEMPT_CONFLICT')
+    if(old.student_id!==id || !equal(old.request_hash,hash)) fail(409,'ATTEMPT_CONFLICT')
     await stmt(db,"INSERT INTO integrity_signals VALUES(?,?,?,'replay',?) ON CONFLICT DO NOTHING",'replay-'+attemptId,id,instanceId,t).run().catch(()=>{})
     return JSON.parse(old.acknowledged_json)
   }
@@ -21,7 +21,7 @@ export async function submit(env:Env,s:Student,b:Row,t=now()){
   if(row.attempt_id) {
     if(row.attempt_id===attemptId){
       const committed=await stmt(db,'SELECT request_hash,acknowledged_json FROM attempts WHERE attempt_id=? AND student_id=?',attemptId,id).first<Row>()
-      if(committed?.request_hash===hash) return JSON.parse(committed.acknowledged_json)
+      if(committed && equal(committed.request_hash,hash)) return JSON.parse(committed.acknowledged_json)
       fail(409,'ATTEMPT_CONFLICT')
     }
     fail(409,'INSTANCE_USED')
@@ -37,7 +37,7 @@ export async function submit(env:Env,s:Student,b:Row,t=now()){
     if(!due || due.day_offset!==review || due.due_at>t) fail(410,'INSTANCE_EXPIRED')
   }
   const correct:boolean=(variant??key).acceptedAnswers.some((a:string|Row)=>
-    (typeof a==='string'?[a]:[a.simplified,a.traditional]).some(x=>norm(x)===value))
+    (typeof a==='string'?[a]:a.reviewed===true?[a.simplified,a.traditional]:[]).some(x=>norm(x)===value))
   const independent=correct && cycle===0
   const paid=independent && await stmt(db,'SELECT 1 FROM attempts JOIN question_instances USING(instance_id,student_id) WHERE student_id=? AND skill_id=? AND question_id=? AND review_day IS ? AND cycle=0 AND correct=1 LIMIT 1',id,skillId,row.question_id,review).first()
   const xpDelta=independent && !paid?rules.mastery.xpPerIndependentCorrect:0
@@ -53,7 +53,7 @@ export async function submit(env:Env,s:Student,b:Row,t=now()){
     const card=key.rescueCards.find((c:Row)=>c.misconceptionId===(match?.misconceptionId??'default'))
     const retry=issue(db,id,row,key,t,review,row)
     actions.push(retry.insert)
-    next={kind:'retry',item:item(retry.row,card.hint)}
+    next={kind:'retry',item:item(retry.row,card.hint,await shuffleSeed(env.ATTEMPT_SECRET,retry.row.instance_id))}
   } else if(!correct){
     const p=rules.prerequisite
     next=p.lessonId?{kind:'prerequisite',lessonId:p.lessonId,version:p.version}:{kind:'foundation',text:p.foundationCard}

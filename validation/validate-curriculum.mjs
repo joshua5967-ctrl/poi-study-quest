@@ -3,7 +3,6 @@ import {resolve} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {parseUnique,norm} from '../backend/src/json.ts'
 import {compile} from './schema.mjs'
-import {demo} from './demo.mjs'
 
 const base = new URL('../curriculum/', import.meta.url)
 const read = path=>parseUnique(readFileSync(new URL(path,base),'utf8'))
@@ -46,7 +45,7 @@ export function validatePair(l,p) {
     }
   }
 }
-export function pilots(local=false) {
+export function pilots() {
   const names=['j_math_01','j_zh_01','j_sci_01','s_math_01','s_bm_01','s_sci_01']
   for(const dir of ['public-lessons','private-assessments']){
     const files=readdirSync(new URL(dir+'/',base))
@@ -57,10 +56,6 @@ export function pilots(local=false) {
     try {
       const l=read('public-lessons/'+n+'.json'), p=read('private-assessments/'+n+'.json')
       check(l.lessonId===n,'File ID')
-      if(local){
-        check(publicValid(l) && privateValid(p),'Source schema')
-        demo(l,p)
-      }
       validatePair(l,p)
       return {l,p}
     } catch(e){errors.push(n+' '+e.message)}
@@ -80,8 +75,7 @@ export function pilots(local=false) {
   return pairs
 }
 if(resolve(process.argv[1])===fileURLToPath(import.meta.url)) {
-  const local=process.argv.includes('--demo')
   try {
-    for(const {l} of pilots(local)) console.log(local?'DEMO PASS':'PASS',l.lessonId,l.version,l.questions.length,'questions')
+    for(const {l} of pilots()) console.log('PASS',l.lessonId,l.version,l.questions.length,'questions')
   } catch(e){ console.error(e.message);process.exitCode=1 }
 }

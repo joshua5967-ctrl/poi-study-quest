@@ -1,13 +1,13 @@
 import {randomUUID} from 'node:crypto'
-import {mkdirSync,readFileSync,writeFileSync} from 'node:fs'
+import {mkdirSync,writeFileSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
 import {resolve} from 'node:path'
 import {passwordHash,random} from '../src/core.ts'
 import {pilots} from '../../validation/validate-curriculum.mjs'
 const quote=x=>"'"+String(x).replaceAll("'","''")+"'"
 export async function seed(passwords) {
-  const sql=[readFileSync(new URL('auth.sql',import.meta.url),'utf8')]
-  for(const {l,p} of pilots(true)){
+  const sql=[]
+  for(const {l,p} of pilots(false)){
     sql.push('INSERT INTO lesson_versions VALUES ('+[l.lessonId,l.version,p.skillId,JSON.stringify(l),JSON.stringify(p)].map(quote).join(',')+',unixepoch(),NULL);')
   }
   for(const [name,level] of [['john','Standard 4'],['joseph','Tingkatan 1']]){
