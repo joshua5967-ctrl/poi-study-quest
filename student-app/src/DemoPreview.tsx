@@ -1,0 +1,168 @@
+import {useEffect,useState} from 'react'
+import {useReducedMotion} from 'motion/react'
+import {api} from './data'
+import type {PromptSupport,QuestionVisual as QVis} from './data'
+import type {LessonUI,WidgetReference} from '../animation-widgets/widget-interfaces'
+import {Widget} from './Widgets'
+import {QuestionVisual} from './QuestionVisual'
+import {LanguageSupport} from './LanguageSupport'
+
+type DemoQuestion={
+  questionId:string,role:string,preStep:string,
+  prompt:{kind:'choice'|'text',text:string,options?:string[],support?:PromptSupport,visual?:QVis}
+}
+type DemoLesson={
+  lessonId:string,version:number,curriculum:string,edition:string,yearLevel:string,subject:string,
+  language:string,spCode:string,textbookRef:string,title:string,ui:LessonUI,widgets:WidgetReference[],
+  questions:DemoQuestion[]
+}
+
+const LEVELS=[
+  {yearLevel:'Standard 4',label:'John · Standard 4 (KSSR)'},
+  {yearLevel:'Tingkatan 1',label:'Joseph · Tingkatan 1 (KP2027)'}
+]
+
+export function DemoPreview(){
+  const [lessons,setLessons]=useState<DemoLesson[]>([])
+  const [error,setError]=useState('')
+  const [level,setLevel]=useState('Standard 4')
+  const [lessonId,setLessonId]=useState('')
+  const [qIdx,setQIdx]=useState(0)
+  const [showIntro,setShowIntro]=useState(false)
+  const [showBreak,setShowBreak]=useState(false)
+  const [picked,setPicked]=useState('')
+  const reducedMotion=useReducedMotion()
+
+  useEffect(()=>{
+    const c=new AbortController()
+    api<{lessons:DemoLesson[]}>('demo/lessons',undefined,undefined,c.signal)
+      .then(d=>{
+        setLessons(d.lessons)
+        const first=d.lessons.find(l=>l.yearLevel==='Standard 4')??d.lessons[0]
+        if(first) setLessonId(first.lessonId)
+      })
+      .catch(()=>setError('Demo preview is unavailable on this environment.'))
+    return ()=>c.abort()
+  },[])
+
+  const levelLessons=lessons.filter(l=>l.yearLevel===level)
+  const current=levelLessons.find(l=>l.lessonId===lessonId)??levelLessons[0]
+  const q=current?.questions[qIdx]
+  const reduced=!!(reducedMotion || current?.ui.motion==='reduced')
+
+  function selectLevel(nextLevel:string){
+    setLevel(nextLevel)
+    setShowBreak(false)
+    setShowIntro(false)
+    setPicked('')
+    setQIdx(0)
+    const first=lessons.find(l=>l.yearLevel===nextLevel)
+    if(first) setLessonId(first.lessonId)
+  }
+  function selectLesson(id:string){
+    setLessonId(id)
+    setShowBreak(false)
+    setShowIntro(false)
+    setPicked('')
+    setQIdx(0)
+  }
+  function selectQ(idx:number){
+    setShowBreak(false)
+    setQIdx(idx)
+    setPicked('')
+  }
+
+  return <main className="space-y-5">
+    <header>
+      <div className="brand">
+        <svg width="42" height="42" viewBox="0 0 44 44" aria-hidden="true">
+          <rect width="44" height="44" fill="#165747" rx="14"/>
+          <path d="M8 15Q15 13 21 19V34Q14 28 8 30M36 15Q29 13 23 19V34Q30 28 36 30" fill="#f8f6e9"/>
+          <circle cx="22" cy="11" r="5" fill="#f4bb4d"/>
+        </svg>
+        Poi <span>Parent Demo Preview</span>
+      </div>
+      <a className="demo-link" href="/">Open student login →</a>
+    </header>
+
+    <div className="notice demo-banner">
+      <strong>Read-only Parent Demo Mode:</strong> Browse every student, subject, animation, language helper, and question freely without answering or changing real student progress.
+    </div>
+
+    {error && <section className="paper"><p role="status">{error}</p></section>}
+
+    {!error && current && <>
+      <section className="paper demo-controls space-y-4">
+        <div className="demo-row" role="group" aria-label="Select student level">
+          {LEVELS.map(lv=><button key={lv.yearLevel} type="button"
+            className={level===lv.yearLevel?'primary':''}
+            aria-pressed={level===lv.yearLevel}
+            onClick={()=>selectLevel(lv.yearLevel)}>{lv.label}</button>)}
+        </div>
+
+        <div className="demo-row" role="group" aria-label="Select subject">
+          {levelLessons.map(l=><button key={l.lessonId} type="button"
+            className={!showBreak && current.lessonId===l.lessonId?'primary':''}
+            aria-pressed={!showBreak && current.lessonId===l.lessonId}
+            onClick={()=>selectLesson(l.lessonId)}>{l.subject} ({l.questions.length} Qs)</button>)}
+          <button type="button" className={showBreak?'primary':''} aria-pressed={showBreak}
+            onClick={()=>setShowBreak(b=>!b)}>☕ Preview 5-Min Brain Break</button>
+        </div>
+
+        {!showBreak && <div className="demo-qnav" role="group" aria-label="Jump to question">
+          {current.questions.map((item,idx)=><button key={item.questionId} type="button"
+            className={'pill'+(qIdx===idx?' active':'')}
+            aria-pressed={qIdx===idx}
+            onClick={()=>selectQ(idx)}>Q{idx+1} · {item.role==='stretch'?'⭐ stretch':item.role}</button>)}
+        </div>}
+      </section>
+
+      {showBreak?<section className="paper brain-break">
+        <span className="tag" role="status">5-Minute Brain Break (Preview)</span>
+        <h2 className="my-3">Great job finishing {current.subject}!</h2>
+        <p>Stand up, stretch your shoulders, drink some water, and rest your eyes before starting your next subject block.</p>
+        <div className="break-clock" aria-live="off">05:00</div>
+        <div className="controls">
+          <button type="button" className="primary" onClick={()=>setShowBreak(false)}>Back to questions →</button>
+        </div>
+      </section>:q && <section className={'paper lesson '+current.ui.textSize}>
+        <div className="flex flex-wrap justify-between gap-3">
+          <span className="tag">{current.subject} · {q.role==='stretch'?'level-up challenge':q.role}</span>
+          <b>Question {qIdx+1} of {current.questions.length}</b>
+        </div>
+        {q.role==='stretch' && <div className="stretch-banner" role="note">⭐ LEVEL-UP CHALLENGE — Unlocked automatically for ≥75% first-try accuracy</div>}
+        <h2 className="my-4" lang={current.language}>{current.title}</h2>
+        <p className="demo-meta">{current.curriculum} · {current.spCode} · {current.textbookRef}</p>
+
+        <div className="my-4">
+          <button type="button" aria-expanded={showIntro} onClick={()=>setShowIntro(v=>!v)}>
+            {showIntro?'Hide unit teaching animation':'Show unit teaching animation'}
+          </button>
+          {showIntro && <div className="mt-3 space-y-3">
+            {current.widgets.map((w,i)=><Widget key={current.lessonId+'-'+i} reduced={reduced} w={w}/>)}
+          </div>}
+        </div>
+
+        <article className="mb-4">
+          <span className="tag">Think first (pre-step)</span>
+          <p lang={current.language}>{q.preStep}</p>
+        </article>
+
+        <div lang={current.language}>
+          <QuestionVisual key={current.lessonId+'-'+q.questionId} visual={q.prompt.visual} reduced={reduced}/>
+          <p className="question">{q.prompt.text}</p>
+          <LanguageSupport key={'lang-'+current.lessonId+'-'+q.questionId} language={current.language} text={q.prompt.text} support={q.prompt.support}/>
+          {q.prompt.kind==='choice'?q.prompt.options!.map((o,i)=><button type="button" className="choice" key={o}
+            aria-pressed={picked===o} onClick={()=>setPicked(o)}>
+            <b>{'ABCDEF'[i]}</b>{o}</button>):
+            <label>Student text input preview<input autoComplete="off" value={picked} placeholder="Demo preview — typing here is not graded or saved" onChange={e=>setPicked(e.target.value)}/></label>}
+        </div>
+
+        <div className="flex flex-wrap gap-3 justify-between mt-6">
+          <button type="button" disabled={qIdx===0} onClick={()=>selectQ(qIdx-1)}>← Previous question</button>
+          <button type="button" className="primary" disabled={qIdx>=current.questions.length-1} onClick={()=>selectQ(qIdx+1)}>Next question →</button>
+        </div>
+      </section>}
+    </>}
+  </main>
+}

@@ -70,6 +70,11 @@ article p,.question,.widget strong{font-size:1.35rem;line-height:1.6;font-weight
 .stretch-banner{margin-top:14px;padding:10px 16px;border-radius:14px;background:linear-gradient(90deg,#fff2cc,#fde6a8);border:2px solid #d98a2b;color:#5a370a;font-weight:800;font-size:1rem}
 .brain-break{text-align:center;background:linear-gradient(180deg,#fffefa,#eef7f1)}
 .break-clock{font-size:clamp(2.4rem,6vw,3.4rem);font-weight:900;color:#165747;font-variant-numeric:tabular-nums;margin:16px 0}
+.demo-link{display:inline-flex;align-items:center;min-height:48px;padding:10px 18px;border:1px solid #aac0b7;background:#fffefa;border-radius:15px;font-weight:700;color:#165747;text-decoration:none}
+.demo-link:hover{border-color:#165747;background:#edf7f1}
+.demo-banner{background:#fff2cc;border:1.5px solid #d98a2b;color:#5a370a;font-size:1rem}
+.demo-row,.demo-qnav{display:flex;flex-wrap:wrap;gap:8px}
+.demo-meta{font-size:.9rem;color:#4f6f62;margin:0 0 8px}
 .timer{font-weight:700;font-variant-numeric:tabular-nums}
 .overlay{position:fixed;inset:0;background:#153b3080;display:grid;place-items:center;z-index:3}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

@@ -2,7 +2,7 @@ import {authenticate,login,logout} from './auth.ts'
 import {digest,equal,fail,json,shape} from './core.ts'
 import type {Env,Row} from './core.ts'
 import {parseUnique} from './json.ts'
-import {daily,summary} from './lessons.ts'
+import {daily,demoLessons,summary} from './lessons.ts'
 import {submit} from './grading.ts'
 import {sync} from './sync.ts'
 
@@ -25,16 +25,21 @@ async function read(r:Request):Promise<Row>{
   }catch {}
   fail(400,'INVALID_REQUEST')
 }
-const routes=['/api/auth/login','/api/session/daily','/api/attempt/submit','/api/dashboard/summary','/api/sync/sheets','/api/auth/logout']
+const routes=['/api/auth/login','/api/session/daily','/api/attempt/submit','/api/dashboard/summary','/api/sync/sheets','/api/auth/logout','/api/demo/lessons']
 async function handle(r:Request,env:Env){
   const url=new URL(r.url), route=routes.indexOf(url.pathname)
   const local=env.LOCAL_DEMO==='true' && ['localhost','127.0.0.1'].includes(url.hostname)
   if(!local && (url.protocol!=='https:' || url.origin!==env.APP_ORIGIN)) fail(403,'FORBIDDEN')
   if(r.url.includes('?')) fail(400,'INVALID_REQUEST')
   if(route<0) fail(404,'NOT_FOUND')
-  const Allow=route===3?'GET':'POST'
+  const Allow=(route===3 || route===6)?'GET':'POST'
   if(r.method!==Allow) fail(405,'METHOD_NOT_ALLOWED',{Allow})
   const origin=r.headers.get('Origin')
+  if(route===6){
+    if(env.ALLOW_DEMO_PREVIEW!=='true') fail(404,'NOT_FOUND')
+    if(origin!==null && origin!==env.APP_ORIGIN) fail(403,'FORBIDDEN')
+    return json(await demoLessons(env.DB))
+  }
   if(route===4){
     if(origin!==null || r.headers.has('Cookie')) fail(403,'FORBIDDEN')
     if(!env.SYNC_TOKEN || env.SYNC_TOKEN.length<32 || !equal(await digest(r.headers.get('Authorization')??''),await digest('Bearer '+env.SYNC_TOKEN))) fail(401,'UNAUTHENTICATED')

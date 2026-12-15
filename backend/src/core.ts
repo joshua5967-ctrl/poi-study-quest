@@ -2,6 +2,7 @@ export interface Env {
   DB:D1Database
   APP_ORIGIN:string
   LOCAL_DEMO?:string
+  ALLOW_DEMO_PREVIEW?:string
   ATTEMPT_SECRET:string
   SYNC_TOKEN?:string
   SYNC_SCOPE?:string

@@ -7,6 +7,7 @@ import {Clock,Progress} from './Progress'
 import {Widget} from './Widgets'
 import {QuestionVisual} from './QuestionVisual'
 import {LanguageSupport} from './LanguageSupport'
+import {DemoPreview} from './DemoPreview'
 import './style.css'
 
 const demo=import.meta.env.DEV && import.meta.env.VITE_DEMO==='true'
@@ -18,6 +19,7 @@ function Brand(){
     <circle cx="22" cy="11" r="5" fill="#f4bb4d"/></svg>Poi <span>Study club</span></div>
 }
 function App(){
+  if(window.location.pathname==='/demo' || window.location.pathname==='/demo/') return <DemoPreview/>
   const [user,setUser]=useState<Profile|null>(null)
   const [message,setMessage]=useState(''),[busy,setBusy]=useState(false)
   if(user) return <Study key={user.id} user={user} leave={msg=>{setUser(null);setMessage(msg)}}/>

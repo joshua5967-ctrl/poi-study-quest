@@ -145,3 +145,25 @@ export async function summary(db:D1Database,s:Student,t=now()){
   ])
   return {day:day(t),...(counts.results[0] as Record<string,unknown>),skills:skills.results}
 }
+const roleOrder=['diagnostic','practice','stretch','transfer','retention']
+export async function demoLessons(db:D1Database,t=now()){
+  const rows=(await stmt(db,`SELECT lesson_id,version,public_json FROM lesson_versions
+    WHERE published_at<=? AND retired_at IS NULL ORDER BY lesson_id,version DESC`,t).all<Row>()).results
+  const seen=new Set<string>()
+  const lessons=[]
+  for(const r of rows){
+    if(seen.has(r.lesson_id)) continue
+    seen.add(r.lesson_id)
+    const l=JSON.parse(r.public_json)
+    const {lessonId,version,curriculum,edition,yearLevel,subject,language,spCode,textbookRef,title,ui,widgets}=l
+    const questions=roleOrder.flatMap(role=>(l.questions as Row[]).filter(q=>q.role===role)).map(q=>{
+      const {kind,text,options,support,visual}=q.prompt
+      const prompt:Record<string,unknown>=kind==='choice'?{kind,text,options:options.slice()}:{kind,text}
+      if(support) prompt.support=support
+      if(visual) prompt.visual=visual
+      return {questionId:q.questionId,role:q.role,preStep:q.preStep,prompt}
+    })
+    lessons.push({lessonId,version,curriculum,edition,yearLevel,subject,language,spCode,textbookRef,title,ui,widgets,questions})
+  }
+  return {lessons}
+}
