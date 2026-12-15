@@ -39,7 +39,14 @@
           "The plant was not watered for five days.",
           "The plant will die tomorrow morning.",
           "The plant needs more fertilizer next week."
-        ]
+        ],
+        "visual": {
+          "kind": "science-scene",
+          "caption": "Look closely with your eyes — what can you directly see right now?",
+          "params": {
+            "scene": "droopy-plant"
+          }
+        }
       }
     },
     {
@@ -54,7 +61,14 @@
           "There are tiny clear drops on the glass surface.",
           "The glass feels cold when I touch it.",
           "The ice inside will melt completely in ten minutes."
-        ]
+        ],
+        "visual": {
+          "kind": "science-scene",
+          "caption": "Tiny drops appear on the cold glass — which statement explains WHY?",
+          "params": {
+            "scene": "cold-glass"
+          }
+        }
       }
     },
     {
@@ -69,7 +83,14 @@
           "Classifying",
           "Observing",
           "Measuring"
-        ]
+        ],
+        "visual": {
+          "kind": "science-scene",
+          "caption": "Week 1: 2 cm → Week 2: 4 cm → Week 3: ?",
+          "params": {
+            "scene": "growth-chart"
+          }
+        }
       }
     },
     {
@@ -78,7 +99,14 @@
       "preStep": "Grouping objects based on similarities and differences is a key scientific process skill.",
       "prompt": {
         "kind": "text",
-        "text": "Sorting animals into 'lays eggs' and 'gives birth' uses which one-word scientific skill?"
+        "text": "Sorting animals into 'lays eggs' and 'gives birth' uses which one-word scientific skill?",
+        "visual": {
+          "kind": "science-scene",
+          "caption": "Grouping animals into two matching baskets by a shared trait.",
+          "params": {
+            "scene": "sort-baskets"
+          }
+        }
       }
     }
   ]

@@ -43,6 +43,22 @@ article p,.question,.widget strong{font-size:1.35rem;line-height:1.6;font-weight
 .viz-icon{width:62px!important;height:62px;flex:0 0 62px;margin:0!important}
 .controls{justify-content:center;margin-top:16px}
 .trace{width:180px;height:180px;margin:12px auto;background:white;touch-action:none;border:1px dashed #537769}
+.q-visual{background:#e8f3e9;border-radius:18px;padding:14px 16px;margin-bottom:16px;text-align:center}
+.q-visual svg{max-width:420px;width:100%;margin:auto}
+.q-visual-cap{font-size:1rem;font-weight:650;color:#173f36;margin:8px auto 0;max-width:34rem}
+.lang-support{margin:10px 0 16px;display:grid;gap:10px}
+.pinyin-line{font-size:1.1rem;font-weight:650;color:#28654d;margin:0;letter-spacing:0.01em}
+.lang-bar{display:flex;flex-wrap:wrap;gap:8px}
+.lang-btn{min-height:48px;padding:8px 14px;border-radius:999px;font-size:0.98rem;background:#fffdf5;border:1.5px solid #96b9a8}
+.en-guide{margin:0;padding:12px 16px;border-radius:14px;background:#fff2cc;border:1px solid #e6c97a;font-size:1.05rem;line-height:1.5}
+.glossary-wrap{display:grid;gap:6px}
+.glossary-label{font-size:0.9rem;font-weight:700;color:#4f6f62}
+.glossary-row{display:flex;flex-wrap:wrap;gap:8px}
+.glossary-pill{min-width:48px;min-height:48px;padding:6px 14px;border-radius:999px;font-size:1rem;background:#f2f8f4;border:1.5px solid #8eb5a2}
+.glossary-pill.active{background:#165747;color:#fffefa;border-color:#165747}
+.glossary-card{padding:10px 14px;border-radius:12px;background:#fffefa;border:1.5px solid #165747;font-size:1.05rem}
+.feedback-ok{background:#d7f2e3;border:2px solid #288264;color:#124535;font-weight:750;font-size:1.1rem}
+.feedback-try{background:#fff2cc;border:2px solid #d98a2b;color:#5a370a;font-weight:700;font-size:1.05rem}
 .timer{font-weight:700;font-variant-numeric:tabular-nums}
 .overlay{position:fixed;inset:0;background:#153b3080;display:grid;place-items:center;z-index:3}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

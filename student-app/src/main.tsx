@@ -5,6 +5,8 @@ import {api,ApiError,list,load,matches,save,settle} from './data'
 import type {Attempt,Item,Receipt,Summary} from './data'
 import {Clock,Progress} from './Progress'
 import {Widget} from './Widgets'
+import {QuestionVisual} from './QuestionVisual'
+import {LanguageSupport} from './LanguageSupport'
 import './style.css'
 
 const demo=import.meta.env.DEV && import.meta.env.VITE_DEMO==='true'
@@ -61,9 +63,11 @@ function App(){
 function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
   const [summary,setSummary]=useState<Summary>(),[history,setHistory]=useState<Summary[]>([])
   const [item,setItem]=useState<Item|null>(),[answer,setAnswer]=useState('')
-  const [feedback,setFeedback]=useState(''),[status,setStatus]=useState('Loading your lesson…')
+  const [feedback,setFeedback]=useState<{text:string,ok:boolean,id:number,reduced:boolean}|null>(null),[status,setStatus]=useState('Loading your lesson…')
   const [busy,setBusy]=useState(true),[blocked,setBlocked]=useState<(Attempt & {reason:string})[]>([])
   const [minutes,setMinutes]=useState(0)
+  const reducedMotion=useReducedMotion()
+  const lessonReduced=useRef(false)
   const controller=useRef(new AbortController()),running=useRef(false),retry=useRef(0),timer=useRef(0)
   const draftSeq=useRef(0),retryAfter=useRef(0)
   async function refresh(){
@@ -94,8 +98,13 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
         await settle(id,a)
         setItem(undefined)
         setAnswer('')
-        setFeedback(receipt.correct?(receipt.xpDelta?'Correct! +'+receipt.xpDelta+' XP':'Good work on the retry.'):
-          receipt.next.text??(receipt.next.kind==='retry'?'Let’s try another example.':'Let’s revisit an earlier skill.'))
+        setFeedback({
+          ok:receipt.correct,
+          id:Date.now(),
+          reduced:lessonReduced.current,
+          text:receipt.correct?(receipt.xpDelta?'✨ Correct! +'+receipt.xpDelta+' XP':'✨ Good work on the retry.'):
+            '💡 '+(receipt.next.text??(receipt.next.kind==='retry'?'Let’s try another example.':'Let’s revisit an earlier skill.'))
+        })
       }
       if(pending.length) current=await progress()
       setSummary(current)
@@ -104,6 +113,7 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
       setBlocked(await list<Attempt & {reason:string}>(id,'blocked'))
       const data=await api<{item:Item|null}>('session/daily',{},id,signal)
       if(data.item){
+        lessonReduced.current=data.item.lesson.ui.motion==='reduced'
         setMinutes(data.item.lesson.yearLevel==='Standard 4'?72:85)
         setAnswer(await load<string>([id,'draft',data.item.instanceId])??'')
       }
@@ -151,7 +161,11 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
       <button onClick={async()=>{try{await api('auth/logout',{},id)}catch{}finally{leave('Sign in to continue.')}}}>Switch student</button></header>
     <div className="grid lg:grid-cols-[minmax(0,1fr)_340px] gap-6 items-start">
       <div className="space-y-4">
-        {feedback && <p role="status" className="notice">{feedback}</p>}
+        {feedback && <motion.p key={feedback.id} role="status"
+          className={'notice '+(feedback.ok?'feedback-ok':'feedback-try')}
+          initial={(reducedMotion || feedback.reduced || item?.lesson.ui.motion==='reduced')?false:(feedback.ok?{scale:0.9,opacity:0}:{x:-6,opacity:0})}
+          animate={(reducedMotion || feedback.reduced || item?.lesson.ui.motion==='reduced')?{opacity:1}:{scale:1,x:0,opacity:1}}
+          transition={(reducedMotion || feedback.reduced || item?.lesson.ui.motion==='reduced')?{duration:0}:{type:'spring',stiffness:280,damping:18}}>{feedback.text}</motion.p>}
         {blocked.map(a=><details key={a.attemptId}><summary>Answer needs review · {a.reason}</summary>
           <p>{a.answer}</p><small>Keep for your parent · {a.attemptId}</small></details>)}
         {item?<Lesson key={item.instanceId} item={item} answer={answer} change={change} send={send} busy={busy}/>:
@@ -190,7 +204,9 @@ function Lesson({item,answer,change,send,busy}:{item:Item,answer:string,change:(
           <button type="button" aria-expanded={showVisual} onClick={()=>setShowVisual(v=>!v)}>{showVisual?'Hide visual guide':'Show visual guide'}</button>
           {showVisual && <div className="mt-3 space-y-3">{l.widgets.map((w,idx)=><Widget key={idx} reduced={!!reduced} w={w}/>)}</div>}
         </div>}
+        <QuestionVisual visual={p.visual} reduced={!!reduced}/>
         <p className="question">{p.text}</p>
+        <LanguageSupport language={l.language} text={p.text} support={p.support}/>
         {p.kind==='choice'?p.options!.map((o,i)=><button className="choice" key={o} aria-pressed={answer===o} disabled={busy} onClick={()=>change(o)}>
           <b>{'ABCDEF'[i]}</b>{o}</button>):
           <label>Your answer<input autoComplete="off" value={answer} disabled={busy} onChange={e=>change(e.target.value)}/></label>}

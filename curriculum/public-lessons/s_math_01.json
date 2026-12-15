@@ -36,7 +36,16 @@
       "preStep": "Think of a thermometer or lift: starting at -4 and moving up by 9 steps crosses 0 and lands on a positive number.",
       "prompt": {
         "kind": "text",
-        "text": "Evaluate: -4 + 9. Type only the final integer."
+        "text": "Evaluate: -4 + 9. Type only the final integer.",
+        "visual": {
+          "kind": "number-line",
+          "caption": "Start at -4 and climb +9 steps past 0 — where do you land?",
+          "params": {
+            "start": -4,
+            "delta": 9,
+            "mode": "vertical"
+          }
+        }
       }
     },
     {
@@ -45,7 +54,15 @@
       "preStep": "A balance scale stays level when you perform the exact same inverse operation on both sides of the equation.",
       "prompt": {
         "kind": "text",
-        "text": "Solve for x: 2x + 5 = 17. Type only the value of x."
+        "text": "Solve for x: 2x + 5 = 17. Type only the value of x.",
+        "visual": {
+          "kind": "equation-balance",
+          "caption": "Keep both sides level: remove +5 first, then split into 2 equal groups.",
+          "params": {
+            "leftExpr": "2x + 5",
+            "rightExpr": "17"
+          }
+        }
       }
     },
     {
@@ -60,7 +77,18 @@
           "-1 m",
           "-15 m",
           "-23 m"
-        ]
+        ],
+        "visual": {
+          "kind": "number-line",
+          "caption": "Follow the diver: start at -12 m, swim up +7 m, then dive down -4 m.",
+          "params": {
+            "start": -12,
+            "delta": 7,
+            "delta2": -4,
+            "unit": "m",
+            "mode": "diver"
+          }
+        }
       }
     },
     {
@@ -69,7 +97,16 @@
       "preStep": "Remember the sign rule for subtracting a negative number: subtracting -b is the same as adding +b.",
       "prompt": {
         "kind": "text",
-        "text": "Evaluate: 6 - (-4). Type only the final integer."
+        "text": "Evaluate: 6 - (-4). Type only the final integer.",
+        "visual": {
+          "kind": "number-line",
+          "caption": "Start at 6: subtracting a negative (-4) flips direction and moves +4 right.",
+          "params": {
+            "start": 6,
+            "delta": 4,
+            "mode": "horizontal"
+          }
+        }
       }
     }
   ]

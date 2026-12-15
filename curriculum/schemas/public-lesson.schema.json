@@ -100,7 +100,12 @@
           "type": "object",
           "additionalProperties": false,
           "required": ["kind", "text"],
-          "properties": {"kind": {"const": "text"}, "text": {"$ref": "#/definitions/text"}}
+          "properties": {
+            "kind": {"const": "text"},
+            "text": {"$ref": "#/definitions/text"},
+            "support": {"$ref": "#/definitions/promptSupport"},
+            "visual": {"$ref": "#/definitions/questionVisual"}
+          }
         },
         {
           "type": "object",
@@ -115,6 +120,151 @@
               "maxItems": 6,
               "items": {"$ref": "#/definitions/text"},
               "uniqueItems": true
+            },
+            "support": {"$ref": "#/definitions/promptSupport"},
+            "visual": {"$ref": "#/definitions/questionVisual"}
+          }
+        }
+      ]
+    },
+    "promptSupport": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "pinyin": {"$ref": "#/definitions/text"},
+        "audioText": {"$ref": "#/definitions/text"},
+        "englishGuide": {"$ref": "#/definitions/text"},
+        "glossary": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 12,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["term", "en"],
+            "properties": {
+              "term": {"$ref": "#/definitions/text"},
+              "pinyin": {"$ref": "#/definitions/text"},
+              "en": {"$ref": "#/definitions/text"}
+            }
+          }
+        }
+      }
+    },
+    "questionVisual": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "params"],
+          "properties": {
+            "kind": {"const": "fraction-bar"},
+            "caption": {"$ref": "#/definitions/text"},
+            "params": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["parts", "shaded"],
+              "properties": {
+                "parts": {"type": "integer", "minimum": 1, "maximum": 24},
+                "shaded": {"type": "integer", "minimum": 0, "maximum": 24},
+                "targetParts": {"type": "integer", "minimum": 1, "maximum": 24},
+                "groupSize": {"type": "integer", "minimum": 2, "maximum": 12}
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "params"],
+          "properties": {
+            "kind": {"const": "fraction-compare"},
+            "caption": {"$ref": "#/definitions/text"},
+            "params": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["aLabel", "aParts", "aShaded", "bLabel", "bParts", "bShaded"],
+              "properties": {
+                "aLabel": {"$ref": "#/definitions/text"},
+                "aParts": {"type": "integer", "minimum": 1, "maximum": 24},
+                "aShaded": {"type": "integer", "minimum": 0, "maximum": 24},
+                "bLabel": {"$ref": "#/definitions/text"},
+                "bParts": {"type": "integer", "minimum": 1, "maximum": 24},
+                "bShaded": {"type": "integer", "minimum": 0, "maximum": 24}
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "params"],
+          "properties": {
+            "kind": {"const": "number-line"},
+            "caption": {"$ref": "#/definitions/text"},
+            "params": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["start", "delta", "mode"],
+              "properties": {
+                "start": {"type": "integer", "minimum": -100, "maximum": 100},
+                "delta": {"type": "integer", "minimum": -100, "maximum": 100},
+                "delta2": {"type": "integer", "minimum": -100, "maximum": 100},
+                "unit": {"$ref": "#/definitions/text"},
+                "mode": {"enum": ["vertical", "horizontal", "diver"]}
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "params"],
+          "properties": {
+            "kind": {"const": "equation-balance"},
+            "caption": {"$ref": "#/definitions/text"},
+            "params": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["leftExpr", "rightExpr"],
+              "properties": {
+                "leftExpr": {"$ref": "#/definitions/text"},
+                "rightExpr": {"$ref": "#/definitions/text"}
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "params"],
+          "properties": {
+            "kind": {"const": "science-scene"},
+            "caption": {"$ref": "#/definitions/text"},
+            "params": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["scene"],
+              "properties": {
+                "scene": {"enum": ["droopy-plant", "cold-glass", "growth-chart", "sort-baskets", "temp-beakers", "stopwatch-beaker", "unfair-plants", "mass-balance"]}
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "params"],
+          "properties": {
+            "kind": {"const": "context-scene"},
+            "caption": {"$ref": "#/definitions/text"},
+            "params": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["scene"],
+              "properties": {
+                "scene": {"enum": ["school", "library", "canteen", "classroom", "clock-club", "preposition-strip", "komsas-poem", "teak-desk"]}
+              }
             }
           }
         }

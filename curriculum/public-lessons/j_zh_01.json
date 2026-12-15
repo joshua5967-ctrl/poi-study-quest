@@ -45,7 +45,24 @@
           "老师",
           "朋友",
           "书包"
-        ]
+        ],
+        "support": {
+          "pinyin": "Nǎ yī gè cí yǔ de yì si shì school?",
+          "audioText": "哪一个词语的意思是 school？",
+          "englishGuide": "Which Chinese word means \"school\"?",
+          "glossary": [
+            { "term": "哪一个", "pinyin": "nǎ yī gè", "en": "which one" },
+            { "term": "词语", "pinyin": "cí yǔ", "en": "word / phrase" },
+            { "term": "的意思是", "pinyin": "de yì si shì", "en": "means" }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Look at the picture clue — which word names this place?",
+          "params": {
+            "scene": "school"
+          }
+        }
       }
     },
     {
@@ -54,7 +71,25 @@
       "preStep": "先想一想借书和看书的地方，再回忆每个字的写法。",
       "prompt": {
         "kind": "text",
-        "text": "请写出“library”的中文词语（简体或繁体都可以）："
+        "text": "请写出“library”的中文词语（简体或繁体都可以）：",
+        "support": {
+          "pinyin": "Qǐng xiě chū \"library\" de Zhōng wén cí yǔ (jiǎn tǐ huò fán tǐ dōu kě yǐ):",
+          "audioText": "请写出 library 的中文词语，简体或繁体都可以。",
+          "englishGuide": "Please write the Chinese word for \"library\" (Simplified or Traditional Chinese are both accepted).",
+          "glossary": [
+            { "term": "请写出", "pinyin": "qǐng xiě chū", "en": "please write" },
+            { "term": "中文词语", "pinyin": "Zhōng wén cí yǔ", "en": "Chinese word" },
+            { "term": "简体或繁体", "pinyin": "jiǎn tǐ huò fán tǐ", "en": "Simplified or Traditional" },
+            { "term": "都可以", "pinyin": "dōu kě yǐ", "en": "both are OK" }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "A quiet room full of bookshelves where students read and borrow books.",
+          "params": {
+            "scene": "library"
+          }
+        }
       }
     },
     {
@@ -69,7 +104,26 @@
           "图书馆",
           "课室",
           "黑板"
-        ]
+        ],
+        "support": {
+          "pinyin": "Xià kè shí, wǒ hé hǎo ____ yī qǐ qù shí táng chī dōng xi.",
+          "audioText": "下课时，我和好，空白，一起去食堂吃东西。",
+          "englishGuide": "During recess, I go together with my good ____ to the canteen to eat.",
+          "glossary": [
+            { "term": "下课时", "pinyin": "xià kè shí", "en": "during recess / after class" },
+            { "term": "我和好", "pinyin": "wǒ hé hǎo", "en": "I and my good ..." },
+            { "term": "一起", "pinyin": "yī qǐ", "en": "together" },
+            { "term": "食堂", "pinyin": "shí táng", "en": "canteen" },
+            { "term": "吃东西", "pinyin": "chī dōng xi", "en": "eat food" }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Recess time at the school canteen — who do you go eat with?",
+          "params": {
+            "scene": "canteen"
+          }
+        }
       }
     },
     {
@@ -78,7 +132,24 @@
       "preStep": "回想在课室里教我们读书写字的人叫什么。",
       "prompt": {
         "kind": "text",
-        "text": "请写出“teacher”的中文词语（简体或繁体都可以）："
+        "text": "请写出“teacher”的中文词语（简体或繁体都可以）：",
+        "support": {
+          "pinyin": "Qǐng xiě chū \"teacher\" de Zhōng wén cí yǔ (jiǎn tǐ huò fán tǐ dōu kě yǐ):",
+          "audioText": "请写出 teacher 的中文词语，简体或繁体都可以。",
+          "englishGuide": "Please write the Chinese word for \"teacher\" (Simplified or Traditional Chinese are both accepted).",
+          "glossary": [
+            { "term": "请写出", "pinyin": "qǐng xiě chū", "en": "please write" },
+            { "term": "中文词语", "pinyin": "Zhōng wén cí yǔ", "en": "Chinese word" },
+            { "term": "都可以", "pinyin": "dōu kě yǐ", "en": "both are OK" }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Who teaches us in front of the classroom board?",
+          "params": {
+            "scene": "classroom"
+          }
+        }
       }
     }
   ]

@@ -40,7 +40,14 @@
           "Time taken for the sugar to dissolve",
           "Mass of sugar added",
           "Volume of water in each beaker"
-        ]
+        ],
+        "visual": {
+          "kind": "science-scene",
+          "caption": "Three beakers set to 20°C, 40°C, and 60°C — what did the student deliberately change?",
+          "params": {
+            "scene": "temp-beakers"
+          }
+        }
       }
     },
     {
@@ -55,7 +62,14 @@
           "Temperature of the water",
           "Type of sugar used",
           "Size of the beaker"
-        ]
+        ],
+        "visual": {
+          "kind": "science-scene",
+          "caption": "Watch the result being measured with the stopwatch.",
+          "params": {
+            "scene": "stopwatch-beaker"
+          }
+        }
       }
     },
     {
@@ -70,7 +84,14 @@
           "Plants cannot grow under coloured light.",
           "The student did not measure the mass of the pot.",
           "Red light is always hotter than blue light."
-        ]
+        ],
+        "visual": {
+          "kind": "science-scene",
+          "caption": "Compare Plant A (red light + 2× water) against Plant B (blue light + 1× water).",
+          "params": {
+            "scene": "unfair-plants"
+          }
+        }
       }
     },
     {
@@ -79,7 +100,14 @@
       "preStep": "Recall the SI base unit for measuring mass in the science laboratory.",
       "prompt": {
         "kind": "text",
-        "text": "What is the SI unit for mass? Type the full name or symbol."
+        "text": "What is the SI unit for mass? Type the full name or symbol.",
+        "visual": {
+          "kind": "science-scene",
+          "caption": "Standard laboratory mass balance — what is the official SI base unit?",
+          "params": {
+            "scene": "mass-balance"
+          }
+        }
       }
     }
   ]

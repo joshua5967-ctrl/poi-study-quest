@@ -31,7 +31,8 @@ export function item(row:Row,hint:string|null,seedHex:string){
   if(!/^[0-9a-f]{16,}$/i.test(seedHex)) fail(503,'TEMPORARILY_UNAVAILABLE')
   const {lesson:l,base,variant}=material(row)
   const {lessonId,version,curriculum,edition,yearLevel,subject,language,spCode,textbookRef,title,ui,widgets}=l
-  const {kind,text,options}=variant?.prompt??base.prompt
+  const srcPrompt=variant?.prompt??base.prompt
+  const {kind,text,options,support,visual}=srcPrompt
   // Derive shuffle bytes from a server-keyed HMAC seed so reconnects keep the
   // same order while preventing client-side inversion from instanceId.
   const choices:string[]=options?.slice()??[]
@@ -39,10 +40,13 @@ export function item(row:Row,hint:string|null,seedHex:string){
     const j=parseInt(seedHex.slice(2*n,2*n+2),16)%(n+1)
     ;[choices[n],choices[j]]=[choices[j],choices[n]]
   }
+  const promptOut:Record<string,unknown>=kind==='choice'?{kind,text,options:choices}:{kind,text}
+  if(support) promptOut.support=support
+  if(visual) promptOut.visual=visual
   return {instanceId:row.instance_id,expiresAt:row.expires_at,
     lesson:{lessonId,version,curriculum,edition,yearLevel,subject,language,spCode,textbookRef,title,ui,widgets},
     questionId:base.questionId,role:base.role,preStep:base.preStep,
-    prompt:kind==='choice'?{kind,text,options:choices}:{kind,text},hint,cycle:row.cycle}
+    prompt:promptOut,hint,cycle:row.cycle}
 }
 export async function daily(env:Env,s:Student,t=now()){
   const {DB:db,ATTEMPT_SECRET:secret}=env

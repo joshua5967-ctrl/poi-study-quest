@@ -316,3 +316,23 @@ test('F-06: SYNC_TOKEN requires >= 32 chars and runtime grading enforces reviewe
   const res=await grade(q,answer(q,false),time)
   assert.equal(res.correct,false)
 })
+test('Phase 2A: all 24 pilot prompts include visuals and BM/Chinese prompts include leak-free support',async()=>{
+  const secret=crypto.randomUUID()
+  let visuals=0, langSupport=0
+  for(const {l,p} of pairs) for(const base of l.questions) {
+    const row={public_json:JSON.stringify(l),private_json:JSON.stringify(p),instance_id:crypto.randomUUID(),
+      cycle:0,question_id:base.questionId,expires_at:100}
+    const res=render(row,null,await shuffleSeed(secret,row.instance_id))
+    assert.ok(res.prompt.visual?.kind,`${l.lessonId} ${base.questionId} missing visual`)
+    visuals++
+    if(l.language==='zh' || l.language==='ms') {
+      assert.ok(res.prompt.support?.englishGuide,`${l.lessonId} ${base.questionId} missing englishGuide`)
+      assert.ok(res.prompt.support?.audioText,`${l.lessonId} ${base.questionId} missing audioText`)
+      assert.ok((res.prompt.support?.glossary?.length??0)>0,`${l.lessonId} ${base.questionId} missing glossary`)
+      if(l.language==='zh') assert.ok(res.prompt.support?.pinyin,`${l.lessonId} ${base.questionId} missing pinyin`)
+      langSupport++
+    }
+  }
+  assert.equal(visuals,24)
+  assert.equal(langSupport,8)
+})

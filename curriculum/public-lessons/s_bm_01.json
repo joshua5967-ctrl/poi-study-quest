@@ -41,7 +41,24 @@
           "di",
           "ke",
           "daripada"
-        ]
+        ],
+        "support": {
+          "audioText": "Pilih kata sendi nama yang betul: Mesyuarat kelab sains akan bermula, tempat kosong, pukul tiga petang.",
+          "englishGuide": "Choose the correct preposition: The science club meeting will start ____ 3:00 pm.",
+          "glossary": [
+            { "term": "kata sendi nama", "en": "preposition" },
+            { "term": "mesyuarat", "en": "meeting" },
+            { "term": "akan bermula", "en": "will start" },
+            { "term": "pukul 3.00 petang", "en": "3:00 in the afternoon (time)" }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Notice the clue after the blank: it is a clock time (3:00 pm).",
+          "params": {
+            "scene": "clock-club"
+          }
+        }
       }
     },
     {
@@ -56,7 +73,26 @@
           "Bas sekolah itu baru tiba daripada Johor Bahru.",
           "Kami menunggu di dewan daripada pagi tadi.",
           "Angin kencang bertiup daripada arah barat."
-        ]
+        ],
+        "support": {
+          "audioText": "Pilih ayat yang menggunakan kata sendi nama daripada dengan tepat.",
+          "englishGuide": "Choose the sentence that uses the preposition 'daripada' accurately:",
+          "glossary": [
+            { "term": "ayat", "en": "sentence" },
+            { "term": "menggunakan", "en": "uses" },
+            { "term": "dengan tepat", "en": "accurately / correctly" },
+            { "term": "hadiah", "en": "gift" },
+            { "term": "dewan", "en": "hall" },
+            { "term": "arah", "en": "direction" }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Check what kind of noun follows 'daripada' in each sentence.",
+          "params": {
+            "scene": "preposition-strip"
+          }
+        }
       }
     },
     {
@@ -71,7 +107,24 @@
           "Keberanian menentang musuh",
           "Ketegasan dalam kepimpinan",
           "Kebijaksanaan berniaga"
-        ]
+        ],
+        "support": {
+          "audioText": "Apakah nilai murni utama yang ditonjolkan melalui sajak Kuingin Berterima Kasih?",
+          "englishGuide": "What is the main moral value highlighted in the poem 'Kuingin Berterima Kasih' (I Want to Say Thank You)?",
+          "glossary": [
+            { "term": "nilai murni", "en": "moral value" },
+            { "term": "utama", "en": "main / primary" },
+            { "term": "ditonjolkan", "en": "highlighted / shown" },
+            { "term": "sajak", "en": "poem" }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Think about the poet's feelings toward nature and the nation's heroes in this KOMSAS poem.",
+          "params": {
+            "scene": "komsas-poem"
+          }
+        }
       }
     },
     {
@@ -80,7 +133,25 @@
       "preStep": "Kenal pasti bahan asal barang itu sebelum memilih kata sendi nama.",
       "prompt": {
         "kind": "text",
-        "text": "Lengkapkan ayat dengan satu perkataan yang betul: Meja belajar ini diperbuat ____ kayu jati."
+        "text": "Lengkapkan ayat dengan satu perkataan yang betul: Meja belajar ini diperbuat ____ kayu jati.",
+        "support": {
+          "audioText": "Lengkapkan ayat dengan satu perkataan yang betul: Meja belajar ini diperbuat, tempat kosong, kayu jati.",
+          "englishGuide": "Complete the sentence with one correct word: This study desk is made ____ teak wood.",
+          "glossary": [
+            { "term": "lengkapkan ayat", "en": "complete the sentence" },
+            { "term": "satu perkataan", "en": "one word" },
+            { "term": "meja belajar", "en": "study desk" },
+            { "term": "diperbuat", "en": "is made" },
+            { "term": "kayu jati", "en": "teak wood" }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "A wooden study desk crafted out of teak wood (kayu jati).",
+          "params": {
+            "scene": "teak-desk"
+          }
+        }
       }
     }
   ]

@@ -1,8 +1,17 @@
 import type {LessonUI,WidgetReference} from '../animation-widgets/widget-interfaces'
+export type GlossaryItem={term:string,pinyin?:string,en:string}
+export type PromptSupport={pinyin?:string,audioText?:string,englishGuide?:string,glossary?:GlossaryItem[]}
+export type QuestionVisual=
+  |{kind:'fraction-bar',caption?:string,params:{parts:number,shaded:number,targetParts?:number,groupSize?:number}}
+  |{kind:'fraction-compare',caption?:string,params:{aLabel:string,aParts:number,aShaded:number,bLabel:string,bParts:number,bShaded:number}}
+  |{kind:'number-line',caption?:string,params:{start:number,delta:number,delta2?:number,unit?:string,mode:'vertical'|'horizontal'|'diver'}}
+  |{kind:'equation-balance',caption?:string,params:{leftExpr:string,rightExpr:string}}
+  |{kind:'science-scene',caption?:string,params:{scene:'droopy-plant'|'cold-glass'|'growth-chart'|'sort-baskets'|'temp-beakers'|'stopwatch-beaker'|'unfair-plants'|'mass-balance'}}
+  |{kind:'context-scene',caption?:string,params:{scene:'school'|'library'|'canteen'|'classroom'|'clock-club'|'preposition-strip'|'komsas-poem'|'teak-desk'}}
 export type Item={
   instanceId:string,questionId:string,role:string,preStep:string,hint:string|null,cycle:number,
   lesson:{title:string,subject:string,yearLevel:string,language:string,widgets:WidgetReference[],ui:LessonUI},
-  prompt:{text:string,kind:'choice'|'text',options?:string[]}
+  prompt:{text:string,kind:'choice'|'text',options?:string[],support?:PromptSupport,visual?:QuestionVisual}
 }
 export type Summary={
   xpTotal:number,attemptsToday:number,correctToday:number,reviewsDue:number,day:string,
