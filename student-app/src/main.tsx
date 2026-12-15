@@ -308,7 +308,10 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
 function Lesson({item,answer,change,send,busy}:{item:Item,answer:string,change:(s:string)=>void,send:()=>void,busy:boolean}){
   const [step,setStep]=useState(0)
   const [showVisual,setShowVisual]=useState(false)
+  const [zhPractice,setZhPractice]=useState({speakDone:false,writeDone:false})
   const {lesson:l,prompt:p}=item
+  const needsZhPractice=l.language==='zh'
+  const zhReady=!needsZhPractice || (zhPractice.speakDone && zhPractice.writeDone)
   const reduced=useReducedMotion() || l.ui.motion==='reduced'
   const isRetry=!!item.hint || item.cycle>0
   const isStretch=item.role==='stretch'
@@ -335,16 +338,20 @@ function Lesson({item,answer,change,send,busy}:{item:Item,answer:string,change:(
         </div>}
         <QuestionVisual visual={p.visual} reduced={!!reduced}/>
         <p className="question">{p.text}</p>
-        <LanguageSupport language={l.language} text={p.text} support={p.support}/>
+        <LanguageSupport language={l.language} text={p.text} support={p.support} requirePractice={needsZhPractice} onPracticeStatus={setZhPractice}/>
         {p.kind==='choice'?p.options!.map((o,i)=><button className="choice" key={o} aria-pressed={answer===o} disabled={busy} onClick={()=>change(o)}>
           <b>{'ABCDEF'[i]}</b>{o}</button>):
           <label>Your answer<input autoComplete="off" value={answer} disabled={busy} onChange={e=>change(e.target.value)}/></label>}
+        {needsZhPractice && <div className={'zh-gate'+(zhReady?' ready':'')} role="status" lang="en">
+          {zhReady?'✓ Verbal & Writing practice complete — ready to check your answer!':
+            `Complete both before checking answer: ${zhPractice.speakDone?'✓':'○'} Verbal Practice · ${zhPractice.writeDone?'✓':'○'} Writing Pad (2+ strokes)`}
+        </div>}
       </div>}
     </motion.div>
     <div className="flex gap-3 justify-end">
       {step>0 && <button disabled={busy} onClick={()=>setStep(step-1)}>Back</button>}
       {step<total?<button className="primary" onClick={()=>setStep(step+1)}>{step+1===total?'Try the question':'Continue'} →</button>:
-        <button className="primary" disabled={busy || !answer.trim() || [...answer].length>500} onClick={send}>Check answer</button>}
+        <button className="primary" disabled={busy || !zhReady || !answer.trim() || [...answer].length>500} onClick={send}>Check answer</button>}
     </div>
   </section>
 }

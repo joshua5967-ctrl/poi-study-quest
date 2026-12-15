@@ -1,8 +1,12 @@
 import {useEffect,useState} from 'react'
 import type {GlossaryItem,PromptSupport} from './data'
 import {ChinesePractice} from './ChinesePractice'
+import type {ChinesePracticeStatus} from './ChinesePractice'
 
-export function LanguageSupport({language,text,support}:{language:string,text:string,support?:PromptSupport}){
+export function LanguageSupport({language,text,support,requirePractice,onPracticeStatus}:{
+  language:string,text:string,support?:PromptSupport,
+  requirePractice?:boolean,onPracticeStatus?:(status:ChinesePracticeStatus)=>void
+}){
   const isLang=language==='zh' || language==='ms'
   const [showPinyin,setShowPinyin]=useState(language==='zh')
   const [showEn,setShowEn]=useState(false)
@@ -54,6 +58,6 @@ export function LanguageSupport({language,text,support}:{language:string,text:st
         {picked && <><strong lang={language}>{picked.term}</strong>{picked.pinyin?` (${picked.pinyin})`:''} = {picked.en}</>}
       </div>
     </div>}
-    {language==='zh' && <ChinesePractice promptText={text} audioText={support?.audioText??text} onSpeak={speak}/>}
+    {language==='zh' && <ChinesePractice promptText={text} audioText={support?.audioText??text} onSpeak={speak} required={requirePractice} onReadyChange={onPracticeStatus}/>}
   </div>
 }

@@ -35,8 +35,13 @@ function scoreMandarin(target:string,heard:string){
   return Math.round((hits/tChars.length)*100)
 }
 
-export function ChinesePractice({promptText,audioText,onSpeak}:{promptText:string,audioText:string,onSpeak:(phrase:string)=>void}){
-  const [openTab,setOpenTab]=useState<'none'|'speak'|'write'>('none')
+export type ChinesePracticeStatus={speakDone:boolean,writeDone:boolean}
+
+export function ChinesePractice({promptText,audioText,onSpeak,required,onReadyChange}:{
+  promptText:string,audioText:string,onSpeak:(phrase:string)=>void,
+  required?:boolean,onReadyChange?:(status:ChinesePracticeStatus)=>void
+}){
+  const [openTab,setOpenTab]=useState<'none'|'speak'|'write'>(required?'speak':'none')
 
   // Verbal speaking state
   const [listening,setListening]=useState(false)
@@ -52,8 +57,15 @@ export function ChinesePractice({promptText,audioText,onSpeak}:{promptText:strin
   const [guideChar,setGuideChar]=useState<string>(chars[0]??'')
   const [showGuide,setShowGuide]=useState(true)
   const [strokes,setStrokes]=useState<Stroke[]>([])
+  const [writeDone,setWriteDone]=useState(false)
   const drawing=useRef(false)
   const canvasRef=useRef<HTMLCanvasElement|null>(null)
+
+  const speakDone=selfChecked || (score!==null && score>=50)
+
+  useEffect(()=>{
+    onReadyChange?.({speakDone,writeDone})
+  },[speakDone,writeDone,onReadyChange])
 
   useEffect(()=>{
     recRef.current?.stop()
@@ -64,6 +76,7 @@ export function ChinesePractice({promptText,audioText,onSpeak}:{promptText:strin
     setSpeakMsg('')
     setSelfChecked(false)
     setStrokes([])
+    setWriteDone(false)
     const nextChars=hanziList(promptText)
     setGuideChar(nextChars[0]??'')
     setShowGuide(true)
@@ -164,7 +177,11 @@ export function ChinesePractice({promptText,audioText,onSpeak}:{promptText:strin
     e.currentTarget.setPointerCapture(e.pointerId)
     drawing.current=true
     const pt=pointerPos(e)
-    setStrokes(prev=>[...prev,[pt]])
+    setStrokes(prev=>{
+      const next=[...prev,[pt]]
+      if(next.length>=2) setWriteDone(true)
+      return next
+    })
   }
   function onMove(e:React.PointerEvent<HTMLCanvasElement>){
     if(!drawing.current) return
@@ -180,10 +197,10 @@ export function ChinesePractice({promptText,audioText,onSpeak}:{promptText:strin
 
   return <div className="zh-practice" lang="en">
     <div className="lang-bar">
-      <button type="button" className={'lang-btn'+(openTab==='speak'?' active':'')} aria-expanded={openTab==='speak'}
-        onClick={()=>setOpenTab(t=>t==='speak'?'none':'speak')}><span aria-hidden="true">🎙️</span> Verbal Practice (Read Aloud)</button>
-      <button type="button" className={'lang-btn'+(openTab==='write'?' active':'')} aria-expanded={openTab==='write'}
-        onClick={()=>setOpenTab(t=>t==='write'?'none':'write')}><span aria-hidden="true">✍️</span> Writing Pad (田字格)</button>
+      <button type="button" className={'lang-btn'+(openTab==='speak'?' active':'')+(speakDone?' done':'')} aria-expanded={openTab==='speak'}
+        onClick={()=>setOpenTab(t=>t==='speak'?'none':'speak')}><span aria-hidden="true">🎙️</span> Verbal Practice {speakDone?'✓':required?'(Required)':''}</button>
+      <button type="button" className={'lang-btn'+(openTab==='write'?' active':'')+(writeDone?' done':'')} aria-expanded={openTab==='write'}
+        onClick={()=>setOpenTab(t=>t==='write'?'none':'write')}><span aria-hidden="true">✍️</span> Writing Pad (田字格) {writeDone?'✓':required?'(Required)':''}</button>
     </div>
 
     {openTab==='speak' && <div className="zh-panel" role="region" aria-label="Chinese verbal practice">

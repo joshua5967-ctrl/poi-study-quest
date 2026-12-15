@@ -191,7 +191,7 @@ export function DemoPreview(){
         <div lang={current.language}>
           <QuestionVisual key={current.lessonId+'-'+q.questionId} visual={q.prompt.visual} reduced={reduced}/>
           <p className="question">{q.prompt.text}</p>
-          <LanguageSupport key={'lang-'+current.lessonId+'-'+q.questionId} language={current.language} text={q.prompt.text} support={q.prompt.support}/>
+          <LanguageSupport key={'lang-'+current.lessonId+'-'+q.questionId} language={current.language} text={q.prompt.text} support={q.prompt.support} requirePractice={current.language==='zh'}/>
           {q.prompt.kind==='choice'?q.prompt.options!.map((o,i)=><button type="button" className="choice" key={o}
             aria-pressed={picked===o} onClick={()=>setPicked(o)}>
             <b>{'ABCDEF'[i]}</b>{o}</button>):
