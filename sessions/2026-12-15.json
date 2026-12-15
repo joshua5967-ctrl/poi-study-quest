@@ -1,0 +1,2762 @@
+{
+  "dateISO": "2026-12-15",
+  "dateCode": "1215",
+  "dateLabel": "Tuesday, 15 Dec 2026 (v3 Adaptive Tutor)",
+  "unlockAtISO": "2026-12-15T10:00:00+08:00",
+  "players": {
+    "john": {
+      "code": "JHN",
+      "playerName": "John",
+      "displayName": "John (Std 4 Adaptive v3)",
+      "levelBadge": "Std 3 to Std 4",
+      "desc": "25 Core Qs (5 subjects incl. English, Pass: 20/25) + 5 Life Quests + 12 Speaking Labs",
+      "rounds": [
+        {
+          "id": "mth",
+          "title": "1. Math (5)"
+        },
+        {
+          "id": "chn",
+          "title": "2. Chinese (5)"
+        },
+        {
+          "id": "bm",
+          "title": "3. BM (5)"
+        },
+        {
+          "id": "sci",
+          "title": "4. Science (5)"
+        },
+        {
+          "id": "eng",
+          "title": "5. English (5)"
+        }
+      ],
+      "lifeQuest": [
+        {
+          "id": "jlq1",
+          "theme": "Honesty & Integrity",
+          "title": "Daily Speaking Practice",
+          "scenario": "It is time to complete your 10 solo Speaking Lab lines for today.",
+          "options": [
+            "Stay in Messenger browser and look for a way to skip speaking.",
+            "Open the quest in Chrome, tap Listen first, and speak every line clearly into the mic myself.",
+            "Tap Speak Aloud while staying silent so it finishes faster."
+          ],
+          "bestIndex": 1,
+          "takeaway": "Speaking out loud into Chrome's mic builds real pronunciation confidence in Chinese and BM!"
+        },
+        {
+          "id": "jlq2",
+          "theme": "Money Management",
+          "title": "Tuesday Canteen Change Check",
+          "scenario": "You have RM 20. You buy a plate of chicken rice for RM 6 and a cup of Milo for RM 3. How should you check your change?",
+          "options": [
+            "Put the coins in your pocket without counting.",
+            "Subtract 6 from 20 and ignore the RM 3 drink.",
+            "Add 6 + 3 = RM 9 first, then subtract from RM 20 to check you get RM 11 back."
+          ],
+          "bestIndex": 2,
+          "takeaway": "Always add all items first, then subtract from what you paid to know the exact change!"
+        },
+        {
+          "id": "jlq3",
+          "theme": "Personal Responsibility",
+          "title": "Fixing Yesterday's Chinese Characters",
+          "scenario": "Yesterday you missed a few Chinese words. Today those tricky characters appear again.",
+          "options": [
+            "Read the radical clue and hint carefully, then type the matching character.",
+            "Skip reading the Tutor Card when I get one wrong.",
+            "Type any random Chinese character without checking the word card."
+          ],
+          "bestIndex": 0,
+          "takeaway": "Using the radical clue and hint helps you recall tricky Chinese characters!"
+        },
+        {
+          "id": "jlq4",
+          "theme": "Smart Tech & AI Habits",
+          "title": "Pop-Up Prize on a Study Site",
+          "scenario": "While looking up a Science diagram on your tablet, a bright pop-up says: You won a free phone! Tap here and type your parent email and password.",
+          "options": [
+            "Type Mum or Dad email and password to claim the prize.",
+            "Close the pop-up tab immediately and tell a parent without clicking any link.",
+            "Send the link to your classmates so they can try winning too."
+          ],
+          "bestIndex": 1,
+          "takeaway": "Fake prize pop-ups try to steal passwords; always close them right away and check with a parent."
+        },
+        {
+          "id": "jlq5",
+          "theme": "Teamwork & Leadership",
+          "title": "Practising Dialogue with Your Brother",
+          "scenario": "Tonight Mum and Dad want to hear your Chinese and BM dialogue with Joseph.",
+          "options": [
+            "Refuse to practise together before dinner.",
+            "Practise my lines clearly with Joseph first, and listen quietly when it is his turn to speak.",
+            "Rush through my line as fast as possible so nobody hears."
+          ],
+          "bestIndex": 1,
+          "takeaway": "Good teammates listen well and help each other shine!"
+        }
+      ],
+      "speakingLab": [
+        {
+          "id": "j-cn-1",
+          "group": "chinese",
+          "subject": "Chinese",
+          "phrase": "我每天早睡早起，精神很好。",
+          "guide": "wǒ měi tiān zǎo shuì zǎo qǐ, jīng shén hěn hǎo",
+          "meaning": "I go to bed early and wake up early every day, feeling energetic.",
+          "lang": "zh-CN",
+          "requireListenFirst": true,
+          "svgId": "chinese-bridge"
+        },
+        {
+          "id": "j-cn-2",
+          "group": "chinese",
+          "subject": "Chinese",
+          "phrase": "下课后，我和同学一起去图书馆。",
+          "guide": "xià kè hòu, wǒ hé tóng xué yì qǐ qù tú shū guǎn",
+          "meaning": "After class, I go to the library together with my classmates.",
+          "lang": "zh-CN",
+          "requireListenFirst": true,
+          "svgId": "chinese-bridge"
+        },
+        {
+          "id": "j-cn-3",
+          "group": "chinese",
+          "subject": "Chinese",
+          "phrase": "妈妈做的晚饭非常好吃。",
+          "guide": "mā ma zuò de wǎn fàn fēi cháng hǎo chī",
+          "meaning": "The dinner Mum cooked is very delicious.",
+          "lang": "zh-CN",
+          "requireListenFirst": true,
+          "svgId": "chinese-bridge"
+        },
+        {
+          "id": "j-cn-4",
+          "group": "chinese",
+          "subject": "Chinese",
+          "phrase": "周末我喜欢和家人一起散步。",
+          "guide": "zhōu mò wǒ xǐ huan hé jiā rén yì qǐ sàn bù",
+          "meaning": "On weekends I like taking a walk together with my family.",
+          "lang": "zh-CN",
+          "requireListenFirst": true,
+          "svgId": "chinese-bridge"
+        },
+        {
+          "id": "j-cn-5",
+          "group": "chinese",
+          "subject": "Chinese",
+          "phrase": "晚上九点半我准时睡觉。",
+          "guide": "wǎn shang jiǔ diǎn bàn wǒ zhǔn shí shuì jiào",
+          "meaning": "At 9:30 PM I go to sleep on time.",
+          "lang": "zh-CN",
+          "requireListenFirst": true,
+          "svgId": "chinese-bridge"
+        },
+        {
+          "id": "j-bm-1",
+          "group": "bahasa",
+          "subject": "Bahasa Melayu",
+          "phrase": "Saya mencuci tangan sebelum makan tengah hari.",
+          "guide": "sa-ya men-cu-ci ta-ngan se-be-lum ma-kan te-ngah ha-ri",
+          "meaning": "I wash my hands before eating lunch.",
+          "lang": "ms-MY",
+          "requireListenFirst": true
+        },
+        {
+          "id": "j-bm-2",
+          "group": "bahasa",
+          "subject": "Bahasa Melayu",
+          "phrase": "Adik membaca buku cerita di ruang tamu.",
+          "guide": "a-dik mem-ba-ca bu-ku ce-ri-ta di ru-ang ta-mu",
+          "meaning": "Younger sibling reads a storybook in the living room.",
+          "lang": "ms-MY",
+          "requireListenFirst": true
+        },
+        {
+          "id": "j-bm-3",
+          "group": "bahasa",
+          "subject": "Bahasa Melayu",
+          "phrase": "Kami bermain badminton di halaman rumah pada waktu petang.",
+          "guide": "ka-mi ber-ma-in bad-min-ton di ha-la-man ru-mah pa-da wak-tu pe-tang",
+          "meaning": "We play badminton in the house yard in the afternoon.",
+          "lang": "ms-MY",
+          "requireListenFirst": true
+        },
+        {
+          "id": "j-bm-4",
+          "group": "bahasa",
+          "subject": "Bahasa Melayu",
+          "phrase": "Ayah membaca surat khabar di ruang tamu pada waktu pagi.",
+          "guide": "a-yah mem-ba-ca su-rat kha-bar di ru-ang ta-mu pa-da wak-tu pa-gi",
+          "meaning": "Father reads the newspaper in the living room in the morning.",
+          "lang": "ms-MY",
+          "requireListenFirst": true
+        },
+        {
+          "id": "j-bm-5",
+          "group": "bahasa",
+          "subject": "Bahasa Melayu",
+          "phrase": "Kami berdua berlatih bercakap dengan jelas.",
+          "guide": "ka-mi ber-du-a ber-la-tih ber-ca-kap de-ngan je-las",
+          "meaning": "Both of us practise speaking clearly.",
+          "lang": "ms-MY",
+          "requireListenFirst": true
+        },
+        {
+          "id": "j-demo-1",
+          "group": "together",
+          "isBrothersDemo": true,
+          "subject": "Chinese Dialogue",
+          "phrase": "哥哥，我今天早上已经把书包准备好了，我们一起读华语吧！",
+          "guide": "gē ge, wǒ jīn tiān zǎo shang yǐ jīng bǎ shū bāo zhǔn bèi hǎo le, wǒ men yì qǐ dú Huá yǔ ba!",
+          "meaning": "Big brother, I already got my school bag ready this morning — let us read Chinese together!",
+          "lang": "zh-CN",
+          "svgId": "brothers-chat",
+          "dialogue": [
+            "John: 哥哥，我今天早上已经把书包准备好了，我们一起读华语吧！",
+            "Joseph: 好啊！每天大声朗读华语，我们的发音一定会越来越标准！"
+          ]
+        },
+        {
+          "id": "j-demo-2",
+          "group": "together",
+          "isBrothersDemo": true,
+          "subject": "Bahasa Melayu Dialogue",
+          "phrase": "Abang, mari kita berlatih membaca dialog Bahasa Melayu bersama-sama.",
+          "guide": "A-bang, ma-ri ki-ta ber-la-tih mem-ba-ca di-a-log Ba-ha-sa Me-la-yu ber-sa-ma-sa-ma.",
+          "meaning": "Big brother, let us practise reading Bahasa Melayu dialogues together.",
+          "lang": "ms-MY",
+          "svgId": "brothers-chat",
+          "dialogue": [
+            "John: Abang, mari kita berlatih membaca dialog Bahasa Melayu bersama-sama.",
+            "Joseph: Baik, John! Apabila kita berlatih setiap hari, sebutan kita semakin lancar."
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "jm1",
+          "round": 0,
+          "type": "input",
+          "placeholder": "Type number (RM)",
+          "subject": "Math",
+          "topic": "2-Step Money",
+          "svgId": "money-change",
+          "prompt": "John has RM 40. He buys a storybook for RM 17 and a ruler set for RM 9. How much money is left? (Type number only)",
+          "answerText": "14",
+          "acceptedAnswers": [
+            "14",
+            "rm14",
+            "rm 14"
+          ],
+          "hint": "Step 1: Add 17 + 9. Step 2: Subtract that total from RM 40.",
+          "explain": "Step 1: 17 + 9 = RM 26. Step 2: 40 − 26 = RM 14.",
+          "tutor": {
+            "svgId": "money-change",
+            "concept": "In 2-step money questions: Step 1 ADD all items bought. Step 2 SUBTRACT that total from your wallet.",
+            "workedExample": "Had RM 50. Bought RM 18 + RM 12 → Total = 30 → Left = 50 − 30 = RM 20.",
+            "microCheck": {
+              "prompt": "If you buy a RM 15 cap and a RM 8 bottle, what is the TOTAL spent?",
+              "options": [
+                "RM 23",
+                "RM 21"
+              ],
+              "answer": 0
+            },
+            "retryVariant": {
+              "type": "input",
+              "placeholder": "Type number (RM)",
+              "prompt": "John has RM 50. He buys a pencil case for RM 19 and a sketchbook for RM 15. How much money is left? (Type number only)",
+              "answerText": "16",
+              "acceptedAnswers": [
+                "16",
+                "rm16",
+                "rm 16"
+              ],
+              "hint": "Step 1: Add 19 + 15. Step 2: Subtract from RM 50.",
+              "explain": "Step 1: 19 + 15 = RM 34. Step 2: 50 − 34 = RM 16."
+            }
+          }
+        },
+        {
+          "id": "jm2",
+          "round": 0,
+          "type": "input",
+          "placeholder": "Type time (e.g. 2:30 PM)",
+          "subject": "Math",
+          "topic": "Time (Across the Hour)",
+          "svgId": "clock-jump",
+          "prompt": "John starts reading at 3:35 PM and reads for 40 minutes. What time does he finish? (Example: 2:30 PM)",
+          "answerText": "4:15 PM",
+          "acceptedAnswers": [
+            "4:15 pm",
+            "4:15pm",
+            "4.15 pm",
+            "4.15pm",
+            "4:15"
+          ],
+          "hint": "Jump from 3:35 PM to 4:00 PM first (25 min). Add the remaining 15 min!",
+          "explain": "3:35 PM + 25 min = 4:00 PM. Remaining 40 − 25 = 15 min → 4:15 PM.",
+          "tutor": {
+            "svgId": "clock-jump",
+            "concept": "An hour has 60 minutes! Jump to the next o'clock first, then add the leftover minutes.",
+            "workedExample": "1:50 PM + 25 min: 1:50 → 2:00 uses 10 min. Leftover = 25 − 10 = 15 min → 2:15 PM.",
+            "microCheck": {
+              "prompt": "From 6:40 PM to 7:00 PM is how many minutes?",
+              "options": [
+                "40 minutes",
+                "20 minutes"
+              ],
+              "answer": 1
+            },
+            "retryVariant": {
+              "type": "input",
+              "topic": "Time (Across the Hour)",
+              "placeholder": "Type time (e.g. 5:00 PM)",
+              "prompt": "John starts cycling at 4:40 PM and cycles for 35 minutes. What time does he finish? (Example: 5:00 PM)",
+              "answerText": "5:15 PM",
+              "acceptedAnswers": [
+                "5:15 pm",
+                "5:15pm",
+                "5.15 pm",
+                "5.15pm",
+                "5:15"
+              ],
+              "hint": "Jump from 4:40 PM to 5:00 PM (20 min), then add 15 min.",
+              "explain": "4:40 PM + 20 min = 5:00 PM. Remaining 35 − 20 = 15 min → 5:15 PM."
+            }
+          }
+        },
+        {
+          "id": "jm3",
+          "round": 0,
+          "type": "input",
+          "placeholder": "Type minutes (e.g. 30)",
+          "subject": "Math",
+          "topic": "Time (Minutes Between)",
+          "svgId": "clock-jump",
+          "prompt": "Chinese revision starts at 10:35 AM and ends at 11:15 AM. How many minutes long is it? (Type number only)",
+          "answerText": "40",
+          "acceptedAnswers": [
+            "40",
+            "40 min",
+            "40 minutes"
+          ],
+          "hint": "10:35 to 11:00 = 25 minutes. 11:00 to 11:15 = 15 minutes. Add them!",
+          "explain": "25 + 15 = 40 minutes.",
+          "tutor": {
+            "svgId": "clock-jump",
+            "concept": "Split time at :00 (o'clock)! Minutes before o'clock + minutes after o'clock = total minutes.",
+            "workedExample": "8:45 AM to 9:10 AM → 15 min + 10 min = 25 minutes.",
+            "microCheck": {
+              "prompt": "How many minutes from 9:45 AM to 10:00 AM?",
+              "options": [
+                "45 minutes",
+                "15 minutes"
+              ],
+              "answer": 1
+            },
+            "retryVariant": {
+              "type": "input",
+              "placeholder": "Type minutes (e.g. 30)",
+              "prompt": "Science lab starts at 2:45 PM and ends at 3:20 PM. How many minutes long is it? (Type number only)",
+              "answerText": "35",
+              "acceptedAnswers": [
+                "35",
+                "35 min",
+                "35 minutes"
+              ],
+              "hint": "2:45 to 3:00 = 15 min. 3:00 to 3:20 = 20 min.",
+              "explain": "15 + 20 = 35 minutes."
+            }
+          }
+        },
+        {
+          "id": "jm4",
+          "round": 0,
+          "type": "input",
+          "placeholder": "Type number",
+          "subject": "Math",
+          "topic": "Division",
+          "svgId": "division-baskets",
+          "prompt": "72 Lego bricks are shared equally among 9 boxes. How many bricks are in each box? (Type number only)",
+          "answerText": "8",
+          "acceptedAnswers": [
+            "8"
+          ],
+          "hint": "Think: 9 × ? = 72",
+          "explain": "72 ÷ 9 = 8 bricks in each box.",
+          "tutor": {
+            "svgId": "division-baskets",
+            "concept": "Sharing equally means DIVIDE (÷). Use your 9 times table backwards!",
+            "workedExample": "54 ÷ 9 → 9 × 6 = 54 → Answer = 6.",
+            "microCheck": {
+              "prompt": "To solve 48 ÷ 6, which times table should you recall?",
+              "options": [
+                "4 times table",
+                "6 times table"
+              ],
+              "answer": 1
+            },
+            "retryVariant": {
+              "type": "input",
+              "placeholder": "Type number",
+              "prompt": "63 stickers are shared equally among 9 friends. How many stickers does each friend get? (Type number only)",
+              "answerText": "7",
+              "acceptedAnswers": [
+                "7"
+              ],
+              "hint": "Think: 9 × ? = 63",
+              "explain": "63 ÷ 9 = 7 stickers per friend."
+            }
+          }
+        },
+        {
+          "id": "jm5",
+          "round": 0,
+          "type": "input",
+          "placeholder": "Type fraction (e.g. 1/4)",
+          "subject": "Math",
+          "topic": "Fractions (Left)",
+          "prompt": "A pizza has 8 equal slices. John eats 2 slices and Joseph eats 1 slice. What fraction of the pizza is LEFT? (Type like 1/4)",
+          "answerText": "5/8",
+          "acceptedAnswers": [
+            "5/8",
+            "5 / 8"
+          ],
+          "hint": "Total eaten = 2 + 1 = 3 slices. Remaining = 8 − 3.",
+          "explain": "8 − (2 + 1) = 5 slices left out of 8 → 5/8.",
+          "tutor": {
+            "svgId": "",
+            "concept": "Add ALL eaten slices first, then subtract from the total slices to find what is LEFT.",
+            "workedExample": "12 slices, 3 + 2 eaten → 12 − 5 = 7 left → 7/12.",
+            "microCheck": {
+              "prompt": "A cake has 10 equal slices. Mei eats 3 slices and Ali eats 2 slices. How many slices are LEFT?",
+              "options": [
+                "5 slices",
+                "3 slices"
+              ],
+              "answer": 0
+            },
+            "retryVariant": {
+              "type": "input",
+              "svgId": "",
+              "placeholder": "Type fraction (e.g. 2/7)",
+              "prompt": "A ribbon is cut into 10 equal pieces. Sarah uses 3 pieces and gives 4 pieces to her friend. What fraction of the ribbon is LEFT? (Type like 2/7)",
+              "answerText": "3/10",
+              "acceptedAnswers": [
+                "3/10",
+                "3 / 10"
+              ],
+              "hint": "Add 3 + 4 to find how many pieces were used, then subtract from 10.",
+              "explain": "3 + 4 = 7 pieces used. 10 - 7 = 3 pieces left out of 10 -> 3/10."
+            }
+          },
+          "svgId": ""
+        },
+        {
+          "id": "jc1",
+          "round": 1,
+          "type": "input",
+          "placeholder": "Type 1 Chinese character",
+          "subject": "Chinese",
+          "topic": "Delayed Review (Clean)",
+          "svgId": "",
+          "prompt": "Type the character that completes 'clean': 干___",
+          "answerText": "净",
+          "acceptedAnswers": [
+            "净",
+            "干净",
+            "淨",
+            "乾淨"
+          ],
+          "hint": "Look at the 2 water drops (冫) on the left of the character — water makes things clean!",
+          "explain": "干净 (gān jìng) = clean.",
+          "tutorNote": "Tests 1-day retention of 干净 after Dec 14 miss.",
+          "tutor": {
+            "svgId": "",
+            "concept": "Many characters with 氵 or 冫 on the left relate to water or liquid (for example, 游 yóu = swim).",
+            "workedExample": "哥哥在游泳池里游泳。(Older brother swims in the swimming pool.)",
+            "microCheck": {
+              "prompt": "Look at the character 冷 (lěng, cold). What does its 冫 radical relate to?",
+              "options": [
+                "Water / ice",
+                "Fire / heat"
+              ],
+              "answer": 0
+            },
+            "retryVariant": {
+              "type": "input",
+              "placeholder": "Type 1 Chinese character",
+              "prompt": "Type the character that completes 'wash hands': 吃饭前要___手。",
+              "answerText": "洗",
+              "acceptedAnswers": [
+                "洗",
+                "洗手"
+              ],
+              "hint": "Look for the character with the 氵 (three-dot water) radical that means wash.",
+              "explain": "洗手 (xǐ shǒu) = wash hands.",
+              "topic": "Delayed Review (Clean & Wash)"
+            }
+          }
+        },
+        {
+          "id": "jc2",
+          "round": 1,
+          "type": "input",
+          "placeholder": "Type 1 Chinese character",
+          "subject": "Chinese",
+          "topic": "Delayed Review (Sweep)",
+          "svgId": "",
+          "prompt": "Type the character that completes 'sweep the floor': 我帮妈妈___地。",
+          "answerText": "扫",
+          "acceptedAnswers": [
+            "扫",
+            "扫地",
+            "掃",
+            "掃地"
+          ],
+          "hint": "Think of the 1-character Chinese verb for sweeping.",
+          "explain": "扫地 (sǎo dì) = sweep the floor.",
+          "tutorNote": "Tests 1-day retention of 扫地 after Dec 14 miss.",
+          "tutor": {
+            "svgId": "",
+            "concept": "Many action verbs use 扌 (hand) on the left to show an action done with your hands, such as 拉 (pull) or 推 (push).",
+            "workedExample": "我每天帮爸爸拉开大门。(I help Dad pull open the front door every day.)",
+            "microCheck": {
+              "prompt": "Which character uses the 扌 (hand) radical to show a hand action?",
+              "options": [
+                "明 (bright)",
+                "拍 (pat / clap)"
+              ],
+              "answer": 1
+            },
+            "retryVariant": {
+              "type": "input",
+              "placeholder": "Type 1 Chinese character",
+              "prompt": "Type the character that completes 'wipe the table': 我用布___桌子。",
+              "answerText": "擦",
+              "acceptedAnswers": [
+                "擦",
+                "擦桌子"
+              ],
+              "hint": "Think of the 1-character Chinese verb with the 扌 (hand) radical that means wipe.",
+              "explain": "擦 (cā) = wipe.",
+              "topic": "Delayed Review (Chores)"
+            }
+          }
+        },
+        {
+          "id": "jc3",
+          "round": 1,
+          "type": "input",
+          "placeholder": "Type 2 Chinese characters",
+          "subject": "Chinese",
+          "topic": "Delayed Review (Homework)",
+          "svgId": "",
+          "prompt": "Type the 2-character word for 'homework': 放学后，我认真做_____。",
+          "answerText": "作业",
+          "acceptedAnswers": [
+            "作业",
+            "做作业",
+            "作業",
+            "做作業",
+            "功课",
+            "功課"
+          ],
+          "hint": "Think of the 2-character Chinese word for schoolwork done at home.",
+          "explain": "作业 (zuò yè) = homework.",
+          "tutorNote": "Tests 1-day retention of 作业 after Dec 14 miss.",
+          "tutor": {
+            "svgId": "",
+            "concept": "Chinese schoolwork terms pair two study-related characters (for example, 练习 liàn xí = practice/exercise).",
+            "workedExample": "哥哥认真写字。(Older brother writes characters carefully.)",
+            "microCheck": {
+              "prompt": "Which word is a 2-character study noun?",
+              "options": [
+                "课本 (textbook)",
+                "睡觉 (sleep)"
+              ],
+              "answer": 0
+            },
+            "retryVariant": {
+              "type": "input",
+              "placeholder": "Type 2 Chinese characters",
+              "prompt": "Type the 2-character word for 'revise': 考试前，我要认真_____学过的课文。",
+              "answerText": "复习",
+              "acceptedAnswers": [
+                "复习",
+                "複習",
+                "復習"
+              ],
+              "hint": "Think of the 2-character Chinese verb meaning to revise or review lessons.",
+              "explain": "复习 (fù xí) = revise / review.",
+              "topic": "Delayed Review (Study Habits)"
+            }
+          }
+        },
+        {
+          "id": "jc4",
+          "round": 1,
+          "type": "input",
+          "placeholder": "Type 2 Chinese characters",
+          "subject": "Chinese",
+          "topic": "New Daily Word (Tidy Up)",
+          "svgId": "",
+          "prompt": "Type the 2-character word meaning tidy up: 请把乱七八糟的书桌_____好。",
+          "answerText": "整理",
+          "acceptedAnswers": [
+            "整理",
+            "收拾"
+          ],
+          "hint": "Think of the 2-character Chinese verb for tidying up or organizing.",
+          "explain": "请把乱七八糟的书桌整理好。(Please tidy up the messy desk.)",
+          "tutorNote": "New daily vocabulary for everyday tidy-up routines.",
+          "tutor": {
+            "svgId": "",
+            "concept": "Two-character Chinese chore verbs pair two related actions, such as 折叠 (zhé dié = fold neatly).",
+            "workedExample": "请把书本放进书包。(Please put the books into your school bag.)",
+            "microCheck": {
+              "prompt": "Which item can you 折叠 (fold neatly)?",
+              "options": [
+                "A raindrop",
+                "A clean towel"
+              ],
+              "answer": 1
+            },
+            "retryVariant": {
+              "type": "input",
+              "placeholder": "Type 2 Chinese characters",
+              "prompt": "Type the 2-character word meaning 'clean / sweep': 周末全家一起_____房间。",
+              "answerText": "打扫",
+              "acceptedAnswers": [
+                "打扫",
+                "打掃",
+                "打扫房间",
+                "打掃房間"
+              ],
+              "hint": "Think of the 2-character Chinese verb meaning to sweep and clean a room.",
+              "explain": "打扫 (dǎ sǎo) = clean / sweep.",
+              "topic": "New Daily Word (Tidy Up)"
+            }
+          }
+        },
+        {
+          "id": "jc5",
+          "round": 1,
+          "type": "builder",
+          "subject": "Chinese",
+          "topic": "Sentence Construction",
+          "svgId": "",
+          "prompt": "Tap the blocks in order to build: I read stories at night.",
+          "tiles": [
+            "我",
+            "晚上",
+            "读",
+            "故事。"
+          ],
+          "answerText": "我 晚上 读 故事。",
+          "acceptedAnswers": [
+            "我 晚上 读 故事。",
+            "晚上 我 读 故事。",
+            "我 晚上 讀 故事。",
+            "晚上 我 讀 故事。"
+          ],
+          "hint": "In Chinese, place the time phrase before the action.",
+          "explain": "我晚上读故事。Time comes BEFORE the verb in Chinese!",
+          "tutor": {
+            "svgId": "chinese-bridge",
+            "concept": "Never put the time at the end like English. In Chinese, place the time word BEFORE the verb!",
+            "workedExample": "哥哥每天中午练字。(Older brother practises calligraphy at noon every day.)",
+            "microCheck": {
+              "prompt": "Which order is correct in Chinese?",
+              "options": [
+                "妹妹喝牛奶早上",
+                "妹妹早上喝牛奶"
+              ],
+              "answer": 1
+            },
+            "retryVariant": {
+              "type": "builder",
+              "prompt": "Tap the blocks in order to build: Little brother draws pictures in the afternoon.",
+              "tiles": [
+                "图画。",
+                "弟弟",
+                "画",
+                "下午"
+              ],
+              "answerText": "弟弟 下午 画 图画。",
+              "acceptedAnswers": [
+                "弟弟 下午 画 图画。",
+                "下午 弟弟 画 图画。",
+                "弟弟 下午 畫 圖畫。",
+                "下午 弟弟 畫 圖畫。"
+              ],
+              "hint": "Put the person and time before the action.",
+              "explain": "弟弟下午画图画。"
+            }
+          }
+        },
+        {
+          "id": "jb1",
+          "round": 2,
+          "type": "input",
+          "placeholder": "Type 1 BM word",
+          "subject": "Bahasa Melayu",
+          "topic": "Kata Kerja (Delayed Review)",
+          "svgId": "",
+          "prompt": "Isi tempat kosong (1 perkataan — mengemas / menyapu / mengelap): John _____ katilnya selepas bangun tidur.",
+          "answerText": "mengemas",
+          "acceptedAnswers": [
+            "mengemas",
+            "mengemaskan"
+          ],
+          "hint": "Choose the BM verb that means to tidy up or make the bed.",
+          "explain": "mengemas = tidy up / make (the bed).",
+          "tutorNote": "2-day delayed check on Kata Kerja 'mengemas' from Dec 12/13.",
+          "tutor": {
+            "svgId": "",
+            "concept": "Kata Kerja (action verbs) match the specific object and tool used in the sentence.",
+            "workedExample": "Kakak menyapu daun kering di halaman rumah.",
+            "microCheck": {
+              "prompt": "Which verb means 'to cook' in the kitchen?",
+              "options": [
+                "menjahit",
+                "memasak"
+              ],
+              "answer": 1
+            },
+            "retryVariant": {
+              "type": "input",
+              "placeholder": "Type 1 BM word",
+              "prompt": "Isi tempat kosong (1 perkataan — mengemas / mengelap / memasak): Adik _____ air yang tumpah di atas meja dengan kain bersih.",
+              "answerText": "mengelap",
+              "acceptedAnswers": [
+                "mengelap"
+              ],
+              "hint": "What BM verb means to wipe with a cloth?",
+              "explain": "mengelap = to wipe (spilled water with a clean cloth)."
+            }
+          }
+        },
+        {
+          "id": "jb2",
+          "round": 2,
+          "type": "input",
+          "placeholder": "Type 1 BM word",
+          "subject": "Bahasa Melayu",
+          "topic": "Kata Hubung",
+          "prompt": "Isi tempat kosong (1 perkataan — supaya / kerana): John menyapu lantai _____ rumahnya sentiasa bersih.",
+          "answerText": "supaya",
+          "acceptedAnswers": [
+            "supaya"
+          ],
+          "hint": "Choose the conjunction that fits the relationship between the two clauses.",
+          "explain": "supaya = so that (shows goal or purpose).",
+          "tutorNote": "Tests purpose connector 'supaya' vs reason connector 'kerana'.",
+          "tutor": {
+            "svgId": "",
+            "concept": "Conjunctions connect two clauses by showing either a purpose/goal or a cause/reason.",
+            "workedExample": "Kita mesti belajar bersungguh-sungguh agar berjaya dalam peperiksaan.",
+            "microCheck": {
+              "prompt": "Ayat \"Kita minum air agar badan sihat\" menunjukkan apa?",
+              "options": [
+                "Tujuan / matlamat",
+                "Masa lampau"
+              ],
+              "answer": 0
+            },
+            "retryVariant": {
+              "type": "input",
+              "placeholder": "Type 1 BM word",
+              "prompt": "Isi tempat kosong (1 perkataan — supaya / kerana): John menyapu lantai _____ lantai itu berhabuk.",
+              "answerText": "kerana",
+              "acceptedAnswers": [
+                "kerana"
+              ],
+              "hint": "Choose the conjunction that gives the REASON why he swept the floor.",
+              "explain": "kerana = because (shows cause/reason)."
+            }
+          },
+          "svgId": ""
+        },
+        {
+          "id": "jb3",
+          "round": 2,
+          "type": "input",
+          "placeholder": "Type 1 BM word",
+          "subject": "Bahasa Melayu",
+          "topic": "Penjodoh Bilangan",
+          "svgId": "",
+          "prompt": "Isi tempat kosong (1 perkataan — helai / buah / batang): Ibu membeli dua _____ tuala baharu untuk John.",
+          "answerText": "helai",
+          "acceptedAnswers": [
+            "helai"
+          ],
+          "hint": "Cloth, shirts, towels, paper use which penjodoh bilangan?",
+          "explain": "helai is used for flat/thin cloth or paper items like towels (tuala) and shirts (baju).",
+          "tutorNote": "Tests penjodoh bilangan 'helai' vs 'buah'/'batang'.",
+          "tutor": {
+            "svgId": "",
+            "concept": "Penjodoh bilangan match the shape and stiffness of the object: keping = flat, stiff/rigid pieces (papan, biskut), buah = large objects, ekor = animals.",
+            "workedExample": "sekeping papan, sebuah kereta, seekor kucing.",
+            "microCheck": {
+              "prompt": "Which penjodoh bilangan fits se_____ poskad (a flat postcard)?",
+              "options": [
+                "keping",
+                "ekor"
+              ],
+              "answer": 0
+            },
+            "retryVariant": {
+              "type": "input",
+              "placeholder": "Type 1 BM word",
+              "prompt": "Isi tempat kosong (1 perkataan — helai / buah / batang): John menggunakan se_____ pembaris panjang untuk melukis garis lurus.",
+              "answerText": "batang",
+              "acceptedAnswers": [
+                "batang"
+              ],
+              "hint": "Long, straight rigid objects like pencils and rulers use which penjodoh bilangan?",
+              "explain": "sebatang pembaris."
+            }
+          }
+        },
+        {
+          "id": "jb4",
+          "round": 2,
+          "type": "mcq",
+          "subject": "Bahasa Melayu",
+          "topic": "Pemahaman Ayat",
+          "svgId": "",
+          "prompt": "Pilih ayat yang PALING BETUL dan gramatis (dua perbuatan serentak):",
+          "options": [
+            "John membaca buku cerita di dalam muzik perlahan.",
+            "John membaca buku cerita sambil mendengar muzik perlahan.",
+            "John membaca buku cerita kerana mendengar muzik perlahan.",
+            "John membaca buku cerita batang mendengar muzik perlahan."
+          ],
+          "answer": 1,
+          "hint": "Look for the conjunction that connects two actions happening at the same time.",
+          "explain": "sambil = while doing two actions at the same time.",
+          "tutorNote": "Diagnostic MCQ testing connector 'sambil' vs 'kerana'/wrong words.",
+          "tutor": {
+            "svgId": "",
+            "concept": "Pilih kata hubung yang tepat mengikut maksud ayat: contohnya 'atau' (pilihan) atau 'dan' (gabungan), bukan penjodoh bilangan seperti 'batang' atau 'buah'.",
+            "workedExample": "Abang mahu minum air suam atau jus oren.",
+            "microCheck": {
+              "prompt": "Dalam ayat 'Baju itu cantik _____ harganya mahal', kata hubung manakah menunjukkan maksud berlawanan (contrast)?",
+              "options": [
+                "dan",
+                "tetapi"
+              ],
+              "answer": 1
+            },
+            "retryVariant": {
+              "type": "mcq",
+              "prompt": "Pilih ayat yang PALING BETUL dan gramatis (dua perbuatan berturutan):",
+              "options": [
+                "Adik mencuci tangan di dalam makan nasi.",
+                "Adik mencuci tangan batang makan nasi.",
+                "Adik mencuci tangan lalu makan nasi.",
+                "Adik mencuci tangan buah makan nasi."
+              ],
+              "answer": 2,
+              "hint": "Choose the conjunction that connects one action followed immediately by the next action.",
+              "explain": "Adik mencuci tangan lalu makan nasi. (lalu = and then)"
+            }
+          }
+        },
+        {
+          "id": "jb5",
+          "round": 2,
+          "type": "builder",
+          "subject": "Bahasa Melayu",
+          "topic": "Bina Ayat",
+          "svgId": "",
+          "prompt": "Susun perkataan menjadi ayat yang betul:",
+          "tiles": [
+            "John",
+            "menyiapkan",
+            "kerja rumah",
+            "sebelum",
+            "bermain."
+          ],
+          "answerText": "John menyiapkan kerja rumah sebelum bermain.",
+          "acceptedAnswers": [
+            "John menyiapkan kerja rumah sebelum bermain."
+          ],
+          "hint": "Follow standard BM order: Subject + Verb + Object + Time clause.",
+          "explain": "John menyiapkan kerja rumah sebelum bermain.",
+          "tutor": {
+            "svgId": "",
+            "concept": "BM sentence order: Subject (Who) + Verb (Action) + Object (What) + Time phrase (When).",
+            "workedExample": "Adik membasuh tangan sebelum makan.",
+            "microCheck": {
+              "prompt": "In \"Ali membaca buku di perpustakaan\", which word is the Subject (Who)?",
+              "options": [
+                "membaca",
+                "Ali"
+              ],
+              "answer": 1
+            },
+            "retryVariant": {
+              "type": "builder",
+              "prompt": "Susun perkataan menjadi ayat yang betul:",
+              "tiles": [
+                "Saya",
+                "mengemas",
+                "meja belajar",
+                "pada",
+                "waktu pagi."
+              ],
+              "answerText": "Saya mengemas meja belajar pada waktu pagi.",
+              "acceptedAnswers": [
+                "Saya mengemas meja belajar pada waktu pagi."
+              ],
+              "hint": "Start with the subject, followed by the verb, object, and time phrase.",
+              "explain": "Saya mengemas meja belajar pada waktu pagi."
+            }
+          }
+        },
+        {
+          "id": "js1",
+          "round": 3,
+          "type": "input",
+          "placeholder": "Type attract or repel",
+          "subject": "Science",
+          "topic": "Magnets (Delayed Review)",
+          "prompt": "A North pole (N) and a South pole (S) of two bar magnets face each other. Do they ATTRACT or REPEL? (Type 1 word)",
+          "answerText": "attract",
+          "acceptedAnswers": [
+            "attract",
+            "they attract",
+            "attracts"
+          ],
+          "hint": "Think of the scientific verb for what opposite poles do to each other.",
+          "explain": "Unlike (opposite) poles N + S attract each other.",
+          "tutorNote": "1-day delayed check after Dec 14 miss on Unlike Poles Attract.",
+          "tutor": {
+            "svgId": "",
+            "concept": "Bar magnets exert magnetic forces on one another depending on how their poles face each other.",
+            "workedExample": "A compass needle rotates to line up with Earth's magnetic field.",
+            "microCheck": {
+              "prompt": "Must two magnets physically touch each other before a magnetic force acts between them?",
+              "options": [
+                "No, magnetic force can act across a small gap",
+                "Yes, they only interact when glued together"
+              ],
+              "answer": 0
+            },
+            "retryVariant": {
+              "type": "input",
+              "placeholder": "Type attract or repel",
+              "prompt": "Two South poles (S + S) of two bar magnets face each other. Do they ATTRACT or REPEL? (Type 1 word)",
+              "answerText": "repel",
+              "acceptedAnswers": [
+                "repel",
+                "they repel",
+                "repels"
+              ],
+              "hint": "Think of what identical (like) magnetic poles do to each other.",
+              "explain": "Like poles (S + S) repel each other."
+            }
+          }
+        },
+        {
+          "id": "js2",
+          "round": 3,
+          "type": "input",
+          "placeholder": "Type the 2-word object",
+          "subject": "Science",
+          "topic": "Magnetic & Non-Magnetic Materials",
+          "prompt": "Which of these objects IS magnetic and will be pulled by a bar magnet? (iron nail / wooden spoon / plastic ruler) — Type the 2-word object",
+          "answerText": "iron nail",
+          "acceptedAnswers": [
+            "iron nail",
+            "iron"
+          ],
+          "hint": "Think about what material each object is made of and whether a magnet can pull it.",
+          "explain": "An iron nail is made of a magnetic metal (iron), so a magnet pulls it.",
+          "tutor": {
+            "svgId": "",
+            "concept": "Magnets pull magnetic metals, while non-metals such as wood, plastic, and ceramic are not attracted.",
+            "workedExample": "A magnet pulls a steel spoon toward it, while a rubber eraser stays still.",
+            "microCheck": {
+              "prompt": "Which object is attracted by a magnet?",
+              "options": [
+                "Steel scissors",
+                "Plastic comb"
+              ],
+              "answer": 0
+            },
+            "retryVariant": {
+              "type": "input",
+              "placeholder": "Type the 2-word object",
+              "prompt": "Which object is NON-magnetic and will NOT be pulled by a bar magnet? (steel paperclip / glass marble) — Type the 2-word object",
+              "answerText": "glass marble",
+              "acceptedAnswers": [
+                "glass marble",
+                "glass"
+              ],
+              "hint": "Think about which object is made of a non-metal that will not stick to a magnet.",
+              "explain": "A glass marble is non-magnetic, so a magnet does not pull it.",
+              "topic": "Magnetic & Non-Magnetic Materials"
+            }
+          }
+        },
+        {
+          "id": "js3",
+          "round": 3,
+          "type": "input",
+          "placeholder": "Type 1 word",
+          "subject": "Science",
+          "topic": "Basic Needs of Plants (3-Day Check)",
+          "prompt": "A green plant placed in a dark cupboard turns pale and weak because it lacks _____. (Type 1 English word)",
+          "answerText": "sunlight",
+          "acceptedAnswers": [
+            "sunlight",
+            "light"
+          ],
+          "hint": "It comes from the sun during the day!",
+          "explain": "Green plants need sunlight to make food (photosynthesis).",
+          "tutorNote": "3-day delayed check from Dec 12 miss.",
+          "tutor": {
+            "concept": "Plants are living things that require specific natural resources from their environment to survive and make food.",
+            "workedExample": "A gardener spaces seedlings apart in rich garden soil so each plant has room to spread.",
+            "microCheck": {
+              "prompt": "Which condition is a basic need for a potted plant to stay alive?",
+              "options": [
+                "Air and suitable growing conditions",
+                "A colourful plastic label"
+              ],
+              "answer": 0
+            },
+            "retryVariant": {
+              "type": "input",
+              "placeholder": "Type 1 English word",
+              "prompt": "A potted plant kept on a sunny balcony still wilts and dries up if nobody gives it _____. (Type 1 English word)",
+              "answerText": "water",
+              "acceptedAnswers": [
+                "water"
+              ],
+              "hint": "Think of the liquid plants absorb through their roots to stay alive.",
+              "explain": "Green plants need water to survive and transport nutrients."
+            }
+          }
+        },
+        {
+          "id": "js4",
+          "round": 3,
+          "type": "input",
+          "placeholder": "Type 1 science word",
+          "subject": "Science",
+          "topic": "Light & Materials",
+          "svgId": "",
+          "prompt": "Frosted bathroom glass lets ONLY SOME light pass through, so shapes look blurry. Is it transparent, translucent, or opaque? (Type 1 word)",
+          "answerText": "translucent",
+          "acceptedAnswers": [
+            "translucent"
+          ],
+          "hint": "Think about the three light-passing categories of materials in Science.",
+          "explain": "Translucent materials let some light pass through (blurry view).",
+          "tutor": {
+            "svgId": "",
+            "concept": "Materials differ in how much light passes through them, from letting almost all light pass to letting only part of it pass.",
+            "workedExample": "A sheet of tracing paper scatters light so objects behind it look fuzzy.",
+            "microCheck": {
+              "prompt": "You shine a torch at a thick wooden door. What happens to the light?",
+              "options": [
+                "It is blocked and forms a dark shadow (opaque)",
+                "It passes straight through clearly"
+              ],
+              "answer": 0
+            },
+            "retryVariant": {
+              "type": "input",
+              "placeholder": "Type 1 science word",
+              "prompt": "A clear glass fishbowl lets ALMOST ALL light pass through so you can see the fish clearly. Is it transparent, translucent, or opaque? (Type 1 word)",
+              "answerText": "transparent",
+              "acceptedAnswers": [
+                "transparent"
+              ],
+              "hint": "Recall the Science term for clear materials that let almost all light through.",
+              "explain": "A clear glass fishbowl is transparent."
+            }
+          }
+        },
+        {
+          "id": "js5",
+          "round": 3,
+          "type": "mcq",
+          "subject": "Science",
+          "topic": "Variables (Fair Test)",
+          "prompt": "John drops a rubber ball and a tennis ball from the same height and measures how high each ball bounces. What is the RESPONDING variable?",
+          "options": [
+            "The type of ball",
+            "The starting height of the drop",
+            "The colour of the floor",
+            "How high the ball bounces"
+          ],
+          "answer": 3,
+          "hint": "Responding variable = what you MEASURE at the end!",
+          "explain": "Manipulated = type of ball (changed); Constant = drop height (same); Responding = bounce height (measured).",
+          "tutorNote": "Diagnostic MCQ checking if John distinguishes Manipulated vs Responding variable.",
+          "tutor": {
+            "svgId": "variables",
+            "concept": "Manipulated = what YOU change; Responding = what YOU measure; Constant = what stays the SAME.",
+            "workedExample": "If you measure plant height each week, plant height is the Responding variable.",
+            "microCheck": {
+              "prompt": "Ali heats 3 cups of water for 2, 4, and 6 minutes and records the water temperature. What is the RESPONDING variable?",
+              "options": [
+                "Heating time",
+                "Water temperature"
+              ],
+              "answer": 1
+            },
+            "retryVariant": {
+              "type": "mcq",
+              "prompt": "John shines a torch at 3 materials (wood, glass, tracing paper) from the same distance and measures the light intensity behind each material. What is the RESPONDING variable?",
+              "options": [
+                "The light intensity behind each material",
+                "The type of material",
+                "The distance of the torch",
+                "The name of the room"
+              ],
+              "answer": 0,
+              "hint": "Responding = what you MEASURE / observe!",
+              "explain": "The light intensity behind each material is what he measures (Responding variable)."
+            }
+          }
+        },
+        {
+          "id": "je1",
+          "round": 4,
+          "type": "input",
+          "placeholder": "Type at, on, or in",
+          "subject": "English",
+          "topic": "Time Prepositions",
+          "svgId": "english-fix",
+          "prompt": "John's badminton training starts _____ 6:20 PM sharp.",
+          "answerText": "at",
+          "acceptedAnswers": [
+            "at"
+          ],
+          "hint": "Exact clock time (6:20 PM) -> at, on, or in?",
+          "explain": "Exact clock times ALWAYS use 'at' (for example, at 6:20 PM).",
+          "tutorNote": "Mixed preposition check to confirm 'at' sticks alongside 'on'/'in'.",
+          "tutor": {
+            "svgId": "english-fix",
+            "concept": "Exact moments on a clock always pair with a specific short preposition for a precise point in time.",
+            "workedExample": "Our school concert is in November.",
+            "microCheck": {
+              "prompt": "Which phrase names an exact clock time?",
+              "options": [
+                "2:45 PM",
+                "Friday"
+              ],
+              "answer": 0
+            },
+            "retryVariant": {
+              "type": "input",
+              "placeholder": "Type at, on, or in",
+              "prompt": "John's piano lesson is _____ Tuesday afternoon. (Type at, on, or in)",
+              "answerText": "on",
+              "acceptedAnswers": [
+                "on"
+              ],
+              "hint": "Specific days of the week use at, on, or in?",
+              "explain": "Days of the week (on Tuesday afternoon) use 'on'."
+            }
+          }
+        },
+        {
+          "id": "je2",
+          "round": 4,
+          "type": "input",
+          "placeholder": "Type 1 word",
+          "subject": "English",
+          "topic": "Irregular Past Tense",
+          "svgId": "english-fix",
+          "prompt": "Yesterday, John _____ (drink) a full glass of water after badminton. (Type 1 word)",
+          "answerText": "drank",
+          "acceptedAnswers": [
+            "drank"
+          ],
+          "hint": "Use the irregular past tense of 'drink'.",
+          "explain": "'drink' is an irregular verb; its past tense is 'drank'.",
+          "tutor": {
+            "svgId": "english-fix",
+            "concept": "Irregular verbs change spelling in the past tense instead of adding '-ed'.",
+            "workedExample": "Last week, Joseph swam four laps in the school pool.",
+            "microCheck": {
+              "prompt": "Which is the correct past tense of 'eat'?",
+              "options": [
+                "eated",
+                "ate"
+              ],
+              "answer": 1
+            },
+            "retryVariant": {
+              "type": "input",
+              "placeholder": "Type 1 word",
+              "prompt": "Last Saturday, Joseph _____ (catch) the ball with both hands. (Type 1 word)",
+              "answerText": "caught",
+              "acceptedAnswers": [
+                "caught"
+              ],
+              "hint": "Use the irregular past tense of 'catch'.",
+              "explain": "The past tense of 'catch' is 'caught'."
+            }
+          }
+        },
+        {
+          "id": "je3",
+          "round": 4,
+          "type": "input",
+          "placeholder": "Type because or although",
+          "subject": "English",
+          "topic": "Conjunctions (Reason & Contrast)",
+          "svgId": "english-fix",
+          "prompt": "John checked his working carefully _____ he wanted to avoid careless mistakes. (Type because or although)",
+          "answerText": "because",
+          "acceptedAnswers": [
+            "because"
+          ],
+          "hint": "Choose the conjunction that gives a reason.",
+          "explain": "'because' introduces the reason why John checked his working.",
+          "tutor": {
+            "svgId": "english-fix",
+            "concept": "Conjunctions connect two clauses by showing a reason or a contrast.",
+            "workedExample": "Sara brought an umbrella so she would not get wet.",
+            "microCheck": {
+              "prompt": "Which word joins two opposite ideas?",
+              "options": [
+                "and",
+                "but"
+              ],
+              "answer": 1
+            },
+            "retryVariant": {
+              "type": "input",
+              "placeholder": "Type Because or Although",
+              "prompt": "_____ it was raining heavily, Joseph walked to the hall with his umbrella. (Type Because or Although)",
+              "answerText": "Although",
+              "acceptedAnswers": [
+                "Although",
+                "although"
+              ],
+              "hint": "Choose the conjunction that shows contrast between the rain and still walking.",
+              "explain": "'Although' shows contrast between two clauses."
+            }
+          }
+        },
+        {
+          "id": "je4",
+          "round": 4,
+          "type": "multi",
+          "subject": "English",
+          "topic": "Sentence Check Diagnostic (Delayed)",
+          "svgId": "english-fix",
+          "prompt": "Select ALL sentences that are written in CORRECT standard English:",
+          "options": [
+            "Sara does not panic, and she finishes at 10:30 AM.",
+            "Yesterday, John goed to the park at 5:00 PM.",
+            "Our family plays badminton every weekend.",
+            "John do not likes to check his Math working."
+          ],
+          "answers": [
+            0,
+            2
+          ],
+          "hint": "Check subject-verb agreement with does/do, base verbs after does not, and irregular past tense.",
+          "explain": "Options 1 and 3 are correct. Option 2 has \"goed\" (wrong); Option 4 has \"do not likes\" (wrong).",
+          "tutorNote": "2-day delayed multi-select diagnostic exposing SVA + irregular past tense.",
+          "tutor": {
+            "svgId": "english-fix",
+            "concept": "Check 3 things: (1) he/John -> does not + base verb; (2) plural subjects take base verbs (We go); (3) irregular past (went, not goed).",
+            "workedExample": "Correct: She plays badminton every afternoon. / We went to the zoo.",
+            "microCheck": {
+              "prompt": "Which sentence is WRONG?",
+              "options": [
+                "Yesterday, John writed a neat note.",
+                "Yesterday, John wrote a neat note."
+              ],
+              "answer": 0
+            },
+            "retryVariant": {
+              "type": "multi",
+              "prompt": "Select ALL sentences that are written in CORRECT standard English:",
+              "options": [
+                "He does not forgets his ruler.",
+                "We goes to the library every week.",
+                "John checks his answers at 11:00 AM.",
+                "She does not forget her pencil case every morning."
+              ],
+              "answers": [
+                2,
+                3
+              ],
+              "hint": "Check verb forms after does not and subject-verb agreement.",
+              "explain": "Options 3 and 4 are correct. Option 1 has \"does not forgets\" (use base verb \"forget\" after \"does not\"); Option 2 has \"We goes\" (plural \"We\" takes \"go\")."
+            }
+          }
+        },
+        {
+          "id": "je5",
+          "round": 4,
+          "type": "builder",
+          "subject": "English",
+          "topic": "Sentence Construction",
+          "svgId": "english-fix",
+          "prompt": "Tap the blocks in order to build a correct English sentence:",
+          "tiles": [
+            "John",
+            "does not",
+            "rush",
+            "when he",
+            "checks his work."
+          ],
+          "answerText": "John does not rush when he checks his work.",
+          "acceptedAnswers": [
+            "John does not rush when he checks his work."
+          ],
+          "hint": "Place the subject first, then the negative helper, base verb, and time clause.",
+          "explain": "John does not rush when he checks his work.",
+          "tutor": {
+            "svgId": "english-fix",
+            "concept": "After 'does not', ALWAYS use the plain base verb (rush, not rushes).",
+            "workedExample": "Joseph does not leave his bag behind.",
+            "microCheck": {
+              "prompt": "Which verb form follows \"does not\"?",
+              "options": [
+                "speaks",
+                "speak"
+              ],
+              "answer": 1
+            },
+            "retryVariant": {
+              "type": "builder",
+              "prompt": "Tap the blocks in order to build a correct English sentence:",
+              "tiles": [
+                "My brother",
+                "does not",
+                "skip",
+                "any step",
+                "when checking."
+              ],
+              "answerText": "My brother does not skip any step when checking.",
+              "acceptedAnswers": [
+                "My brother does not skip any step when checking."
+              ],
+              "hint": "Check what verb form follows does not.",
+              "explain": "After \"does not\", use the plain base verb \"skip\" (not skips)."
+            }
+          }
+        }
+      ]
+    },
+    "joseph": {
+      "code": "JSP",
+      "playerName": "Joseph",
+      "displayName": "Joseph (Form 1 Adaptive v3)",
+      "levelBadge": "Std 6 to Form 1",
+      "desc": "25 Core Qs (Form 1 Math, BM, Chinese, Science, English, Pass: 20/25) + 5 Life Quests + 12 Speaking Labs",
+      "rounds": [
+        {
+          "id": "mth",
+          "title": "1. Math (5)"
+        },
+        {
+          "id": "chn",
+          "title": "2. Chinese (5)"
+        },
+        {
+          "id": "bm",
+          "title": "3. BM (5)"
+        },
+        {
+          "id": "sci",
+          "title": "4. Science (5)"
+        },
+        {
+          "id": "eng",
+          "title": "5. English (5)"
+        }
+      ],
+      "lifeQuest": [
+        {
+          "id": "plq1",
+          "theme": "Honesty & Integrity",
+          "title": "Completing Your Solo Speaking Practice",
+          "scenario": "You have 10 solo Chinese and BM Speaking Lab lines to finish before gaming unlocks.",
+          "options": [
+            "Ask someone else to speak my lines for me.",
+            "Try to rush through without speaking clearly into the mic.",
+            "Open Study Quest in Chrome and genuinely record all 10 Chinese & BM lines into the mic."
+          ],
+          "bestIndex": 2,
+          "takeaway": "Consistent daily mic practice builds real Form 1 fluency in both Chinese and BM."
+        },
+        {
+          "id": "plq2",
+          "theme": "Money Management",
+          "title": "Comparing Two Discount Offers",
+          "scenario": "A Form 1 science kit costs RM 100 at Shop A with 15% off, and RM 120 at Shop B with 25% off. Which is actually cheaper?",
+          "options": [
+            "Calculate both: Shop A = 100 − 15 = RM 85; Shop B = 120 − 30 = RM 90. Shop A is cheaper by RM 5!",
+            "Pick Shop A without calculating Shop B's price.",
+            "Pick Shop B because 25% sounds bigger than 15%."
+          ],
+          "bestIndex": 0,
+          "takeaway": "A bigger percentage off a higher price isn't always cheaper — always compute the final price!"
+        },
+        {
+          "id": "plq3",
+          "theme": "Personal Responsibility",
+          "title": "Packing for Form 1 Tomorrow",
+          "scenario": "It is 9:00 PM on a school night and you still have not packed your Form 1 exercise books or checked tomorrow's timetable. What shows strong personal responsibility?",
+          "options": [
+            "Leave everything until 6:30 AM and hope Mum packs your bag for you.",
+            "Pack only your favourite subject and skip checking the timetable.",
+            "Check tomorrow's timetable now, pack all required books and stationery neatly, and set your bag by the door."
+          ],
+          "bestIndex": 2,
+          "takeaway": "Taking ownership of your own bag and timetable the night before prevents morning stress and shows maturity."
+        },
+        {
+          "id": "plq4",
+          "theme": "Smart Tech & AI Habits",
+          "title": "When You Miss a Question on Try #1",
+          "scenario": "When you miss a question on Try #1, a Tutor Card explains the rule and gives a Micro-Check before Try #2.",
+          "options": [
+            "Ignore why my Try #1 answer was wrong.",
+            "Read the Tutor Card carefully so I master the rule and get the fresh variant right on Try #2.",
+            "Tap options blindly on the Micro-Check just to get to the next question."
+          ],
+          "bestIndex": 1,
+          "takeaway": "Fixing the misconception during the Tutor Card saves time and locks in the skill for tomorrow."
+        },
+        {
+          "id": "plq5",
+          "theme": "Teamwork & Leadership",
+          "title": "Helping John With Time & Chinese",
+          "scenario": "John is working hard to remember his Chinese characters from yesterday and record his lines in Chrome.",
+          "options": [
+            "Check that his tablet opened the link in Chrome, stay quiet while he records, and practise our dialogue together.",
+            "Do his questions for him instead of letting him think.",
+            "Laugh if his mic doesn't catch a word on the first try."
+          ],
+          "bestIndex": 0,
+          "takeaway": "True leadership means setting up your teammate for success while letting them do the thinking."
+        }
+      ],
+      "speakingLab": [
+        {
+          "id": "p-cn-1",
+          "group": "chinese",
+          "subject": "Chinese",
+          "phrase": "每天早起跑步，让我们更有活力。",
+          "guide": "měi tiān zǎo qǐ pǎo bù, ràng wǒ men gèng yǒu huó lì",
+          "meaning": "Waking up early to jog every day keeps us more energetic.",
+          "lang": "zh-CN",
+          "requireListenFirst": true,
+          "svgId": "chinese-bridge"
+        },
+        {
+          "id": "p-cn-2",
+          "group": "chinese",
+          "subject": "Chinese",
+          "phrase": "遇到困难时，我们要冷静地思考解决办法。",
+          "guide": "yù dào kùn nán shí, wǒ men yào lěng jìng de sī kǎo jiě jué bàn fǎ",
+          "meaning": "When facing difficulties, we should think calmly about solutions.",
+          "lang": "zh-CN",
+          "requireListenFirst": true,
+          "svgId": "chinese-bridge"
+        },
+        {
+          "id": "p-cn-3",
+          "group": "chinese",
+          "subject": "Chinese",
+          "phrase": "今天下午天气很凉爽，适合到公园散步。",
+          "guide": "jīn tiān xià wǔ tiān qì hěn liáng shuǎng, shì hé dào gōng yuán sàn bù",
+          "meaning": "This afternoon the weather is cool and pleasant, great for a walk in the park.",
+          "lang": "zh-CN",
+          "requireListenFirst": true,
+          "svgId": "chinese-bridge"
+        },
+        {
+          "id": "p-cn-4",
+          "group": "chinese",
+          "subject": "Chinese",
+          "phrase": "做科学实验时，我们要仔细观察并记录结果。",
+          "guide": "zuò kē xué shí yàn shí, wǒ men yào zǐ xì guān chá bìng jì lù jié guǒ",
+          "meaning": "When doing a science experiment, we should observe carefully and record the results.",
+          "lang": "zh-CN",
+          "requireListenFirst": true,
+          "svgId": "chinese-bridge"
+        },
+        {
+          "id": "p-cn-5",
+          "group": "chinese",
+          "subject": "Chinese",
+          "phrase": "每天晚上睡觉前，我都会看二十分钟课外书。",
+          "guide": "měi tiān wǎn shang shuì jiào qián, wǒ dōu huì kàn èr shí fēn zhōng kè wài shū",
+          "meaning": "Every night before going to sleep, I read extracurricular books for twenty minutes.",
+          "lang": "zh-CN",
+          "requireListenFirst": true,
+          "svgId": "chinese-bridge"
+        },
+        {
+          "id": "p-bm-1",
+          "group": "bahasa",
+          "subject": "Bahasa Melayu",
+          "phrase": "Murid-murid Tingkatan 1 menjaga kebersihan makmal sains selepas aktiviti.",
+          "guide": "mu-rid-mu-rid Ting-ka-tan sa-tu men-ja-ga ke-ber-si-han mak-mal sa-ins se-le-pas ak-ti-vi-ti",
+          "meaning": "Form 1 students keep the science lab clean after the activity.",
+          "lang": "ms-MY",
+          "requireListenFirst": true
+        },
+        {
+          "id": "p-bm-2",
+          "group": "bahasa",
+          "subject": "Bahasa Melayu",
+          "phrase": "Kita harus menjaga kebersihan kelas supaya suasana belajar sentiasa selesa.",
+          "guide": "ki-ta ha-rus men-ja-ga ke-ber-si-han ke-las su-pa-ya su-a-sa-na be-la-jar sen-ti-a-sa se-le-sa",
+          "meaning": "We should keep the classroom clean so the study environment is always comfortable.",
+          "lang": "ms-MY",
+          "requireListenFirst": true
+        },
+        {
+          "id": "p-bm-3",
+          "group": "bahasa",
+          "subject": "Bahasa Melayu",
+          "phrase": "Selepas tamat waktu sekolah, kami terus pulang ke rumah.",
+          "guide": "se-le-pas ta-mat wak-tu se-ko-lah, ka-mi te-rus pu-lang ke ru-mah",
+          "meaning": "After school ends, we go straight home.",
+          "lang": "ms-MY",
+          "requireListenFirst": true
+        },
+        {
+          "id": "p-bm-4",
+          "group": "bahasa",
+          "subject": "Bahasa Melayu",
+          "phrase": "Semua murid beratur dengan tertib sebelum masuk ke perpustakaan sekolah.",
+          "guide": "se-mu-a mu-rid be-ra-tur de-ngan ter-tib se-be-lum ma-suk ke per-pus-ta-ka-an se-ko-lah",
+          "meaning": "All students line up neatly before entering the school library.",
+          "lang": "ms-MY",
+          "requireListenFirst": true
+        },
+        {
+          "id": "p-bm-5",
+          "group": "bahasa",
+          "subject": "Bahasa Melayu",
+          "phrase": "Kita perlu menyemak semula jawapan supaya tidak kehilangan markah.",
+          "guide": "ki-ta per-lu me-nye-mak se-mu-la ja-wa-pan su-pa-ya ti-dak ke-hi-lang-an mar-kah",
+          "meaning": "We need to recheck our answers so that we do not lose marks.",
+          "lang": "ms-MY",
+          "requireListenFirst": true
+        },
+        {
+          "id": "p-demo-1",
+          "group": "together",
+          "isBrothersDemo": true,
+          "subject": "Chinese Dialogue",
+          "phrase": "好啊！每天大声朗读华语，我们的发音一定会越来越标准！",
+          "guide": "hǎo a! měi tiān dà shēng lǎng dú Huá yǔ, wǒ men de fā yīn yí dìng huì yuè lái yuè biāo zhǔn!",
+          "meaning": "Great! Reading Chinese aloud every day will definitely make our pronunciation more accurate!",
+          "lang": "zh-CN",
+          "svgId": "brothers-chat",
+          "dialogue": [
+            "John: 哥哥，我今天早上已经把书包准备好了，我们一起读华语吧！",
+            "Joseph: 好啊！每天大声朗读华语，我们的发音一定会越来越标准！"
+          ]
+        },
+        {
+          "id": "p-demo-2",
+          "group": "together",
+          "isBrothersDemo": true,
+          "subject": "Bahasa Melayu Dialogue",
+          "phrase": "Baik, John! Apabila kita berlatih setiap hari, sebutan kita semakin lancar.",
+          "guide": "Ba-ik, John! A-pa-bi-la ki-ta ber-la-tih se-ti-ap ha-ri, se-bu-tan ki-ta se-ma-kin lan-car.",
+          "meaning": "Sure, John! When we practise every day, our pronunciation becomes smoother.",
+          "lang": "ms-MY",
+          "svgId": "brothers-chat",
+          "dialogue": [
+            "John: Abang, mari kita berlatih membaca dialog Bahasa Melayu bersama-sama.",
+            "Joseph: Baik, John! Apabila kita berlatih setiap hari, sebutan kita semakin lancar."
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "pm1",
+          "round": 0,
+          "type": "input",
+          "placeholder": "Type number (x)",
+          "subject": "Math",
+          "topic": "Linear Equations (2-Day Check)",
+          "svgId": "balance-scale",
+          "prompt": "Solve for x: 3(x − 4) = 15. What is x? (Type number only)",
+          "answerText": "9",
+          "acceptedAnswers": [
+            "9",
+            "x=9",
+            "x = 9"
+          ],
+          "hint": "Divide both sides by 3 first: x − 4 = 5. Then add 4!",
+          "explain": "3(x − 4) = 15 → x − 4 = 5 → x = 9.",
+          "tutorNote": "2-day delayed check on Linear Equations with Brackets from Dec 13 miss.",
+          "tutor": {
+            "svgId": "balance-scale",
+            "concept": "When a bracket is multiplied by a number like 3(x − 4) = 15, either divide both sides by 3 first OR expand 3x − 12 = 15.",
+            "workedExample": "4(x − 2) = 20 → x − 2 = 5 → x = 7.",
+            "microCheck": {
+              "prompt": "In 6(y + 1) = 24, what is the first step to isolate (y + 1)?",
+              "options": [
+                "Multiply by 6",
+                "Divide both sides by 6"
+              ],
+              "answer": 1
+            },
+            "retryVariant": {
+              "type": "input",
+              "placeholder": "Type number (x)",
+              "prompt": "Solve for x: 5(x + 2) = 35. What is x? (Type number only)",
+              "answerText": "5",
+              "acceptedAnswers": [
+                "5",
+                "x=5",
+                "x = 5"
+              ],
+              "hint": "Divide both sides by 5 first: x + 2 = 7.",
+              "explain": "5(x + 2) = 35 → x + 2 = 7 → x = 5."
+            }
+          }
+        },
+        {
+          "id": "pm2",
+          "round": 0,
+          "type": "input",
+          "placeholder": "Type integer (e.g. 12)",
+          "subject": "Math",
+          "topic": "BODMAS with Negatives",
+          "svgId": "",
+          "prompt": "Evaluate: 20 − 4 × (−3) + 6 = ? (Watch the double minus sign!)",
+          "answerText": "38",
+          "acceptedAnswers": [
+            "38",
+            "+38"
+          ],
+          "hint": "Multiply first: 4 × (−3) = −12. Then 20 − (−12) = 20 + 12!",
+          "explain": "20 − (−12) + 6 = 20 + 12 + 6 = 38.",
+          "tutor": {
+            "svgId": "",
+            "concept": "BODMAS: Multiply BEFORE add/subtract. Subtracting a negative (− −) turns into PLUS (+)!",
+            "workedExample": "15 − 2 × (−4) = 15 − (−8) = 15 + 8 = 23.",
+            "microCheck": {
+              "prompt": "In 12 - 3 x (-2) + 5, which operation do you do FIRST?",
+              "options": [
+                "Multiply 3 x (-2)",
+                "Subtract 12 - 3"
+              ],
+              "answer": 0
+            },
+            "retryVariant": {
+              "type": "input",
+              "placeholder": "Type integer (e.g. 12)",
+              "prompt": "Evaluate: 18 − 5 × (−2) + 4 = ?",
+              "answerText": "32",
+              "acceptedAnswers": [
+                "32",
+                "+32"
+              ],
+              "hint": "5 × (−2) = −10. Then 18 − (−10) = 18 + 10!",
+              "explain": "18 + 10 + 4 = 32."
+            }
+          }
+        },
+        {
+          "id": "pm3",
+          "round": 0,
+          "type": "input",
+          "placeholder": "Type number (RM)",
+          "subject": "Math",
+          "topic": "Ratio Sharing (3-Part Difference)",
+          "svgId": "",
+          "prompt": "RM 150 is shared among Joseph, John, and Lola in the ratio 5 : 3 : 2. How much MORE does Joseph get than Lola? (Type number only)",
+          "answerText": "45",
+          "acceptedAnswers": [
+            "45",
+            "rm45",
+            "rm 45"
+          ],
+          "hint": "Total parts = 5 + 3 + 2 = 10. 1 part = RM 15. Difference = (5 − 2) = 3 parts!",
+          "explain": "Total parts = 10 → 1 part = RM 15. Joseph − Lola = 3 parts × 15 = RM 45.",
+          "tutor": {
+            "svgId": "",
+            "concept": "3-way ratio: Add ALL parts (5 + 3 + 2 = 10) to find 1 part, then multiply by the difference in parts.",
+            "workedExample": "RM 100 in 5:3:2 → 1 part = 10 → 5−2 = 3 parts = RM 30.",
+            "microCheck": {
+              "prompt": "In ratio 4 : 3 : 1, what is the TOTAL number of parts?",
+              "options": [
+                "8 parts",
+                "7 parts"
+              ],
+              "answer": 0
+            },
+            "retryVariant": {
+              "type": "input",
+              "placeholder": "Type number (RM)",
+              "prompt": "RM 180 is shared among Joseph, John, and Lola in the ratio 4 : 3 : 2. How much MORE does Joseph get than Lola? (Type number only)",
+              "answerText": "40",
+              "acceptedAnswers": [
+                "40",
+                "rm40",
+                "rm 40"
+              ],
+              "hint": "Total parts = 4 + 3 + 2 = 9. 1 part = 180 ÷ 9 = RM 20. Difference = (4 − 2) = 2 parts!",
+              "explain": "1 part = RM 20. Joseph − Lola = 2 parts × 20 = RM 40."
+            }
+          }
+        },
+        {
+          "id": "pm4",
+          "round": 0,
+          "type": "input",
+          "placeholder": "Type number (RM)",
+          "subject": "Math",
+          "topic": "Percentage Discount",
+          "svgId": "",
+          "prompt": "A Science encyclopedia costs RM 120. It has a 30% discount today. What is the SALE PRICE? (Type number only)",
+          "answerText": "84",
+          "acceptedAnswers": [
+            "84",
+            "rm84",
+            "rm 84"
+          ],
+          "hint": "10% of 120 = 12, so 30% = 3 × 12 = 36. Sale price = 120 − 36.",
+          "explain": "30% of RM 120 = RM 36. Sale price = 120 − 36 = RM 84.",
+          "tutor": {
+            "svgId": "",
+            "concept": "Find the discount amount first (percentage of the original price), then subtract that discount from the original price to get the sale price!",
+            "workedExample": "RM 80 with 30% off → 10% = 8 → 30% = 24 → 80 − 24 = RM 56.",
+            "microCheck": {
+              "prompt": "What is 20% of RM 150?",
+              "options": [
+                "RM 20",
+                "RM 30"
+              ],
+              "answer": 1
+            },
+            "retryVariant": {
+              "type": "input",
+              "placeholder": "Type number (RM)",
+              "prompt": "A backpack costs RM 140 with a 25% discount. What is the SALE PRICE? (Type number only)",
+              "answerText": "105",
+              "acceptedAnswers": [
+                "105",
+                "rm105",
+                "rm 105"
+              ],
+              "hint": "25% = 1/4 of 140 = 35. Subtract 35 from 140.",
+              "explain": "25% of 140 = RM 35. Sale price = 140 − 35 = RM 105."
+            }
+          }
+        },
+        {
+          "id": "pm5",
+          "round": 0,
+          "type": "input",
+          "placeholder": "Type integer (e.g. -2)",
+          "subject": "Math",
+          "topic": "Multi-Term Integers",
+          "svgId": "number-line",
+          "prompt": "Calculate: −11 + 17 − 13 + 4 = ? (Move left and right carefully!)",
+          "answerText": "-3",
+          "acceptedAnswers": [
+            "-3",
+            "−3"
+          ],
+          "hint": "−11 + 17 = +6. Then 6 − 13 = −7. Then −7 + 4 = ?",
+          "explain": "−11 + 17 = 6; 6 − 13 = −7; −7 + 4 = −3.",
+          "tutor": {
+            "svgId": "number-line",
+            "concept": "Go strictly left to right on the number line, or group positives (17 + 4 = 21) and negatives (−11 − 13 = −24)!",
+            "workedExample": "−8 + 12 − 9 = 4 − 9 = −5.",
+            "microCheck": {
+              "prompt": "What is −14 + 19?",
+              "options": [
+                "+5",
+                "−33"
+              ],
+              "answer": 0
+            },
+            "retryVariant": {
+              "type": "input",
+              "placeholder": "Type integer (e.g. -2)",
+              "prompt": "Calculate: −9 + 15 − 12 + 2 = ?",
+              "answerText": "-4",
+              "acceptedAnswers": [
+                "-4",
+                "−4"
+              ],
+              "hint": "−9 + 15 = 6; 6 − 12 = −6; −6 + 2 = ?",
+              "explain": "−9 + 15 − 12 + 2 = −4."
+            }
+          }
+        },
+        {
+          "id": "pc1",
+          "round": 1,
+          "type": "mcq",
+          "subject": "Chinese",
+          "topic": "Chinese Connectors",
+          "svgId": "",
+          "prompt": "选择最合适的关联词：_____他每天认真温习，_____成绩进步得很快。",
+          "options": [
+            "不但……而且……",
+            "既……又……",
+            "因为……所以……",
+            "只有……才……"
+          ],
+          "answer": 2,
+          "hint": "Check the relationship between the two clauses (addition, contrast, cause, or condition).",
+          "explain": "因为……所以…… connects a cause and its result (because..., therefore...).",
+          "tutorNote": "1-day delayed check after Dec 14 miss on 不但……而且……",
+          "tutor": {
+            "svgId": "",
+            "concept": "Match the connector pair to the relationship between Clause 1 and Clause 2: check whether the clauses show addition, contrast, cause-and-effect, or condition.",
+            "workedExample": "如果明天下雨，运动会就改期。(If it rains tomorrow, sports day will be postponed.)",
+            "microCheck": {
+              "prompt": "In 要是周末天气晴朗，我们就去公园散步。, what relationship do the two clauses show?",
+              "options": [
+                "Addition",
+                "Condition and result"
+              ],
+              "answer": 1
+            },
+            "retryVariant": {
+              "type": "mcq",
+              "prompt": "选择最合适的关联词：_____平时认真听讲，考试时_____能考出好成绩。",
+              "options": [
+                "不但……而且……",
+                "既……又……",
+                "因为……所以……",
+                "只有……才……"
+              ],
+              "answer": 3,
+              "hint": "Check the relationship between the two clauses (addition, contrast, cause, or condition).",
+              "explain": "只有……才…… connects a necessary condition and its result (only if..., then...).",
+              "topic": "Chinese Connectors"
+            }
+          }
+        },
+        {
+          "id": "pc2",
+          "round": 1,
+          "type": "builder",
+          "subject": "Chinese",
+          "topic": "Connectors Builder (Delayed Review)",
+          "svgId": "",
+          "prompt": "Arrange the blocks to build: 'Not only does Joseph love Science, he also enjoys Math.'",
+          "tiles": [
+            "约瑟",
+            "不但",
+            "喜欢科学，",
+            "而且",
+            "也喜欢数学。"
+          ],
+          "answerText": "约瑟 不但 喜欢科学， 而且 也喜欢数学。",
+          "acceptedAnswers": [
+            "约瑟 不但 喜欢科学， 而且 也喜欢数学。",
+            "約瑟 不但 喜歡科學， 而且 也喜歡數學。"
+          ],
+          "hint": "When both parts share ONE subject (约瑟), put 约瑟 FIRST before 不但!",
+          "explain": "约瑟不但喜欢科学，而且也喜欢数学。",
+          "tutorNote": "1-day delayed check on subject placement with 不但……而且……",
+          "tutor": {
+            "svgId": "chinese-bridge",
+            "concept": "When both clauses share ONE subject, place that shared subject once at the beginning before the first connector.",
+            "workedExample": "妹妹喜欢画画，也很会下棋。(One shared subject 妹妹 stays at the front.)",
+            "microCheck": {
+              "prompt": "When both actions are done by 小明, which sentence places the shared subject once in the right spot?",
+              "options": [
+                "一边小明听音乐，一边画画。",
+                "小明一边听音乐，一边画画。"
+              ],
+              "answer": 1
+            },
+            "retryVariant": {
+              "type": "builder",
+              "prompt": "Arrange the blocks: 'Not only did he finish the report, he also helped his brother.'",
+              "tiles": [
+                "他",
+                "不但",
+                "完成了报告，",
+                "而且",
+                "还帮助弟弟。"
+              ],
+              "answerText": "他 不但 完成了报告， 而且 还帮助弟弟。",
+              "acceptedAnswers": [
+                "他 不但 完成了报告， 而且 还帮助弟弟。",
+                "他 不但 完成了報告， 而且 還幫助弟弟。"
+              ],
+              "hint": "Subject (他) FIRST, then 不但……而且……",
+              "explain": "他不但完成了报告，而且还帮助弟弟。"
+            }
+          }
+        },
+        {
+          "id": "pc3",
+          "round": 1,
+          "type": "input",
+          "placeholder": "Type 2 Chinese characters",
+          "subject": "Chinese",
+          "topic": "Contrast Connectors",
+          "svgId": "",
+          "prompt": "填写正确的关联词（2个字）：虽然这道科学题很难，_____约瑟没有灰心。",
+          "answerText": "但是",
+          "acceptedAnswers": [
+            "但是",
+            "可是",
+            "然而",
+            "不过",
+            "不過"
+          ],
+          "hint": "虽然 (Although) pairs with _____ (but).",
+          "explain": "虽然……但是…… = Although..., (yet/but)...",
+          "tutor": {
+            "svgId": "",
+            "concept": "Concessive connector pairs link an obstacle or unexpected situation in Clause 1 with an outcome that still happens in Clause 2.",
+            "workedExample": "尽管路途很远，他还是按时到达了目的地。",
+            "microCheck": {
+              "prompt": "Which sentence shows an obstacle followed by an unexpected outcome?",
+              "options": [
+                "天黑了，我们打开灯。",
+                "外面刮大风，他还是出门去送伞。"
+              ],
+              "answer": 1
+            },
+            "retryVariant": {
+              "type": "input",
+              "placeholder": "Type 2 Chinese characters",
+              "prompt": "填写正确的关联词（2个字）：_____遇到困难，我们也要勇敢面对。",
+              "answerText": "即使",
+              "acceptedAnswers": [
+                "即使",
+                "就算",
+                "哪怕"
+              ],
+              "hint": "_____ (Even if) pairs with 也 (still/also).",
+              "explain": "即使……也…… = Even if..., still...",
+              "topic": "Contrast Connectors"
+            }
+          }
+        },
+        {
+          "id": "pc4",
+          "round": 1,
+          "type": "input",
+          "placeholder": "Type 2 Chinese characters",
+          "subject": "Chinese",
+          "topic": "Vocabulary in Context",
+          "svgId": "",
+          "prompt": "选择最合适的词语（坚持 / 放弃）填空：每天_____练习，华语自然会慢慢进步。",
+          "answerText": "坚持",
+          "acceptedAnswers": [
+            "坚持",
+            "堅持"
+          ],
+          "hint": "Choose the two-character Chinese verb that means never giving up.",
+          "explain": "坚持 (jiān chí) = persist / keep going.",
+          "tutor": {
+            "svgId": "",
+            "concept": "Look for context clues in the sentence (such as daily practice or never giving up) to choose the matching verb.",
+            "workedExample": "他每天早上都努力练习写字。(He practises writing diligently every morning.)",
+            "microCheck": {
+              "prompt": "Which action shows 努力 (working hard)?",
+              "options": [
+                "Practising every day even when tired",
+                "Quitting after one mistake"
+              ],
+              "answer": 0
+            },
+            "retryVariant": {
+              "type": "input",
+              "placeholder": "Type 2 Chinese characters",
+              "prompt": "选择最合适的词语（专心 / 分心）填空：做科学实验时，我们必须_____观察，不能东张西望。",
+              "answerText": "专心",
+              "acceptedAnswers": [
+                "专心",
+                "專心"
+              ],
+              "hint": "Choose the two-character Chinese word that means focusing attentively.",
+              "explain": "专心 (zhuān xīn) = concentrate / focus attentively."
+            }
+          }
+        },
+        {
+          "id": "pc5",
+          "round": 1,
+          "type": "mcq",
+          "subject": "Chinese",
+          "topic": "Reading Comprehension",
+          "svgId": "",
+          "passage": "短文：做科学实验时，如果我们保持水量和糖量不变，只改变水温，就能公平地找出水温如何影响糖溶解的速度。",
+          "prompt": "根据短文，为什么做实验时要保持水量和糖量不变？",
+          "options": [
+            "为了让糖不要溶解得太快",
+            "因为实验室里没有足够的水",
+            "为了节省记录实验的时间",
+            "为了确保实验测试公平准确"
+          ],
+          "answer": 3,
+          "hint": "Find the phrase after '就能' in the passage!",
+          "explain": "保持其他条件不变是为了让测试公平 (fair test)。",
+          "tutor": {
+            "svgId": "chinese-bridge",
+            "concept": "In Chinese comprehension, locate the keyword from the question (such as 为什么 = why) and read the surrounding sentence carefully to find the stated reason.",
+            "workedExample": "每天早睡早起，第二天上课就会更有精神。",
+            "microCheck": {
+              "prompt": "When a question asks 为什么 (why), what should you look for in the passage?",
+              "options": [
+                "The price of the book",
+                "The reason or purpose stated in the passage"
+              ],
+              "answer": 1
+            },
+            "retryVariant": {
+              "type": "mcq",
+              "passage": "短文：做完科学实验后，同学们先把玻璃烧杯冲刷完毕，再放回实验柜里，这样下次使用时既安全又方便。",
+              "prompt": "根据短文，为什么做完实验后要把冲刷完毕的烧杯放回实验柜里？",
+              "options": [
+                "为了下次使用时既安全又方便",
+                "为了减少抄写笔记的时间",
+                "因为教室里没有桌子",
+                "为了让水尽快蒸发"
+              ],
+              "answer": 0,
+              "hint": "回看短文最后一句，找出这样做的好处。",
+              "explain": "短文说明这样做是为了下次使用时既安全又方便。",
+              "svgId": ""
+            }
+          }
+        },
+        {
+          "id": "pb1",
+          "round": 2,
+          "type": "mcq",
+          "subject": "Bahasa Melayu",
+          "topic": "Peribahasa (2-Day Delayed Check)",
+          "svgId": "",
+          "prompt": "Apakah maksud peribahasa 'bagai aur dengan tebing'?",
+          "options": [
+            "Sentiasa bertengkar kerana perkara kecil",
+            "Berjalan sangat lambat seperti kura-kura",
+            "Tolong-menolong dan bekerjasama antara satu sama lain",
+            "Bekerja seorang diri tanpa bantuan sesiapa"
+          ],
+          "answer": 2,
+          "hint": "Bamboo (aur) and the riverbank (tebing) hold each other up!",
+          "explain": "Bagai aur dengan tebing bermaksud hidup tolong-menolong dan bekerjasama.",
+          "tutorNote": "2-day delayed check on Peribahasa missed on Dec 13.",
+          "tutor": {
+            "svgId": "",
+            "concept": "Peribahasa menggunakan perbandingan alam atau benda untuk menggambarkan sikap manusia. Contohnya, 'sediakan payung sebelum hujan' bermaksud membuat persediaan awal.",
+            "workedExample": "Mereka bergotong-royong membersihkan kelas.",
+            "microCheck": {
+              "prompt": "Apakah maksud peribahasa 'seperti katak di bawah tempurung'?",
+              "options": [
+                "Berlari sangat pantas",
+                "Cetek pengetahuan kerana tidak mengambil tahu hal luar"
+              ],
+              "answer": 1
+            },
+            "retryVariant": {
+              "type": "mcq",
+              "prompt": "Pilih ayat yang menggunakan peribahasa 'bagai aur dengan tebing' dengan BETUL:",
+              "options": [
+                "Dia tidur lewat malam bagai aur dengan tebing.",
+                "Kereta itu bergerak laju bagai aur dengan tebing.",
+                "Buah mangga itu masam bagai aur dengan tebing.",
+                "Joseph dan John saling membantu menyiapkan tugasan bagai aur dengan tebing."
+              ],
+              "answer": 3,
+              "hint": "Perhatikan situasi yang paling sesuai dengan maksud peribahasa ini dalam kehidupan seharian.",
+              "explain": "Saling membantu menyiapkan tugasan = bagai aur dengan tebing."
+            }
+          }
+        },
+        {
+          "id": "pb2",
+          "round": 2,
+          "type": "input",
+          "placeholder": "Type 1 BM word",
+          "subject": "Bahasa Melayu",
+          "topic": "Kata Hubung",
+          "prompt": "Isi tempat kosong (1 perkataan — Walaupun / Kerana): _____ latihan Bahasa Melayu itu agak sukar, Joseph tetap menyemaknya dengan teliti.",
+          "answerText": "Walaupun",
+          "acceptedAnswers": [
+            "walaupun",
+            "Walaupun"
+          ],
+          "hint": "Choose the Malay conjunction that shows contrast between the two clauses.",
+          "explain": "Walaupun = Although (shows contrast).",
+          "tutor": {
+            "svgId": "",
+            "concept": "Kata hubung menyambungkan dua klausa untuk menunjukkan hubungan seperti sebab, tujuan, atau pertentangan.",
+            "workedExample": "Dia penat, tetapi dia tetap menghabiskan kerja rumah.",
+            "microCheck": {
+              "prompt": "Dalam ayat 'Dia penat, tetapi dia tetap belajar', apakah fungsi kata hubung 'tetapi'?",
+              "options": [
+                "Pertentangan (contrast)",
+                "Masa (time)"
+              ],
+              "answer": 0
+            },
+            "retryVariant": {
+              "type": "input",
+              "placeholder": "Type 1 BM word",
+              "prompt": "Isi tempat kosong (1 perkataan — Walaupun / Kerana): _____ hujan turun dengan lebat, latihan sukan di padang terpaksa dibatalkan.",
+              "answerText": "Kerana",
+              "acceptedAnswers": [
+                "kerana",
+                "Kerana"
+              ],
+              "hint": "Choose the Malay conjunction that gives the reason for the cancellation.",
+              "explain": "Kerana = Because (shows cause/reason)."
+            }
+          },
+          "svgId": ""
+        },
+        {
+          "id": "pb3",
+          "round": 2,
+          "type": "input",
+          "placeholder": "Type 1 BM word",
+          "subject": "Bahasa Melayu",
+          "topic": "Imbuhan & Kata Kerja",
+          "svgId": "",
+          "prompt": "Isi tempat kosong (1 perkataan — membersihkan / dibersihkan): Makmal sains itu _____ oleh murid-murid Tingkatan 1 selepas eksperimen.",
+          "answerText": "dibersihkan",
+          "acceptedAnswers": [
+            "dibersihkan"
+          ],
+          "hint": "Check whether the sentence is active or passive, and choose the matching imbuhan.",
+          "explain": "Ayat Pasif with 'oleh' uses the passive verb 'dibersihkan'.",
+          "tutor": {
+            "svgId": "",
+            "concept": "Active (men-/mem-): Ali membaca buku. Passive (di-... oleh): Buku dibaca oleh Ali.",
+            "workedExample": "Buku itu disemak oleh Cikgu Ali.",
+            "microCheck": {
+              "prompt": "In \"Bilik darjah itu disapu oleh pengawas\", which word is the passive verb?",
+              "options": [
+                "menyapu",
+                "disapu"
+              ],
+              "answer": 1
+            },
+            "retryVariant": {
+              "type": "input",
+              "placeholder": "Type 1 BM word",
+              "prompt": "Isi tempat kosong (1 perkataan — menyusun / disusun): Nota sains itu _____ oleh Joseph dengan kemas di dalam fail.",
+              "answerText": "disusun",
+              "acceptedAnswers": [
+                "disusun"
+              ],
+              "hint": "Check whether the sentence is active or passive, and choose the matching imbuhan.",
+              "explain": "disusun oleh Joseph."
+            }
+          }
+        },
+        {
+          "id": "pb4",
+          "round": 2,
+          "type": "mcq",
+          "subject": "Bahasa Melayu",
+          "topic": "Pemahaman (2 Points from Petikan)",
+          "svgId": "",
+          "passage": "Petikan: Amalan mencatat nota ringkas selepas kelas sains amat bermanfaat kepada murid Tingkatan 1. Pertama, nota ringkas membantu murid mengingati istilah penting seperti kloroplas dan ketumpatan. Kedua, nota yang tersusun memudahkan murid membuat ulang kaji pantas sebelum ujian.",
+          "prompt": "Berdasarkan petikan di atas, apakah DUA faedah mencatat nota ringkas selepas kelas sains?",
+          "options": [
+            "Membantu murid melukis carta warna dan menghias kulit buku latihan.",
+            "Membantu mengingati istilah penting dan memudahkan ulang kaji pantas sebelum ujian.",
+            "Membantu mengingati istilah penting dan menggantikan semua buku teks di sekolah.",
+            "Mengurangkan waktu belajar di rumah dan membolehkan murid melangkau kelas sains."
+          ],
+          "answer": 1,
+          "hint": "Look after 'Pertama,' and 'Kedua,' in the petikan!",
+          "explain": "Kedua-dua isi dinyatakan selepas 'Pertama' dan 'Kedua'.",
+          "tutorNote": "Checks 2-point evidence extraction in Pemahaman.",
+          "tutor": {
+            "svgId": "",
+            "concept": "Dalam soalan pemahaman, baca petikan dengan teliti dan kenal pasti semua isi penting yang diminta oleh kata kunci soalan.",
+            "workedExample": "Penanda wacana seperti 'Pertama', 'Kedua', dan 'Selain itu' membantu mengesan isi penting dalam petikan.",
+            "microCheck": {
+              "prompt": "Dalam petikan BM, perkataan 'Selain itu' biasanya menandakan apa?",
+              "options": [
+                "Isi tambahan yang seterusnya",
+                "Penutup cerita yang tidak berkaitan"
+              ],
+              "answer": 0
+            },
+            "retryVariant": {
+              "type": "mcq",
+              "passage": "Petikan: Aktiviti berkumpulan di dalam makmal melatih murid berkomunikasi dengan berkesan. Selain itu, murid juga belajar bertolak ansur dan menghormati pendapat rakan.",
+              "prompt": "Berdasarkan petikan, apakah DUA kebaikan aktiviti berkumpulan?",
+              "options": [
+                "Melatih komunikasi berkesan dan memupuk sikap bertolak ansur serta menghormati pendapat rakan.",
+                "Melatih komunikasi berkesan dan membolehkan murid mengelak daripada membuat laporan makmal.",
+                "Memendekkan tempoh waktu rehat dan menggantikan semua ujian bertulis di kelas.",
+                "Mengurangkan jumlah buku latihan dan membenarkan murid bermain peralatan di makmal."
+              ],
+              "answer": 0,
+              "hint": "Combine the sentence before and after 'Selain itu'!",
+              "explain": "Kedua-dua isi terdapat dalam petikan."
+            }
+          }
+        },
+        {
+          "id": "pb5",
+          "round": 2,
+          "type": "builder",
+          "subject": "Bahasa Melayu",
+          "topic": "Bina Ayat (Ayat Pasif)",
+          "svgId": "",
+          "prompt": "Susun perkataan menjadi AYAT PASIF yang betul:",
+          "tiles": [
+            "Kertas kerja",
+            "itu",
+            "telah disemak",
+            "oleh",
+            "guru sains."
+          ],
+          "answerText": "Kertas kerja itu telah disemak oleh guru sains.",
+          "acceptedAnswers": [
+            "Kertas kerja itu telah disemak oleh guru sains."
+          ],
+          "hint": "Use Ayat Pasif order: Object + passive verb phrase + oleh + Agent.",
+          "explain": "Kertas kerja itu telah disemak oleh guru sains.",
+          "tutor": {
+            "svgId": "",
+            "concept": "Ayat Pasif (3rd person): Objek + (telah) di-[kata kerja] + oleh + Pelaku.",
+            "workedExample": "Bola itu ditendang oleh Joseph.",
+            "microCheck": {
+              "prompt": "Dalam ayat pasif 'Buku cerita itu dibaca oleh adik.', apakah OBJEK ayat tersebut?",
+              "options": [
+                "Buku cerita itu",
+                "Adik"
+              ],
+              "answer": 0
+            },
+            "retryVariant": {
+              "type": "builder",
+              "prompt": "Susun perkataan menjadi AYAT PASIF yang betul:",
+              "tiles": [
+                "Jadual belajar",
+                "tersebut",
+                "disediakan",
+                "oleh",
+                "Joseph."
+              ],
+              "answerText": "Jadual belajar tersebut disediakan oleh Joseph.",
+              "acceptedAnswers": [
+                "Jadual belajar tersebut disediakan oleh Joseph."
+              ],
+              "hint": "Start with the object receiving the action, then the passive verb and agent.",
+              "explain": "Jadual belajar tersebut disediakan oleh Joseph."
+            }
+          }
+        },
+        {
+          "id": "ps1",
+          "round": 3,
+          "type": "mcq",
+          "subject": "Science",
+          "topic": "Variables & Fair Test (Delayed Review)",
+          "prompt": "Joseph tests whether stirring makes salt dissolve faster in water. He uses 100 ml of warm water and 10 g of salt in both beakers, stirs Beaker A, and leaves Beaker B still. What is a CONSTANT variable he kept the SAME?",
+          "options": [
+            "Volume of water (100 ml) and mass of salt (10 g)",
+            "Whether the mixture is stirred or not",
+            "The time taken for salt to dissolve",
+            "The brand of stopwatch used"
+          ],
+          "answer": 0,
+          "hint": "Constant variable = kept the SAME in BOTH beakers for a fair test!",
+          "explain": "Manipulated = stirring (changed); Responding = dissolving time (measured); Constant = volume of water & mass of salt (same).",
+          "tutorNote": "1-day delayed check after Dec 14 miss on Constant variable.",
+          "tutor": {
+            "svgId": "variables",
+            "concept": "Constant variables are ALL conditions kept identical between Beaker A and Beaker B so only 1 thing is tested!",
+            "workedExample": "Testing how ramp height affects a toy car's rolling distance: same toy car, same floor surface, same release line = Constant variables.",
+            "microCheck": {
+              "prompt": "A student tests whether hot or cold water dissolves sugar faster using 100 ml of water and 5 g of sugar in both cups. Which is a CONSTANT variable?",
+              "options": [
+                "Water temperature (hot vs cold)",
+                "Mass of sugar (5 g) and volume of water (100 ml)"
+              ],
+              "answer": 1
+            },
+            "retryVariant": {
+              "type": "mcq",
+              "prompt": "A student tests how surface area affects evaporation using two dishes of different widths, each holding 50 ml of water in the same 30°C sunny room. Which is a CONSTANT variable?",
+              "options": [
+                "Colour of the notebook",
+                "Width (surface area) of the dish",
+                "Volume of water (50 ml) and room temperature",
+                "Time taken for water to evaporate"
+              ],
+              "answer": 2,
+              "hint": "Constant = kept the SAME in both dishes!",
+              "explain": "50 ml of water and room temperature are kept constant."
+            }
+          }
+        },
+        {
+          "id": "ps2",
+          "round": 3,
+          "type": "multi",
+          "subject": "Science",
+          "topic": "Lab Safety (2-Day Delayed Check)",
+          "prompt": "Select ALL SAFE rules to follow in a Form 1 Science laboratory:",
+          "options": [
+            "Sniff directly over a beaker to identify an unknown chemical",
+            "Report broken glassware to the teacher immediately without touching it bare-handed",
+            "Wear safety goggles when heating chemicals",
+            "Point the mouth of a heated test tube away from everyone"
+          ],
+          "answers": [
+            1,
+            2,
+            3
+          ],
+          "hint": "Select every action that protects your eyes, hands, and classmates during an experiment.",
+          "explain": "Options 2, 3, and 4 are safe lab rules. Never sniff directly over an unknown chemical.",
+          "tutorNote": "Delayed multi-select check on Form 1 Lab Safety.",
+          "tutor": {
+            "svgId": "",
+            "concept": "Always protect your eyes, hands, and classmates before heating or handling chemicals, and follow your teacher's instructions for any accident.",
+            "workedExample": "Label every beaker clearly and keep your workbench tidy and dry during experiments.",
+            "microCheck": {
+              "prompt": "Why should you NEVER point a heated test tube at a classmate?",
+              "options": [
+                "Hot liquid might spurt out and burn them",
+                "It cools down the Bunsen burner"
+              ],
+              "answer": 0
+            },
+            "retryVariant": {
+              "type": "multi",
+              "prompt": "Select ALL SAFE actions in a Form 1 Science laboratory:",
+              "options": [
+                "Keep flammable ethanol away from open flames",
+                "Tie back long hair and tuck in loose ties near a Bunsen burner",
+                "Wash hands thoroughly after handling specimens or chemicals",
+                "Taste a clear liquid to check if it is water"
+              ],
+              "answers": [
+                0,
+                1,
+                2
+              ],
+              "hint": "Select every action that prevents fire, entanglement, or chemical exposure in the lab.",
+              "explain": "Options 1, 2, and 3 are safe; tasting lab liquids is dangerous.",
+              "svgId": ""
+            }
+          }
+        },
+        {
+          "id": "ps3",
+          "round": 3,
+          "type": "input",
+          "placeholder": "Type float or sink",
+          "subject": "Science",
+          "topic": "Density (g/cm³)",
+          "svgId": "density-tank",
+          "prompt": "Pure water has a density of 1.0 g/cm³. A piece of plastic has a mass of 36 g and a volume of 40 cm³. Will it FLOAT or SINK in pure water? (Type float or sink)",
+          "answerText": "float",
+          "acceptedAnswers": [
+            "float",
+            "floats",
+            "it floats"
+          ],
+          "hint": "Use Density = Mass ÷ Volume, then compare your answer with water (1.0 g/cm³).",
+          "explain": "Density = 36 ÷ 40 = 0.9 g/cm³, which is LESS than water (1.0 g/cm³), so it FLOATS.",
+          "tutor": {
+            "svgId": "density-tank",
+            "concept": "Density = Mass ÷ Volume. An object denser than the liquid moves to the bottom; an object less dense stays at the surface.",
+            "workedExample": "Example calculation: Mass = 30 g, Volume = 15 cm³ → Density = 30 ÷ 15 = 2.0 g/cm³. Compare that result with the liquid's density to decide what happens.",
+            "microCheck": {
+              "prompt": "If an object has a density of 0.6 g/cm3 in pure water (1.0 g/cm3), it will:",
+              "options": [
+                "Sink",
+                "Float"
+              ],
+              "answer": 1
+            },
+            "retryVariant": {
+              "type": "input",
+              "placeholder": "Type float or sink",
+              "prompt": "A stone has a mass of 60 g and a volume of 25 cm³. Will it FLOAT or SINK in pure water (1.0 g/cm³)?",
+              "answerText": "sink",
+              "acceptedAnswers": [
+                "sink",
+                "sinks",
+                "it sinks"
+              ],
+              "hint": "Use Density = Mass ÷ Volume, then compare with water (1.0 g/cm³).",
+              "explain": "2.4 g/cm³ is denser than water (1.0), so it SINKS."
+            }
+          }
+        },
+        {
+          "id": "ps4",
+          "round": 3,
+          "type": "input",
+          "placeholder": "Type 2-word cell structure",
+          "subject": "Science",
+          "topic": "Cell Structure",
+          "prompt": "Which tough outer layer gives a PLANT cell its fixed, regular shape and is ABSENT in animal cells? (Type 2 words: cell ____)",
+          "answerText": "cell wall",
+          "acceptedAnswers": [
+            "cell wall"
+          ],
+          "hint": "It is a tough, rigid outer layer outside the cell membrane.",
+          "explain": "The cell wall (made of cellulose) gives plant cells their fixed shape.",
+          "tutor": {
+            "svgId": "",
+            "concept": "Plant cells have extra structures that animal cells lack, such as a tough outer layer for support and a large central sap-filled space.",
+            "workedExample": "The nucleus controls cell activities, while the large central vacuole stores water and cell sap.",
+            "microCheck": {
+              "prompt": "Which cell part is found in BOTH plant and animal cells?",
+              "options": [
+                "Large central vacuole",
+                "Cell membrane"
+              ],
+              "answer": 1
+            },
+            "retryVariant": {
+              "type": "input",
+              "placeholder": "Type 1 science word",
+              "prompt": "Which green organelle inside a PLANT cell contains chlorophyll for photosynthesis and is ABSENT in animal cells? (Type 1 word)",
+              "answerText": "chloroplast",
+              "acceptedAnswers": [
+                "chloroplast",
+                "chloroplasts"
+              ],
+              "hint": "It is the green plant-cell structure where photosynthesis takes place.",
+              "explain": "Chloroplasts contain chlorophyll and carry out photosynthesis in plant cells."
+            }
+          }
+        },
+        {
+          "id": "ps5",
+          "round": 3,
+          "type": "input",
+          "placeholder": "Type 1 hazard word",
+          "subject": "Science",
+          "topic": "Hazard Symbols",
+          "svgId": "",
+          "prompt": "A chemical bottle shows a SKULL AND CROSSBONES symbol. What hazard does this warn? (Type 1 word)",
+          "answerText": "toxic",
+          "acceptedAnswers": [
+            "toxic",
+            "poisonous",
+            "toxicity"
+          ],
+          "hint": "Skull and crossbones warns that swallowing or breathing it can be fatal!",
+          "explain": "Skull and crossbones = Toxic / Poisonous.",
+          "tutor": {
+            "svgId": "",
+            "concept": "Standard GHS hazard pictograms use universal symbols inside a red-bordered diamond to warn of specific laboratory dangers.",
+            "workedExample": "Concentrated sodium hydroxide can burn skin and damage surfaces.",
+            "microCheck": {
+              "prompt": "What does the Flame hazard symbol warn?",
+              "options": [
+                "Flammable (catches fire easily)",
+                "Explosive"
+              ],
+              "answer": 0
+            },
+            "retryVariant": {
+              "type": "input",
+              "placeholder": "Type 1 hazard word",
+              "prompt": "A bottle of concentrated acid shows liquid dripping onto a hand and metal bar. What hazard is this? (Type 1 word)",
+              "answerText": "corrosive",
+              "acceptedAnswers": [
+                "corrosive",
+                "corrosion"
+              ],
+              "hint": "Recall the hazard word for chemicals that burn skin or eat away metal.",
+              "explain": "Liquid dripping on hand/metal = Corrosive."
+            }
+          }
+        },
+        {
+          "id": "pe1",
+          "round": 4,
+          "type": "input",
+          "placeholder": "Type 'is' or 'are'",
+          "preStep": {
+            "label": "Step 1: Type the main noun BEFORE \"of\" first",
+            "placeholder": "Type main noun before \"of\"...",
+            "accepted": [
+              "jars",
+              "three jars"
+            ]
+          },
+          "subject": "English",
+          "topic": "SVA with 'of' (Delayed Review)",
+          "svgId": "english-fix",
+          "prompt": "Three jars of strawberry jam _____ arranged neatly on the shelf. (Step 1: type main noun before \"of\". Step 2: type is or are)",
+          "answerText": "are",
+          "acceptedAnswers": [
+            "are"
+          ],
+          "hint": "Step 1: Find the container noun right before 'of'. Is it singular (1) or plural (2+)?",
+          "explain": "Main noun before 'of' is 'jars' (plural) → are.",
+          "tutorNote": "1-day delayed check after Dec 14 miss on plural SVA with 'of'.",
+          "tutor": {
+            "svgId": "english-fix",
+            "concept": "Ignore the words after of! Look ONLY at the main noun BEFORE of to decide whether the subject is singular or plural.",
+            "workedExample": "In Two boxes of apples, the main noun is boxes (plural).",
+            "microCheck": {
+              "prompt": "In Four baskets of grapes, which word is the main subject noun before of?",
+              "options": [
+                "baskets",
+                "grapes"
+              ],
+              "answer": 0
+            },
+            "retryVariant": {
+              "type": "input",
+              "placeholder": "Type 'is' or 'are'",
+              "preStep": {
+                "label": "Step 1: Type the main noun BEFORE \"of\" first",
+                "placeholder": "Type main noun before \"of\"...",
+                "accepted": [
+                  "bottle",
+                  "one bottle"
+                ]
+              },
+              "prompt": "One bottle of cold apple juice _____ stored in the fridge. (Type is or are)",
+              "answerText": "is",
+              "acceptedAnswers": [
+                "is"
+              ],
+              "hint": "Step 1: Look at the noun right before \"of\". Does it name 1 thing or more than 1?",
+              "explain": "Main noun \"bottle\" is singular → is."
+            }
+          }
+        },
+        {
+          "id": "pe2",
+          "round": 4,
+          "type": "input",
+          "placeholder": "Type 'is' or 'are'",
+          "preStep": {
+            "label": "Step 1: Type the main noun BEFORE \"of\" first",
+            "placeholder": "Type main noun before \"of\"...",
+            "accepted": [
+              "packets",
+              "two packets"
+            ]
+          },
+          "subject": "English",
+          "topic": "SVA with 'of' (Practice)",
+          "svgId": "english-fix",
+          "prompt": "Two packets of brown sugar _____ kept inside the kitchen cabinet. (Step 1: type main noun before \"of\". Step 2: type is or are)",
+          "answerText": "are",
+          "acceptedAnswers": [
+            "are"
+          ],
+          "hint": "Step 1: Ignore the uncountable food after 'of'. Check the container noun right before 'of'!",
+          "explain": "Main noun 'packets' is plural → are.",
+          "tutor": {
+            "svgId": "english-fix",
+            "concept": "Even if the word after 'of' is uncountable (sugar, water, jam), count the containers BEFORE 'of'!",
+            "workedExample": "Five bags of rice ARE in the store.",
+            "microCheck": {
+              "prompt": "In Four cartons of milk _____ on the table, which verb fits?",
+              "options": [
+                "is (milk)",
+                "are (4 cartons)"
+              ],
+              "answer": 1
+            },
+            "retryVariant": {
+              "type": "input",
+              "placeholder": "Type 'is' or 'are'",
+              "preStep": {
+                "label": "Step 1: Type the main noun BEFORE \"of\" first",
+                "placeholder": "Type main noun before \"of\"...",
+                "accepted": [
+                  "tray",
+                  "a tray"
+                ]
+              },
+              "prompt": "A tray of lab equipment _____ ready on the bench. (Type is or are)",
+              "answerText": "is",
+              "acceptedAnswers": [
+                "is"
+              ],
+              "hint": "Step 1: Find the main noun right before \"of\" and check if it is singular or plural.",
+              "explain": "Main noun \"tray\" is singular → is."
+            }
+          }
+        },
+        {
+          "id": "pe3",
+          "round": 4,
+          "type": "input",
+          "placeholder": "Type 'is' or 'are'",
+          "preStep": {
+            "label": "Step 1: Type the main noun BEFORE \"of\" first",
+            "placeholder": "Type main noun before \"of\"...",
+            "accepted": [
+              "collection",
+              "a collection",
+              "the collection"
+            ]
+          },
+          "subject": "English",
+          "topic": "SVA with 'of' (Challenge)",
+          "svgId": "english-fix",
+          "prompt": "A collection of Form 1 Science notes _____ kept in Joseph's blue file. (Step 1: type main noun before \"of\". Step 2: type is or are)",
+          "answerText": "is",
+          "acceptedAnswers": [
+            "is"
+          ],
+          "hint": "Step 1: Look at the group noun right before 'of' (singular = 1, plural = 2+).",
+          "explain": "Main noun 'collection' is singular → is.",
+          "tutor": {
+            "svgId": "english-fix",
+            "concept": "Singular group nouns (such as 'bunch', 'bundle', 'team', 'row') before 'of' take a singular verb ('is') even if the noun after 'of' is plural.",
+            "workedExample": "A bunch of keys IS on the hook.",
+            "microCheck": {
+              "prompt": "In A bundle of old newspapers _____ beside the door, which word decides is/are?",
+              "options": [
+                "bundle",
+                "newspapers"
+              ],
+              "answer": 0
+            },
+            "retryVariant": {
+              "type": "input",
+              "placeholder": "Type 'is' or 'are'",
+              "preStep": {
+                "label": "Step 1: Type the main noun BEFORE \"of\" first",
+                "placeholder": "Type main noun before \"of\"...",
+                "accepted": [
+                  "piles",
+                  "two piles"
+                ]
+              },
+              "prompt": "Two piles of graded Science worksheets _____ on the desk. (Type is or are)",
+              "answerText": "are",
+              "acceptedAnswers": [
+                "are"
+              ],
+              "hint": "Step 1: Check whether the main noun right before \"of\" is singular (1) or plural (2+).",
+              "explain": "Main noun \"piles\" is plural → are."
+            }
+          }
+        },
+        {
+          "id": "pe4",
+          "round": 4,
+          "type": "input",
+          "placeholder": "Type base verb",
+          "subject": "English",
+          "topic": "did not + Verb Form",
+          "svgId": "english-fix",
+          "prompt": "Fix the verb: Joseph did not chose the first answer; he checked the passage twice. (Type the correct verb)",
+          "answerText": "choose",
+          "acceptedAnswers": [
+            "choose"
+          ],
+          "hint": "did ALREADY carries the past tense! Use the plain present-form verb (not chose).",
+          "explain": "did not + base verb → did not choose.",
+          "tutor": {
+            "svgId": "english-fix",
+            "concept": "After did / did not, NEVER use past tense or -s! Always use the plain base verb.",
+            "workedExample": "She did not speak (NOT spoke). / He did not finish late (NOT finished).",
+            "microCheck": {
+              "prompt": "Which is correct after did not?",
+              "options": [
+                "did not went",
+                "did not go"
+              ],
+              "answer": 1
+            },
+            "retryVariant": {
+              "type": "input",
+              "placeholder": "Type base verb",
+              "prompt": "Fix the verb: The students did not broke any glass beakers during the experiment. (Type the correct verb)",
+              "answerText": "break",
+              "acceptedAnswers": [
+                "break"
+              ],
+              "hint": "After did not, use the plain verb form (not broke).",
+              "explain": "did not break."
+            }
+          }
+        },
+        {
+          "id": "pe5",
+          "round": 4,
+          "type": "multi",
+          "subject": "English",
+          "topic": "did not + SVA Combined (Delayed Review)",
+          "svgId": "english-fix",
+          "prompt": "Select ALL sentences that are 100% grammatically CORRECT:",
+          "options": [
+            "Joseph did not rush, and the list of his answers is completely accurate.",
+            "Three jars of honey is sitting on the kitchen shelf.",
+            "Joseph did not rushed, and the stack of notes are on the table.",
+            "Two boxes of safety goggles are stored inside the science cabinet."
+          ],
+          "answers": [
+            0,
+            3
+          ],
+          "hint": "Check both verb form after did not and subject-verb agreement with the noun before of.",
+          "explain": "Options 1 and 4 are 100% correct. Option 2 has \"jars... is\"; Option 3 has \"did not rushed\" + \"stack... are\".",
+          "tutorNote": "1-day delayed check after Dec 14 miss on combined SVA + did not base verb.",
+          "tutor": {
+            "svgId": "english-fix",
+            "concept": "Double-check BOTH parts of a compound sentence: (1) did not + base verb; (2) noun before 'of' decides is/are.",
+            "workedExample": "She did not leave early, and two trays of beakers ARE clean.",
+            "microCheck": {
+              "prompt": "In \"Five crates of apples _____\", why is \"is\" WRONG?",
+              "options": [
+                "Because \"crates\" (before \"of\") is plural -> are",
+                "Because \"apples\" is singular"
+              ],
+              "answer": 0
+            },
+            "retryVariant": {
+              "type": "multi",
+              "prompt": "Select ALL sentences that are 100% grammatically CORRECT:",
+              "options": [
+                "He did not wrote the constant variable correctly.",
+                "A pile of Science workbooks are on the teacher's chair.",
+                "She did not forget her goggles, and a set of test tubes is ready.",
+                "Four bottles of distilled water are placed beside the sink."
+              ],
+              "answers": [
+                2,
+                3
+              ],
+              "hint": "Check verb form after did not and whether the main noun before of is singular or plural.",
+              "explain": "Options 3 and 4 are correct. Option 1 has \"did not wrote\" (use base verb \"write\" after \"did not\"); Option 2 has \"A pile ... are\" (singular \"pile\" takes \"is\")."
+            }
+          }
+        }
+      ]
+    }
+  }
+}
