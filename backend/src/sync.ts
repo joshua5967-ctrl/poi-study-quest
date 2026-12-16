@@ -63,8 +63,9 @@ export async function sync(env:Env,limit:number){
     let sent=0
     for(const [sheet,rows] of groups){
       const data=rows.map(r=>{
-        const n=r.row_id+1, end=r.destination==='Parent Tracker 2027'?'F':'I'
-        return {range:'Data!A'+n+':'+end+n,values:[JSON.parse(r.payload_json)]}
+        const vals=JSON.parse(r.payload_json) as unknown[]
+        const n=r.row_id+1, end=String.fromCharCode(64+vals.length)
+        return {range:'Data!A'+n+':'+end+n,values:[vals]}
       })
       let confirmed:Row[]=[], errCode='UNCONFIRMED'
       if(!sheet || PARENT_SHEET===ARCHIVE_SHEET){

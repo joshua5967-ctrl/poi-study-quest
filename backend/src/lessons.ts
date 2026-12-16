@@ -42,11 +42,12 @@ export function item(row:Row,hint:string|null,seedHex:string){
   const {lesson:l,base,variant}=material(row)
   const {lessonId,version,curriculum,edition,yearLevel,subject,language,spCode,textbookRef,title,ui,widgets}=l
   const srcPrompt=variant?.prompt??base.prompt
-  const {kind,text,options,support,visual}=srcPrompt
+  const {kind,text,options,support,visual,clarification}=srcPrompt
   // Derive shuffle bytes from a server-keyed HMAC seed so reconnects keep the
   // same order while preventing client-side inversion from instanceId.
   const choices:string[]=options?shuffleOptions(options,seedHex):[]
   const promptOut:Record<string,unknown>=kind==='choice'?{kind,text,options:choices}:{kind,text}
+  if(clarification) promptOut.clarification=clarification
   if(support) promptOut.support=support
   if(visual) promptOut.visual=visual
   return {instanceId:row.instance_id,expiresAt:row.expires_at,
@@ -191,10 +192,11 @@ export async function demoLessons(db:D1Database,secret:string,t=now()){
     const {lessonId,version,curriculum,edition,yearLevel,subject,language,spCode,textbookRef,title,ui,widgets}=l
     const ordered=roleOrder.flatMap(role=>(l.questions as Row[]).filter(q=>q.role===role))
     const questions=await Promise.all(ordered.map(async q=>{
-      const {kind,text,options,support,visual}=q.prompt
+      const {kind,text,options,support,visual,clarification}=q.prompt
       const prompt:Record<string,unknown>=kind==='choice'
         ?{kind,text,options:shuffleOptions(options,await shuffleSeed(secret,'demo:'+lessonId+':'+q.questionId))}
         :{kind,text}
+      if(clarification) prompt.clarification=clarification
       if(support) prompt.support=support
       if(visual) prompt.visual=visual
       return {questionId:q.questionId,role:q.role,preStep:q.preStep,prompt}

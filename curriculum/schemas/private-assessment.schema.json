@@ -76,6 +76,16 @@
               "uniqueItems": true
             }
           }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "text", "clarification"],
+          "properties": {
+            "kind": {"const": "reflection"},
+            "text": {"$ref": "#/definitions/text"},
+            "clarification": {"$ref": "#/definitions/text"}
+          }
         }
       ]
     },

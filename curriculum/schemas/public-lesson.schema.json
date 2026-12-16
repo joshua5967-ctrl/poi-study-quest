@@ -124,6 +124,18 @@
             "support": {"$ref": "#/definitions/promptSupport"},
             "visual": {"$ref": "#/definitions/questionVisual"}
           }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "text", "clarification"],
+          "properties": {
+            "kind": {"const": "reflection"},
+            "text": {"$ref": "#/definitions/text"},
+            "clarification": {"$ref": "#/definitions/text"},
+            "support": {"$ref": "#/definitions/promptSupport"},
+            "visual": {"$ref": "#/definitions/questionVisual"}
+          }
         }
       ]
     },

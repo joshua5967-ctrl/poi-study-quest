@@ -4,7 +4,7 @@
   "language": "en",
   "skillId": "lq_f1_sat_decisions_finance",
   "prerequisite": {
-    "foundationCard": "Sharp decision-makers check unit prices, weigh opportunity costs, question weak statistics, and avoid sunk-cost traps."
+    "foundationCard": "Understanding your own instincts around money, risk, and value is the foundation of sharp real-world decisions."
   },
   "mastery": {
     "maxRescueCycles": 2,
@@ -21,53 +21,31 @@
       "questionId": "q1_diag",
       "tag": "diagnostic",
       "acceptedAnswers": [
-        "Bottle B (RM0.70 per 100 ml vs. RM0.80 per 100 ml for Bottle A)."
+        "open_reflection"
       ],
       "tutorNote": {
-        "rationale": "Evaluates unit-price comparison for equal volume rather than headline sticker price.",
-        "source": "Weekend Life Quest Form 1 · Unit Pricing"
+        "rationale": "Diagnostic: financial temperament, saving vs spending inclination, and core personal interests.",
+        "source": "Weekend Life Quest Form 1 · Character Diagnostic"
       },
       "rescueCards": [
         {
-          "misconceptionId": "common_trap",
-          "match": [
-            "Bottle A, because RM4.00 is a smaller number than RM7.00.",
-            "Both cost the exact same per 100 ml.",
-            "Bottle A, because smaller bottles always cost less per ml."
-          ],
-          "hint": "Compare how much 1,000 ml would cost if you bought two 500 ml bottles (2 x RM4 = RM8) vs. RM7."
-        },
-        {
           "misconceptionId": "default",
           "match": [],
-          "hint": "Compare how much 1,000 ml would cost if you bought two 500 ml bottles (2 x RM4 = RM8) vs. RM7."
+          "hint": "There is no right or wrong answer — just share what you honestly think in your own words."
         }
       ],
       "retryVariants": [
         {
           "variantId": "q1_diag_v1",
           "prompt": {
-            "kind": "choice",
-            "text": "Cereal Pack X is 250 g for RM6.00. Cereal Pack Y is 500 g for RM10.50. If your family eats both before expiry, which has the lower unit price?",
-            "options": [
-              "Pack Y, because 500 g of Pack X would cost RM12.00.",
-              "Pack X, because RM6.00 is cheaper at checkout.",
-              "Both cost the same per gram.",
-              "Pack X saves RM4.50 per 500 g."
-            ]
+            "kind": "reflection",
+            "text": "If you earned RM150 from a weekend mini-project, how would you naturally split or use it?",
+            "clarification": "In simple words: Picture getting RM200 cash right now and nobody checks what you do with it. What pops into your head first — buying gear, games, food, saving for a bigger tech item, or investing it? Tell us why."
           },
           "acceptedAnswers": [
-            "Pack Y, because 500 g of Pack X would cost RM12.00."
+            "open_reflection"
           ],
           "misconceptions": [
-            {
-              "misconceptionId": "common_trap",
-              "match": [
-                "Pack X, because RM6.00 is cheaper at checkout.",
-                "Both cost the same per gram.",
-                "Pack X saves RM4.50 per 500 g."
-              ]
-            },
             {
               "misconceptionId": "default",
               "match": []
@@ -77,27 +55,14 @@
         {
           "variantId": "q1_diag_v2",
           "prompt": {
-            "kind": "choice",
-            "text": "A 200 g pack of almonds costs RM10. A 400 g pack costs RM18. Which pack gives better value per 100 g?",
-            "options": [
-              "The 400 g pack (RM4.50 per 100 g vs. RM5.00 per 100 g).",
-              "The 200 g pack because RM10 is less than RM18.",
-              "Both cost RM5.00 per 100 g.",
-              "The 200 g pack saves RM8 per 400 g."
-            ]
+            "kind": "reflection",
+            "text": "What is the first big item you would genuinely love to save up for on your own?",
+            "clarification": "In simple words: Picture getting RM200 cash right now and nobody checks what you do with it. What pops into your head first — buying gear, games, food, saving for a bigger tech item, or investing it? Tell us why."
           },
           "acceptedAnswers": [
-            "The 400 g pack (RM4.50 per 100 g vs. RM5.00 per 100 g)."
+            "open_reflection"
           ],
           "misconceptions": [
-            {
-              "misconceptionId": "common_trap",
-              "match": [
-                "The 200 g pack because RM10 is less than RM18.",
-                "Both cost RM5.00 per 100 g.",
-                "The 200 g pack saves RM8 per 400 g."
-              ]
-            },
             {
               "misconceptionId": "default",
               "match": []
@@ -110,53 +75,31 @@
       "questionId": "q2_prac",
       "tag": "practice",
       "acceptedAnswers": [
-        "Giving up half your headphones fund and delaying the headphones by months."
+        "open_reflection"
       ],
       "tutorNote": {
-        "rationale": "Applies opportunity cost to digital vs. durable purchase trade-offs.",
-        "source": "Weekend Life Quest Form 1 · Opportunity Cost"
+        "rationale": "Diagnostic: independent thinking, contrarian reasoning, and personal value hierarchy.",
+        "source": "Weekend Life Quest Form 1 · Character Diagnostic"
       },
       "rescueCards": [
         {
-          "misconceptionId": "common_trap",
-          "match": [
-            "Zero cost because you already had RM80 in your wallet.",
-            "Only the 5 minutes it took to click Buy.",
-            "RM80 gained in game value."
-          ],
-          "hint": "Ask: what concrete goal are you giving up or delaying if you spend that RM80 now?"
-        },
-        {
           "misconceptionId": "default",
           "match": [],
-          "hint": "Ask: what concrete goal are you giving up or delaying if you spend that RM80 now?"
+          "hint": "There is no right or wrong answer — just share what you honestly think in your own words."
         }
       ],
       "retryVariants": [
         {
           "variantId": "q2_prac_v1",
           "prompt": {
-            "kind": "choice",
-            "text": "You have 2 free hours on Saturday afternoon. You can either build your robotics mini-project or scroll short videos. If you scroll videos, what is your opportunity cost?",
-            "options": [
-              "The progress you could have made on your robotics mini-project.",
-              "Nothing, because scrolling is free.",
-              "The cost of your home Wi-Fi bill.",
-              "Zero, because Saturday has 24 hours."
-            ]
+            "kind": "reflection",
+            "text": "Name one thing people hype up that you would never waste your own money on — why?",
+            "clarification": "In simple words: Is there a trend, brand, game skin, drink, or social media habit that everyone hypes up, but you secretly think is not worth the money or time? Share your honest take!"
           },
           "acceptedAnswers": [
-            "The progress you could have made on your robotics mini-project."
+            "open_reflection"
           ],
           "misconceptions": [
-            {
-              "misconceptionId": "common_trap",
-              "match": [
-                "Nothing, because scrolling is free.",
-                "The cost of your home Wi-Fi bill.",
-                "Zero, because Saturday has 24 hours."
-              ]
-            },
             {
               "misconceptionId": "default",
               "match": []
@@ -166,27 +109,14 @@
         {
           "variantId": "q2_prac_v2",
           "prompt": {
-            "kind": "choice",
-            "text": "You have RM50 and must choose between a coding book you will use all year or a trendy gadget you will forget in a week. Choosing the gadget costs you what?",
-            "options": [
-              "A full year of value from the coding book.",
-              "Nothing, because both cost RM50.",
-              "RM100 total.",
-              "Only the walk to the shop."
-            ]
+            "kind": "reflection",
+            "text": "What is something underrated that you think gives way more value than people realize?",
+            "clarification": "In simple words: Is there a trend, brand, game skin, drink, or social media habit that everyone hypes up, but you secretly think is not worth the money or time? Share your honest take!"
           },
           "acceptedAnswers": [
-            "A full year of value from the coding book."
+            "open_reflection"
           ],
           "misconceptions": [
-            {
-              "misconceptionId": "common_trap",
-              "match": [
-                "Nothing, because both cost RM50.",
-                "RM100 total.",
-                "Only the walk to the shop."
-              ]
-            },
             {
               "misconceptionId": "default",
               "match": []
@@ -199,53 +129,31 @@
       "questionId": "q3_prac",
       "tag": "practice",
       "acceptedAnswers": [
-        "RM180 per year"
+        "open_reflection"
       ],
       "tutorNote": {
-        "rationale": "Recognizes subscription creep by annualizing recurring monthly expenses.",
-        "source": "Weekend Life Quest Form 1 · Subscription Math"
+        "rationale": "Diagnostic: natural skepticism, evidence standards, and critical-thinking instincts.",
+        "source": "Weekend Life Quest Form 1 · Character Diagnostic"
       },
       "rescueCards": [
         {
-          "misconceptionId": "common_trap",
-          "match": [
-            "RM120 per year",
-            "RM150 per year",
-            "RM60 per year"
-          ],
-          "hint": "Multiply RM15 by 12 months (15 x 10 + 15 x 2)."
-        },
-        {
           "misconceptionId": "default",
           "match": [],
-          "hint": "Multiply RM15 by 12 months (15 x 10 + 15 x 2)."
+          "hint": "There is no right or wrong answer — just share what you honestly think in your own words."
         }
       ],
       "retryVariants": [
         {
           "variantId": "q3_prac_v1",
           "prompt": {
-            "kind": "choice",
-            "text": "Two small app subscriptions cost RM12/month and RM8/month. What is their combined annual cost?",
-            "options": [
-              "RM240 per year",
-              "RM200 per year",
-              "RM120 per year",
-              "RM144 per year"
-            ]
+            "kind": "reflection",
+            "text": "Have you ever seen a viral claim or ad that fooled people? What gave it away to you?",
+            "clarification": "In simple words: Think of ads on YouTube, TikTok, or game stores. What clues make you think \"Hmm, that sounds fake\" vs what actually convinces you something is legit?"
           },
           "acceptedAnswers": [
-            "RM240 per year"
+            "open_reflection"
           ],
           "misconceptions": [
-            {
-              "misconceptionId": "common_trap",
-              "match": [
-                "RM200 per year",
-                "RM120 per year",
-                "RM144 per year"
-              ]
-            },
             {
               "misconceptionId": "default",
               "match": []
@@ -255,27 +163,14 @@
         {
           "variantId": "q3_prac_v2",
           "prompt": {
-            "kind": "choice",
-            "text": "Buying a RM9 bubble tea twice every week for 50 weeks costs how much in a year?",
-            "options": [
-              "RM900 per year",
-              "RM450 per year",
-              "RM180 per year",
-              "RM500 per year"
-            ]
+            "kind": "reflection",
+            "text": "Before you buy or try something new, what do you usually check first?",
+            "clarification": "In simple words: Think of ads on YouTube, TikTok, or game stores. What clues make you think \"Hmm, that sounds fake\" vs what actually convinces you something is legit?"
           },
           "acceptedAnswers": [
-            "RM900 per year"
+            "open_reflection"
           ],
           "misconceptions": [
-            {
-              "misconceptionId": "common_trap",
-              "match": [
-                "RM450 per year",
-                "RM180 per year",
-                "RM500 per year"
-              ]
-            },
             {
               "misconceptionId": "default",
               "match": []
@@ -288,53 +183,31 @@
       "questionId": "q4_prac",
       "tag": "practice",
       "acceptedAnswers": [
-        "A sample of 5 students for 1 day is far too small and short to prove a real effect."
+        "open_reflection"
       ],
       "tutorNote": {
-        "rationale": "Builds critical-thinking defense against tiny-sample and misleading marketing statistics.",
-        "source": "Weekend Life Quest Form 1 · Spotting Weak Claims"
+        "rationale": "Diagnostic: trade-off reasoning, opportunity-cost intuition, and decision maturity.",
+        "source": "Weekend Life Quest Form 1 · Character Diagnostic"
       },
       "rescueCards": [
         {
-          "misconceptionId": "common_trap",
-          "match": [
-            "Because 80% is an even number.",
-            "Because students never need focus.",
-            "Because ads are always 100% accurate if they include a percentage."
-          ],
-          "hint": "Look at the fine print: how reliable is 4 out of 5 people over just 1 day?"
-        },
-        {
           "misconceptionId": "default",
           "match": [],
-          "hint": "Look at the fine print: how reliable is 4 out of 5 people over just 1 day?"
+          "hint": "There is no right or wrong answer — just share what you honestly think in your own words."
         }
       ],
       "retryVariants": [
         {
           "variantId": "q4_prac_v1",
           "prompt": {
-            "kind": "choice",
-            "text": "A sneaker ad says \"3 out of 3 runners loved this shoe!\" What critical question should you ask first?",
-            "options": [
-              "Were only 3 people asked, and were they paid or sponsored to say that?",
-              "What colour were the shoelaces?",
-              "Did the ad use big bold fonts?",
-              "Is 3 out of 3 equal to 50%?"
-            ]
+            "kind": "reflection",
+            "text": "When you have two fun options on a weekend and only time for one, how do you usually pick?",
+            "clarification": "In simple words: Maybe you skipped a game to finish a build, or skipped snacks to save for something bigger. Tell us about a trade-off you actually made and how you felt after."
           },
           "acceptedAnswers": [
-            "Were only 3 people asked, and were they paid or sponsored to say that?"
+            "open_reflection"
           ],
           "misconceptions": [
-            {
-              "misconceptionId": "common_trap",
-              "match": [
-                "What colour were the shoelaces?",
-                "Did the ad use big bold fonts?",
-                "Is 3 out of 3 equal to 50%?"
-              ]
-            },
             {
               "misconceptionId": "default",
               "match": []
@@ -344,27 +217,14 @@
         {
           "variantId": "q4_prac_v2",
           "prompt": {
-            "kind": "choice",
-            "text": "A social video shows one person making RM500 in a day from a secret trick and sells a RM99 guide. What is the smartest critical check?",
-            "options": [
-              "One cherry-picked story proves nothing — check average results and why they need to sell a guide.",
-              "Buy the guide immediately before it sells out.",
-              "Assume everyone who buys it gets RM500 every day.",
-              "Share it with friends without checking."
-            ]
+            "kind": "reflection",
+            "text": "Tell us about a tough choice you made recently — would you make the same choice again?",
+            "clarification": "In simple words: Maybe you skipped a game to finish a build, or skipped snacks to save for something bigger. Tell us about a trade-off you actually made and how you felt after."
           },
           "acceptedAnswers": [
-            "One cherry-picked story proves nothing — check average results and why they need to sell a guide."
+            "open_reflection"
           ],
           "misconceptions": [
-            {
-              "misconceptionId": "common_trap",
-              "match": [
-                "Buy the guide immediately before it sells out.",
-                "Assume everyone who buys it gets RM500 every day.",
-                "Share it with friends without checking."
-              ]
-            },
             {
               "misconceptionId": "default",
               "match": []
@@ -377,53 +237,31 @@
       "questionId": "q5_prac",
       "tag": "practice",
       "acceptedAnswers": [
-        "In Year 2, you earn 5% on RM1,050 (your original RM1,000 plus Year 1’s RM50 interest)."
+        "open_reflection"
       ],
       "tutorNote": {
-        "rationale": "Explains the core mechanism of compounding vs. simple interest.",
-        "source": "Weekend Life Quest Form 1 · Compounding"
+        "rationale": "Diagnostic: deep intrinsic interests (used to personalize Form 1 Math, Science, and BM examples).",
+        "source": "Weekend Life Quest Form 1 · Interest Mapping"
       },
       "rescueCards": [
         {
-          "misconceptionId": "common_trap",
-          "match": [
-            "Because the bank randomly doubles the rate every year.",
-            "Because you secretly deposited another RM1,000.",
-            "You do not — you always earn exactly RM50 forever."
-          ],
-          "hint": "Check what balance the 5% rate is applied to at the start of Year 2."
-        },
-        {
           "misconceptionId": "default",
           "match": [],
-          "hint": "Check what balance the 5% rate is applied to at the start of Year 2."
+          "hint": "There is no right or wrong answer — just share what you honestly think in your own words."
         }
       ],
       "retryVariants": [
         {
           "variantId": "q5_prac_v1",
           "prompt": {
-            "kind": "choice",
-            "text": "Which habit takes best advantage of compounding over 10 years?",
-            "options": [
-              "Starting early with consistent savings and leaving the returns invested.",
-              "Waiting 9 years and trying to catch up in the final year.",
-              "Withdrawing all gains every month to spend on snacks.",
-              "Keeping cash under a mattress where it earns 0%."
-            ]
+            "kind": "reflection",
+            "text": "What kind of YouTube videos or articles do you click on purely out of curiosity?",
+            "clarification": "In simple words: If there were no exams and you could spend Saturday learning anything — coding, gaming strategy, sports, finance, cars, space, music, design, or history — what pulls you in?"
           },
           "acceptedAnswers": [
-            "Starting early with consistent savings and leaving the returns invested."
+            "open_reflection"
           ],
           "misconceptions": [
-            {
-              "misconceptionId": "common_trap",
-              "match": [
-                "Waiting 9 years and trying to catch up in the final year.",
-                "Withdrawing all gains every month to spend on snacks.",
-                "Keeping cash under a mattress where it earns 0%."
-              ]
-            },
             {
               "misconceptionId": "default",
               "match": []
@@ -433,27 +271,14 @@
         {
           "variantId": "q5_prac_v2",
           "prompt": {
-            "kind": "choice",
-            "text": "With 10% compound growth on RM100, Year 1 gives RM10 (total RM110). How much does Year 2 add?",
-            "options": [
-              "RM11, because 10% of RM110 is RM11.",
-              "RM10, because interest never grows.",
-              "RM1, because the rate shrinks.",
-              "RM20, because it doubles every year."
-            ]
+            "kind": "reflection",
+            "text": "If you could master one non-school skill this year, what would it be and why?",
+            "clarification": "In simple words: If there were no exams and you could spend Saturday learning anything — coding, gaming strategy, sports, finance, cars, space, music, design, or history — what pulls you in?"
           },
           "acceptedAnswers": [
-            "RM11, because 10% of RM110 is RM11."
+            "open_reflection"
           ],
           "misconceptions": [
-            {
-              "misconceptionId": "common_trap",
-              "match": [
-                "RM10, because interest never grows.",
-                "RM1, because the rate shrinks.",
-                "RM20, because it doubles every year."
-              ]
-            },
             {
               "misconceptionId": "default",
               "match": []
@@ -466,53 +291,31 @@
       "questionId": "q6_stretch",
       "tag": "stretch",
       "acceptedAnswers": [
-        "Leave and enjoy the remaining 90 minutes doing something better — the RM20 is already spent either way."
+        "open_reflection"
       ],
       "tutorNote": {
-        "rationale": "HOTS stretch: identifies and avoids the sunk-cost fallacy in real-world decisions.",
-        "source": "Weekend Life Quest Form 1 · Cognitive Biases"
+        "rationale": "Diagnostic: risk appetite, analytical vs gut decision-making style, and loss aversion.",
+        "source": "Weekend Life Quest Form 1 · Decision Temperament"
       },
       "rescueCards": [
         {
-          "misconceptionId": "common_trap",
-          "match": [
-            "Force yourself to suffer for 90 more minutes just because you paid RM20.",
-            "Buy a RM15 popcorn too so you feel committed.",
-            "Watch the movie twice to get your money’s worth."
-          ],
-          "hint": "Can staying in the seat bring the RM20 back? Compare your two options for the NEXT 90 minutes."
-        },
-        {
           "misconceptionId": "default",
           "match": [],
-          "hint": "Can staying in the seat bring the RM20 back? Compare your two options for the NEXT 90 minutes."
+          "hint": "There is no right or wrong answer — just share what you honestly think in your own words."
         }
       ],
       "retryVariants": [
         {
           "variantId": "q6_stretch_v1",
           "prompt": {
-            "kind": "choice",
-            "text": "You spent 2 hours coding a game mechanic that clearly feels boring to play. What avoids the sunk-cost trap?",
-            "options": [
-              "Keep what you learned, scrap the boring mechanic, and test a more fun version.",
-              "Spend 10 more hours polishing a mechanic nobody enjoys just because you already spent 2 hours.",
-              "Force your friends to pretend it is fun.",
-              "Delete your entire project and never code again."
-            ]
+            "kind": "reflection",
+            "text": "Do you usually prefer playing it safe for a sure result, or taking a calculated risk for a bigger upside? Why?",
+            "clarification": "In simple words: Imagine Option A gives you RM50 for sure. Option B flips a coin — heads you get RM120, tails you get nothing. Which feels right to your gut, and why?"
           },
           "acceptedAnswers": [
-            "Keep what you learned, scrap the boring mechanic, and test a more fun version."
+            "open_reflection"
           ],
           "misconceptions": [
-            {
-              "misconceptionId": "common_trap",
-              "match": [
-                "Spend 10 more hours polishing a mechanic nobody enjoys just because you already spent 2 hours.",
-                "Force your friends to pretend it is fun.",
-                "Delete your entire project and never code again."
-              ]
-            },
             {
               "misconceptionId": "default",
               "match": []
@@ -522,27 +325,14 @@
         {
           "variantId": "q6_stretch_v2",
           "prompt": {
-            "kind": "choice",
-            "text": "You bought a RM25 book, read 40 pages, and realize it is way too dull and off-topic for your goal. What is the rational move?",
-            "options": [
-              "Switch to a better book that actually helps you — the RM25 is already spent.",
-              "Force yourself to read all 400 pages just because you paid RM25.",
-              "Buy the sequel too.",
-              "Stop reading books forever."
-            ]
+            "kind": "reflection",
+            "text": "When a choice feels risky, what helps you decide whether to go for it?",
+            "clarification": "In simple words: Imagine Option A gives you RM50 for sure. Option B flips a coin — heads you get RM120, tails you get nothing. Which feels right to your gut, and why?"
           },
           "acceptedAnswers": [
-            "Switch to a better book that actually helps you — the RM25 is already spent."
+            "open_reflection"
           ],
           "misconceptions": [
-            {
-              "misconceptionId": "common_trap",
-              "match": [
-                "Force yourself to read all 400 pages just because you paid RM25.",
-                "Buy the sequel too.",
-                "Stop reading books forever."
-              ]
-            },
             {
               "misconceptionId": "default",
               "match": []
@@ -555,53 +345,31 @@
       "questionId": "q7_stretch",
       "tag": "stretch",
       "acceptedAnswers": [
-        "Choice A (RM20 guaranteed vs. Choice B’s expected value of 0.10 x RM100 = RM10)."
+        "open_reflection"
       ],
       "tutorNote": {
-        "rationale": "HOTS stretch: computes expected value to evaluate risk vs. guaranteed reward.",
-        "source": "Weekend Life Quest Form 1 · Expected Value"
+        "rationale": "Diagnostic: sunk-cost sensitivity, adaptability, and persistence vs stubbornness.",
+        "source": "Weekend Life Quest Form 1 · Character Diagnostic"
       },
       "rescueCards": [
         {
-          "misconceptionId": "common_trap",
-          "match": [
-            "Choice B, because RM100 is bigger than RM20.",
-            "Both have the exact same expected value.",
-            "Choice B, because 10% means you almost always win."
-          ],
-          "hint": "Multiply 10% (0.10) by RM100 to find the average payout of Choice B, then compare with RM20."
-        },
-        {
           "misconceptionId": "default",
           "match": [],
-          "hint": "Multiply 10% (0.10) by RM100 to find the average payout of Choice B, then compare with RM20."
+          "hint": "There is no right or wrong answer — just share what you honestly think in your own words."
         }
       ],
       "retryVariants": [
         {
           "variantId": "q7_stretch_v1",
           "prompt": {
-            "kind": "choice",
-            "text": "Game 1 gives RM15 guaranteed. Game 2 gives a 25% (1 in 4) chance of RM40. Which has higher expected value?",
-            "options": [
-              "Game 1 (RM15 vs. 25% of RM40 = RM10).",
-              "Game 2, because RM40 is more than RM15.",
-              "Both equal RM15.",
-              "Game 2 equals RM30."
-            ]
+            "kind": "reflection",
+            "text": "Have you ever kept watching a boring movie or playing a frustrating match just because you already started? Why?",
+            "clarification": "In simple words: When you already put a lot of effort into something that is going badly, do you tend to keep pushing stubbornly, or can you cut your losses and try a fresh approach? Why?"
           },
           "acceptedAnswers": [
-            "Game 1 (RM15 vs. 25% of RM40 = RM10)."
+            "open_reflection"
           ],
           "misconceptions": [
-            {
-              "misconceptionId": "common_trap",
-              "match": [
-                "Game 2, because RM40 is more than RM15.",
-                "Both equal RM15.",
-                "Game 2 equals RM30."
-              ]
-            },
             {
               "misconceptionId": "default",
               "match": []
@@ -611,27 +379,14 @@
         {
           "variantId": "q7_stretch_v2",
           "prompt": {
-            "kind": "choice",
-            "text": "A lucky draw ticket costs RM5 and gives a 1% (1 in 100) chance to win RM200. What is the expected payout per ticket?",
-            "options": [
-              "RM2 (so on average you lose RM3 per RM5 ticket).",
-              "RM200 per ticket.",
-              "RM20 per ticket.",
-              "RM5 per ticket."
-            ]
+            "kind": "reflection",
+            "text": "How do you personally tell the difference between \"do not give up yet\" and \"time to switch strategy\"?",
+            "clarification": "In simple words: When you already put a lot of effort into something that is going badly, do you tend to keep pushing stubbornly, or can you cut your losses and try a fresh approach? Why?"
           },
           "acceptedAnswers": [
-            "RM2 (so on average you lose RM3 per RM5 ticket)."
+            "open_reflection"
           ],
           "misconceptions": [
-            {
-              "misconceptionId": "common_trap",
-              "match": [
-                "RM200 per ticket.",
-                "RM20 per ticket.",
-                "RM5 per ticket."
-              ]
-            },
             {
               "misconceptionId": "default",
               "match": []
@@ -644,53 +399,31 @@
       "questionId": "q8_trans",
       "tag": "transfer",
       "acceptedAnswers": [
-        "Buy just the 1 shirt for RM25 and keep the other RM25 saved."
+        "open_reflection"
       ],
       "tutorNote": {
-        "rationale": "Transfers real-world framing awareness to resist unnecessary bundle promotions.",
-        "source": "Weekend Life Quest Form 1 · Promo Framing"
+        "rationale": "Diagnostic: entrepreneurial curiosity, empathy for users, and creative problem framing.",
+        "source": "Weekend Life Quest Form 1 · Interest Mapping"
       },
       "rescueCards": [
         {
-          "misconceptionId": "common_trap",
-          "match": [
-            "Spend RM50 on 3 shirts because you \"saved\" RM25.",
-            "Spend RM100 on 6 shirts for even more savings.",
-            "Buy 3 shirts even though 2 will stay unworn in the closet."
-          ],
-          "hint": "Compare total cash leaving your wallet: RM25 vs. RM50."
-        },
-        {
           "misconceptionId": "default",
           "match": [],
-          "hint": "Compare total cash leaving your wallet: RM25 vs. RM50."
+          "hint": "There is no right or wrong answer — just share what you honestly think in your own words."
         }
       ],
       "retryVariants": [
         {
           "variantId": "q8_trans_v1",
           "prompt": {
-            "kind": "choice",
-            "text": "An online cart has a RM35 book. Checkout says \"Add RM45 more for FREE RM6 shipping!\" What is the rational choice?",
-            "options": [
-              "Pay the RM6 shipping (RM41 total) instead of spending RM45 on stuff you do not need.",
-              "Add RM45 of random gadgets just to avoid RM6 shipping.",
-              "Add RM100 more so shipping feels extra free.",
-              "Assume free shipping always saves money no matter what you add."
-            ]
+            "kind": "reflection",
+            "text": "What everyday annoyance at school or home do you wish someone invented a fix for?",
+            "clarification": "In simple words: Think of something annoying for students, families, or gamers that you wish someone fixed. What small service, tool, or product would you create to solve it?"
           },
           "acceptedAnswers": [
-            "Pay the RM6 shipping (RM41 total) instead of spending RM45 on stuff you do not need."
+            "open_reflection"
           ],
           "misconceptions": [
-            {
-              "misconceptionId": "common_trap",
-              "match": [
-                "Add RM45 of random gadgets just to avoid RM6 shipping.",
-                "Add RM100 more so shipping feels extra free.",
-                "Assume free shipping always saves money no matter what you add."
-              ]
-            },
             {
               "misconceptionId": "default",
               "match": []
@@ -700,27 +433,14 @@
         {
           "variantId": "q8_trans_v2",
           "prompt": {
-            "kind": "choice",
-            "text": "A snack stall sells 1 waffle for RM5 or 4 waffles for RM16. You are alone and only hungry for 1 waffle. What makes the most sense?",
-            "options": [
-              "Buy 1 waffle for RM5 so you save RM11 and waste no food.",
-              "Buy 4 waffles for RM16 because each waffle is RM4.",
-              "Buy 8 waffles for RM32.",
-              "Throw away 3 waffles to enjoy the discount."
-            ]
+            "kind": "reflection",
+            "text": "If you had RM100 seed money to start a tiny weekend project, what would you try?",
+            "clarification": "In simple words: Think of something annoying for students, families, or gamers that you wish someone fixed. What small service, tool, or product would you create to solve it?"
           },
           "acceptedAnswers": [
-            "Buy 1 waffle for RM5 so you save RM11 and waste no food."
+            "open_reflection"
           ],
           "misconceptions": [
-            {
-              "misconceptionId": "common_trap",
-              "match": [
-                "Buy 4 waffles for RM16 because each waffle is RM4.",
-                "Buy 8 waffles for RM32.",
-                "Throw away 3 waffles to enjoy the discount."
-              ]
-            },
             {
               "misconceptionId": "default",
               "match": []
@@ -733,53 +453,31 @@
       "questionId": "q9_ret",
       "tag": "retention",
       "acceptedAnswers": [
-        "opportunity cost",
-        "Opportunity cost",
-        "Opportunity Cost"
+        "open_reflection"
       ],
       "tutorNote": {
-        "rationale": "Delayed retention check for the opportunity cost concept.",
-        "source": "Weekend Life Quest Form 1 · Decision Vocabulary"
+        "rationale": "Diagnostic: decision-making philosophy and process vs outcome thinking.",
+        "source": "Weekend Life Quest Form 1 · Character Diagnostic"
       },
       "rescueCards": [
         {
-          "misconceptionId": "wrong_term",
-          "match": [
-            "sunk cost",
-            "unit price",
-            "compound interest",
-            "discount"
-          ],
-          "hint": "First word starts with O (opportunity), second word is cost."
-        },
-        {
           "misconceptionId": "default",
           "match": [],
-          "hint": "First word starts with O (opportunity), second word is cost."
+          "hint": "There is no right or wrong answer — just share what you honestly think in your own words."
         }
       ],
       "retryVariants": [
         {
           "variantId": "q9_ret_v1",
           "prompt": {
-            "kind": "text",
-            "text": "Giving up a RM160 headphone goal to buy a RM80 game skin is an example of what two-word concept?"
+            "kind": "reflection",
+            "text": "What is one decision rule you want to stick to as you enter secondary school?",
+            "clarification": "In simple words: Sometimes a careless choice turns out okay by luck, and a careful choice hits bad luck. How do YOU judge whether a decision was truly smart?"
           },
           "acceptedAnswers": [
-            "opportunity cost",
-            "Opportunity cost",
-            "Opportunity Cost"
+            "open_reflection"
           ],
           "misconceptions": [
-            {
-              "misconceptionId": "wrong_term",
-              "match": [
-                "sunk cost",
-                "unit price",
-                "compound interest",
-                "discount"
-              ]
-            },
             {
               "misconceptionId": "default",
               "match": []
@@ -789,24 +487,14 @@
         {
           "variantId": "q9_ret_v2",
           "prompt": {
-            "kind": "text",
-            "text": "What two-word term describes what you sacrifice whenever you choose Option A over Option B?"
+            "kind": "reflection",
+            "text": "How can you tell after a choice whether you made a good decision or just got lucky?",
+            "clarification": "In simple words: Sometimes a careless choice turns out okay by luck, and a careful choice hits bad luck. How do YOU judge whether a decision was truly smart?"
           },
           "acceptedAnswers": [
-            "opportunity cost",
-            "Opportunity cost",
-            "Opportunity Cost"
+            "open_reflection"
           ],
           "misconceptions": [
-            {
-              "misconceptionId": "wrong_term",
-              "match": [
-                "sunk cost",
-                "unit price",
-                "compound interest",
-                "discount"
-              ]
-            },
             {
               "misconceptionId": "default",
               "match": []

@@ -8,7 +8,7 @@
   "language": "en",
   "spCode": "LQ-SUN-01",
   "textbookRef": "Weekend Life Quest · Sunday: Communication, Habits & Mini-Builder",
-  "title": "Clear Speaker, Habits & Mini-Builder",
+  "title": "How You Think, Talk & Build",
   "ui": {
     "textSize": "large",
     "motion": "system"
@@ -18,10 +18,10 @@
       "id": "science-process",
       "params": {
         "steps": [
-          "Start with your main point",
-          "Give one clear reason and example",
-          "Attach a habit to a daily cue",
-          "Plan, build small, and test"
+          "Share how your mind works naturally",
+          "There is no right or wrong answer",
+          "Tap simpler words anytime you want help",
+          "Your real words help us design cooler quests"
         ]
       }
     }
@@ -30,19 +30,14 @@
     {
       "questionId": "q1_diag",
       "role": "diagnostic",
-      "preStep": "Listeners follow best when they hear your main point first, then why, then an example.",
+      "preStep": "Think about the last time you were excited to tell someone about something cool.",
       "prompt": {
-        "kind": "choice",
-        "text": "You want to explain why your class should have a reading corner. Which order makes your idea clearest?",
-        "options": [
-          "State your main idea first, give one clear reason, then share an example.",
-          "Start with a random story and never say your main idea.",
-          "Talk as fast as possible without pausing.",
-          "Repeat \"I want it\" five times without giving a reason."
-        ],
+        "kind": "reflection",
+        "text": "When you have a cool idea in your head, how do you like to explain it best — talking out loud, drawing a picture, or acting/showing an example?",
+        "clarification": "In simple words: Imagine explaining your favorite game to someone new. Do you prefer just talking, sketching it on paper, or showing them hands-on? Tell us which feels easiest for you and why.",
         "visual": {
           "kind": "context-scene",
-          "caption": "1. Main Point → 2. Reason → 3. Example",
+          "caption": "Talking, drawing, or showing — which feels most natural to you?",
           "params": {
             "scene": "pitch-stage"
           }
@@ -52,19 +47,14 @@
     {
       "questionId": "q2_prac",
       "role": "practice",
-      "preStep": "Good listeners check they understood the other person before jumping in.",
+      "preStep": "Be honest about what happens inside when people disagree — everyone feels this sometimes.",
       "prompt": {
-        "kind": "choice",
-        "text": "Your partner explains their idea for a Lego tower. What shows active listening?",
-        "options": [
-          "Make eye contact, let them finish, and repeat back their main idea to check you understood.",
-          "Interrupt halfway to say your idea is better.",
-          "Stare at the ceiling and wait for your turn to talk.",
-          "Start taking apart their bricks while they are speaking."
-        ],
+        "kind": "reflection",
+        "text": "Imagine you and a teammate have two totally different ideas for a school project. How do you usually feel, and what do you do?",
+        "clarification": "In simple words: When someone disagrees with your idea, do you usually stay quiet, try to mix both ideas, explain your idea louder, or let them go first? Tell us what you really feel inside.",
         "visual": {
           "kind": "context-scene",
-          "caption": "Listen first, then reflect back what you heard.",
+          "caption": "Two different ideas on one team — how do you naturally handle it?",
           "params": {
             "scene": "pitch-stage"
           }
@@ -74,41 +64,14 @@
     {
       "questionId": "q3_prac",
       "role": "practice",
-      "preStep": "You can disagree with an idea while still respecting the person.",
+      "preStep": "Everyone gets stuck sometimes — noticing what happens in your head is a superpower.",
       "prompt": {
-        "kind": "choice",
-        "text": "Your teammate suggests using thin tissue paper to hold heavy coins on a bridge. How do you disagree politely?",
-        "options": [
-          "I like how light tissue paper is, and I think folded cardboard will hold heavier coins — shall we test both?",
-          "That is a silly idea, nobody uses tissue paper.",
-          "Fine, do whatever you want, I am not helping.",
-          "Grab the scissors and throw their paper away."
-        ],
+        "kind": "reflection",
+        "text": "Think of something hard you got stuck on recently (a puzzle, sport move, or school question). What happened inside your head when it felt tough?",
+        "clarification": "In simple words: When a question or game level feels super hard, what is the first feeling you get — annoyed, curious, wanting to quit, or wanting to beat it? What helped you?",
         "visual": {
           "kind": "context-scene",
-          "caption": "Respect the person, improve the idea, and test it.",
-          "params": {
-            "scene": "pitch-stage"
-          }
-        }
-      }
-    },
-    {
-      "questionId": "q4_prac",
-      "role": "practice",
-      "preStep": "A habit sticks best when you hook it right after something you already do every day.",
-      "prompt": {
-        "kind": "choice",
-        "text": "You want to remember to pack your school bag every night. Which habit plan is strongest?",
-        "options": [
-          "Right after I brush my teeth at night, I will pack my school bag.",
-          "I will try to remember sometime whenever I feel like it.",
-          "I will hope someone reminds me every single night.",
-          "I will pack my bag only on Mondays."
-        ],
-        "visual": {
-          "kind": "context-scene",
-          "caption": "Cue (brush teeth) → Action (pack bag) → Win (calm morning).",
+          "caption": "What happens inside your mind when you hit a tough wall?",
           "params": {
             "scene": "habit-loop"
           }
@@ -116,21 +79,33 @@
       }
     },
     {
-      "questionId": "q5_prac",
+      "questionId": "q4_prac",
       "role": "practice",
-      "preStep": "Change your room setup so the good habit is easy to see and easy to start.",
+      "preStep": "Imagine a giant craft table with unlimited supplies just for you.",
       "prompt": {
-        "kind": "choice",
-        "text": "You want to read 10 pages before bed every night. What environment tweak makes this easiest?",
-        "options": [
-          "Place your book right on your pillow in the morning so it is waiting for you.",
-          "Hide your book at the bottom of a closed cupboard.",
-          "Leave a noisy tablet playing games next to your pillow.",
-          "Promise yourself you will look for a book at midnight."
-        ],
+        "kind": "reflection",
+        "text": "If you had a whole Sunday afternoon with any Lego, cardboard, craft tools, or tablet apps you wanted, what would you build first?",
+        "clarification": "In simple words: No rules and no marks! If you could build anything — a robot, a treehouse model, a board game, a comic, or a gadget — what would you create and what would it do?",
         "visual": {
           "kind": "context-scene",
-          "caption": "Make good habits obvious and easy to reach.",
+          "caption": "Unlimited supplies on Sunday — what is your dream build?",
+          "params": {
+            "scene": "mini-builder"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q5_prac",
+      "role": "practice",
+      "preStep": "Different people feel proud for different reasons — tell us what lights you up.",
+      "prompt": {
+        "kind": "reflection",
+        "text": "What kind of praise, moment, or achievement makes you feel genuinely proud of yourself?",
+        "clarification": "In simple words: Think of a moment recently when you smiled and thought \"Yes, I did it!\" Was it beating a hard challenge, helping someone, hearing a compliment, or finishing something neatly?",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "What makes you feel truly proud inside?",
           "params": {
             "scene": "habit-loop"
           }
@@ -140,21 +115,16 @@
     {
       "questionId": "q6_stretch",
       "role": "stretch",
-      "preStep": "Good builders plan and measure before cutting so materials are not wasted.",
+      "preStep": "Noticing which habits feel easy vs annoying helps us make routines feel smoother.",
       "prompt": {
-        "kind": "choice",
-        "text": "Your Sunday Mini-Builder challenge is making a desk organizer from a cereal box in 45 minutes. What is the best build order?",
-        "options": [
-          "Sketch the compartments, measure and mark lines, cut and tape, then test with real pencils.",
-          "Cut random holes first and hope your pencils fit later.",
-          "Spend 40 minutes painting before checking if the box stands up.",
-          "Glue the box shut so nothing can go inside."
-        ],
+        "kind": "reflection",
+        "text": "What is one daily habit that feels super easy for you, and one daily habit that feels annoying to start?",
+        "clarification": "In simple words: For example, brushing teeth might feel easy, while tidying your desk or starting Chinese practice might feel annoying. Name one easy habit and one hard one, and tell us why!",
         "visual": {
           "kind": "context-scene",
-          "caption": "Plan → Measure → Build → Test with real items.",
+          "caption": "One easy habit + one annoying habit — what makes the difference?",
           "params": {
-            "scene": "mini-builder"
+            "scene": "habit-loop"
           }
         }
       }
@@ -162,41 +132,14 @@
     {
       "questionId": "q7_stretch",
       "role": "stretch",
-      "preStep": "When a test fails, treat it as a clue — change one thing and test again.",
+      "preStep": "Pretend you are the teacher for 10 minutes today!",
       "prompt": {
-        "kind": "choice",
-        "text": "Your paper bridge bends and collapses when you place 5 coins on it. What does a strong Mini-Builder do next?",
-        "options": [
-          "Fold the paper into an accordion ridge for strength and test with 5 coins again.",
-          "Decide you are bad at building and throw the paper away.",
-          "Put 20 coins on the same flat sheet to see if magic happens.",
-          "Blame the coins for being too heavy."
-        ],
+        "kind": "reflection",
+        "text": "If you could be the teacher and teach your parents or brother one thing you know or love, what would you teach them?",
+        "clarification": "In simple words: What is something YOU are good at or know lots of fun facts about — like a game trick, sport skill, animal facts, or drawing? Tell us what you would teach!",
         "visual": {
           "kind": "context-scene",
-          "caption": "Test failed? Spot the weak spot, upgrade one thing, re-test.",
-          "params": {
-            "scene": "mini-builder"
-          }
-        }
-      }
-    },
-    {
-      "questionId": "q8_trans",
-      "role": "transfer",
-      "preStep": "Combine clear speaking (Point + Reason + Example) with a real weekend plan.",
-      "prompt": {
-        "kind": "choice",
-        "text": "You want to pitch a 30-minute Sunday family game night. Which pitch is most persuasive?",
-        "options": [
-          "Let us play Uno at 8 pm tonight! It helps everyone relax together, and last month we laughed so much during the final round.",
-          "I am bored so everyone has to play with me right now.",
-          "Board games exist in shops and some cards are red.",
-          "Nobody ever plays with me."
-        ],
-        "visual": {
-          "kind": "context-scene",
-          "caption": "Point + Reason + Example makes your family pitch clear and warm.",
+          "caption": "You are the teacher today — what topic would you love to teach?",
           "params": {
             "scene": "pitch-stage"
           }
@@ -204,17 +147,35 @@
       }
     },
     {
-      "questionId": "q9_ret",
-      "role": "retention",
-      "preStep": "In a habit loop, there are three parts: the reminder that starts it, the action, and the win.",
+      "questionId": "q8_trans",
+      "role": "transfer",
+      "preStep": "Your honest answer here helps us make your weekday lessons way more interesting for you!",
       "prompt": {
-        "kind": "text",
-        "text": "What short 3-letter word names the daily reminder that starts a habit (like brushing your teeth)?",
+        "kind": "reflection",
+        "text": "When a teacher or tutor explains something new, what makes it feel boring vs what makes it suddenly click and feel fun?",
+        "clarification": "In simple words: Think about lessons you liked vs lessons that made you yawn. Do short stories, animations, jokes, real-life examples, or mini-challenges help you pay attention better?",
         "visual": {
           "kind": "context-scene",
-          "caption": "? → Action → Win",
+          "caption": "Help us understand what makes a lesson click for your brain!",
           "params": {
-            "scene": "habit-loop"
+            "scene": "mini-builder"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q9_ret",
+      "role": "retention",
+      "preStep": "Think about yourself one year from now as you grow into Standard 4.",
+      "prompt": {
+        "kind": "reflection",
+        "text": "In your own words, what is one cool skill or strength you want to grow stronger at this year?",
+        "clarification": "In simple words: Pick anything you care about — speaking confidently, drawing, football, Chinese, Math, coding, or staying calm. Tell us what you want to level up this year!",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "What superpower do you want to level up this year?",
+          "params": {
+            "scene": "mini-builder"
           }
         }
       }

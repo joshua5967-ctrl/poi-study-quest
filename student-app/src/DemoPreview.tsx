@@ -9,7 +9,7 @@ import {LanguageSupport} from './LanguageSupport'
 
 type DemoQuestion={
   questionId:string,role:string,preStep:string,
-  prompt:{kind:'choice'|'text',text:string,options?:string[],support?:PromptSupport,visual?:QVis}
+  prompt:{kind:'choice'|'text'|'reflection',text:string,options?:string[],clarification?:string,support?:PromptSupport,visual?:QVis}
 }
 type DemoLesson={
   lessonId:string,version:number,curriculum:string,edition:string,yearLevel:string,subject:string,
@@ -33,6 +33,7 @@ export function DemoPreview(){
   const [showIntro,setShowIntro]=useState(false)
   const [showBreak,setShowBreak]=useState(false)
   const [showWeek,setShowWeek]=useState(false)
+  const [showClarify,setShowClarify]=useState(false)
   const [picked,setPicked]=useState('')
   const reducedMotion=useReducedMotion()
 
@@ -68,6 +69,7 @@ export function DemoPreview(){
     setLevel(nextLevel)
     setShowBreak(false)
     setShowIntro(false)
+    setShowClarify(false)
     setPicked('')
     setQIdx(0)
     const first=lessons.find(l=>l.yearLevel===nextLevel)
@@ -78,12 +80,14 @@ export function DemoPreview(){
     setShowBreak(false)
     setShowWeek(false)
     setShowIntro(false)
+    setShowClarify(false)
     setPicked('')
     setQIdx(0)
   }
   function selectQ(idx:number){
     setShowBreak(false)
     setShowWeek(false)
+    setShowClarify(false)
     setQIdx(idx)
     setPicked('')
   }
@@ -196,10 +200,23 @@ export function DemoPreview(){
         <div lang={current.language}>
           <QuestionVisual key={current.lessonId+'-'+q.questionId} visual={q.prompt.visual} reduced={reduced}/>
           <p className="question">{q.prompt.text}</p>
+          {q.prompt.kind==='reflection' && <div className="reflect-box" lang="en">
+            <p className="reflect-note">💭 No right or wrong answer — student shares what they honestly think in their own words (saved for character &amp; interest insights).</p>
+            {q.prompt.clarification && <>
+              <button type="button" className={'lang-btn'+(showClarify?' active':'')} aria-expanded={showClarify}
+                onClick={()=>setShowClarify(v=>!v)}>
+                {showClarify?'Hide simpler explanation':'💬 Confused? Explain in simpler words'}
+              </button>
+              {showClarify && <p className="clarify-card">{q.prompt.clarification}</p>}
+            </>}
+          </div>}
           <LanguageSupport key={'lang-'+current.lessonId+'-'+q.questionId} language={current.language} text={q.prompt.text} support={q.prompt.support} requirePractice={current.language==='zh'}/>
           {q.prompt.kind==='choice'?(q.prompt.options??[]).map((o,i)=><button type="button" className="choice" key={o}
             aria-pressed={picked===o} onClick={()=>setPicked(o)}>
             <b>{'ABCDEF'[i]}</b>{o}</button>):
+            q.prompt.kind==='reflection'?<label lang="en">Student own-words reflection preview
+              <textarea rows={4} value={picked} placeholder="Demo preview — students type their own real thoughts here (not graded right/wrong)" onChange={e=>setPicked(e.target.value)}/>
+            </label>:
             <label lang="en">Student text input preview<input autoComplete="off" value={picked} placeholder="Demo preview — typing here is not graded or saved" onChange={e=>setPicked(e.target.value)}/></label>}
         </div>
 

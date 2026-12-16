@@ -21,7 +21,7 @@ export type ScheduleSummary={today:DayPlan,week:DayPlan[]}
 export type Item={
   instanceId:string,questionId:string,role:string,preStep:string,hint:string|null,cycle:number,
   lesson:{lessonId:string,title:string,subject:string,yearLevel:string,language:string,widgets:WidgetReference[],ui:LessonUI},
-  prompt:{text:string,kind:'choice'|'text',options?:string[],support?:PromptSupport,visual?:QuestionVisual}
+  prompt:{text:string,kind:'choice'|'text'|'reflection',options?:string[],clarification?:string,support?:PromptSupport,visual?:QuestionVisual}
 }
 export type Summary={
   xpTotal:number,attemptsToday:number,correctToday:number,reviewsDue:number,day:string,
@@ -76,7 +76,7 @@ export async function api<T>(route:string,body?:object,id?:string,signal?:AbortS
   if(r.status!==200) throw new ApiError(r)
   return r.json()
 }
-export type Receipt=Omit<Attempt,'answer'> & {acknowledged:boolean,correct:boolean,xpDelta:number,next:{kind:string,text?:string}}
+export type Receipt=Omit<Attempt,'answer'> & {acknowledged:boolean,correct:boolean,xpDelta:number,reflection?:boolean,next:{kind:string,text?:string}}
 export function matches(r:Receipt,a:Attempt){
   return r?.acknowledged===true && r.attemptId===a.attemptId && r.instanceId===a.instanceId &&
     typeof r.correct==='boolean' && Number.isInteger(r.xpDelta) && !!r.next?.kind

@@ -217,7 +217,9 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
           ok:receipt.correct,
           id:Date.now(),
           reduced:lessonReduced.current,
-          text:receipt.correct?(receipt.xpDelta?'✨ Correct! +'+receipt.xpDelta+' XP':'✨ Good work on the retry.'):
+          text:receipt.reflection
+            ?('💭 Thanks for sharing your real thoughts!'+(receipt.xpDelta?' +'+receipt.xpDelta+' XP':''))
+            :receipt.correct?(receipt.xpDelta?'✨ Correct! +'+receipt.xpDelta+' XP':'✨ Good work on the retry.'):
             '💡 '+(receipt.next.text??(receipt.next.kind==='retry'?'Let’s try another example.':'Let’s revisit an earlier skill.'))
         })
       }
@@ -308,10 +310,14 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
 function Lesson({item,answer,change,send,busy}:{item:Item,answer:string,change:(s:string)=>void,send:()=>void,busy:boolean}){
   const [step,setStep]=useState(0)
   const [showVisual,setShowVisual]=useState(false)
+  const [showClarify,setShowClarify]=useState(false)
   const [zhPractice,setZhPractice]=useState({speakDone:false,writeDone:false})
   const {lesson:l,prompt:p}=item
+  const isReflection=p.kind==='reflection'
   const needsZhPractice=l.language==='zh'
   const zhReady=!needsZhPractice || (zhPractice.speakDone && zhPractice.writeDone)
+  const answerLen=[...answer.trim()].length
+  const answerReady=isReflection?(answerLen>=3 && [...answer].length<=500):(answerLen>0 && [...answer].length<=500)
   const reduced=useReducedMotion() || l.ui.motion==='reduced'
   const isRetry=!!item.hint || item.cycle>0
   const isStretch=item.role==='stretch'
@@ -321,9 +327,9 @@ function Lesson({item,answer,change,send,busy}:{item:Item,answer:string,change:(
   const total=cards.length+widgets.length
   const canRefresher=!showIntroWidgets && (item.role==='practice' || isStretch || isRetry) && l.widgets.length>0
   return <section className={'paper lesson '+l.ui.textSize}>
-    <div className="flex flex-wrap justify-between gap-3"><span className="tag">{l.subject} · {isStretch?'level-up challenge':item.role}</span>
+    <div className="flex flex-wrap justify-between gap-3"><span className="tag">{l.subject} · {isReflection?'open reflection':isStretch?'level-up challenge':item.role}</span>
       <b>{item.cycle?'Retry '+item.cycle+' / 2':total>0?'Step '+(step+1)+' of '+(total+1):'Question'}</b></div>
-    {isStretch && <div className="stretch-banner" role="note">⭐ LEVEL-UP CHALLENGE — Unlocked for strong accuracy!</div>}
+    {isStretch && !isReflection && <div className="stretch-banner" role="note">⭐ LEVEL-UP CHALLENGE — Unlocked for strong accuracy!</div>}
     <h2 className="my-5" lang={l.language}>{l.title}</h2>
     {total>0 && <progress value={step+1} max={total+1} aria-label="Lesson progress"/>}
     <motion.div className="my-6" key={step} initial={reduced?false:{opacity:0,y:14}} animate={{opacity:1,y:0}} transition={{duration:reduced?0:0.28}}>
@@ -338,9 +344,25 @@ function Lesson({item,answer,change,send,busy}:{item:Item,answer:string,change:(
         </div>}
         <QuestionVisual visual={p.visual} reduced={!!reduced}/>
         <p className="question">{p.text}</p>
+        {isReflection && <div className="reflect-box" lang="en">
+          <p className="reflect-note">💭 No right or wrong answer — share what you honestly think in your own words.</p>
+          {p.clarification && <>
+            <button type="button" className={'lang-btn'+(showClarify?' active':'')} aria-expanded={showClarify}
+              onClick={()=>setShowClarify(v=>!v)}>
+              {showClarify?'Hide simpler explanation':'💬 Confused? Explain in simpler words'}
+            </button>
+            {showClarify && <p className="clarify-card">{p.clarification}</p>}
+          </>}
+        </div>}
         <LanguageSupport language={l.language} text={p.text} support={p.support} requirePractice={needsZhPractice} onPracticeStatus={setZhPractice}/>
-        {p.kind==='choice'?p.options!.map((o,i)=><button className="choice" key={o} aria-pressed={answer===o} disabled={busy} onClick={()=>change(o)}>
+        {p.kind==='choice'?(p.options??[]).map((o,i)=><button className="choice" key={o} aria-pressed={answer===o} disabled={busy} onClick={()=>change(o)}>
           <b>{'ABCDEF'[i]}</b>{o}</button>):
+          isReflection?<label>Your own words
+            <textarea rows={4} maxLength={500} value={answer} disabled={busy}
+              placeholder="Write what you really think… there is no right or wrong answer."
+              onChange={e=>change(e.target.value)}/>
+            <small className="reflect-count">{answerLen < 3 ? 'Write a few words to share your thought' : `${[...answer].length}/500 characters`}</small>
+          </label>:
           <label>Your answer<input autoComplete="off" value={answer} disabled={busy} onChange={e=>change(e.target.value)}/></label>}
         {needsZhPractice && <div className={'zh-gate'+(zhReady?' ready':'')} role="status" lang="en">
           {zhReady?'✓ Verbal & Writing practice complete — ready to check your answer!':
@@ -351,7 +373,7 @@ function Lesson({item,answer,change,send,busy}:{item:Item,answer:string,change:(
     <div className="flex gap-3 justify-end">
       {step>0 && <button disabled={busy} onClick={()=>setStep(step-1)}>Back</button>}
       {step<total?<button className="primary" onClick={()=>setStep(step+1)}>{step+1===total?'Try the question':'Continue'} →</button>:
-        <button className="primary" disabled={busy || !zhReady || !answer.trim() || [...answer].length>500} onClick={send}>Check answer</button>}
+        <button className="primary" disabled={busy || !zhReady || !answerReady} onClick={send}>{isReflection?'Share my thoughts →':'Check answer'}</button>}
     </div>
   </section>
 }

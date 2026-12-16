@@ -4,7 +4,7 @@
   "language": "en",
   "skillId": "lq_s4_sat_money_decisions",
   "prerequisite": {
-    "foundationCard": "Smart spenders pay for needs first, compare real prices, check their change, and save steadily for bigger goals."
+    "foundationCard": "Every honest answer helps you understand how you think, what you care about, and how you make choices."
   },
   "mastery": {
     "maxRescueCycles": 2,
@@ -21,53 +21,31 @@
       "questionId": "q1_diag",
       "tag": "diagnostic",
       "acceptedAnswers": [
-        "Buy lunch and the eraser first, then save the remaining RM3."
+        "open_reflection"
       ],
       "tutorNote": {
-        "rationale": "Distinguishes essential needs from discretionary wants within a fixed allowance.",
-        "source": "Weekend Life Quest Std 4 · Money Basics"
+        "rationale": "Diagnostic: delayed gratification vs spontaneity, saving instinct, and core personal interests.",
+        "source": "Weekend Life Quest Std 4 · Character Diagnostic"
       },
       "rescueCards": [
         {
-          "misconceptionId": "common_trap",
-          "match": [
-            "Buy the trading cards first and skip lunch.",
-            "Spend all RM10 on snacks and borrow an eraser.",
-            "Buy the trading cards and ask a friend for RM5."
-          ],
-          "hint": "Check which items you truly need for school today before looking at extras."
-        },
-        {
           "misconceptionId": "default",
           "match": [],
-          "hint": "Check which items you truly need for school today before looking at extras."
+          "hint": "There is no right or wrong answer — just share what you honestly think in your own words."
         }
       ],
       "retryVariants": [
         {
           "variantId": "q1_diag_v1",
           "prompt": {
-            "kind": "choice",
-            "text": "You have RM12 for a school trip. Bus water and lunch cost RM8, while a keychain costs RM7. What is the smartest choice?",
-            "options": [
-              "Pay RM8 for water and lunch first, and keep RM4 saved.",
-              "Buy the RM7 keychain first and skip lunch.",
-              "Spend RM12 on sweets before the bus leaves.",
-              "Buy two keychains and owe your friend RM2."
-            ]
+            "kind": "reflection",
+            "text": "Suppose you found RM30 of your own saved money in a drawer today — what would you want to do with it?",
+            "clarification": "In simple words: Picture holding a RM50 note right now and nobody tells you what to do. Would you buy something right away, save it for something bigger, share it, or split it? Just tell us what you would really feel like doing!"
           },
           "acceptedAnswers": [
-            "Pay RM8 for water and lunch first, and keep RM4 saved."
+            "open_reflection"
           ],
           "misconceptions": [
-            {
-              "misconceptionId": "common_trap",
-              "match": [
-                "Buy the RM7 keychain first and skip lunch.",
-                "Spend RM12 on sweets before the bus leaves.",
-                "Buy two keychains and owe your friend RM2."
-              ]
-            },
             {
               "misconceptionId": "default",
               "match": []
@@ -77,27 +55,14 @@
         {
           "variantId": "q1_diag_v2",
           "prompt": {
-            "kind": "choice",
-            "text": "Your weekly allowance is RM15. Your notebook broke (RM4) and a sticker pack costs RM12. Which comes first?",
-            "options": [
-              "Buy the RM4 notebook first because you need it for class.",
-              "Buy the RM12 sticker pack and write on scrap paper.",
-              "Spend RM15 on arcade tokens instead.",
-              "Throw away the RM15 plan and borrow a notebook."
-            ]
+            "kind": "reflection",
+            "text": "If you earned RM40 helping out this weekend, how would you naturally use it?",
+            "clarification": "In simple words: Picture holding a RM50 note right now and nobody tells you what to do. Would you buy something right away, save it for something bigger, share it, or split it? Just tell us what you would really feel like doing!"
           },
           "acceptedAnswers": [
-            "Buy the RM4 notebook first because you need it for class."
+            "open_reflection"
           ],
           "misconceptions": [
-            {
-              "misconceptionId": "common_trap",
-              "match": [
-                "Buy the RM12 sticker pack and write on scrap paper.",
-                "Spend RM15 on arcade tokens instead.",
-                "Throw away the RM15 plan and borrow a notebook."
-              ]
-            },
             {
               "misconceptionId": "default",
               "match": []
@@ -110,53 +75,31 @@
       "questionId": "q2_prac",
       "tag": "practice",
       "acceptedAnswers": [
-        "RM5"
+        "open_reflection"
       ],
       "tutorNote": {
-        "rationale": "Practices mental subtraction and verifying change in everyday RM transactions.",
-        "source": "Weekend Life Quest Std 4 · Canteen Change"
+        "rationale": "Diagnostic: creativity style, everyday passions, and playful vs practical problem-solving.",
+        "source": "Weekend Life Quest Std 4 · Character Diagnostic"
       },
       "rescueCards": [
         {
-          "misconceptionId": "common_trap",
-          "match": [
-            "RM6",
-            "RM4",
-            "RM3"
-          ],
-          "hint": "Add RM4 + RM1 first, then subtract that sum from RM10."
-        },
-        {
           "misconceptionId": "default",
           "match": [],
-          "hint": "Add RM4 + RM1 first, then subtract that sum from RM10."
+          "hint": "There is no right or wrong answer — just share what you honestly think in your own words."
         }
       ],
       "retryVariants": [
         {
           "variantId": "q2_prac_v1",
           "prompt": {
-            "kind": "choice",
-            "text": "You buy mee goreng (RM4.50) and an apple (RM1.50) with a RM10 note. How much change should you receive?",
-            "options": [
-              "RM4",
-              "RM5",
-              "RM6",
-              "RM3"
-            ]
+            "kind": "reflection",
+            "text": "If you could design one awesome new item for your school bag, what would it be?",
+            "clarification": "In simple words: Pretend you own a stall at school. What fun food, drink, or handy school item do you wish existed? Tell us what it does and why you think kids would like it."
           },
           "acceptedAnswers": [
-            "RM4"
+            "open_reflection"
           ],
           "misconceptions": [
-            {
-              "misconceptionId": "common_trap",
-              "match": [
-                "RM5",
-                "RM6",
-                "RM3"
-              ]
-            },
             {
               "misconceptionId": "default",
               "match": []
@@ -166,27 +109,14 @@
         {
           "variantId": "q2_prac_v2",
           "prompt": {
-            "kind": "choice",
-            "text": "You buy a pencil case (RM7) and a ruler (RM2) with a RM20 note. How much change should you get?",
-            "options": [
-              "RM11",
-              "RM9",
-              "RM12",
-              "RM13"
-            ]
+            "kind": "reflection",
+            "text": "If you ran a weekend mini-stall at a school fair, what would you be most excited to sell?",
+            "clarification": "In simple words: Pretend you own a stall at school. What fun food, drink, or handy school item do you wish existed? Tell us what it does and why you think kids would like it."
           },
           "acceptedAnswers": [
-            "RM11"
+            "open_reflection"
           ],
           "misconceptions": [
-            {
-              "misconceptionId": "common_trap",
-              "match": [
-                "RM9",
-                "RM12",
-                "RM13"
-              ]
-            },
             {
               "misconceptionId": "default",
               "match": []
@@ -199,53 +129,31 @@
       "questionId": "q3_prac",
       "tag": "practice",
       "acceptedAnswers": [
-        "7 weeks"
+        "open_reflection"
       ],
       "tutorNote": {
-        "rationale": "Connects regular weekly saving to reaching a concrete goal.",
-        "source": "Weekend Life Quest Std 4 · Saving Goals"
+        "rationale": "Diagnostic: peer-pressure sensitivity, independence, and social harmony vs self-trust.",
+        "source": "Weekend Life Quest Std 4 · Character Diagnostic"
       },
       "rescueCards": [
         {
-          "misconceptionId": "common_trap",
-          "match": [
-            "5 weeks",
-            "6 weeks",
-            "8 weeks"
-          ],
-          "hint": "Count by 5s (5, 10, 15, ...) until you hit 35."
-        },
-        {
           "misconceptionId": "default",
           "match": [],
-          "hint": "Count by 5s (5, 10, 15, ...) until you hit 35."
+          "hint": "There is no right or wrong answer — just share what you honestly think in your own words."
         }
       ],
       "retryVariants": [
         {
           "variantId": "q3_prac_v1",
           "prompt": {
-            "kind": "choice",
-            "text": "A board game costs RM48. If you save RM6 every week, how many weeks until you can buy it?",
-            "options": [
-              "8 weeks",
-              "6 weeks",
-              "7 weeks",
-              "9 weeks"
-            ]
+            "kind": "reflection",
+            "text": "What happens in your head when everyone in class wants the same trendy item, but you are unsure?",
+            "clarification": "In simple words: Have you ever felt pressured to buy or do something just because your friends are doing it? Tell us what you would feel inside and what you would probably do."
           },
           "acceptedAnswers": [
-            "8 weeks"
+            "open_reflection"
           ],
           "misconceptions": [
-            {
-              "misconceptionId": "common_trap",
-              "match": [
-                "6 weeks",
-                "7 weeks",
-                "9 weeks"
-              ]
-            },
             {
               "misconceptionId": "default",
               "match": []
@@ -255,27 +163,14 @@
         {
           "variantId": "q3_prac_v2",
           "prompt": {
-            "kind": "choice",
-            "text": "A sketchbook set costs RM24. If you save RM4 every week, how many weeks will it take?",
-            "options": [
-              "6 weeks",
-              "5 weeks",
-              "4 weeks",
-              "8 weeks"
-            ]
+            "kind": "reflection",
+            "text": "If a friend dares you to spend your allowance on something you did not plan, how do you usually react?",
+            "clarification": "In simple words: Have you ever felt pressured to buy or do something just because your friends are doing it? Tell us what you would feel inside and what you would probably do."
           },
           "acceptedAnswers": [
-            "6 weeks"
+            "open_reflection"
           ],
           "misconceptions": [
-            {
-              "misconceptionId": "common_trap",
-              "match": [
-                "5 weeks",
-                "4 weeks",
-                "8 weeks"
-              ]
-            },
             {
               "misconceptionId": "default",
               "match": []
@@ -288,53 +183,31 @@
       "questionId": "q4_prac",
       "tag": "practice",
       "acceptedAnswers": [
-        "Shop B saves RM2 because 3 pens at Shop A would cost RM9."
+        "open_reflection"
       ],
       "tutorNote": {
-        "rationale": "Introduces comparing total cost for equal quantities rather than looking at sticker price alone.",
-        "source": "Weekend Life Quest Std 4 · Smart Shopping"
+        "rationale": "Diagnostic: intrinsic motivation and flow-state hobbies (used to theme future Math/Science/Chinese examples).",
+        "source": "Weekend Life Quest Std 4 · Interest Mapping"
       },
       "rescueCards": [
         {
-          "misconceptionId": "common_trap",
-          "match": [
-            "Shop A is cheaper because RM3 is smaller than RM7.",
-            "Both shops cost the exact same amount for 3 pens.",
-            "Shop A saves RM4 because you pay one pen at a time."
-          ],
-          "hint": "Multiply RM3 by 3 pens first, then compare with RM7."
-        },
-        {
           "misconceptionId": "default",
           "match": [],
-          "hint": "Multiply RM3 by 3 pens first, then compare with RM7."
+          "hint": "There is no right or wrong answer — just share what you honestly think in your own words."
         }
       ],
       "retryVariants": [
         {
           "variantId": "q4_prac_v1",
           "prompt": {
-            "kind": "choice",
-            "text": "You need 4 exercise books. Store X sells 1 book for RM2. Store Y sells 4 books for RM6. Which is the better deal?",
-            "options": [
-              "Store Y saves RM2 because 4 books at Store X cost RM8.",
-              "Store X is cheaper because RM2 is less than RM6.",
-              "Both stores cost RM8 for 4 books.",
-              "Store X saves RM4."
-            ]
+            "kind": "reflection",
+            "text": "What hobby, game, or topic makes you forget to check the clock?",
+            "clarification": "In simple words: If Saturday afternoon was 100% free and you could pick any game, sport, craft, video, or hobby, what would you get completely lost in? Why do you enjoy it so much?"
           },
           "acceptedAnswers": [
-            "Store Y saves RM2 because 4 books at Store X cost RM8."
+            "open_reflection"
           ],
           "misconceptions": [
-            {
-              "misconceptionId": "common_trap",
-              "match": [
-                "Store X is cheaper because RM2 is less than RM6.",
-                "Both stores cost RM8 for 4 books.",
-                "Store X saves RM4."
-              ]
-            },
             {
               "misconceptionId": "default",
               "match": []
@@ -344,27 +217,14 @@
         {
           "variantId": "q4_prac_v2",
           "prompt": {
-            "kind": "choice",
-            "text": "You need 2 bottles of glue. Stall A sells 1 bottle for RM4. Stall B sells 2 bottles for RM7. Which saves money?",
-            "options": [
-              "Stall B saves RM1 because 2 bottles at Stall A cost RM8.",
-              "Stall A is cheaper because RM4 is less than RM7.",
-              "Both stalls cost RM7.",
-              "Stall A saves RM3."
-            ]
+            "kind": "reflection",
+            "text": "If you had a whole free Sunday morning with zero chores, what is the first thing you would do?",
+            "clarification": "In simple words: If Saturday afternoon was 100% free and you could pick any game, sport, craft, video, or hobby, what would you get completely lost in? Why do you enjoy it so much?"
           },
           "acceptedAnswers": [
-            "Stall B saves RM1 because 2 bottles at Stall A cost RM8."
+            "open_reflection"
           ],
           "misconceptions": [
-            {
-              "misconceptionId": "common_trap",
-              "match": [
-                "Stall A is cheaper because RM4 is less than RM7.",
-                "Both stalls cost RM7.",
-                "Stall A saves RM3."
-              ]
-            },
             {
               "misconceptionId": "default",
               "match": []
@@ -377,53 +237,31 @@
       "questionId": "q5_prac",
       "tag": "practice",
       "acceptedAnswers": [
-        "Wait 24 hours and check tomorrow if you still really want it."
+        "open_reflection"
       ],
       "tutorNote": {
-        "rationale": "Builds an impulse-control cooling-off habit before unplanned spending.",
-        "source": "Weekend Life Quest Std 4 · Impulse Control"
+        "rationale": "Diagnostic: patience threshold, curiosity vs certainty, and reward temperament.",
+        "source": "Weekend Life Quest Std 4 · Character Diagnostic"
       },
       "rescueCards": [
         {
-          "misconceptionId": "common_trap",
-          "match": [
-            "Buy it immediately before you think too much.",
-            "Buy two of them so you feel happier.",
-            "Spend the rest of your savings on candy too."
-          ],
-          "hint": "Which choice gives your brain time to cool down before spending?"
-        },
-        {
           "misconceptionId": "default",
           "match": [],
-          "hint": "Which choice gives your brain time to cool down before spending?"
+          "hint": "There is no right or wrong answer — just share what you honestly think in your own words."
         }
       ],
       "retryVariants": [
         {
           "variantId": "q5_prac_v1",
           "prompt": {
-            "kind": "choice",
-            "text": "In a game app, a bright pop-up says \"BUY THIS HAT NOW — 5 MINUTES LEFT!\" What is the smartest move?",
-            "options": [
-              "Close the pop-up and wait a day before deciding.",
-              "Rush to buy it because the timer is counting down.",
-              "Ask to spend all your birthday money right away.",
-              "Click buy without checking the price."
-            ]
+            "kind": "reflection",
+            "text": "Do you prefer opening a small gift immediately or waiting for a bigger surprise later? Why?",
+            "clarification": "In simple words: Imagine someone offers you 1 scoop of ice cream right now, OR 3 scoops next Saturday. Which one feels better to you, and what makes waiting easy or hard for you?"
           },
           "acceptedAnswers": [
-            "Close the pop-up and wait a day before deciding."
+            "open_reflection"
           ],
           "misconceptions": [
-            {
-              "misconceptionId": "common_trap",
-              "match": [
-                "Rush to buy it because the timer is counting down.",
-                "Ask to spend all your birthday money right away.",
-                "Click buy without checking the price."
-              ]
-            },
             {
               "misconceptionId": "default",
               "match": []
@@ -433,27 +271,14 @@
         {
           "variantId": "q5_prac_v2",
           "prompt": {
-            "kind": "choice",
-            "text": "At a weekend mall, you spot a shiny keychain you did not plan to buy. What helps you make a smart choice?",
-            "options": [
-              "Take a photo, walk away, and decide tomorrow.",
-              "Buy it right away so you do not miss out.",
-              "Buy it plus a drink you are not thirsty for.",
-              "Ignore your savings goal completely."
-            ]
+            "kind": "reflection",
+            "text": "When you have to wait a few days for something exciting, how do you usually feel?",
+            "clarification": "In simple words: Imagine someone offers you 1 scoop of ice cream right now, OR 3 scoops next Saturday. Which one feels better to you, and what makes waiting easy or hard for you?"
           },
           "acceptedAnswers": [
-            "Take a photo, walk away, and decide tomorrow."
+            "open_reflection"
           ],
           "misconceptions": [
-            {
-              "misconceptionId": "common_trap",
-              "match": [
-                "Buy it right away so you do not miss out.",
-                "Buy it plus a drink you are not thirsty for.",
-                "Ignore your savings goal completely."
-              ]
-            },
             {
               "misconceptionId": "default",
               "match": []
@@ -466,53 +291,31 @@
       "questionId": "q6_stretch",
       "tag": "stretch",
       "acceptedAnswers": [
-        "Your savings drop to RM12, so you now need RM38 more for the skateboard."
+        "open_reflection"
       ],
       "tutorNote": {
-        "rationale": "HOTS stretch: calculates concrete opportunity cost against a savings target.",
-        "source": "Weekend Life Quest Std 4 · Trade-Offs"
+        "rationale": "Diagnostic: self-awareness, emotional reflection, and what sustains vs loses his interest.",
+        "source": "Weekend Life Quest Std 4 · Character Diagnostic"
       },
       "rescueCards": [
         {
-          "misconceptionId": "common_trap",
-          "match": [
-            "You still have RM30 left for the skateboard.",
-            "The skateboard becomes RM18 cheaper.",
-            "There is no trade-off because RM18 is less than RM30."
-          ],
-          "hint": "Subtract RM18 from RM30 first, then check how far you are from RM50."
-        },
-        {
           "misconceptionId": "default",
           "match": [],
-          "hint": "Subtract RM18 from RM30 first, then check how far you are from RM50."
+          "hint": "There is no right or wrong answer — just share what you honestly think in your own words."
         }
       ],
       "retryVariants": [
         {
           "variantId": "q6_stretch_v1",
           "prompt": {
-            "kind": "choice",
-            "text": "You have RM40 saved for a RM60 Lego set. If you spend RM15 on snacks today, how much more will you need to reach RM60?",
-            "options": [
-              "RM35 more, because only RM25 remains.",
-              "RM20 more, because you already had RM40.",
-              "RM15 more.",
-              "RM5 more."
-            ]
+            "kind": "reflection",
+            "text": "Has a game or toy ever looked amazing in an ad, then felt boring in real life? Tell us about it.",
+            "clarification": "In simple words: Remember a time you thought \"I NEED that!\" — then a few days later it just sat on the shelf. What was it, and why did the excitement fade?"
           },
           "acceptedAnswers": [
-            "RM35 more, because only RM25 remains."
+            "open_reflection"
           ],
           "misconceptions": [
-            {
-              "misconceptionId": "common_trap",
-              "match": [
-                "RM20 more, because you already had RM40.",
-                "RM15 more.",
-                "RM5 more."
-              ]
-            },
             {
               "misconceptionId": "default",
               "match": []
@@ -522,27 +325,14 @@
         {
           "variantId": "q6_stretch_v2",
           "prompt": {
-            "kind": "choice",
-            "text": "You have RM25 saved for a RM45 badminton racket. If you spend RM10 on arcade games, how much more do you still need?",
-            "options": [
-              "RM30 more, because your savings drop to RM15.",
-              "RM20 more, because nothing changed.",
-              "RM10 more.",
-              "RM15 more."
-            ]
+            "kind": "reflection",
+            "text": "What is something you got super excited about before, and how did you feel about it one week later?",
+            "clarification": "In simple words: Remember a time you thought \"I NEED that!\" — then a few days later it just sat on the shelf. What was it, and why did the excitement fade?"
           },
           "acceptedAnswers": [
-            "RM30 more, because your savings drop to RM15."
+            "open_reflection"
           ],
           "misconceptions": [
-            {
-              "misconceptionId": "common_trap",
-              "match": [
-                "RM20 more, because nothing changed.",
-                "RM10 more.",
-                "RM15 more."
-              ]
-            },
             {
               "misconceptionId": "default",
               "match": []
@@ -555,53 +345,31 @@
       "questionId": "q7_stretch",
       "tag": "stretch",
       "acceptedAnswers": [
-        "Shop B at RM9, because 50% off RM20 is RM10."
+        "open_reflection"
       ],
       "tutorNote": {
-        "rationale": "HOTS stretch: spots misleading discount framing by comparing final prices.",
-        "source": "Weekend Life Quest Std 4 · Spotting Fake Deals"
+        "rationale": "Diagnostic: empathy, generosity, leadership style, and family values.",
+        "source": "Weekend Life Quest Std 4 · Character Diagnostic"
       },
       "rescueCards": [
         {
-          "misconceptionId": "common_trap",
-          "match": [
-            "Shop A, because 50% off is always the cheapest.",
-            "Both cost RM9.",
-            "Shop A, because RM20 is a bigger starting number."
-          ],
-          "hint": "Find half of RM20 first, then compare that final price with RM9."
-        },
-        {
           "misconceptionId": "default",
           "match": [],
-          "hint": "Find half of RM20 first, then compare that final price with RM9."
+          "hint": "There is no right or wrong answer — just share what you honestly think in your own words."
         }
       ],
       "retryVariants": [
         {
           "variantId": "q7_stretch_v1",
           "prompt": {
-            "kind": "choice",
-            "text": "A cap costs RM30 with \"50% OFF\" at Stall 1, and RM14 regular price at Stall 2. Which stall is cheaper?",
-            "options": [
-              "Stall 2 at RM14, because half of RM30 is RM15.",
-              "Stall 1, because it has a big red 50% OFF sign.",
-              "Both stalls cost RM15.",
-              "Stall 1 saves RM16."
-            ]
+            "kind": "reflection",
+            "text": "If you could surprise your family with a simple RM25 weekend treat, what would you pick and why?",
+            "clarification": "In simple words: You are the family boss for one afternoon with RM30! Would you buy snacks for a park picnic, play a game at home, or go somewhere simple? Tell us your plan!"
           },
           "acceptedAnswers": [
-            "Stall 2 at RM14, because half of RM30 is RM15."
+            "open_reflection"
           ],
           "misconceptions": [
-            {
-              "misconceptionId": "common_trap",
-              "match": [
-                "Stall 1, because it has a big red 50% OFF sign.",
-                "Both stalls cost RM15.",
-                "Stall 1 saves RM16."
-              ]
-            },
             {
               "misconceptionId": "default",
               "match": []
@@ -611,27 +379,14 @@
         {
           "variantId": "q7_stretch_v2",
           "prompt": {
-            "kind": "choice",
-            "text": "A backpack costs RM80 with \"25% OFF\" at Shop X, and RM58 regular price at Shop Y. Which is cheaper?",
-            "options": [
-              "Shop Y at RM58, because 25% off RM80 is RM60.",
-              "Shop X, because 25% off beats no discount.",
-              "Both cost RM60.",
-              "Shop X saves RM22."
-            ]
+            "kind": "reflection",
+            "text": "What is your favorite kind of weekend hangout with your family?",
+            "clarification": "In simple words: You are the family boss for one afternoon with RM30! Would you buy snacks for a park picnic, play a game at home, or go somewhere simple? Tell us your plan!"
           },
           "acceptedAnswers": [
-            "Shop Y at RM58, because 25% off RM80 is RM60."
+            "open_reflection"
           ],
           "misconceptions": [
-            {
-              "misconceptionId": "common_trap",
-              "match": [
-                "Shop X, because 25% off beats no discount.",
-                "Both cost RM60.",
-                "Shop X saves RM22."
-              ]
-            },
             {
               "misconceptionId": "default",
               "match": []
@@ -644,53 +399,31 @@
       "questionId": "q8_trans",
       "tag": "transfer",
       "acceptedAnswers": [
-        "Save RM12 for your big goal, keep RM5 for school needs, and use RM3 for a small treat."
+        "open_reflection"
       ],
       "tutorNote": {
-        "rationale": "Transfers budgeting principles into a balanced real-world allocation plan.",
-        "source": "Weekend Life Quest Std 4 · Mini-Budget"
+        "rationale": "Diagnostic: engagement mechanics (competition, story, building, humor, visual) to personalize future tuition.",
+        "source": "Weekend Life Quest Std 4 · Attention Hooks"
       },
       "rescueCards": [
         {
-          "misconceptionId": "common_trap",
-          "match": [
-            "Spend all RM20 on snacks in one afternoon.",
-            "Hide RM20 and forget where you put it.",
-            "Spend RM19 on stickers and save RM1."
-          ],
-          "hint": "Look for the plan that saves the largest slice while still being realistic."
-        },
-        {
           "misconceptionId": "default",
           "match": [],
-          "hint": "Look for the plan that saves the largest slice while still being realistic."
+          "hint": "There is no right or wrong answer — just share what you honestly think in your own words."
         }
       ],
       "retryVariants": [
         {
           "variantId": "q8_trans_v1",
           "prompt": {
-            "kind": "choice",
-            "text": "You receive RM30 angpow money. Which plan shows the smartest balance?",
-            "options": [
-              "Save RM20 toward a bigger goal, set aside RM5 for sharing or needs, and enjoy RM5.",
-              "Spend all RM30 on claw machines right away.",
-              "Spend RM28 on sweets and keep RM2.",
-              "Lend RM30 without tracking who borrowed it."
-            ]
+            "kind": "reflection",
+            "text": "When you play your favorite game or sport, what part makes you want to play \"just one more round\"?",
+            "clarification": "In simple words: Why do some games or lessons feel super fun while others feel sleepy? Is it levels, stories, funny characters, racing a timer, or building things? Tell us what hooks you!"
           },
           "acceptedAnswers": [
-            "Save RM20 toward a bigger goal, set aside RM5 for sharing or needs, and enjoy RM5."
+            "open_reflection"
           ],
           "misconceptions": [
-            {
-              "misconceptionId": "common_trap",
-              "match": [
-                "Spend all RM30 on claw machines right away.",
-                "Spend RM28 on sweets and keep RM2.",
-                "Lend RM30 without tracking who borrowed it."
-              ]
-            },
             {
               "misconceptionId": "default",
               "match": []
@@ -700,27 +433,14 @@
         {
           "variantId": "q8_trans_v2",
           "prompt": {
-            "kind": "choice",
-            "text": "You earn RM10 helping wash the car. Which plan balances saving and fun best?",
-            "options": [
-              "Put RM7 into your savings jar and use RM3 for a small treat.",
-              "Spend all RM10 on one fancy drink.",
-              "Spend RM9 on gum and save RM1.",
-              "Spend RM12 by borrowing RM2 from your sibling."
-            ]
+            "kind": "reflection",
+            "text": "If you could turn a boring chore into a fun game, what rule would you add?",
+            "clarification": "In simple words: Why do some games or lessons feel super fun while others feel sleepy? Is it levels, stories, funny characters, racing a timer, or building things? Tell us what hooks you!"
           },
           "acceptedAnswers": [
-            "Put RM7 into your savings jar and use RM3 for a small treat."
+            "open_reflection"
           ],
           "misconceptions": [
-            {
-              "misconceptionId": "common_trap",
-              "match": [
-                "Spend all RM10 on one fancy drink.",
-                "Spend RM9 on gum and save RM1.",
-                "Spend RM12 by borrowing RM2 from your sibling."
-              ]
-            },
             {
               "misconceptionId": "default",
               "match": []
@@ -733,53 +453,31 @@
       "questionId": "q9_ret",
       "tag": "retention",
       "acceptedAnswers": [
-        "saving",
-        "savings",
-        "save"
+        "open_reflection"
       ],
       "tutorNote": {
-        "rationale": "Delayed retention check for core financial literacy vocabulary.",
-        "source": "Weekend Life Quest Std 4 · Core Vocabulary"
+        "rationale": "Diagnostic: personal values and internalized financial mindset.",
+        "source": "Weekend Life Quest Std 4 · Character Diagnostic"
       },
       "rescueCards": [
         {
-          "misconceptionId": "wrong_term",
-          "match": [
-            "spending",
-            "borrowing",
-            "discount",
-            "debt"
-          ],
-          "hint": "It starts with the letter S — the opposite of spending everything now."
-        },
-        {
           "misconceptionId": "default",
           "match": [],
-          "hint": "It starts with the letter S — the opposite of spending everything now."
+          "hint": "There is no right or wrong answer — just share what you honestly think in your own words."
         }
       ],
       "retryVariants": [
         {
           "variantId": "q9_ret_v1",
           "prompt": {
-            "kind": "text",
-            "text": "Putting RM5 into your money box every week for a future bicycle is called what one-word habit?"
+            "kind": "reflection",
+            "text": "What is one money rule you think is worth remembering as you grow up?",
+            "clarification": "In simple words: If a younger kid asked you how to be smart with their allowance, what one piece of advice would you give them in your own words?"
           },
           "acceptedAnswers": [
-            "saving",
-            "savings",
-            "save"
+            "open_reflection"
           ],
           "misconceptions": [
-            {
-              "misconceptionId": "wrong_term",
-              "match": [
-                "spending",
-                "borrowing",
-                "discount",
-                "debt"
-              ]
-            },
             {
               "misconceptionId": "default",
               "match": []
@@ -789,24 +487,14 @@
         {
           "variantId": "q9_ret_v2",
           "prompt": {
-            "kind": "text",
-            "text": "Keeping part of your RM20 allowance for a future goal instead of spending it all is called what?"
+            "kind": "reflection",
+            "text": "How can you tell when a purchase is truly worth your money?",
+            "clarification": "In simple words: If a younger kid asked you how to be smart with their allowance, what one piece of advice would you give them in your own words?"
           },
           "acceptedAnswers": [
-            "saving",
-            "savings",
-            "save"
+            "open_reflection"
           ],
           "misconceptions": [
-            {
-              "misconceptionId": "wrong_term",
-              "match": [
-                "spending",
-                "borrowing",
-                "discount",
-                "debt"
-              ]
-            },
             {
               "misconceptionId": "default",
               "match": []

@@ -4,7 +4,7 @@
   "language": "en",
   "skillId": "lq_s4_sun_comm_habits_builder",
   "prerequisite": {
-    "foundationCard": "Clear speakers lead with their main point, smart habits follow a daily cue, and great builders plan, test, and improve one step at a time."
+    "foundationCard": "Knowing how you learn, talk, and build helps turn tricky school work into adventures that fit your style."
   },
   "mastery": {
     "maxRescueCycles": 2,
@@ -21,53 +21,31 @@
       "questionId": "q1_diag",
       "tag": "diagnostic",
       "acceptedAnswers": [
-        "State your main idea first, give one clear reason, then share an example."
+        "open_reflection"
       ],
       "tutorNote": {
-        "rationale": "Establishes the 3-part Point-Reason-Example communication structure.",
-        "source": "Weekend Life Quest Std 4 · Clear Speaking"
+        "rationale": "Diagnostic: preferred communication and learning modality (verbal, visual, kinesthetic).",
+        "source": "Weekend Life Quest Std 4 · Learning Style"
       },
       "rescueCards": [
         {
-          "misconceptionId": "common_trap",
-          "match": [
-            "Start with a random story and never say your main idea.",
-            "Talk as fast as possible without pausing.",
-            "Repeat \"I want it\" five times without giving a reason."
-          ],
-          "hint": "Put the big idea up front so your listener knows what you are recommending."
-        },
-        {
           "misconceptionId": "default",
           "match": [],
-          "hint": "Put the big idea up front so your listener knows what you are recommending."
+          "hint": "There is no right or wrong answer — just share what you honestly think in your own words."
         }
       ],
       "retryVariants": [
         {
           "variantId": "q1_diag_v1",
           "prompt": {
-            "kind": "choice",
-            "text": "You want to suggest a weekend cycling trip to your family. Which opening is clearest?",
-            "options": [
-              "Let us cycle at the park on Sunday because it is fun exercise — last time we rode 3 km together!",
-              "Um, bicycles have two wheels and sometimes it rains and maybe we can do something.",
-              "Can we go? Please? Please? Please?",
-              "Start talking about your friend’s scooter and forget to mention Sunday."
-            ]
+            "kind": "reflection",
+            "text": "When you learn something new, do you prefer watching a picture, listening, or trying it with your hands?",
+            "clarification": "In simple words: Imagine explaining your favorite game to someone new. Do you prefer just talking, sketching it on paper, or showing them hands-on? Tell us which feels easiest for you and why."
           },
           "acceptedAnswers": [
-            "Let us cycle at the park on Sunday because it is fun exercise — last time we rode 3 km together!"
+            "open_reflection"
           ],
           "misconceptions": [
-            {
-              "misconceptionId": "common_trap",
-              "match": [
-                "Um, bicycles have two wheels and sometimes it rains and maybe we can do something.",
-                "Can we go? Please? Please? Please?",
-                "Start talking about your friend’s scooter and forget to mention Sunday."
-              ]
-            },
             {
               "misconceptionId": "default",
               "match": []
@@ -77,27 +55,14 @@
         {
           "variantId": "q1_diag_v2",
           "prompt": {
-            "kind": "choice",
-            "text": "You are presenting your science poster in 1 minute. What order keeps the class engaged?",
-            "options": [
-              "Share the main finding first, explain why it happened, then point to one clear example.",
-              "Read every tiny word from top to bottom in a whisper.",
-              "Skip the main finding and only list the colours you used.",
-              "Look at the floor and rush to the end."
-            ]
+            "kind": "reflection",
+            "text": "How do you usually explain a tricky idea to a friend so they get it?",
+            "clarification": "In simple words: Imagine explaining your favorite game to someone new. Do you prefer just talking, sketching it on paper, or showing them hands-on? Tell us which feels easiest for you and why."
           },
           "acceptedAnswers": [
-            "Share the main finding first, explain why it happened, then point to one clear example."
+            "open_reflection"
           ],
           "misconceptions": [
-            {
-              "misconceptionId": "common_trap",
-              "match": [
-                "Read every tiny word from top to bottom in a whisper.",
-                "Skip the main finding and only list the colours you used.",
-                "Look at the floor and rush to the end."
-              ]
-            },
             {
               "misconceptionId": "default",
               "match": []
@@ -110,53 +75,31 @@
       "questionId": "q2_prac",
       "tag": "practice",
       "acceptedAnswers": [
-        "Make eye contact, let them finish, and repeat back their main idea to check you understood."
+        "open_reflection"
       ],
       "tutorNote": {
-        "rationale": "Models active listening behaviors in team collaboration.",
-        "source": "Weekend Life Quest Std 4 · Listening Skills"
+        "rationale": "Diagnostic: collaboration temperament, assertiveness, and conflict-resolution instinct.",
+        "source": "Weekend Life Quest Std 4 · Character Diagnostic"
       },
       "rescueCards": [
         {
-          "misconceptionId": "common_trap",
-          "match": [
-            "Interrupt halfway to say your idea is better.",
-            "Stare at the ceiling and wait for your turn to talk.",
-            "Start taking apart their bricks while they are speaking."
-          ],
-          "hint": "Which choice shows you truly heard your partner before replying?"
-        },
-        {
           "misconceptionId": "default",
           "match": [],
-          "hint": "Which choice shows you truly heard your partner before replying?"
+          "hint": "There is no right or wrong answer — just share what you honestly think in your own words."
         }
       ],
       "retryVariants": [
         {
           "variantId": "q2_prac_v1",
           "prompt": {
-            "kind": "choice",
-            "text": "Your friend is telling you how to play a new board game. What helps you listen best?",
-            "options": [
-              "Focus on their rules and ask one clear question if a step is confusing.",
-              "Roll the dice randomly while they are still explaining.",
-              "Talk over them about a different game.",
-              "Say \"I know everything\" without hearing the rules."
-            ]
+            "kind": "reflection",
+            "text": "What goes through your mind when a friend wants to play a different game than you?",
+            "clarification": "In simple words: When someone disagrees with your idea, do you usually stay quiet, try to mix both ideas, explain your idea louder, or let them go first? Tell us what you really feel inside."
           },
           "acceptedAnswers": [
-            "Focus on their rules and ask one clear question if a step is confusing."
+            "open_reflection"
           ],
           "misconceptions": [
-            {
-              "misconceptionId": "common_trap",
-              "match": [
-                "Roll the dice randomly while they are still explaining.",
-                "Talk over them about a different game.",
-                "Say \"I know everything\" without hearing the rules."
-              ]
-            },
             {
               "misconceptionId": "default",
               "match": []
@@ -166,27 +109,14 @@
         {
           "variantId": "q2_prac_v2",
           "prompt": {
-            "kind": "choice",
-            "text": "Your sibling shares a problem about their school project. What is the best first response?",
-            "options": [
-              "Listen fully and ask, \"So the tricky part is the poster layout?\"",
-              "Laugh and change the subject immediately.",
-              "Walk away to check a video.",
-              "Tell them to figure it out alone."
-            ]
+            "kind": "reflection",
+            "text": "Is it easy or hard for you to speak up when you disagree with a group? Why?",
+            "clarification": "In simple words: When someone disagrees with your idea, do you usually stay quiet, try to mix both ideas, explain your idea louder, or let them go first? Tell us what you really feel inside."
           },
           "acceptedAnswers": [
-            "Listen fully and ask, \"So the tricky part is the poster layout?\""
+            "open_reflection"
           ],
           "misconceptions": [
-            {
-              "misconceptionId": "common_trap",
-              "match": [
-                "Laugh and change the subject immediately.",
-                "Walk away to check a video.",
-                "Tell them to figure it out alone."
-              ]
-            },
             {
               "misconceptionId": "default",
               "match": []
@@ -199,53 +129,31 @@
       "questionId": "q3_prac",
       "tag": "practice",
       "acceptedAnswers": [
-        "I like how light tissue paper is, and I think folded cardboard will hold heavier coins — shall we test both?"
+        "open_reflection"
       ],
       "tutorNote": {
-        "rationale": "Practices constructive disagreement and collaborative problem-solving.",
-        "source": "Weekend Life Quest Std 4 · Polite Disagreement"
+        "rationale": "Diagnostic: frustration tolerance, emotional self-regulation, and growth-mindset triggers.",
+        "source": "Weekend Life Quest Std 4 · Character Diagnostic"
       },
       "rescueCards": [
         {
-          "misconceptionId": "common_trap",
-          "match": [
-            "That is a silly idea, nobody uses tissue paper.",
-            "Fine, do whatever you want, I am not helping.",
-            "Grab the scissors and throw their paper away."
-          ],
-          "hint": "Look for the response that stays respectful and suggests a fair test."
-        },
-        {
           "misconceptionId": "default",
           "match": [],
-          "hint": "Look for the response that stays respectful and suggests a fair test."
+          "hint": "There is no right or wrong answer — just share what you honestly think in your own words."
         }
       ],
       "retryVariants": [
         {
           "variantId": "q3_prac_v1",
           "prompt": {
-            "kind": "choice",
-            "text": "Your friend wants to play football indoors near a glass window. How do you disagree well?",
-            "options": [
-              "Football sounds fun, but the window might break — let us play in the garden instead.",
-              "You always have dangerous ideas!",
-              "Kick the ball inside anyway to see what happens.",
-              "Refuse to talk to them for the rest of the day."
-            ]
+            "kind": "reflection",
+            "text": "When you fail a level or get a question wrong twice, what do you usually feel like doing?",
+            "clarification": "In simple words: When a question or game level feels super hard, what is the first feeling you get — annoyed, curious, wanting to quit, or wanting to beat it? What helped you?"
           },
           "acceptedAnswers": [
-            "Football sounds fun, but the window might break — let us play in the garden instead."
+            "open_reflection"
           ],
           "misconceptions": [
-            {
-              "misconceptionId": "common_trap",
-              "match": [
-                "You always have dangerous ideas!",
-                "Kick the ball inside anyway to see what happens.",
-                "Refuse to talk to them for the rest of the day."
-              ]
-            },
             {
               "misconceptionId": "default",
               "match": []
@@ -255,27 +163,14 @@
         {
           "variantId": "q3_prac_v2",
           "prompt": {
-            "kind": "choice",
-            "text": "Your group mate wants to skip planning and start gluing immediately. What is a polite way to steer the team?",
-            "options": [
-              "I am excited to build too — if we sketch for 3 minutes first, we will waste less tape.",
-              "Stop being so messy and listen to me!",
-              "Hide the glue stick without explaining why.",
-              "Give up and sit in the corner."
-            ]
+            "kind": "reflection",
+            "text": "What helps calm you down or recharge you when something feels really tricky?",
+            "clarification": "In simple words: When a question or game level feels super hard, what is the first feeling you get — annoyed, curious, wanting to quit, or wanting to beat it? What helped you?"
           },
           "acceptedAnswers": [
-            "I am excited to build too — if we sketch for 3 minutes first, we will waste less tape."
+            "open_reflection"
           ],
           "misconceptions": [
-            {
-              "misconceptionId": "common_trap",
-              "match": [
-                "Stop being so messy and listen to me!",
-                "Hide the glue stick without explaining why.",
-                "Give up and sit in the corner."
-              ]
-            },
             {
               "misconceptionId": "default",
               "match": []
@@ -288,53 +183,31 @@
       "questionId": "q4_prac",
       "tag": "practice",
       "acceptedAnswers": [
-        "Right after I brush my teeth at night, I will pack my school bag."
+        "open_reflection"
       ],
       "tutorNote": {
-        "rationale": "Applies habit stacking (attaching a new action to an existing daily cue).",
-        "source": "Weekend Life Quest Std 4 · Habit Stacking"
+        "rationale": "Diagnostic: creative builder instincts and domain themes (robots, games, stories, art, sports).",
+        "source": "Weekend Life Quest Std 4 · Interest Mapping"
       },
       "rescueCards": [
         {
-          "misconceptionId": "common_trap",
-          "match": [
-            "I will try to remember sometime whenever I feel like it.",
-            "I will hope someone reminds me every single night.",
-            "I will pack my bag only on Mondays."
-          ],
-          "hint": "Look for the plan that names a clear daily trigger (\"Right after...\")."
-        },
-        {
           "misconceptionId": "default",
           "match": [],
-          "hint": "Look for the plan that names a clear daily trigger (\"Right after...\")."
+          "hint": "There is no right or wrong answer — just share what you honestly think in your own words."
         }
       ],
       "retryVariants": [
         {
           "variantId": "q4_prac_v1",
           "prompt": {
-            "kind": "choice",
-            "text": "You want to practice Chinese characters for 5 minutes every day. Which plan works best?",
-            "options": [
-              "Right after finishing afternoon snack, I will write 3 Chinese characters.",
-              "I will practice whenever I am super bored.",
-              "I will write 50 characters once a month.",
-              "I will just hope I remember before bed."
-            ]
+            "kind": "reflection",
+            "text": "If you could invent a robot helper for your bedroom, what job would you build it to do?",
+            "clarification": "In simple words: No rules and no marks! If you could build anything — a robot, a treehouse model, a board game, a comic, or a gadget — what would you create and what would it do?"
           },
           "acceptedAnswers": [
-            "Right after finishing afternoon snack, I will write 3 Chinese characters."
+            "open_reflection"
           ],
           "misconceptions": [
-            {
-              "misconceptionId": "common_trap",
-              "match": [
-                "I will practice whenever I am super bored.",
-                "I will write 50 characters once a month.",
-                "I will just hope I remember before bed."
-              ]
-            },
             {
               "misconceptionId": "default",
               "match": []
@@ -344,27 +217,14 @@
         {
           "variantId": "q4_prac_v2",
           "prompt": {
-            "kind": "choice",
-            "text": "You want to drink more water after sports. Which habit cue is clearest?",
-            "options": [
-              "As soon as I take off my sports shoes, I will drink one full glass of water.",
-              "I will drink water only if I feel dizzy.",
-              "I will tell myself to be healthier someday.",
-              "I will keep my bottle hidden in my locker."
-            ]
+            "kind": "reflection",
+            "text": "What is the coolest thing you have ever built, drawn, or made?",
+            "clarification": "In simple words: No rules and no marks! If you could build anything — a robot, a treehouse model, a board game, a comic, or a gadget — what would you create and what would it do?"
           },
           "acceptedAnswers": [
-            "As soon as I take off my sports shoes, I will drink one full glass of water."
+            "open_reflection"
           ],
           "misconceptions": [
-            {
-              "misconceptionId": "common_trap",
-              "match": [
-                "I will drink water only if I feel dizzy.",
-                "I will tell myself to be healthier someday.",
-                "I will keep my bottle hidden in my locker."
-              ]
-            },
             {
               "misconceptionId": "default",
               "match": []
@@ -377,53 +237,31 @@
       "questionId": "q5_prac",
       "tag": "practice",
       "acceptedAnswers": [
-        "Place your book right on your pillow in the morning so it is waiting for you."
+        "open_reflection"
       ],
       "tutorNote": {
-        "rationale": "Demonstrates environment design to lower friction for positive habits.",
-        "source": "Weekend Life Quest Std 4 · Environment Design"
+        "rationale": "Diagnostic: intrinsic vs extrinsic motivational drivers and encouragement style.",
+        "source": "Weekend Life Quest Std 4 · Motivation Profile"
       },
       "rescueCards": [
         {
-          "misconceptionId": "common_trap",
-          "match": [
-            "Hide your book at the bottom of a closed cupboard.",
-            "Leave a noisy tablet playing games next to your pillow.",
-            "Promise yourself you will look for a book at midnight."
-          ],
-          "hint": "Which setup puts the right habit right in front of you?"
-        },
-        {
           "misconceptionId": "default",
           "match": [],
-          "hint": "Which setup puts the right habit right in front of you?"
+          "hint": "There is no right or wrong answer — just share what you honestly think in your own words."
         }
       ],
       "retryVariants": [
         {
           "variantId": "q5_prac_v1",
           "prompt": {
-            "kind": "choice",
-            "text": "You want to remember to bring your water bottle to school every morning. What setup helps most?",
-            "options": [
-              "Fill it at night and put it right next to your school shoes.",
-              "Leave it in the back of the car.",
-              "Wait until the school bus honks to look for it.",
-              "Keep it inside a high kitchen cabinet."
-            ]
+            "kind": "reflection",
+            "text": "When you work hard on something, what kind of encouragement makes you feel happiest?",
+            "clarification": "In simple words: Think of a moment recently when you smiled and thought \"Yes, I did it!\" Was it beating a hard challenge, helping someone, hearing a compliment, or finishing something neatly?"
           },
           "acceptedAnswers": [
-            "Fill it at night and put it right next to your school shoes."
+            "open_reflection"
           ],
           "misconceptions": [
-            {
-              "misconceptionId": "common_trap",
-              "match": [
-                "Leave it in the back of the car.",
-                "Wait until the school bus honks to look for it.",
-                "Keep it inside a high kitchen cabinet."
-              ]
-            },
             {
               "misconceptionId": "default",
               "match": []
@@ -433,27 +271,14 @@
         {
           "variantId": "q5_prac_v2",
           "prompt": {
-            "kind": "choice",
-            "text": "You want to start your homework smoothly after school. What desk setup works best?",
-            "options": [
-              "Keep your desk clear with only your notebook and pencil ready.",
-              "Pile toys and comic books all over your desk.",
-              "Do homework in front of a loud TV cartoon.",
-              "Keep your pencil case in another room."
-            ]
+            "kind": "reflection",
+            "text": "Tell us one small thing you did recently that made you feel proud.",
+            "clarification": "In simple words: Think of a moment recently when you smiled and thought \"Yes, I did it!\" Was it beating a hard challenge, helping someone, hearing a compliment, or finishing something neatly?"
           },
           "acceptedAnswers": [
-            "Keep your desk clear with only your notebook and pencil ready."
+            "open_reflection"
           ],
           "misconceptions": [
-            {
-              "misconceptionId": "common_trap",
-              "match": [
-                "Pile toys and comic books all over your desk.",
-                "Do homework in front of a loud TV cartoon.",
-                "Keep your pencil case in another room."
-              ]
-            },
             {
               "misconceptionId": "default",
               "match": []
@@ -466,53 +291,31 @@
       "questionId": "q6_stretch",
       "tag": "stretch",
       "acceptedAnswers": [
-        "Sketch the compartments, measure and mark lines, cut and tape, then test with real pencils."
+        "open_reflection"
       ],
       "tutorNote": {
-        "rationale": "HOTS stretch: sequences engineering design steps within a 45-minute build.",
-        "source": "Weekend Life Quest Std 4 · Mini-Builder"
+        "rationale": "Diagnostic: personal friction points and self-awareness around daily routines.",
+        "source": "Weekend Life Quest Std 4 · Habit Profile"
       },
       "rescueCards": [
         {
-          "misconceptionId": "common_trap",
-          "match": [
-            "Cut random holes first and hope your pencils fit later.",
-            "Spend 40 minutes painting before checking if the box stands up.",
-            "Glue the box shut so nothing can go inside."
-          ],
-          "hint": "Put planning and measuring before cutting, and save decorating for after it works."
-        },
-        {
           "misconceptionId": "default",
           "match": [],
-          "hint": "Put planning and measuring before cutting, and save decorating for after it works."
+          "hint": "There is no right or wrong answer — just share what you honestly think in your own words."
         }
       ],
       "retryVariants": [
         {
           "variantId": "q6_stretch_v1",
           "prompt": {
-            "kind": "choice",
-            "text": "You have 45 minutes to build a paper airplane that flies farthest. What is the smartest sequence?",
-            "options": [
-              "Fold a neat first version, test-fly it, adjust one wing fold, and test again.",
-              "Colour the paper for 40 minutes and fold it in the last minute.",
-              "Crumple the paper into a ball without testing.",
-              "Throw it once and stop even if it dives straight down."
-            ]
+            "kind": "reflection",
+            "text": "Which part of your weekday after-school routine feels hardest to get started on, and why?",
+            "clarification": "In simple words: For example, brushing teeth might feel easy, while tidying your desk or starting Chinese practice might feel annoying. Name one easy habit and one hard one, and tell us why!"
           },
           "acceptedAnswers": [
-            "Fold a neat first version, test-fly it, adjust one wing fold, and test again."
+            "open_reflection"
           ],
           "misconceptions": [
-            {
-              "misconceptionId": "common_trap",
-              "match": [
-                "Colour the paper for 40 minutes and fold it in the last minute.",
-                "Crumple the paper into a ball without testing.",
-                "Throw it once and stop even if it dives straight down."
-              ]
-            },
             {
               "misconceptionId": "default",
               "match": []
@@ -522,27 +325,14 @@
         {
           "variantId": "q6_stretch_v2",
           "prompt": {
-            "kind": "choice",
-            "text": "You are building a cardboard phone stand for watching lessons. Which order works best?",
-            "options": [
-              "Measure the phone width, sketch the slot, cut carefully, and test if it holds steady.",
-              "Cut a huge slot first without checking the phone size.",
-              "Add stickers first and never test if it holds the phone.",
-              "Use wet tissue paper instead of cardboard."
-            ]
+            "kind": "reflection",
+            "text": "What makes a chore or study task feel much less annoying for you?",
+            "clarification": "In simple words: For example, brushing teeth might feel easy, while tidying your desk or starting Chinese practice might feel annoying. Name one easy habit and one hard one, and tell us why!"
           },
           "acceptedAnswers": [
-            "Measure the phone width, sketch the slot, cut carefully, and test if it holds steady."
+            "open_reflection"
           ],
           "misconceptions": [
-            {
-              "misconceptionId": "common_trap",
-              "match": [
-                "Cut a huge slot first without checking the phone size.",
-                "Add stickers first and never test if it holds the phone.",
-                "Use wet tissue paper instead of cardboard."
-              ]
-            },
             {
               "misconceptionId": "default",
               "match": []
@@ -555,53 +345,31 @@
       "questionId": "q7_stretch",
       "tag": "stretch",
       "acceptedAnswers": [
-        "Fold the paper into an accordion ridge for strength and test with 5 coins again."
+        "open_reflection"
       ],
       "tutorNote": {
-        "rationale": "HOTS stretch: applies iterative debugging and growth mindset to hands-on builds.",
-        "source": "Weekend Life Quest Std 4 · Iteration"
+        "rationale": "Diagnostic: confidence areas, expertise pride, and passion subjects.",
+        "source": "Weekend Life Quest Std 4 · Interest Mapping"
       },
       "rescueCards": [
         {
-          "misconceptionId": "common_trap",
-          "match": [
-            "Decide you are bad at building and throw the paper away.",
-            "Put 20 coins on the same flat sheet to see if magic happens.",
-            "Blame the coins for being too heavy."
-          ],
-          "hint": "Look for the action that uses the failed test as information to make the bridge stronger."
-        },
-        {
           "misconceptionId": "default",
           "match": [],
-          "hint": "Look for the action that uses the failed test as information to make the bridge stronger."
+          "hint": "There is no right or wrong answer — just share what you honestly think in your own words."
         }
       ],
       "retryVariants": [
         {
           "variantId": "q7_stretch_v1",
           "prompt": {
-            "kind": "choice",
-            "text": "Your homemade marble run stops halfway because the ramp is too flat. What is the best next step?",
-            "options": [
-              "Raise the start of the ramp slightly and run a test marble.",
-              "Quit the project immediately.",
-              "Push the marble with your finger every time and call it fixed.",
-              "Tear down the entire marble run without checking the flat spot."
-            ]
+            "kind": "reflection",
+            "text": "What is one topic you know more about than most grown-ups?",
+            "clarification": "In simple words: What is something YOU are good at or know lots of fun facts about — like a game trick, sport skill, animal facts, or drawing? Tell us what you would teach!"
           },
           "acceptedAnswers": [
-            "Raise the start of the ramp slightly and run a test marble."
+            "open_reflection"
           ],
           "misconceptions": [
-            {
-              "misconceptionId": "common_trap",
-              "match": [
-                "Quit the project immediately.",
-                "Push the marble with your finger every time and call it fixed.",
-                "Tear down the entire marble run without checking the flat spot."
-              ]
-            },
             {
               "misconceptionId": "default",
               "match": []
@@ -611,27 +379,14 @@
         {
           "variantId": "q7_stretch_v2",
           "prompt": {
-            "kind": "choice",
-            "text": "Your paper windmill spins very slowly when you blow on it. How should you improve it?",
-            "options": [
-              "Check if the pin is too tight, loosen it slightly, and test again.",
-              "Throw the windmill in the bin right away.",
-              "Glue the blades to the stick so they cannot move.",
-              "Never test it again."
-            ]
+            "kind": "reflection",
+            "text": "If you made a 2-minute YouTube video teaching kids one cool thing, what would it be about?",
+            "clarification": "In simple words: What is something YOU are good at or know lots of fun facts about — like a game trick, sport skill, animal facts, or drawing? Tell us what you would teach!"
           },
           "acceptedAnswers": [
-            "Check if the pin is too tight, loosen it slightly, and test again."
+            "open_reflection"
           ],
           "misconceptions": [
-            {
-              "misconceptionId": "common_trap",
-              "match": [
-                "Throw the windmill in the bin right away.",
-                "Glue the blades to the stick so they cannot move.",
-                "Never test it again."
-              ]
-            },
             {
               "misconceptionId": "default",
               "match": []
@@ -644,53 +399,31 @@
       "questionId": "q8_trans",
       "tag": "transfer",
       "acceptedAnswers": [
-        "Let us play Uno at 8 pm tonight! It helps everyone relax together, and last month we laughed so much during the final round."
+        "open_reflection"
       ],
       "tutorNote": {
-        "rationale": "Transfers Point-Reason-Example structure to a real family communication scenario.",
-        "source": "Weekend Life Quest Std 4 · Family Pitch"
+        "rationale": "Diagnostic: direct attention-hook preferences for customizing John’s weekday tuition.",
+        "source": "Weekend Life Quest Std 4 · Attention Hooks"
       },
       "rescueCards": [
         {
-          "misconceptionId": "common_trap",
-          "match": [
-            "I am bored so everyone has to play with me right now.",
-            "Board games exist in shops and some cards are red.",
-            "Nobody ever plays with me."
-          ],
-          "hint": "Find the pitch that gives a clear proposal, a positive reason, and a concrete example."
-        },
-        {
           "misconceptionId": "default",
           "match": [],
-          "hint": "Find the pitch that gives a clear proposal, a positive reason, and a concrete example."
+          "hint": "There is no right or wrong answer — just share what you honestly think in your own words."
         }
       ],
       "retryVariants": [
         {
           "variantId": "q8_trans_v1",
           "prompt": {
-            "kind": "choice",
-            "text": "You want to pitch cooking scrambled eggs together on Sunday morning. Which pitch works best?",
-            "options": [
-              "Can I help make scrambled eggs at 9 am? I want to learn a real life skill, and I already practiced cracking eggs cleanly last week.",
-              "Make eggs now because I am hungry!",
-              "Eggs come from chickens and pans get hot.",
-              "I probably will mess it up anyway."
-            ]
+            "kind": "reflection",
+            "text": "What is one thing that makes you zone out during a lesson, and one thing that wakes your brain right up?",
+            "clarification": "In simple words: Think about lessons you liked vs lessons that made you yawn. Do short stories, animations, jokes, real-life examples, or mini-challenges help you pay attention better?"
           },
           "acceptedAnswers": [
-            "Can I help make scrambled eggs at 9 am? I want to learn a real life skill, and I already practiced cracking eggs cleanly last week."
+            "open_reflection"
           ],
           "misconceptions": [
-            {
-              "misconceptionId": "common_trap",
-              "match": [
-                "Make eggs now because I am hungry!",
-                "Eggs come from chickens and pans get hot.",
-                "I probably will mess it up anyway."
-              ]
-            },
             {
               "misconceptionId": "default",
               "match": []
@@ -700,27 +433,14 @@
         {
           "variantId": "q8_trans_v2",
           "prompt": {
-            "kind": "choice",
-            "text": "You want to suggest a 15-minute desk tidy challenge with your brother. Which pitch is best?",
-            "options": [
-              "Let us race a 15-minute timer to tidy our desks! We will find our books faster on Monday, just like last time when it felt like a game.",
-              "Your desk is messy, clean it now!",
-              "Desks are made of wood.",
-              "Cleaning takes forever so let us not try."
-            ]
+            "kind": "reflection",
+            "text": "If you could redesign a boring school lesson to make it fun, what would you change?",
+            "clarification": "In simple words: Think about lessons you liked vs lessons that made you yawn. Do short stories, animations, jokes, real-life examples, or mini-challenges help you pay attention better?"
           },
           "acceptedAnswers": [
-            "Let us race a 15-minute timer to tidy our desks! We will find our books faster on Monday, just like last time when it felt like a game."
+            "open_reflection"
           ],
           "misconceptions": [
-            {
-              "misconceptionId": "common_trap",
-              "match": [
-                "Your desk is messy, clean it now!",
-                "Desks are made of wood.",
-                "Cleaning takes forever so let us not try."
-              ]
-            },
             {
               "misconceptionId": "default",
               "match": []
@@ -733,51 +453,31 @@
       "questionId": "q9_ret",
       "tag": "retention",
       "acceptedAnswers": [
-        "cue",
-        "trigger"
+        "open_reflection"
       ],
       "tutorNote": {
-        "rationale": "Delayed retention check for the Habit Loop cue concept.",
-        "source": "Weekend Life Quest Std 4 · Habit Vocabulary"
+        "rationale": "Diagnostic: self-identity, personal aspirations, and intrinsic growth goals.",
+        "source": "Weekend Life Quest Std 4 · Character Diagnostic"
       },
       "rescueCards": [
         {
-          "misconceptionId": "wrong_term",
-          "match": [
-            "win",
-            "action",
-            "goal",
-            "luck"
-          ],
-          "hint": "Look at the first box in the Habit Loop diagram — it starts with C (3 letters)."
-        },
-        {
           "misconceptionId": "default",
           "match": [],
-          "hint": "Look at the first box in the Habit Loop diagram — it starts with C (3 letters)."
+          "hint": "There is no right or wrong answer — just share what you honestly think in your own words."
         }
       ],
       "retryVariants": [
         {
           "variantId": "q9_ret_v1",
           "prompt": {
-            "kind": "text",
-            "text": "In the loop \"___ → Action → Win\", what 3-letter word starts the habit?"
+            "kind": "reflection",
+            "text": "If you could unlock one real-life superpower by the end of this year, what would it be?",
+            "clarification": "In simple words: Pick anything you care about — speaking confidently, drawing, football, Chinese, Math, coding, or staying calm. Tell us what you want to level up this year!"
           },
           "acceptedAnswers": [
-            "cue",
-            "trigger"
+            "open_reflection"
           ],
           "misconceptions": [
-            {
-              "misconceptionId": "wrong_term",
-              "match": [
-                "win",
-                "action",
-                "goal",
-                "luck"
-              ]
-            },
             {
               "misconceptionId": "default",
               "match": []
@@ -787,23 +487,14 @@
         {
           "variantId": "q9_ret_v2",
           "prompt": {
-            "kind": "text",
-            "text": "What 3-letter word means the signal that reminds you to start your daily habit?"
+            "kind": "reflection",
+            "text": "What is something you cannot do easily yet, but would love to get good at?",
+            "clarification": "In simple words: Pick anything you care about — speaking confidently, drawing, football, Chinese, Math, coding, or staying calm. Tell us what you want to level up this year!"
           },
           "acceptedAnswers": [
-            "cue",
-            "trigger"
+            "open_reflection"
           ],
           "misconceptions": [
-            {
-              "misconceptionId": "wrong_term",
-              "match": [
-                "win",
-                "action",
-                "goal",
-                "luck"
-              ]
-            },
             {
               "misconceptionId": "default",
               "match": []

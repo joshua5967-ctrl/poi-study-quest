@@ -30,13 +30,14 @@ export async function submit(env:Env,s:Student,b:Row,t=now()){
   const {rules,base,key,variant}=material(row)
   const {cycle,review_day:review,skill_id:skillId}=row
   const prompt=variant?.prompt??base.prompt, value=norm(answer)
-  if(!value || [...answer].length>500 || (prompt.kind==='choice' && !prompt.options.some((o:string)=>norm(o)===value))) fail(422,'INVALID_ANSWER')
+  const isReflection=prompt.kind==='reflection'
+  if(!value || [...answer].length>500 || (isReflection && [...value].length<3) || (prompt.kind==='choice' && !prompt.options.some((o:string)=>norm(o)===value))) fail(422,'INVALID_ANSWER')
   if((variant?.variantId??null)!==row.variant_id || (base.role==='retention')!==!!review) fail(410,'INSTANCE_EXPIRED')
   if(review && !cycle){
     const due=await stmt(db,'SELECT * FROM review_schedule WHERE student_id=? AND skill_id=? AND completed_at IS NULL ORDER BY due_at LIMIT 1',id,skillId).first<Row>()
     if(!due || due.day_offset!==review || due.due_at>t) fail(410,'INSTANCE_EXPIRED')
   }
-  const correct:boolean=(variant??key).acceptedAnswers.some((a:string|Row)=>
+  const correct:boolean=isReflection?true:(variant??key).acceptedAnswers.some((a:string|Row)=>
     (typeof a==='string'?[a]:a.reviewed===true?[a.simplified,a.traditional]:[]).some(x=>norm(x)===value))
   const independent=correct && cycle===0
   const paid=independent && await stmt(db,'SELECT 1 FROM attempts JOIN question_instances USING(instance_id,student_id) WHERE student_id=? AND skill_id=? AND question_id=? AND review_day IS ? AND cycle=0 AND correct=1 LIMIT 1',id,skillId,row.question_id,review).first()
@@ -58,7 +59,7 @@ export async function submit(env:Env,s:Student,b:Row,t=now()){
     const p=rules.prerequisite
     next=p.lessonId?{kind:'prerequisite',lessonId:p.lessonId,version:p.version}:{kind:'foundation',text:p.foundationCard}
   }
-  const receipt={acknowledged:true,attemptId,instanceId,submittedAt:t,correct,xpDelta,skillId,mastery,next}
+  const receipt={acknowledged:true,attemptId,instanceId,submittedAt:t,correct,xpDelta,skillId,mastery,next,...(isReflection?{reflection:true}:{})}
   actions.push(
     stmt(db,'INSERT INTO attempts VALUES(?,?,?,?,?,?,?)',attemptId,id,instanceId,hash,+correct,JSON.stringify(receipt),t),
     stmt(db,'INSERT INTO xp_ledger VALUES(?,?,?,?)',attemptId,id,xpDelta,t),
@@ -72,9 +73,12 @@ export async function submit(env:Env,s:Student,b:Row,t=now()){
     actions.push(stmt(db,'INSERT OR REPLACE INTO review_schedule VALUES(?,?,?,?,?,NULL)',id,skillId,t,d,t+d*86400))
   }
   if(independent && review) actions.push(stmt(db,'UPDATE review_schedule SET completed_at=? WHERE student_id=? AND skill_id=? AND day_offset=?',t,id,skillId,review))
+  const archiveRow=isReflection
+    ?[attemptId,id,t,row.lesson_id,row.version,row.question_id,cycle,correct,xpDelta,answer.trim()]
+    :[attemptId,id,t,row.lesson_id,row.version,row.question_id,cycle,correct,xpDelta]
   actions.push(
     stmt(db,"INSERT INTO sheets_sync_outbox(attempt_id,destination,payload_json,available_at) SELECT ?,'Parent Tracker 2027',json_array(?,?,?,?,(SELECT SUM(delta) FROM xp_ledger WHERE student_id=?),COALESCE((SELECT MIN(due_at) FROM review_schedule WHERE student_id=? AND skill_id=? AND completed_at IS NULL),'')),?",attemptId,id,t,skillId,mastery,id,id,skillId,t),
-    stmt(db,"INSERT INTO sheets_sync_outbox(attempt_id,destination,payload_json,available_at) VALUES(?,'Attempt Archive 2027',?,?)",attemptId,JSON.stringify([attemptId,id,t,row.lesson_id,row.version,row.question_id,cycle,correct,xpDelta]),t)
+    stmt(db,"INSERT INTO sheets_sync_outbox(attempt_id,destination,payload_json,available_at) VALUES(?,'Attempt Archive 2027',?,?)",attemptId,JSON.stringify(archiveRow),t)
   )
   await db.batch(actions)
   return receipt

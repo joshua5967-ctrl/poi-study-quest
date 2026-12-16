@@ -186,7 +186,7 @@ test('two linked retry prompts, then foundation, no XP',async t=>{
 test('declared prerequisite is assigned ahead of ordinary work',async t=>{
   const {sql,work,grade}=fixture(t)
   sql.exec("UPDATE lesson_versions SET private_json=json_set(private_json,'$.prerequisite',json_object('lessonId','j_zh_01','version',1)) WHERE lesson_id='j_math_01'")
-  const time=Math.floor(Date.now()/1000)
+  const time=Math.floor(Date.parse('2026-12-21T02:00:00Z')/1000)
   for(let i=0;i<3;i++){const q=await work(time);await grade(q,wrong(q),time)}
   assert.equal((await work(time)).lesson.lessonId,'j_zh_01')
 })
@@ -474,4 +474,15 @@ test('Upgrade 3C: Sat/Sun Life Quest modules route by weekend day and stay isola
   assert.equal(johnSun.item.lesson.lessonId,'j_life_sun_01')
   assert.equal(josephSun.item.lesson.lessonId,'s_life_sun_01')
   assert.deepEqual(johnSun.blocks.map(b=>b.lessonId),['j_life_sun_01'])
+  // Open-ended reflection: zero MCQ, includes layman clarification, accepts any own-word response, saves text to archive outbox
+  assert.equal(johnSat.item.prompt.kind,'reflection')
+  assert.ok(johnSat.item.prompt.clarification.length>20)
+  await assert.rejects(submit(env,student('john'),body(johnSun.item,'ok'),sun),e=>e.status===422)
+  const myThought='I like building Lego robots and explaining ideas by drawing diagrams.'
+  const reflRes=await submit(env,student('john'),body(johnSun.item,myThought),sun)
+  assert.equal(reflRes.correct,true)
+  assert.equal(reflRes.reflection,true)
+  assert.ok(reflRes.xpDelta>0)
+  const outbox=sql.prepare("SELECT payload_json FROM sheets_sync_outbox WHERE destination='Attempt Archive 2027' ORDER BY row_id DESC LIMIT 1").get()
+  assert.equal(JSON.parse(outbox.payload_json)[9],myThought)
 })

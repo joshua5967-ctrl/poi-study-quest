@@ -8,7 +8,7 @@
   "language": "en",
   "spCode": "LQ-SAT-02",
   "textbookRef": "Weekend Life Quest · Saturday: Real-World Thinking & Smart Decisions",
-  "title": "Real-World Decisions & Financial Thinking",
+  "title": "Real-World Thinking, Value & Independence",
   "ui": {
     "textSize": "normal",
     "motion": "system"
@@ -18,10 +18,10 @@
       "id": "science-process",
       "params": {
         "steps": [
-          "Compare unit price, not sticker price",
-          "Weigh opportunity cost before spending",
-          "Check sample size behind bold claims",
-          "Let small savings compound over time"
+          "Answer honestly from your own perspective",
+          "No textbook answer or right/wrong score",
+          "Tap simpler words anytime for a plain example",
+          "Your thinking shapes future custom quests"
         ]
       }
     }
@@ -30,19 +30,14 @@
     {
       "questionId": "q1_diag",
       "role": "diagnostic",
-      "preStep": "Divide price by size to find the unit price (cost per 100 ml or per 100 g).",
+      "preStep": "Skip what you think adults want to hear — share your genuine first instinct.",
       "prompt": {
-        "kind": "choice",
-        "text": "At a Johor supermarket, Bottle A is 500 ml of orange juice for RM4.00 and Bottle B is 1,000 ml of the same juice for RM7.00. Which gives better value per ml?",
-        "options": [
-          "Bottle B (RM0.70 per 100 ml vs. RM0.80 per 100 ml for Bottle A).",
-          "Bottle A, because RM4.00 is a smaller number than RM7.00.",
-          "Both cost the exact same per 100 ml.",
-          "Bottle A, because smaller bottles always cost less per ml."
-        ],
+        "kind": "reflection",
+        "text": "If you were handed RM200 today with zero rules on how to use it, what would be your honest first instinct and why?",
+        "clarification": "In simple words: Picture getting RM200 cash right now and nobody checks what you do with it. What pops into your head first — buying gear, games, food, saving for a bigger tech item, or investing it? Tell us why.",
         "visual": {
           "kind": "context-scene",
-          "caption": "Compare price per 100 ml: RM4 / 5 vs. RM7 / 10.",
+          "caption": "RM200 with zero rules — what is your genuine first instinct?",
           "params": {
             "scene": "wallet-budget"
           }
@@ -52,63 +47,14 @@
     {
       "questionId": "q2_prac",
       "role": "practice",
-      "preStep": "Opportunity cost is the best alternative you give up when you choose Option A.",
+      "preStep": "Think independently — you do not have to agree with the crowd.",
       "prompt": {
-        "kind": "choice",
-        "text": "You saved RM80 for wireless headphones (RM160). Spending RM80 today on a limited-time game skin has what real opportunity cost?",
-        "options": [
-          "Giving up half your headphones fund and delaying the headphones by months.",
-          "Zero cost because you already had RM80 in your wallet.",
-          "Only the 5 minutes it took to click Buy.",
-          "RM80 gained in game value."
-        ],
+        "kind": "reflection",
+        "text": "What is something most people your age spend money or time on that you personally think is overrated, and why?",
+        "clarification": "In simple words: Is there a trend, brand, game skin, drink, or social media habit that everyone hypes up, but you secretly think is not worth the money or time? Share your honest take!",
         "visual": {
           "kind": "context-scene",
-          "caption": "Choosing Option A means giving up your next best Option B.",
-          "params": {
-            "scene": "wallet-budget"
-          }
-        }
-      }
-    },
-    {
-      "questionId": "q3_prac",
-      "role": "practice",
-      "preStep": "Small monthly fees look tiny until you multiply them by 12 months.",
-      "prompt": {
-        "kind": "choice",
-        "text": "A streaming or game pass costs \"only RM15 a month\". How much does it quietly cost over 1 full year?",
-        "options": [
-          "RM180 per year",
-          "RM120 per year",
-          "RM150 per year",
-          "RM60 per year"
-        ],
-        "visual": {
-          "kind": "context-scene",
-          "caption": "RM15/month x 12 months = annual cost.",
-          "params": {
-            "scene": "wallet-budget"
-          }
-        }
-      }
-    },
-    {
-      "questionId": "q4_prac",
-      "role": "practice",
-      "preStep": "Always ask: how many people were tested, and who paid for the survey?",
-      "prompt": {
-        "kind": "choice",
-        "text": "An online ad claims: \"80% of students boosted their focus with BrainFizz!\" Fine print says 5 students tried it for 1 day. Why should you be skeptical?",
-        "options": [
-          "A sample of 5 students for 1 day is far too small and short to prove a real effect.",
-          "Because 80% is an even number.",
-          "Because students never need focus.",
-          "Because ads are always 100% accurate if they include a percentage."
-        ],
-        "visual": {
-          "kind": "context-scene",
-          "caption": "Check sample size, duration, and bias behind flashy percentages.",
+          "caption": "What popular trend do you personally think is overrated?",
           "params": {
             "scene": "pitch-stage"
           }
@@ -116,23 +62,52 @@
       }
     },
     {
-      "questionId": "q5_prac",
+      "questionId": "q3_prac",
       "role": "practice",
-      "preStep": "Compound growth means your previous gains start earning gains of their own.",
+      "preStep": "Notice how your brain reacts when someone tries to sell you something online.",
       "prompt": {
-        "kind": "choice",
-        "text": "If you put RM1,000 into a 5% annual compound savings account and never withdraw it, why do you earn MORE than RM50 in Year 2?",
-        "options": [
-          "In Year 2, you earn 5% on RM1,050 (your original RM1,000 plus Year 1’s RM50 interest).",
-          "Because the bank randomly doubles the rate every year.",
-          "Because you secretly deposited another RM1,000.",
-          "You do not — you always earn exactly RM50 forever."
-        ],
+        "kind": "reflection",
+        "text": "When you see a flashy ad or viral video promising quick results, what makes you trust it or immediately doubt it?",
+        "clarification": "In simple words: Think of ads on YouTube, TikTok, or game stores. What clues make you think \"Hmm, that sounds fake\" vs what actually convinces you something is legit?",
         "visual": {
           "kind": "context-scene",
-          "caption": "Year 1: RM1,000 → RM1,050. Year 2: 5% of RM1,050 = RM52.50.",
+          "caption": "What triggers your built-in BS detector online?",
+          "params": {
+            "scene": "pitch-stage"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q4_prac",
+      "role": "practice",
+      "preStep": "Real decisions almost always involve giving up one good thing for another.",
+      "prompt": {
+        "kind": "reflection",
+        "text": "Describe a recent choice where you had to give up one thing you wanted (time or money) to get something else. How did you decide?",
+        "clarification": "In simple words: Maybe you skipped a game to finish a build, or skipped snacks to save for something bigger. Tell us about a trade-off you actually made and how you felt after.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "A real trade-off you made — how did you weigh it?",
           "params": {
             "scene": "wallet-budget"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q5_prac",
+      "role": "practice",
+      "preStep": "This helps us understand what genuinely sparks your curiosity outside school.",
+      "prompt": {
+        "kind": "reflection",
+        "text": "What topic, hobby, or skill outside school could you easily go down a rabbit hole learning about for hours?",
+        "clarification": "In simple words: If there were no exams and you could spend Saturday learning anything — coding, gaming strategy, sports, finance, cars, space, music, design, or history — what pulls you in?",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "What topic pulls you down a 2-hour curiosity rabbit hole?",
+          "params": {
+            "scene": "mini-builder"
           }
         }
       }
@@ -140,21 +115,16 @@
     {
       "questionId": "q6_stretch",
       "role": "stretch",
-      "preStep": "Money or time already spent is gone either way. Decide based ONLY on future value.",
+      "preStep": "There is no right answer — some people love steady certainty, others love bold bets.",
       "prompt": {
-        "kind": "choice",
-        "text": "You paid RM20 for a movie ticket. After 30 minutes, the movie is awful and gives you a headache. What avoids the sunk-cost fallacy?",
-        "options": [
-          "Leave and enjoy the remaining 90 minutes doing something better — the RM20 is already spent either way.",
-          "Force yourself to suffer for 90 more minutes just because you paid RM20.",
-          "Buy a RM15 popcorn too so you feel committed.",
-          "Watch the movie twice to get your money’s worth."
-        ],
+        "kind": "reflection",
+        "text": "If you had to choose between a guaranteed RM50 win or a 50/50 coin flip for RM120 (or RM0), which way do you lean and why?",
+        "clarification": "In simple words: Imagine Option A gives you RM50 for sure. Option B flips a coin — heads you get RM120, tails you get nothing. Which feels right to your gut, and why?",
         "visual": {
           "kind": "context-scene",
-          "caption": "Sunk cost = past spend you cannot recover. Protect your future time.",
+          "caption": "Guaranteed RM50 vs 50/50 coin flip for RM120 — where does your gut lean?",
           "params": {
-            "scene": "habit-loop"
+            "scene": "wallet-budget"
           }
         }
       }
@@ -162,21 +132,16 @@
     {
       "questionId": "q7_stretch",
       "role": "stretch",
-      "preStep": "Expected value = (chance of winning) x (amount won). Compare average value, not hype.",
+      "preStep": "Be honest about how it feels to drop something you already put effort into.",
       "prompt": {
-        "kind": "choice",
-        "text": "A school carnival offers two prizes: Choice A is a guaranteed RM20 voucher. Choice B is a 10% (1 in 10) chance to win a RM100 voucher. Which has higher expected value?",
-        "options": [
-          "Choice A (RM20 guaranteed vs. Choice B’s expected value of 0.10 x RM100 = RM10).",
-          "Choice B, because RM100 is bigger than RM20.",
-          "Both have the exact same expected value.",
-          "Choice B, because 10% means you almost always win."
-        ],
+        "kind": "reflection",
+        "text": "Suppose you already spent two hours on a project or game strategy that clearly is not working. How hard is it for you to walk away and restart?",
+        "clarification": "In simple words: When you already put a lot of effort into something that is going badly, do you tend to keep pushing stubbornly, or can you cut your losses and try a fresh approach? Why?",
         "visual": {
           "kind": "context-scene",
-          "caption": "Expected value of Choice B = 10% of RM100 = RM10 vs. RM20 guaranteed.",
+          "caption": "Walking away vs pushing through when a plan is not working.",
           "params": {
-            "scene": "wallet-budget"
+            "scene": "habit-loop"
           }
         }
       }
@@ -184,21 +149,16 @@
     {
       "questionId": "q8_trans",
       "role": "transfer",
-      "preStep": "Buying extra items you never needed is NOT saving money — it is spending more.",
+      "preStep": "Think like a young founder spotting an annoying everyday problem.",
       "prompt": {
-        "kind": "choice",
-        "text": "You planned to buy ONE RM25 T-shirt. The shop runs \"Buy 2 Get 1 Free\" (so 3 shirts cost RM50). You only need 1 shirt. What is the smartest financial decision?",
-        "options": [
-          "Buy just the 1 shirt for RM25 and keep the other RM25 saved.",
-          "Spend RM50 on 3 shirts because you \"saved\" RM25.",
-          "Spend RM100 on 6 shirts for even more savings.",
-          "Buy 3 shirts even though 2 will stay unworn in the closet."
-        ],
+        "kind": "reflection",
+        "text": "If you could start a tiny weekend side project or mini-business right now, what problem would you try to solve and who would use it?",
+        "clarification": "In simple words: Think of something annoying for students, families, or gamers that you wish someone fixed. What small service, tool, or product would you create to solve it?",
         "visual": {
           "kind": "context-scene",
-          "caption": "Did you save RM25, or did you spend an extra RM25 you did not plan?",
+          "caption": "Spot a real problem and pitch your tiny weekend side project!",
           "params": {
-            "scene": "wallet-budget"
+            "scene": "mini-builder"
           }
         }
       }
@@ -206,15 +166,16 @@
     {
       "questionId": "q9_ret",
       "role": "retention",
-      "preStep": "Two words: the real cost of a choice is the next best opportunity you gave up.",
+      "preStep": "Share your own philosophy in plain words — no formal definitions needed.",
       "prompt": {
-        "kind": "text",
-        "text": "What two-word economics term means the value of the next best alternative you give up when making a decision?",
+        "kind": "reflection",
+        "text": "In your own words, what separates a genuinely smart decision from just getting lucky?",
+        "clarification": "In simple words: Sometimes a careless choice turns out okay by luck, and a careful choice hits bad luck. How do YOU judge whether a decision was truly smart?",
         "visual": {
           "kind": "context-scene",
-          "caption": "The value of the next best choice you give up = ___ ___",
+          "caption": "Smart decision vs lucky outcome — how do you tell them apart?",
           "params": {
-            "scene": "wallet-budget"
+            "scene": "pitch-stage"
           }
         }
       }
