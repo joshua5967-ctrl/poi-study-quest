@@ -225,7 +225,7 @@ export function ParentTracker(){
             placeholder="Enter passcode" className="w-full px-4 py-3 rounded-xl border border-[#bcd2c5] bg-white text-base focus:outline-none focus:ring-2 focus:ring-[#165747]"/>
         </label>
         {authErr && <p className="text-sm font-semibold text-[#9b1c1c] bg-[#fde8e8] border border-[#f8b4b4] rounded-xl px-3 py-2">{authErr}</p>}
-        <button type="submit" disabled={busy || !passcode.trim()} className="w-full py-3 rounded-xl font-bold bg-[#165747] text-white hover:bg-[#114538] disabled:opacity-50 transition">
+        <button type="submit" disabled={busy || !passcode.trim()} className="pt-primary w-full text-sm">
           {busy?'Signing in…':'Open Live Parent Tracker'}
         </button>
         <div className="flex justify-between text-xs font-semibold text-[#165747] pt-2 border-t border-[#e5eee8]">
@@ -279,16 +279,16 @@ export function ParentTracker(){
         <div className="flex flex-wrap items-center gap-2">
           {(['all','john','joseph'] as const).map(s=>(
             <button key={s} type="button" onClick={()=>setStudent(s)}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-bold border transition ${student===s?'bg-[#165747] text-white border-[#165747]':'bg-white text-[#165747] border-[#9bc4b1] hover:bg-[#edf7f1]'}`}>
+              className={`pt-btn text-xs ${student===s?'pt-active':''}`}>
               {s==='all'?'All Family':s==='john'?'John (Std 4)':'Joseph (Form 1)'}
             </button>
           ))}
           <button type="button" onClick={()=>void loadOverview()} disabled={busy}
-            className="px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#fff2cc] text-[#6d450a] border border-[#e6c97a] hover:bg-[#fde6a6]">
+            className="pt-refresh text-xs">
             {busy?'Refreshing…':'↻ Refresh Live'}
           </button>
           <button type="button" onClick={()=>void handleLogout()}
-            className="px-3 py-1.5 rounded-full text-xs font-bold bg-white text-[#58786c] border border-[#d6e2d8] hover:bg-[#f1f5f3]">
+            className="pt-btn text-xs">
             Sign out
           </button>
         </div>
@@ -303,7 +303,7 @@ export function ParentTracker(){
             ['sync','Sync Health & Links']
           ] as const).map(([id,label])=>(
             <button key={id} type="button" onClick={()=>setTab(id)}
-              className={`px-4 py-2 rounded-2xl text-sm font-bold border transition ${tab===id?'bg-[#165747] text-white border-[#165747]':'bg-[#fffdf6] text-[#173f36] border-[#d6e2d8] hover:bg-[#edf7f1]'}`}>
+              className={`pt-tab text-sm ${tab===id?'pt-active':''}`}>
               {label}
             </button>
           ))}
@@ -414,9 +414,9 @@ export function ParentTracker(){
             </div>
             <div className="flex gap-2">
               <button type="button" onClick={()=>setReflectionsOnly(false)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-bold border ${!reflectionsOnly?'bg-[#165747] text-white border-[#165747]':'bg-white text-[#165747] border-[#9bc4b1]'}`}>All Attempts</button>
+                className={`pt-btn text-xs ${!reflectionsOnly?'pt-active':''}`}>All Attempts</button>
               <button type="button" onClick={()=>setReflectionsOnly(true)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-bold border ${reflectionsOnly?'bg-[#165747] text-white border-[#165747]':'bg-white text-[#165747] border-[#9bc4b1]'}`}>Reflections Only</button>
+                className={`pt-btn text-xs ${reflectionsOnly?'pt-active':''}`}>Reflections Only</button>
             </div>
           </div>
           {reflections.length===0?(
@@ -490,8 +490,8 @@ export function ParentTracker(){
             </div>
             <div className="flex items-center gap-2">
               <span className="text-xs font-bold text-[#58786c]">Joseph Wed Block 2:</span>
-              <button type="button" onClick={()=>setWeekMode('A')} className={`px-3 py-1.5 rounded-xl text-xs font-bold border ${weekMode==='A'?'bg-[#165747] text-white border-[#165747]':'bg-white text-[#165747] border-[#9bc4b1]'}`}>Week A (RBT)</button>
-              <button type="button" onClick={()=>setWeekMode('B')} className={`px-3 py-1.5 rounded-xl text-xs font-bold border ${weekMode==='B'?'bg-[#165747] text-white border-[#165747]':'bg-white text-[#165747] border-[#9bc4b1]'}`}>Week B (ASK)</button>
+              <button type="button" onClick={()=>setWeekMode('A')} className={`pt-btn text-xs ${weekMode==='A'?'pt-active':''}`}>Week A (RBT)</button>
+              <button type="button" onClick={()=>setWeekMode('B')} className={`pt-btn text-xs ${weekMode==='B'?'pt-active':''}`}>Week B (ASK)</button>
             </div>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -539,7 +539,7 @@ export function ParentTracker(){
         <div className="bg-[#fffdf6] border border-[#d6e2d8] rounded-2xl p-5 shadow-sm space-y-4">
           <h2 className="text-base font-bold text-[#143930]">Quick Exports &amp; Direct Google Drive Links</h2>
           <p className="text-xs text-[#58786c]">Download a fresh CSV snapshot directly from Cloudflare D1 or open your private Drive trackers.</p>
-          <button type="button" onClick={downloadCsv} className="px-4 py-2.5 rounded-xl text-xs font-bold bg-[#165747] text-white hover:bg-[#114538]">
+          <button type="button" onClick={downloadCsv} className="pt-primary text-xs">
             ⬇ Download Live Attempts CSV ({filteredAttempts.length} rows)
           </button>
           <div className="flex flex-col gap-2 text-sm font-semibold text-[#165747] pt-2 border-t border-[#e5eee8]">
