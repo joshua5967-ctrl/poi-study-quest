@@ -102,7 +102,12 @@ export function ParentTracker(){
   }
 
   useEffect(()=>{void loadOverview()},[])
-  useEffect(()=>{if(student==='john' || student==='joseph') setRewardBoy(student)},[student])
+  useEffect(()=>{
+    if(student==='john' || student==='joseph') setRewardBoy(student)
+  },[student])
+  useEffect(()=>{
+    if(tab==='rewards' && student==='all') setStudent(rewardBoy)
+  },[tab,student,rewardBoy])
 
   async function handleLogin(e:React.FormEvent){
     e.preventDefault()
@@ -354,8 +359,8 @@ export function ParentTracker(){
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          {(['all','john','joseph'] as const).map(s=>(
-            <button key={s} type="button" onClick={()=>setStudent(s)}
+          {(tab==='rewards'?(['john','joseph'] as const):(['all','john','joseph'] as const)).map(s=>(
+            <button key={s} type="button" onClick={()=>{setStudent(s);if(s!=='all') setRewardBoy(s)}}
               className={`pt-btn text-xs ${student===s?'pt-active':''}`}>
               {s==='all'?'All Family':s==='john'?'John (Std 4)':'Joseph (Form 1)'}
             </button>
@@ -491,8 +496,8 @@ export function ParentTracker(){
               <p className="text-xs text-[#58786c]">Fill in the exact reward for each XP checkpoint. John &amp; Joseph see their next target reward live on their study screen!</p>
             </div>
             <div className="flex items-center gap-2">
-              <button type="button" onClick={()=>setRewardBoy('john')} className={`pt-btn text-xs ${rewardBoy==='john'?'pt-active':''}`}>John (Std 4 · {data?.gameStates?.john?.xpTotal??0} XP)</button>
-              <button type="button" onClick={()=>setRewardBoy('joseph')} className={`pt-btn text-xs ${rewardBoy==='joseph'?'pt-active':''}`}>Joseph (Form 1 · {data?.gameStates?.joseph?.xpTotal??0} XP)</button>
+              <button type="button" onClick={()=>{setRewardBoy('john');setStudent('john')}} className={`pt-btn text-xs ${rewardBoy==='john'?'pt-active':''}`}>John (Std 4 · {data?.gameStates?.john?.xpTotal??0} XP)</button>
+              <button type="button" onClick={()=>{setRewardBoy('joseph');setStudent('joseph')}} className={`pt-btn text-xs ${rewardBoy==='joseph'?'pt-active':''}`}>Joseph (Form 1 · {data?.gameStates?.joseph?.xpTotal??0} XP)</button>
             </div>
           </div>
 
@@ -595,14 +600,14 @@ export function ParentTracker(){
           </div>
 
           <div className="bg-[#fffdf6] border border-[#d6e2d8] rounded-2xl p-5 shadow-sm space-y-3">
-            <h2 className="text-base font-extrabold text-[#143930]">🚨 Recent Fair-Play Alerts &amp; XP Adjustments</h2>
+            <h2 className="text-base font-extrabold text-[#143930]">🚨 {rewardBoy==='john'?'John':'Joseph'}’s Fair-Play Alerts &amp; XP Adjustments</h2>
             <div className="space-y-2 max-h-64 overflow-y-auto text-xs">
-              {(data?.adjustments??[]).length===0 && (data?.integritySignals??[]).length===0 && (
+              {(data?.adjustments??[]).filter(ad=>ad.student===rewardBoy).length===0 && (data?.integritySignals??[]).filter(sg=>sg.student===rewardBoy).length===0 && (
                 <p className="text-[#58786c] p-3 rounded-xl bg-[#f7fbf8] border border-dashed border-[#9bc4b1]">
-                  Clean record! No fraud alerts or manual XP adjustments yet.
+                  Clean record! No fraud alerts or manual XP adjustments for {rewardBoy==='john'?'John':'Joseph'} yet.
                 </p>
               )}
-              {(data?.adjustments??[]).map(ad=>(
+              {(data?.adjustments??[]).filter(ad=>ad.student===rewardBoy).map(ad=>(
                 <div key={ad.adjustmentId} className={`p-2.5 rounded-xl border flex justify-between gap-2 ${ad.delta<0?'bg-[#fde8e8] border-[#f8b4b4]':'bg-[#edf7f1] border-[#9bc4b1]'}`}>
                   <div>
                     <strong className="capitalize">{ad.student}</strong> · {ad.reason}
@@ -611,7 +616,7 @@ export function ParentTracker(){
                   <strong className={ad.delta<0?'text-[#9b1c1c]':'text-[#165747]'}>{ad.delta>0?'+':''}{ad.delta} XP</strong>
                 </div>
               ))}
-              {(data?.integritySignals??[]).map(sg=>(
+              {(data?.integritySignals??[]).filter(sg=>sg.student===rewardBoy).map(sg=>(
                 <div key={sg.signalId} className="p-2.5 rounded-xl border bg-[#fff8e6] border-[#e6c97a] flex justify-between gap-2">
                   <div>
                     <strong className="capitalize">{sg.student}</strong> · Signal: <code>{sg.kind}</code>
