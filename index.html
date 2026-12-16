@@ -338,12 +338,21 @@
       const IS_DEMO = new URLSearchParams(window.location.search).get("demo") === "dad2026";
       let demoShowAnswer = true;
       const demoLiveData = { status: "idle", answers: [], insights: [], liveStatus: [], fetchedAt: "", error: "" };
+      // The parent key is typed once per device and kept only in this browser. It is never in this public file.
+      const PARENT_KEY_STORE = "poi_parent_key";
+      function getParentKey() { try { return localStorage.getItem(PARENT_KEY_STORE) || ""; } catch (e) { return ""; } }
+      function setParentKey(v) { try { if (v) localStorage.setItem(PARENT_KEY_STORE, v); else localStorage.removeItem(PARENT_KEY_STORE); } catch (e) {} }
       async function fetchDemoLiveData(showFeedback) {
         if (!IS_DEMO || !CONFIG.webhookUrl) return;
+        let parentKey = getParentKey();
+        if (!parentKey && showFeedback) {
+          parentKey = (window.prompt("Enter the parent key to load live answers (asked once on this device):") || "").trim();
+          if (parentKey) setParentKey(parentKey);
+        }
+        if (!parentKey) { demoLiveData.status = "need_key"; render(); return; }
         demoLiveData.status = "loading";
         try {
-          const url = CONFIG.webhookUrl + "?key=dad2026&date=" + encodeURIComponent(SESSION.dateISO) + "&_t=" + Date.now();
-          const r = await fetch(url, { cache: "no-store" });
+          const r = await fetch(CONFIG.webhookUrl, { method: "POST", cache: "no-store", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ action: "parentRead", key: parentKey, date: SESSION.dateISO }) });
           const text = await r.text();
           let data = null;
           try { data = JSON.parse(text); } catch (e) {}
@@ -355,6 +364,10 @@
             demoLiveData.fetchedAt = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
             demoLiveData.error = "";
             if (showFeedback) showToast("Live answers refreshed!");
+          } else if (data && data.error === "Unauthorized") {
+            setParentKey("");
+            demoLiveData.status = "need_key"; demoLiveData.answers = []; demoLiveData.insights = []; demoLiveData.liveStatus = []; demoLiveData.fetchedAt = "";
+            if (showFeedback) showToast("Parent key not accepted. Tap Refresh Live to try again");
           } else {
             demoLiveData.status = "not_ready";
             demoLiveData.error = (data && data.error) || "Apps Script doGet not deployed yet";
@@ -1665,6 +1678,8 @@
             } else {
               liveHtml = "<div class='demo-live-box'><span class='demo-live-tag wait'>NOT YET ANSWERED</span>" + esc(pNameLive) + " hasn't submitted Q" + (qIdx + 1) + " yet.</div>";
             }
+          } else if (demoLiveData.status === "need_key") {
+            liveHtml = "<div class='demo-live-box'><span class='demo-live-tag wait'>PARENT KEY NEEDED</span>Tap <strong>Refresh Live</strong> and enter the parent key to see " + esc(pNameLive) + "'s live answers.</div>";
           } else if (demoLiveData.status === "not_ready") {
             liveHtml = "<div class='demo-live-box'><span class='demo-live-tag wait'>SETUP NEEDED</span>Paste the updated <code>apps_script/Code.gs</code> into Apps Script &amp; deploy a New Version to see " + esc(pNameLive) + "'s live answers here.</div>";
           }
