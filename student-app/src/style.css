@@ -182,4 +182,11 @@ article p,.question,.widget strong{font-size:1.35rem;line-height:1.6;font-weight
 .mode-choice-btn span{font-size:.86rem;color:#4f6f62;font-weight:600}
 .mode-locked-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:#edf7f1;border:1.5px solid #165747;color:#165747;font-size:.86rem;font-weight:800;margin-bottom:10px}
 .fraud-alert{padding:14px 16px;border-radius:18px;background:#fde8e8;border:2px solid #b91c1c;color:#7f1d1d;font-weight:750;font-size:.98rem;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.spoton-tip{margin:0;padding:10px 14px;border-radius:14px;background:#fff8e6;border:1.5px solid #d98a2b;color:#5a370a;font-size:.94rem;line-height:1.45;width:100%}
+.gemini-bar{margin:12px 0;padding:12px 14px;border-radius:16px;background:#eef7f2;border:1.5px solid #8eb5a2;display:grid;gap:8px}
+.gemini-bar-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:.9rem;font-weight:750;color:#143930}
+.gemini-bar-btns{display:flex;flex-wrap:wrap;gap:8px}
+.gemini-help-btn{min-height:42px;padding:7px 14px;border-radius:999px;font-size:.9rem;font-weight:700;background:#fffefa;border:1.5px solid #5da389;color:#165747}
+.gemini-help-btn:hover:enabled{background:#d7f2e3;border-color:#165747}
+.gemini-help-card{margin:0;padding:12px 14px;border-radius:14px;background:#fffefa;border:1.5px solid #165747;color:#143930;font-size:1rem;line-height:1.55}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

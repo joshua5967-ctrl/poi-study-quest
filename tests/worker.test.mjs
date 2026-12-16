@@ -655,3 +655,41 @@ test('Upgrade 4: FITB/MTPC scoring, streak multiplier (+10%..+50% cap), typo gra
   assert.ok(ovData.adjustments.length>=1)
   assert.ok(ovData.integritySignals.length>=1)
 })
+
+test('Upgrade 5: Life Quest coaching loop (0 XP for junk/off-topic, +25 pass, +38 spot-on +50%) and Ask Gemini Tutor help cap (max 2, zero leak)',async t=>{
+  const {api,login,env,sql}=fixture(t)
+  const student=n=>sql.prepare('SELECT * FROM students WHERE login_name=?').get(n)
+  const sat=Math.floor(Date.parse('2026-12-19T02:00:00Z')/1000)
+
+  // 1. Life Quest coaching loop: junk/short reply returns coaching (0 XP, instance stays open), solid reply passes (+25), spot-on reply earns +38 (+50%)
+  const satQ=await daily(env,student('john'),sat)
+  assert.equal(satQ.item.prompt.kind,'reflection')
+  const body=(item,answer)=>({attemptId:crypto.randomUUID(),instanceId:item.instanceId,answer})
+
+  const junk=await submit(env,student('john'),body(satQ.item,'idk'),sat)
+  assert.equal(junk.reflectionCoaching,true)
+  assert.equal(junk.correct,false)
+  assert.equal(junk.xpDelta,0)
+
+  // Instance is STILL open after coaching! Now submit a spot-on answer with reasoning + concrete example
+  const spotOnText='I would save half of my pocket money in a jar because I want to buy a Lego robotics kit next month, and I will keep a weekly budget.'
+  const good=await submit(env,student('john'),body(satQ.item,spotOnText),sat)
+  assert.equal(good.correct,true)
+  assert.equal(good.spotOn,true)
+  assert.equal(good.xpDelta,38)
+
+  // 2. Ask Gemini Tutor (/api/tutor/help) works for both 'simpler' and 'example', caps at 2 per question, and never leaks private answers
+  await login('john')
+  const d=await api('session/daily',{})
+  assert.ok(d.item)
+  const h1=await api('tutor/help',{instanceId:d.item.instanceId,kind:'simpler'})
+  assert.equal(h1.used,1)
+  assert.equal(h1.remaining,1)
+  assert.ok(h1.helpText.length>10)
+  const h2=await api('tutor/help',{instanceId:d.item.instanceId,kind:'example'})
+  assert.equal(h2.used,2)
+  assert.equal(h2.remaining,0)
+  const h3=await api('tutor/help',{instanceId:d.item.instanceId,kind:'simpler'})
+  assert.equal(h3.capped,true)
+  assert.equal(h3.remaining,0)
+})

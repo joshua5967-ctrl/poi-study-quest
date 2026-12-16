@@ -83,6 +83,7 @@ export async function api<T>(route:string,body?:object,id?:string,signal?:AbortS
 }
 export type Receipt=Omit<Attempt,'answer'> & {
   acknowledged:boolean,correct:boolean,xpDelta:number,reflection?:boolean,
+  reflectionCoaching?:boolean,spotOn?:boolean,spotOnTip?:string,coachFeedback?:string,
   typoWarning?:boolean,mode?:'fitb'|'mtpc',streak?:number,streakBonusPct?:number,
   next:{kind:string,text?:string}
 }

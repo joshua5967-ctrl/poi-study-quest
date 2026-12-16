@@ -153,7 +153,7 @@ function GameRulesBar({summary}:{summary?:Summary}){
     <div className="rules-grid">
       <span className="rules-chip">✍️ FITB: 1st +40 / −10 · 2nd +25 / −15 (1 typo free)</span>
       <span className="rules-chip">🔘 MTPC: 1st +20 / −5 · 2nd +10 / −10 (50% cap Block 1)</span>
-      <span className="rules-chip">💭 Sat–Sun Life Quest: +25 XP</span>
+      <span className="rules-chip">💭 Sat–Sun Life Quest: +25 XP (+38 XP Spot-On +50%)</span>
       <span className="rules-chip warn">⚠️ Fraud: 1st warn 0 XP · Repeat −150 XP (1 Q) · Confirmed up to 1 wk XP</span>
     </div>
   </section>
@@ -231,6 +231,10 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
     }catch{}
   }
 
+  async function handleAskTutor(instanceId:string,kind:'simpler'|'example'){
+    return api<{helpText:string,remaining:number,capped?:boolean}>('tutor/help',{instanceId,kind},id)
+  }
+
   async function refresh(){
     if(running.current) return
     running.current=true
@@ -267,17 +271,30 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
           })
           continue
         }
+        if(receipt.reflectionCoaching){
+          keptForTypo=true
+          setFeedback({
+            ok:false,
+            id:Date.now(),
+            reduced:lessonReduced.current,
+            text:'💬 Gemini Coach: '+(receipt.next.text??'Tell me a bit more and explain why!')+' (0 XP lost — revise your answer to earn XP!)'
+          })
+          continue
+        }
         setItem(undefined)
         setAnswer('')
         const bonusNote=(receipt.streakBonusPct && receipt.streakBonusPct>0 && receipt.streak)
           ?` (🔥 ${receipt.streak}-streak · +${receipt.streakBonusPct}%)`:''
         const xpLossNote=receipt.xpDelta<0?`${receipt.xpDelta} XP · `:''
+        const lqText=receipt.spotOn
+          ?`🌟 SPOT-ON! +${receipt.xpDelta} XP (+50% Bonus!) · ${receipt.coachFeedback||'Amazing thoughtful reflection!'}`
+          :`💭 +${receipt.xpDelta} XP · ${receipt.coachFeedback||'Thanks for sharing your real thoughts!'}${receipt.spotOnTip?' ✨ Next time for +50% Spot-On: '+receipt.spotOnTip:''}`
         setFeedback({
           ok:receipt.correct,
           id:Date.now(),
           reduced:lessonReduced.current,
           text:receipt.reflection
-            ?('💭 Thanks for sharing your real thoughts!'+(receipt.xpDelta?' +'+receipt.xpDelta+' XP':''))
+            ?lqText
             :receipt.correct?(receipt.xpDelta?'✨ Correct! +'+receipt.xpDelta+' XP'+bonusNote:'✨ Good work on the retry.'):
             '💡 '+xpLossNote+(receipt.next.text??(receipt.next.kind==='retry'?'Let’s try another example.':'Let’s revisit an earlier skill.'))
         })
@@ -381,6 +398,7 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
             blockTotal={activeBlock?.total??4}
             onLockMode={mode=>handleLockMode(item.instanceId,item.lesson.lessonId,mode)}
             onFraudSignal={sig=>handleFraudSignal(item.instanceId,sig)}
+            onAskTutor={kind=>handleAskTutor(item.instanceId,kind)}
             onOpenLibrary={()=>setShowLibrary(true)}/>:
           item===null && <section className="paper"><h2>All caught up!</h2><p>{blocks.length>0 && blocks.every(b=>b.completed)?'You completed all your tuition blocks for today. Come back for your next review.':'Good effort today! Come back tomorrow to continue your next block.'}</p></section>}
         <p role="status">{status}</p>
@@ -391,17 +409,21 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
   </main>
 }
 
-function Lesson({item,answer,change,send,busy,lockedMode,isSecondaryBlock,mtpcUsed,blockTotal,onLockMode,onFraudSignal,onOpenLibrary}:{
+function Lesson({item,answer,change,send,busy,lockedMode,isSecondaryBlock,mtpcUsed,blockTotal,onLockMode,onFraudSignal,onAskTutor,onOpenLibrary}:{
   item:Item,answer:string,change:(s:string)=>void,send:()=>void,busy:boolean,
   lockedMode:'fitb'|'mtpc'|null,isSecondaryBlock:boolean,mtpcUsed:number,blockTotal:number,
   onLockMode:(mode:'fitb'|'mtpc')=>Promise<'fitb'|'mtpc'|null>,
   onFraudSignal:(signal:string)=>Promise<void>,
+  onAskTutor:(kind:'simpler'|'example')=>Promise<{helpText:string,remaining:number,capped?:boolean}>,
   onOpenLibrary:()=>void
 }){
   const [step,setStep]=useState(0)
   const [showVisual,setShowVisual]=useState(false)
   const [showClarify,setShowClarify]=useState(false)
   const [locking,setLocking]=useState(false)
+  const [tutorReply,setTutorReply]=useState<string>('')
+  const [tutorBusy,setTutorBusy]=useState(false)
+  const [tutorLeft,setTutorLeft]=useState(2)
   const [zhPractice,setZhPractice]=useState({speakDone:false,writeDone:false})
   const blurCount=useRef(0)
   const questionShownAt=useRef(Date.now())
@@ -462,6 +484,18 @@ function Lesson({item,answer,change,send,busy,lockedMode,isSecondaryBlock,mtpcUs
     }
   }
 
+  async function askGemini(kind:'simpler'|'example'){
+    if(tutorBusy || busy || tutorLeft<=0) return
+    setTutorBusy(true)
+    try{
+      const res=await onAskTutor(kind)
+      setTutorReply(res.helpText)
+      setTutorLeft(res.remaining)
+    }catch{
+      setTutorReply('Gemini Tutor is busy right now — try reading the clue one more time!')
+    }finally{setTutorBusy(false)}
+  }
+
   function handleCheck(){
     if(!isReflection && !fraudTriggered.current && blurCount.current>0 && p.text.length>=80 && (Date.now()-questionShownAt.current)<2000){
       fraudTriggered.current=true
@@ -495,15 +529,31 @@ function Lesson({item,answer,change,send,busy,lockedMode,isSecondaryBlock,mtpcUs
         <QuestionVisual visual={p.visual} reduced={!!reduced}/>
         <p className="question">{p.text}</p>
         {isReflection && <div className="reflect-box" lang="en">
-          <p className="reflect-note">💭 No right or wrong answer — share what you honestly think in your own words.</p>
+          <p className="reflect-note">💭 Think honestly in your own words! Gemini Coach will guide you if your answer is too short or off-topic (0 XP lost).</p>
+          <p className="spoton-tip">✨ <strong>How to earn +50% Spot-On Bonus (+38 XP instead of +25 XP):</strong> 1) Stay on the topic · 2) Explain <em>why</em> clearly · 3) Add a real-life example or next step.</p>
           {p.clarification && <>
             <button type="button" className={'lang-btn'+(showClarify?' active':'')} aria-expanded={showClarify}
               onClick={()=>setShowClarify(v=>!v)}>
-              {showClarify?'Hide simpler explanation':'💬 Confused? Explain in simpler words'}
+              {showClarify?'Hide simpler explanation':'💬 Quick simpler explanation'}
             </button>
             {showClarify && <p className="clarify-card">{p.clarification}</p>}
           </>}
         </div>}
+        <div className="gemini-bar" lang="en">
+          <div className="gemini-bar-head">
+            <span>🤖 Need help understanding? Ask Gemini Tutor (never gives away the answer)</span>
+            <span>{tutorLeft}/2 left</span>
+          </div>
+          <div className="gemini-bar-btns">
+            <button type="button" className="gemini-help-btn" disabled={tutorBusy || busy || tutorLeft<=0} onClick={()=>void askGemini('simpler')}>
+              {tutorBusy?'Thinking…':'💬 Explain in simpler words'}
+            </button>
+            <button type="button" className="gemini-help-btn" disabled={tutorBusy || busy || tutorLeft<=0} onClick={()=>void askGemini('example')}>
+              {tutorBusy?'Thinking…':'💡 Give me a similar example'}
+            </button>
+          </div>
+          {tutorReply && <p className="gemini-help-card" role="status"><strong>🤖 Gemini Tutor:</strong> {tutorReply}</p>}
+        </div>
         <LanguageSupport language={l.language} text={p.text} support={p.support} requirePractice={needsZhPractice} onPracticeStatus={setZhPractice}/>
 
         {waitingForModeChoice?<div className="mode-gate" lang="en">

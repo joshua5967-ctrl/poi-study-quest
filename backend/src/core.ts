@@ -12,6 +12,7 @@ export interface Env {
   PARENT_SHEET?:string
   ARCHIVE_SHEET?:string
   PARENT_PASSCODE?:string
+  GEMINI_API_KEY?:string
 }
 export type Student={student_id:string, year_level:string, revision:number}
 export type Row=Record<string,any>

@@ -1,5 +1,6 @@
 import {equal,fail,now,shape,sign,stmt} from './core.ts'
 import type {Env,Row,Student} from './core.ts'
+import {checkFitbEquivalence,coachLifeQuest,coachWrongAnswer} from './ai.ts'
 import {getGameState,levenshtein1,streakBonusPct,streakMultiplier} from './game.ts'
 import {guard,issue,item,material,shuffleSeed} from './lessons.ts'
 import {norm} from './json.ts'
@@ -44,9 +45,35 @@ export async function submit(env:Env,s:Student,b:Row,t=now()){
     if(!due || due.day_offset!==review || due.due_at>t) fail(410,'INSTANCE_EXPIRED')
   }
 
+  const pub=JSON.parse(String(row.public_json)) as Row
   const acceptedStrings:string[]=(variant??key).acceptedAnswers.flatMap((a:string|Row)=>
     typeof a==='string'?[a]:a.reviewed===true?[a.simplified,a.traditional]:[])
-  const correct:boolean=isReflection?true:acceptedStrings.some(x=>norm(x)===value)
+  let correct:boolean=isReflection?true:acceptedStrings.some(x=>norm(x)===value)
+  let spotOn=false, coachFeedback='', spotOnTip=''
+
+  // Sat-Sun Life Quest: live Gemini coaching loop before awarding XP (+25 pass / +38 spot-on +50%)
+  if(isReflection){
+    const prevCoach=await stmt(db,"SELECT COUNT(*) AS n FROM integrity_signals WHERE student_id=? AND instance_id=? AND signal_code='lq_coach'",id,instanceId).first<Row>()
+    const coachingAttempt=Number(prevCoach?.n)||0
+    const lq=await coachLifeQuest(env,{
+      yearLevel:s.year_level,
+      question:String(prompt.text??''),
+      clarification:typeof prompt.clarification==='string'?prompt.clarification:undefined,
+      answer:answer.trim(),
+      coachingAttempt
+    })
+    if(lq.verdict==='coach'){
+      await stmt(db,'INSERT INTO integrity_signals VALUES(?,?,?,?,?)','lqc-'+crypto.randomUUID(),id,instanceId,'lq_coach',t).run()
+      return {
+        acknowledged:true,attemptId,instanceId,submittedAt:t,correct:false,xpDelta:0,
+        reflection:true,reflectionCoaching:true,
+        next:{kind:'coach',text:lq.feedback}
+      }
+    }
+    spotOn=lq.verdict==='spot_on'
+    coachFeedback=lq.feedback
+    spotOnTip=lq.spotOnTip
+  }
 
   // FITB 1-character typo grace (once per question instance, 0 XP lost)
   if(lockedMode==='fitb' && !isReflection && !correct && Number(modeRow?.typo_used||0)===0){
@@ -59,6 +86,15 @@ export async function submit(env:Env,s:Student,b:Row,t=now()){
         next:{kind:'typo',text:'Almost! Check your spelling — 0 XP lost. Try typing it carefully.'}
       }
     }
+  }
+
+  // Mon-Fri FITB semantic equivalence check via Gemini (prevents unfair -10 XP on valid equivalent answers)
+  if(lockedMode==='fitb' && !isReflection && !correct && env.GEMINI_API_KEY){
+    const eq=await checkFitbEquivalence(env,{
+      yearLevel:s.year_level,subject:String(pub.subject??''),language:String(pub.language??'en'),
+      question:String(prompt.text??''),acceptedAnswers:acceptedStrings,studentAnswer:answer.trim()
+    })
+    if(eq) correct=true
   }
 
   const independent=correct && cycle===0
@@ -107,7 +143,8 @@ export async function submit(env:Env,s:Student,b:Row,t=now()){
         'wpen-'+attemptId,id,adjDelta,`Wrong answer (${lockedMode.toUpperCase()} try ${cycle+1}: ${row.lesson_id}/${row.question_id})`,'wrong_penalty',t))
     }
   }else{
-    ledgerDelta=independent && !paid?rules.mastery.xpPerIndependentCorrect:0
+    const baseXp=isReflection?(spotOn?Math.ceil((rules.mastery.xpPerIndependentCorrect||25)*1.5):(rules.mastery.xpPerIndependentCorrect||25)):rules.mastery.xpPerIndependentCorrect
+    ledgerDelta=independent && !paid?baseXp:0
     xpDelta=ledgerDelta
   }
 
@@ -126,7 +163,10 @@ export async function submit(env:Env,s:Student,b:Row,t=now()){
     if(lockedMode){
       actions.push(stmt(db,'INSERT OR IGNORE INTO instance_modes(instance_id,student_id,mode,typo_used,locked_at) VALUES(?,?,?,0,?)',retry.row.instance_id,id,lockedMode,t))
     }
-    next={kind:'retry',item:item(retry.row,card.hint,await shuffleSeed(env.ATTEMPT_SECRET,retry.row.instance_id))}
+    const coachedHint=(cycle===0 && !isReflection && env.GEMINI_API_KEY)
+      ?await coachWrongAnswer(env,{yearLevel:s.year_level,subject:String(pub.subject??''),language:String(pub.language??'en'),question:String(prompt.text??''),studentAnswer:answer.trim(),defaultHint:String(card.hint)})
+      :card.hint
+    next={kind:'retry',item:item(retry.row,coachedHint,await shuffleSeed(env.ATTEMPT_SECRET,retry.row.instance_id))}
   } else if(!correct){
     const p=rules.prerequisite
     next=p.lessonId?{kind:'prerequisite',lessonId:p.lessonId,version:p.version}:{kind:'foundation',text:p.foundationCard}
@@ -134,7 +174,7 @@ export async function submit(env:Env,s:Student,b:Row,t=now()){
 
   const receipt={
     acknowledged:true,attemptId,instanceId,submittedAt:t,correct,xpDelta,skillId,mastery,next,
-    ...(isReflection?{reflection:true}:{}),
+    ...(isReflection?{reflection:true,spotOn,coachFeedback,spotOnTip}:{}),
     ...(lockedMode?{mode:lockedMode,streak:streakOut,streakBonusPct:streakBonusOut}:{})
   }
   actions.push(
