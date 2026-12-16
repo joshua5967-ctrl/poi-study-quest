@@ -22,13 +22,17 @@ function appendNextRow(sheet, values) {
       break;
     }
   }
+  if (nextRow > sheet.getMaxRows()) sheet.insertRowsAfter(sheet.getMaxRows(), 200);
   sheet.getRange(nextRow, 1, 1, values.length).setValues([values]);
+  return nextRow;
 }
 
+// Columns J and K of Question_Log hold spilling formulas (Question_Time, Total_Time_So_Far).
+// Never write to J or K: the typed answer goes in L and the question ID in M.
 function ensureQuestionLogHeaders(logSheet) {
   if (!logSheet) return;
-  if (String(logSheet.getRange("J1").getValue()).trim() === "") {
-    logSheet.getRange("J1:K1").setValues([["Student Answer", "Question ID"]]);
+  if (String(logSheet.getRange("L1").getValue()).trim() === "") {
+    logSheet.getRange("L1:M1").setValues([["Student_Answer", "Question_ID"]]);
   }
 }
 
@@ -39,7 +43,7 @@ function handleEvent(ss, data, nowStr) {
     var logSheet = ss.getSheetByName("Question_Log");
     if (logSheet) {
       ensureQuestionLogHeaders(logSheet);
-      appendNextRow(logSheet, [
+      var newRow = appendNextRow(logSheet, [
         nowStr,
         safeText(data.date),
         safeText(data.player),
@@ -48,10 +52,9 @@ function handleEvent(ss, data, nowStr) {
         safeText(data.question),
         data.correct ? 1 : 0,
         data.attempt || 1,
-        data.elapsedSec || 0,
-        safeText(data.userAnswer || ""),
-        safeText(data.qId || "")
+        data.elapsedSec || 0
       ]);
+      logSheet.getRange(newRow, 12, 1, 2).setValues([[safeText(data.userAnswer || ""), safeText(data.qId || "")]]);
     }
   }
 
@@ -123,12 +126,38 @@ function fmtCellTimestamp(val) {
   return String(val || "").trim();
 }
 
-function doGet(e) {
+// The parent key lives only in Script Properties (Project Settings > Script Properties > PARENT_KEY).
+// It is created here on first use. Never put it in this file, config.json or index.html: they are public.
+function getParentKey() {
+  var props = PropertiesService.getScriptProperties();
+  var key = props.getProperty("PARENT_KEY");
+  if (!key) {
+    key = Utilities.getUuid().replace(/-/g, "").slice(0, 16);
+    props.setProperty("PARENT_KEY", key);
+  }
+  return key;
+}
+
+function jsonOut(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
+
+function doGet() {
+  return jsonOut({ ok: false, error: "Unauthorized" });
+}
+
+// Run from the editor to check parent reading. Logs counts only, never the key or any answers.
+function testParentRead() {
+  var wrong = JSON.parse(parentRead({ key: "wrong" }).getContent());
+  var right = JSON.parse(parentRead({ key: getParentKey() }).getContent());
+  console.log("wrong key rejected: " + (wrong.ok === false) + " | right key ok: " + right.ok + " | date: " + right.date +
+    " | answers: " + (right.answers || []).length + " | insights: " + (right.insights || []).length + " | live: " + (right.liveStatus || []).length);
+}
+
+function parentRead(params) {
   try {
-    var params = (e && e.parameter) ? e.parameter : {};
-    if (String(params.key || "") !== "dad2026") {
-      return ContentService.createTextOutput(JSON.stringify({ ok: false, error: "Unauthorized" }))
-        .setMimeType(ContentService.MimeType.JSON);
+    if (String(params.key || "").trim() !== getParentKey()) {
+      return jsonOut({ ok: false, error: "Unauthorized" });
     }
     var targetDate = String(params.date || "").trim() || Utilities.formatDate(new Date(), "Asia/Kuala_Lumpur", "yyyy-MM-dd");
     var ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -153,8 +182,8 @@ function doGet(e) {
           correct: Number(r[6]) === 1,
           attempt: Number(r[7]) || 1,
           elapsedSec: Number(r[8]) || 0,
-          userAnswer: String(r[9] || ""),
-          qId: String(r[10] || "")
+          userAnswer: String(r[11] || ""),
+          qId: String(r[12] || "")
         });
       }
     }
@@ -214,8 +243,9 @@ function doGet(e) {
 function doPost(e) {
   var lock = LockService.getScriptLock();
   try {
-    lock.waitLock(10000);
     var payload = JSON.parse(e.postData.contents);
+    if (payload.action === "parentRead") return parentRead(payload);
+    lock.waitLock(10000);
     var ss = SpreadsheetApp.getActiveSpreadsheet();
     var nowStr = Utilities.formatDate(new Date(), "Asia/Kuala_Lumpur", "yyyy-MM-dd HH:mm:ss");
     var events = Array.isArray(payload.events) ? payload.events : [payload];
