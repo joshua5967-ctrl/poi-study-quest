@@ -8,6 +8,7 @@ import {Widget} from './Widgets'
 import {QuestionVisual} from './QuestionVisual'
 import {LanguageSupport} from './LanguageSupport'
 import {DemoPreview} from './DemoPreview'
+import {ParentTracker} from './ParentTracker'
 import {TextbookLibrary} from './TextbookLibrary'
 import './style.css'
 
@@ -387,4 +388,5 @@ function Lesson({item,answer,change,send,busy,onOpenLibrary}:{item:Item,answer:s
   </section>
 }
 const isDemoPath=window.location.pathname==='/demo' || window.location.pathname==='/demo/'
-createRoot(document.getElementById('root')!).render(isDemoPath?<DemoPreview/>:<App/>)
+const isParentPath=window.location.pathname==='/parent' || window.location.pathname==='/parent/'
+createRoot(document.getElementById('root')!).render(isDemoPath?<DemoPreview/>:isParentPath?<ParentTracker/>:<App/>)

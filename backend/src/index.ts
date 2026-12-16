@@ -4,6 +4,7 @@ import type {Env,Row} from './core.ts'
 import {parseUnique} from './json.ts'
 import {daily,demoLessons,summary} from './lessons.ts'
 import {libraryFor} from './library.ts'
+import {parentLogin,parentLogout,parentOverview} from './parent.ts'
 import {submit} from './grading.ts'
 import {sync} from './sync.ts'
 
@@ -26,14 +27,14 @@ async function read(r:Request):Promise<Row>{
   }catch {}
   fail(400,'INVALID_REQUEST')
 }
-const routes=['/api/auth/login','/api/session/daily','/api/attempt/submit','/api/dashboard/summary','/api/sync/sheets','/api/auth/logout','/api/demo/lessons','/api/library/reference']
+const routes=['/api/auth/login','/api/session/daily','/api/attempt/submit','/api/dashboard/summary','/api/sync/sheets','/api/auth/logout','/api/demo/lessons','/api/library/reference','/api/parent/login','/api/parent/logout','/api/parent/overview']
 async function handle(r:Request,env:Env){
   const url=new URL(r.url), route=routes.indexOf(url.pathname)
   const local=env.LOCAL_DEMO==='true' && ['localhost','127.0.0.1'].includes(url.hostname)
   if(!local && (url.protocol!=='https:' || url.origin!==env.APP_ORIGIN)) fail(403,'FORBIDDEN')
   if(r.url.includes('?')) fail(400,'INVALID_REQUEST')
   if(route<0 || (route===6 && env.ALLOW_DEMO_PREVIEW!=='true')) fail(404,'NOT_FOUND')
-  const Allow=(route===3 || route===6 || route===7)?'GET':'POST'
+  const Allow=(route===3 || route===6 || route===7 || route===10)?'GET':'POST'
   if(r.method!==Allow) fail(405,'METHOD_NOT_ALLOWED',{Allow})
   const origin=r.headers.get('Origin')
   if(route===6){
@@ -50,6 +51,12 @@ async function handle(r:Request,env:Env){
     return json(await sync(env,b.limit))
   }
   if((Allow==='POST'||origin!==null) && origin!==env.APP_ORIGIN) fail(403,'FORBIDDEN')
+  if(route===8) return parentLogin(env,r,await read(r))
+  if(route===9){
+    shape(await read(r),'')
+    return parentLogout()
+  }
+  if(route===10) return parentOverview(env,r)
   if(route===0) return login(env.DB,r,await read(r))
   if(route===5){
     shape(await read(r),'')
