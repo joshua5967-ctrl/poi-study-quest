@@ -1,0 +1,391 @@
+export interface TextbookEntry {
+  id: string
+  yearLevel: 'Standard 4' | 'Tingkatan 1'
+  subject: string
+  curriculum: 'KSSR Semakan' | 'KP2027'
+  textbookRef: string
+  chapter: string
+  pages: string
+  lessonIds: string[]
+  summary: string
+  keyPoints: string[]
+  examples: string[]
+  glossary?: { term: string; en: string }[]
+  keywords: string[]
+}
+
+export interface LibraryResponse {
+  yearLevel: string
+  vaultUrl: string
+  vaultLabel: string
+  entries: TextbookEntry[]
+}
+
+const VAULTS: Record<string, { url: string; label: string }> = {
+  'Standard 4': {
+    url: 'https://drive.google.com/drive/folders/1cKeLAh0iiny3VOXB86yL3-DwYP01SRqc',
+    label: 'John — Standard 4 Textbook Vault (Google Drive)'
+  },
+  'Tingkatan 1': {
+    url: 'https://drive.google.com/drive/folders/1wP5l86cNEGFdwH38_do9P84J4Vs9Qkub',
+    label: 'Joseph — Tingkatan 1 Textbook Vault (Google Drive)'
+  }
+}
+
+const ENTRIES: TextbookEntry[] = [
+  // ===== JOHN: STANDARD 4 (KSSR SEMAKAN 2017) =====
+  {
+    id: 'lib_j_math_01',
+    yearLevel: 'Standard 4',
+    subject: 'Mathematics',
+    curriculum: 'KSSR Semakan',
+    textbookRef: 'Mathematics Year 4 (DLP) Textbook — Topic 2: Fractions, Decimals and Percentages',
+    chapter: 'Topic 2: Fractions & Equivalent Fractions',
+    pages: 'pp. 67–84',
+    lessonIds: ['j_math_01'],
+    summary: 'Understand proper fractions, improper fractions, mixed numbers, and how to find equivalent fractions or add/subtract fractions with related denominators.',
+    keyPoints: [
+      'Numerator (top) = shaded/chosen parts; Denominator (bottom) = total equal parts in 1 whole.',
+      'Equivalent fractions: multiply or divide BOTH numerator and denominator by the same non-zero number (e.g. 1/2 = 2/4 = 3/6).',
+      'To add or subtract fractions with different denominators, first convert them to the SAME denominator.',
+      'Improper fraction → Mixed number: divide numerator by denominator (quotient = whole number, remainder = new numerator).'
+    ],
+    examples: [
+      '1/2 + 1/4 = 2/4 + 1/4 = 3/4',
+      '7/4 = 1 whole and 3/4 left over → 1 3/4'
+    ],
+    keywords: ['fraction', 'numerator', 'denominator', 'equivalent', 'mixed number', 'improper', 'add', 'subtract', 'pecahan']
+  },
+  {
+    id: 'lib_j_sci_01',
+    yearLevel: 'Standard 4',
+    subject: 'Science',
+    curriculum: 'KSSR Semakan',
+    textbookRef: 'Science Year 4 (DLP) Textbook — Unit 1: Scientific Skills',
+    chapter: 'Unit 1: Science Process Skills & Fair Tests',
+    pages: 'pp. 1–16',
+    lessonIds: ['j_sci_01'],
+    summary: 'Core Science Process Skills: observing, classifying, measuring with numbers, inferring, predicting, communicating, and controlling variables in a fair test.',
+    keyPoints: [
+      'Observation: what you directly see, hear, touch, smell, or measure (facts only).',
+      'Inference: a logical explanation/reason WHY an observation happened.',
+      'Fair Test Variables: Manipulated (changed by you), Responding (measured result), Constant (kept the same).',
+      'Always change ONLY ONE manipulated variable at a time so the test stays fair.'
+    ],
+    examples: [
+      'Observation: The plant leaves turned yellow. Inference: The plant did not get enough sunlight or water.',
+      'Testing sunlight on plant growth → Manipulated: amount of sunlight; Constant: type of plant, pot size, amount of water; Responding: height of plant.'
+    ],
+    keywords: ['science', 'observation', 'inference', 'variable', 'manipulated', 'responding', 'constant', 'fair test', 'predict', 'classify']
+  },
+  {
+    id: 'lib_j_zh_01',
+    yearLevel: 'Standard 4',
+    subject: 'Chinese',
+    curriculum: 'KSSR Semakan',
+    textbookRef: 'Bahasa Cina Sekolah Kebangsaan (BC SK) Tahun 4 — Unit 1',
+    chapter: 'Unit 1: Campus & Daily Classroom Vocabulary',
+    pages: 'Unit 1 · pp. 1–10',
+    lessonIds: ['j_zh_01'],
+    summary: 'Key school places, daily classroom actions, polite expressions, and stroke-order habits for BC SK Level 2.',
+    keyPoints: [
+      'School places: 学校 (xué xiào = school), 教室 (jiào shì = classroom), 图书馆 (tú shū guǎn = library), 食堂 (shí táng = canteen).',
+      'Basic sentence pattern: Subject + 在 (zài, at) + Place + Action (e.g. 我在图书馆看书 = I read books at the library).',
+      'Stroke order rules: top to bottom, left to right, horizontal before vertical, outside before inside, close the box last.'
+    ],
+    examples: [
+      '我在教室上课。(Wǒ zài jiào shì shàng kè. — I have class in the classroom.)',
+      '同学们在食堂吃午饭。(Tóng xué men zài shí táng chī wǔ fàn. — Classmates eat lunch at the canteen.)'
+    ],
+    glossary: [
+      { term: '学校 (xué xiào)', en: 'school' },
+      { term: '教室 (jiào shì)', en: 'classroom' },
+      { term: '图书馆 (tú shū guǎn)', en: 'library' },
+      { term: '食堂 (shí táng)', en: 'canteen' }
+    ],
+    keywords: ['chinese', 'bc', 'pinyin', 'school', 'library', 'canteen', 'classroom', 'stroke', '学校', '教室', '图书馆', '食堂']
+  },
+  {
+    id: 'lib_j_eng_01',
+    yearLevel: 'Standard 4',
+    subject: 'English',
+    curriculum: 'KSSR Semakan',
+    textbookRef: 'Get Smart Plus 4 Student Book — Unit 1: Where Are You From?',
+    chapter: 'Unit 1: Countries, Nationalities & Adverbs of Frequency',
+    pages: 'pp. 5–14',
+    lessonIds: ['j_eng_01'],
+    summary: 'Talk about where people are from, match countries to nationalities, describe daily habits with adverbs of frequency, and contrast Present Simple vs Present Continuous.',
+    keyPoints: [
+      'Country → Nationality: Malaysia → Malaysian, Japan → Japanese, Brazil → Brazilian, Korea → Korean, UK → British, US → American, Mexico → Mexican.',
+      'Adverbs of frequency: always (100%) → usually → sometimes → never (0%). Place them BEFORE the main action verb (e.g. "We usually eat lunch at 12:30").',
+      'Present Simple (habits): add -s/-es for he/she/it (e.g. "She plays badminton").',
+      'Present Continuous (happening right now): am/is/are + verb-ing (e.g. "Look! They are making a poster").'
+    ],
+    examples: [
+      'Where are you from? → I am from Malaysia. I am Malaysian.',
+      'He always brushes his teeth every morning.'
+    ],
+    keywords: ['english', 'get smart', 'country', 'nationality', 'always', 'usually', 'sometimes', 'never', 'present simple', 'present continuous']
+  },
+  {
+    id: 'lib_j_sej_01',
+    yearLevel: 'Standard 4',
+    subject: 'Sejarah',
+    curriculum: 'KSSR Semakan',
+    textbookRef: 'Buku Teks Sejarah Tahun 4 — Unit 1: Mengenali Sejarah',
+    chapter: 'Unit 1: Pengertian Sejarah, Sumber & Garis Masa',
+    pages: 'pp. 2–15',
+    lessonIds: ['j_sej_01'],
+    summary: 'Fahami maksud sejarah, bezakan sumber primer dan sumber sekunder, kenal pasti tiga kaedah penyelidikan sejarah, unit masa, kronologi, serta sebab dan akibat.',
+    keyPoints: [
+      'Sejarah ialah peristiwa yang benar-benar berlaku pada masa lalu dan mempunyai bukti.',
+      'Sumber Primer (asli, belum diolah): fosil, artifak, batu bersurat, manuskrip, diari asal.',
+      'Sumber Sekunder (sudah diolah/ditulis semula): buku teks, majalah, ensiklopedia, akhbar.',
+      '3 Kaedah Penyelidikan: Lisan (temu bual), Bertulis (baca rekod/batu bersurat), Arkeologi (gali tapak purba).',
+      'Unit Masa: 1 dekad = 10 tahun | 1 abad = 100 tahun | 1 alaf = 1000 tahun. Kronologi = urutan masa.'
+    ],
+    examples: [
+      'Menemu bual datuk tentang kampung tahun 1960-an → Kaedah Lisan.',
+      'Susunan kronologi betul: 1957 → 1963 → 2027.'
+    ],
+    glossary: [
+      { term: 'sumber primer', en: 'primary source (original)' },
+      { term: 'sumber sekunder', en: 'secondary source (rewritten/published)' },
+      { term: 'kronologi', en: 'chronology (time order)' },
+      { term: 'sebab & akibat', en: 'cause & effect' }
+    ],
+    keywords: ['sejarah', 'sumber primer', 'sumber sekunder', 'arkeologi', 'lisan', 'bertulis', 'dekad', 'abad', 'alaf', 'kronologi', 'sebab', 'akibat']
+  },
+  {
+    id: 'lib_j_rbt_01',
+    yearLevel: 'Standard 4',
+    subject: 'RBT',
+    curriculum: 'KSSR Semakan',
+    textbookRef: 'RBT Tahun 4 — Unit 1 & 2: Keselamatan Bengkel & Pengenalan Reka Bentuk',
+    chapter: 'Unit 1 & 2: Workshop Safety & Simple Design Process',
+    pages: 'pp. 1–28',
+    lessonIds: ['j_rbt_01'],
+    summary: 'Follow RBT workshop safety rules, identify protective gear, and follow the step-by-step design process from sketching to building and testing a prototype.',
+    keyPoints: [
+      'Workshop rules: wait for teacher permission before entering, wear covered shoes + apron, tie back long hair, keep windows/doors open, never touch switches with wet hands.',
+      'Report broken or loose tools immediately; clean workbench and return tools to labelled racks after class.',
+      'Design sequence: Identify problem → Sketch idea & measure → Choose safe materials → Build prototype → Test & improve.',
+      'Structural strength tip: wider bases and triangular supports prevent tipping; folded pleats stiffen cardboard.'
+    ],
+    examples: [
+      'Cardboard (RM2) + glue stick (RM3) = RM5 total material cost.',
+      'Tablet stand tipping back → widen base + add back support triangle.'
+    ],
+    keywords: ['rbt', 'workshop', 'safety', 'apron', 'first aid', 'design', 'sketch', 'prototype', 'cardboard', 'budget']
+  },
+
+  // ===== JOSEPH: TINGKATAN 1 (KP2027) =====
+  {
+    id: 'lib_s_math_01',
+    yearLevel: 'Tingkatan 1',
+    subject: 'Mathematics',
+    curriculum: 'KP2027',
+    textbookRef: 'Mathematics Form 1 (DLP · KP2027) — Linear Equations & Rational Numbers',
+    chapter: 'Chapter 1 & 6: Directed Numbers & Linear Equations',
+    pages: 'Core Reference',
+    lessonIds: ['s_math_01'],
+    summary: 'Solve one-variable linear equations using inverse operations (balancing both sides) and apply signed-number rules accurately.',
+    keyPoints: [
+      'Balance rule: whatever operation you do to the left side of "=", do the exact same to the right side.',
+      'Undo addition/subtraction first, then undo multiplication/division to isolate the unknown variable x.',
+      'Signed-number multiplication/division: same signs → positive (+); different signs → negative (−).',
+      'Always substitute your final value of x back into the original equation to verify.'
+    ],
+    examples: [
+      '3x + 5 = 20 → 3x = 15 → x = 5 (Check: 3(5) + 5 = 20 ✓)',
+      '2(x − 4) = 10 → x − 4 = 5 → x = 9'
+    ],
+    keywords: ['math', 'algebra', 'linear equation', 'variable', 'balance', 'inverse', 'negative', 'rational', 'solve']
+  },
+  {
+    id: 'lib_s_sci_01',
+    yearLevel: 'Tingkatan 1',
+    subject: 'Science',
+    curriculum: 'KP2027',
+    textbookRef: 'Science Form 1 (DLP · KP2027) — Chapter 1: Scientific Investigation & Density',
+    chapter: 'Chapter 1: SI Units, Measuring Tools & Density',
+    pages: 'Core Reference',
+    lessonIds: ['s_sci_01'],
+    summary: 'Master SI base units, prevent parallax error when reading measuring cylinders, and calculate density to predict floating or sinking.',
+    keyPoints: [
+      'SI Units: Length (m), Mass (kg), Time (s), Temperature (K / °C), Electric Current (A).',
+      'Parallax Error: always place your eye directly level with the bottom of the meniscus (for water) or scale mark.',
+      'Density formula: Density = Mass ÷ Volume (g/cm³ or kg/m³).',
+      'Objects less dense than a liquid float; objects denser than the liquid sink (water = 1.0 g/cm³).'
+    ],
+    examples: [
+      'Mass = 50 g, Volume = 25 cm³ → Density = 50 ÷ 25 = 2.0 g/cm³ (sinks in water).',
+      'Irregular stone volume = Final water level − Initial water level (water displacement method).'
+    ],
+    keywords: ['science', 'density', 'mass', 'volume', 'si units', 'parallax', 'meniscus', 'float', 'sink', 'displacement']
+  },
+  {
+    id: 'lib_s_bm_01',
+    yearLevel: 'Tingkatan 1',
+    subject: 'Bahasa Melayu',
+    curriculum: 'KP2027',
+    textbookRef: 'Bahasa Melayu Tingkatan 1 (KP2027) & Antologi KOMSAS Kuingin Berterima Kasih',
+    chapter: 'Tatabahasa: Kata Sendi Nama & Nilai Murni KOMSAS',
+    pages: 'Core Reference',
+    lessonIds: ['s_bm_01'],
+    summary: 'Gunakan kata sendi nama dengan tepat mengikut konteks (tempat, masa, arah, orang/asal) dan kenal pasti nilai murni serta pengajaran dalam karya KOMSAS.',
+    keyPoints: [
+      'di → tempat sahaja (di sekolah, di Johor). JANGAN guna "di" untuk masa!',
+      'pada → masa, benda abstrak, atau manusia/haiwan (pada pukul 3.00 petang, pada hari Isnin).',
+      'dari → arah, tempat, atau masa (dari utara, dari rumah, dari pagi).',
+      'daripada → punca/orang, asal kejadian bahan, atau perbandingan (daripada cikgu, daripada kayu, lebih tinggi daripada).',
+      'Nilai KOMSAS: kesyukuran, kasih sayang, ketabahan, hormat-menghormati, kerjasama.'
+    ],
+    examples: [
+      'Mesyuarat bermula PADA pukul 3.00 petang DI dewan sekolah.',
+      'Hadiah diterima DARIPADA guru; meja diperbuat DARIPADA kayu jati.'
+    ],
+    glossary: [
+      { term: 'kata sendi nama', en: 'preposition' },
+      { term: 'nilai murni', en: 'moral value' },
+      { term: 'pengajaran', en: 'lesson / takeaway' }
+    ],
+    keywords: ['bm', 'bahasa melayu', 'kata sendi nama', 'di', 'pada', 'dari', 'daripada', 'komsas', 'nilai murni']
+  },
+  {
+    id: 'lib_s_geo_01',
+    yearLevel: 'Tingkatan 1',
+    subject: 'Geografi',
+    curriculum: 'KP2027',
+    textbookRef: 'Geografi Tingkatan 1 — Bab 1 & 2: Arah dan Kedudukan',
+    chapter: 'Bab 1 & 2: Arah Mata Angin, Bearing Sudutan & Koordinat',
+    pages: 'Bab 1–2',
+    lessonIds: ['s_geo_01'],
+    summary: 'Tentukan 8 arah mata angin, ukur bearing sudutan mengikut pusingan jam dari Utara, dan bezakan kedudukan relatif dengan kedudukan mutlak (latitud & longitud).',
+    keyPoints: [
+      '4 Arah Utama: Utara (0°/360°), Timur (90°), Selatan (180°), Barat (270°).',
+      '4 Arah Perantaraan: Timur Laut (45°), Tenggara (135°), Barat Daya (225°), Barat Laut (315°).',
+      'Kompas magnetik mesti diletakkan rata dan dijauhkan daripada objek besi supaya jarum tidak terpesong.',
+      'Kedudukan Relatif = merujuk titik rujukan (kiri/kanan/hadapan). Kedudukan Mutlak = Latitud (U/S) dahulu, diikuti Longitud (T/B).',
+      'Garisan Khatulistiwa = Latitud 0°; Garisan Meridian Pangkal (GMP) = Longitud 0°; Garisan Tarikh Antarabangsa (GTA) = 180°.'
+    ],
+    examples: [
+      'Bearing Tenggara = titik tengah antara Timur (90°) dan Selatan (180°) = 135°.',
+      'Format koordinat mutlak: 3° U, 101° T (Latitud dahulu, kemudian Longitud).'
+    ],
+    glossary: [
+      { term: 'bearing sudutan', en: 'clockwise compass bearing from North' },
+      { term: 'kedudukan relatif', en: 'relative location (using a reference point)' },
+      { term: 'kedudukan mutlak', en: 'absolute location (latitude & longitude)' },
+      { term: 'Garisan Khatulistiwa', en: 'Equator (0° latitude)' }
+    ],
+    keywords: ['geografi', 'arah', 'utara', 'selatan', 'timur', 'barat', 'tenggara', 'bearing', 'kompas', 'latitud', 'longitud', 'khatulistiwa', 'koordinat']
+  },
+  {
+    id: 'lib_s_sej_01',
+    yearLevel: 'Tingkatan 1',
+    subject: 'Sejarah',
+    curriculum: 'KP2027',
+    textbookRef: 'Sejarah Tingkatan 1 — Bab 1: Mengenali Sejarah',
+    chapter: 'Bab 1: Konsep Masa, Sumber, Kaedah & Tafsiran Sejarah',
+    pages: 'Bab 1',
+    lessonIds: ['s_sej_01'],
+    summary: 'Fahami asal-usul istilah sejarah, pandangan sejarawan, pembahagian masa SM/Masihi, sumber primer/sekunder, 3 kaedah penyelidikan, dan mengapa tafsiran sejarah boleh berbeza.',
+    keyPoints: [
+      'Asal perkataan: Arab "syajaratun" (pokok/salasilah); Yunani "historia" (penyelidikan); Herodotus = Bapa Sejarah.',
+      'Ibn Khaldun: sejarah membicarakan masyarakat manusia dan perubahan peradaban. E.H. Carr: interaksi sejarawan dengan fakta.',
+      'Masa: Sebelum Masihi (SM) sebelum kelahiran Nabi Isa AS (500 SM berlaku lebih awal daripada 100 SM); Masihi (M) selepas itu.',
+      '3 Kaedah: Bertulis, Lisan (Persediaan → Rakaman → Memproses), Arkeologi (termasuk arkeologi bawah air & kaedah grid).',
+      'Tafsiran sejarah berbeza disebabkan pemilihan sumber, sudut pandangan, dan tujuan penulisan — fakta mesti disemak silang.'
+    ],
+    examples: [
+      'Batu bersurat & dokumen rasmi asal = Sumber Primer; Buku teks & ensiklopedia = Sumber Sekunder.',
+      '500 SM → 100 SM → 100 M → 2027 M.'
+    ],
+    glossary: [
+      { term: 'syajaratun', en: 'tree / lineage (Arabic root of sejarah)' },
+      { term: 'Sebelum Masihi (SM)', en: 'Before Common Era (BCE)' },
+      { term: 'tafsiran sejarah', en: 'historical interpretation' }
+    ],
+    keywords: ['sejarah', 'syajaratun', 'herodotus', 'ibn khaldun', 'sm', 'masihi', 'primer', 'sekunder', 'arkeologi', 'tafsiran', 'grid']
+  },
+  {
+    id: 'lib_s_rbt_01',
+    yearLevel: 'Tingkatan 1',
+    subject: 'RBT',
+    curriculum: 'KP2027',
+    textbookRef: 'RBT Tingkatan 1 — Bab 1: Pengenalan Kepada Reka Bentuk & Teknologi',
+    chapter: 'Bab 1: Elemen, Prinsip, Invensi, Inovasi & Etika Reka Bentuk',
+    pages: 'Bab 1',
+    lessonIds: ['s_rbt_01'],
+    summary: 'Bezakan invensi dan inovasi, gunakan 7 elemen dan prinsip reka bentuk, fahami ergonomik, etika reka bentuk, dan teknik binaan objek asas.',
+    keyPoints: [
+      'Invention (Invensi) = brand-new product never seen before. Innovation (Inovasi) = upgrading/improving an existing product.',
+      'Concrete design = physical product you can touch (chair, helmet). Abstract design = service, system, or app flow.',
+      '7 Design Elements: Line, Shape (2D), Form (3D), Texture, Size, Colour, Space.',
+      'Design Principles: Balance, Repetition, Contrast (e.g. dark text on light card), Unity, Harmony, Simplicity.',
+      'Basic Construction Techniques: Pembenaman (embedding), Pembuangan (subtraction/carving), Penyatuan (union/joining), Peleraian (separation).',
+      'Ergonomics = designing for human comfort & safety. Ethics = originality, safety, eco-sustainability.'
+    ],
+    examples: [
+      'Adding a solar charger to a backpack → Innovation.',
+      'Carving a phone slot out of wood → Subtraction (Pembuangan).'
+    ],
+    keywords: ['rbt', 'invention', 'innovation', 'elements', 'principles', 'contrast', 'balance', 'texture', 'ergonomics', 'ethics', 'pembuangan', 'penyatuan']
+  },
+  {
+    id: 'lib_s_ask_01',
+    yearLevel: 'Tingkatan 1',
+    subject: 'ASK',
+    curriculum: 'KP2027',
+    textbookRef: 'Asas Sains Komputer Tingkatan 1 — Bab 1 & 2: Pemikiran Komputasional & Perwakilan Data',
+    chapter: 'Bab 1 & 2: Computational Thinking & Binary Numbers',
+    pages: 'Bab 1–2',
+    lessonIds: ['s_ask_01'],
+    summary: 'Apply the 4 pillars of Computational Thinking, write clear step-by-step algorithms, and convert between 4-bit binary (base 2) and decimal (base 10).',
+    keyPoints: [
+      '4 CT Techniques: Decomposition (break big problem into parts), Pattern Recognition (spot repeats), Abstraction (keep key details, drop clutter), Generalisation (reusable rule/model).',
+      'Algorithm = clear, ordered step-by-step instructions. Debugging = finding and fixing errors.',
+      'Binary (Base 2) uses only 0 (OFF) and 1 (ON). 1 byte = 8 bits.',
+      '4-bit place values from left to right: 8 — 4 — 2 — 1. Max 4-bit value = 1111 = 15.'
+    ],
+    examples: [
+      'Binary 0101 → 0(8) + 1(4) + 0(2) + 1(1) = 5.',
+      'Decimal 9 → 8 + 1 → Binary 1001.'
+    ],
+    keywords: ['ask', 'computational thinking', 'decomposition', 'pattern', 'abstraction', 'generalisation', 'algorithm', 'debug', 'binary', 'bit', 'byte', 'decimal']
+  },
+  {
+    id: 'lib_s_eng_01',
+    yearLevel: 'Tingkatan 1',
+    subject: 'English',
+    curriculum: 'KP2027',
+    textbookRef: 'Form 1 English (CEFR Pulse 2 Aligned) — Reading, Tenses & Connectors',
+    chapter: 'Unit 1: Tenses, Subject-Verb Agreement, Connectors & Reading Skills',
+    pages: 'Unit 1',
+    lessonIds: ['s_eng_01'],
+    summary: 'Keep tenses consistent, match head subjects with verbs, choose accurate connectors for reason/contrast/result, and use context clues when reading.',
+    keyPoints: [
+      'Past Simple: use for finished past time markers ("yesterday", "last Saturday", "last month") — e.g. bring → brought, win → won.',
+      'Connectors: because (reason), so (result), although (contrast between two opposing ideas).',
+      'Subject-Verb Agreement: find the true head subject before "of" ("The list of rules IS posted"; "Each of the students HAS a card").',
+      'Quantifiers: "many" for countable nouns (pages, books); "much" for uncountable nouns (time, water).',
+      'Reading tip: use nearby examples or definitions in the sentence as context clues for unfamiliar vocabulary.'
+    ],
+    examples: [
+      'Although it rained heavily, the match started on time. (Contrast)',
+      'We packed extra water because it was sunny. (Reason)'
+    ],
+    keywords: ['english', 'tense', 'past simple', 'although', 'because', 'so', 'agreement', 'many', 'much', 'summary', 'context clues']
+  }
+]
+
+export function libraryFor(yearLevel: string): LibraryResponse {
+  const vault = VAULTS[yearLevel] ?? VAULTS['Standard 4']
+  return {
+    yearLevel,
+    vaultUrl: vault.url,
+    vaultLabel: vault.label,
+    entries: ENTRIES.filter((e) => e.yearLevel === yearLevel)
+  }
+}

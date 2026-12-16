@@ -8,6 +8,7 @@ import {Widget} from './Widgets'
 import {QuestionVisual} from './QuestionVisual'
 import {LanguageSupport} from './LanguageSupport'
 import {DemoPreview} from './DemoPreview'
+import {TextbookLibrary} from './TextbookLibrary'
 import './style.css'
 
 const demo=import.meta.env.DEV && import.meta.env.VITE_DEMO==='true'
@@ -180,6 +181,7 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
   const [busy,setBusy]=useState(true),[blocked,setBlocked]=useState<(Attempt & {reason:string})[]>([])
   const [minutes,setMinutes]=useState(0)
   const [brainBreak,setBrainBreak]=useState<{completedSubject:string,nextSubject:string}|null>(null)
+  const [showLibrary,setShowLibrary]=useState(false)
   const reducedMotion=useReducedMotion()
   const lessonReduced=useRef(false)
   const lastLesson=useRef<{lessonId:string,subject:string}|null>(null)
@@ -285,7 +287,11 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
   }
   return <main>
     <header><Brand/>{minutes>0 && <Clock minutes={minutes}/>}
-      <button onClick={async()=>{try{await api('auth/logout',{},id)}catch{}finally{leave('Sign in to continue.')}}}>Switch student</button></header>
+      <div className="header-actions">
+        <button type="button" className="lib-trigger" onClick={()=>setShowLibrary(true)}>📚 Textbook</button>
+        <button onClick={async()=>{try{await api('auth/logout',{},id)}catch{}finally{leave('Sign in to continue.')}}}>Switch student</button>
+      </div></header>
+    {showLibrary && <TextbookLibrary studentId={id} activeLessonId={item?.lesson.lessonId} activeSubject={item?.lesson.subject} onClose={()=>setShowLibrary(false)}/>}
     <div className="grid lg:grid-cols-[minmax(0,1fr)_340px] gap-6 items-start">
       <div className="space-y-4">
         <DailyPlanBar blocks={blocks} schedule={schedule} activeLessonId={item?.lesson.lessonId}/>
@@ -297,7 +303,7 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
         {blocked.map(a=><details key={a.attemptId}><summary>Answer needs review · {a.reason}</summary>
           <p>{a.answer}</p><small>Keep for your parent · {a.attemptId}</small></details>)}
         {brainBreak?<BrainBreak completedSubject={brainBreak.completedSubject} nextSubject={brainBreak.nextSubject} onContinue={()=>setBrainBreak(null)}/>:
-          item?<Lesson key={item.instanceId} item={item} answer={answer} change={change} send={send} busy={busy}/>:
+          item?<Lesson key={item.instanceId} item={item} answer={answer} change={change} send={send} busy={busy} onOpenLibrary={()=>setShowLibrary(true)}/>:
           item===null && <section className="paper"><h2>All caught up!</h2><p>{blocks.length>0 && blocks.every(b=>b.completed)?'You completed all your tuition blocks for today. Come back for your next review.':'Good effort today! Come back tomorrow to continue your next block.'}</p></section>}
         <p role="status">{status}</p>
       </div>
@@ -307,7 +313,7 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
   </main>
 }
 
-function Lesson({item,answer,change,send,busy}:{item:Item,answer:string,change:(s:string)=>void,send:()=>void,busy:boolean}){
+function Lesson({item,answer,change,send,busy,onOpenLibrary}:{item:Item,answer:string,change:(s:string)=>void,send:()=>void,busy:boolean,onOpenLibrary:()=>void}){
   const [step,setStep]=useState(0)
   const [showVisual,setShowVisual]=useState(false)
   const [showClarify,setShowClarify]=useState(false)
@@ -327,8 +333,11 @@ function Lesson({item,answer,change,send,busy}:{item:Item,answer:string,change:(
   const total=cards.length+widgets.length
   const canRefresher=!showIntroWidgets && (item.role==='practice' || isStretch || isRetry) && l.widgets.length>0
   return <section className={'paper lesson '+l.ui.textSize}>
-    <div className="flex flex-wrap justify-between gap-3"><span className="tag">{l.subject} · {isReflection?'open reflection':isStretch?'level-up challenge':item.role}</span>
-      <b>{item.cycle?'Retry '+item.cycle+' / 2':total>0?'Step '+(step+1)+' of '+(total+1):'Question'}</b></div>
+    <div className="flex flex-wrap justify-between items-center gap-3"><span className="tag">{l.subject} · {isReflection?'open reflection':isStretch?'level-up challenge':item.role}</span>
+      <div className="flex items-center gap-2">
+        {!isReflection && <button type="button" className="lib-inline-btn" onClick={onOpenLibrary}>📚 Check Textbook</button>}
+        <b>{item.cycle?'Retry '+item.cycle+' / 2':total>0?'Step '+(step+1)+' of '+(total+1):'Question'}</b>
+      </div></div>
     {isStretch && !isReflection && <div className="stretch-banner" role="note">⭐ LEVEL-UP CHALLENGE — Unlocked for strong accuracy!</div>}
     <h2 className="my-5" lang={l.language}>{l.title}</h2>
     {total>0 && <progress value={step+1} max={total+1} aria-label="Lesson progress"/>}

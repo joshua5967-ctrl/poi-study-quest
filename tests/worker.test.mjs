@@ -513,3 +513,30 @@ test('Upgrade 3D: Mon-Thu 2-block Prime->Secondary routing and Joseph alternatin
   assert.equal(jWed2.blocks[0].lessonId,'s_sci_01')
   assert.deepEqual([jWed1.blocks[1].lessonId,jWed2.blocks[1].lessonId].sort(),['s_ask_01','s_rbt_01'])
 })
+test('Upgrade 3E: Private Textbook Library requires auth, scopes by yearLevel, links Drive vault, and never leaks to /demo',async t=>{
+  const {api,login,env}=fixture(t)
+  // Unauthenticated access rejected
+  await api('library/reference',undefined,401)
+  // John gets Standard 4 chapters + John Drive vault only
+  await login('john')
+  const johnLib=await api('library/reference')
+  assert.equal(johnLib.yearLevel,'Standard 4')
+  assert.match(johnLib.vaultUrl,/drive\.google\.com\/drive\/folders\//)
+  assert.ok(johnLib.entries.every(e=>e.yearLevel==='Standard 4'))
+  for(const lid of ['j_math_01','j_sci_01','j_zh_01','j_eng_01','j_sej_01','j_rbt_01']){
+    assert.ok(johnLib.entries.some(e=>e.lessonIds.includes(lid)),`Missing library chapter for ${lid}`)
+  }
+  // Joseph gets Tingkatan 1 chapters + Joseph Drive vault only
+  await login('joseph')
+  const josephLib=await api('library/reference')
+  assert.equal(josephLib.yearLevel,'Tingkatan 1')
+  assert.notEqual(josephLib.vaultUrl,johnLib.vaultUrl)
+  assert.ok(josephLib.entries.every(e=>e.yearLevel==='Tingkatan 1'))
+  for(const lid of ['s_math_01','s_sci_01','s_bm_01','s_geo_01','s_sej_01','s_rbt_01','s_ask_01','s_eng_01']){
+    assert.ok(josephLib.entries.some(e=>e.lessonIds.includes(lid)),`Missing library chapter for ${lid}`)
+  }
+  // Demo endpoint never leaks private Drive vault URLs
+  env.ALLOW_DEMO_PREVIEW='true'
+  const demo=await api('demo/lessons')
+  assert.doesNotMatch(JSON.stringify(demo),/drive\.google\.com/)
+})

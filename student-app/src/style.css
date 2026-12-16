@@ -118,5 +118,28 @@ article p,.question,.widget strong{font-size:1.35rem;line-height:1.6;font-weight
 .week-card.today{border:2px solid #165747;background:#edf7f1}
 .week-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .timer{font-weight:700;font-variant-numeric:tabular-nums}
-.overlay{position:fixed;inset:0;background:#153b3080;display:grid;place-items:center;z-index:3}
+.header-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lib-trigger,.lib-inline-btn{background:#edf7f1;border:1.5px solid #5da389;color:#165747;font-weight:750}
+.lib-inline-btn{min-height:40px;padding:6px 12px;font-size:.9rem;border-radius:12px}
+.lib-trigger:hover,.lib-inline-btn:hover{background:#d7f2e3;border-color:#165747}
+.overlay{position:fixed;inset:0;background:#153b3080;display:grid;place-items:center;z-index:20;padding:16px}
+.lib-sheet{width:min(860px,100%);max-height:90vh;overflow:auto;display:grid;gap:14px;align-content:start}
+.lib-head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px}
+.lib-vault-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:16px;background:#fff8e6;border:1.5px solid #e6c97a;font-size:.95rem}
+.lib-vault-btn{min-height:42px;padding:8px 14px;font-size:.92rem}
+.lib-controls{display:grid;gap:10px}
+.lib-search-label{display:grid;gap:6px;font-weight:700;font-size:.95rem}
+.lib-chips{display:flex;flex-wrap:wrap;gap:8px}
+.lib-list{display:grid;gap:12px}
+.lib-card{padding:16px;border-radius:18px;background:#f9fbf9;border:1.5px solid #cde0d3;display:grid;gap:8px}
+.lib-card.current{border:2px solid #165747;background:#edf7f1}
+.lib-card-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.lib-card h3{margin:0;font-size:1.15rem;color:#173f36}
+.lib-ref{margin:0;font-size:.88rem;color:#4f6f62;font-weight:650}
+.lib-summary{margin:0;font-size:.98rem;line-height:1.5}
+.lib-section{display:grid;gap:4px;font-size:.95rem}
+.lib-section ul{margin:0;padding-left:20px;display:grid;gap:4px}
+.lib-examples{padding:10px 12px;border-radius:12px;background:#fffefa;border:1px solid #d5e3db}
+.lib-glossary{display:flex;flex-wrap:wrap;gap:8px}
+.lib-term{padding:4px 10px;border-radius:10px;background:#fffefa;border:1px solid #9bc4b1;font-size:.88rem}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
