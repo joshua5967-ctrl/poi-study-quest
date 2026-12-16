@@ -27,7 +27,7 @@ async function resolveToken(env:Env):Promise<{token:string|null,err:string}>{
       const sig=new Uint8Array(await crypto.subtle.sign('RSASSA-PKCS1-v1_5',key,bytes(header+'.'+claim)))
       const assertion=header+'.'+claim+'.'+b64url(sig)
       const res=await fetch('https://oauth2.googleapis.com/token',{
-        method:'POST',redirect:'error',signal:AbortSignal.timeout(15000),
+        method:'POST',redirect:'manual',signal:AbortSignal.timeout(15000),
         headers:{'Content-Type':'application/x-www-form-urlencoded'},
         body:'grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer&assertion='+encodeURIComponent(assertion)
       })
@@ -75,7 +75,7 @@ export async function sync(env:Env,limit:number){
       } else {
         try {
           const res=await fetch('https://sheets.googleapis.com/v4/spreadsheets/'+encodeURIComponent(sheet)+'/values:batchUpdate',{
-            method:'POST',redirect:'error',signal:AbortSignal.timeout(20000),
+            method:'POST',redirect:'manual',signal:AbortSignal.timeout(20000),
             headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},
             body:JSON.stringify({valueInputOption:'RAW',data})
           })
