@@ -176,6 +176,21 @@
     .builder-step.done { background: #ecfdf5; border-color: #34d399; color: #065f46; }
     .builder-step input { width: 18px; height: 18px; margin-top: 2px; accent-color: #059669; flex-shrink: 0; }
     .builder-ai-tip { background: #fef3c7; border: 1.5px solid #f59e0b; border-radius: 12px; padding: 10px 12px; font-size: 13px; color: #92400e; margin: 12px 0; }
+    .demo-nav-bar { background: linear-gradient(135deg, #f5f3ff, #eef2ff); border: 2px solid #8b5cf6; border-radius: 14px; padding: 12px 14px; margin-bottom: 14px; }
+    .demo-nav-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .demo-nav-title { font-size: 13px; font-weight: 800; color: #5b21b6; }
+    .demo-nav-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+    .demo-btn { background: #fff; border: 1.5px solid #c4b5fd; color: #5b21b6; border-radius: 9px; padding: 6px 11px; font-size: 12.5px; font-weight: 800; cursor: pointer; }
+    .demo-btn:hover { background: #ede9fe; }
+    .demo-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .demo-btn.active { background: #6d28d9; color: #fff; border-color: #6d28d9; }
+    .demo-pills { display: flex; flex-wrap: wrap; gap: 5px; }
+    .demo-pill { min-width: 30px; height: 28px; padding: 0 6px; border-radius: 8px; border: 1.5px solid #cbd5e1; background: #fff; color: #334155; font-size: 12px; font-weight: 800; cursor: pointer; }
+    .demo-pill.active { background: #6d28d9; color: #fff; border-color: #6d28d9; }
+    .demo-pill.done { background: #dcfce7; border-color: #86efac; color: #166534; }
+    .demo-pill.active.done { background: #6d28d9; color: #fff; border-color: #6d28d9; }
+    .demo-answer-box { background: #faf5ff; border: 1.5px dashed #8b5cf6; border-radius: 12px; padding: 12px 14px; margin-top: 14px; font-size: 13.5px; line-height: 1.55; color: #1e293b; }
+    .demo-answer-box strong { color: #5b21b6; }
   </style>
 </head>
 <body>
@@ -313,6 +328,7 @@
       }
 
       const IS_DEMO = new URLSearchParams(window.location.search).get("demo") === "dad2026";
+      let demoShowAnswer = false;
       document.getElementById("dateTag").textContent = SESSION.dateLabel + (IS_DEMO ? " • PARENT DEMO (Not Logged)" : "");
       document.getElementById("gateBanner").textContent = `Passing Gate: Score ${CONFIG.passPct}%+ on Core Quest AND finish ALL Life Quests & Speaking Labs to unlock gaming!`;
 
@@ -1219,8 +1235,58 @@
         renderQuestion(qCard, getActiveQuestion(currentQ, pProg.idx, pProg), currentQ, pProg.idx, totalQ, pProg);
       }
 
+      function formatDemoAnswer(item) {
+        if (!item) return "(none)";
+        if (item.type === "mcq" && Array.isArray(item.options)) return item.options[item.answer] ?? String(item.answer);
+        if (item.type === "multi" && Array.isArray(item.options) && Array.isArray(item.correctIndices)) {
+          return item.correctIndices.map((i) => item.options[i]).join(" | ");
+        }
+        if (item.type === "match" && Array.isArray(item.pairs)) {
+          return item.pairs.map((p) => p.left + " → " + p.right).join(" ; ");
+        }
+        const base = (item.prefix || "") + (item.answerText || (Array.isArray(item.acceptedAnswers) ? item.acceptedAnswers[0] : "") || "") + (item.suffix || "");
+        return base || "(see explain)";
+      }
+
       function renderQuestion(container, q, origQ, qIdx, totalQ, pProg) {
         container.innerHTML = "";
+        if (IS_DEMO) {
+          const nav = document.createElement("div"); nav.className = "demo-nav-bar";
+          const top = document.createElement("div"); top.className = "demo-nav-top";
+          const title = document.createElement("div"); title.className = "demo-nav-title";
+          title.textContent = "Parent Review Mode — Jump to any question without answering";
+          const actions = document.createElement("div"); actions.className = "demo-nav-actions";
+          const jumpTo = (newIdx) => {
+            pProg.idx = Math.max(0, Math.min(totalQ - 1, newIdx));
+            matchState = { leftSel: null, matched: [], errors: 0 };
+            builderSelected = []; multiSelected = []; lastGuardedKey = null;
+            saveState(); render();
+          };
+          const prevBtn = document.createElement("button"); prevBtn.type = "button"; prevBtn.className = "demo-btn";
+          prevBtn.textContent = "◀ Prev"; prevBtn.disabled = qIdx <= 0;
+          prevBtn.addEventListener("click", () => jumpTo(qIdx - 1));
+          const nextBtn = document.createElement("button"); nextBtn.type = "button"; nextBtn.className = "demo-btn";
+          nextBtn.textContent = "Next ▶"; nextBtn.disabled = qIdx >= totalQ - 1;
+          nextBtn.addEventListener("click", () => jumpTo(qIdx + 1));
+          const ansBtn = document.createElement("button"); ansBtn.type = "button";
+          ansBtn.className = "demo-btn" + (demoShowAnswer ? " active" : "");
+          ansBtn.textContent = demoShowAnswer ? "Hide Answer & Retry" : "Show Answer & Retry";
+          ansBtn.addEventListener("click", () => { demoShowAnswer = !demoShowAnswer; render(); });
+          actions.appendChild(prevBtn); actions.appendChild(nextBtn); actions.appendChild(ansBtn);
+          top.appendChild(title); top.appendChild(actions); nav.appendChild(top);
+          const pills = document.createElement("div"); pills.className = "demo-pills";
+          const pDataAll = SESSION.players[state.player];
+          pDataAll.questions.forEach((item, i) => {
+            const pill = document.createElement("button"); pill.type = "button";
+            pill.className = "demo-pill" + (i === qIdx ? " active" : "") + (pProg.answered[i] !== undefined ? " done" : "");
+            pill.textContent = String(i + 1);
+            pill.title = "Q" + (i + 1) + " • " + item.subject + (item.topic ? " (" + item.topic + ")" : "");
+            pill.addEventListener("click", () => jumpTo(i));
+            pills.appendChild(pill);
+          });
+          nav.appendChild(pills);
+          container.appendChild(nav);
+        }
         const fmtLabel = q.type === "input" ? "Fill in the Blank" : (q.type === "multi" ? "Select 1 or More" : (q.type === "builder" ? "Sentence Builder" : (q.type === "match" ? "Match Pairs" : "Choose 1")));
         const meta = document.createElement("div"); meta.className = "q-meta";
         meta.innerHTML = `<span class="subject-tag">${q.subject}${q.topic ? " • " + q.topic : ""}</span><span class="format-pill">${fmtLabel}</span><span>${q._isVariant ? '<span class="variant-pill">Fresh Variant</span> ' : ""}Q${qIdx + 1}/${totalQ}${pProg.attempts > 1 ? " • Try #" + pProg.attempts : ""}</span>`;
@@ -1505,6 +1571,19 @@
           nb.textContent = nextIdx < totalQ ? "Next Question →" : "Finish & Check Gate!";
           nb.addEventListener("click", () => { pProg.idx = nextIdx; matchState = { leftSel: null, matched: [], errors: 0 }; builderSelected = []; multiSelected = []; lastGuardedKey = null; saveState(); render(); });
           container.appendChild(nb);
+        }
+
+        if (IS_DEMO && demoShowAnswer) {
+          const box = document.createElement("div"); box.className = "demo-answer-box";
+          const rv = origQ && origQ.tutor && origQ.tutor.retryVariant;
+          const esc = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+          let htmlBody = "<div><strong>Attempt 1 Answer:</strong> " + esc(formatDemoAnswer(origQ || q)) + "</div>";
+          if ((origQ || q).explain) htmlBody += "<div style='margin-top:4px;'><strong>Explanation:</strong> " + esc((origQ || q).explain) + "</div>";
+          if (rv) {
+            htmlBody += "<div style='margin-top:8px;padding-top:8px;border-top:1px solid #ddd6fe;'><strong>Attempt 2 Retry Prompt:</strong> " + esc(rv.prompt) + "<br><strong>Retry Answer:</strong> " + esc(formatDemoAnswer(rv)) + "</div>";
+          }
+          box.innerHTML = htmlBody;
+          container.appendChild(box);
         }
       }
 
