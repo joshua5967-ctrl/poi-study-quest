@@ -540,3 +540,118 @@ test('Upgrade 3E: Private Textbook Library requires auth, scopes by yearLevel, l
   const demo=await api('demo/lessons')
   assert.doesNotMatch(JSON.stringify(demo),/drive\.google\.com/)
 })
+
+test('Upgrade 4: FITB/MTPC scoring, streak multiplier (+10%..+50% cap), typo grace, 1-warning fraud gate, and Mom reward box',async t=>{
+  const {api,login,env,sql}=fixture(t)
+  env.PARENT_PASSCODE='202788'
+  const student=n=>sql.prepare('SELECT * FROM students WHERE login_name=?').get(n)
+  const answerFor=(lessonId,questionId,cycle=0)=>{
+    const row=sql.prepare('SELECT private_json FROM lesson_versions WHERE lesson_id=? AND retired_at IS NULL').get(lessonId)
+    const priv=JSON.parse(row.private_json)
+    const q=priv.questions.find(x=>x.questionId===questionId)
+    const raw=cycle>0?q.retryVariants[cycle-1].acceptedAnswers[0]:q.acceptedAnswers[0]
+    return typeof raw==='string'?raw:raw.simplified
+  }
+
+  // 1. Login as John and test FITB vs MTPC scoring + streak multiplier
+  await login('john')
+  let d=await api('session/daily',{})
+  assert.ok(d.item)
+  // Lock FITB -> cannot re-select to MTPC
+  const m1=await api('attempt/mode',{instanceId:d.item.instanceId,mode:'fitb'})
+  assert.equal(m1.mode,'fitb')
+  const m1Retry=await api('attempt/mode',{instanceId:d.item.instanceId,mode:'mtpc'})
+  assert.equal(m1Retry.mode,'fitb')
+  assert.equal(m1Retry.alreadyLocked,true)
+
+  // Test 1-char typo grace on non-numeric FITB word (length >= 4)
+  const ans1=answerFor(d.item.lesson.lessonId,d.item.questionId)
+  if(ans1.length>=4 && !/^[0-9.,/\-+\s]+$/.test(ans1)){
+    const typo=ans1.slice(0,-1)+(ans1.endsWith('z')?'a':'z')
+    const typoRes=await api('attempt/submit',{attemptId:crypto.randomUUID(),instanceId:d.item.instanceId,answer:typo})
+    assert.equal(typoRes.typoWarning,true)
+    assert.equal(typoRes.xpDelta,0)
+  }
+
+  // Wrong 1st try in FITB -> -10 XP; correct 2nd try -> +25 XP (net +15)
+  const wrong1=await api('attempt/submit',{attemptId:crypto.randomUUID(),instanceId:d.item.instanceId,answer:'definitely_wrong_xyz'})
+  assert.equal(wrong1.correct,false)
+  assert.equal(wrong1.xpDelta,-10)
+  assert.equal(wrong1.streak,0)
+  assert.equal(wrong1.next.kind,'retry')
+  const retryId=wrong1.next.item.instanceId
+  const retryAns=answerFor(wrong1.next.item.lesson.lessonId,wrong1.next.item.questionId,1)
+  const right2=await api('attempt/submit',{attemptId:crypto.randomUUID(),instanceId:retryId,answer:retryAns})
+  assert.equal(right2.correct,true)
+  assert.equal(right2.xpDelta,25)
+
+  // Build streak 1..9 in FITB/MTPC to verify 4th=+10% .. 8th+=+50% cap
+  const expectedFitb=[40,40,40,44,48,52,56,60,60]
+  const expectedBonus=[0,0,0,10,20,30,40,50,50]
+  for(let i=0;i<9;i++){
+    const nextQ=await api('session/daily',{})
+    if(!nextQ.item) break
+    if(nextQ.item.prompt.kind==='reflection') break
+    await api('attempt/mode',{instanceId:nextQ.item.instanceId,mode:'fitb'})
+    const okAns=answerFor(nextQ.item.lesson.lessonId,nextQ.item.questionId)
+    const r=await api('attempt/submit',{attemptId:crypto.randomUUID(),instanceId:nextQ.item.instanceId,answer:okAns})
+    assert.equal(r.correct,true)
+    assert.equal(r.xpDelta,expectedFitb[i])
+    assert.equal(r.streak,i+1)
+    assert.equal(r.streakBonusPct,expectedBonus[i])
+  }
+
+  // 2. Test 1-warning-per-week fraud gate then -150 XP deduction
+  const curQ=await api('session/daily',{})
+  const instId=curQ.item?.instanceId ?? 'inst-fraud-test'
+  const f1=await api('attempt/fraud',{instanceId:instId,signal:'tab_switch_paste'})
+  assert.equal(f1.action,'warning')
+  assert.equal(f1.penaltyXp,0)
+  assert.equal(f1.nextPenaltyXp,150)
+  const f2=await api('attempt/fraud',{instanceId:instId,signal:'tab_switch_paste'})
+  assert.equal(f2.action,'deducted')
+  assert.equal(f2.penaltyXp,150)
+  assert.equal(f2.streak,0)
+
+  // 3. Test Parent login, Mom's Reward Box save, and Parent Fraud Penalty
+  const pLogin=await worker.fetch(new Request(origin+'/api/parent/login',{
+    method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},
+    body:JSON.stringify({passcode:'202788'})
+  }),env)
+  assert.equal(pLogin.status,200)
+  const pCookie=pLogin.headers.get('Set-Cookie').split(';')[0]
+  const pReq=(route,body)=>worker.fetch(new Request(origin+'/api/'+route,{
+    method:body?'POST':'GET',
+    headers:{Origin:origin,Cookie:pCookie,...(body?{'Content-Type':'application/json'}:{})},
+    body:body?JSON.stringify(body):undefined
+  }),env)
+
+  const johnId=student('john').student_id
+  const saveRes=await pReq('parent/rewards',{
+    studentId:johnId,
+    milestones:[{tier:1,targetXp:800,rewardText:'Mom special Lego Mini Set!',claimed:false}]
+  })
+  assert.equal(saveRes.status,200)
+  const savedData=await saveRes.json()
+  assert.equal(savedData.saved,true)
+  assert.equal(savedData.milestones[0].rewardText,'Mom special Lego Mini Set!')
+
+  // Student dashboard immediately reflects Mom's updated reward
+  const johnDash=await api('dashboard/summary')
+  assert.equal(johnDash.milestones[0].rewardText,'Mom special Lego Mini Set!')
+
+  // Parent fraud penalty deducts XP and floors at 0
+  const penRes=await pReq('parent/penalty',{studentId:johnId,delta:-800,reason:'Confirmed cheating - 1 week penalty',kind:'fraud_penalty'})
+  assert.equal(penRes.status,200)
+  const penData=await penRes.json()
+  assert.equal(penData.adjusted,true)
+  assert.equal(penData.xpTotal,0)
+
+  // Parent overview returns milestones, gameStates, integritySignals, and adjustments
+  const ovRes=await pReq('parent/overview')
+  assert.equal(ovRes.status,200)
+  const ovData=await ovRes.json()
+  assert.ok(ovData.milestones.length>=14)
+  assert.ok(ovData.adjustments.length>=1)
+  assert.ok(ovData.integritySignals.length>=1)
+})

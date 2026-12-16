@@ -152,4 +152,34 @@ article p,.question,.widget strong{font-size:1.35rem;line-height:1.6;font-weight
 .pt-refresh:hover:enabled{background:#fde6a6;border-color:#d98a2b}
 .pt-primary{background:#165747;color:#ffffff;border:1.5px solid #165747;border-radius:14px;padding:11px 20px;min-height:44px;font-weight:700}
 .pt-primary:hover:enabled{background:#114538;border-color:#114538}
+.pt-danger{background:#b91c1c;color:#ffffff;border:1.5px solid #991b1b;border-radius:12px;padding:9px 14px;min-height:42px;font-weight:700}
+.pt-danger:hover:enabled{background:#991b1b}
+.pt-warn{background:#d97706;color:#ffffff;border:1.5px solid #b45309;border-radius:12px;padding:9px 14px;min-height:42px;font-weight:700}
+.pt-warn:hover:enabled{background:#b45309}
+.rules-bar{padding:10px 14px;border-radius:16px;background:#fff8e6;border:1.5px solid #e6c97a;color:#4a3308;font-size:.86rem;display:grid;gap:6px}
+.rules-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-weight:800}
+.rules-grid{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.82rem;line-height:1.4}
+.rules-chip{background:#fffefa;border:1px solid #e6c97a;border-radius:10px;padding:3px 9px;font-weight:650}
+.rules-chip.warn{background:#fde8e8;border-color:#f8b4b4;color:#9b1c1c}
+.streak-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;font-size:.86rem}
+.streak-pill{padding:4px 10px;border-radius:999px;background:#edf7f1;border:1.5px solid #9bc4b1;color:#165747;font-weight:700}
+.streak-pill.hot{background:#fff2cc;border-color:#d98a2b;color:#7a4a09}
+.streak-best{font-size:.8rem;font-weight:700;color:#4f6f62}
+.milestone-card{padding:12px 14px;border-radius:16px;background:#f4fbf6;border:1.5px solid #5da389}
+.milestone-reward{margin:6px 0 8px;font-size:1rem;font-weight:800;color:#143930}
+.milestone-unlocked{padding:12px 14px;border-radius:16px;background:linear-gradient(90deg,#fff2cc,#fde6a8);border:2px solid #d98a2b;color:#5a370a;font-size:.9rem}
+.milestone-all{margin-top:8px;padding:8px 10px;border-radius:12px;background:#fffefa;border:1px solid #cde0d3;box-shadow:none}
+.milestone-all summary{min-height:36px;padding:4px 6px;border:none;font-size:.84rem;color:#165747}
+.milestone-list{display:grid;gap:6px;margin-top:6px;font-size:.8rem}
+.milestone-row{padding:6px 8px;border-radius:10px;background:#f9fbf9;border:1px solid #d5e3db}
+.milestone-row.reached{background:#fff8e6;border-color:#d98a2b}
+.milestone-row.claimed{background:#e3f2e8;border-color:#5da389;opacity:.85}
+.mode-gate{margin:14px 0;padding:16px;border-radius:18px;background:#f4fbf6;border:2px solid #5da389;display:grid;gap:12px}
+.mode-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.mode-choice-btn{display:grid;gap:4px;text-align:left;padding:14px 16px;border-radius:16px;border:2px solid #96b9a8;background:#fffefa;min-height:84px}
+.mode-choice-btn:hover:enabled{border-color:#165747;background:#edf7f1}
+.mode-choice-btn strong{font-size:1.05rem;color:#165747}
+.mode-choice-btn span{font-size:.86rem;color:#4f6f62;font-weight:600}
+.mode-locked-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:#edf7f1;border:1.5px solid #165747;color:#165747;font-size:.86rem;font-weight:800;margin-bottom:10px}
+.fraud-alert{padding:14px 16px;border-radius:18px;background:#fde8e8;border:2px solid #b91c1c;color:#7f1d1d;font-weight:750;font-size:.98rem;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

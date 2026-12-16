@@ -142,6 +142,23 @@ function BrainBreak({completedSubject,nextSubject,onContinue}:{
   </section>
 }
 
+function GameRulesBar({summary}:{summary?:Summary}){
+  const streak=summary?.streak??0
+  const nextBonus=summary?.nextStreakBonusPct??0
+  return <section className="rules-bar" aria-label="XP and Fair Play Rules">
+    <div className="rules-head">
+      <span>🎮 XP &amp; Fair-Play Rules (Always Active)</span>
+      <span>🔥 Streak: {streak} {nextBonus>0?`(Next 1st-try: +${nextBonus}%)`:'(4th = +10% … 8th+ = +50%)'}</span>
+    </div>
+    <div className="rules-grid">
+      <span className="rules-chip">✍️ FITB: 1st +40 / −10 · 2nd +25 / −15 (1 typo free)</span>
+      <span className="rules-chip">🔘 MTPC: 1st +20 / −5 · 2nd +10 / −10 (50% cap Block 1)</span>
+      <span className="rules-chip">💭 Sat–Sun Life Quest: +25 XP</span>
+      <span className="rules-chip warn">⚠️ Fraud: 1st warn 0 XP · Repeat −150 XP (1 Q) · Confirmed up to 1 wk XP</span>
+    </div>
+  </section>
+}
+
 function DailyPlanBar({blocks,schedule,activeLessonId}:{blocks:BlockProgress[],schedule?:ScheduleSummary,activeLessonId?:string}){
   if(!blocks.length && !schedule) return null
   const today=schedule?.today
@@ -179,6 +196,9 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
   const [summary,setSummary]=useState<Summary>(),[history,setHistory]=useState<Summary[]>([])
   const [item,setItem]=useState<Item|null>(),[blocks,setBlocks]=useState<BlockProgress[]>([]),[schedule,setSchedule]=useState<ScheduleSummary>(),[answer,setAnswer]=useState('')
   const [feedback,setFeedback]=useState<{text:string,ok:boolean,id:number,reduced:boolean}|null>(null),[status,setStatus]=useState('Loading your lesson…')
+  const [fraudBanner,setFraudBanner]=useState<{message:string,severe:boolean}|null>(null)
+  const [modeLocks,setModeLocks]=useState<Record<string,'fitb'|'mtpc'>>({})
+  const [mtpcByLesson,setMtpcByLesson]=useState<Record<string,number>>({})
   const [busy,setBusy]=useState(true),[blocked,setBlocked]=useState<(Attempt & {reason:string})[]>([])
   const [minutes,setMinutes]=useState(0)
   const [brainBreak,setBrainBreak]=useState<{completedSubject:string,nextSubject:string}|null>(null)
@@ -188,6 +208,29 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
   const lastLesson=useRef<{lessonId:string,subject:string}|null>(null)
   const controller=useRef(new AbortController()),running=useRef(false),retry=useRef(0),timer=useRef(0)
   const draftSeq=useRef(0),retryAfter=useRef(0)
+
+  async function handleLockMode(instanceId:string,lessonId:string,mode:'fitb'|'mtpc'){
+    try{
+      const res=await api<{mode:'fitb'|'mtpc',alreadyLocked?:boolean}>('attempt/mode',{instanceId,mode},id)
+      setModeLocks(prev=>({...prev,[instanceId]:res.mode}))
+      if(res.mode==='mtpc' && !res.alreadyLocked){
+        setMtpcByLesson(prev=>({...prev,[lessonId]:(prev[lessonId]??0)+1}))
+      }
+      return res.mode
+    }catch{
+      return null
+    }
+  }
+
+  async function handleFraudSignal(instanceId:string,signal:string){
+    try{
+      const res=await api<{action:string,message:string}>('attempt/fraud',{instanceId,signal},id)
+      setFraudBanner({message:res.message,severe:res.action==='deducted'})
+      const fresh=await api<Summary>('dashboard/summary',undefined,id)
+      setSummary(fresh)
+    }catch{}
+  }
+
   async function refresh(){
     if(running.current) return
     running.current=true
@@ -195,10 +238,10 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
     const signal=controller.current.signal
     setBusy(true)
     try{
-      // Check the active cookie before reading any per-student work.
       const progress=()=>api<Summary>('dashboard/summary',undefined,id,signal)
       let current=await progress()
       const pending=await list<Attempt>(id,'pending')
+      let keptForTypo=false
       for(const a of pending){
         if(signal.aborted) return
         setStatus('Saved on this device · waiting for confirmation')
@@ -214,16 +257,29 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
           throw e
         }
         await settle(id,a)
+        if(receipt.typoWarning){
+          keptForTypo=true
+          setFeedback({
+            ok:false,
+            id:Date.now(),
+            reduced:lessonReduced.current,
+            text:'✏️ '+(receipt.next.text??'Almost! Check your spelling — 0 XP lost. Try again!')
+          })
+          continue
+        }
         setItem(undefined)
         setAnswer('')
+        const bonusNote=(receipt.streakBonusPct && receipt.streakBonusPct>0 && receipt.streak)
+          ?` (🔥 ${receipt.streak}-streak · +${receipt.streakBonusPct}%)`:''
+        const xpLossNote=receipt.xpDelta<0?`${receipt.xpDelta} XP · `:''
         setFeedback({
           ok:receipt.correct,
           id:Date.now(),
           reduced:lessonReduced.current,
           text:receipt.reflection
             ?('💭 Thanks for sharing your real thoughts!'+(receipt.xpDelta?' +'+receipt.xpDelta+' XP':''))
-            :receipt.correct?(receipt.xpDelta?'✨ Correct! +'+receipt.xpDelta+' XP':'✨ Good work on the retry.'):
-            '💡 '+(receipt.next.text??(receipt.next.kind==='retry'?'Let’s try another example.':'Let’s revisit an earlier skill.'))
+            :receipt.correct?(receipt.xpDelta?'✨ Correct! +'+receipt.xpDelta+' XP'+bonusNote:'✨ Good work on the retry.'):
+            '💡 '+xpLossNote+(receipt.next.text??(receipt.next.kind==='retry'?'Let’s try another example.':'Let’s revisit an earlier skill.'))
         })
       }
       if(pending.length) current=await progress()
@@ -231,23 +287,25 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
       await save([id,'history',current.day],current)
       setHistory((await list<Summary>(id,'history')).slice(-14))
       setBlocked(await list<Attempt & {reason:string}>(id,'blocked'))
-      const data=await api<{item:Item|null,blocks?:BlockProgress[],schedule?:ScheduleSummary}>('session/daily',{},id,signal)
-      const nextBlocks=data.blocks??[]
-      setBlocks(nextBlocks)
-      setSchedule(data.schedule)
-      if(data.schedule) setMinutes(data.schedule.today.mode==='life-quest'?60:90)
-      if(data.item){
-        lessonReduced.current=data.item.lesson.ui.motion==='reduced'
-        if(!data.schedule) setMinutes(data.item.lesson.yearLevel==='Standard 4'?72:85)
-        setAnswer(await load<string>([id,'draft',data.item.instanceId])??'')
-        const prev=lastLesson.current
-        if(prev && prev.lessonId!==data.item.lesson.lessonId){
-          const prevBlock=nextBlocks.find(b=>b.lessonId===prev.lessonId)
-          if(prevBlock?.completed) setBrainBreak({completedSubject:prev.subject,nextSubject:data.item.lesson.subject})
+      if(!keptForTypo){
+        const data=await api<{item:Item|null,blocks?:BlockProgress[],schedule?:ScheduleSummary}>('session/daily',{},id,signal)
+        const nextBlocks=data.blocks??[]
+        setBlocks(nextBlocks)
+        setSchedule(data.schedule)
+        if(data.schedule) setMinutes(data.schedule.today.mode==='life-quest'?60:90)
+        if(data.item){
+          lessonReduced.current=data.item.lesson.ui.motion==='reduced'
+          if(!data.schedule) setMinutes(data.item.lesson.yearLevel==='Standard 4'?72:85)
+          setAnswer(await load<string>([id,'draft',data.item.instanceId])??'')
+          const prev=lastLesson.current
+          if(prev && prev.lessonId!==data.item.lesson.lessonId){
+            const prevBlock=nextBlocks.find(b=>b.lessonId===prev.lessonId)
+            if(prevBlock?.completed) setBrainBreak({completedSubject:prev.subject,nextSubject:data.item.lesson.subject})
+          }
+          lastLesson.current={lessonId:data.item.lesson.lessonId,subject:data.item.lesson.subject}
         }
-        lastLesson.current={lessonId:data.item.lesson.lessonId,subject:data.item.lesson.subject}
+        setItem(data.item)
       }
-      setItem(data.item)
       setStatus('')
       setBusy(false)
       retry.current=0
@@ -286,6 +344,13 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
     setStatus('Saved · pending confirmation')
     await refresh()
   }
+
+  const activeBlock=blocks.find(b=>b.lessonId===item?.lesson.lessonId)
+  const activeScheduleBlock=schedule?.today.blocks.find(sb=>
+    item && sb.matchSubjects.some(ms=>item.lesson.subject.toLowerCase().includes(ms.toLowerCase()))
+  )
+  const isSecondaryBlock=activeScheduleBlock?.tier==='secondary'
+
   return <main>
     <header><Brand/>{minutes>0 && <Clock minutes={minutes}/>}
       <div className="header-actions">
@@ -296,6 +361,11 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
     <div className="grid lg:grid-cols-[minmax(0,1fr)_340px] gap-6 items-start">
       <div className="space-y-4">
         <DailyPlanBar blocks={blocks} schedule={schedule} activeLessonId={item?.lesson.lessonId}/>
+        <GameRulesBar summary={summary}/>
+        {fraudBanner && <div className="fraud-alert" role="alert">
+          <span>{fraudBanner.message}</span>
+          <button type="button" className="pt-btn text-xs" onClick={()=>setFraudBanner(null)}>Got it</button>
+        </div>}
         {feedback && <motion.p key={feedback.id} role="status"
           className={'notice '+(feedback.ok?'feedback-ok':'feedback-try')}
           initial={(reducedMotion || feedback.reduced || item?.lesson.ui.motion==='reduced')?false:(feedback.ok?{scale:0.9,opacity:0}:{x:-6,opacity:0})}
@@ -304,7 +374,14 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
         {blocked.map(a=><details key={a.attemptId}><summary>Answer needs review · {a.reason}</summary>
           <p>{a.answer}</p><small>Keep for your parent · {a.attemptId}</small></details>)}
         {brainBreak?<BrainBreak completedSubject={brainBreak.completedSubject} nextSubject={brainBreak.nextSubject} onContinue={()=>setBrainBreak(null)}/>:
-          item?<Lesson key={item.instanceId} item={item} answer={answer} change={change} send={send} busy={busy} onOpenLibrary={()=>setShowLibrary(true)}/>:
+          item?<Lesson key={item.instanceId} item={item} answer={answer} change={change} send={send} busy={busy}
+            lockedMode={modeLocks[item.instanceId]??null}
+            isSecondaryBlock={isSecondaryBlock}
+            mtpcUsed={mtpcByLesson[item.lesson.lessonId]??0}
+            blockTotal={activeBlock?.total??4}
+            onLockMode={mode=>handleLockMode(item.instanceId,item.lesson.lessonId,mode)}
+            onFraudSignal={sig=>handleFraudSignal(item.instanceId,sig)}
+            onOpenLibrary={()=>setShowLibrary(true)}/>:
           item===null && <section className="paper"><h2>All caught up!</h2><p>{blocks.length>0 && blocks.every(b=>b.completed)?'You completed all your tuition blocks for today. Come back for your next review.':'Good effort today! Come back tomorrow to continue your next block.'}</p></section>}
         <p role="status">{status}</p>
       </div>
@@ -314,11 +391,21 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
   </main>
 }
 
-function Lesson({item,answer,change,send,busy,onOpenLibrary}:{item:Item,answer:string,change:(s:string)=>void,send:()=>void,busy:boolean,onOpenLibrary:()=>void}){
+function Lesson({item,answer,change,send,busy,lockedMode,isSecondaryBlock,mtpcUsed,blockTotal,onLockMode,onFraudSignal,onOpenLibrary}:{
+  item:Item,answer:string,change:(s:string)=>void,send:()=>void,busy:boolean,
+  lockedMode:'fitb'|'mtpc'|null,isSecondaryBlock:boolean,mtpcUsed:number,blockTotal:number,
+  onLockMode:(mode:'fitb'|'mtpc')=>Promise<'fitb'|'mtpc'|null>,
+  onFraudSignal:(signal:string)=>Promise<void>,
+  onOpenLibrary:()=>void
+}){
   const [step,setStep]=useState(0)
   const [showVisual,setShowVisual]=useState(false)
   const [showClarify,setShowClarify]=useState(false)
+  const [locking,setLocking]=useState(false)
   const [zhPractice,setZhPractice]=useState({speakDone:false,writeDone:false})
+  const blurCount=useRef(0)
+  const questionShownAt=useRef(Date.now())
+  const fraudTriggered=useRef(false)
   const {lesson:l,prompt:p}=item
   const isReflection=p.kind==='reflection'
   const needsZhPractice=l.language==='zh'
@@ -333,6 +420,59 @@ function Lesson({item,answer,change,send,busy,onOpenLibrary}:{item:Item,answer:s
   const widgets=showIntroWidgets?l.widgets:[]
   const total=cards.length+widgets.length
   const canRefresher=!showIntroWidgets && (item.role==='practice' || isStretch || isRetry) && l.widgets.length>0
+  const onQuestionStep=step>=total
+
+  const canChooseMode=!isReflection && !isSecondaryBlock && p.kind==='choice' && item.cycle===0
+  const mtpcCap=Math.max(1,Math.floor(blockTotal/2))
+  const mtpcCapped=mtpcUsed>=mtpcCap
+
+  useEffect(()=>{
+    if(!onQuestionStep) return
+    questionShownAt.current=Date.now()
+    if(isReflection || lockedMode) return
+    if(item.cycle>0 || isSecondaryBlock || p.kind!=='choice'){
+      const autoMode=p.kind==='choice'?'mtpc':'fitb'
+      void onLockMode(autoMode)
+    }
+  },[onQuestionStep,item.instanceId,lockedMode,isReflection,isSecondaryBlock,p.kind,item.cycle])
+
+  useEffect(()=>{
+    if(!onQuestionStep || isReflection) return
+    const onHide=()=>{if(document.hidden) blurCount.current+=1}
+    const onBlur=()=>{blurCount.current+=1}
+    document.addEventListener('visibilitychange',onHide)
+    window.addEventListener('blur',onBlur)
+    return ()=>{
+      document.removeEventListener('visibilitychange',onHide)
+      window.removeEventListener('blur',onBlur)
+    }
+  },[onQuestionStep,isReflection,item.instanceId])
+
+  async function chooseMode(mode:'fitb'|'mtpc'){
+    if(locking || busy) return
+    setLocking(true)
+    try{await onLockMode(mode)}finally{setLocking(false)}
+  }
+
+  function handlePaste(){
+    if(isReflection || fraudTriggered.current) return
+    if(blurCount.current>0){
+      fraudTriggered.current=true
+      void onFraudSignal('tab_switch_paste')
+    }
+  }
+
+  function handleCheck(){
+    if(!isReflection && !fraudTriggered.current && blurCount.current>0 && p.text.length>=80 && (Date.now()-questionShownAt.current)<2000){
+      fraudTriggered.current=true
+      void onFraudSignal('tab_switch_fast')
+    }
+    send()
+  }
+
+  const effectiveMode=isReflection?null:(lockedMode??(p.kind==='choice'?'mtpc':'fitb'))
+  const waitingForModeChoice=onQuestionStep && canChooseMode && !lockedMode
+
   return <section className={'paper lesson '+l.ui.textSize}>
     <div className="flex flex-wrap justify-between items-center gap-3"><span className="tag">{l.subject} · {isReflection?'open reflection':isStretch?'level-up challenge':item.role}</span>
       <div className="flex items-center gap-2">
@@ -365,15 +505,40 @@ function Lesson({item,answer,change,send,busy,onOpenLibrary}:{item:Item,answer:s
           </>}
         </div>}
         <LanguageSupport language={l.language} text={p.text} support={p.support} requirePractice={needsZhPractice} onPracticeStatus={setZhPractice}/>
-        {p.kind==='choice'?(p.options??[]).map((o,i)=><button className="choice" key={o} aria-pressed={answer===o} disabled={busy} onClick={()=>change(o)}>
-          <b>{'ABCDEF'[i]}</b>{o}</button>):
-          isReflection?<label>Your own words
-            <textarea rows={4} maxLength={500} value={answer} disabled={busy}
-              placeholder="Write what you really think… there is no right or wrong answer."
-              onChange={e=>change(e.target.value)}/>
-            <small className="reflect-count">{answerLen < 3 ? 'Write a few words to share your thought' : `${[...answer].length}/500 characters`}</small>
-          </label>:
-          <label>Your answer<input autoComplete="off" value={answer} disabled={busy} onChange={e=>change(e.target.value)}/></label>}
+
+        {waitingForModeChoice?<div className="mode-gate" lang="en">
+          <div>
+            <strong>Choose your answer mode (locked once chosen — no switching!)</strong>
+            <p className="m-0 text-sm text-[#4f6f62]">Higher challenge = double XP! {mtpcCapped?'Multiple Choice 50% cap reached for this block — type your answer for +40 XP!':`MTPC used in block: ${mtpcUsed}/${mtpcCap}`}</p>
+          </div>
+          <div className="mode-grid">
+            <button type="button" className="mode-choice-btn" disabled={locking || busy} onClick={()=>void chooseMode('fitb')}>
+              <strong>✍️ Fill in the Blank (FITB)</strong>
+              <span>1st try: +40 XP / −10 XP · 2nd try: +25 / −15</span>
+            </button>
+            <button type="button" className="mode-choice-btn" disabled={locking || busy || mtpcCapped} onClick={()=>void chooseMode('mtpc')}>
+              <strong>🔘 Multiple Choice (MTPC)</strong>
+              <span>{mtpcCapped?'50% block cap reached':'1st try: +20 XP / −5 XP · 2nd try: +10 / −10'}</span>
+            </button>
+          </div>
+        </div>:<>
+          {!isReflection && effectiveMode && <div className="mode-locked-pill" lang="en">
+            {effectiveMode==='fitb'?'🔒 Locked Mode: Fill-in-the-Blank (+40 / −10 XP)':'🔒 Locked Mode: Multiple Choice (+20 / −5 XP)'}
+          </div>}
+          {p.kind==='choice' && effectiveMode==='mtpc'?(p.options??[]).map((o,i)=><button className="choice" key={o} aria-pressed={answer===o} disabled={busy} onClick={()=>change(o)}>
+            <b>{'ABCDEF'[i]}</b>{o}</button>):
+            isReflection?<label>Your own words
+              <textarea rows={4} maxLength={500} value={answer} disabled={busy}
+                placeholder="Write what you really think… there is no right or wrong answer."
+                onChange={e=>change(e.target.value)}/>
+              <small className="reflect-count">{answerLen < 3 ? 'Write a few words to share your thought' : `${[...answer].length}/500 characters`}</small>
+            </label>:
+            <label>Your answer (Fill in the Blank)
+              <input autoComplete="off" value={answer} disabled={busy} placeholder="Type your exact answer here…"
+                onPaste={handlePaste} onChange={e=>change(e.target.value)}/>
+            </label>}
+        </>}
+
         {needsZhPractice && <div className={'zh-gate'+(zhReady?' ready':'')} role="status" lang="en">
           {zhReady?'✓ Verbal & Writing practice complete — ready to check your answer!':
             `Complete both before checking answer: ${zhPractice.speakDone?'✓':'○'} Verbal Practice · ${zhPractice.writeDone?'✓':'○'} Writing Pad (2+ strokes)`}
@@ -383,7 +548,7 @@ function Lesson({item,answer,change,send,busy,onOpenLibrary}:{item:Item,answer:s
     <div className="flex gap-3 justify-end">
       {step>0 && <button disabled={busy} onClick={()=>setStep(step-1)}>Back</button>}
       {step<total?<button className="primary" onClick={()=>setStep(step+1)}>{step+1===total?'Try the question':'Continue'} →</button>:
-        <button className="primary" disabled={busy || !zhReady || !answerReady} onClick={send}>{isReflection?'Share my thoughts →':'Check answer'}</button>}
+        <button className="primary" disabled={busy || waitingForModeChoice || !zhReady || !answerReady} onClick={handleCheck}>{isReflection?'Share my thoughts →':'Check answer'}</button>}
     </div>
   </section>
 }

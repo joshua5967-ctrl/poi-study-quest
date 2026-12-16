@@ -1,5 +1,6 @@
 import {equal,fail,now,shape,sign,stmt} from './core.ts'
 import type {Env,Row,Student} from './core.ts'
+import {getGameState,levenshtein1,streakBonusPct,streakMultiplier} from './game.ts'
 import {guard,issue,item,material,shuffleSeed} from './lessons.ts'
 import {norm} from './json.ts'
 
@@ -31,38 +32,114 @@ export async function submit(env:Env,s:Student,b:Row,t=now()){
   const {cycle,review_day:review,skill_id:skillId}=row
   const prompt=variant?.prompt??base.prompt, value=norm(answer)
   const isReflection=prompt.kind==='reflection'
-  if(!value || [...answer].length>500 || (isReflection && [...value].length<3) || (prompt.kind==='choice' && !prompt.options.some((o:string)=>norm(o)===value))) fail(422,'INVALID_ANSWER')
+
+  const modeRow=await stmt(db,'SELECT mode,typo_used FROM instance_modes WHERE instance_id=?',instanceId).first<Row>()
+    ?? (row.previous_instance_id?await stmt(db,'SELECT mode,0 AS typo_used FROM instance_modes WHERE instance_id=?',row.previous_instance_id).first<Row>():null)
+  const lockedMode:('fitb'|'mtpc'|null)=modeRow?(modeRow.mode==='fitb'?'fitb':'mtpc'):null
+
+  if(!value || [...answer].length>500 || (isReflection && [...value].length<3) || (prompt.kind==='choice' && lockedMode!=='fitb' && !prompt.options.some((o:string)=>norm(o)===value))) fail(422,'INVALID_ANSWER')
   if((variant?.variantId??null)!==row.variant_id || (base.role==='retention')!==!!review) fail(410,'INSTANCE_EXPIRED')
   if(review && !cycle){
     const due=await stmt(db,'SELECT * FROM review_schedule WHERE student_id=? AND skill_id=? AND completed_at IS NULL ORDER BY due_at LIMIT 1',id,skillId).first<Row>()
     if(!due || due.day_offset!==review || due.due_at>t) fail(410,'INSTANCE_EXPIRED')
   }
-  const correct:boolean=isReflection?true:(variant??key).acceptedAnswers.some((a:string|Row)=>
-    (typeof a==='string'?[a]:a.reviewed===true?[a.simplified,a.traditional]:[]).some(x=>norm(x)===value))
+
+  const acceptedStrings:string[]=(variant??key).acceptedAnswers.flatMap((a:string|Row)=>
+    typeof a==='string'?[a]:a.reviewed===true?[a.simplified,a.traditional]:[])
+  const correct:boolean=isReflection?true:acceptedStrings.some(x=>norm(x)===value)
+
+  // FITB 1-character typo grace (once per question instance, 0 XP lost)
+  if(lockedMode==='fitb' && !isReflection && !correct && Number(modeRow?.typo_used||0)===0){
+    const nearMiss=acceptedStrings.some(x=>levenshtein1(value,norm(x)))
+    if(nearMiss){
+      await stmt(db,'INSERT INTO instance_modes(instance_id,student_id,mode,typo_used,locked_at) VALUES(?,?,?,1,?) ON CONFLICT(instance_id) DO UPDATE SET typo_used=1',instanceId,id,'fitb',t).run()
+      return {
+        acknowledged:true,attemptId,instanceId,submittedAt:t,correct:false,xpDelta:0,
+        typoWarning:true,mode:'fitb',
+        next:{kind:'typo',text:'Almost! Check your spelling — 0 XP lost. Try typing it carefully.'}
+      }
+    }
+  }
+
   const independent=correct && cycle===0
   const paid=independent && await stmt(db,'SELECT 1 FROM attempts JOIN question_instances USING(instance_id,student_id) WHERE student_id=? AND skill_id=? AND question_id=? AND review_day IS ? AND cycle=0 AND correct=1 LIMIT 1',id,skillId,row.question_id,review).first()
-  const xpDelta=independent && !paid?rules.mastery.xpPerIndependentCorrect:0
+
+  let xpDelta=0, ledgerDelta=0, adjDelta=0, streakOut:number|undefined, streakBonusOut:number|undefined
+  const actions:D1PreparedStatement[]=[guard(db,s,instanceId),stmt(db,'UPDATE question_instances SET closed_at=? WHERE instance_id=?',t,instanceId)]
+
+  if(lockedMode && !isReflection){
+    const gs=await getGameState(db,id,t)
+    let nextStreak=gs.streak
+    let nextBest=gs.bestStreak
+    if(cycle===0 && correct){
+      nextStreak=gs.streak+1
+      nextBest=Math.max(nextBest,nextStreak)
+      const baseXp=lockedMode==='fitb'?40:20
+      const mult=streakMultiplier(nextStreak)
+      ledgerDelta=!paid?Math.round(baseXp*mult):0
+      xpDelta=ledgerDelta
+      streakBonusOut=streakBonusPct(nextStreak)
+    }else if(cycle===0 && !correct){
+      nextStreak=0
+      adjDelta=lockedMode==='fitb'?-10:-5
+      xpDelta=adjDelta
+      streakBonusOut=0
+    }else if(cycle===1 && correct){
+      nextStreak=0
+      ledgerDelta=!paid?(lockedMode==='fitb'?25:10):0
+      xpDelta=ledgerDelta
+      streakBonusOut=0
+    }else if(cycle===1 && !correct){
+      nextStreak=0
+      adjDelta=lockedMode==='fitb'?-15:-10
+      xpDelta=adjDelta
+      streakBonusOut=0
+    }else{
+      nextStreak=0
+      streakBonusOut=0
+    }
+    streakOut=nextStreak
+    actions.push(stmt(db,`INSERT INTO student_game_state(student_id,streak,best_streak,fraud_warn_week,fraud_warnings_used,updated_at)
+      VALUES(?,?,?,?,?,?) ON CONFLICT(student_id) DO UPDATE SET streak=excluded.streak,best_streak=excluded.best_streak,updated_at=excluded.updated_at`,
+      id,nextStreak,nextBest,gs.fraudWarnWeek,gs.fraudWarningsUsed,t))
+    if(adjDelta<0){
+      actions.push(stmt(db,'INSERT INTO xp_adjustments VALUES(?,?,?,?,?,?)',
+        'wpen-'+attemptId,id,adjDelta,`Wrong answer (${lockedMode.toUpperCase()} try ${cycle+1}: ${row.lesson_id}/${row.question_id})`,'wrong_penalty',t))
+    }
+  }else{
+    ledgerDelta=independent && !paid?rules.mastery.xpPerIndependentCorrect:0
+    xpDelta=ledgerDelta
+  }
+
   const transfer=independent && base.role==='transfer'
   let mastery='learning'
   if(!independent) mastery=review || (!correct && cycle===2)?'needs_review':'guided'
   else if(review) mastery=review===14?'mastered':'retained'
   else if(transfer) mastery='provisional'
-  const actions=[guard(db,s,instanceId),stmt(db,'UPDATE question_instances SET closed_at=? WHERE instance_id=?',t,instanceId)]
+
   let next:Row={kind:'daily'}
   if(!correct && cycle<2){
     const match=(variant?.misconceptions??key.rescueCards).find((c:Row)=>c.match.some((x:string)=>norm(x)===value))
     const card=key.rescueCards.find((c:Row)=>c.misconceptionId===(match?.misconceptionId??'default'))
     const retry=issue(db,id,row,key,t,review,row)
     actions.push(retry.insert)
+    if(lockedMode){
+      actions.push(stmt(db,'INSERT OR IGNORE INTO instance_modes(instance_id,student_id,mode,typo_used,locked_at) VALUES(?,?,?,0,?)',retry.row.instance_id,id,lockedMode,t))
+    }
     next={kind:'retry',item:item(retry.row,card.hint,await shuffleSeed(env.ATTEMPT_SECRET,retry.row.instance_id))}
   } else if(!correct){
     const p=rules.prerequisite
     next=p.lessonId?{kind:'prerequisite',lessonId:p.lessonId,version:p.version}:{kind:'foundation',text:p.foundationCard}
   }
-  const receipt={acknowledged:true,attemptId,instanceId,submittedAt:t,correct,xpDelta,skillId,mastery,next,...(isReflection?{reflection:true}:{})}
+
+  const receipt={
+    acknowledged:true,attemptId,instanceId,submittedAt:t,correct,xpDelta,skillId,mastery,next,
+    ...(isReflection?{reflection:true}:{}),
+    ...(lockedMode?{mode:lockedMode,streak:streakOut,streakBonusPct:streakBonusOut}:{})
+  }
   actions.push(
     stmt(db,'INSERT INTO attempts VALUES(?,?,?,?,?,?,?)',attemptId,id,instanceId,hash,+correct,JSON.stringify(receipt),t),
-    stmt(db,'INSERT INTO xp_ledger VALUES(?,?,?,?)',attemptId,id,xpDelta,t),
+    stmt(db,'INSERT INTO xp_ledger VALUES(?,?,?,?)',attemptId,id,ledgerDelta,t),
     stmt(db,'INSERT INTO skill_mastery VALUES(?,?,?,?) ON CONFLICT(student_id,skill_id) DO UPDATE SET state=excluded.state,updated_at=excluded.updated_at',id,skillId,mastery,t)
   )
   if(t-row.issued_at<2) actions.push(stmt(db,"INSERT INTO integrity_signals VALUES(?,?,?,'fast',?)",crypto.randomUUID(),id,instanceId,t))
@@ -77,7 +154,9 @@ export async function submit(env:Env,s:Student,b:Row,t=now()){
     ?[attemptId,id,t,row.lesson_id,row.version,row.question_id,cycle,correct,xpDelta,answer.trim()]
     :[attemptId,id,t,row.lesson_id,row.version,row.question_id,cycle,correct,xpDelta]
   actions.push(
-    stmt(db,"INSERT INTO sheets_sync_outbox(attempt_id,destination,payload_json,available_at) SELECT ?,'Parent Tracker 2027',json_array(?,?,?,?,(SELECT SUM(delta) FROM xp_ledger WHERE student_id=?),COALESCE((SELECT MIN(due_at) FROM review_schedule WHERE student_id=? AND skill_id=? AND completed_at IS NULL),'')),?",attemptId,id,t,skillId,mastery,id,id,skillId,t),
+    stmt(db,`INSERT INTO sheets_sync_outbox(attempt_id,destination,payload_json,available_at)
+      SELECT ?,'Parent Tracker 2027',json_array(?,?,?,?,MAX(0,COALESCE((SELECT SUM(delta) FROM xp_ledger WHERE student_id=?),0)+COALESCE((SELECT SUM(delta) FROM xp_adjustments WHERE student_id=?),0)),COALESCE((SELECT MIN(due_at) FROM review_schedule WHERE student_id=? AND skill_id=? AND completed_at IS NULL),'')),?`,
+      attemptId,id,t,skillId,mastery,id,id,id,skillId,t),
     stmt(db,"INSERT INTO sheets_sync_outbox(attempt_id,destination,payload_json,available_at) VALUES(?,'Attempt Archive 2027',?,?)",attemptId,JSON.stringify(archiveRow),t)
   )
   await db.batch(actions)

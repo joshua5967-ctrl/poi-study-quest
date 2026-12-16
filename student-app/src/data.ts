@@ -18,6 +18,9 @@ export type DayPlan={
   dow:number,dayName:string,mode:'weekday'|'booster'|'life-quest',blocks:ScheduleBlock[],alternatingNote?:string
 }
 export type ScheduleSummary={today:DayPlan,week:DayPlan[]}
+export type Milestone={
+  tier:number,tierName:string,targetXp:number,rewardText:string,claimedAt:number|null
+}
 export type Item={
   instanceId:string,questionId:string,role:string,preStep:string,hint:string|null,cycle:number,
   lesson:{lessonId:string,title:string,subject:string,yearLevel:string,language:string,widgets:WidgetReference[],ui:LessonUI},
@@ -25,6 +28,8 @@ export type Item={
 }
 export type Summary={
   xpTotal:number,attemptsToday:number,correctToday:number,reviewsDue:number,day:string,
+  streak?:number,bestStreak?:number,nextStreakBonusPct?:number,fraudWarningsUsed?:number,
+  milestones?:Milestone[],
   skills:{skillId:string,mastery:string,nextDueAt:number|null}[]
 }
 export type Attempt={instanceId:string,attemptId:string,answer:string}
@@ -76,7 +81,11 @@ export async function api<T>(route:string,body?:object,id?:string,signal?:AbortS
   if(r.status!==200) throw new ApiError(r)
   return r.json()
 }
-export type Receipt=Omit<Attempt,'answer'> & {acknowledged:boolean,correct:boolean,xpDelta:number,reflection?:boolean,next:{kind:string,text?:string}}
+export type Receipt=Omit<Attempt,'answer'> & {
+  acknowledged:boolean,correct:boolean,xpDelta:number,reflection?:boolean,
+  typoWarning?:boolean,mode?:'fitb'|'mtpc',streak?:number,streakBonusPct?:number,
+  next:{kind:string,text?:string}
+}
 export function matches(r:Receipt,a:Attempt){
   return r?.acknowledged===true && r.attemptId===a.attemptId && r.instanceId===a.instanceId &&
     typeof r.correct==='boolean' && Number.isInteger(r.xpDelta) && !!r.next?.kind

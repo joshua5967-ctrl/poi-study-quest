@@ -1,5 +1,6 @@
 import {day,fail,now,sign,stmt} from './core.ts'
 import type {Env,Row,Student} from './core.ts'
+import {ensureMilestones,getGameState,getTotalXp,streakBonusPct} from './game.ts'
 import {subjectPriority,todaySchedule} from './schedule.ts'
 
 export const shuffleSeed=(secret:string,instanceId:string)=>sign(secret,'shuffle:'+instanceId)
@@ -176,7 +177,7 @@ export async function daily(env:Env,s:Student,t=now()){
 export async function summary(db:D1Database,s:Student,t=now()){
   const id=s.student_id,start=t-(t+28800)%86400
   const [counts,skills]=await db.batch([
-    stmt(db,`SELECT COALESCE(SUM(delta),0) xpTotal,COUNT(*) FILTER(WHERE submitted_at>=?) attemptsToday,
+    stmt(db,`SELECT COALESCE(SUM(delta),0) ledgerXp,COUNT(*) FILTER(WHERE submitted_at>=?) attemptsToday,
       COUNT(*) FILTER(WHERE submitted_at>=? AND correct=1) correctToday,
       (SELECT COUNT(*) FROM review_schedule WHERE student_id=? AND completed_at IS NULL AND due_at<=?) reviewsDue
       FROM attempts JOIN xp_ledger USING(attempt_id,student_id) WHERE student_id=?`,start,start,id,t,id),
@@ -185,7 +186,31 @@ export async function summary(db:D1Database,s:Student,t=now()){
       LEFT JOIN review_schedule r ON r.skill_id=l.skill_id AND r.student_id=? AND r.completed_at IS NULL
       WHERE ${active} GROUP BY l.skill_id ORDER BY l.skill_id`,id,id,t,s.year_level)
   ])
-  return {day:day(t),...(counts.results[0] as Record<string,unknown>),skills:skills.results}
+  const [xpTotal,gs,milestones]=await Promise.all([
+    getTotalXp(db,id),
+    getGameState(db,id,t),
+    ensureMilestones(db,id,s.year_level,t)
+  ])
+  const base=(counts.results[0] as Record<string,unknown>)
+  return {
+    day:day(t),
+    xpTotal,
+    attemptsToday:base.attemptsToday,
+    correctToday:base.correctToday,
+    reviewsDue:base.reviewsDue,
+    streak:gs.streak,
+    bestStreak:gs.bestStreak,
+    nextStreakBonusPct:streakBonusPct(gs.streak+1),
+    fraudWarningsUsed:gs.fraudWarningsUsed,
+    milestones:milestones.map(m=>({
+      tier:Number(m.tier),
+      tierName:String(m.tier_name),
+      targetXp:Number(m.target_xp),
+      rewardText:String(m.reward_text||''),
+      claimedAt:m.claimed_at?Number(m.claimed_at):null
+    })),
+    skills:skills.results
+  }
 }
 const roleOrder=['diagnostic','practice','stretch','transfer','retention']
 export async function demoLessons(db:D1Database,secret:string,t=now()){

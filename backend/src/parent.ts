@@ -1,5 +1,6 @@
 import {digest,equal,fail,json,now,random,shape,sign,stmt} from './core.ts'
 import type {Env,Row} from './core.ts'
+import {ensureMilestones,getGameState,getTotalXp,streakBonusPct} from './game.ts'
 
 const parentCookie=(r:Request)=>r.headers.get('Cookie')?.match(/(?:^|;\s*)__Host-poi-parent=([0-9]+\.[a-f0-9]{16}\.[a-f0-9]{64})(?:;|$)/)?.[1]??''
 
@@ -47,7 +48,7 @@ export function parentLogout(){
 export async function parentOverview(env:Env,r:Request){
   await verifyParentCookie(env,r)
   const db=env.DB, t=now()
-  const [studentsRes,masteryRes,reviewsRes,outboxStatsRes,attemptsRes,lessonsRes]=await Promise.all([
+  const [studentsRes,masteryRes,reviewsRes,outboxStatsRes,attemptsRes,lessonsRes,signalsRes,adjustmentsRes]=await Promise.all([
     stmt(db,'SELECT student_id,login_name,year_level FROM students WHERE active=1 ORDER BY login_name').all<Row>(),
     stmt(db,'SELECT student_id,skill_id,state,updated_at FROM skill_mastery ORDER BY updated_at DESC').all<Row>(),
     stmt(db,'SELECT student_id,skill_id,day_offset,due_at,completed_at FROM review_schedule WHERE completed_at IS NULL ORDER BY due_at').all<Row>(),
@@ -59,15 +60,46 @@ export async function parentOverview(env:Env,r:Request){
       FROM sheets_sync_outbox GROUP BY destination`).all<Row>(),
     stmt(db,`SELECT payload_json FROM sheets_sync_outbox
       WHERE destination='Attempt Archive 2027' ORDER BY row_id DESC LIMIT 200`).all<Row>(),
-    stmt(db,'SELECT lesson_id,skill_id,public_json FROM lesson_versions WHERE retired_at IS NULL ORDER BY lesson_id').all<Row>()
+    stmt(db,'SELECT lesson_id,skill_id,public_json FROM lesson_versions WHERE retired_at IS NULL ORDER BY lesson_id').all<Row>(),
+    stmt(db,'SELECT signal_id,student_id,instance_id,signal_code,observed_at FROM integrity_signals ORDER BY observed_at DESC LIMIT 30').all<Row>(),
+    stmt(db,'SELECT adjustment_id,student_id,delta,reason,category,created_at FROM xp_adjustments ORDER BY created_at DESC LIMIT 30').all<Row>()
   ])
 
   const studentById=new Map<string,string>()
   const students=studentsRes.results.map(s=>{
     const key=String(s.login_name||'').toLowerCase()
     studentById.set(String(s.student_id),key)
-    return {studentId:s.student_id,loginName:key,yearLevel:s.year_level}
+    return {studentId:String(s.student_id),loginName:key,yearLevel:String(s.year_level)}
   })
+
+  const milestones:Row[]=[]
+  const gameStates:Record<string,Row>={}
+  for(const st of students){
+    const [ms,gs,xpTotal]=await Promise.all([
+      ensureMilestones(db,st.studentId,st.yearLevel,t),
+      getGameState(db,st.studentId,t),
+      getTotalXp(db,st.studentId)
+    ])
+    for(const m of ms){
+      milestones.push({
+        student:st.loginName,
+        studentId:st.studentId,
+        tier:Number(m.tier),
+        tierName:String(m.tier_name),
+        targetXp:Number(m.target_xp),
+        rewardText:String(m.reward_text),
+        claimedAt:m.claimed_at==null?null:Number(m.claimed_at),
+        updatedAt:Number(m.updated_at)||0
+      })
+    }
+    gameStates[st.loginName]={
+      xpTotal,
+      streak:gs.streak,
+      bestStreak:gs.bestStreak,
+      nextStreakBonusPct:streakBonusPct(gs.streak+1),
+      fraudWarningsUsed:gs.fraudWarningsUsed
+    }
+  }
 
   const units=lessonsRes.results.map(l=>{
     const pub=JSON.parse(String(l.public_json)) as Row
@@ -118,6 +150,23 @@ export async function parentOverview(env:Env,r:Request){
     }
   })
 
+  const integritySignals=signalsRes.results.map(sg=>({
+    signalId:String(sg.signal_id),
+    student:studentById.get(String(sg.student_id))??'john',
+    instanceId:String(sg.instance_id??''),
+    kind:String(sg.signal_code),
+    createdAt:Number(sg.observed_at)||0
+  }))
+
+  const adjustments=adjustmentsRes.results.map(ad=>({
+    adjustmentId:String(ad.adjustment_id),
+    student:studentById.get(String(ad.student_id))??'john',
+    delta:Number(ad.delta)||0,
+    reason:String(ad.reason),
+    kind:String(ad.category),
+    createdAt:Number(ad.created_at)||0
+  }))
+
   return json({
     students,
     units,
@@ -125,6 +174,68 @@ export async function parentOverview(env:Env,r:Request){
     reviewsDue,
     outbox:outboxStatsRes.results,
     attempts,
+    milestones,
+    gameStates,
+    integritySignals,
+    adjustments,
     fetchedAt:t
   })
+}
+
+export async function parentSaveRewards(env:Env,r:Request,b:Row){
+  await verifyParentCookie(env,r)
+  shape(b,'studentId milestones')
+  const {studentId,milestones}=b
+  if(typeof studentId!=='string' || !Array.isArray(milestones) || milestones.length<1 || milestones.length>7) fail(400,'INVALID_REQUEST')
+  const st=await stmt(env.DB,'SELECT student_id,year_level FROM students WHERE student_id=? AND active=1',studentId).first<Row>()
+  if(!st) fail(404,'NOT_FOUND')
+  const t=now()
+  await ensureMilestones(env.DB,studentId,String(st.year_level),t)
+  const ops:D1PreparedStatement[]=[]
+  for(const m of milestones){
+    if(!m || typeof m!=='object') fail(400,'INVALID_REQUEST')
+    const tier=Number(m.tier), targetXp=Number(m.targetXp)
+    const rewardText=typeof m.rewardText==='string'?m.rewardText.trim():''
+    const claimed=Boolean(m.claimed)
+    if(!Number.isInteger(tier) || tier<1 || tier>7) fail(400,'INVALID_REQUEST')
+    if(!Number.isInteger(targetXp) || targetXp<100 || targetXp>500000) fail(400,'INVALID_REQUEST')
+    if(!rewardText || [...rewardText].length>200) fail(400,'INVALID_REQUEST')
+    ops.push(stmt(env.DB,
+      `UPDATE reward_milestones SET target_xp=?,reward_text=?,claimed_at=CASE WHEN ? THEN COALESCE(claimed_at,?) ELSE NULL END,updated_at=? WHERE student_id=? AND tier=?`,
+      targetXp,rewardText,claimed?1:0,t,t,studentId,tier
+    ))
+  }
+  await env.DB.batch(ops)
+  const updated=await ensureMilestones(env.DB,studentId,String(st.year_level),t)
+  return json({
+    saved:true,
+    milestones:updated.map(m=>({
+      tier:Number(m.tier),tierName:String(m.tier_name),targetXp:Number(m.target_xp),
+      rewardText:String(m.reward_text),claimedAt:m.claimed_at==null?null:Number(m.claimed_at)
+    }))
+  })
+}
+
+export async function parentAdjustXp(env:Env,r:Request,b:Row){
+  await verifyParentCookie(env,r)
+  shape(b,'studentId delta reason kind')
+  const {studentId,delta,reason,kind}=b
+  if(typeof studentId!=='string' || typeof delta!=='number' || !Number.isInteger(delta) || delta===0 || delta<-2500 || delta>500) fail(400,'INVALID_REQUEST')
+  if(typeof reason!=='string' || reason.trim().length<2 || [...reason.trim()].length>200) fail(400,'INVALID_REQUEST')
+  if(kind!=='fraud_penalty' && kind!=='parent_bonus' && kind!=='parent_penalty') fail(400,'INVALID_REQUEST')
+  const st=await stmt(env.DB,'SELECT student_id FROM students WHERE student_id=? AND active=1',studentId).first<Row>()
+  if(!st) fail(404,'NOT_FOUND')
+  const t=now()
+  const ops:D1PreparedStatement[]=[
+    stmt(env.DB,'INSERT INTO xp_adjustments VALUES(?,?,?,?,?,?)',crypto.randomUUID(),studentId,delta,reason.trim(),kind,t)
+  ]
+  if(kind==='fraud_penalty' && delta<0){
+    const gs=await getGameState(env.DB,studentId,t)
+    ops.push(stmt(env.DB,`INSERT INTO student_game_state(student_id,streak,best_streak,fraud_warn_week,fraud_warnings_used,updated_at)
+      VALUES(?,0,?,?,?,?) ON CONFLICT(student_id) DO UPDATE SET streak=0,updated_at=excluded.updated_at`,
+      studentId,gs.bestStreak,gs.fraudWarnWeek,gs.fraudWarningsUsed,t))
+  }
+  await env.DB.batch(ops)
+  const xpTotal=await getTotalXp(env.DB,studentId)
+  return json({adjusted:true,studentId,delta,xpTotal})
 }

@@ -7,6 +7,10 @@ type Mastery={student:string,skillId:string,state:string,updatedAt:number}
 type ReviewDue={student:string,skillId:string,dayOffset:number,dueAt:number,overdue:boolean}
 type OutboxStat={destination:string,total:number,sent:number,unsent:number,last_sent_at:number|null,errors:string|null}
 type AttemptRow={attemptId:string,student:string,ts:number,lessonId:string,version:number,questionId:string,cycle:number,correct:boolean,xp:number,reflection:string}
+type MilestoneRow={student:string,studentId:string,tier:number,tierName:string,targetXp:number,rewardText:string,claimedAt:number|null,updatedAt:number}
+type GameState={xpTotal:number,streak:number,bestStreak:number,nextStreakBonusPct:number,fraudWarningsUsed:number}
+type IntegritySignal={signalId:string,student:string,instanceId:string,kind:string,createdAt:number}
+type XpAdjustment={adjustmentId:string,student:string,delta:number,reason:string,kind:string,createdAt:number}
 type Overview={
   students:{studentId:string,loginName:string,yearLevel:string}[]
   units:Unit[]
@@ -14,8 +18,13 @@ type Overview={
   reviewsDue:ReviewDue[]
   outbox:OutboxStat[]
   attempts:AttemptRow[]
+  milestones?:MilestoneRow[]
+  gameStates?:Record<string,GameState>
+  integritySignals?:IntegritySignal[]
+  adjustments?:XpAdjustment[]
   fetchedAt:number
 }
+type RewardDraft={tier:number,tierName:string,targetXp:number,rewardText:string,claimed:boolean}
 
 const SHEETS={
   parent:'https://docs.google.com/spreadsheets/d/1Qr-UL_ewUK3HSuo5dGrWCjeh9ydhvI7I-cVlnlQvDRc/edit',
@@ -46,12 +55,22 @@ export function ParentTracker(){
   const [busy,setBusy]=useState(false)
 
   const [student,setStudent]=useState<'all'|'john'|'joseph'>('all')
-  const [tab,setTab]=useState<'overview'|'archive'|'syllabus'|'sync'>('overview')
+  const [tab,setTab]=useState<'overview'|'rewards'|'archive'|'syllabus'|'sync'>('overview')
   const [weekMode,setWeekMode]=useState<'A'|'B'>('A')
   const [skillSearch,setSkillSearch]=useState('')
   const [statusFilter,setStatusFilter]=useState('all')
   const [archiveSearch,setArchiveSearch]=useState('')
   const [reflectionsOnly,setReflectionsOnly]=useState(false)
+
+  const [rewardBoy,setRewardBoy]=useState<'john'|'joseph'>('john')
+  const [rewardDrafts,setRewardDrafts]=useState<Record<string,RewardDraft[]>>({})
+  const [savingRewards,setSavingRewards]=useState(false)
+  const [rewardMsg,setRewardMsg]=useState('')
+
+  const [customDelta,setCustomDelta]=useState('-250')
+  const [customReason,setCustomReason]=useState('')
+  const [adjusting,setAdjusting]=useState(false)
+  const [adjustMsg,setAdjustMsg]=useState('')
 
   const subjectCanvasRef=useRef<HTMLCanvasElement|null>(null)
   const scheduleCanvasRef=useRef<HTMLCanvasElement|null>(null)
@@ -63,6 +82,13 @@ export function ParentTracker(){
     try{
       const res=await api<Overview>('parent/overview')
       setData(res)
+      const drafts:Record<string,RewardDraft[]>={}
+      for(const m of res.milestones??[]){
+        (drafts[m.student]??=[]).push({
+          tier:m.tier,tierName:m.tierName,targetXp:m.targetXp,rewardText:m.rewardText,claimed:m.claimedAt!==null
+        })
+      }
+      setRewardDrafts(drafts)
       setAuthed(true)
       setAuthErr('')
     }catch(err){
@@ -76,6 +102,7 @@ export function ParentTracker(){
   }
 
   useEffect(()=>{void loadOverview()},[])
+  useEffect(()=>{if(student==='john' || student==='joseph') setRewardBoy(student)},[student])
 
   async function handleLogin(e:React.FormEvent){
     e.preventDefault()
@@ -99,6 +126,39 @@ export function ParentTracker(){
     setAuthed(false)
     setData(null)
     setBusy(false)
+  }
+
+  async function saveMomRewards(){
+    const st=data?.students.find(s=>s.loginName===rewardBoy)
+    const list=rewardDrafts[rewardBoy]
+    if(!st || !list || savingRewards) return
+    setSavingRewards(true)
+    setRewardMsg('')
+    try{
+      await api('parent/rewards',{
+        studentId:st.studentId,
+        milestones:list.map(m=>({tier:m.tier,targetXp:Number(m.targetXp),rewardText:m.rewardText.trim(),claimed:m.claimed}))
+      })
+      setRewardMsg(`✓ Saved Mom’s rewards for ${rewardBoy==='john'?'John':'Joseph'}! Both boys can see their updated targets live.`)
+      await loadOverview()
+    }catch{
+      setRewardMsg('Could not save rewards. Check that all XP targets (100–500,000) and reward texts are filled in.')
+    }finally{setSavingRewards(false)}
+  }
+
+  async function applyXpAdjustment(delta:number,reason:string,kind:'fraud_penalty'|'parent_bonus'|'parent_deduct'){
+    const st=data?.students.find(s=>s.loginName===rewardBoy)
+    if(!st || adjusting) return
+    setAdjusting(true)
+    setAdjustMsg('')
+    try{
+      const res=await api<{xpTotal:number}>('parent/penalty',{studentId:st.studentId,delta,reason,kind})
+      setAdjustMsg(`✓ Applied ${delta>0?'+':''}${delta} XP to ${rewardBoy==='john'?'John':'Joseph'} (${reason}). New total: ${res.xpTotal.toLocaleString()} XP.`)
+      setCustomReason('')
+      await loadOverview()
+    }catch{
+      setAdjustMsg('Could not apply XP adjustment. Enter a non-zero whole number (−5000 to +5000) and a short reason.')
+    }finally{setAdjusting(false)}
   }
 
   const masteryMap=useMemo(()=>{
@@ -133,7 +193,10 @@ export function ParentTracker(){
     const first=filteredAttempts.filter(a=>a.cycle===0)
     const firstOk=first.filter(a=>a.correct).length
     const acc=first.length?((firstOk/first.length)*100).toFixed(1)+'%':'0.0%'
-    const xp=filteredAttempts.reduce((s,a)=>s+a.xp,0)
+    const gs=data?.gameStates??{}
+    const xp=student==='all'
+      ?(Number(gs.john?.xpTotal??0)+Number(gs.joseph?.xpTotal??0))
+      :Number(gs[student]?.xpTotal??0)
     const activeMastery=unitRows.filter(u=>['provisional','retained','mastered'].includes(u.state)).length
     const overdue=(data?.reviewsDue??[]).filter(r=>(student==='all'||r.student===student) && r.overdue).length
     const totalQs=filteredUnits.reduce((s,u)=>s+u.questions,0)
@@ -218,7 +281,7 @@ export function ParentTracker(){
             <p className="text-xs font-semibold text-[#58786c]">Parent Tracker · Private Live Dashboard</p>
           </div>
         </div>
-        <p className="text-sm text-[#355a4e]">Enter your parent passcode to view John &amp; Joseph’s live D1 mastery, attempt archive, and Weekend Life Quest reflections.</p>
+        <p className="text-sm text-[#355a4e]">Enter your parent passcode to view John &amp; Joseph’s live D1 mastery, Mom’s reward targets, and Fair-Play controls.</p>
         <label className="block space-y-1.5">
           <span className="text-xs font-bold uppercase tracking-wider text-[#4a6b5f]">Parent Passcode</span>
           <input type="password" inputMode="numeric" autoComplete="current-password" value={passcode} onChange={e=>setPasscode(e.target.value)}
@@ -262,6 +325,20 @@ export function ParentTracker(){
     {day:'Sunday',j1:'Life Quest: Habits & Builder',j2:'Open Reflection',s1:'Life Quest: Habits & Builder',s2:'Open Reflection',mins:'60m'}
   ]
 
+  const boyState=data?.gameStates?.[rewardBoy]
+  const boyDrafts=rewardDrafts[rewardBoy]??[]
+  const boyXp=boyState?.xpTotal??0
+  const lvl1=rewardBoy==='john'?-250:-300
+  const lvl2=rewardBoy==='john'?-800:-1000
+  const lvl3=rewardBoy==='john'?-1600:-2000
+
+  function updateDraft(tier:number,patch:Partial<RewardDraft>){
+    setRewardDrafts(prev=>({
+      ...prev,
+      [rewardBoy]:(prev[rewardBoy]??[]).map(m=>m.tier===tier?{...m,...patch}:m)
+    }))
+  }
+
   return <div className="min-h-screen bg-[#f6f3e7] text-[#173f36] p-4 sm:p-6">
     <div className="max-w-7xl mx-auto space-y-6">
       <header className="bg-[#fffdf6] border border-[#d6e2d8] rounded-3xl p-5 shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
@@ -273,7 +350,7 @@ export function ParentTracker(){
             </span>
           </div>
           <p className="text-xs text-[#58786c]">
-            John (Std 4 · KSSR Semakan) &amp; Joseph (Tingkatan 1 · KP2027) · Updated {fmtDate(data?.fetchedAt??0)}
+            John (Std 4 · 🔥 {data?.gameStates?.john?.streak??0} streak) &amp; Joseph (Form 1 · 🔥 {data?.gameStates?.joseph?.streak??0} streak) · Updated {fmtDate(data?.fetchedAt??0)}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -298,6 +375,7 @@ export function ParentTracker(){
         <div className="flex flex-wrap gap-2">
           {([
             ['overview','Parent Overview'],
+            ['rewards','🎁 Mom’s Rewards & Integrity'],
             ['archive','Attempt Archive & Reflections'],
             ['syllabus','18-Unit Syllabus & Schedule'],
             ['sync','Sync Health & Links']
@@ -335,8 +413,8 @@ export function ParentTracker(){
             <div className="text-xs text-[#58786c] mt-1">Cycle 0 diagnostic</div>
           </div>
           <div className="bg-[#fffdf6] border border-[#d6e2d8] rounded-2xl p-4 shadow-sm">
-            <div className="text-xs font-bold uppercase text-[#58786c]">Total XP</div>
-            <div className="text-3xl font-extrabold text-[#d98a2b] mt-1">{kpis.xp}</div>
+            <div className="text-xs font-bold uppercase text-[#58786c]">Net Total XP</div>
+            <div className="text-3xl font-extrabold text-[#d98a2b] mt-1">{kpis.xp.toLocaleString()}</div>
             <div className="text-xs text-[#58786c] mt-1">{kpis.attempts} live attempts</div>
           </div>
           <div className="bg-[#fffdf6] border border-[#d6e2d8] rounded-2xl p-4 shadow-sm col-span-2 md:col-span-1">
@@ -401,6 +479,147 @@ export function ParentTracker(){
                 ))}
               </tbody>
             </table>
+          </div>
+        </div>
+      </section>}
+
+      {tab==='rewards' && <section className="space-y-6">
+        <div className="bg-[#fffdf6] border border-[#d6e2d8] rounded-2xl p-5 shadow-sm space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 className="text-lg font-extrabold text-[#143930]">🎁 Mom’s Milestone Reward Box</h2>
+              <p className="text-xs text-[#58786c]">Fill in the exact reward for each XP checkpoint. John &amp; Joseph see their next target reward live on their study screen!</p>
+            </div>
+            <div className="flex items-center gap-2">
+              <button type="button" onClick={()=>setRewardBoy('john')} className={`pt-btn text-xs ${rewardBoy==='john'?'pt-active':''}`}>John (Std 4 · {data?.gameStates?.john?.xpTotal??0} XP)</button>
+              <button type="button" onClick={()=>setRewardBoy('joseph')} className={`pt-btn text-xs ${rewardBoy==='joseph'?'pt-active':''}`}>Joseph (Form 1 · {data?.gameStates?.joseph?.xpTotal??0} XP)</button>
+            </div>
+          </div>
+
+          <div className="grid sm:grid-cols-3 gap-3 text-xs">
+            <div className="p-3 rounded-xl bg-[#edf7f1] border border-[#9bc4b1]">
+              <span className="font-bold text-[#4a6b5f]">Current Net XP</span>
+              <div className="text-2xl font-extrabold text-[#165747]">{boyXp.toLocaleString()} XP</div>
+            </div>
+            <div className="p-3 rounded-xl bg-[#fff8e6] border border-[#e6c97a]">
+              <span className="font-bold text-[#7a4a09]">Live Winning Streak</span>
+              <div className="text-2xl font-extrabold text-[#8a520b]">🔥 {boyState?.streak??0} <span className="text-xs font-semibold">(Best: {boyState?.bestStreak??0})</span></div>
+            </div>
+            <div className="p-3 rounded-xl bg-[#fde8e8] border border-[#f8b4b4]">
+              <span className="font-bold text-[#9b1c1c]">Fair-Play Warnings This Week</span>
+              <div className="text-2xl font-extrabold text-[#9b1c1c]">{boyState?.fraudWarningsUsed??0} / 1</div>
+            </div>
+          </div>
+
+          <div className="space-y-3">
+            {boyDrafts.map(m=>{
+              const reached=boyXp>=m.targetXp
+              return <div key={m.tier} className={`p-3.5 rounded-2xl border grid md:grid-cols-[150px_130px_1fr_130px] gap-3 items-center ${m.claimed?'bg-[#e3f2e8] border-[#5da389]':reached?'bg-[#fff8e6] border-[#d98a2b]':'bg-white border-[#d5e3db]'}`}>
+                <div>
+                  <div className="text-xs font-extrabold uppercase text-[#165747]">Tier {m.tier}</div>
+                  <div className="text-sm font-bold text-[#143930]">{m.tierName}</div>
+                  <div className="text-xs text-[#58786c]">{m.claimed?'✓ Claimed':reached?'🎉 Unlocked!':`${(m.targetXp-boyXp).toLocaleString()} XP left`}</div>
+                </div>
+                <label className="text-xs font-bold text-[#4a6b5f]">
+                  Target XP
+                  <input type="number" min={100} max={500000} step={100} value={m.targetXp}
+                    onChange={e=>updateDraft(m.tier,{targetXp:Number(e.target.value)})}
+                    className="mt-1 px-3 py-2 rounded-xl border border-[#bcd2c5] bg-white text-sm font-bold"/>
+                </label>
+                <label className="text-xs font-bold text-[#4a6b5f]">
+                  Mom’s Reward (visible to {rewardBoy==='john'?'John':'Joseph'})
+                  <input type="text" maxLength={200} value={m.rewardText}
+                    placeholder="e.g., Pick Sunday dinner, RM50 Lego fund, Movie outing…"
+                    onChange={e=>updateDraft(m.tier,{rewardText:e.target.value})}
+                    className="mt-1 px-3 py-2 rounded-xl border border-[#bcd2c5] bg-white text-sm"/>
+                </label>
+                <label className="flex items-center gap-2 text-xs font-bold text-[#143930] cursor-pointer pt-4">
+                  <input type="checkbox" checked={m.claimed} onChange={e=>updateDraft(m.tier,{claimed:e.target.checked})}
+                    className="!w-5 !h-5 !min-h-0 !min-w-0 !m-0 accent-[#165747]"/>
+                  Mark Claimed
+                </label>
+              </div>
+            })}
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <button type="button" disabled={savingRewards} onClick={()=>void saveMomRewards()} className="pt-primary text-sm">
+              {savingRewards?'Saving…':`💾 Save Mom’s Rewards for ${rewardBoy==='john'?'John':'Joseph'}`}
+            </button>
+            {rewardMsg && <p className="text-sm font-bold text-[#165747] m-0">{rewardMsg}</p>}
+          </div>
+        </div>
+
+        <div className="grid lg:grid-cols-2 gap-6">
+          <div className="bg-[#fffdf6] border border-[#d6e2d8] rounded-2xl p-5 shadow-sm space-y-4">
+            <div>
+              <h2 className="text-base font-extrabold text-[#9b1c1c]">⚖️ Parent Fair-Play Penalty &amp; Bonus Controls</h2>
+              <p className="text-xs text-[#58786c]">Deduct XP for confirmed cheating (resets streak to 0, floors total XP at 0) or award a parent bonus for {rewardBoy==='john'?'John':'Joseph'}.</p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <button type="button" disabled={adjusting} className="pt-warn text-xs"
+                onClick={()=>void applyXpAdjustment(lvl1,`Level 1 Fair-Play Warning Penalty (${lvl1} XP)`,'fraud_penalty')}>
+                Level 1 Penalty ({lvl1} XP)
+              </button>
+              <button type="button" disabled={adjusting} className="pt-danger text-xs"
+                onClick={()=>void applyXpAdjustment(lvl2,`Level 2 Confirmed Fraud — 1 Full Week (${lvl2} XP)`,'fraud_penalty')}>
+                Level 2 Fraud: 1 Week ({lvl2} XP)
+              </button>
+              <button type="button" disabled={adjusting} className="pt-danger text-xs"
+                onClick={()=>void applyXpAdjustment(lvl3,`Level 3 Repeat Fraud — 2 Weeks (${lvl3} XP)`,'fraud_penalty')}>
+                Level 3 Repeat: 2 Weeks ({lvl3} XP)
+              </button>
+            </div>
+            <div className="grid sm:grid-cols-[120px_1fr_auto] gap-2 items-end pt-2 border-t border-[#e5eee8]">
+              <label className="text-xs font-bold text-[#4a6b5f]">
+                Custom XP
+                <input type="number" value={customDelta} onChange={e=>setCustomDelta(e.target.value)}
+                  className="mt-1 px-3 py-2 rounded-xl border border-[#bcd2c5] bg-white text-sm"/>
+              </label>
+              <label className="text-xs font-bold text-[#4a6b5f]">
+                Reason Note
+                <input type="text" value={customReason} onChange={e=>setCustomReason(e.target.value)}
+                  placeholder="e.g., Caught looking up answers / Great focus bonus"
+                  className="mt-1 px-3 py-2 rounded-xl border border-[#bcd2c5] bg-white text-sm"/>
+              </label>
+              <button type="button" disabled={adjusting || !customReason.trim()} className="pt-primary text-xs"
+                onClick={()=>{
+                  const n=Number(customDelta)
+                  if(!Number.isInteger(n) || n===0) return
+                  void applyXpAdjustment(n,customReason.trim(),n<0?'fraud_penalty':'parent_bonus')
+                }}>
+                Apply
+              </button>
+            </div>
+            {adjustMsg && <p className="text-xs font-bold text-[#143930] bg-[#edf7f1] border border-[#9bc4b1] rounded-xl p-2.5 m-0">{adjustMsg}</p>}
+          </div>
+
+          <div className="bg-[#fffdf6] border border-[#d6e2d8] rounded-2xl p-5 shadow-sm space-y-3">
+            <h2 className="text-base font-extrabold text-[#143930]">🚨 Recent Fair-Play Alerts &amp; XP Adjustments</h2>
+            <div className="space-y-2 max-h-64 overflow-y-auto text-xs">
+              {(data?.adjustments??[]).length===0 && (data?.integritySignals??[]).length===0 && (
+                <p className="text-[#58786c] p-3 rounded-xl bg-[#f7fbf8] border border-dashed border-[#9bc4b1]">
+                  Clean record! No fraud alerts or manual XP adjustments yet.
+                </p>
+              )}
+              {(data?.adjustments??[]).map(ad=>(
+                <div key={ad.adjustmentId} className={`p-2.5 rounded-xl border flex justify-between gap-2 ${ad.delta<0?'bg-[#fde8e8] border-[#f8b4b4]':'bg-[#edf7f1] border-[#9bc4b1]'}`}>
+                  <div>
+                    <strong className="capitalize">{ad.student}</strong> · {ad.reason}
+                    <div className="text-[#58786c]">{fmtDate(ad.createdAt)}</div>
+                  </div>
+                  <strong className={ad.delta<0?'text-[#9b1c1c]':'text-[#165747]'}>{ad.delta>0?'+':''}{ad.delta} XP</strong>
+                </div>
+              ))}
+              {(data?.integritySignals??[]).map(sg=>(
+                <div key={sg.signalId} className="p-2.5 rounded-xl border bg-[#fff8e6] border-[#e6c97a] flex justify-between gap-2">
+                  <div>
+                    <strong className="capitalize">{sg.student}</strong> · Signal: <code>{sg.kind}</code>
+                    <div className="text-[#58786c]">{fmtDate(sg.createdAt)}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>}
