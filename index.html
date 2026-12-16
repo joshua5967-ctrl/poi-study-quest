@@ -191,6 +191,14 @@
     .demo-pill.active.done { background: #6d28d9; color: #fff; border-color: #6d28d9; }
     .demo-answer-box { background: #faf5ff; border: 1.5px dashed #8b5cf6; border-radius: 12px; padding: 12px 14px; margin-top: 14px; font-size: 13.5px; line-height: 1.55; color: #1e293b; }
     .demo-answer-box strong { color: #5b21b6; }
+    .demo-pill.live-ok { background: #dcfce7; border-color: #22c55e; color: #166534; }
+    .demo-pill.live-bad { background: #fee2e2; border-color: #ef4444; color: #991b1b; }
+    .demo-pill.active.live-ok, .demo-pill.active.live-bad { background: #6d28d9; color: #fff; border-color: #6d28d9; }
+    .demo-live-box { background: #fff; border: 1.5px solid #c4b5fd; border-radius: 10px; padding: 9px 12px; margin-bottom: 10px; font-size: 13px; }
+    .demo-live-tag { display: inline-block; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; margin-right: 6px; }
+    .demo-live-tag.ok { background: #dcfce7; color: #166534; }
+    .demo-live-tag.bad { background: #fee2e2; color: #991b1b; }
+    .demo-live-tag.wait { background: #f1f5f9; color: #475569; }
   </style>
 </head>
 <body>
@@ -328,7 +336,48 @@
       }
 
       const IS_DEMO = new URLSearchParams(window.location.search).get("demo") === "dad2026";
-      let demoShowAnswer = false;
+      let demoShowAnswer = true;
+      const demoLiveData = { status: "idle", answers: [], insights: [], liveStatus: [], fetchedAt: "", error: "" };
+      async function fetchDemoLiveData(showFeedback) {
+        if (!IS_DEMO || !CONFIG.webhookUrl) return;
+        demoLiveData.status = "loading";
+        try {
+          const url = CONFIG.webhookUrl + "?key=dad2026&date=" + encodeURIComponent(SESSION.dateISO) + "&_t=" + Date.now();
+          const r = await fetch(url, { cache: "no-store" });
+          const text = await r.text();
+          let data = null;
+          try { data = JSON.parse(text); } catch (e) {}
+          if (data && data.ok) {
+            demoLiveData.status = "ok";
+            demoLiveData.answers = Array.isArray(data.answers) ? data.answers : [];
+            demoLiveData.insights = Array.isArray(data.insights) ? data.insights : [];
+            demoLiveData.liveStatus = Array.isArray(data.liveStatus) ? data.liveStatus : [];
+            demoLiveData.fetchedAt = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+            demoLiveData.error = "";
+            if (showFeedback) showToast("Live answers refreshed!");
+          } else {
+            demoLiveData.status = "not_ready";
+            demoLiveData.error = (data && data.error) || "Apps Script doGet not deployed yet";
+            if (showFeedback) showToast("Deploy updated Code.gs in Apps Script to enable live answers");
+          }
+        } catch (err) {
+          demoLiveData.status = "error";
+          demoLiveData.error = String(err);
+          if (showFeedback) showToast("Could not load live answers");
+        }
+        render();
+      }
+      function getLiveMatchesForQuestion(playerName, origQ) {
+        const pLower = String(playerName || "").toLowerCase();
+        const qId = origQ && origQ.id ? String(origQ.id) : "";
+        const prompts = [origQ && origQ.prompt, origQ && origQ.tutor && origQ.tutor.retryVariant && origQ.tutor.retryVariant.prompt]
+          .filter(Boolean).map((s) => String(s).trim());
+        return demoLiveData.answers.filter((a) => {
+          if (String(a.player || "").toLowerCase() !== pLower) return false;
+          if (qId && a.qId && String(a.qId) === qId) return true;
+          return prompts.includes(String(a.question || "").trim());
+        });
+      }
       document.getElementById("dateTag").textContent = SESSION.dateLabel + (IS_DEMO ? " • PARENT DEMO (Not Logged)" : "");
       document.getElementById("gateBanner").textContent = `Passing Gate: Score ${CONFIG.passPct}%+ on Core Quest AND finish ALL Life Quests & Speaking Labs to unlock gaming!`;
 
@@ -647,7 +696,7 @@
         }
       }
 
-      function recordAnswer(qIdx, isCorrect, pProg, activeQ) {
+      function recordAnswer(qIdx, isCorrect, pProg, activeQ, userAnswer) {
         if (pProg.answered[qIdx] !== undefined) return;
         const pData = SESSION.players[state.player], totalQ = pData.questions.length;
         if (pProg.firstTry[qIdx] === undefined) pProg.firstTry[qIdx] = isCorrect;
@@ -674,7 +723,8 @@
           type: "answer", date: SESSION.dateISO, player: pData.playerName,
           subject: activeQ.subject, topic: (activeQ.topic || "") + (activeQ._isVariant ? " [Variant]" : ""),
           question: activeQ.prompt, correct: isCorrect, attempt: pProg.attempts, elapsedSec: pProg.elapsedSec,
-          status, progress: `${answeredCount}/${totalQ}`, scorePct: accPct, verifyCode: vCode
+          status, progress: `${answeredCount}/${totalQ}`, scorePct: accPct, verifyCode: vCode,
+          qId, userAnswer: String(userAnswer || "")
         });
         saveState();
       }
@@ -831,6 +881,20 @@
           saveState(); showToast(`${lq.theme} saved!`); render();
         });
         container.appendChild(saveBtn);
+        if (IS_DEMO && demoLiveData.status === "ok") {
+          const pLower = String(pData.playerName || "").toLowerCase();
+          const lqTitle = String(lq.title || "").trim();
+          const liveLq = demoLiveData.insights.filter((x) => String(x.player || "").toLowerCase() === pLower && String(x.type || "").toUpperCase() === "LIFE_QUEST" && String(x.skill || "").trim() === lqTitle);
+          const lBox = document.createElement("div"); lBox.className = "demo-answer-box";
+          const escL = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+          if (liveLq.length) {
+            const latest = liveLq[liveLq.length - 1];
+            lBox.innerHTML = "<strong>" + escL(pData.playerName) + "'s Live Life Quest Answer:</strong><div style='margin-top:4px;'><strong>Choice:</strong> " + escL(latest.detail || "-") + "<br><strong>Reason:</strong> " + escL(latest.response || "-") + "</div>";
+          } else {
+            lBox.innerHTML = "<strong>" + escL(pData.playerName) + "'s Live Life Quest Answer:</strong> <em>Not yet submitted today.</em>";
+          }
+          container.appendChild(lBox);
+        }
       }
 
       function speakText(text, lang, rate) {
@@ -1238,8 +1302,9 @@
       function formatDemoAnswer(item) {
         if (!item) return "(none)";
         if (item.type === "mcq" && Array.isArray(item.options)) return item.options[item.answer] ?? String(item.answer);
-        if (item.type === "multi" && Array.isArray(item.options) && Array.isArray(item.correctIndices)) {
-          return item.correctIndices.map((i) => item.options[i]).join(" | ");
+        const multiIdx = Array.isArray(item.answers) ? item.answers : item.correctIndices;
+        if (item.type === "multi" && Array.isArray(item.options) && Array.isArray(multiIdx)) {
+          return multiIdx.map((i) => item.options[i]).join(" | ");
         }
         if (item.type === "match" && Array.isArray(item.pairs)) {
           return item.pairs.map((p) => p.left + " → " + p.right).join(" ; ");
@@ -1272,13 +1337,19 @@
           ansBtn.className = "demo-btn" + (demoShowAnswer ? " active" : "");
           ansBtn.textContent = demoShowAnswer ? "Hide Answer & Retry" : "Show Answer & Retry";
           ansBtn.addEventListener("click", () => { demoShowAnswer = !demoShowAnswer; render(); });
-          actions.appendChild(prevBtn); actions.appendChild(nextBtn); actions.appendChild(ansBtn);
+          const refBtn = document.createElement("button"); refBtn.type = "button"; refBtn.className = "demo-btn";
+          refBtn.textContent = demoLiveData.status === "loading" ? "Loading..." : (demoLiveData.fetchedAt ? "🔄 Live (" + demoLiveData.fetchedAt + ")" : "🔄 Refresh Live");
+          refBtn.addEventListener("click", () => fetchDemoLiveData(true));
+          actions.appendChild(prevBtn); actions.appendChild(nextBtn); actions.appendChild(ansBtn); actions.appendChild(refBtn);
           top.appendChild(title); top.appendChild(actions); nav.appendChild(top);
           const pills = document.createElement("div"); pills.className = "demo-pills";
           const pDataAll = SESSION.players[state.player];
           pDataAll.questions.forEach((item, i) => {
+            const liveM = getLiveMatchesForQuestion(pDataAll.playerName, item);
+            const lastLive = liveM.length ? liveM[liveM.length - 1] : null;
+            const liveCls = lastLive ? (lastLive.correct ? " live-ok" : " live-bad") : "";
             const pill = document.createElement("button"); pill.type = "button";
-            pill.className = "demo-pill" + (i === qIdx ? " active" : "") + (pProg.answered[i] !== undefined ? " done" : "");
+            pill.className = "demo-pill" + (i === qIdx ? " active" : "") + (liveCls || (pProg.answered[i] !== undefined ? " done" : ""));
             pill.textContent = String(i + 1);
             pill.title = "Q" + (i + 1) + " • " + item.subject + (item.topic ? " (" + item.topic + ")" : "");
             pill.addEventListener("click", () => jumpTo(i));
@@ -1374,7 +1445,7 @@
               if (!pProg.typedAnswers) pProg.typedAnswers = {};
               pProg.typedAnswers[qIdx] = (q.prefix || "") + val + (q.suffix || "");
               const ok = checkInputAnswer(val, q);
-              recordAnswer(qIdx, ok, pProg, q); render();
+              recordAnswer(qIdx, ok, pProg, q, pProg.typedAnswers[qIdx]); render();
             };
             chk.addEventListener("click", submitInput);
             inp.addEventListener("keydown", (e) => { if (e.key === "Enter" && inp.value.trim() && (!needRTInput || readTwiceChecked[rtKeyInput])) submitInput(); });
@@ -1429,7 +1500,7 @@
               if (!pProg.multiAnswers) pProg.multiAnswers = {};
               pProg.multiAnswers[qIdx] = sortedUser;
               multiSelected = [];
-              recordAnswer(qIdx, ok, pProg, q); render();
+              recordAnswer(qIdx, ok, pProg, q, sortedUser.map((i) => q.options[i]).join(" | ")); render();
             });
             container.appendChild(chk);
           } else {
@@ -1455,7 +1526,7 @@
             if (!isDone) { btn.dataset.guarded = "1"; btn.dataset.rtLocked = rtDoneMcq ? "0" : "1"; if (readGuardLeft > 0 || !rtDoneMcq) btn.disabled = true; }
             else { btn.disabled = true; if (optObj.origIdx === q.answer) btn.classList.add("correct"); }
             btn.innerHTML = `<span class="opt-letter">${letters[dIdx]}</span><span>${optObj.text}</span>`;
-            btn.addEventListener("click", () => { recordAnswer(qIdx, optObj.origIdx === q.answer, pProg, q); render(); });
+            btn.addEventListener("click", () => { recordAnswer(qIdx, optObj.origIdx === q.answer, pProg, q, optObj.text); render(); });
             list.appendChild(btn);
           });
           container.appendChild(list);
@@ -1482,7 +1553,7 @@
                 if (!matchState.leftSel) return;
                 if (matchState.leftSel === p._id) {
                   matchState.matched.push(p._id); matchState.leftSel = null; playTone("ok");
-                  if (matchState.matched.length === normPairs.length) recordAnswer(qIdx, matchState.errors <= 2, pProg, q);
+                  if (matchState.matched.length === normPairs.length) recordAnswer(qIdx, matchState.errors <= 2, pProg, q, `Matched ${normPairs.length}/${normPairs.length} (${matchState.errors} wrong ${matchState.errors === 1 ? "guess" : "guesses"})`);
                   render();
                 } else { matchState.errors += 1; playTone("bad"); b.classList.add("shake"); setTimeout(() => b.classList.remove("shake"), 350); }
               });
@@ -1516,7 +1587,7 @@
               const accepted = Array.isArray(q.acceptedAnswers) ? q.acceptedAnswers : [q.answerText];
               const normCjk = (s) => toSimplifiedZh(String(s || "")).replace(/\s+/g, "");
               const ok = accepted.some((a) => a === built || (hasCjk(a) && normCjk(a) === normCjk(built)));
-              recordAnswer(qIdx, ok, pProg, q); builderSelected = []; render();
+              recordAnswer(qIdx, ok, pProg, q, built); builderSelected = []; render();
             });
             container.appendChild(chk);
           }
@@ -1577,7 +1648,27 @@
           const box = document.createElement("div"); box.className = "demo-answer-box";
           const rv = origQ && origQ.tutor && origQ.tutor.retryVariant;
           const esc = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-          let htmlBody = "<div><strong>Attempt 1 Answer:</strong> " + esc(formatDemoAnswer(origQ || q)) + "</div>";
+          const pNameLive = SESSION.players[state.player].playerName;
+          const liveMatches = getLiveMatchesForQuestion(pNameLive, origQ || q);
+          let liveHtml = "";
+          if (demoLiveData.status === "loading") {
+            liveHtml = "<div class='demo-live-box'><span class='demo-live-tag wait'>LOADING</span>Checking " + esc(pNameLive) + "'s live answer...</div>";
+          } else if (demoLiveData.status === "ok") {
+            if (liveMatches.length) {
+              liveHtml = "<div class='demo-live-box'><strong>" + esc(pNameLive) + "'s Live Answer:</strong>" + liveMatches.map((m) => {
+                const tagCls = m.correct ? "ok" : "bad";
+                const tagTxt = m.correct ? "✓ CORRECT" : "✗ WRONG";
+                const ansTxt = m.userAnswer ? " — <code>" + esc(m.userAnswer) + "</code>" : " — <em>(submitted before answer-text logging)</em>";
+                const timeTxt = m.timestamp ? " <span style='color:#64748b;font-size:11.5px;'>(" + esc(String(m.timestamp).slice(11, 16)) + ")</span>" : "";
+                return "<div style='margin-top:5px;'><span class='demo-live-tag " + tagCls + "'>" + tagTxt + " • Try #" + esc(m.attempt || 1) + "</span>" + ansTxt + timeTxt + "</div>";
+              }).join("") + "</div>";
+            } else {
+              liveHtml = "<div class='demo-live-box'><span class='demo-live-tag wait'>NOT YET ANSWERED</span>" + esc(pNameLive) + " hasn't submitted Q" + (qIdx + 1) + " yet.</div>";
+            }
+          } else if (demoLiveData.status === "not_ready") {
+            liveHtml = "<div class='demo-live-box'><span class='demo-live-tag wait'>SETUP NEEDED</span>Paste the updated <code>apps_script/Code.gs</code> into Apps Script &amp; deploy a New Version to see " + esc(pNameLive) + "'s live answers here.</div>";
+          }
+          let htmlBody = liveHtml + "<div><strong>Expected Answer (Attempt 1):</strong> " + esc(formatDemoAnswer(origQ || q)) + "</div>";
           if ((origQ || q).explain) htmlBody += "<div style='margin-top:4px;'><strong>Explanation:</strong> " + esc((origQ || q).explain) + "</div>";
           if (rv) {
             htmlBody += "<div style='margin-top:8px;padding-top:8px;border-top:1px solid #ddd6fe;'><strong>Attempt 2 Retry Prompt:</strong> " + esc(rv.prompt) + "<br><strong>Retry Answer:</strong> " + esc(formatDemoAnswer(rv)) + "</div>";
@@ -1619,6 +1710,7 @@
       await syncNetworkTime();
       startSessionTimer();
       flushQueue();
+      if (IS_DEMO) fetchDemoLiveData(false);
       render();
     })();
   </script>
