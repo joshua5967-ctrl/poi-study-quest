@@ -1,0 +1,229 @@
+{
+  "lessonId": "s_rbt_01",
+  "version": 1,
+  "curriculum": "KP2027",
+  "edition": "KP2027 Reka Bentuk dan Teknologi Tingkatan 1",
+  "yearLevel": "Tingkatan 1",
+  "subject": "RBT",
+  "language": "en",
+  "spCode": "KP2027 RBT 1.1 / 1.2",
+  "textbookRef": "RBT Tingkatan 1 Bab 1: Pengenalan Kepada Reka Bentuk dan Teknologi",
+  "title": "Form 1 RBT: Design Elements, Principles, Invention and Innovation",
+  "ui": {
+    "textSize": "normal",
+    "motion": "system"
+  },
+  "widgets": [
+    {
+      "id": "science-process",
+      "params": {
+        "steps": [
+          "Design Elements (ingredients)",
+          "Design Principles (rules)",
+          "Invention (brand new)",
+          "Innovation (improved)"
+        ]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "q1_diag",
+      "role": "diagnostic",
+      "preStep": "Invention = first of its kind; Innovation = upgrading an existing product.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Adding a built-in solar charger to an existing school backpack is an example of ____.",
+        "options": [
+          "innovation",
+          "pure invention",
+          "copying without change",
+          "raw material waste"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Distinguish a brand-new invention from an improved innovation.",
+          "params": {
+            "scene": "workshop-blueprint"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q2_prac",
+      "role": "practice",
+      "preStep": "Concrete design can be touched and held; abstract design is a service or system.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Which of the following is an example of CONCRETE product design (Reka Bentuk Konkrit)?",
+        "options": [
+          "An ergonomic study chair",
+          "A bus timetable service",
+          "A school library borrowing rule",
+          "A spoken customer greeting"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Identify concrete vs abstract design.",
+          "params": {
+            "scene": "workshop-blueprint"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q3_prac",
+      "role": "practice",
+      "preStep": "Texture describes how a surface feels or looks (smooth, rough, glossy).",
+      "prompt": {
+        "kind": "choice",
+        "text": "A designer adds a rough rubber grip to the handle of a screwdriver so it does not slip. Which Design Element is being used?",
+        "options": [
+          "Texture",
+          "Space",
+          "Harmony",
+          "Repetition"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Review the 7 Design Elements: line, shape, form, texture, size, colour, space.",
+          "params": {
+            "scene": "workshop-blueprint"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q4_prac",
+      "role": "practice",
+      "preStep": "Contrast puts opposite elements together so key details stand out.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Why does a designer use dark navy text on a clean white instruction card?",
+        "options": [
+          "To create clear contrast so the text is easy to read",
+          "To hide the instructions from the user",
+          "To make the card heavier",
+          "To remove all white space"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Review Design Principles: balance, contrast, repetition, unity, simplicity.",
+          "params": {
+            "scene": "workshop-blueprint"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q5_prac",
+      "role": "practice",
+      "preStep": "Ethical design respects originality, safety, and the environment.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Which action follows good DESIGN ETHICS in RBT?",
+        "options": [
+          "Designing an original product that is safe and eco-friendly",
+          "Copying another company logo and selling it as your own",
+          "Using toxic paint to cut costs secretly",
+          "Hiding sharp edges inside a toy"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Good product design balances ethics and user safety.",
+          "params": {
+            "scene": "mini-builder"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q6_str",
+      "role": "stretch",
+      "preStep": "Ergonomics makes products comfortable and safe for people to use.",
+      "prompt": {
+        "kind": "choice",
+        "text": "A student desk lamp flickers and shines straight into the user eyes. Which design criterion needs urgent improvement?",
+        "options": [
+          "Ergonomics and user comfort",
+          "Barcode font size",
+          "Shipping box colour",
+          "Factory roof height"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Evaluate a design using ergonomics (fit for the human body).",
+          "params": {
+            "scene": "workshop-blueprint"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q7_str",
+      "role": "stretch",
+      "preStep": "Remember: Pembenaman (embedding), Pembuangan (subtraction), Penyatuan (union), Peleraian (separation).",
+      "prompt": {
+        "kind": "choice",
+        "text": "Carving a hollow slot out of a solid wooden block to hold a phone uses which basic object-building technique?",
+        "options": [
+          "Subtraction (Pembuangan)",
+          "Random painting",
+          "Melting into liquid",
+          "Acoustic echoing"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Apply the three basic construction techniques (Binaan Objek Asas).",
+          "params": {
+            "scene": "mini-builder"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q8_trf",
+      "role": "transfer",
+      "preStep": "Identify the user need first, then pick the most practical improvement.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Many students drop their tablet stylus on the floor during class. Which RBT innovation solves the root problem best?",
+        "options": [
+          "Adding a magnetic snap-on stylus slot along the tablet case edge",
+          "Making the stylus completely invisible",
+          "Removing the tablet screen",
+          "Telling students never to write notes"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Connect RBT design thinking to a real student project.",
+          "params": {
+            "scene": "workshop-blueprint"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q9_ret",
+      "role": "retention",
+      "preStep": "Match the term to improving an existing product.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Turning a regular umbrella into a windproof inverted umbrella that keeps car seats dry is an example of ____.",
+        "options": [
+          "innovation",
+          "copying with no change",
+          "accidental damage",
+          "raw mining"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Quick recap of Form 1 RBT fundamentals.",
+          "params": {
+            "scene": "mini-builder"
+          }
+        }
+      }
+    }
+  ]
+}

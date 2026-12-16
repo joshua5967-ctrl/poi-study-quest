@@ -1,0 +1,966 @@
+{
+  "lessonId": "j_rbt_01",
+  "version": 1,
+  "language": "en",
+  "skillId": "kssr_y4_rbt_unit1_safety_design",
+  "prerequisite": {
+    "foundationCard": "In the RBT workshop, always ask teacher permission before entering, wear covered shoes and an apron, keep tools tidy, and sketch your design before building a prototype."
+  },
+  "mastery": {
+    "maxRescueCycles": 2,
+    "reviewDays": [
+      3,
+      7,
+      14
+    ],
+    "requireTransfer": true,
+    "xpPerIndependentCorrect": 25
+  },
+  "questions": [
+    {
+      "questionId": "q1_diag",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "Line up neatly and wait for the teacher permission"
+      ],
+      "tutorNote": {
+        "rationale": "Checks basic workshop entry safety rule.",
+        "source": "RBT Tahun 4 Unit 1 & 2: Keselamatan Bengkel dan Pengenalan Reka Bentuk"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Run inside quickly to grab scissors"
+          ],
+          "hint": "A teacher must supervise before anyone enters the workshop."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Bring snacks and drinks to the workbench",
+            "Turn on every machine right away"
+          ],
+          "hint": "A teacher must supervise before anyone enters the workshop."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "A teacher must supervise before anyone enters the workshop."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q1_diag_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "What footwear is safest to wear inside the RBT workshop?",
+            "options": [
+              "Covered shoes",
+              "Open beach slippers",
+              "Bare feet",
+              "Loose socks only"
+            ]
+          },
+          "acceptedAnswers": [
+            "Covered shoes"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Open beach slippers"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Bare feet",
+                "Loose socks only"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q1_diag_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Why should pupils tie back long hair in the RBT workshop?",
+            "options": [
+              "So hair does not get caught in tools or glue",
+              "To make the hair look longer",
+              "Because aprons are not allowed",
+              "To hide safety signs"
+            ]
+          },
+          "acceptedAnswers": [
+            "So hair does not get caught in tools or glue"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "To make the hair look longer"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Because aprons are not allowed",
+                "To hide safety signs"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q2_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "An apron"
+      ],
+      "tutorNote": {
+        "rationale": "Tests identification of personal protective gear.",
+        "source": "RBT Tahun 4 Unit 1 & 2: Keselamatan Bengkel dan Pengenalan Reka Bentuk"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "A ruler"
+          ],
+          "hint": "You wear this over the front of your clothes."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "A sketchbook",
+            "A pencil sharpener"
+          ],
+          "hint": "You wear this over the front of your clothes."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "You wear this over the front of your clothes."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q2_prac_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Where should you find bandages if a classmate gets a small paper cut?",
+            "options": [
+              "In the first-aid kit",
+              "Inside the paint bucket",
+              "Under the workbench",
+              "In the recycling bin"
+            ]
+          },
+          "acceptedAnswers": [
+            "In the first-aid kit"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Inside the paint bucket"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Under the workbench",
+                "In the recycling bin"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q2_prac_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "What is a fire extinguisher in the workshop used for?",
+            "options": [
+              "Putting out small fires in an emergency",
+              "Watering classroom plants",
+              "Cooling down glue sticks",
+              "Cleaning the whiteboard"
+            ]
+          },
+          "acceptedAnswers": [
+            "Putting out small fires in an emergency"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Watering classroom plants"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Cooling down glue sticks",
+                "Cleaning the whiteboard"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q3_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Stop using it and report it to the teacher"
+      ],
+      "tutorNote": {
+        "rationale": "Checks safe reporting of faulty tools.",
+        "source": "RBT Tahun 4 Unit 1 & 2: Keselamatan Bengkel dan Pengenalan Reka Bentuk"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Keep cutting faster before it falls apart"
+          ],
+          "hint": "Never use a damaged tool; always tell the teacher."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Hide it inside his school bag",
+            "Pass it silently to another friend"
+          ],
+          "hint": "Never use a damaged tool; always tell the teacher."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Never use a damaged tool; always tell the teacher."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q3_prac_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "What should pupils do with tools after finishing an RBT project?",
+            "options": [
+              "Clean them and return them to the labeled storage rack",
+              "Leave them scattered on the floor",
+              "Toss them into the rubbish bin",
+              "Take them home without asking"
+            ]
+          },
+          "acceptedAnswers": [
+            "Clean them and return them to the labeled storage rack"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Leave them scattered on the floor"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Toss them into the rubbish bin",
+                "Take them home without asking"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q3_prac_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Why must workshop windows and doors be kept open during lessons?",
+            "options": [
+              "For fresh air ventilation and clear emergency exits",
+              "So paper blows off the desks",
+              "To let rain onto the workbenches",
+              "To make the room darker"
+            ]
+          },
+          "acceptedAnswers": [
+            "For fresh air ventilation and clear emergency exits"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "So paper blows off the desks"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "To let rain onto the workbenches",
+                "To make the room darker"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q4_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Creating useful products that solve everyday problems"
+      ],
+      "tutorNote": {
+        "rationale": "Tests understanding of design purpose in Year 4 RBT.",
+        "source": "RBT Tahun 4 Unit 1 & 2: Keselamatan Bengkel dan Pengenalan Reka Bentuk"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Copying random scribbles with no purpose"
+          ],
+          "hint": "Think about why chairs, water bottles, and pencil cases are designed the way they are."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Throwing away old materials without thinking",
+            "Making objects as heavy as possible"
+          ],
+          "hint": "Think about why chairs, water bottles, and pencil cases are designed the way they are."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Think about why chairs, water bottles, and pencil cases are designed the way they are."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q4_prac_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Why do designers sketch their idea on paper before cutting cardboard?",
+            "options": [
+              "To plan the size, shape, and parts before using materials",
+              "To waste extra pencils",
+              "Because cardboard cannot be folded",
+              "To avoid measuring anything"
+            ]
+          },
+          "acceptedAnswers": [
+            "To plan the size, shape, and parts before using materials"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "To waste extra pencils"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Because cardboard cannot be folded",
+                "To avoid measuring anything"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q4_prac_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which feature makes a school pencil case well designed?",
+            "options": [
+              "It holds pens safely and opens smoothly with a zip",
+              "It has holes so pencils fall out",
+              "It is too heavy to carry in a bag",
+              "It cannot close properly"
+            ]
+          },
+          "acceptedAnswers": [
+            "It holds pens safely and opens smoothly with a zip"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "It has holes so pencils fall out"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "It is too heavy to carry in a bag",
+                "It cannot close properly"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q5_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Clean cardboard boxes and paper tubes"
+      ],
+      "tutorNote": {
+        "rationale": "Checks material selection for Year 4 prototyping.",
+        "source": "RBT Tahun 4 Unit 1 & 2: Keselamatan Bengkel dan Pengenalan Reka Bentuk"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Sharp broken glass bottles"
+          ],
+          "hint": "Choose a sturdy, safe, and easy-to-cut recycled material."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Heavy wet cement blocks",
+            "Thin tissue paper that tears easily"
+          ],
+          "hint": "Choose a sturdy, safe, and easy-to-cut recycled material."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Choose a sturdy, safe, and easy-to-cut recycled material."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q5_prac_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which tool is best for measuring a straight 15 cm line on cardboard?",
+            "options": [
+              "A ruler",
+              "A paintbrush",
+              "A sponge",
+              "A hammer"
+            ]
+          },
+          "acceptedAnswers": [
+            "A ruler"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "A paintbrush"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "A sponge",
+                "A hammer"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q5_prac_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which joining material works cleanly for sticking two pieces of paper together?",
+            "options": [
+              "A glue stick",
+              "Cooking oil",
+              "Plain water",
+              "Sandpaper"
+            ]
+          },
+          "acceptedAnswers": [
+            "A glue stick"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Cooking oil"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Plain water",
+                "Sandpaper"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q6_str",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "Widen the base and add a sturdy back support triangle"
+      ],
+      "tutorNote": {
+        "rationale": "Stretch engineering-thinking problem.",
+        "source": "RBT Tahun 4 Unit 1 & 2: Keselamatan Bengkel dan Pengenalan Reka Bentuk"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Paint it a brighter colour only"
+          ],
+          "hint": "Stability comes from a wider base and stronger support, not just colour."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Make the base even narrower",
+            "Remove the back wall completely"
+          ],
+          "hint": "Stability comes from a wider base and stronger support, not just colour."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Stability comes from a wider base and stronger support, not just colour."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q6_str_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "A paper bridge bends in the middle when a toy car crosses it. How can you make the paper stronger?",
+            "options": [
+              "Fold the paper into accordion pleats or beams",
+              "Cut holes down the middle",
+              "Wet the paper with water",
+              "Make the paper thinner"
+            ]
+          },
+          "acceptedAnswers": [
+            "Fold the paper into accordion pleats or beams"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Cut holes down the middle"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Wet the paper with water",
+                "Make the paper thinner"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q6_str_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "A recycled pencil holder slides around on a smooth desk. What simple addition fixes this?",
+            "options": [
+              "Stick small rubber or foam grip pads under the base",
+              "Make the holder taller and thinner",
+              "Remove the bottom base",
+              "Cover the bottom with slippery tape"
+            ]
+          },
+          "acceptedAnswers": [
+            "Stick small rubber or foam grip pads under the base"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Make the holder taller and thinner"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Remove the bottom base",
+                "Cover the bottom with slippery tape"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q7_str",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "RM5"
+      ],
+      "tutorNote": {
+        "rationale": "Stretch budgeting connection in RBT project planning.",
+        "source": "RBT Tahun 4 Unit 1 & 2: Keselamatan Bengkel dan Pengenalan Reka Bentuk"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "RM1"
+          ],
+          "hint": "Add RM2 and RM3 together."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "RM6",
+            "RM23"
+          ],
+          "hint": "Add RM2 and RM3 together."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Add RM2 and RM3 together."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q7_str_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "A team buys 2 coloured papers at RM1 each and 1 tape roll at RM2. What is the total cost?",
+            "options": [
+              "RM4",
+              "RM3",
+              "RM5",
+              "RM6"
+            ]
+          },
+          "acceptedAnswers": [
+            "RM4"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "RM3"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "RM5",
+                "RM6"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q7_str_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "If your craft budget is RM10 and you spend RM6 on supplies, how much is left?",
+            "options": [
+              "RM4",
+              "RM16",
+              "RM3",
+              "RM6"
+            ]
+          },
+          "acceptedAnswers": [
+            "RM4"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "RM16"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "RM3",
+                "RM6"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q8_trf",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "Identify problem → Sketch design → Gather materials → Build and test"
+      ],
+      "tutorNote": {
+        "rationale": "Transfer check on the full RBT design sequence.",
+        "source": "RBT Tahun 4 Unit 1 & 2: Keselamatan Bengkel dan Pengenalan Reka Bentuk"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Build first → Throw away → Sketch later → Guess the problem"
+          ],
+          "hint": "Always understand the problem and sketch before building."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Paint the table → Cut randomly → Measure last",
+            "Skip safety → Guess sizes → Leave mess behind"
+          ],
+          "hint": "Always understand the problem and sketch before building."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Always understand the problem and sketch before building."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q8_trf_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Before you cut a cardboard box for your model, what two steps should come first?",
+            "options": [
+              "Sketch the idea and measure the lines with a ruler",
+              "Glue everything shut and wash the scissors",
+              "Paint the box and fold it randomly",
+              "Ask a friend to guess the size"
+            ]
+          },
+          "acceptedAnswers": [
+            "Sketch the idea and measure the lines with a ruler"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Glue everything shut and wash the scissors"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Paint the box and fold it randomly",
+                "Ask a friend to guess the size"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q8_trf_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "After finishing a prototype, why should a designer test it?",
+            "options": [
+              "To check if it works well and spot ways to improve it",
+              "To break it on purpose without learning",
+              "So no one ever uses it",
+              "To skip cleaning the workbench"
+            ]
+          },
+          "acceptedAnswers": [
+            "To check if it works well and spot ways to improve it"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "To break it on purpose without learning"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "So no one ever uses it",
+                "To skip cleaning the workbench"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q9_ret",
+      "tag": "retention",
+      "acceptedAnswers": [
+        "Wet hands can cause a dangerous electric shock"
+      ],
+      "tutorNote": {
+        "rationale": "Retention check on electrical safety.",
+        "source": "RBT Tahun 4 Unit 1 & 2: Keselamatan Bengkel dan Pengenalan Reka Bentuk"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Dry hands make the lights dimmer"
+          ],
+          "hint": "Water conducts electricity, which is dangerous."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Water makes switches turn into wood",
+            "Switches only work with gloves on"
+          ],
+          "hint": "Water conducts electricity, which is dangerous."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Water conducts electricity, which is dangerous."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q9_ret_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "What should you do right after finishing work in the RBT workshop?",
+            "options": [
+              "Clean your workbench, return tools, and wash your hands",
+              "Leave scraps on the floor for the next class",
+              "Run out while tools are still on the table",
+              "Pour glue into the sink"
+            ]
+          },
+          "acceptedAnswers": [
+            "Clean your workbench, return tools, and wash your hands"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Leave scraps on the floor for the next class"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Run out while tools are still on the table",
+                "Pour glue into the sink"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q9_ret_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Why do we avoid running or playing jokes in the RBT workshop?",
+            "options": [
+              "Sharp tools and hard tables can cause serious injuries",
+              "Because the floor is made of grass",
+              "So lessons finish slower",
+              "Because aprons are too heavy"
+            ]
+          },
+          "acceptedAnswers": [
+            "Sharp tools and hard tables can cause serious injuries"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Because the floor is made of grass"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "So lessons finish slower",
+                "Because aprons are too heavy"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

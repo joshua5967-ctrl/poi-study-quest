@@ -1,0 +1,966 @@
+{
+  "lessonId": "j_eng_01",
+  "version": 1,
+  "language": "en",
+  "skillId": "kssr_y4_eng_unit1_reading_grammar",
+  "prerequisite": {
+    "foundationCard": "In Get Smart Plus 4 Unit 1, match each country with its nationality (Malaysia → Malaysian) and use adverbs of frequency (always, usually, sometimes, never) before the main verb."
+  },
+  "mastery": {
+    "maxRescueCycles": 2,
+    "reviewDays": [
+      3,
+      7,
+      14
+    ],
+    "requireTransfer": true,
+    "xpPerIndependentCorrect": 25
+  },
+  "questions": [
+    {
+      "questionId": "q1_diag",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "Malaysian"
+      ],
+      "tutorNote": {
+        "rationale": "Checks country vs nationality form from Get Smart Plus 4 Unit 1.",
+        "source": "Get Smart Plus 4 Student Book Unit 1: Where Are You From?"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Malaysia"
+          ],
+          "hint": "Use the nationality adjective to describe a person from Malaysia."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Malay language",
+            "Malaysias"
+          ],
+          "hint": "Use the nationality adjective to describe a person from Malaysia."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Use the nationality adjective to describe a person from Malaysia."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q1_diag_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Kenji comes from Japan. He is ____.",
+            "options": [
+              "Japanese",
+              "Japan",
+              "Japans",
+              "Japaner"
+            ]
+          },
+          "acceptedAnswers": [
+            "Japanese"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Japan"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Japans",
+                "Japaner"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q1_diag_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Carlos is from Brazil. He is ____.",
+            "options": [
+              "Brazilian",
+              "Brazil",
+              "Brazils",
+              "Braziler"
+            ]
+          },
+          "acceptedAnswers": [
+            "Brazilian"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Brazil"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Brazils",
+                "Braziler"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q2_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "always"
+      ],
+      "tutorNote": {
+        "rationale": "Tests frequency adverb meaning in textbook context.",
+        "source": "Get Smart Plus 4 Student Book Unit 1: Where Are You From?"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "never"
+          ],
+          "hint": "When something happens 100% of the time, choose \"always\"."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "rarely",
+            "yesterday"
+          ],
+          "hint": "When something happens 100% of the time, choose \"always\"."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "When something happens 100% of the time, choose \"always\"."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q2_prac_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aina walks to school five days a week, every week. She ____ walks to school.",
+            "options": [
+              "always",
+              "never",
+              "once",
+              "hardly"
+            ]
+          },
+          "acceptedAnswers": [
+            "always"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "never"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "once",
+                "hardly"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q2_prac_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Adam never skips breakfast; he eats it every morning. He ____ eats breakfast.",
+            "options": [
+              "always",
+              "never",
+              "seldom",
+              "tomorrow"
+            ]
+          },
+          "acceptedAnswers": [
+            "always"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "never"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "seldom",
+                "tomorrow"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q3_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "She plays badminton after school."
+      ],
+      "tutorNote": {
+        "rationale": "Verifies third-person singular Present Simple agreement.",
+        "source": "Get Smart Plus 4 Student Book Unit 1: Where Are You From?"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "She play badminton after school."
+          ],
+          "hint": "With \"She\", the Present Simple verb needs an -s ending."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "She playing badminton after school.",
+            "She are play badminton after school."
+          ],
+          "hint": "With \"She\", the Present Simple verb needs an -s ending."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "With \"She\", the Present Simple verb needs an -s ending."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q3_prac_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Choose the correct Present Simple sentence:",
+            "options": [
+              "He rides his bicycle to the park.",
+              "He ride his bicycle to the park.",
+              "He riding his bicycle to the park.",
+              "He is ride his bicycle to the park."
+            ]
+          },
+          "acceptedAnswers": [
+            "He rides his bicycle to the park."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "He ride his bicycle to the park."
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "He riding his bicycle to the park.",
+                "He is ride his bicycle to the park."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q3_prac_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pick the sentence with correct verb agreement:",
+            "options": [
+              "My sister reads a storybook every night.",
+              "My sister read a storybook every night.",
+              "My sister reading a storybook every night.",
+              "My sister are read a storybook every night."
+            ]
+          },
+          "acceptedAnswers": [
+            "My sister reads a storybook every night."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "My sister read a storybook every night."
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "My sister reading a storybook every night.",
+                "My sister are read a storybook every night."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q4_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "We usually eat lunch at 12:30 pm."
+      ],
+      "tutorNote": {
+        "rationale": "Checks word order of adverbs of frequency with main verbs.",
+        "source": "Get Smart Plus 4 Student Book Unit 1: Where Are You From?"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "We eat lunch usually at 12:30 pm."
+          ],
+          "hint": "Place \"usually\" right before the main verb \"eat\"."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Usually eat we lunch at 12:30 pm.",
+            "We eat usually lunch at 12:30 pm."
+          ],
+          "hint": "Place \"usually\" right before the main verb \"eat\"."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Place \"usually\" right before the main verb \"eat\"."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q4_prac_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Choose the sentence with the right word order:",
+            "options": [
+              "They sometimes play chess on Friday.",
+              "They play sometimes chess on Friday.",
+              "Sometimes play they chess on Friday.",
+              "They play chess on sometimes Friday."
+            ]
+          },
+          "acceptedAnswers": [
+            "They sometimes play chess on Friday."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "They play sometimes chess on Friday."
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Sometimes play they chess on Friday.",
+                "They play chess on sometimes Friday."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q4_prac_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which sentence places \"never\" correctly?",
+            "options": [
+              "John never forgets his water bottle.",
+              "John forgets never his water bottle.",
+              "Never forgets John his water bottle.",
+              "John forgets his water bottle never."
+            ]
+          },
+          "acceptedAnswers": [
+            "John never forgets his water bottle."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "John forgets never his water bottle."
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Never forgets John his water bottle.",
+                "John forgets his water bottle never."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q5_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "I am from Johor, Malaysia."
+      ],
+      "tutorNote": {
+        "rationale": "Tests functional Q&A comprehension from Unit 1.",
+        "source": "Get Smart Plus 4 Student Book Unit 1: Where Are You From?"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "I am ten years old."
+          ],
+          "hint": "\"Where\" asks about a place or country."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "I like ice-skating.",
+            "It is half past eight."
+          ],
+          "hint": "\"Where\" asks about a place or country."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "\"Where\" asks about a place or country."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q5_prac_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Question: \"Where does your cousin live?\" Pick the best answer:",
+            "options": [
+              "He lives in Penang.",
+              "He has two cats.",
+              "He is very tall.",
+              "He likes mangoes."
+            ]
+          },
+          "acceptedAnswers": [
+            "He lives in Penang."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "He has two cats."
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "He is very tall.",
+                "He likes mangoes."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q5_prac_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Question: \"Where is Sarah from?\" Pick the matching reply:",
+            "options": [
+              "She is from the UK.",
+              "She wakes up at seven.",
+              "She enjoys painting.",
+              "She is in Year 4."
+            ]
+          },
+          "acceptedAnswers": [
+            "She is from the UK."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "She wakes up at seven."
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "She enjoys painting.",
+                "She is in Year 4."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q6_str",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "He plays football with his brother."
+      ],
+      "tutorNote": {
+        "rationale": "Stretch reading comprehension aligned to Get Smart Plus 4 email profiles.",
+        "source": "Get Smart Plus 4 Student Book Unit 1: Where Are You From?"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "He goes to school."
+          ],
+          "hint": "Re-read the last part of the sentence after \"Saturday mornings\"."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "He visits Malaysia.",
+            "He does karate alone."
+          ],
+          "hint": "Re-read the last part of the sentence after \"Saturday mornings\"."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Re-read the last part of the sentence after \"Saturday mornings\"."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q6_str_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mini-text: \"Hi, I am Hana from Korea. After school I usually practise the piano before dinner.\" When does Hana practise the piano?",
+            "options": [
+              "After school before dinner",
+              "At midnight",
+              "Only on Sundays",
+              "During breakfast"
+            ]
+          },
+          "acceptedAnswers": [
+            "After school before dinner"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "At midnight"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Only on Sundays",
+                "During breakfast"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q6_str_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mini-text: \"Hi, I am Greg from the US. In winter I sometimes go ice-skating at the rink.\" Which activity does Greg do in winter?",
+            "options": [
+              "He goes ice-skating.",
+              "He goes swimming at the beach.",
+              "He plays cricket.",
+              "He rides a camel."
+            ]
+          },
+          "acceptedAnswers": [
+            "He goes ice-skating."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "He goes swimming at the beach."
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "He plays cricket.",
+                "He rides a camel."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q7_str",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "are making"
+      ],
+      "tutorNote": {
+        "rationale": "Stretch grammar contrast between routine and right-now actions.",
+        "source": "Get Smart Plus 4 Student Book Unit 1: Where Are You From?"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "makes"
+          ],
+          "hint": "\"Right now\" means the action is happening at this moment, and \"pupils\" is plural."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "made",
+            "is make"
+          ],
+          "hint": "\"Right now\" means the action is happening at this moment, and \"pupils\" is plural."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "\"Right now\" means the action is happening at this moment, and \"pupils\" is plural."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q7_str_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Listen! The school choir ____ a welcome song right now.",
+            "options": [
+              "is singing",
+              "sing",
+              "sang",
+              "are sang"
+            ]
+          },
+          "acceptedAnswers": [
+            "is singing"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "sing"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "sang",
+                "are sang"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q7_str_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Look outside! The children ____ kites in the field right now.",
+            "options": [
+              "are flying",
+              "flies",
+              "flew",
+              "is flying"
+            ]
+          },
+          "acceptedAnswers": [
+            "are flying"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "flies"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "flew",
+                "is flying"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q8_trf",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "My friend is British and he always plays football on Sundays."
+      ],
+      "tutorNote": {
+        "rationale": "Transfer task combining nationality, frequency word order, and agreement.",
+        "source": "Get Smart Plus 4 Student Book Unit 1: Where Are You From?"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "My friend is UK and he always play football on Sundays."
+          ],
+          "hint": "Check two things: \"British\" (nationality) and \"he always plays\" (word order + -s)."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "My friend is British and he playing always football on Sundays.",
+            "My friend is Britain and he play always football on Sundays."
+          ],
+          "hint": "Check two things: \"British\" (nationality) and \"he always plays\" (word order + -s)."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Check two things: \"British\" (nationality) and \"he always plays\" (word order + -s)."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q8_trf_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Choose the cleanest pen-pal sentence:",
+            "options": [
+              "My pen pal is Korean and she usually draws comics after class.",
+              "My pen pal is Korea and she draw usually comics after class.",
+              "My pen pal is Korean and she drawing usually comics after class.",
+              "My pen pal is Koreans and she usually draw comics after class."
+            ]
+          },
+          "acceptedAnswers": [
+            "My pen pal is Korean and she usually draws comics after class."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "My pen pal is Korea and she draw usually comics after class."
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "My pen pal is Korean and she drawing usually comics after class.",
+                "My pen pal is Koreans and she usually draw comics after class."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q8_trf_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Choose the best sentence for a class profile card:",
+            "options": [
+              "Our new classmate is Malaysian and he sometimes cycles to school.",
+              "Our new classmate is Malaysia and he cycle sometimes to school.",
+              "Our new classmate is Malaysian and he cycling sometimes to school.",
+              "Our new classmate is Malaysias and he sometimes cycle to school."
+            ]
+          },
+          "acceptedAnswers": [
+            "Our new classmate is Malaysian and he sometimes cycles to school."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Our new classmate is Malaysia and he cycle sometimes to school."
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Our new classmate is Malaysian and he cycling sometimes to school.",
+                "Our new classmate is Malaysias and he sometimes cycle to school."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q9_ret",
+      "tag": "retention",
+      "acceptedAnswers": [
+        "never"
+      ],
+      "tutorNote": {
+        "rationale": "Retention check on frequency adverbs.",
+        "source": "Get Smart Plus 4 Student Book Unit 1: Where Are You From?"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "always"
+          ],
+          "hint": "Zero times means it does not happen at all."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "usually",
+            "every day"
+          ],
+          "hint": "Zero times means it does not happen at all."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Zero times means it does not happen at all."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q9_ret_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Maya is allergic to peanuts, so she eats them zero times. \"Maya ____ eats peanuts.\"",
+            "options": [
+              "never",
+              "always",
+              "usually",
+              "often"
+            ]
+          },
+          "acceptedAnswers": [
+            "never"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "always"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "usually",
+                "often"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q9_ret_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ben hates waking up late and has not done it all year. \"Ben ____ wakes up late.\"",
+            "options": [
+              "never",
+              "always",
+              "usually",
+              "daily"
+            ]
+          },
+          "acceptedAnswers": [
+            "never"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "always"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "usually",
+                "daily"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

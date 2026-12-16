@@ -1,0 +1,389 @@
+{
+  "lessonId": "s_geo_01",
+  "version": 1,
+  "curriculum": "KP2027",
+  "edition": "KP2027 Geografi Tingkatan 1",
+  "yearLevel": "Tingkatan 1",
+  "subject": "Geografi",
+  "language": "ms",
+  "spCode": "KP2027 GEO 1.1 / 1.2",
+  "textbookRef": "Geografi Tingkatan 1 Bab 1 & 2: Arah dan Kedudukan",
+  "title": "Geografi Tingkatan 1: Arah Mata Angin, Bearing Sudutan dan Kedudukan",
+  "ui": {
+    "textSize": "normal",
+    "motion": "system"
+  },
+  "widgets": [
+    {
+      "id": "sentence-character-card",
+      "params": {
+        "language": "ms",
+        "segments": [
+          "U = 0 darjah",
+          "T = 90 darjah",
+          "S = 180 darjah",
+          "B = 270 darjah",
+          "Garisan Khatulistiwa = 0 darjah"
+        ]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "q1_diag",
+      "role": "diagnostic",
+      "preStep": "Ingat arah bertentangan dengan Utara pada kompas.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Apakah arah mata angin utama yang bertentangan dengan Utara?",
+        "options": [
+          "Selatan",
+          "Timur",
+          "Barat",
+          "Timur Laut"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Lihat kompas: empat arah utama ialah Utara, Timur, Selatan dan Barat.",
+          "params": {
+            "scene": "compass-map"
+          }
+        },
+        "support": {
+          "audioText": "Apakah arah mata angin utama yang bertentangan dengan Utara?",
+          "englishGuide": "Which main compass direction is opposite to North (Utara)?",
+          "glossary": [
+            {
+              "term": "arah mata angin utama",
+              "en": "main cardinal direction"
+            },
+            {
+              "term": "bertentangan",
+              "en": "opposite"
+            },
+            {
+              "term": "Utara",
+              "en": "North"
+            },
+            {
+              "term": "Selatan",
+              "en": "South"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "q2_prac",
+      "role": "practice",
+      "preStep": "Gabungkan arah Utara dan Timur untuk menamakan arah di tengah-tengahnya.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Apakah nama arah mata angin perantaraan yang terletak di antara Utara dan Timur?",
+        "options": [
+          "Timur Laut",
+          "Tenggara",
+          "Barat Daya",
+          "Barat Laut"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Kenal pasti arah perantaraan di antara dua arah utama.",
+          "params": {
+            "scene": "compass-map"
+          }
+        },
+        "support": {
+          "audioText": "Apakah nama arah mata angin perantaraan yang terletak di antara Utara dan Timur?",
+          "englishGuide": "What is the intercardinal direction located between North and East?",
+          "glossary": [
+            {
+              "term": "arah perantaraan",
+              "en": "intercardinal direction"
+            },
+            {
+              "term": "terletak di antara",
+              "en": "located between"
+            },
+            {
+              "term": "Timur Laut",
+              "en": "North-East"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "q3_prac",
+      "role": "practice",
+      "preStep": "Utara = 0 darjah, Timur = 90 darjah, Selatan = 180 darjah, Barat = 270 darjah.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Berapakah nilai bearing sudutan bagi arah Timur?",
+        "options": [
+          "90 darjah",
+          "180 darjah",
+          "270 darjah",
+          "45 darjah"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bearing sudutan diukur mengikut pusingan jam bermula dari Utara (0 darjah).",
+          "params": {
+            "scene": "compass-map"
+          }
+        },
+        "support": {
+          "audioText": "Berapakah nilai bearing sudutan bagi arah Timur?",
+          "englishGuide": "What is the compass bearing value for East (Timur)?",
+          "glossary": [
+            {
+              "term": "bearing sudutan",
+              "en": "azimuth / compass bearing"
+            },
+            {
+              "term": "pusingan jam",
+              "en": "clockwise"
+            },
+            {
+              "term": "darjah",
+              "en": "degrees"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "q4_prac",
+      "role": "practice",
+      "preStep": "Fikirkan objek yang boleh mengganggu tarikan magnet jarum kompas.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Mengapakah kita perlu menjauhkan kompas magnetik daripada pagar besi semasa menentukan arah?",
+        "options": [
+          "Objek besi boleh mengganggu tarikan magnet dan memesongkan jarum kompas",
+          "Pagar besi menyebabkan kaca kompas mencair",
+          "Kompas hanya berfungsi di dalam bilik gelap",
+          "Objek besi menukar arah Utara menjadi Timur"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Kompas magnetik mesti dijauhkan daripada objek besi supaya jarumnya tepat.",
+          "params": {
+            "scene": "compass-map"
+          }
+        },
+        "support": {
+          "audioText": "Mengapakah kita perlu menjauhkan kompas magnetik daripada pagar besi semasa menentukan arah?",
+          "englishGuide": "Why must we keep a magnetic compass away from iron fences when finding direction?",
+          "glossary": [
+            {
+              "term": "kompas magnetik",
+              "en": "magnetic compass"
+            },
+            {
+              "term": "pagar besi",
+              "en": "iron fence"
+            },
+            {
+              "term": "memesongkan",
+              "en": "to deflect / throw off"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "q5_prac",
+      "role": "practice",
+      "preStep": "Kedudukan relatif merujuk kepada titik rujukan di sekeliling (kiri, kanan, hadapan).",
+      "prompt": {
+        "kind": "choice",
+        "text": "\"Kantin sekolah terletak di sebelah kanan perpustakaan.\" Pernyataan ini merujuk kepada ____.",
+        "options": [
+          "kedudukan relatif",
+          "bearing sudutan",
+          "garis bujur mutlak",
+          "skala penyata"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bezakan kedudukan relatif dengan kedudukan mutlak.",
+          "params": {
+            "scene": "compass-map"
+          }
+        },
+        "support": {
+          "audioText": "Kantin sekolah terletak di sebelah kanan perpustakaan. Pernyataan ini merujuk kepada, tempat kosong.",
+          "englishGuide": "\"The school canteen is to the right of the library.\" This statement refers to ____.",
+          "glossary": [
+            {
+              "term": "kedudukan relatif",
+              "en": "relative location"
+            },
+            {
+              "term": "titik rujukan",
+              "en": "reference point"
+            },
+            {
+              "term": "sebelah kanan",
+              "en": "on the right side"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "q6_str",
+      "role": "stretch",
+      "preStep": "Garisan Khatulistiwa membahagikan bumi kepada Hemisfera Utara dan Hemisfera Selatan.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Garisan latitud 0 darjah yang membahagikan bumi kepada Hemisfera Utara dan Hemisfera Selatan ialah ____.",
+        "options": [
+          "Garisan Khatulistiwa",
+          "Garisan Meridian Pangkal",
+          "Garisan Tarikh Antarabangsa",
+          "Garisan Sartan"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Ingat garisan latitud utama (0 darjah) dan longitud utama (0 darjah).",
+          "params": {
+            "scene": "compass-map"
+          }
+        },
+        "support": {
+          "audioText": "Garisan latitud kosong darjah yang membahagikan bumi kepada Hemisfera Utara dan Hemisfera Selatan ialah, tempat kosong.",
+          "englishGuide": "The 0-degree latitude line that divides Earth into Northern and Southern Hemispheres is the ____.",
+          "glossary": [
+            {
+              "term": "latitud",
+              "en": "latitude"
+            },
+            {
+              "term": "Garisan Khatulistiwa",
+              "en": "Equator"
+            },
+            {
+              "term": "Hemisfera",
+              "en": "Hemisphere"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "q7_str",
+      "role": "stretch",
+      "preStep": "Tenggara terletak tepat di tengah-tengah antara Timur (90) dan Selatan (180).",
+      "prompt": {
+        "kind": "choice",
+        "text": "Berapakah bearing sudutan bagi arah Tenggara?",
+        "options": [
+          "135 darjah",
+          "45 darjah",
+          "225 darjah",
+          "315 darjah"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Gunakan arah pusingan jam untuk menganggar bearing antara arah utama.",
+          "params": {
+            "scene": "compass-map"
+          }
+        },
+        "support": {
+          "audioText": "Berapakah bearing sudutan bagi arah Tenggara?",
+          "englishGuide": "What is the compass bearing for South-East (Tenggara)?",
+          "glossary": [
+            {
+              "term": "Tenggara",
+              "en": "South-East"
+            },
+            {
+              "term": "nilai tengah",
+              "en": "midpoint value"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "q8_trf",
+      "role": "transfer",
+      "preStep": "Koordinat mutlak sentiasa menyebut latitud (U/S) dahulu, diikuti longitud (T/B).",
+      "prompt": {
+        "kind": "choice",
+        "text": "Bagaimanakah cara membaca kedudukan mutlak sebuah bandar menggunakan latitud dan longitud?",
+        "options": [
+          "Sebut nilai latitud (U/S) dahulu, kemudian diikuti nilai longitud (T/B)",
+          "Sebut nilai longitud dahulu, kemudian bearing",
+          "Sebut nama jalan tanpa sebarang nombor darjah",
+          "Sebut jarak dalam meter sahaja"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Gunakan kedudukan mutlak untuk membaca koordinat peta.",
+          "params": {
+            "scene": "compass-map"
+          }
+        },
+        "support": {
+          "audioText": "Bagaimanakah cara membaca kedudukan mutlak sebuah bandar menggunakan latitud dan longitud?",
+          "englishGuide": "How do you read the absolute location of a city using latitude and longitude?",
+          "glossary": [
+            {
+              "term": "kedudukan mutlak",
+              "en": "absolute location"
+            },
+            {
+              "term": "longitud",
+              "en": "longitude"
+            },
+            {
+              "term": "diikuti",
+              "en": "followed by"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "q9_ret",
+      "role": "retention",
+      "preStep": "Gabungkan Utara dan Barat untuk arah perantaraan di sukuan keempat.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Arah perantaraan di antara Utara dan Barat ialah ____.",
+        "options": [
+          "Barat Laut",
+          "Timur Laut",
+          "Barat Daya",
+          "Tenggara"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Ulang kaji pantas arah mata angin.",
+          "params": {
+            "scene": "compass-map"
+          }
+        },
+        "support": {
+          "audioText": "Arah perantaraan di antara Utara dan Barat ialah, tempat kosong.",
+          "englishGuide": "The intercardinal direction between North and West is ____.",
+          "glossary": [
+            {
+              "term": "Barat Laut",
+              "en": "North-West"
+            },
+            {
+              "term": "Barat Daya",
+              "en": "South-West"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,966 @@
+{
+  "lessonId": "j_sej_01",
+  "version": 1,
+  "language": "ms",
+  "skillId": "kssr_y4_sej_unit1_mengenali_sejarah",
+  "prerequisite": {
+    "foundationCard": "Sejarah ialah peristiwa yang benar-benar berlaku pada masa lalu. Sumber primer ialah bahan asli (fosil, artifak, manuskrip), manakala sumber sekunder ialah bahan yang sudah diolah (buku teks, majalah)."
+  },
+  "mastery": {
+    "maxRescueCycles": 2,
+    "reviewDays": [
+      3,
+      7,
+      14
+    ],
+    "requireTransfer": true,
+    "xpPerIndependentCorrect": 25
+  },
+  "questions": [
+    {
+      "questionId": "q1_diag",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "Peristiwa yang benar-benar berlaku pada masa lalu"
+      ],
+      "tutorNote": {
+        "rationale": "Checks core definition of Sejarah in Year 4 Unit 1.",
+        "source": "Buku Teks Sejarah Tahun 4 Unit 1: Mengenali Sejarah"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Cerita dongeng tentang haiwan ajaib"
+          ],
+          "hint": "Sejarah mestilah peristiwa sebenar yang sudah berlaku."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Ramalan cuaca untuk minggu hadapan",
+            "Permainan teka-teki di dalam kelas"
+          ],
+          "hint": "Sejarah mestilah peristiwa sebenar yang sudah berlaku."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Sejarah mestilah peristiwa sebenar yang sudah berlaku."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q1_diag_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Antara berikut, yang manakah merupakan contoh peristiwa sejarah?",
+            "options": [
+              "Pengisytiharan kemerdekaan negara pada tahun 1957",
+              "Cerita pari-pari di hutan sakti",
+              "Rancangan percutian bulan hadapan",
+              "Lukisan raksasa dari angkasa"
+            ]
+          },
+          "acceptedAnswers": [
+            "Pengisytiharan kemerdekaan negara pada tahun 1957"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Cerita pari-pari di hutan sakti"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Rancangan percutian bulan hadapan",
+                "Lukisan raksasa dari angkasa"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q1_diag_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mengapakah sesuatu kejadian dianggap sebagai sejarah?",
+            "options": [
+              "Kerana ia benar-benar berlaku dan mempunyai bukti",
+              "Kerana ia direka untuk hiburan semata-mata",
+              "Kerana ia belum berlaku lagi",
+              "Kerana ia hanya diceritakan dalam mimpi"
+            ]
+          },
+          "acceptedAnswers": [
+            "Kerana ia benar-benar berlaku dan mempunyai bukti"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Kerana ia direka untuk hiburan semata-mata"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Kerana ia belum berlaku lagi",
+                "Kerana ia hanya diceritakan dalam mimpi"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q2_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Artifak tembikar purba yang ditemui ahli arkeologi"
+      ],
+      "tutorNote": {
+        "rationale": "Tests identification of primary historical sources.",
+        "source": "Buku Teks Sejarah Tahun 4 Unit 1: Mengenali Sejarah"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Buku teks Sejarah Tahun 4 di sekolah"
+          ],
+          "hint": "Pilih bahan asli dari zaman dahulu yang belum diolah."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Majalah pendidikan yang dibeli di kedai",
+            "Ensiklopedia sejarah di perpustakaan"
+          ],
+          "hint": "Pilih bahan asli dari zaman dahulu yang belum diolah."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Pilih bahan asli dari zaman dahulu yang belum diolah."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q2_prac_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pilih satu contoh sumber primer sejarah:",
+            "options": [
+              "Batu bersurat asli dari zaman silam",
+              "Akhbar harian yang merumus sejarah",
+              "Buku cerita sejarah moden",
+              "Risalah pelancongan muzium"
+            ]
+          },
+          "acceptedAnswers": [
+            "Batu bersurat asli dari zaman silam"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Akhbar harian yang merumus sejarah"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Buku cerita sejarah moden",
+                "Risalah pelancongan muzium"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q2_prac_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Bahan manakah dikelaskan sebagai sumber primer?",
+            "options": [
+              "Fosil tulang haiwan purba",
+              "Buku rujukan ulang kaji murid",
+              "Majalah bulanan sekolah",
+              "Kamus bergambar bahasa Melayu"
+            ]
+          },
+          "acceptedAnswers": [
+            "Fosil tulang haiwan purba"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Buku rujukan ulang kaji murid"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Majalah bulanan sekolah",
+                "Kamus bergambar bahasa Melayu"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q3_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Buku teks Sejarah yang digunakan oleh murid"
+      ],
+      "tutorNote": {
+        "rationale": "Tests identification of secondary historical sources.",
+        "source": "Buku Teks Sejarah Tahun 4 Unit 1: Mengenali Sejarah"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Fosil tumbuhan purba"
+          ],
+          "hint": "Buku teks ditulis oleh pengarang berdasarkan kajian sejarah."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Manuskrip lama tulisan tangan asal",
+            "Syiling emas asli dari kapal karam"
+          ],
+          "hint": "Buku teks ditulis oleh pengarang berdasarkan kajian sejarah."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Buku teks ditulis oleh pengarang berdasarkan kajian sejarah."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q3_prac_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Antara berikut, yang manakah sumber sekunder?",
+            "options": [
+              "Majalah sejarah yang menerangkan zaman Kesultanan Melaka",
+              "Batu bersurat asli Terengganu",
+              "Fosil cengkerang purba",
+              "Keris pusaka asli zaman dahulu"
+            ]
+          },
+          "acceptedAnswers": [
+            "Majalah sejarah yang menerangkan zaman Kesultanan Melaka"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Batu bersurat asli Terengganu"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Fosil cengkerang purba",
+                "Keris pusaka asli zaman dahulu"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q3_prac_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pilih contoh sumber sekunder di perpustakaan:",
+            "options": [
+              "Ensiklopedia tamadun awal manusia",
+              "Tembikar asal dari tapak arkeologi",
+              "Diari tulisan tangan seorang tokoh silam",
+              "Cap mohor asli kerajaan lama"
+            ]
+          },
+          "acceptedAnswers": [
+            "Ensiklopedia tamadun awal manusia"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Tembikar asal dari tapak arkeologi"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Diari tulisan tangan seorang tokoh silam",
+                "Cap mohor asli kerajaan lama"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q4_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Kaedah lisan"
+      ],
+      "tutorNote": {
+        "rationale": "Checks the three Year 4 historical research methods.",
+        "source": "Buku Teks Sejarah Tahun 4 Unit 1: Mengenali Sejarah"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Kaedah arkeologi"
+          ],
+          "hint": "Menemu bual dan mendengar cerita daripada tokoh ialah kaedah melalui percakapan."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Kaedah makmal kimia",
+            "Kaedah satelit"
+          ],
+          "hint": "Menemu bual dan mendengar cerita daripada tokoh ialah kaedah melalui percakapan."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Menemu bual dan mendengar cerita daripada tokoh ialah kaedah melalui percakapan."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q4_prac_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ahli sejarah menggali tanah di tapak purba untuk mencari artifak. Apakah kaedah ini?",
+            "options": [
+              "Kaedah arkeologi",
+              "Kaedah lisan",
+              "Kaedah lakonan",
+              "Kaedah nyanyian"
+            ]
+          },
+          "acceptedAnswers": [
+            "Kaedah arkeologi"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Kaedah lisan"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Kaedah lakonan",
+                "Kaedah nyanyian"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q4_prac_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Murid membaca catatan lama pada batu bersurat dan manuskrip. Apakah kaedah ini?",
+            "options": [
+              "Kaedah bertulis",
+              "Kaedah arkeologi",
+              "Kaedah lisan",
+              "Kaedah sukan"
+            ]
+          },
+          "acceptedAnswers": [
+            "Kaedah bertulis"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Kaedah arkeologi"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Kaedah lisan",
+                "Kaedah sukan"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q5_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "10 tahun"
+      ],
+      "tutorNote": {
+        "rationale": "Tests timeline time-unit vocabulary (dekad/abad/alaf).",
+        "source": "Buku Teks Sejarah Tahun 4 Unit 1: Mengenali Sejarah"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "100 tahun"
+          ],
+          "hint": "Dekad ialah sepuluh tahun; abad ialah seratus tahun."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "1000 tahun",
+            "5 tahun"
+          ],
+          "hint": "Dekad ialah sepuluh tahun; abad ialah seratus tahun."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Dekad ialah sepuluh tahun; abad ialah seratus tahun."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q5_prac_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Berapakah tempoh masa bagi satu abad?",
+            "options": [
+              "100 tahun",
+              "10 tahun",
+              "1000 tahun",
+              "50 tahun"
+            ]
+          },
+          "acceptedAnswers": [
+            "100 tahun"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "10 tahun"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "1000 tahun",
+                "50 tahun"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q5_prac_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Satu alaf bersamaan dengan berapa tahun?",
+            "options": [
+              "1000 tahun",
+              "100 tahun",
+              "10 tahun",
+              "500 tahun"
+            ]
+          },
+          "acceptedAnswers": [
+            "1000 tahun"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "100 tahun"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "10 tahun",
+                "500 tahun"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q6_str",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "Susunan peristiwa mengikut urutan masa"
+      ],
+      "tutorNote": {
+        "rationale": "Stretch concept check on chronology.",
+        "source": "Buku Teks Sejarah Tahun 4 Unit 1: Mengenali Sejarah"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Senarai nama barang di kedai runcit"
+          ],
+          "hint": "Kronologi membantu kita melihat peristiwa mana yang berlaku dahulu dan kemudian."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Cara melukis peta jalan raya",
+            "Jenis makanan tradisional di Johor"
+          ],
+          "hint": "Kronologi membantu kita melihat peristiwa mana yang berlaku dahulu dan kemudian."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Kronologi membantu kita melihat peristiwa mana yang berlaku dahulu dan kemudian."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q6_str_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mengapakah garis masa disusun secara kronologi?",
+            "options": [
+              "Supaya urutan peristiwa dari awal hingga kini mudah difahami",
+              "Supaya tahun yang lebih besar sentiasa di hadapan",
+              "Supaya cerita menjadi lebih panjang",
+              "Supaya tidak perlu menulis tarikh"
+            ]
+          },
+          "acceptedAnswers": [
+            "Supaya urutan peristiwa dari awal hingga kini mudah difahami"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Supaya tahun yang lebih besar sentiasa di hadapan"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Supaya cerita menjadi lebih panjang",
+                "Supaya tidak perlu menulis tarikh"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q6_str_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Manakah susunan tahun yang mengikut kronologi yang betul?",
+            "options": [
+              "1957 → 1963 → 2027",
+              "2027 → 1963 → 1957",
+              "1963 → 1957 → 2027",
+              "2027 → 1957 → 1963"
+            ]
+          },
+          "acceptedAnswers": [
+            "1957 → 1963 → 2027"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "2027 → 1963 → 1957"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "1963 → 1957 → 2027",
+                "2027 → 1957 → 1963"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q7_str",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "Sekolah mengadakan hari gotong-royong"
+      ],
+      "tutorNote": {
+        "rationale": "Stretch cause-and-effect reasoning from Sejarah Year 4.",
+        "source": "Buku Teks Sejarah Tahun 4 Unit 1: Mengenali Sejarah"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Kawasan sekolah menjadi kotor"
+          ],
+          "hint": "Cari tindakan awal yang menyebabkan sekolah menjadi bersih."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Murid tidak datang ke sekolah",
+            "Hujan turun sepanjang minggu"
+          ],
+          "hint": "Cari tindakan awal yang menyebabkan sekolah menjadi bersih."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Cari tindakan awal yang menyebabkan sekolah menjadi bersih."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q7_str_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali rajin mengulang kaji pelajaran setiap hari, lalu dia mendapat keputusan cemerlang. Apakah akibatnya?",
+            "options": [
+              "Dia mendapat keputusan cemerlang",
+              "Dia rajin mengulang kaji",
+              "Dia lupa membawa pensel",
+              "Dia tidur terlalu lewat"
+            ]
+          },
+          "acceptedAnswers": [
+            "Dia mendapat keputusan cemerlang"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Dia rajin mengulang kaji"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Dia lupa membawa pensel",
+                "Dia tidur terlalu lewat"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q7_str_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Hujan lebat turun tanpa henti sehingga menyebabkan banjir kilat. Apakah sebab banjir kilat itu?",
+            "options": [
+              "Hujan lebat turun tanpa henti",
+              "Air sungai surut dengan cepat",
+              "Cuaca panas terik",
+              "Angin berhenti bertiup"
+            ]
+          },
+          "acceptedAnswers": [
+            "Hujan lebat turun tanpa henti"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Air sungai surut dengan cepat"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Cuaca panas terik",
+                "Angin berhenti bertiup"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q8_trf",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "Untuk mengambil iktibar dan memupuk rasa cinta akan negara"
+      ],
+      "tutorNote": {
+        "rationale": "Transfer application of why history matters.",
+        "source": "Buku Teks Sejarah Tahun 4 Unit 1: Mengenali Sejarah"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Untuk menghafal nombor telefon lama sahaja"
+          ],
+          "hint": "Sejarah mengajar kita pengajaran (iktibar) dan semangat patriotisme."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Supaya kita melupakan budaya sendiri",
+            "Supaya kita tidak perlu belajar sains"
+          ],
+          "hint": "Sejarah mengajar kita pengajaran (iktibar) dan semangat patriotisme."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Sejarah mengajar kita pengajaran (iktibar) dan semangat patriotisme."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q8_trf_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Bagaimanakah murid Tahun 4 boleh menghargai peninggalan sejarah di muzium?",
+            "options": [
+              "Mematuhi peraturan dan tidak menyentuh artifak yang dipamerkan",
+              "Menconteng dinding pameran muzium",
+              "Membawa pulang barang pameran",
+              "Berlari-lari di dalam galeri"
+            ]
+          },
+          "acceptedAnswers": [
+            "Mematuhi peraturan dan tidak menyentuh artifak yang dipamerkan"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Menconteng dinding pameran muzium"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Membawa pulang barang pameran",
+                "Berlari-lari di dalam galeri"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q8_trf_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Apakah kebaikan mengetahui sejarah keluarga sendiri?",
+            "options": [
+              "Kita lebih menghargai jasa ibu bapa dan datuk nenek",
+              "Kita tidak perlu membantu di rumah",
+              "Kita boleh melupakan tarikh lahir ahli keluarga",
+              "Kita hanya bermain permainan video"
+            ]
+          },
+          "acceptedAnswers": [
+            "Kita lebih menghargai jasa ibu bapa dan datuk nenek"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Kita tidak perlu membantu di rumah"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Kita boleh melupakan tarikh lahir ahli keluarga",
+                "Kita hanya bermain permainan video"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q9_ret",
+      "tag": "retention",
+      "acceptedAnswers": [
+        "sumber primer"
+      ],
+      "tutorNote": {
+        "rationale": "Retention check on primary sources.",
+        "source": "Buku Teks Sejarah Tahun 4 Unit 1: Mengenali Sejarah"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "sumber sekunder"
+          ],
+          "hint": "Diari asli ditulis sendiri oleh saksi pada zaman itu."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "cerita rekaan",
+            "iklan televisyen"
+          ],
+          "hint": "Diari asli ditulis sendiri oleh saksi pada zaman itu."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Diari asli ditulis sendiri oleh saksi pada zaman itu."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q9_ret_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Buku rujukan sejarah yang dicetak tahun ini ialah contoh ____.",
+            "options": [
+              "sumber sekunder",
+              "sumber primer",
+              "fosil purba",
+              "artifak batu"
+            ]
+          },
+          "acceptedAnswers": [
+            "sumber sekunder"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "sumber primer"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "fosil purba",
+                "artifak batu"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q9_ret_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Tembikar lama yang digali oleh ahli arkeologi ialah contoh ____.",
+            "options": [
+              "sumber primer",
+              "sumber sekunder",
+              "buku latihan",
+              "peta moden"
+            ]
+          },
+          "acceptedAnswers": [
+            "sumber primer"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "sumber sekunder"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "buku latihan",
+                "peta moden"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

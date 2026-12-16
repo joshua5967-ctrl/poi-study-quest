@@ -35,7 +35,7 @@ export function weeklySchedule(yearLevel:string,t:number):DayPlan[]{
       ]},
       {dow:3,dayName:'Wednesday',mode:'weekday',blocks:[
         {tier:'prime',subject:'Science (DLP)',matchSubjects:['Science'],minutes:45,style:'Deep thinking · inquiry & structured'},
-        {tier:'secondary',subject:`${wedTech} (Alternating Week)`,matchSubjects:['RBT','ASK','Teknologi dan Digital'],minutes:45,style:'Relaxed · practical MCQ'}
+        {tier:'secondary',subject:`${wedTech} (Alternating Week)`,matchSubjects:[wedTech,'Teknologi dan Digital'],minutes:45,style:'Relaxed · practical MCQ'}
       ],alternatingNote:`This week: ${wedTech} (alternates RBT / ASK weekly)`},
       {dow:4,dayName:'Thursday',mode:'weekday',blocks:[
         {tier:'prime',subject:'Chinese (Mandarin)',matchSubjects:['Chinese','Bahasa Cina'],minutes:45,style:'Pinyin + audio · Verbal + Writing'},

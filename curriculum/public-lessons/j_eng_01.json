@@ -1,0 +1,230 @@
+{
+  "lessonId": "j_eng_01",
+  "version": 1,
+  "curriculum": "KSSR Semakan",
+  "edition": "KSSR Semakan CEFR Get Smart Plus 4",
+  "yearLevel": "Standard 4",
+  "subject": "English",
+  "language": "en",
+  "spCode": "KSSR Semakan BI 3.2.1 / 4.2.4",
+  "textbookRef": "Get Smart Plus 4 Student Book Unit 1: Where Are You From?",
+  "title": "Get Smart Plus 4 Unit 1: Countries, Nationalities and Daily Habits",
+  "ui": {
+    "textSize": "large",
+    "motion": "system"
+  },
+  "widgets": [
+    {
+      "id": "sentence-character-card",
+      "params": {
+        "language": "en",
+        "segments": [
+          "Malaysia → Malaysian",
+          "always / usually",
+          "sometimes / never",
+          "Present Simple"
+        ]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "q1_diag",
+      "role": "diagnostic",
+      "preStep": "Check whether the sentence needs a country name or a nationality.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Mei Ling lives in Malaysia. She is ____.",
+        "options": [
+          "Malaysian",
+          "Malaysia",
+          "Malay language",
+          "Malaysias"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Match the country name to its nationality word.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q2_prac",
+      "role": "practice",
+      "preStep": "Match the routine frequency to the best adverb.",
+      "prompt": {
+        "kind": "choice",
+        "text": "John brushes his teeth every morning without missing a day. He ____ brushes his teeth.",
+        "options": [
+          "always",
+          "never",
+          "rarely",
+          "yesterday"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Look at the daily routine clue: every single day.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q3_prac",
+      "role": "practice",
+      "preStep": "When the subject is one person (he or she), add -s or -es to the verb.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Choose the correct sentence about a daily habit:",
+        "options": [
+          "She plays badminton after school.",
+          "She play badminton after school.",
+          "She playing badminton after school.",
+          "She are play badminton after school."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Check the subject (he/she/it) for Present Simple verbs.",
+          "params": {
+            "scene": "clock-club"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q4_prac",
+      "role": "practice",
+      "preStep": "Put \"usually\" or \"sometimes\" before an action verb like \"plays\" or \"eats\".",
+      "prompt": {
+        "kind": "choice",
+        "text": "Which sentence puts the frequency word in the right place?",
+        "options": [
+          "We usually eat lunch at 12:30 pm.",
+          "We eat lunch usually at 12:30 pm.",
+          "Usually eat we lunch at 12:30 pm.",
+          "We eat usually lunch at 12:30 pm."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Notice where the adverb of frequency sits in the sentence.",
+          "params": {
+            "scene": "library"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q5_prac",
+      "role": "practice",
+      "preStep": "Look at the question word \"Where\" to find a place answer.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Question: \"Where are you from?\" Which reply fits best?",
+        "options": [
+          "I am from Johor, Malaysia.",
+          "I am ten years old.",
+          "I like ice-skating.",
+          "It is half past eight."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Read the short question and match the polite reply.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q6_str",
+      "role": "stretch",
+      "preStep": "Find the exact activity mentioned for Saturday morning.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Mini-text: \"Hi, I am Pablo from Mexico. On weekdays I go to school, and on Saturday mornings I play football with my brother.\" What does Pablo do on Saturday mornings?",
+        "options": [
+          "He plays football with his brother.",
+          "He goes to school.",
+          "He visits Malaysia.",
+          "He does karate alone."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Read the mini-passage carefully for the detail.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q7_str",
+      "role": "stretch",
+      "preStep": "Use \"is/are + -ing\" for something happening right now.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Look! The pupils ____ a poster about world flags right now.",
+        "options": [
+          "are making",
+          "makes",
+          "made",
+          "is make"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Spot the difference between Present Simple and Present Continuous.",
+          "params": {
+            "scene": "library"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q8_trf",
+      "role": "transfer",
+      "preStep": "Check both the nationality word and the Present Simple verb.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Which introduction is completely correct for a class pen-pal email?",
+        "options": [
+          "My friend is British and he always plays football on Sundays.",
+          "My friend is UK and he always play football on Sundays.",
+          "My friend is British and he playing always football on Sundays.",
+          "My friend is Britain and he play always football on Sundays."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Use Unit 1 language to introduce a new friend.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q9_ret",
+      "role": "retention",
+      "preStep": "Remember: 0% of the time = never.",
+      "prompt": {
+        "kind": "choice",
+        "text": "John does not like spicy chilli, so he eats it zero times a week. Which word completes: \"John ____ eats spicy chilli.\"",
+        "options": [
+          "never",
+          "always",
+          "usually",
+          "every day"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Quick Unit 1 recap before wrapping up.",
+          "params": {
+            "scene": "clock-club"
+          }
+        }
+      }
+    }
+  ]
+}

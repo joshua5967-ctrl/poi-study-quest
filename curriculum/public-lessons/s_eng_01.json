@@ -1,0 +1,231 @@
+{
+  "lessonId": "s_eng_01",
+  "version": 1,
+  "curriculum": "KP2027",
+  "edition": "KP2027 Form 1 English (CEFR Pulse 2 Aligned)",
+  "yearLevel": "Tingkatan 1",
+  "subject": "English",
+  "language": "en",
+  "spCode": "KP2027 BI 3.1.2 / 4.1.1",
+  "textbookRef": "Form 1 English Textbook Unit 1: What Do You Like? (Reading & Grammar)",
+  "title": "Form 1 English: Reading Comprehension, Tenses and Connectors",
+  "ui": {
+    "textSize": "normal",
+    "motion": "system"
+  },
+  "widgets": [
+    {
+      "id": "sentence-character-card",
+      "params": {
+        "language": "en",
+        "segments": [
+          "Past Simple (yesterday)",
+          "Present Simple (every week)",
+          "because (reason)",
+          "although (contrast)",
+          "so (result)"
+        ]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "q1_diag",
+      "role": "diagnostic",
+      "preStep": "Notice \"last Saturday\" points to a finished event in the past.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Joseph ____ his robotics prototype to the school hall last Saturday.",
+        "options": [
+          "brought",
+          "brings",
+          "bringing",
+          "is bring"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Check the time marker in the sentence before choosing the verb tense.",
+          "params": {
+            "scene": "library"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q2_prac",
+      "role": "practice",
+      "preStep": "One half is a challenge (rained heavily), the other is a positive surprise (match continued).",
+      "prompt": {
+        "kind": "choice",
+        "text": "____ it rained heavily in the morning, the indoor badminton match started on time.",
+        "options": [
+          "Although",
+          "Because",
+          "So",
+          "Therefore"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Pick the connector that shows contrast between two ideas.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q3_prac",
+      "role": "practice",
+      "preStep": "Check whether the second clause gives the REASON or the RESULT.",
+      "prompt": {
+        "kind": "choice",
+        "text": "We packed extra water bottles ____ the outdoor field trip was under hot sunshine.",
+        "options": [
+          "because",
+          "although",
+          "unless",
+          "but"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Use \"because\" for a reason and \"so\" for a result.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q4_prac",
+      "role": "practice",
+      "preStep": "Find the true head subject: \"The list of rules\" is singular (\"list\").",
+      "prompt": {
+        "kind": "choice",
+        "text": "The list of lab safety rules ____ posted beside the workshop door.",
+        "options": [
+          "is",
+          "are",
+          "were",
+          "have"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Check subject-verb agreement when a phrase comes between subject and verb.",
+          "params": {
+            "scene": "library"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q5_prac",
+      "role": "practice",
+      "preStep": "Match the question to the exact day and venue in the notice.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Notice: \"The Coding Club meets every Wednesday at 3:15 pm in Computer Lab 2. Bring your notebook; laptops are provided.\" What must members bring?",
+        "options": [
+          "Their notebook",
+          "Their own desktop monitor",
+          "A badminton racket",
+          "A lab coat"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Read the short notice carefully for the exact detail.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q6_str",
+      "role": "stretch",
+      "preStep": "Read how the word behaves in the sentence instead of guessing blindly.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Sentence: \"The instructions were concise — only four short bullet points — so everyone understood immediately.\" What does \"concise\" mean here?",
+        "options": [
+          "Brief and clear without extra words",
+          "Very long and confusing",
+          "Written in tiny invisible ink",
+          "Missing all the main steps"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Use context clues in the sentence to infer vocabulary meaning.",
+          "params": {
+            "scene": "library"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q7_str",
+      "role": "stretch",
+      "preStep": "Make sure both halves of the sentence stay in the same timeframe.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Which sentence is grammatically accurate and natural?",
+        "options": [
+          "When the bell rang, the students packed their bags and walked to the hall.",
+          "When the bell rang, the students pack their bags and walking to the hall.",
+          "When the bell rings, the students packed their bags yesterday.",
+          "When the bell ringing, the students walked to the hall."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Choose the sentence with accurate pronoun and tense consistency.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q8_trf",
+      "role": "transfer",
+      "preStep": "A good summary captures the main idea without adding false claims.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Passage: \"Walking for 20 minutes after dinner helps digestion, clears the mind after studying, and improves sleep quality without needing any gym equipment.\" Which summary is most accurate?",
+        "options": [
+          "A short evening walk offers simple health and study benefits with no equipment needed.",
+          "You must buy expensive gym equipment to sleep well.",
+          "Studying after dinner is forbidden for teenagers.",
+          "Walking only helps professional runners."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Choose the clearest summary sentence for a short paragraph.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q9_ret",
+      "role": "retention",
+      "preStep": "Check whether the sentence needs \"much\" (uncountable) or \"many\" (countable).",
+      "prompt": {
+        "kind": "choice",
+        "text": "How ____ pages do we need to read for tomorrow English discussion?",
+        "options": [
+          "many",
+          "much",
+          "little",
+          "amount"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Quick grammar recap before finishing English.",
+          "params": {
+            "scene": "library"
+          }
+        }
+      }
+    }
+  ]
+}

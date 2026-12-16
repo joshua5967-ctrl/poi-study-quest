@@ -1,0 +1,966 @@
+{
+  "lessonId": "s_sej_01",
+  "version": 1,
+  "language": "ms",
+  "skillId": "kp2027_t1_sej_bab1_mengenali_sejarah",
+  "prerequisite": {
+    "foundationCard": "Perkataan sejarah berasal daripada perkataan Arab \"syajaratun\" (pokok). Zaman dibahagi kepada Sebelum Masihi (SM) dan Masihi (M). Tafsiran sejarah berbeza kerana pemilihan sumber, pandangan dan tujuan penulisan."
+  },
+  "mastery": {
+    "maxRescueCycles": 2,
+    "reviewDays": [
+      3,
+      7,
+      14
+    ],
+    "requireTransfer": true,
+    "xpPerIndependentCorrect": 25
+  },
+  "questions": [
+    {
+      "questionId": "q1_diag",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "pokok"
+      ],
+      "tutorNote": {
+        "rationale": "Checks etymology of Sejarah in Form 1 Chapter 1.",
+        "source": "Sejarah Tingkatan 1 Bab 1: Mengenali Sejarah"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "gunung"
+          ],
+          "hint": "Seperti pokok yang berakar dan bercabang, sejarah mempunyai salasilah dan keturunan."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "lautan",
+            "bintang"
+          ],
+          "hint": "Seperti pokok yang berakar dan bercabang, sejarah mempunyai salasilah dan keturunan."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Seperti pokok yang berakar dan bercabang, sejarah mempunyai salasilah dan keturunan."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q1_diag_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Dalam bahasa Inggeris, perkataan \"history\" berasal daripada perkataan Yunani \"historia\" yang bermaksud ____.",
+            "options": [
+              "penyelidikan",
+              "hiburan",
+              "ramalan",
+              "perdagangan"
+            ]
+          },
+          "acceptedAnswers": [
+            "penyelidikan"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "hiburan"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "ramalan",
+                "perdagangan"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q1_diag_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siapakah tokoh sejarawan Yunani yang digelar Bapa Sejarah?",
+            "options": [
+              "Herodotus",
+              "Isaac Newton",
+              "Albert Einstein",
+              "Charles Darwin"
+            ]
+          },
+          "acceptedAnswers": [
+            "Herodotus"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Isaac Newton"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Albert Einstein",
+                "Charles Darwin"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q2_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Sebelum Masihi"
+      ],
+      "tutorNote": {
+        "rationale": "Tests understanding of SM (BCE) vs M (CE).",
+        "source": "Sejarah Tingkatan 1 Bab 1: Mengenali Sejarah"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Selepas Merdeka"
+          ],
+          "hint": "SM digunakan bagi tarikh sebelum tahun 1 Masihi."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Sumber Moden",
+            "Sejarah Malaysia"
+          ],
+          "hint": "SM digunakan bagi tarikh sebelum tahun 1 Masihi."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "SM digunakan bagi tarikh sebelum tahun 1 Masihi."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q2_prac_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Antara dua tarikh berikut, manakah yang berlaku lebih awal dalam sejarah?",
+            "options": [
+              "500 SM",
+              "100 SM",
+              "100 Masihi",
+              "500 Masihi"
+            ]
+          },
+          "acceptedAnswers": [
+            "500 SM"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "100 SM"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "100 Masihi",
+                "500 Masihi"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q2_prac_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Zaman Masihi (M) bermula selepas ____.",
+            "options": [
+              "kelahiran Nabi Isa AS",
+              "pembinaan jambatan pertama",
+              "penciptaan komputer",
+              "perang dunia kedua"
+            ]
+          },
+          "acceptedAnswers": [
+            "kelahiran Nabi Isa AS"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "pembinaan jambatan pertama"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "penciptaan komputer",
+                "perang dunia kedua"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q3_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Bersifat asli dan belum ditafsir atau diolah oleh pihak lain"
+      ],
+      "tutorNote": {
+        "rationale": "Checks defining criteria of primary sources in Form 1.",
+        "source": "Sejarah Tingkatan 1 Bab 1: Mengenali Sejarah"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Sudah dicetak semula sebagai buku ulang kaji sekolah"
+          ],
+          "hint": "Sumber primer ialah bukti pertama yang belum diolah."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Ditulis sebagai ringkasan dalam majalah mingguan",
+            "Hanya wujud dalam bentuk filem animasi moden"
+          ],
+          "hint": "Sumber primer ialah bukti pertama yang belum diolah."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Sumber primer ialah bukti pertama yang belum diolah."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q3_prac_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Manakah pasangan contoh sumber primer yang kedua-duanya betul?",
+            "options": [
+              "Batu bersurat dan dokumen rasmi asal",
+              "Buku teks dan majalah sejarah",
+              "Ensiklopedia dan akhbar moden",
+              "Risalah pelancongan dan novel rekaan"
+            ]
+          },
+          "acceptedAnswers": [
+            "Batu bersurat dan dokumen rasmi asal"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Buku teks dan majalah sejarah"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Ensiklopedia dan akhbar moden",
+                "Risalah pelancongan dan novel rekaan"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q3_prac_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Manakah pasangan contoh sumber sekunder yang kedua-duanya betul?",
+            "options": [
+              "Buku teks dan ensiklopedia",
+              "Fosil dan artifak tembikar",
+              "Manuskrip asal dan diari tokoh",
+              "Batu bersurat dan fail rasmi asal"
+            ]
+          },
+          "acceptedAnswers": [
+            "Buku teks dan ensiklopedia"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Fosil dan artifak tembikar"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Manuskrip asal dan diari tokoh",
+                "Batu bersurat dan fail rasmi asal"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q4_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Menentukan tokoh, skop soalan dan tarikh temu bual"
+      ],
+      "tutorNote": {
+        "rationale": "Tests Form 1 oral history research stages.",
+        "source": "Sejarah Tingkatan 1 Bab 1: Mengenali Sejarah"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Menerbitkan buku tanpa mendengar rakaman"
+          ],
+          "hint": "Persediaan awal termasuk memilih tokoh dan menyediakan soalan."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Membuang semua nota temu bual",
+            "Menggali tapak arkeologi di bawah laut"
+          ],
+          "hint": "Persediaan awal termasuk memilih tokoh dan menyediakan soalan."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Persediaan awal termasuk memilih tokoh dan menyediakan soalan."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q4_prac_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Apakah maksud arkeologi bawah air?",
+            "options": [
+              "Kajian saintifik terhadap peninggalan sejarah yang terdampar di dasar laut atau sungai",
+              "Kajian cuaca di puncak gunung",
+              "Temu bual bersama nelayan di pasar",
+              "Penulisan novel tentang kapal angkasa"
+            ]
+          },
+          "acceptedAnswers": [
+            "Kajian saintifik terhadap peninggalan sejarah yang terdampar di dasar laut atau sungai"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Kajian cuaca di puncak gunung"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Temu bual bersama nelayan di pasar",
+                "Penulisan novel tentang kapal angkasa"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q4_prac_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mengapakah ahli arkeologi menggunakan kaedah grid semasa menggali tapak purba?",
+            "options": [
+              "Untuk merekod kedudukan tepat setiap artifak yang ditemui",
+              "Supaya tanah digali secara rawak dan cepat",
+              "Untuk menanam pokok di tapak sejarah",
+              "Supaya artifak tidak perlu dilabelkan"
+            ]
+          },
+          "acceptedAnswers": [
+            "Untuk merekod kedudukan tepat setiap artifak yang ditemui"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Supaya tanah digali secara rawak dan cepat"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Untuk menanam pokok di tapak sejarah",
+                "Supaya artifak tidak perlu dilabelkan"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q5_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Perbezaan pemilihan sumber, sudut pandangan dan tujuan penulisan"
+      ],
+      "tutorNote": {
+        "rationale": "Checks Form 1 concept of Tafsiran dalam Sejarah.",
+        "source": "Sejarah Tingkatan 1 Bab 1: Mengenali Sejarah"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Kerana sejarawan dibenarkan mereka cerita tanpa bukti"
+          ],
+          "hint": "Dua pengkaji boleh melihat peristiwa yang sama dari sudut pandangan dan sumber berbeza."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Kerana tarikh sejarah sentiasa berubah setiap tahun",
+            "Kerana sumber primer tidak boleh dibaca"
+          ],
+          "hint": "Dua pengkaji boleh melihat peristiwa yang sama dari sudut pandangan dan sumber berbeza."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Dua pengkaji boleh melihat peristiwa yang sama dari sudut pandangan dan sumber berbeza."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q5_prac_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Bagaimanakah seorang sejarawan memastikan tafsirannya jujur dan berwibawa?",
+            "options": [
+              "Menyokong setiap hujah dengan bukti sumber yang sahih",
+              "Memilih khabar angin yang paling sensasi",
+              "Mengabaikan sumber yang tidak disukai",
+              "Menulis tanpa menyemak fakta"
+            ]
+          },
+          "acceptedAnswers": [
+            "Menyokong setiap hujah dengan bukti sumber yang sahih"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Memilih khabar angin yang paling sensasi"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Mengabaikan sumber yang tidak disukai",
+                "Menulis tanpa menyemak fakta"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q5_prac_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Peristiwa penentangan Tok Janggut di Kelantan dilihat oleh penjajah British sebagai pemberontakan, tetapi oleh sejarawan tempatan sebagai ____.",
+            "options": [
+              "perjuangan menentang penjajahan",
+              "aktiviti perdagangan biasa",
+              "lawatan persahabatan",
+              "acara sukan tahunan"
+            ]
+          },
+          "acceptedAnswers": [
+            "perjuangan menentang penjajahan"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "aktiviti perdagangan biasa"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "lawatan persahabatan",
+                "acara sukan tahunan"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q6_str",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "masyarakat manusia, peradaban dunia dan perubahan sifat masyarakat"
+      ],
+      "tutorNote": {
+        "rationale": "Stretch check on historians perspectives (Ibn Khaldun / E.H. Carr).",
+        "source": "Sejarah Tingkatan 1 Bab 1: Mengenali Sejarah"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "ramalan nombor untuk masa depan"
+          ],
+          "hint": "Ibn Khaldun terkenal dengan karyanya Muqaddimah tentang tamadun dan masyarakat."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "cerita mitos dewa-dewi semata-mata",
+            "senarai harga barangan harian"
+          ],
+          "hint": "Ibn Khaldun terkenal dengan karyanya Muqaddimah tentang tamadun dan masyarakat."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Ibn Khaldun terkenal dengan karyanya Muqaddimah tentang tamadun dan masyarakat."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q6_str_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "E.H. Carr menyatakan bahawa sejarah ialah tindak balas berterusan antara sejarawan dengan ____.",
+            "options": [
+              "fakta-faktanya",
+              "filem fiksyen",
+              "mimpi malam",
+              "teka-teki rakan"
+            ]
+          },
+          "acceptedAnswers": [
+            "fakta-faktanya"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "filem fiksyen"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "mimpi malam",
+                "teka-teki rakan"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q6_str_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Profesor Emeritus Tan Sri Dr. Khoo Kay Kim menegaskan bahawa sejarah merujuk kepada apa-apa yang pernah berlaku dan mendorong kita ____.",
+            "options": [
+              "memahami apa-apa yang berlaku pada masa kini",
+              "melupakan asal usul masyarakat",
+              "menolak semua bukti bertulis",
+              "berhenti mengkaji tamadun"
+            ]
+          },
+          "acceptedAnswers": [
+            "memahami apa-apa yang berlaku pada masa kini"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "melupakan asal usul masyarakat"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "menolak semua bukti bertulis",
+                "berhenti mengkaji tamadun"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q7_str",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "Menyemak dan membandingkan kedua-dua sumber dengan bukti tambahan lain"
+      ],
+      "tutorNote": {
+        "rationale": "Stretch critical-thinking check on historical evidence.",
+        "source": "Sejarah Tingkatan 1 Bab 1: Mengenali Sejarah"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Membuang terus artifak tersebut tanpa rekod"
+          ],
+          "hint": "Penyelidikan sejarah yang baik menyemak silang (cross-check) bukti."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Menerima catatan lama tanpa sebarang soal siasat",
+            "Menukar tarikh artifak supaya nampak sama"
+          ],
+          "hint": "Penyelidikan sejarah yang baik menyemak silang (cross-check) bukti."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Penyelidikan sejarah yang baik menyemak silang (cross-check) bukti."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q7_str_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mengapakah sumber lisan perlu disemak bersama sumber bertulis atau arkeologi?",
+            "options": [
+              "Kerana ingatan manusia boleh lupa atau dicampuri unsur tokok tambah",
+              "Kerana orang sumber tidak tahu bercakap",
+              "Kerana sumber lisan sentiasa palsu",
+              "Kerana buku tidak mempunyai tarikh"
+            ]
+          },
+          "acceptedAnswers": [
+            "Kerana ingatan manusia boleh lupa atau dicampuri unsur tokok tambah"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Kerana orang sumber tidak tahu bercakap"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Kerana sumber lisan sentiasa palsu",
+                "Kerana buku tidak mempunyai tarikh"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q7_str_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Apakah kepentingan ruang masa seperti zaman dan kronologi kepada pengkaji sejarah?",
+            "options": [
+              "Memudahkan perbandingan perubahan masyarakat dari satu era ke era lain",
+              "Menyembunyikan tarikh sebenar peristiwa",
+              "Mengelakkan penggunaan sumber primer",
+              "Memendekkan semua buku teks kepada satu halaman"
+            ]
+          },
+          "acceptedAnswers": [
+            "Memudahkan perbandingan perubahan masyarakat dari satu era ke era lain"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Menyembunyikan tarikh sebenar peristiwa"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Mengelakkan penggunaan sumber primer",
+                "Memendekkan semua buku teks kepada satu halaman"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q8_trf",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "Memupuk rasa hormat terhadap sumbangan semua kaum dalam membina negara"
+      ],
+      "tutorNote": {
+        "rationale": "Transfer check on civic value of Sejarah.",
+        "source": "Sejarah Tingkatan 1 Bab 1: Mengenali Sejarah"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Menyebabkan setiap kaum hanya mementingkan diri sendiri"
+          ],
+          "hint": "Sejarah menunjukkan bagaimana kerjasama pelbagai kaum membina kemerdekaan."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Menggalakkan perbalahan tentang isu lama",
+            "Menghapuskan semua warisan budaya tempatan"
+          ],
+          "hint": "Sejarah menunjukkan bagaimana kerjasama pelbagai kaum membina kemerdekaan."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Sejarah menunjukkan bagaimana kerjasama pelbagai kaum membina kemerdekaan."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q8_trf_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mengapakah generasi muda perlu menjaga bangunan bersejarah seperti A Famosa dan Stadium Merdeka?",
+            "options": [
+              "Sebagai bukti warisan negara yang dapat dipelajari oleh generasi akan datang",
+              "Kerana bangunan lama tidak boleh dibaiki",
+              "Supaya tiada pelancong datang melawat",
+              "Untuk menggantikan semua sekolah moden"
+            ]
+          },
+          "acceptedAnswers": [
+            "Sebagai bukti warisan negara yang dapat dipelajari oleh generasi akan datang"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Kerana bangunan lama tidak boleh dibaiki"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Supaya tiada pelancong datang melawat",
+                "Untuk menggantikan semua sekolah moden"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q8_trf_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Apakah nilai utama yang dipelajari daripada kejayaan dan kesilapan tokoh sejarah silam?",
+            "options": [
+              "Mengambil iktibar agar kesilapan tidak diulangi dan kejayaan diteruskan",
+              "Mengulangi kesilapan lama tanpa berfikir",
+              "Mengabaikan nasihat generasi terdahulu",
+              "Hanya menghafal tarikh tanpa memahami sebab"
+            ]
+          },
+          "acceptedAnswers": [
+            "Mengambil iktibar agar kesilapan tidak diulangi dan kejayaan diteruskan"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Mengulangi kesilapan lama tanpa berfikir"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Mengabaikan nasihat generasi terdahulu",
+                "Hanya menghafal tarikh tanpa memahami sebab"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q9_ret",
+      "tag": "retention",
+      "acceptedAnswers": [
+        "kaedah arkeologi"
+      ],
+      "tutorNote": {
+        "rationale": "Retention check on the three research methods.",
+        "source": "Sejarah Tingkatan 1 Bab 1: Mengenali Sejarah"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "kaedah fotografi moden"
+          ],
+          "hint": "Kaedah ini mengkaji tinggalan fizikal seperti fosil dan artifak."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "kaedah kimia organik",
+            "kaedah astrologi"
+          ],
+          "hint": "Kaedah ini mengkaji tinggalan fizikal seperti fosil dan artifak."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Kaedah ini mengkaji tinggalan fizikal seperti fosil dan artifak."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q9_ret_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Tempoh masa 100 tahun dalam sejarah dikenali sebagai satu ____.",
+            "options": [
+              "abad",
+              "dekad",
+              "alaf",
+              "musim"
+            ]
+          },
+          "acceptedAnswers": [
+            "abad"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "dekad"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "alaf",
+                "musim"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q9_ret_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Bahan yang sudah diolah dan diterbitkan semula seperti buku teks ialah ____.",
+            "options": [
+              "sumber sekunder",
+              "sumber primer",
+              "artifak asli",
+              "fosil purba"
+            ]
+          },
+          "acceptedAnswers": [
+            "sumber sekunder"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "sumber primer"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "artifak asli",
+                "fosil purba"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

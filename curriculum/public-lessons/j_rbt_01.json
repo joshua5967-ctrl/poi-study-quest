@@ -1,0 +1,230 @@
+{
+  "lessonId": "j_rbt_01",
+  "version": 1,
+  "curriculum": "KSSR Semakan",
+  "edition": "KSSR Semakan Reka Bentuk dan Teknologi Tahun 4",
+  "yearLevel": "Standard 4",
+  "subject": "RBT",
+  "language": "en",
+  "spCode": "KSSR Semakan RBT 1.1.1 / 2.1.1",
+  "textbookRef": "RBT Tahun 4 Unit 1 & 2: Keselamatan Bengkel dan Pengenalan Reka Bentuk",
+  "title": "RBT Year 4: Workshop Safety and Simple Product Design",
+  "ui": {
+    "textSize": "large",
+    "motion": "system"
+  },
+  "widgets": [
+    {
+      "id": "science-process",
+      "params": {
+        "steps": [
+          "Check safety rules",
+          "Identify user need",
+          "Sketch simple idea",
+          "Choose safe materials",
+          "Build and test"
+        ]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "q1_diag",
+      "role": "diagnostic",
+      "preStep": "Think about what keeps every pupil safe in a workshop.",
+      "prompt": {
+        "kind": "choice",
+        "text": "What should pupils do BEFORE entering the RBT workshop?",
+        "options": [
+          "Line up neatly and wait for the teacher permission",
+          "Run inside quickly to grab scissors",
+          "Bring snacks and drinks to the workbench",
+          "Turn on every machine right away"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Check the first safety rule before entering the RBT workshop.",
+          "params": {
+            "scene": "workshop-blueprint"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q2_prac",
+      "role": "practice",
+      "preStep": "Think about what protects your clothes during cutting and gluing.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Which item protects your school uniform from glue, paint, and dust in the workshop?",
+        "options": [
+          "An apron",
+          "A ruler",
+          "A sketchbook",
+          "A pencil sharpener"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Match the safety equipment to its job.",
+          "params": {
+            "scene": "workshop-blueprint"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q3_prac",
+      "role": "practice",
+      "preStep": "Think about what to do immediately if a tool breaks.",
+      "prompt": {
+        "kind": "choice",
+        "text": "John notices that a pair of workshop scissors has a loose screw. What should he do?",
+        "options": [
+          "Stop using it and report it to the teacher",
+          "Keep cutting faster before it falls apart",
+          "Hide it inside his school bag",
+          "Pass it silently to another friend"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Good workshop habits prevent accidents.",
+          "params": {
+            "scene": "workshop-blueprint"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q4_prac",
+      "role": "practice",
+      "preStep": "Remember: design means planning a useful product.",
+      "prompt": {
+        "kind": "choice",
+        "text": "What is the main purpose of \"design\" (Reka Bentuk) in RBT?",
+        "options": [
+          "Creating useful products that solve everyday problems",
+          "Copying random scribbles with no purpose",
+          "Throwing away old materials without thinking",
+          "Making objects as heavy as possible"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Good design starts with solving a real everyday problem.",
+          "params": {
+            "scene": "mini-builder"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q5_prac",
+      "role": "practice",
+      "preStep": "Pick a material that is easy to cut safely and holds its shape.",
+      "prompt": {
+        "kind": "choice",
+        "text": "You want to build a lightweight desk organizer for pencils using recycled items. Which material is easiest and safest for a Year 4 prototype?",
+        "options": [
+          "Clean cardboard boxes and paper tubes",
+          "Sharp broken glass bottles",
+          "Heavy wet cement blocks",
+          "Thin tissue paper that tears easily"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Compare everyday materials for a simple model.",
+          "params": {
+            "scene": "workshop-blueprint"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q6_str",
+      "role": "stretch",
+      "preStep": "Check stability, neatness, and whether it solves the problem.",
+      "prompt": {
+        "kind": "choice",
+        "text": "John builds a cardboard phone stand, but it tips backward whenever he places a tablet on it. What is the smartest design improvement?",
+        "options": [
+          "Widen the base and add a sturdy back support triangle",
+          "Paint it a brighter colour only",
+          "Make the base even narrower",
+          "Remove the back wall completely"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Think like a designer evaluating a finished model.",
+          "params": {
+            "scene": "mini-builder"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q7_str",
+      "role": "stretch",
+      "preStep": "Add the cost of each item needed for the craft.",
+      "prompt": {
+        "kind": "choice",
+        "text": "A mini craft kit needs 1 cardboard sheet (RM2) and 1 glue stick (RM3). What is the total material cost?",
+        "options": [
+          "RM5",
+          "RM1",
+          "RM6",
+          "RM23"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Estimate simple material cost before building.",
+          "params": {
+            "scene": "workshop-blueprint"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q8_trf",
+      "role": "transfer",
+      "preStep": "Put the design steps in logical order.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Which sequence shows the best order for making a simple RBT product?",
+        "options": [
+          "Identify problem → Sketch design → Gather materials → Build and test",
+          "Build first → Throw away → Sketch later → Guess the problem",
+          "Paint the table → Cut randomly → Measure last",
+          "Skip safety → Guess sizes → Leave mess behind"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Apply the RBT workflow from idea to finished product.",
+          "params": {
+            "scene": "mini-builder"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q9_ret",
+      "role": "retention",
+      "preStep": "Remember the golden rule for electrical switches in the workshop.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Why must your hands be completely dry before touching any electrical switch in the workshop?",
+        "options": [
+          "Wet hands can cause a dangerous electric shock",
+          "Dry hands make the lights dimmer",
+          "Water makes switches turn into wood",
+          "Switches only work with gloves on"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Quick safety recap before finishing RBT.",
+          "params": {
+            "scene": "workshop-blueprint"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,966 @@
+{
+  "lessonId": "s_ask_01",
+  "version": 1,
+  "language": "en",
+  "skillId": "kp2027_t1_ask_ct_binary",
+  "prerequisite": {
+    "foundationCard": "Computational Thinking uses 4 techniques: Decomposition (breaking down), Pattern Recognition (spotting repeats), Abstraction (keeping only key details), and Generalisation/Algorithm (step-by-step rules). Computers store data in binary (base 2: 0 and 1), where place values are 8, 4, 2, 1."
+  },
+  "mastery": {
+    "maxRescueCycles": 2,
+    "reviewDays": [
+      3,
+      7,
+      14
+    ],
+    "requireTransfer": true,
+    "xpPerIndependentCorrect": 25
+  },
+  "questions": [
+    {
+      "questionId": "q1_diag",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "Decomposition (Leraian)"
+      ],
+      "tutorNote": {
+        "rationale": "Checks Decomposition technique in Form 1 ASK Chapter 1.",
+        "source": "Asas Sains Komputer Tingkatan 1 Bab 1 & 2: Pemikiran Komputasional dan Perwakilan Data"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Binary conversion"
+          ],
+          "hint": "Breaking a large problem into smaller pieces is called Decomposition."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Random guessing",
+            "Hardware soldering"
+          ],
+          "hint": "Breaking a large problem into smaller pieces is called Decomposition."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Breaking a large problem into smaller pieces is called Decomposition."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q1_diag_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Breaking a difficult maths word problem into 3 smaller steps uses which CT technique?",
+            "options": [
+              "Decomposition",
+              "Encryption",
+              "Compression",
+              "Pixelation"
+            ]
+          },
+          "acceptedAnswers": [
+            "Decomposition"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Encryption"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Compression",
+                "Pixelation"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q1_diag_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Before coding a quiz game, dividing it into login screen, question bank, and score tracker is an example of ____.",
+            "options": [
+              "Decomposition",
+              "Binary overflow",
+              "Colour sampling",
+              "Audio bitrate"
+            ]
+          },
+          "acceptedAnswers": [
+            "Decomposition"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Binary overflow"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Colour sampling",
+                "Audio bitrate"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q2_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Pattern Recognition (Pengecaman Corak)"
+      ],
+      "tutorNote": {
+        "rationale": "Tests Pattern Recognition in Form 1 ASK.",
+        "source": "Asas Sains Komputer Tingkatan 1 Bab 1 & 2: Pemikiran Komputasional dan Perwakilan Data"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Abstraction"
+          ],
+          "hint": "Noticing a repeating similarity across many cases is Pattern Recognition."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Decomposition",
+            "Debugging hardware"
+          ],
+          "hint": "Noticing a repeating similarity across many cases is Pattern Recognition."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Noticing a repeating similarity across many cases is Pattern Recognition."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q2_prac_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Seeing that bus arrivals happen every 15 minutes at :00, :15, :30, and :45 uses ____.",
+            "options": [
+              "Pattern Recognition",
+              "Decomposition",
+              "File compression",
+              "Printing"
+            ]
+          },
+          "acceptedAnswers": [
+            "Pattern Recognition"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Decomposition"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "File compression",
+                "Printing"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q2_prac_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Comparing five recipes and noticing they all start by heating oil in a pan is an example of ____.",
+            "options": [
+              "Pattern Recognition",
+              "Binary addition",
+              "Screen resolution",
+              "Power saving"
+            ]
+          },
+          "acceptedAnswers": [
+            "Pattern Recognition"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Binary addition"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Screen resolution",
+                "Power saving"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q3_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Abstraction (Peniskalaan)"
+      ],
+      "tutorNote": {
+        "rationale": "Checks Abstraction with a classic everyday example.",
+        "source": "Asas Sains Komputer Tingkatan 1 Bab 1 & 2: Pemikiran Komputasional dan Perwakilan Data"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Decomposition"
+          ],
+          "hint": "Filtering out unimportant details to focus on what matters is Abstraction."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Binary multiplication",
+            "Audio sampling"
+          ],
+          "hint": "Filtering out unimportant details to focus on what matters is Abstraction."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Filtering out unimportant details to focus on what matters is Abstraction."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q3_prac_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "When solving a speed problem, ignoring the colour of the car and keeping only distance and time is an example of ____.",
+            "options": [
+              "Abstraction",
+              "Pattern Recognition",
+              "Decomposition",
+              "Formatting"
+            ]
+          },
+          "acceptedAnswers": [
+            "Abstraction"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Pattern Recognition"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Decomposition",
+                "Formatting"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q3_prac_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "A simple weather icon showing a sun or cloud instead of full satellite data uses ____.",
+            "options": [
+              "Abstraction",
+              "Binary coding",
+              "Hardware repair",
+              "Sorting"
+            ]
+          },
+          "acceptedAnswers": [
+            "Abstraction"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Binary coding"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Hardware repair",
+                "Sorting"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q4_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Only 0 and 1"
+      ],
+      "tutorNote": {
+        "rationale": "Verifies foundational binary system knowledge.",
+        "source": "Asas Sains Komputer Tingkatan 1 Bab 1 & 2: Pemikiran Komputasional dan Perwakilan Data"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "0 through 9"
+          ],
+          "hint": "\"Bi\" means two — binary uses only two digits."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "1 through 10",
+            "A through F only"
+          ],
+          "hint": "\"Bi\" means two — binary uses only two digits."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "\"Bi\" means two — binary uses only two digits."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q4_prac_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "In binary logic, what do the digits 1 and 0 commonly represent in a computer switch?",
+            "options": [
+              "1 = ON and 0 = OFF",
+              "1 = Red and 0 = Blue",
+              "1 = Slow and 0 = Fast",
+              "1 = Text and 0 = Audio"
+            ]
+          },
+          "acceptedAnswers": [
+            "1 = ON and 0 = OFF"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "1 = Red and 0 = Blue"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "1 = Slow and 0 = Fast",
+                "1 = Text and 0 = Audio"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q4_prac_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "How many bits make up 1 byte?",
+            "options": [
+              "8 bits",
+              "2 bits",
+              "4 bits",
+              "100 bits"
+            ]
+          },
+          "acceptedAnswers": [
+            "8 bits"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "2 bits"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "4 bits",
+                "100 bits"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q5_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "5"
+      ],
+      "tutorNote": {
+        "rationale": "Tests 4-bit binary-to-decimal conversion.",
+        "source": "Asas Sains Komputer Tingkatan 1 Bab 1 & 2: Pemikiran Komputasional dan Perwakilan Data"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "4"
+          ],
+          "hint": "Place values are 8, 4, 2, 1. So 0101 = 0(8) + 1(4) + 0(2) + 1(1) = 4 + 1."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "6",
+            "10"
+          ],
+          "hint": "Place values are 8, 4, 2, 1. So 0101 = 0(8) + 1(4) + 0(2) + 1(1) = 4 + 1."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Place values are 8, 4, 2, 1. So 0101 = 0(8) + 1(4) + 0(2) + 1(1) = 4 + 1."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q5_prac_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "What is the decimal value of the binary number 1010?",
+            "options": [
+              "10",
+              "8",
+              "12",
+              "5"
+            ]
+          },
+          "acceptedAnswers": [
+            "10"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "8"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "12",
+                "5"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q5_prac_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "What is the decimal value of the binary number 0111?",
+            "options": [
+              "7",
+              "6",
+              "8",
+              "3"
+            ]
+          },
+          "acceptedAnswers": [
+            "7"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "6"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "8",
+                "3"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q6_str",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "1001"
+      ],
+      "tutorNote": {
+        "rationale": "Stretch decimal-to-binary conversion.",
+        "source": "Asas Sains Komputer Tingkatan 1 Bab 1 & 2: Pemikiran Komputasional dan Perwakilan Data"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "1010"
+          ],
+          "hint": "9 = 8 + 1, so turn ON the 8-bit and the 1-bit: 1001."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "0110",
+            "1100"
+          ],
+          "hint": "9 = 8 + 1, so turn ON the 8-bit and the 1-bit: 1001."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "9 = 8 + 1, so turn ON the 8-bit and the 1-bit: 1001."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q6_str_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "How is the decimal number 12 written in 4-bit binary?",
+            "options": [
+              "1100",
+              "1010",
+              "1001",
+              "0110"
+            ]
+          },
+          "acceptedAnswers": [
+            "1100"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "1010"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "1001",
+                "0110"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q6_str_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "How is the decimal number 6 written in 4-bit binary?",
+            "options": [
+              "0110",
+              "0101",
+              "1001",
+              "0011"
+            ]
+          },
+          "acceptedAnswers": [
+            "0110"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "0101"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "1001",
+                "0011"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q7_str",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "A clear, ordered set of step-by-step instructions to solve a problem"
+      ],
+      "tutorNote": {
+        "rationale": "Stretch concept check on algorithms.",
+        "source": "Asas Sains Komputer Tingkatan 1 Bab 1 & 2: Pemikiran Komputasional dan Perwakilan Data"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "A random guess with no rules"
+          ],
+          "hint": "Like a recipe, an algorithm lists exact steps in order."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "The plastic cover of a laptop",
+            "A picture saved on a tablet"
+          ],
+          "hint": "Like a recipe, an algorithm lists exact steps in order."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Like a recipe, an algorithm lists exact steps in order."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q7_str_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Why does the order of steps matter in an algorithm for making Milo?",
+            "options": [
+              "Wrong order (like drinking before adding water) fails to produce the right result",
+              "Computers always skip step 1",
+              "Order never changes any outcome",
+              "Algorithms only have one step"
+            ]
+          },
+          "acceptedAnswers": [
+            "Wrong order (like drinking before adding water) fails to produce the right result"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Computers always skip step 1"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Order never changes any outcome",
+                "Algorithms only have one step"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q7_str_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "What is \"debugging\" when writing a program or algorithm?",
+            "options": [
+              "Finding and fixing errors so the steps work as intended",
+              "Deleting the whole computer",
+              "Turning down screen brightness",
+              "Adding random extra mistakes"
+            ]
+          },
+          "acceptedAnswers": [
+            "Finding and fixing errors so the steps work as intended"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Deleting the whole computer"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Turning down screen brightness",
+                "Adding random extra mistakes"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q8_trf",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "Generalisation (Pengitlakan)"
+      ],
+      "tutorNote": {
+        "rationale": "Transfer check on Generalisation in Form 1 ASK.",
+        "source": "Asas Sains Komputer Tingkatan 1 Bab 1 & 2: Pemikiran Komputasional dan Perwakilan Data"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Hardware assembly"
+          ],
+          "hint": "Creating a general model or formula that works for all similar cases is Generalisation."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Random trial",
+            "Image cropping"
+          ],
+          "hint": "Creating a general model or formula that works for all similar cases is Generalisation."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Creating a general model or formula that works for all similar cases is Generalisation."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q8_trf_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "A school canteen uses one checkout template to calculate the total for every student tray. Creating that reusable model is ____.",
+            "options": [
+              "Generalisation",
+              "Binary overflow",
+              "Screen glare",
+              "Manual guessing"
+            ]
+          },
+          "acceptedAnswers": [
+            "Generalisation"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Binary overflow"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Screen glare",
+                "Manual guessing"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q8_trf_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "To build a fast revision planner, you first split subjects into topics (Decomposition), notice weekly test dates (Pattern), ignore decorative fonts (Abstraction), and write a 4-step daily rule. What is that final 4-step rule?",
+            "options": [
+              "An algorithm",
+              "A pixel",
+              "A cable",
+              "A font"
+            ]
+          },
+          "acceptedAnswers": [
+            "An algorithm"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "A pixel"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "A cable",
+                "A font"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q9_ret",
+      "tag": "retention",
+      "acceptedAnswers": [
+        "15"
+      ],
+      "tutorNote": {
+        "rationale": "Retention check on 4-bit binary range.",
+        "source": "Asas Sains Komputer Tingkatan 1 Bab 1 & 2: Pemikiran Komputasional dan Perwakilan Data"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "16"
+          ],
+          "hint": "8 + 4 + 2 + 1 = 15."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "8",
+            "4"
+          ],
+          "hint": "8 + 4 + 2 + 1 = 15."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "8 + 4 + 2 + 1 = 15."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q9_ret_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "What is the decimal value of the binary number 1000?",
+            "options": [
+              "8",
+              "4",
+              "10",
+              "1"
+            ]
+          },
+          "acceptedAnswers": [
+            "8"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "4"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "10",
+                "1"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q9_ret_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which binary number equals decimal 3?",
+            "options": [
+              "0011",
+              "0101",
+              "1001",
+              "0110"
+            ]
+          },
+          "acceptedAnswers": [
+            "0011"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "0101"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "1001",
+                "0110"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

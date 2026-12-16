@@ -1,0 +1,966 @@
+{
+  "lessonId": "s_rbt_01",
+  "version": 1,
+  "language": "en",
+  "skillId": "kp2027_t1_rbt_design_elements_innovation",
+  "prerequisite": {
+    "foundationCard": "In Form 1 RBT, Design Elements (line, shape, form, texture, size, colour, space) are the building blocks, Design Principles (balance, repetition, contrast, unity, harmony) guide how they are arranged, Invention creates something brand new, and Innovation improves an existing product."
+  },
+  "mastery": {
+    "maxRescueCycles": 2,
+    "reviewDays": [
+      3,
+      7,
+      14
+    ],
+    "requireTransfer": true,
+    "xpPerIndependentCorrect": 25
+  },
+  "questions": [
+    {
+      "questionId": "q1_diag",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "innovation"
+      ],
+      "tutorNote": {
+        "rationale": "Checks invention vs innovation distinction in Form 1 RBT.",
+        "source": "RBT Tingkatan 1 Bab 1: Pengenalan Kepada Reka Bentuk dan Teknologi"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "pure invention"
+          ],
+          "hint": "Backpacks already exist; adding a useful new feature improves it."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "copying without change",
+            "raw material waste"
+          ],
+          "hint": "Backpacks already exist; adding a useful new feature improves it."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Backpacks already exist; adding a useful new feature improves it."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q1_diag_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Creating the very first electric light bulb that had never existed before is an example of ____.",
+            "options": [
+              "invention",
+              "innovation",
+              "packaging only",
+              "recycling"
+            ]
+          },
+          "acceptedAnswers": [
+            "invention"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "innovation"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "packaging only",
+                "recycling"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q1_diag_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Upgrading an ordinary water bottle with a temperature display cap is an example of ____.",
+            "options": [
+              "innovation",
+              "pure invention",
+              "unplanned accident",
+              "erosion"
+            ]
+          },
+          "acceptedAnswers": [
+            "innovation"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "pure invention"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "unplanned accident",
+                "erosion"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q2_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "An ergonomic study chair"
+      ],
+      "tutorNote": {
+        "rationale": "Tests concrete vs abstract design classification.",
+        "source": "RBT Tingkatan 1 Bab 1: Pengenalan Kepada Reka Bentuk dan Teknologi"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "A bus timetable service"
+          ],
+          "hint": "Look for a physical object you can see and touch."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "A school library borrowing rule",
+            "A spoken customer greeting"
+          ],
+          "hint": "Look for a physical object you can see and touch."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Look for a physical object you can see and touch."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q2_prac_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which of the following is an example of ABSTRACT design (Reka Bentuk Abstrak)?",
+            "options": [
+              "A mobile app user-onboarding flow",
+              "A wooden study desk",
+              "A stainless-steel lunchbox",
+              "A plastic ruler"
+            ]
+          },
+          "acceptedAnswers": [
+            "A mobile app user-onboarding flow"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "A wooden study desk"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "A stainless-steel lunchbox",
+                "A plastic ruler"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q2_prac_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "A foldable bicycle helmet belongs to which category of design?",
+            "options": [
+              "Concrete design (physical product)",
+              "Abstract service only",
+              "Pure musical rhythm",
+              "Unbuilt theory"
+            ]
+          },
+          "acceptedAnswers": [
+            "Concrete design (physical product)"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Abstract service only"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Pure musical rhythm",
+                "Unbuilt theory"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q3_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Texture"
+      ],
+      "tutorNote": {
+        "rationale": "Checks practical application of Design Elements.",
+        "source": "RBT Tingkatan 1 Bab 1: Pengenalan Kepada Reka Bentuk dan Teknologi"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Space"
+          ],
+          "hint": "Focus on the surface feel of the rubber grip."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Harmony",
+            "Repetition"
+          ],
+          "hint": "Focus on the surface feel of the rubber grip."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Focus on the surface feel of the rubber grip."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q3_prac_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Using bright yellow and black stripes on a safety barrier relies mainly on which Design Element?",
+            "options": [
+              "Colour",
+              "Weight",
+              "Sound",
+              "Temperature"
+            ]
+          },
+          "acceptedAnswers": [
+            "Colour"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Weight"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Sound",
+                "Temperature"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q3_prac_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "A 2D flat outline drawn on paper is a \"shape\", whereas a 3D object with volume is called a ____.",
+            "options": [
+              "form",
+              "line",
+              "pause",
+              "shadow"
+            ]
+          },
+          "acceptedAnswers": [
+            "form"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "line"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "pause",
+                "shadow"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q4_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "To create clear contrast so the text is easy to read"
+      ],
+      "tutorNote": {
+        "rationale": "Checks the Design Principle of Contrast.",
+        "source": "RBT Tingkatan 1 Bab 1: Pengenalan Kepada Reka Bentuk dan Teknologi"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "To hide the instructions from the user"
+          ],
+          "hint": "Dark on light makes words stand out sharply."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "To make the card heavier",
+            "To remove all white space"
+          ],
+          "hint": "Dark on light makes words stand out sharply."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Dark on light makes words stand out sharply."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q4_prac_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "When the left and right sides of a bridge look equal in visual weight, which Design Principle is shown?",
+            "options": [
+              "Balance (symmetrical)",
+              "Randomness",
+              "Confusion",
+              "Overcrowding"
+            ]
+          },
+          "acceptedAnswers": [
+            "Balance (symmetrical)"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Randomness"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Confusion",
+                "Overcrowding"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q4_prac_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Keeping a product free of unnecessary buttons so users understand it instantly shows the principle of ____.",
+            "options": [
+              "simplicity",
+              "clutter",
+              "distortion",
+              "noise"
+            ]
+          },
+          "acceptedAnswers": [
+            "simplicity"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "clutter"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "distortion",
+                "noise"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q5_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Designing an original product that is safe and eco-friendly"
+      ],
+      "tutorNote": {
+        "rationale": "Checks Etika dalam Reka Bentuk (Form 1 RBT).",
+        "source": "RBT Tingkatan 1 Bab 1: Pengenalan Kepada Reka Bentuk dan Teknologi"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Copying another company logo and selling it as your own"
+          ],
+          "hint": "Ethical designers protect users, the environment, and original creators."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Using toxic paint to cut costs secretly",
+            "Hiding sharp edges inside a toy"
+          ],
+          "hint": "Ethical designers protect users, the environment, and original creators."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Ethical designers protect users, the environment, and original creators."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q5_prac_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Why should designers avoid copying another creator patented product?",
+            "options": [
+              "It breaks originality ethics and intellectual property rights",
+              "Because patents only apply to food",
+              "Because copying always makes products stronger",
+              "Because sketches are illegal"
+            ]
+          },
+          "acceptedAnswers": [
+            "It breaks originality ethics and intellectual property rights"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Because patents only apply to food"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Because copying always makes products stronger",
+                "Because sketches are illegal"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q5_prac_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Choosing biodegradable packaging for a takeaway box supports which ethical value?",
+            "options": [
+              "Environmental sustainability",
+              "Higher pollution",
+              "Unsafe handling",
+              "Product forgery"
+            ]
+          },
+          "acceptedAnswers": [
+            "Environmental sustainability"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Higher pollution"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Unsafe handling",
+                "Product forgery"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q6_str",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "Ergonomics and user comfort"
+      ],
+      "tutorNote": {
+        "rationale": "Stretch check on ergonomics in product evaluation.",
+        "source": "RBT Tingkatan 1 Bab 1: Pengenalan Kepada Reka Bentuk dan Teknologi"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Barcode font size"
+          ],
+          "hint": "Think about how comfortably and safely the lamp interacts with human eyes."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Shipping box colour",
+            "Factory roof height"
+          ],
+          "hint": "Think about how comfortably and safely the lamp interacts with human eyes."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Think about how comfortably and safely the lamp interacts with human eyes."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q6_str_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Curving the backrest of a study chair to support the spine is an example of improving ____.",
+            "options": [
+              "ergonomics",
+              "packaging waste",
+              "random decoration",
+              "product weight only"
+            ]
+          },
+          "acceptedAnswers": [
+            "ergonomics"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "packaging waste"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "random decoration",
+                "product weight only"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q6_str_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Placing the handle of a heavy watering can near its centre of balance helps users by improving ____.",
+            "options": [
+              "ergonomics and ease of lifting",
+              "water temperature",
+              "plant height",
+              "garden soil colour"
+            ]
+          },
+          "acceptedAnswers": [
+            "ergonomics and ease of lifting"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "water temperature"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "plant height",
+                "garden soil colour"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q7_str",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "Subtraction (Pembuangan)"
+      ],
+      "tutorNote": {
+        "rationale": "Stretch check on Form 1 RBT basic object construction techniques.",
+        "source": "RBT Tingkatan 1 Bab 1: Pengenalan Kepada Reka Bentuk dan Teknologi"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Random painting"
+          ],
+          "hint": "You are removing part of the solid block to create a slot."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Melting into liquid",
+            "Acoustic echoing"
+          ],
+          "hint": "You are removing part of the solid block to create a slot."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "You are removing part of the solid block to create a slot."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q7_str_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Joining two separate plastic parts together with screws to form one casing uses which technique?",
+            "options": [
+              "Union (Penyatuan)",
+              "Subtraction (Pembuangan)",
+              "Dissolving",
+              "Shrinking"
+            ]
+          },
+          "acceptedAnswers": [
+            "Union (Penyatuan)"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Subtraction (Pembuangan)"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Dissolving",
+                "Shrinking"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q7_str_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Inserting a smaller cylinder partly inside a larger block so they interlock uses ____.",
+            "options": [
+              "Embedding (Pembenaman)",
+              "Evaporation",
+              "Fading",
+              "Spinning"
+            ]
+          },
+          "acceptedAnswers": [
+            "Embedding (Pembenaman)"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Evaporation"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Fading",
+                "Spinning"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q8_trf",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "Adding a magnetic snap-on stylus slot along the tablet case edge"
+      ],
+      "tutorNote": {
+        "rationale": "Transfer design-thinking scenario.",
+        "source": "RBT Tingkatan 1 Bab 1: Pengenalan Kepada Reka Bentuk dan Teknologi"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Making the stylus completely invisible"
+          ],
+          "hint": "Pick a practical physical feature that keeps the stylus attached when not in use."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Removing the tablet screen",
+            "Telling students never to write notes"
+          ],
+          "hint": "Pick a practical physical feature that keeps the stylus attached when not in use."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Pick a practical physical feature that keeps the stylus attached when not in use."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q8_trf_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Lunchboxes often leak soup inside school bags. What is the best RBT design fix?",
+            "options": [
+              "Add a silicone rubber seal ring and four snap-lock clips to the lid",
+              "Make the lid thinner with no clips",
+              "Paint soup pictures on the outside",
+              "Drill air holes in the lid"
+            ]
+          },
+          "acceptedAnswers": [
+            "Add a silicone rubber seal ring and four snap-lock clips to the lid"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Make the lid thinner with no clips"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Paint soup pictures on the outside",
+                "Drill air holes in the lid"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q8_trf_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "A study desk gets tangled with charging cables. Which simple RBT organizer solves this?",
+            "options": [
+              "A clip-on desk edge channel that holds each cable in its own slot",
+              "Cutting all the cables shorter with scissors",
+              "Piling heavy books on top of the plugs",
+              "Hiding the power socket behind a curtain"
+            ]
+          },
+          "acceptedAnswers": [
+            "A clip-on desk edge channel that holds each cable in its own slot"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Cutting all the cables shorter with scissors"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Piling heavy books on top of the plugs",
+                "Hiding the power socket behind a curtain"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q9_ret",
+      "tag": "retention",
+      "acceptedAnswers": [
+        "innovation"
+      ],
+      "tutorNote": {
+        "rationale": "Retention check on innovation.",
+        "source": "RBT Tingkatan 1 Bab 1: Pengenalan Kepada Reka Bentuk dan Teknologi"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "copying with no change"
+          ],
+          "hint": "Umbrellas already existed; redesigning how they fold is an upgrade."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "accidental damage",
+            "raw mining"
+          ],
+          "hint": "Umbrellas already existed; redesigning how they fold is an upgrade."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Umbrellas already existed; redesigning how they fold is an upgrade."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q9_ret_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which list contains ONLY Design Elements (Elemen Reka Bentuk)?",
+            "options": [
+              "Line, shape, texture, colour",
+              "Balance, harmony, contrast, unity",
+              "Invoice, receipt, tax, profit",
+              "Hammer, saw, drill, glue"
+            ]
+          },
+          "acceptedAnswers": [
+            "Line, shape, texture, colour"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Balance, harmony, contrast, unity"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Invoice, receipt, tax, profit",
+                "Hammer, saw, drill, glue"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q9_ret_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which list contains ONLY Design Principles (Prinsip Reka Bentuk)?",
+            "options": [
+              "Balance, contrast, repetition, unity",
+              "Line, colour, size, texture",
+              "Wood, plastic, metal, glass",
+              "Saw, ruler, pencil, eraser"
+            ]
+          },
+          "acceptedAnswers": [
+            "Balance, contrast, repetition, unity"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Line, colour, size, texture"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Wood, plastic, metal, glass",
+                "Saw, ruler, pencil, eraser"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -274,6 +274,28 @@ function ContextScene({scene,reduced}:{scene:string,reduced:boolean}){
         <text x="254" y="61" textAnchor="middle" fontSize="13" fontWeight="800" fill="#fffdf5">Test</text>
         <rect x="96" y="96" width="168" height="12" rx="6" fill="#155947"/>
       </>}
+      {scene==='compass-map' && <>
+        <circle cx="180" cy="62" r="44" fill="#e5f1fa" stroke="#155947" strokeWidth="3"/>
+        <path d="M180 26 L188 62 L180 98 L172 62 Z" fill="#c9571e"/>
+        <path d="M144 62 L180 54 L216 62 L180 70 Z" fill="#155947"/>
+        <text x="180" y="16" textAnchor="middle" fontSize="12" fontWeight="800" fill="#155947">U / N</text>
+        <text x="236" y="66" textAnchor="middle" fontSize="12" fontWeight="800" fill="#155947">T / E</text>
+        <text x="180" y="118" textAnchor="middle" fontSize="12" fontWeight="800" fill="#155947">S</text>
+        <text x="122" y="66" textAnchor="middle" fontSize="12" fontWeight="800" fill="#155947">B / W</text>
+      </>}
+      {scene==='timeline-scroll' && <>
+        <line x1="48" y1="62" x2="312" y2="62" stroke="#155947" strokeWidth="4" strokeLinecap="round"/>
+        {[{x:82,l:'Past'},{x:180,l:'Key Event'},{x:278,l:'Today'}].map((p,k)=><g key={k}>
+          <circle cx={p.x} cy="62" r="12" fill={['#efc457','#ed8144','#5da389'][k]} stroke="#155947" strokeWidth="2.5"/>
+          <text x={p.x} y="96" textAnchor="middle" fontSize="13" fontWeight="800" fill="#155947">{p.l}</text>
+        </g>)}
+      </>}
+      {scene==='workshop-blueprint' && <>
+        <rect x="64" y="20" width="232" height="84" rx="12" fill="#21537a" stroke="#155947" strokeWidth="2.5"/>
+        <path d="M84 44 H276 M84 64 H276 M84 84 H276 M140 30 V94 M220 30 V94" stroke="#7cb6e0" strokeWidth="1" strokeDasharray="4 4"/>
+        <rect x="116" y="38" width="128" height="48" rx="6" fill="none" stroke="#fffdf5" strokeWidth="2.5"/>
+        <text x="180" y="67" textAnchor="middle" fontSize="14" fontWeight="800" fill="#fffdf5">DESIGN &amp; LOGIC</text>
+      </>}
     </motion.g>
   </svg>
 }

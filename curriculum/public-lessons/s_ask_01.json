@@ -1,0 +1,230 @@
+{
+  "lessonId": "s_ask_01",
+  "version": 1,
+  "curriculum": "KP2027",
+  "edition": "KP2027 Asas Sains Komputer Tingkatan 1",
+  "yearLevel": "Tingkatan 1",
+  "subject": "ASK",
+  "language": "en",
+  "spCode": "KP2027 ASK 1.1 / 2.1",
+  "textbookRef": "Asas Sains Komputer Tingkatan 1 Bab 1 & 2: Pemikiran Komputasional dan Perwakilan Data",
+  "title": "Form 1 ASK: Computational Thinking and Binary Numbers",
+  "ui": {
+    "textSize": "normal",
+    "motion": "system"
+  },
+  "widgets": [
+    {
+      "id": "science-process",
+      "params": {
+        "steps": [
+          "Decomposition (split)",
+          "Pattern Recognition",
+          "Abstraction (focus)",
+          "Algorithm (steps)",
+          "Binary (8-4-2-1)"
+        ]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "q1_diag",
+      "role": "diagnostic",
+      "preStep": "Match \"splitting a big task into smaller sub-tasks\" to the right CT technique.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Joseph splits a school sports-day event into smaller tasks: registration, track schedule, snacks, and prizes. Which Computational Thinking technique is this?",
+        "options": [
+          "Decomposition (Leraian)",
+          "Binary conversion",
+          "Random guessing",
+          "Hardware soldering"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Break a big problem into smaller manageable parts.",
+          "params": {
+            "scene": "mini-builder"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q2_prac",
+      "role": "practice",
+      "preStep": "Look for the technique that finds repeating trends or similarities.",
+      "prompt": {
+        "kind": "choice",
+        "text": "A student notices that every even number in binary ends with the digit 0. Which Computational Thinking technique did they use?",
+        "options": [
+          "Pattern Recognition (Pengecaman Corak)",
+          "Abstraction",
+          "Decomposition",
+          "Debugging hardware"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Spot similarities or repeating rules across examples.",
+          "params": {
+            "scene": "mini-builder"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q3_prac",
+      "role": "practice",
+      "preStep": "A transit map hides tiny side streets so passengers only see stations and lines.",
+      "prompt": {
+        "kind": "choice",
+        "text": "An MRT train map shows only station names and coloured lines, leaving out trees, buildings, and parked cars. Which CT technique is this?",
+        "options": [
+          "Abstraction (Peniskalaan)",
+          "Decomposition",
+          "Binary multiplication",
+          "Audio sampling"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Keep only important details and ignore unnecessary clutter.",
+          "params": {
+            "scene": "compass-map"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q4_prac",
+      "role": "practice",
+      "preStep": "Remember the two digits used in the binary number system.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Which digits are used in the binary (base 2) number system?",
+        "options": [
+          "Only 0 and 1",
+          "0 through 9",
+          "1 through 10",
+          "A through F only"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Computers use binary (base 2): only digits 0 and 1.",
+          "params": {
+            "scene": "mini-builder"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q5_prac",
+      "role": "practice",
+      "preStep": "Match each 1 in 0101 to its place value (8, 4, 2, 1) and add them.",
+      "prompt": {
+        "kind": "choice",
+        "text": "What is the decimal (base 10) value of the 4-bit binary number 0101?",
+        "options": [
+          "5",
+          "4",
+          "6",
+          "10"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Use place values 8, 4, 2, 1 to convert binary to decimal.",
+          "params": {
+            "scene": "mini-builder"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q6_str",
+      "role": "stretch",
+      "preStep": "Ask: which values from 8, 4, 2, 1 add up to 9?",
+      "prompt": {
+        "kind": "choice",
+        "text": "How is the decimal number 9 written in 4-bit binary?",
+        "options": [
+          "1001",
+          "1010",
+          "0110",
+          "1100"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Convert decimal to binary using place values 8, 4, 2, 1.",
+          "params": {
+            "scene": "mini-builder"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q7_str",
+      "role": "stretch",
+      "preStep": "Check the rule carefully: an algorithm must be unambiguous and ordered.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Which statement best describes an ALGORITHM in Computer Science?",
+        "options": [
+          "A clear, ordered set of step-by-step instructions to solve a problem",
+          "A random guess with no rules",
+          "The plastic cover of a laptop",
+          "A picture saved on a tablet"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Follow a clear algorithm step by step.",
+          "params": {
+            "scene": "mini-builder"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q8_trf",
+      "role": "transfer",
+      "preStep": "Pick the option that turns a repeating rule into a reusable formula (Generalisation).",
+      "prompt": {
+        "kind": "choice",
+        "text": "After solving area problems for 3 different rectangles, Joseph writes the reusable rule \"Area = length × width\" for ANY rectangle. Which CT technique is this?",
+        "options": [
+          "Generalisation (Pengitlakan)",
+          "Hardware assembly",
+          "Random trial",
+          "Image cropping"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Apply Computational Thinking to a real-world app idea.",
+          "params": {
+            "scene": "workshop-blueprint"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q9_ret",
+      "role": "retention",
+      "preStep": "Add the place values 8 + 4 + 2 + 1.",
+      "prompt": {
+        "kind": "choice",
+        "text": "What is the largest decimal number you can represent with 4 binary bits (1111)?",
+        "options": [
+          "15",
+          "16",
+          "8",
+          "4"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Quick binary recap before finishing ASK.",
+          "params": {
+            "scene": "mini-builder"
+          }
+        }
+      }
+    }
+  ]
+}

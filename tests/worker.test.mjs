@@ -95,7 +95,7 @@ test('internal sync requires service scope, no browser origin or cookie',async t
   assert.equal((await call({Authorization:'Bearer incorrect'})).status,401)
   assert.deepEqual(await (await call()).json(),{claimed:0,sent:0,deferred:0})
 })
-test('all 270 rendered prompts use only the selected fields and options',async()=>{
+test('all 486 rendered prompts use only the selected fields and options',async()=>{
   let count=0
   const secret=crypto.randomUUID()
   for(const {l,p} of pairs) for(const base of l.questions) {
@@ -114,7 +114,7 @@ test('all 270 rendered prompts use only the selected fields and options',async()
       count++
     }
   }
-  assert.equal(count,270)
+  assert.equal(count,486)
 })
 test('expiry, stale account tab, and replay after a lost receipt',async t=>{
   const {api,login,sql,env}=fixture(t)
@@ -317,7 +317,7 @@ test('F-06: SYNC_TOKEN requires >= 32 chars and runtime grading enforces reviewe
   const res=await grade(q,answer(q,false),time)
   assert.equal(res.correct,false)
 })
-test('Phase 2A: all 90 pilot prompts include visuals and BM/Chinese prompts include leak-free support',async()=>{
+test('Phase 2A: all 162 pilot prompts include visuals and BM/Chinese prompts include leak-free support',async()=>{
   const secret=crypto.randomUUID()
   let visuals=0, langSupport=0
   for(const {l,p} of pairs) for(const base of l.questions) {
@@ -334,8 +334,8 @@ test('Phase 2A: all 90 pilot prompts include visuals and BM/Chinese prompts incl
       langSupport++
     }
   }
-  assert.equal(visuals,90)
-  assert.equal(langSupport,18)
+  assert.equal(visuals,162)
+  assert.equal(langSupport,45)
 })
 test('Phase 2B: adaptive stretch unlocks at >=75% first-try accuracy, skips below 75%, and returns blocks',async t=>{
   // Phase 2B: adaptive stretch unlocks at >=75% first-try accuracy, skips below 75%, and returns blocks
@@ -395,15 +395,15 @@ test('Phase 2B: adaptive stretch unlocks at >=75% first-try accuracy, skips belo
     assert.equal((await work(day2)).role,'transfer')
   }
 })
-test('Demo preview endpoint is disabled by default, returns 90 shuffled public questions when enabled, and leaks zero private fields',async t=>{
+test('Demo preview endpoint is disabled by default, returns 162 shuffled public questions when enabled, and leaks zero private fields',async t=>{
   const {api,env}=fixture(t)
   await api('demo/lessons',undefined,404)
   await api('demo/lessons',{},404)
   env.ALLOW_DEMO_PREVIEW='true'
   const res=await api('demo/lessons')
-  assert.equal(res.lessons.length,10)
+  assert.equal(res.lessons.length,18)
   const totalQs=res.lessons.reduce((sum,l)=>sum+l.questions.length,0)
-  assert.equal(totalQs,90)
+  assert.equal(totalQs,162)
   let choiceCount=0, movedCount=0
   for(const l of res.lessons){
     assert.deepEqual(l.questions.map(q=>q.role),['diagnostic','practice','practice','practice','practice','stretch','stretch','transfer','retention'])
@@ -448,9 +448,9 @@ test('Upgrade 3C: Sat/Sun Life Quest modules route by weekend day and stay isola
   const student=n=>sql.prepare('SELECT * FROM students WHERE login_name=?').get(n)
   const mon=Math.floor(Date.parse('2026-12-21T02:00:00Z')/1000)
   const sat=mon+5*86400, sun=mon+6*86400
-  // Weekday: Life Quest is excluded from Mon-Fri blocks
+  // Weekday: Life Quest is excluded from Mon-Fri blocks and Monday returns today's 2 matched Prime->Secondary blocks
   const johnMon=await daily(env,student('john'),mon)
-  assert.equal(johnMon.blocks.length,3)
+  assert.deepEqual(johnMon.blocks.map(b=>b.lessonId),['j_math_01','j_eng_01'])
   assert.ok(johnMon.blocks.every(b=>b.subject!=='Life Quest'))
   // Friday->Saturday boundary: an unanswered weekday open instance is closed when Saturday Life Quest begins
   const friLate=mon+4*86400+11*3600
@@ -485,4 +485,31 @@ test('Upgrade 3C: Sat/Sun Life Quest modules route by weekend day and stay isola
   assert.ok(reflRes.xpDelta>0)
   const outbox=sql.prepare("SELECT payload_json FROM sheets_sync_outbox WHERE destination='Attempt Archive 2027' ORDER BY row_id DESC LIMIT 1").get()
   assert.equal(JSON.parse(outbox.payload_json)[9],myThought)
+})
+test('Upgrade 3D: Mon-Thu 2-block Prime->Secondary routing and Joseph alternating RBT/ASK Wednesdays',async t=>{
+  const {env,sql}=fixture(t)
+  const student=n=>sql.prepare('SELECT * FROM students WHERE login_name=?').get(n)
+  const mon=Math.floor(Date.parse('2026-12-21T02:00:00Z')/1000)
+  const tue=mon+86400, wed1=mon+2*86400, wed2=wed1+7*86400
+  // John Mon: Math -> English; Wed: Science -> RBT
+  const johnMon=await daily(env,student('john'),mon)
+  assert.deepEqual(johnMon.blocks.map(b=>b.lessonId),['j_math_01','j_eng_01'])
+  sql.exec('DELETE FROM question_instances')
+  const johnWed=await daily(env,student('john'),wed1)
+  assert.deepEqual(johnWed.blocks.map(b=>b.lessonId),['j_sci_01','j_rbt_01'])
+  // Joseph Mon: Math -> Geografi; Tue: BM -> Sejarah
+  sql.exec('DELETE FROM question_instances')
+  const josephMon=await daily(env,student('joseph'),mon)
+  assert.deepEqual(josephMon.blocks.map(b=>b.lessonId),['s_math_01','s_geo_01'])
+  sql.exec('DELETE FROM question_instances')
+  const josephTue=await daily(env,student('joseph'),tue)
+  assert.deepEqual(josephTue.blocks.map(b=>b.lessonId),['s_bm_01','s_sej_01'])
+  // Joseph alternating Wednesdays: Week A vs Week B routes strictly RBT vs ASK after Science
+  sql.exec('DELETE FROM question_instances')
+  const jWed1=await daily(env,student('joseph'),wed1)
+  sql.exec('DELETE FROM question_instances')
+  const jWed2=await daily(env,student('joseph'),wed2)
+  assert.equal(jWed1.blocks[0].lessonId,'s_sci_01')
+  assert.equal(jWed2.blocks[0].lessonId,'s_sci_01')
+  assert.deepEqual([jWed1.blocks[1].lessonId,jWed2.blocks[1].lessonId].sort(),['s_ask_01','s_rbt_01'])
 })

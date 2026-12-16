@@ -118,15 +118,26 @@ export async function daily(env:Env,s:Student,t=now()){
   const modeLessons=schedule.today.mode==='life-quest'
     ?(lessons.some(isLife)?lessons.filter(isLife):lessons)
     :(lessons.some(r=>!isLife(r))?lessons.filter(r=>!isLife(r)):lessons)
-  const scoped=dayTag && modeLessons.some(r=>String(r.lesson_id).includes(dayTag))
+  let scoped=dayTag && modeLessons.some(r=>String(r.lesson_id).includes(dayTag))
     ?modeLessons.filter(r=>String(r.lesson_id).includes(dayTag))
     :modeLessons
+  if(schedule.today.mode==='weekday'){
+    const matched=modeLessons.filter(r=>subjectPriority(JSON.parse(r.public_json).subject,schedule.today)<99)
+    if(matched.length) scoped=matched
+  }
+  const target=history.length?JSON.parse(history[0].follow):null
+  const forced=target?.kind==='prerequisite'?modeLessons.find(l=>l.lesson_id===target.lessonId && l.version===target.version):null
+  if(forced && !forced.day_offset && forced.state!=='mastered' && !scoped.some(l=>l.lesson_id===forced.lesson_id && l.version===forced.version)){
+    scoped=[forced,...scoped]
+  }
   const accuracyOf=(skillId:string)=>{
     const past=history.filter(h=>h.skill_id===skillId)
     if(!past.length) return 1
     return past.filter(h=>h.correct).length/past.length
   }
   scoped.sort((a,b)=>{
+    if(forced && a===forced) return -1
+    if(forced && b===forced) return 1
     const aDue=a.due_at!==null && a.due_at<=t?0:1, bDue=b.due_at!==null && b.due_at<=t?0:1
     if(aDue!==bDue) return aDue-bDue
     if(schedule.today.mode==='booster'){
@@ -143,9 +154,6 @@ export async function daily(env:Env,s:Student,t=now()){
   if(open && openInScope && open.expires_at>t && open.retired_at===null) return {day:day(t),item:item(open,open.hint,await shuffleSeed(secret,open.instance_id)),blocks,schedule}
   const actions=[guard(db,s)]
   if(open) actions.push(stmt(db,'UPDATE question_instances SET closed_at=? WHERE instance_id=?',t,open.instance_id))
-  const target=history.length?JSON.parse(history[0].follow):null
-  const forced=target?.kind==='prerequisite'?scoped.find(l=>l.lesson_id===target.lessonId && l.version===target.version):null
-  if(forced && !forced.day_offset && forced.state!=='mastered') scoped.unshift(forced)
   const due=scoped.find(l=>l.due_at!==null && l.due_at<=t)
   const seen=new Set<string>()
   for(const l of due?[due]:scoped){

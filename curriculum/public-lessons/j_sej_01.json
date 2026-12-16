@@ -1,0 +1,413 @@
+{
+  "lessonId": "j_sej_01",
+  "version": 1,
+  "curriculum": "KSSR Semakan",
+  "edition": "KSSR Semakan Sejarah Tahun 4",
+  "yearLevel": "Standard 4",
+  "subject": "Sejarah",
+  "language": "ms",
+  "spCode": "KSSR Semakan SEJ 1.1.1 / 1.1.3",
+  "textbookRef": "Buku Teks Sejarah Tahun 4 Unit 1: Mengenali Sejarah",
+  "title": "Sejarah Tahun 4 Unit 1: Pengertian Sejarah, Sumber dan Garis Masa",
+  "ui": {
+    "textSize": "large",
+    "motion": "system"
+  },
+  "widgets": [
+    {
+      "id": "sentence-character-card",
+      "params": {
+        "language": "ms",
+        "segments": [
+          "Peristiwa benar",
+          "Sumber primer (asli)",
+          "Sumber sekunder (diolah)",
+          "Dekad = 10 tahun",
+          "Abad = 100 tahun"
+        ]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "q1_diag",
+      "role": "diagnostic",
+      "preStep": "Kenal pasti sama ada cerita itu fakta masa lalu atau rekaan.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Apakah maksud sejarah yang paling tepat?",
+        "options": [
+          "Peristiwa yang benar-benar berlaku pada masa lalu",
+          "Cerita dongeng tentang haiwan ajaib",
+          "Ramalan cuaca untuk minggu hadapan",
+          "Permainan teka-teki di dalam kelas"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Fikirkan ciri utama sejarah: benar-benar berlaku pada masa lalu.",
+          "params": {
+            "scene": "timeline-scroll"
+          }
+        },
+        "support": {
+          "audioText": "Apakah maksud sejarah yang paling tepat?",
+          "englishGuide": "What is the most accurate meaning of history (Sejarah)?",
+          "glossary": [
+            {
+              "term": "maksud",
+              "en": "meaning"
+            },
+            {
+              "term": "peristiwa",
+              "en": "event"
+            },
+            {
+              "term": "masa lalu",
+              "en": "the past"
+            },
+            {
+              "term": "benar-benar berlaku",
+              "en": "truly happened"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "q2_prac",
+      "role": "practice",
+      "preStep": "Sumber primer belum diolah atau dicetak semula.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Manakah antara berikut merupakan contoh sumber primer?",
+        "options": [
+          "Artifak tembikar purba yang ditemui ahli arkeologi",
+          "Buku teks Sejarah Tahun 4 di sekolah",
+          "Majalah pendidikan yang dibeli di kedai",
+          "Ensiklopedia sejarah di perpustakaan"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bezakan bahan asli (sumber primer) daripada buku moden (sumber sekunder).",
+          "params": {
+            "scene": "timeline-scroll"
+          }
+        },
+        "support": {
+          "audioText": "Manakah antara berikut merupakan contoh sumber primer?",
+          "englishGuide": "Which of the following is an example of a primary source?",
+          "glossary": [
+            {
+              "term": "sumber primer",
+              "en": "primary source (original)"
+            },
+            {
+              "term": "artifak",
+              "en": "artifact"
+            },
+            {
+              "term": "tembikar purba",
+              "en": "ancient pottery"
+            },
+            {
+              "term": "diolah",
+              "en": "processed / rewritten"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "q3_prac",
+      "role": "practice",
+      "preStep": "Cari bahan yang ditulis berdasarkan kajian sumber asal.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Manakah antara berikut ialah sumber sekunder?",
+        "options": [
+          "Buku teks Sejarah yang digunakan oleh murid",
+          "Fosil tumbuhan purba",
+          "Manuskrip lama tulisan tangan asal",
+          "Syiling emas asli dari kapal karam"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Sumber sekunder ialah penulisan atau bahan yang telah diolah.",
+          "params": {
+            "scene": "library"
+          }
+        },
+        "support": {
+          "audioText": "Manakah antara berikut ialah sumber sekunder?",
+          "englishGuide": "Which of the following is a secondary source?",
+          "glossary": [
+            {
+              "term": "sumber sekunder",
+              "en": "secondary source"
+            },
+            {
+              "term": "buku teks",
+              "en": "textbook"
+            },
+            {
+              "term": "manuskrip",
+              "en": "manuscript"
+            },
+            {
+              "term": "syiling",
+              "en": "coin"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "q4_prac",
+      "role": "practice",
+      "preStep": "Padankan aktiviti menemu bual orang sumber dengan kaedahnya.",
+      "prompt": {
+        "kind": "choice",
+        "text": "John menemu bual datuknya tentang kehidupan di kampung pada tahun 1960-an. Apakah kaedah penyelidikan sejarah ini?",
+        "options": [
+          "Kaedah lisan",
+          "Kaedah arkeologi",
+          "Kaedah makmal kimia",
+          "Kaedah satelit"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Ingat tiga kaedah penyelidikan sejarah: lisan, bertulis dan arkeologi.",
+          "params": {
+            "scene": "timeline-scroll"
+          }
+        },
+        "support": {
+          "audioText": "John menemu bual datuknya tentang kehidupan di kampung pada tahun seribu sembilan ratus enam puluhan. Apakah kaedah penyelidikan sejarah ini?",
+          "englishGuide": "John interviews his grandfather about village life in the 1960s. What historical research method is this?",
+          "glossary": [
+            {
+              "term": "menemu bual",
+              "en": "to interview"
+            },
+            {
+              "term": "kaedah penyelidikan",
+              "en": "research method"
+            },
+            {
+              "term": "lisan",
+              "en": "oral / spoken"
+            },
+            {
+              "term": "arkeologi",
+              "en": "archaeology"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "q5_prac",
+      "role": "practice",
+      "preStep": "Ingat: 1 dekad = 10 tahun, 1 abad = 100 tahun.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Berapakah tempoh masa bagi satu dekad?",
+        "options": [
+          "10 tahun",
+          "100 tahun",
+          "1000 tahun",
+          "5 tahun"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Semak unit masa dalam garis masa sejarah.",
+          "params": {
+            "scene": "timeline-scroll"
+          }
+        },
+        "support": {
+          "audioText": "Berapakah tempoh masa bagi satu dekad?",
+          "englishGuide": "How long is one decade (dekad)?",
+          "glossary": [
+            {
+              "term": "tempoh masa",
+              "en": "duration / period of time"
+            },
+            {
+              "term": "dekad",
+              "en": "decade"
+            },
+            {
+              "term": "abad",
+              "en": "century"
+            },
+            {
+              "term": "alaf",
+              "en": "millennium"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "q6_str",
+      "role": "stretch",
+      "preStep": "Kronologi bermaksud susunan peristiwa mengikut urutan masa.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Apakah yang dimaksudkan dengan kronologi dalam sejarah?",
+        "options": [
+          "Susunan peristiwa mengikut urutan masa",
+          "Senarai nama barang di kedai runcit",
+          "Cara melukis peta jalan raya",
+          "Jenis makanan tradisional di Johor"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Susun peristiwa mengikut urutan masa dari dahulu hingga kini.",
+          "params": {
+            "scene": "timeline-scroll"
+          }
+        },
+        "support": {
+          "audioText": "Apakah yang dimaksudkan dengan kronologi dalam sejarah?",
+          "englishGuide": "What is meant by chronology (kronologi) in history?",
+          "glossary": [
+            {
+              "term": "kronologi",
+              "en": "chronology"
+            },
+            {
+              "term": "susunan",
+              "en": "arrangement / order"
+            },
+            {
+              "term": "urutan masa",
+              "en": "time sequence"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "q7_str",
+      "role": "stretch",
+      "preStep": "Sebab ialah punca kejadian; akibat ialah kesan yang berlaku selepas itu.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Sekolah mengadakan hari gotong-royong. Akibatnya, kawasan sekolah menjadi bersih dan ceria. Apakah sebabnya?",
+        "options": [
+          "Sekolah mengadakan hari gotong-royong",
+          "Kawasan sekolah menjadi kotor",
+          "Murid tidak datang ke sekolah",
+          "Hujan turun sepanjang minggu"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Fahami sebab dan akibat sesuatu peristiwa.",
+          "params": {
+            "scene": "school"
+          }
+        },
+        "support": {
+          "audioText": "Sekolah mengadakan hari gotong-royong. Akibatnya, kawasan sekolah menjadi bersih dan ceria. Apakah sebabnya?",
+          "englishGuide": "The school held a gotong-royong clean-up day. As a result, the school became clean and cheerful. What was the cause?",
+          "glossary": [
+            {
+              "term": "sebab",
+              "en": "cause"
+            },
+            {
+              "term": "akibat",
+              "en": "effect / result"
+            },
+            {
+              "term": "gotong-royong",
+              "en": "community clean-up"
+            },
+            {
+              "term": "ceria",
+              "en": "cheerful"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "q8_trf",
+      "role": "transfer",
+      "preStep": "Fikirkan nilai positif yang kita pelajari daripada sejarah.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Mengapakah kita perlu mempelajari sejarah negara kita?",
+        "options": [
+          "Untuk mengambil iktibar dan memupuk rasa cinta akan negara",
+          "Untuk menghafal nombor telefon lama sahaja",
+          "Supaya kita melupakan budaya sendiri",
+          "Supaya kita tidak perlu belajar sains"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Gunakan ilmu sejarah untuk menjaga warisan negara.",
+          "params": {
+            "scene": "library"
+          }
+        },
+        "support": {
+          "audioText": "Mengapakah kita perlu mempelajari sejarah negara kita?",
+          "englishGuide": "Why do we need to learn our country history?",
+          "glossary": [
+            {
+              "term": "mengambil iktibar",
+              "en": "learn lessons from"
+            },
+            {
+              "term": "memupuk",
+              "en": "to nurture"
+            },
+            {
+              "term": "cinta akan negara",
+              "en": "love for the country"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "q9_ret",
+      "role": "retention",
+      "preStep": "Ingat semula perbezaan bahan asli dengan bahan olahan.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Diari asli tulisan seorang pejuang kemerdekaan ialah contoh ____.",
+        "options": [
+          "sumber primer",
+          "sumber sekunder",
+          "cerita rekaan",
+          "iklan televisyen"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Ulang kaji pantas: sumber primer vs sumber sekunder.",
+          "params": {
+            "scene": "timeline-scroll"
+          }
+        },
+        "support": {
+          "audioText": "Diari asli tulisan seorang pejuang kemerdekaan ialah contoh, tempat kosong.",
+          "englishGuide": "An original diary written by an independence fighter is an example of ____.",
+          "glossary": [
+            {
+              "term": "diari asli",
+              "en": "original diary"
+            },
+            {
+              "term": "pejuang kemerdekaan",
+              "en": "independence fighter"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

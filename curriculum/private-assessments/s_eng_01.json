@@ -1,0 +1,966 @@
+{
+  "lessonId": "s_eng_01",
+  "version": 1,
+  "language": "en",
+  "skillId": "kp2027_t1_eng_reading_grammar_connectors",
+  "prerequisite": {
+    "foundationCard": "In Form 1 English, match tense clues cleanly (Past Simple for finished past time like \"yesterday\", Present Simple for habits), and choose accurate connectors: \"because\" (reason), \"although\" (contrast), \"so\" (result)."
+  },
+  "mastery": {
+    "maxRescueCycles": 2,
+    "reviewDays": [
+      3,
+      7,
+      14
+    ],
+    "requireTransfer": true,
+    "xpPerIndependentCorrect": 25
+  },
+  "questions": [
+    {
+      "questionId": "q1_diag",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "brought"
+      ],
+      "tutorNote": {
+        "rationale": "Checks irregular Past Simple verb agreement.",
+        "source": "Form 1 English Textbook Unit 1: What Do You Like? (Reading & Grammar)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "brings"
+          ],
+          "hint": "\"Last Saturday\" is finished past time, so use the Past Simple form of \"bring\"."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "bringing",
+            "is bring"
+          ],
+          "hint": "\"Last Saturday\" is finished past time, so use the Past Simple form of \"bring\"."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "\"Last Saturday\" is finished past time, so use the Past Simple form of \"bring\"."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q1_diag_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Our class ____ a science museum in Kuala Lumpur last month.",
+            "options": [
+              "visited",
+              "visits",
+              "visiting",
+              "is visit"
+            ]
+          },
+          "acceptedAnswers": [
+            "visited"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "visits"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "visiting",
+                "is visit"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q1_diag_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "The team ____ the first-place medal at the tournament yesterday.",
+            "options": [
+              "won",
+              "wins",
+              "winning",
+              "is win"
+            ]
+          },
+          "acceptedAnswers": [
+            "won"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "wins"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "winning",
+                "is win"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q2_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Although"
+      ],
+      "tutorNote": {
+        "rationale": "Tests contrast conjunction (\"Although\") vs cause/result.",
+        "source": "Form 1 English Textbook Unit 1: What Do You Like? (Reading & Grammar)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Because"
+          ],
+          "hint": "Use a contrast connector when the second idea happens despite the first."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "So",
+            "Therefore"
+          ],
+          "hint": "Use a contrast connector when the second idea happens despite the first."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Use a contrast connector when the second idea happens despite the first."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q2_prac_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "____ the puzzle looked tricky at first, Joseph solved it in three minutes.",
+            "options": [
+              "Although",
+              "Because",
+              "So",
+              "Since"
+            ]
+          },
+          "acceptedAnswers": [
+            "Although"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Because"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "So",
+                "Since"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q2_prac_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "____ the library was busy, we still found a quiet table near the window.",
+            "options": [
+              "Although",
+              "Because",
+              "Therefore",
+              "So"
+            ]
+          },
+          "acceptedAnswers": [
+            "Although"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Because"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Therefore",
+                "So"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q3_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "because"
+      ],
+      "tutorNote": {
+        "rationale": "Checks cause-and-effect connector selection.",
+        "source": "Form 1 English Textbook Unit 1: What Do You Like? (Reading & Grammar)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "although"
+          ],
+          "hint": "The hot sunshine is the reason why they packed extra water."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "unless",
+            "but"
+          ],
+          "hint": "The hot sunshine is the reason why they packed extra water."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "The hot sunshine is the reason why they packed extra water."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q3_prac_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Joseph finished his homework early, ____ he had time to practise basketball.",
+            "options": [
+              "so",
+              "although",
+              "unless",
+              "because"
+            ]
+          },
+          "acceptedAnswers": [
+            "so"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "although"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "unless",
+                "because"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q3_prac_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "The science experiment worked accurately ____ the team measured every drop carefully.",
+            "options": [
+              "because",
+              "although",
+              "but",
+              "or"
+            ]
+          },
+          "acceptedAnswers": [
+            "because"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "although"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "but",
+                "or"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q4_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "is"
+      ],
+      "tutorNote": {
+        "rationale": "Checks Form 1 subject-verb agreement with prepositional phrases.",
+        "source": "Form 1 English Textbook Unit 1: What Do You Like? (Reading & Grammar)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "are"
+          ],
+          "hint": "The subject is \"list\" (singular), not \"rules\"."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "were",
+            "have"
+          ],
+          "hint": "The subject is \"list\" (singular), not \"rules\"."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "The subject is \"list\" (singular), not \"rules\"."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q4_prac_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "A box of fresh markers ____ sitting on the teacher desk.",
+            "options": [
+              "is",
+              "are",
+              "were",
+              "be"
+            ]
+          },
+          "acceptedAnswers": [
+            "is"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "are"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "were",
+                "be"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q4_prac_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Each of the Form 1 students ____ a personal library card.",
+            "options": [
+              "has",
+              "have",
+              "are having",
+              "were"
+            ]
+          },
+          "acceptedAnswers": [
+            "has"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "have"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "are having",
+                "were"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q5_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Their notebook"
+      ],
+      "tutorNote": {
+        "rationale": "Tests scanning comprehension on everyday school notices.",
+        "source": "Form 1 English Textbook Unit 1: What Do You Like? (Reading & Grammar)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Their own desktop monitor"
+          ],
+          "hint": "Check the sentence starting with \"Bring...\"."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "A badminton racket",
+            "A lab coat"
+          ],
+          "hint": "Check the sentence starting with \"Bring...\"."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Check the sentence starting with \"Bring...\"."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q5_prac_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Notice: \"Library books may be borrowed for 14 days and renewed once online before the due date.\" How long is the initial borrowing period?",
+            "options": [
+              "14 days",
+              "7 days",
+              "30 days",
+              "1 day"
+            ]
+          },
+          "acceptedAnswers": [
+            "14 days"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "7 days"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "30 days",
+                "1 day"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q5_prac_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Notice: \"Eco-Club recycling drop-off is open from 7:30 am to 8:00 am beside Gate B.\" Where should students drop off recyclables?",
+            "options": [
+              "Beside Gate B",
+              "Inside the canteen",
+              "At the sports field",
+              "In Computer Lab 2"
+            ]
+          },
+          "acceptedAnswers": [
+            "Beside Gate B"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Inside the canteen"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "At the sports field",
+                "In Computer Lab 2"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q6_str",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "Brief and clear without extra words"
+      ],
+      "tutorNote": {
+        "rationale": "Stretch vocabulary-in-context skill.",
+        "source": "Form 1 English Textbook Unit 1: What Do You Like? (Reading & Grammar)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Very long and confusing"
+          ],
+          "hint": "The clue \"only four short bullet points\" defines the word."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Written in tiny invisible ink",
+            "Missing all the main steps"
+          ],
+          "hint": "The clue \"only four short bullet points\" defines the word."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "The clue \"only four short bullet points\" defines the word."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q6_str_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Sentence: \"Even after two failed prototypes, Mei remained resilient and tested a smarter design.\" What does \"resilient\" mean?",
+            "options": [
+              "Able to recover and keep trying after setbacks",
+              "Quick to give up immediately",
+              "Unwilling to learn from mistakes",
+              "Always angry at teammates"
+            ]
+          },
+          "acceptedAnswers": [
+            "Able to recover and keep trying after setbacks"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Quick to give up immediately"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Unwilling to learn from mistakes",
+                "Always angry at teammates"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q6_str_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Sentence: \"The two maps were identical, sharing every single road and label.\" What does \"identical\" mean?",
+            "options": [
+              "Exactly the same",
+              "Completely opposite",
+              "Outdated and torn",
+              "Drawn without labels"
+            ]
+          },
+          "acceptedAnswers": [
+            "Exactly the same"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Completely opposite"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Outdated and torn",
+                "Drawn without labels"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q7_str",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "When the bell rang, the students packed their bags and walked to the hall."
+      ],
+      "tutorNote": {
+        "rationale": "Stretch tense-consistency check.",
+        "source": "Form 1 English Textbook Unit 1: What Do You Like? (Reading & Grammar)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "When the bell rang, the students pack their bags and walking to the hall."
+          ],
+          "hint": "Both actions happened in the past: \"rang\", \"packed\", \"walked\"."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "When the bell rings, the students packed their bags yesterday.",
+            "When the bell ringing, the students walked to the hall."
+          ],
+          "hint": "Both actions happened in the past: \"rang\", \"packed\", \"walked\"."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Both actions happened in the past: \"rang\", \"packed\", \"walked\"."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q7_str_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pick the sentence with consistent past tense:",
+            "options": [
+              "She opened the sketchbook, drew a quick diagram, and labelled each part.",
+              "She opened the sketchbook, draws a quick diagram, and labelling each part.",
+              "She opens the sketchbook, drew a quick diagram, and labelled each part.",
+              "She opening the sketchbook and drew a quick diagram."
+            ]
+          },
+          "acceptedAnswers": [
+            "She opened the sketchbook, drew a quick diagram, and labelled each part."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "She opened the sketchbook, draws a quick diagram, and labelling each part."
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "She opens the sketchbook, drew a quick diagram, and labelled each part.",
+                "She opening the sketchbook and drew a quick diagram."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q7_str_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pick the sentence with clean Present Simple parallelism:",
+            "options": [
+              "He reads the prompt, checks the clues, and selects the best answer.",
+              "He reads the prompt, checked the clues, and selecting the best answer.",
+              "He reading the prompt, checks the clues, and selects the best answer.",
+              "He readed the prompt and selects the best answer."
+            ]
+          },
+          "acceptedAnswers": [
+            "He reads the prompt, checks the clues, and selects the best answer."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "He reads the prompt, checked the clues, and selecting the best answer."
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "He reading the prompt, checks the clues, and selects the best answer.",
+                "He readed the prompt and selects the best answer."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q8_trf",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "A short evening walk offers simple health and study benefits with no equipment needed."
+      ],
+      "tutorNote": {
+        "rationale": "Transfer reading-summary skill for Form 1 English.",
+        "source": "Form 1 English Textbook Unit 1: What Do You Like? (Reading & Grammar)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "You must buy expensive gym equipment to sleep well."
+          ],
+          "hint": "Look for the sentence that captures all three benefits without exaggerating."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Studying after dinner is forbidden for teenagers.",
+            "Walking only helps professional runners."
+          ],
+          "hint": "Look for the sentence that captures all three benefits without exaggerating."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Look for the sentence that captures all three benefits without exaggerating."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q8_trf_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Passage: \"Keeping a weekly checklist reduces forgotten homework, breaks big projects into calm daily steps, and frees up weekend time.\" Which summary fits best?",
+            "options": [
+              "A weekly checklist helps students stay organized and finish work calmly.",
+              "Checklists double the amount of homework each week.",
+              "Weekends should only be spent writing checklists.",
+              "Big projects should always be done in one night."
+            ]
+          },
+          "acceptedAnswers": [
+            "A weekly checklist helps students stay organized and finish work calmly."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Checklists double the amount of homework each week."
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Weekends should only be spent writing checklists.",
+                "Big projects should always be done in one night."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q8_trf_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Passage: \"Labelled recycling bins at school make sorting paper and plastic effortless, cutting canteen waste in half within one term.\" Which summary is best?",
+            "options": [
+              "Clear recycling bins make sorting easy and sharply reduce school waste.",
+              "Canteens no longer serve food during the school term.",
+              "Plastic cannot be sorted in school bins.",
+              "Waste doubled after bins were labelled."
+            ]
+          },
+          "acceptedAnswers": [
+            "Clear recycling bins make sorting easy and sharply reduce school waste."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Canteens no longer serve food during the school term."
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Plastic cannot be sorted in school bins.",
+                "Waste doubled after bins were labelled."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q9_ret",
+      "tag": "retention",
+      "acceptedAnswers": [
+        "many"
+      ],
+      "tutorNote": {
+        "rationale": "Retention check on countable vs uncountable quantifiers.",
+        "source": "Form 1 English Textbook Unit 1: What Do You Like? (Reading & Grammar)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "much"
+          ],
+          "hint": "\"Pages\" can be counted (1 page, 2 pages), so use \"many\"."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "little",
+            "amount"
+          ],
+          "hint": "\"Pages\" can be counted (1 page, 2 pages), so use \"many\"."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "\"Pages\" can be counted (1 page, 2 pages), so use \"many\"."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q9_ret_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "We do not have ____ time left before the assembly begins.",
+            "options": [
+              "much",
+              "many",
+              "few",
+              "several"
+            ]
+          },
+          "acceptedAnswers": [
+            "much"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "many"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "few",
+                "several"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q9_ret_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "There are ____ interesting science magazines on the top shelf.",
+            "options": [
+              "many",
+              "much",
+              "little",
+              "less"
+            ]
+          },
+          "acceptedAnswers": [
+            "many"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "much"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "little",
+                "less"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
