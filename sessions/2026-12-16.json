@@ -974,12 +974,12 @@
               "type": "mcq",
               "prompt": "Why are electrical wires covered with plastic on the outside?",
               "options": [
-                "Plastic is an insulator that protects us from electric shock",
                 "Plastic makes electricity flow faster",
+                "Plastic is an insulator that protects us from electric shock",
                 "Plastic is heavier than copper",
                 "Plastic creates new electricity"
               ],
-              "answer": 0,
+              "answer": 1,
               "explain": "Plastic is an insulator, keeping our hands safe from electric shock."
             }
           }
@@ -1181,13 +1181,13 @@
             },
             "retryVariant": {
               "type": "input",
-              "placeholder": "Type is or are",
-              "prompt": "Type the correct verb (is / are): A jar of colourful marbles ___ sitting on the study shelf.",
-              "answerText": "is",
+              "placeholder": "Type was or were",
+              "prompt": "Type the correct verb (was / were): A jar of colourful marbles ___ sitting on the study shelf yesterday.",
+              "answerText": "was",
               "acceptedAnswers": [
-                "is"
+                "was"
               ],
-              "explain": "is — ignore 'of colourful marbles'; the main subject is 'A jar' (singular), so use 'is'."
+              "explain": "was — ignore 'of colourful marbles'; the main subject is 'A jar' (singular, past tense), so use 'was'."
             }
           }
         },
@@ -2279,12 +2279,12 @@
               "type": "mcq",
               "prompt": "Which hazard symbol shows a skull and crossbones?",
               "options": [
-                "Toxic / Poisonous",
                 "Flammable",
+                "Toxic / Poisonous",
                 "Explosive",
                 "Irritant"
               ],
-              "answer": 0,
+              "answer": 1,
               "explain": "Skull and crossbones warns that a substance is Toxic / Poisonous."
             }
           }
@@ -2500,12 +2500,12 @@
               "type": "mcq",
               "prompt": "Choose the sentence that is 100% grammatically CORRECT:",
               "options": [
-                "Because the lab instructions were clear, everyone finished safely.",
                 "Because the lab instructions were clear, so everyone finished safely.",
+                "Because the lab instructions were clear, everyone finished safely.",
                 "Although the lab instructions were clear, but everyone finished safely.",
                 "Because the lab instructions was clear, everyone finished safely."
               ],
-              "answer": 0,
+              "answer": 1,
               "explain": "'Because the lab instructions were clear, everyone finished safely.' avoids the 'Because...so' trap and matches plural 'instructions' with 'were'."
             }
           }
