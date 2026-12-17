@@ -205,3 +205,9 @@ CREATE TABLE IF NOT EXISTS tech_support_logs (
 ) STRICT;
 CREATE INDEX IF NOT EXISTS tech_logs_by_student ON tech_support_logs(student_id, created_at);
 CREATE INDEX IF NOT EXISTS tech_logs_by_status ON tech_support_logs(status, created_at);
+
+CREATE TABLE IF NOT EXISTS quiz_locks (
+  instance_id TEXT PRIMARY KEY NOT NULL,
+  student_id TEXT NOT NULL REFERENCES students(student_id),
+  locked_at INTEGER NOT NULL
+) STRICT;

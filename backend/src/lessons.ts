@@ -1,6 +1,6 @@
 import {day,fail,now,sign,stmt} from './core.ts'
 import type {Env,Row,Student} from './core.ts'
-import {ensureMilestones,getGameState,getLessonMtpcStats,getTotalXp,streakBonusPct} from './game.ts'
+import {ensureMilestones,getGameState,getLessonMtpcStats,getTotalXp,isSoftLaunchNoLossWeek,streakBonusPct} from './game.ts'
 import {isSecondarySubject,subjectPriority,todaySchedule} from './schedule.ts'
 
 export const shuffleSeed=(secret:string,instanceId:string)=>sign(secret,'shuffle:'+instanceId)
@@ -118,7 +118,7 @@ export async function daily(env:Env,s:Student,t=now()){
   const history=(await stmt(db,`SELECT i.skill_id,i.question_id,i.cycle,i.review_day,a.correct,a.submitted_at,
     json_extract(a.acknowledged_json,'$.next') follow FROM attempts a JOIN question_instances i USING(instance_id)
     WHERE a.student_id=? ORDER BY a.rowid DESC`,id).all<Row>()).results
-  const skippedRows=(await stmt(db,'SELECT lesson_id,question_id FROM tech_support_logs WHERE student_id=? AND safe_skip_used=1',id).all<Row>()).results
+  const skippedRows=(await stmt(db,"SELECT lesson_id,question_id FROM tech_support_logs WHERE student_id=? AND safe_skip_used=1 AND status='OPEN'",id).all<Row>()).results
   const skipped=new Set<string>(skippedRows.map(r=>`${String(r.lesson_id)}:${String(r.question_id)}`))
   const schedule=todaySchedule(s.year_level,t)
   const isLife=(r:Row)=>JSON.parse(r.public_json).subject==='Life Quest'
@@ -188,13 +188,15 @@ export async function daily(env:Env,s:Student,t=now()){
 
   async function enrichMeta(instRow:Row){
     const pub=JSON.parse(String(instRow.public_json)) as Row
-    const [mRow,hRow,stats]=await Promise.all([
+    const [mRow,qLockRow,hRow,stats]=await Promise.all([
       stmt(db,'SELECT mode FROM instance_modes WHERE instance_id=?',instRow.instance_id).first<Row>(),
+      stmt(db,'SELECT 1 AS locked FROM quiz_locks WHERE instance_id=?',instRow.instance_id).first<Row>(),
       stmt(db,"SELECT COUNT(*) AS n FROM integrity_signals WHERE student_id=? AND instance_id=? AND signal_code LIKE 'help:%'",id,instRow.instance_id).first<Row>(),
       getLessonMtpcStats(db,id,String(instRow.lesson_id),pub)
     ])
     return {
       lockedMode:mRow?(mRow.mode==='fitb'?'fitb':'mtpc'):null,
+      quizLocked:!!qLockRow || !!mRow,
       mtpcUsed:stats.mtpcUsed,
       mtpcCap:stats.mtpcCap,
       tutorUsed:Number(hRow?.n)||0
@@ -257,6 +259,7 @@ export async function summary(db:D1Database,s:Student,t=now()){
     bestStreak:gs.bestStreak,
     nextStreakBonusPct:streakBonusPct(gs.streak+1),
     fraudWarningsUsed:gs.fraudWarningsUsed,
+    softLaunchNoLoss:isSoftLaunchNoLossWeek(t),
     milestones:milestones.map(m=>({
       tier:Number(m.tier),
       tierName:String(m.tier_name),

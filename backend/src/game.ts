@@ -1,25 +1,30 @@
-import {fail,json,now,shape,stmt} from './core.ts'
+import {day,fail,json,now,shape,stmt} from './core.ts'
 import type {Row,Student} from './core.ts'
 import {isFitbEligible,isSecondarySubject} from './schedule.ts'
 
+export function isSoftLaunchNoLossWeek(t=now()):boolean{
+  const d=day(t)
+  return d>='2026-12-21' && d<='2026-12-27'
+}
+
 export const DEFAULT_MILESTONES_JOHN=[
-  {tier:1,tierName:'Starter Spark',targetXp:800,rewardText:'Pick weekend dessert or +30 min hobby time'},
-  {tier:2,tierName:'Steady Climber',targetXp:1600,rewardText:'Choose Sunday family meal or RM 25 book/stationery credit'},
-  {tier:3,tierName:'Pilot Champion',targetXp:3200,rewardText:'Movie outing or RM 50 toy / Lego fund'},
-  {tier:4,tierName:'Term Warrior',targetXp:6500,rewardText:'Special activity outing or RM 100 wish-list item'},
-  {tier:5,tierName:'Semester Master',targetXp:10000,rewardText:'Major milestone gift (RM 150) + celebration dinner'},
-  {tier:6,tierName:'Half-Year Legend',targetXp:20000,rewardText:'Big family experience or hobby upgrade'},
-  {tier:7,tierName:'2027 Grand Scholar',targetXp:36000,rewardText:'Year-end grand reward (fill in Mom & Dad target!)'}
+  {tier:1,tierName:'Starter Spark',targetXp:800,rewardText:'??? Mystery Reward (Revealed by Mom & Dad)'},
+  {tier:2,tierName:'Steady Climber',targetXp:1600,rewardText:'??? Mystery Reward (Revealed by Mom & Dad)'},
+  {tier:3,tierName:'Pilot Champion',targetXp:3200,rewardText:'??? Mystery Reward (Revealed by Mom & Dad)'},
+  {tier:4,tierName:'Term Warrior',targetXp:6500,rewardText:'??? Mystery Reward (Revealed by Mom & Dad)'},
+  {tier:5,tierName:'Semester Master',targetXp:10000,rewardText:'??? Mystery Reward (Revealed by Mom & Dad)'},
+  {tier:6,tierName:'Half-Year Legend',targetXp:20000,rewardText:'??? Mystery Reward (Revealed by Mom & Dad)'},
+  {tier:7,tierName:'2027 Grand Scholar',targetXp:36000,rewardText:'??? Mystery Grand Reward (Revealed by Mom & Dad)'}
 ]
 
 export const DEFAULT_MILESTONES_JOSEPH=[
-  {tier:1,tierName:'Starter Spark',targetXp:1000,rewardText:'Pick weekend dessert or +30 min hobby time'},
-  {tier:2,tierName:'Steady Climber',targetXp:2000,rewardText:'Choose Sunday family meal or RM 30 book/hobby credit'},
-  {tier:3,tierName:'Pilot Champion',targetXp:4000,rewardText:'Movie outing or RM 60 coding / Lego / book fund'},
-  {tier:4,tierName:'Term Warrior',targetXp:8000,rewardText:'Special activity outing or RM 100 wish-list item'},
-  {tier:5,tierName:'Semester Master',targetXp:12000,rewardText:'Major milestone gift (RM 180) + celebration dinner'},
-  {tier:6,tierName:'Half-Year Legend',targetXp:24000,rewardText:'Big family experience or tech/hobby upgrade'},
-  {tier:7,tierName:'2027 Grand Scholar',targetXp:44000,rewardText:'Year-end grand reward (fill in Mom & Dad target!)'}
+  {tier:1,tierName:'Starter Spark',targetXp:1000,rewardText:'??? Mystery Reward (Revealed by Mom & Dad)'},
+  {tier:2,tierName:'Steady Climber',targetXp:2000,rewardText:'??? Mystery Reward (Revealed by Mom & Dad)'},
+  {tier:3,tierName:'Pilot Champion',targetXp:4000,rewardText:'??? Mystery Reward (Revealed by Mom & Dad)'},
+  {tier:4,tierName:'Term Warrior',targetXp:8000,rewardText:'??? Mystery Reward (Revealed by Mom & Dad)'},
+  {tier:5,tierName:'Semester Master',targetXp:12000,rewardText:'??? Mystery Reward (Revealed by Mom & Dad)'},
+  {tier:6,tierName:'Half-Year Legend',targetXp:24000,rewardText:'??? Mystery Reward (Revealed by Mom & Dad)'},
+  {tier:7,tierName:'2027 Grand Scholar',targetXp:44000,rewardText:'??? Mystery Grand Reward (Revealed by Mom & Dad)'}
 ]
 
 export function streakMultiplier(streakAfter:number):number{
@@ -152,6 +157,16 @@ export async function lockMode(db:D1Database,s:Student,b:Row,t=now()){
   const countsTowardCap=!secondary && fitbOk && baseQ?.role!=='stretch' && baseQ?.role!=='retention'
   const nextUsed=(finalMode==='mtpc' && countsTowardCap)?mtpcUsed+1:mtpcUsed
   return json({instanceId,mode:finalMode,locked:true,alreadyLocked:false,mtpcUsed:nextUsed,mtpcCap})
+}
+
+export async function lockQuiz(db:D1Database,s:Student,b:Row,t=now()){
+  shape(b,'instanceId')
+  const {instanceId}=b
+  if(typeof instanceId!=='string' || !instanceId) fail(400,'INVALID_REQUEST')
+  const inst=await stmt(db,'SELECT instance_id,closed_at FROM question_instances WHERE instance_id=? AND student_id=?',instanceId,s.student_id).first<Row>()
+  if(!inst || inst.closed_at!==null) fail(404,'NOT_FOUND')
+  await stmt(db,'INSERT OR IGNORE INTO quiz_locks(instance_id,student_id,locked_at) VALUES(?,?,?)',instanceId,s.student_id,t).run()
+  return json({instanceId,quizLocked:true,lockedAt:t})
 }
 
 export async function reportFraud(db:D1Database,s:Student,b:Row,t=now()){

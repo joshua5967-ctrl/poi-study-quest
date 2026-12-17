@@ -1,4 +1,4 @@
-import test from 'node:test'
+﻿import test from 'node:test'
 import assert from 'node:assert/strict'
 import {DatabaseSync} from 'node:sqlite'
 import {readFileSync} from 'node:fs'
@@ -921,4 +921,47 @@ test('gemini tech support report, penalty-free safe skip, daily cap, and parent 
   const resolved=ov2.techLogs.find(x=>x.logId===rep1.logId)
   assert.equal(resolved.status,'RESOLVED')
   assert.equal(resolved.parentNote,'Checked tablet & fixed image')
+})
+
+test('server-side quiz lock, safe-skip re-queue after parent resolve, and week 1 no-loss soft launch',async t=>{
+  const {env,api,login}=fixture(t)
+  env.PARENT_PASSCODE='851227'
+  await login('john')
+
+  const d1=await api('session/daily',{})
+  assert.ok(d1.item)
+  assert.equal(d1.quizLocked,false)
+  const lk=await api('session/lock-quiz',{instanceId:d1.item.instanceId})
+  assert.equal(lk.quizLocked,true)
+  const d2=await api('session/daily',{})
+  assert.equal(d2.item.instanceId,d1.item.instanceId)
+  assert.equal(d2.quizLocked,true)
+
+  const rep=await api('support/report',{instanceId:d1.item.instanceId,category:'broken_question',note:'Glitch test',diagnostics:{}})
+  const sk=await api('support/safe-skip',{logId:rep.logId,instanceId:d1.item.instanceId})
+  assert.equal(sk.skipped,true)
+  const d3=await api('session/daily',{})
+  assert.notEqual(d3.item.questionId,d1.item.questionId)
+  const pLogin=await worker.fetch(new Request(origin+'/api/parent/login',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify({passcode:'851227'})}),env)
+  const pCookie=pLogin.headers.get('Set-Cookie').split(';')[0]
+  const resResp=await worker.fetch(new Request(origin+'/api/parent/tech-resolve',{method:'POST',headers:{Origin:origin,Cookie:pCookie,'Content-Type':'application/json'},body:JSON.stringify({logId:rep.logId,status:'RESOLVED',parentNote:'Fixed and ready for retry'})}),env)
+  assert.equal(resResp.status,200)
+  if(d3.item.prompt.kind==='choice' && isFitbEligible(d3.item.prompt)){await api('attempt/mode',{instanceId:d3.item.instanceId,mode:'mtpc'})}
+  await api('attempt/submit',body(d3.item,answer(d3.item)))
+  const d4=await api('session/daily',{})
+  assert.equal(d4.item.questionId,d1.item.questionId)
+
+  const {submit}=await import('../backend/src/grading.ts')
+  const {isSoftLaunchNoLossWeek}=await import('../backend/src/game.ts')
+  const tWeek1=Math.floor(Date.parse('2026-12-22T10:30:00+08:00')/1000)
+  const tWeek2=Math.floor(Date.parse('2026-12-28T10:30:00+08:00')/1000)
+  assert.equal(isSoftLaunchNoLossWeek(tWeek1),true)
+  assert.equal(isSoftLaunchNoLossWeek(tWeek2),false)
+  if(d4.item.prompt.kind==='choice' && isFitbEligible(d4.item.prompt)){await api('attempt/mode',{instanceId:d4.item.instanceId,mode:'fitb'})}
+  const sRow=await env.DB.prepare('SELECT * FROM students WHERE login_name=?').bind('john').first()
+  await env.DB.prepare('UPDATE question_instances SET expires_at=? WHERE instance_id=?').bind(tWeek1+86400,d4.item.instanceId).run()
+  const wrongRec=await submit(env,sRow,{attemptId:crypto.randomUUID(),instanceId:d4.item.instanceId,answer:(d4.item.prompt.kind==='choice'?d4.item.prompt.options.find(o=>o!==answer(d4.item)):'DEFINITELY_WRONG_XYZ')},tWeek1)
+  assert.equal(wrongRec.correct,false)
+  assert.equal(wrongRec.xpDelta,0)
+  assert.equal(wrongRec.softLaunchNoLoss,true)
 })

@@ -1,7 +1,7 @@
 import {equal,fail,now,shape,sign,stmt} from './core.ts'
 import type {Env,Row,Student} from './core.ts'
 import {checkFitbEquivalence,coachLifeQuest,coachWrongAnswer} from './ai.ts'
-import {getGameState,levenshtein1,streakBonusPct,streakMultiplier} from './game.ts'
+import {getGameState,isSoftLaunchNoLossWeek,levenshtein1,streakBonusPct,streakMultiplier} from './game.ts'
 import {guard,issue,item,material,shuffleSeed} from './lessons.ts'
 import {isFitbEligible,isSecondarySubject} from './schedule.ts'
 import {norm} from './json.ts'
@@ -123,6 +123,7 @@ export async function submit(env:Env,s:Student,b:Row,t=now()){
     actions.push(stmt(db,'INSERT OR IGNORE INTO instance_modes(instance_id,student_id,mode,typo_used,locked_at) VALUES(?,?,?,0,?)',instanceId,id,lockedMode,t))
   }
 
+  const noLoss=isSoftLaunchNoLossWeek(t)
   if(!isReflection && lockedMode){
     const gs=await getGameState(db,id,t)
     let nextStreak=gs.streak
@@ -137,7 +138,7 @@ export async function submit(env:Env,s:Student,b:Row,t=now()){
       streakBonusOut=streakBonusPct(nextStreak)
     }else if(cycle===0 && !correct){
       nextStreak=0
-      adjDelta=lockedMode==='fitb'?-10:-5
+      adjDelta=noLoss?0:(lockedMode==='fitb'?-10:-5)
       xpDelta=adjDelta
       streakBonusOut=0
     }else if(cycle===1 && correct){
@@ -147,7 +148,7 @@ export async function submit(env:Env,s:Student,b:Row,t=now()){
       streakBonusOut=0
     }else if(cycle===1 && !correct){
       nextStreak=0
-      adjDelta=lockedMode==='fitb'?-15:-10
+      adjDelta=noLoss?0:(lockedMode==='fitb'?-15:-10)
       xpDelta=adjDelta
       streakBonusOut=0
     }else{
@@ -199,7 +200,7 @@ export async function submit(env:Env,s:Student,b:Row,t=now()){
     acknowledged:true,attemptId,instanceId,submittedAt:t,correct,xpDelta,skillId,mastery,next,
     submittedAnswer:answer.trim(),
     ...(isReflection?{reflection:true,spotOn,coachFeedback,spotOnTip}:{}),
-    ...(lockedMode?{mode:lockedMode,streak:streakOut,streakBonusPct:streakBonusOut}:{})
+    ...(lockedMode?{mode:lockedMode,streak:streakOut,streakBonusPct:streakBonusOut,softLaunchNoLoss:noLoss}:{})
   }
   actions.push(
     stmt(db,'INSERT INTO attempts VALUES(?,?,?,?,?,?,?)',attemptId,id,instanceId,hash,+correct,JSON.stringify(receipt),t),

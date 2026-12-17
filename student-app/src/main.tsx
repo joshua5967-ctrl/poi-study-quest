@@ -167,12 +167,14 @@ function BrainBreak({completedSubject,nextSubject,onContinue}:{
 function GameRulesBar({summary}:{summary?:Summary}){
   const streak=summary?.streak??0
   const nextBonus=summary?.nextStreakBonusPct??0
+  const noLoss=!!summary?.softLaunchNoLoss
   return <details className="rules-bar" aria-label="XP and Fair Play Rules">
     <summary className="rules-head">
       <span className="rules-title">🎮 XP &amp; Fair-Play Rules <span className="rules-toggle-hint">(Tap to view)</span></span>
-      <span className="rules-streak">🔥 Streak: {streak} {nextBonus>0?`(Next 1st-try: +${nextBonus}%)`:'(4th = +10% … 8th+ = +50%)'}</span>
+      <span className="rules-streak">{noLoss?'🌱 Week 1 No-Loss · ':''}🔥 Streak: {streak} {nextBonus>0?`(Next 1st-try: +${nextBonus}%)`:'(4th = +10% … 8th+ = +50%)'}</span>
     </summary>
     <div className="rules-grid">
+      {noLoss && <span className="rules-chip">🌱 Week 1 Soft Launch (21–27 Dec): 0 XP lost on wrong answers while learning the app!</span>}
       <span className="rules-chip">✍️ FITB: 1st +40 / −10 · 2nd +25 / −15 (1 typo free)</span>
       <span className="rules-chip">🔘 MTPC: 1st +20 / −5 · 2nd +10 / −10 (50% cap Block 1)</span>
       <span className="rules-chip">💭 Sat–Sun Life Quest: +25 XP (+38 XP Spot-On +50%)</span>
@@ -220,6 +222,7 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
   const [feedback,setFeedback]=useState<{text:string,ok:boolean,id:number,reduced:boolean}|null>(null),[status,setStatus]=useState('Loading your lesson…')
   const [fraudBanner,setFraudBanner]=useState<{message:string,severe:boolean}|null>(null)
   const [modeLocks,setModeLocks]=useState<Record<string,'fitb'|'mtpc'>>({})
+  const [quizLockedByInst,setQuizLockedByInst]=useState<Record<string,boolean>>({})
   const [mtpcByLesson,setMtpcByLesson]=useState<Record<string,number>>({})
   const [mtpcCapByLesson,setMtpcCapByLesson]=useState<Record<string,number>>({})
   const [tutorUsedByInst,setTutorUsedByInst]=useState<Record<string,number>>({})
@@ -268,6 +271,11 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
 
   function handleLiveSync(instanceId:string,stage:'tutor'|'confirm'|'quiz'|'idle',draftAnswer:string){
     void api('session/live',{instanceId,stage,draftAnswer},id).catch(()=>{})
+  }
+
+  function handleLockQuiz(instanceId:string){
+    setQuizLockedByInst(prev=>({...prev,[instanceId]:true}))
+    void api('session/lock-quiz',{instanceId},id).catch(()=>{})
   }
 
   useEffect(()=>{
@@ -324,7 +332,7 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
         setAnswer('')
         const bonusNote=(receipt.streakBonusPct && receipt.streakBonusPct>0 && receipt.streak)
           ?` (🔥 ${receipt.streak}-streak · +${receipt.streakBonusPct}%)`:''
-        const xpLossNote=receipt.xpDelta<0?`${receipt.xpDelta} XP · `:''
+        const xpLossNote=receipt.xpDelta<0?`${receipt.xpDelta} XP · `:(receipt.softLaunchNoLoss && !receipt.correct?'0 XP lost (Week 1 Soft Launch) · ':'')
         const lqText=receipt.spotOn
           ?`🌟 SPOT-ON! +${receipt.xpDelta} XP (+50% Bonus!) · ${receipt.coachFeedback||'Amazing thoughtful reflection!'}`
           :`💭 +${receipt.xpDelta} XP · ${receipt.coachFeedback||'Thanks for sharing your real thoughts!'}${receipt.spotOnTip?' ✨ Next time for +50% Spot-On: '+receipt.spotOnTip:''}`
@@ -346,7 +354,7 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
       if(!keptForTypo){
         const data=await api<{
           item:Item|null,blocks?:BlockProgress[],schedule?:ScheduleSummary,
-          lockedMode?:'fitb'|'mtpc'|null,mtpcUsed?:number,mtpcCap?:number,tutorUsed?:number
+          lockedMode?:'fitb'|'mtpc'|null,quizLocked?:boolean,mtpcUsed?:number,mtpcCap?:number,tutorUsed?:number
         }>('session/daily',{},id,signal)
         const nextBlocks=data.blocks??[]
         setBlocks(nextBlocks)
@@ -355,6 +363,9 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
         if(data.item){
           if(data.lockedMode){
             setModeLocks(prev=>({...prev,[data.item!.instanceId]:data.lockedMode!}))
+          }
+          if(data.quizLocked){
+            setQuizLockedByInst(prev=>({...prev,[data.item!.instanceId]:true}))
           }
           if(typeof data.mtpcUsed==='number'){
             setMtpcByLesson(prev=>({...prev,[data.item!.lesson.lessonId]:data.mtpcUsed!}))
@@ -495,12 +506,14 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
         {brainBreak?<BrainBreak completedSubject={brainBreak.completedSubject} nextSubject={brainBreak.nextSubject} onContinue={()=>setBrainBreak(null)}/>:
           item?<Lesson key={item.instanceId} item={item} answer={answer} change={change} send={send} busy={busy}
             lockedMode={modeLocks[item.instanceId]??null}
+            quizLockedServer={!!quizLockedByInst[item.instanceId]}
             isSecondaryBlock={isSecondaryBlock}
             mtpcUsed={mtpcByLesson[item.lesson.lessonId]??0}
             mtpcCapServer={mtpcCapByLesson[item.lesson.lessonId]}
             tutorUsedServer={tutorUsedByInst[item.instanceId]??0}
             blockTotal={activeBlock?.total??4}
             onLockMode={mode=>handleLockMode(item.instanceId,item.lesson.lessonId,mode)}
+            onLockQuiz={()=>handleLockQuiz(item.instanceId)}
             onFraudSignal={sig=>handleFraudSignal(item.instanceId,sig)}
             onAskTutor={kind=>handleAskTutor(item.instanceId,kind)}
             onLiveSync={(stage,draft)=>handleLiveSync(item.instanceId,stage,draft)}
@@ -514,10 +527,11 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
   </main>
 }
 
-function Lesson({item,answer,change,send,busy,lockedMode,isSecondaryBlock,mtpcUsed,mtpcCapServer,tutorUsedServer,blockTotal,onLockMode,onFraudSignal,onAskTutor,onLiveSync,onOpenLibrary}:{
+function Lesson({item,answer,change,send,busy,lockedMode,quizLockedServer,isSecondaryBlock,mtpcUsed,mtpcCapServer,tutorUsedServer,blockTotal,onLockMode,onLockQuiz,onFraudSignal,onAskTutor,onLiveSync,onOpenLibrary}:{
   item:Item,answer:string,change:(s:string)=>void,send:()=>void,busy:boolean,
-  lockedMode:'fitb'|'mtpc'|null,isSecondaryBlock:boolean,mtpcUsed:number,mtpcCapServer?:number,tutorUsedServer:number,blockTotal:number,
+  lockedMode:'fitb'|'mtpc'|null,quizLockedServer:boolean,isSecondaryBlock:boolean,mtpcUsed:number,mtpcCapServer?:number,tutorUsedServer:number,blockTotal:number,
   onLockMode:(mode:'fitb'|'mtpc')=>Promise<'fitb'|'mtpc'|null>,
+  onLockQuiz:()=>void,
   onFraudSignal:(signal:string)=>Promise<void>,
   onAskTutor:(kind:'simpler'|'example')=>Promise<{helpText:string,remaining:number,capped?:boolean}>,
   onLiveSync:(stage:'tutor'|'confirm'|'quiz'|'idle',draftAnswer:string)=>void,
@@ -530,7 +544,7 @@ function Lesson({item,answer,change,send,busy,lockedMode,isSecondaryBlock,mtpcUs
   const widgets=showIntroWidgets?l.widgets:[]
   const total=cards.length+widgets.length
   const [quizLocked,setQuizLocked]=useState(()=>{
-    if(total===0 || isRetry || !!lockedMode) return true
+    if(total===0 || isRetry || !!lockedMode || quizLockedServer) return true
     try{return sessionStorage.getItem('poi_quiz_lock_'+item.instanceId)==='1'}catch{return false}
   })
   const [step,setStep]=useState(()=>quizLocked?total:0)
@@ -556,13 +570,13 @@ function Lesson({item,answer,change,send,busy,lockedMode,isSecondaryBlock,mtpcUs
   const onQuestionStep=step>=total
 
   useEffect(()=>{
-    if(lockedMode && !quizLocked){
+    if((lockedMode || quizLockedServer) && !quizLocked){
       setQuizLocked(true)
       setStep(total)
       setConfirmStart(false)
       try{sessionStorage.setItem('poi_quiz_lock_'+item.instanceId,'1')}catch{}
     }
-  },[lockedMode,quizLocked,total,item.instanceId])
+  },[lockedMode,quizLockedServer,quizLocked,total,item.instanceId])
 
   useEffect(()=>{
     const stage:'tutor'|'confirm'|'quiz'=onQuestionStep?'quiz':(confirmStart?'confirm':'tutor')
@@ -593,13 +607,22 @@ function Lesson({item,answer,change,send,busy,lockedMode,isSecondaryBlock,mtpcUs
 
   useEffect(()=>{
     if(!onQuestionStep || isReflection) return
-    const onHide=()=>{if(document.hidden) blurCount.current+=1}
-    const onBlur=()=>{blurCount.current+=1}
-    document.addEventListener('visibilitychange',onHide)
-    window.addEventListener('blur',onBlur)
+    let awaySince:number|null=null
+    const markAway=()=>{if(awaySince===null) awaySince=Date.now()}
+    const markBack=()=>{
+      if(awaySince!==null){
+        if(Date.now()-awaySince>=4000) blurCount.current+=1
+        awaySince=null
+      }
+    }
+    const onVis=()=>{if(document.hidden) markAway(); else markBack()}
+    document.addEventListener('visibilitychange',onVis)
+    window.addEventListener('blur',markAway)
+    window.addEventListener('focus',markBack)
     return ()=>{
-      document.removeEventListener('visibilitychange',onHide)
-      window.removeEventListener('blur',onBlur)
+      document.removeEventListener('visibilitychange',onVis)
+      window.removeEventListener('blur',markAway)
+      window.removeEventListener('focus',markBack)
     }
   },[onQuestionStep,isReflection,item.instanceId])
 
@@ -667,6 +690,7 @@ function Lesson({item,answer,change,send,busy,lockedMode,isSecondaryBlock,mtpcUs
         {isReflection && <div className="reflect-box" lang="en">
           <p className="reflect-note">💭 Think honestly in your own words! Gemini Coach will guide you if your answer is too short or off-topic (0 XP lost).</p>
           <p className="spoton-tip">✨ <strong>How to earn +50% Spot-On Bonus (+38 XP instead of +25 XP):</strong> 1) Stay on the topic · 2) Explain <em>why</em> clearly · 3) Add a real-life example or next step.</p>
+          <p className="reflect-note">👨‍👩‍👦 <strong>Parent note:</strong> Mum &amp; Dad read your Life Quest answers so they can understand your interests and support you.</p>
           {p.clarification && <>
             <button type="button" className={'lang-btn'+(showClarify?' active':'')} aria-expanded={showClarify}
               onClick={()=>setShowClarify(v=>!v)}>
@@ -740,6 +764,7 @@ function Lesson({item,answer,change,send,busy,lockedMode,isSecondaryBlock,mtpcUs
           setConfirmStart(false)
           setQuizLocked(true)
           try{sessionStorage.setItem('poi_quiz_lock_'+item.instanceId,'1')}catch{}
+          onLockQuiz()
           setStep(total)
         }}>Yes, I Understand — Start Quiz 🔒</button>
       </div>

@@ -29,6 +29,7 @@ export type Item={
 export type Summary={
   xpTotal:number,attemptsToday:number,correctToday:number,reviewsDue:number,day:string,
   streak?:number,bestStreak?:number,nextStreakBonusPct?:number,fraudWarningsUsed?:number,
+  softLaunchNoLoss?:boolean,
   milestones?:Milestone[],
   skills:{skillId:string,mastery:string,nextDueAt:number|null}[]
 }
@@ -85,6 +86,7 @@ export type Receipt=Omit<Attempt,'answer'> & {
   acknowledged:boolean,correct:boolean,xpDelta:number,reflection?:boolean,
   reflectionCoaching?:boolean,spotOn?:boolean,spotOnTip?:string,coachFeedback?:string,
   typoWarning?:boolean,mode?:'fitb'|'mtpc',streak?:number,streakBonusPct?:number,
+  softLaunchNoLoss?:boolean,
   next:{kind:string,text?:string}
 }
 export function matches(r:Receipt,a:Attempt){

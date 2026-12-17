@@ -47,4 +47,4 @@ database_name = "poi-pilot-staging"
 database_id = "db907068-df4e-47de-96e6-f77ba16325b1"
 
 [env.staging.triggers]
-crons = ["0 * * * *"]
+crons = ["*/15 * * * *"]
