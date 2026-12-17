@@ -145,18 +145,18 @@ function BrainBreak({completedSubject,nextSubject,onContinue}:{
 function GameRulesBar({summary}:{summary?:Summary}){
   const streak=summary?.streak??0
   const nextBonus=summary?.nextStreakBonusPct??0
-  return <section className="rules-bar" aria-label="XP and Fair Play Rules">
-    <div className="rules-head">
-      <span>🎮 XP &amp; Fair-Play Rules (Always Active)</span>
-      <span>🔥 Streak: {streak} {nextBonus>0?`(Next 1st-try: +${nextBonus}%)`:'(4th = +10% … 8th+ = +50%)'}</span>
-    </div>
+  return <details className="rules-bar" aria-label="XP and Fair Play Rules">
+    <summary className="rules-head">
+      <span className="rules-title">🎮 XP &amp; Fair-Play Rules <span className="rules-toggle-hint">(Tap to view)</span></span>
+      <span className="rules-streak">🔥 Streak: {streak} {nextBonus>0?`(Next 1st-try: +${nextBonus}%)`:'(4th = +10% … 8th+ = +50%)'}</span>
+    </summary>
     <div className="rules-grid">
       <span className="rules-chip">✍️ FITB: 1st +40 / −10 · 2nd +25 / −15 (1 typo free)</span>
       <span className="rules-chip">🔘 MTPC: 1st +20 / −5 · 2nd +10 / −10 (50% cap Block 1)</span>
       <span className="rules-chip">💭 Sat–Sun Life Quest: +25 XP (+38 XP Spot-On +50%)</span>
       <span className="rules-chip warn">⚠️ Fraud: 1st warn 0 XP · Repeat −150 XP (1 Q) · Confirmed up to 1 wk XP</span>
     </div>
-  </section>
+  </details>
 }
 
 function DailyPlanBar({blocks,schedule,activeLessonId}:{blocks:BlockProgress[],schedule?:ScheduleSummary,activeLessonId?:string}){
