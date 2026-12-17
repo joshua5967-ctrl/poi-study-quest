@@ -11,6 +11,14 @@ type MilestoneRow={student:string,studentId:string,tier:number,tierName:string,t
 type GameState={xpTotal:number,streak:number,bestStreak:number,nextStreakBonusPct:number,fraudWarningsUsed:number}
 type IntegritySignal={signalId:string,student:string,instanceId:string,kind:string,createdAt:number}
 type XpAdjustment={adjustmentId:string,student:string,delta:number,reason:string,kind:string,createdAt:number}
+type LiveState={
+  instanceId:string,lessonId:string,subject:string,questionId:string,questionText:string,
+  options:string[],stage:string,mode:string,draftAnswer:string,updatedAt:number
+}
+type LiveAttempt={
+  attemptId:string,student:string,submittedAt:number,lessonId:string,subject:string,
+  questionId:string,questionText:string,submittedAnswer:string,correct:boolean,xpDelta:number,mode:string,cycle:number
+}
 type Overview={
   students:{studentId:string,loginName:string,yearLevel:string}[]
   units:Unit[]
@@ -22,6 +30,8 @@ type Overview={
   gameStates?:Record<string,GameState>
   integritySignals?:IntegritySignal[]
   adjustments?:XpAdjustment[]
+  liveStates?:Record<string,LiveState>
+  liveAttempts?:LiveAttempt[]
   links?:{parentSheet:string,archiveSheet:string,textbookVault:string}
   fetchedAt:number
 }
@@ -50,7 +60,8 @@ export function ParentTracker(){
   const [busy,setBusy]=useState(false)
 
   const [student,setStudent]=useState<'all'|'john'|'joseph'>('all')
-  const [tab,setTab]=useState<'overview'|'rewards'|'archive'|'syllabus'|'sync'>('overview')
+  const [tab,setTab]=useState<'overview'|'live'|'rewards'|'archive'|'syllabus'|'sync'>('overview')
+  const [autoRefresh,setAutoRefresh]=useState(true)
   const [weekMode,setWeekMode]=useState<'A'|'B'>('A')
   const [skillSearch,setSkillSearch]=useState('')
   const [statusFilter,setStatusFilter]=useState('all')
@@ -73,31 +84,38 @@ export function ParentTracker(){
   const subjectChartRef=useRef<Chart|null>(null)
   const scheduleChartRef=useRef<Chart|null>(null)
 
-  async function loadOverview(){
-    setBusy(true)
+  async function loadOverview(silent=false){
+    if(!silent) setBusy(true)
     try{
       const res=await api<Overview>('parent/overview')
       setData(res)
-      const drafts:Record<string,RewardDraft[]>={}
-      for(const m of res.milestones??[]){
-        (drafts[m.student]??=[]).push({
-          tier:m.tier,tierName:m.tierName,targetXp:m.targetXp,rewardText:m.rewardText,claimed:m.claimedAt!==null
-        })
+      if(!silent){
+        const drafts:Record<string,RewardDraft[]>={}
+        for(const m of res.milestones??[]){
+          (drafts[m.student]??=[]).push({
+            tier:m.tier,tierName:m.tierName,targetXp:m.targetXp,rewardText:m.rewardText,claimed:m.claimedAt!==null
+          })
+        }
+        setRewardDrafts(drafts)
       }
-      setRewardDrafts(drafts)
       setAuthed(true)
       setAuthErr('')
     }catch(err){
       if(err instanceof ApiError && err.status===401){
         setAuthed(false)
         setData(null)
-      }else{
+      }else if(!silent){
         setAuthErr('Could not load live tracker data. Please try again.')
       }
-    }finally{setBusy(false)}
+    }finally{if(!silent) setBusy(false)}
   }
 
   useEffect(()=>{void loadOverview()},[])
+  useEffect(()=>{
+    if(!authed || tab!=='live' || !autoRefresh) return
+    const id=window.setInterval(()=>{void loadOverview(true)},4000)
+    return ()=>clearInterval(id)
+  },[authed,tab,autoRefresh])
   useEffect(()=>{
     if(student==='john' || student==='joseph') setRewardBoy(student)
   },[student])
@@ -376,6 +394,7 @@ export function ParentTracker(){
         <div className="flex flex-wrap gap-2">
           {([
             ['overview','Parent Overview'],
+            ['live','🔴 Live Watch'],
             ['rewards','🎁 Mom’s Rewards & Integrity'],
             ['archive','Attempt Archive & Reflections'],
             ['syllabus','18-Unit Syllabus & Schedule'],
@@ -395,6 +414,127 @@ export function ParentTracker(){
           {data?.links?.textbookVault && <a href={data.links.textbookVault} target="_blank" rel="noreferrer" className="hover:underline">Textbook Vault ↗</a>}
         </div>
       </nav>
+
+      {tab==='live' && <section className="space-y-6">
+        <div className="bg-[#fffdf6] border border-[#d6e2d8] rounded-2xl p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="text-base font-bold text-[#143930]">🔴 Live Watch — Real-Time Student Monitor</h2>
+            <p className="text-xs text-[#58786c]">See what John &amp; Joseph are reading, which question they are answering, and their live draft &amp; submitted inputs.</p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <button type="button" onClick={()=>setAutoRefresh(v=>!v)}
+              className={`pt-btn text-xs ${autoRefresh?'pt-active':''}`}>
+              {autoRefresh?'● Auto-Refresh 4s: ON':'○ Auto-Refresh: OFF'}
+            </button>
+            <button type="button" onClick={()=>void loadOverview()} disabled={busy} className="pt-refresh text-xs">
+              {busy?'Checking…':'↻ Poll Now'}
+            </button>
+          </div>
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-4">
+          {(['john','joseph'] as const).filter(k=>student==='all' || student===k).map(k=>{
+            const lv=data?.liveStates?.[k]
+            const ageSec=lv && data?.fetchedAt ? Math.max(0,data.fetchedAt-lv.updatedAt) : 999999
+            const isOnline=lv && ageSec<=90
+            const isRecent=lv && ageSec>90 && ageSec<=600
+            const statusPill=isOnline
+              ?{cls:'bg-[#d7f2e3] text-[#124535] border-[#288264]',label:'🟢 LIVE NOW'}
+              :isRecent
+                ?{cls:'bg-[#fff2cc] text-[#7a4a09] border-[#d98a2b]',label:`🟡 Active ${Math.ceil(ageSec/60)}m ago`}
+                :{cls:'bg-[#f1f5f3] text-[#4a6b5f] border-[#cde0d3]',label:'⚪ Offline / Idle'}
+            const stageLabel=lv?.stage==='quiz'
+              ?`🔒 Locked in Quiz${lv.mode?` (${lv.mode.toUpperCase()})`:''}`
+              :lv?.stage==='confirm'
+                ?'⚠️ Double-Confirming Before Quiz'
+                :lv?.stage==='tutor'
+                  ?'📖 Reading Tutor Notes / Flashcards'
+                  :'✓ Idle / Waiting'
+            return <div key={k} className="bg-[#fffdf6] border border-[#d6e2d8] rounded-2xl p-5 shadow-sm space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 className="text-lg font-extrabold text-[#143930]">{k==='john'?'John (Standard 4)':'Joseph (Tingkatan 1)'}</h3>
+                  <p className="text-xs text-[#58786c]">Last heartbeat: {lv?.updatedAt?fmtDate(lv.updatedAt):'No live activity yet'}</p>
+                </div>
+                <span className={`px-3 py-1 rounded-full text-xs font-bold border ${statusPill.cls}`}>{statusPill.label}</span>
+              </div>
+
+              <div className="flex flex-wrap gap-2 text-xs">
+                <span className="px-2.5 py-1 rounded-full bg-[#edf7f1] text-[#165747] font-bold border border-[#bcd2c5]">{stageLabel}</span>
+                {lv?.subject && <span className="px-2.5 py-1 rounded-full bg-[#fff8e6] text-[#7a4a09] font-bold border border-[#e6c97a]">{lv.subject}</span>}
+              </div>
+
+              <div className="p-3.5 rounded-xl bg-[#f7faf8] border border-[#d5e3db] space-y-2">
+                <div className="text-xs font-bold uppercase tracking-wider text-[#4a6b5f]">Current Question</div>
+                {lv?.questionText ? <>
+                  <p className="text-sm font-semibold text-[#143930] m-0">{lv.questionText}</p>
+                  {lv.options.length>0 && <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-1">
+                    {lv.options.map((opt,idx)=>{
+                      const picked=lv.draftAnswer===opt
+                      return <div key={opt} className={`text-xs px-2.5 py-1.5 rounded-lg border ${picked?'bg-[#d7f2e3] border-[#165747] text-[#124535] font-bold':'bg-white border-[#d5e3db] text-[#355a4e]'}`}>
+                        <span className="font-bold mr-1.5">{'ABCDEF'[idx]}.</span>{opt}{picked?' ← selected':''}
+                      </div>
+                    })}
+                  </div>}
+                </> : <p className="text-xs text-[#58786c] m-0">No active question on screen right now.</p>}
+              </div>
+
+              <div className="p-3.5 rounded-xl bg-[#fff8e6] border border-[#e6c97a] space-y-1">
+                <div className="text-xs font-bold uppercase tracking-wider text-[#7a4a09]">Live Typed / Selected Input</div>
+                <p className="text-sm font-bold text-[#143930] m-0 break-words">
+                  {lv?.draftAnswer ? lv.draftAnswer : <span className="font-normal text-[#7a5a18]">Waiting for student input…</span>}
+                </p>
+              </div>
+            </div>
+          })}
+        </div>
+
+        <div className="bg-[#fffdf6] border border-[#d6e2d8] rounded-2xl p-5 shadow-sm space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 className="text-base font-bold text-[#143930]">Recent Submitted Answers (Live Feed)</h3>
+              <p className="text-xs text-[#58786c]">Exact question &amp; answer inputted by John and Joseph, newest first</p>
+            </div>
+            <span className="text-xs font-bold text-[#58786c]">
+              {(data?.liveAttempts??[]).filter(a=>student==='all' || a.student===student).length} recent submissions
+            </span>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm text-left border-collapse">
+              <thead>
+                <tr className="border-b border-[#d6e2d8] text-xs uppercase text-[#58786c]">
+                  <th className="py-2 pr-3">Time</th>
+                  <th className="py-2 pr-3">Student</th>
+                  <th className="py-2 pr-3">Subject</th>
+                  <th className="py-2 pr-3">Question</th>
+                  <th className="py-2 pr-3">Answer Inputted</th>
+                  <th className="py-2">Result</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#eef3ef]">
+                {(data?.liveAttempts??[]).filter(a=>student==='all' || a.student===student).slice(0,30).map(a=>(
+                  <tr key={a.attemptId} className="hover:bg-[#f7faf8]">
+                    <td className="py-2 pr-3 text-xs whitespace-nowrap text-[#58786c]">{fmtDate(a.submittedAt)}</td>
+                    <td className="py-2 pr-3 font-bold capitalize">{a.student}</td>
+                    <td className="py-2 pr-3 text-xs font-semibold text-[#165747]">{a.subject}</td>
+                    <td className="py-2 pr-3 text-xs max-w-xs">{a.questionText}</td>
+                    <td className="py-2 pr-3 text-xs font-bold text-[#143930] max-w-xs break-words">{a.submittedAnswer || <span className="text-[#7a8f85] font-normal">(older attempt)</span>}</td>
+                    <td className="py-2 whitespace-nowrap">
+                      <span className={`px-2 py-0.5 rounded-full text-xs font-bold border ${a.correct?'bg-[#d7f2e3] text-[#124535] border-[#288264]':'bg-[#fde8e8] text-[#9b1c1c] border-[#f8b4b4]'}`}>
+                        {a.correct?'✓ Correct':'✗ Wrong'} {a.xpDelta>=0?`+${a.xpDelta}`:a.xpDelta} XP
+                      </span>
+                      {a.mode && <span className="ml-1.5 text-[11px] uppercase font-bold text-[#58786c]">{a.mode}</span>}
+                    </td>
+                  </tr>
+                ))}
+                {(data?.liveAttempts??[]).filter(a=>student==='all' || a.student===student).length===0 && (
+                  <tr><td colSpan={6} className="py-6 text-center text-xs text-[#58786c]">No submitted attempts recorded yet. Once John or Joseph submits an answer, it appears here immediately.</td></tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>}
 
       {tab==='overview' && <section className="space-y-6">
         <div className="grid grid-cols-2 md:grid-cols-5 gap-4">

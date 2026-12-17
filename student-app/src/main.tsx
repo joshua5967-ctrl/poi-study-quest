@@ -263,6 +263,14 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
     return api<{helpText:string,remaining:number,capped?:boolean}>('tutor/help',{instanceId,kind},id)
   }
 
+  function handleLiveSync(instanceId:string,stage:'tutor'|'confirm'|'quiz'|'idle',draftAnswer:string){
+    void api('session/live',{instanceId,stage,draftAnswer},id).catch(()=>{})
+  }
+
+  useEffect(()=>{
+    if(item===null) handleLiveSync('','idle','')
+  },[item])
+
   async function refresh(){
     if(running.current) return
     running.current=true
@@ -444,6 +452,7 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
             onLockMode={mode=>handleLockMode(item.instanceId,item.lesson.lessonId,mode)}
             onFraudSignal={sig=>handleFraudSignal(item.instanceId,sig)}
             onAskTutor={kind=>handleAskTutor(item.instanceId,kind)}
+            onLiveSync={(stage,draft)=>handleLiveSync(item.instanceId,stage,draft)}
             onOpenLibrary={()=>setShowLibrary(true)}/>:
           item===null && <section className="paper"><h2>All caught up!</h2><p>{blocks.length>0 && blocks.every(b=>b.completed)?'You completed all your tuition blocks for today. Come back for your next review.':'Good effort today! Come back tomorrow to continue your next block.'}</p></section>}
         <p role="status">{status}</p>
@@ -454,15 +463,27 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
   </main>
 }
 
-function Lesson({item,answer,change,send,busy,lockedMode,isSecondaryBlock,mtpcUsed,mtpcCapServer,tutorUsedServer,blockTotal,onLockMode,onFraudSignal,onAskTutor,onOpenLibrary}:{
+function Lesson({item,answer,change,send,busy,lockedMode,isSecondaryBlock,mtpcUsed,mtpcCapServer,tutorUsedServer,blockTotal,onLockMode,onFraudSignal,onAskTutor,onLiveSync,onOpenLibrary}:{
   item:Item,answer:string,change:(s:string)=>void,send:()=>void,busy:boolean,
   lockedMode:'fitb'|'mtpc'|null,isSecondaryBlock:boolean,mtpcUsed:number,mtpcCapServer?:number,tutorUsedServer:number,blockTotal:number,
   onLockMode:(mode:'fitb'|'mtpc')=>Promise<'fitb'|'mtpc'|null>,
   onFraudSignal:(signal:string)=>Promise<void>,
   onAskTutor:(kind:'simpler'|'example')=>Promise<{helpText:string,remaining:number,capped?:boolean}>,
+  onLiveSync:(stage:'tutor'|'confirm'|'quiz'|'idle',draftAnswer:string)=>void,
   onOpenLibrary:()=>void
 }){
-  const [step,setStep]=useState(0)
+  const {lesson:l,prompt:p}=item
+  const isRetry=!!item.hint || item.cycle>0
+  const showIntroWidgets=!isRetry && item.role==='diagnostic'
+  const cards=item.hint?[item.hint]:item.role==='diagnostic' && !isRetry?[item.preStep]:[]
+  const widgets=showIntroWidgets?l.widgets:[]
+  const total=cards.length+widgets.length
+  const [quizLocked,setQuizLocked]=useState(()=>{
+    if(total===0 || isRetry || !!lockedMode) return true
+    try{return sessionStorage.getItem('poi_quiz_lock_'+item.instanceId)==='1'}catch{return false}
+  })
+  const [step,setStep]=useState(()=>quizLocked?total:0)
+  const [confirmStart,setConfirmStart]=useState(false)
   const [showVisual,setShowVisual]=useState(false)
   const [showClarify,setShowClarify]=useState(false)
   const [locking,setLocking]=useState(false)
@@ -473,21 +494,32 @@ function Lesson({item,answer,change,send,busy,lockedMode,isSecondaryBlock,mtpcUs
   const blurCount=useRef(0)
   const questionShownAt=useRef(Date.now())
   const fraudTriggered=useRef(false)
-  const {lesson:l,prompt:p}=item
   const isReflection=p.kind==='reflection'
   const needsZhPractice=l.language==='zh'
   const zhReady=!needsZhPractice || (zhPractice.speakDone && zhPractice.writeDone)
   const answerLen=[...answer.trim()].length
   const answerReady=isReflection?(answerLen>=3 && [...answer].length<=500):(answerLen>0 && [...answer].length<=500)
   const reduced=useReducedMotion() || l.ui.motion==='reduced'
-  const isRetry=!!item.hint || item.cycle>0
   const isStretch=item.role==='stretch'
-  const showIntroWidgets=!isRetry && item.role==='diagnostic'
-  const cards=item.hint?[item.hint]:item.role==='diagnostic' && !isRetry?[item.preStep]:[]
-  const widgets=showIntroWidgets?l.widgets:[]
-  const total=cards.length+widgets.length
-  const canRefresher=!showIntroWidgets && l.widgets.length>0
+  const canRefresher=!showIntroWidgets && !quizLocked && l.widgets.length>0
   const onQuestionStep=step>=total
+
+  useEffect(()=>{
+    if(lockedMode && !quizLocked){
+      setQuizLocked(true)
+      setStep(total)
+      setConfirmStart(false)
+      try{sessionStorage.setItem('poi_quiz_lock_'+item.instanceId,'1')}catch{}
+    }
+  },[lockedMode,quizLocked,total,item.instanceId])
+
+  useEffect(()=>{
+    const stage:'tutor'|'confirm'|'quiz'=onQuestionStep?'quiz':(confirmStart?'confirm':'tutor')
+    const tid=window.setTimeout(()=>{
+      onLiveSync(stage,onQuestionStep?answer:'')
+    },450)
+    return ()=>clearTimeout(tid)
+  },[onQuestionStep,confirmStart,answer,lockedMode,item.instanceId])
 
   const fitbEligible=isFitbEligible(p)
   const canChooseMode=!isReflection && !isSecondaryBlock && p.kind==='choice' && fitbEligible && item.cycle===0
@@ -560,8 +592,8 @@ function Lesson({item,answer,change,send,busy,lockedMode,isSecondaryBlock,mtpcUs
   return <section className={'paper lesson '+l.ui.textSize}>
     <div className="flex flex-wrap justify-between items-center gap-3"><span className="tag">{l.subject} · {isReflection?'open reflection':isStretch?'level-up challenge':item.role}</span>
       <div className="flex items-center gap-2">
-        {!isReflection && <button type="button" className="lib-inline-btn" onClick={onOpenLibrary}>📚 Check Textbook</button>}
-        <b>{item.cycle?'Retry '+item.cycle+' / 2':total>0?'Step '+(step+1)+' of '+(total+1):'Question'}</b>
+        {!isReflection && !quizLocked && <button type="button" className="lib-inline-btn" onClick={onOpenLibrary}>📚 Check Textbook</button>}
+        <b>{item.cycle?'Retry '+item.cycle+' / 2':onQuestionStep?'🔒 Quiz Locked':total>0?'Tutor Step '+(step+1)+' of '+total:'Question'}</b>
       </div></div>
     {isStretch && !isReflection && <div className="stretch-banner" role="note">⭐ LEVEL-UP CHALLENGE — Unlocked for strong accuracy!</div>}
     <h2 className="my-5" lang={l.language}>{l.title}</h2>
@@ -648,9 +680,22 @@ function Lesson({item,answer,change,send,busy,lockedMode,isSecondaryBlock,mtpcUs
         </div>}
       </div>}
     </motion.div>
+    {confirmStart && !onQuestionStep && <div className="quiz-confirm-box" role="alertdialog" aria-label="Confirm starting quiz" lang="en">
+      <strong>🔒 Are you sure you understand everything?</strong>
+      <p>Once you enter the quiz, the tutor notes and flashcards will be <strong>locked</strong> — you will <strong>not</strong> be able to go back to check answers.</p>
+      <div className="quiz-confirm-actions">
+        <button type="button" disabled={busy} onClick={()=>{setConfirmStart(false);setStep(0)}}>← Review Tutor Again</button>
+        <button type="button" className="primary" disabled={busy} onClick={()=>{
+          setConfirmStart(false)
+          setQuizLocked(true)
+          try{sessionStorage.setItem('poi_quiz_lock_'+item.instanceId,'1')}catch{}
+          setStep(total)
+        }}>Yes, I Understand — Start Quiz 🔒</button>
+      </div>
+    </div>}
     <div className="flex gap-3 justify-end">
-      {step>0 && <button disabled={busy} onClick={()=>setStep(step-1)}>Back</button>}
-      {step<total?<button className="primary" onClick={()=>setStep(step+1)}>{step+1===total?'Try the question':'Continue'} →</button>:
+      {step>0 && !onQuestionStep && !quizLocked && <button disabled={busy} onClick={()=>{setConfirmStart(false);setStep(step-1)}}>Back</button>}
+      {step<total?(!confirmStart && <button className="primary" onClick={()=>{if(step+1===total) setConfirmStart(true); else setStep(step+1)}}>{step+1===total?'Ready for Quiz':'Continue'} →</button>):
         <button className="primary" disabled={busy || waitingForModeChoice || !zhReady || !answerReady} onClick={handleCheck}>{isReflection?'Share my thoughts →':'Check answer'}</button>}
     </div>
   </section>

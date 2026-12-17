@@ -3,7 +3,7 @@ import {digest,equal,fail,json,shape} from './core.ts'
 import type {Env,Row} from './core.ts'
 import {parseUnique} from './json.ts'
 import {daily,demoLessons,summary} from './lessons.ts'
-import {lockMode,reportFraud} from './game.ts'
+import {lockMode,reportFraud,updateLiveState} from './game.ts'
 import {tutorHelp} from './ai.ts'
 import {libraryFor} from './library.ts'
 import {parentAdjustXp,parentLogin,parentLogout,parentOverview,parentSaveRewards} from './parent.ts'
@@ -29,7 +29,7 @@ async function read(r:Request):Promise<Row>{
   }catch {}
   fail(400,'INVALID_REQUEST')
 }
-const routes=['/api/auth/login','/api/session/daily','/api/attempt/submit','/api/dashboard/summary','/api/sync/sheets','/api/auth/logout','/api/demo/lessons','/api/library/reference','/api/parent/login','/api/parent/logout','/api/parent/overview','/api/attempt/mode','/api/attempt/fraud','/api/parent/rewards','/api/parent/penalty','/api/tutor/help']
+const routes=['/api/auth/login','/api/session/daily','/api/attempt/submit','/api/dashboard/summary','/api/sync/sheets','/api/auth/logout','/api/demo/lessons','/api/library/reference','/api/parent/login','/api/parent/logout','/api/parent/overview','/api/attempt/mode','/api/attempt/fraud','/api/parent/rewards','/api/parent/penalty','/api/tutor/help','/api/session/live']
 async function handle(r:Request,env:Env){
   const url=new URL(r.url), route=routes.indexOf(url.pathname)
   const local=env.LOCAL_DEMO==='true' && ['localhost','127.0.0.1'].includes(url.hostname)
@@ -76,6 +76,7 @@ async function handle(r:Request,env:Env){
   if(route===11) return lockMode(env.DB,s,body)
   if(route===12) return reportFraud(env.DB,s,body)
   if(route===15) return tutorHelp(env,s,body)
+  if(route===16) return updateLiveState(env.DB,s,body)
   if(route===1) shape(body,'')
   for(let n=0;n<2;n++){
     try {return json(route===1?await daily(env,s):await submit(env,s,body))}

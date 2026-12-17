@@ -192,3 +192,44 @@ export async function reportFraud(db:D1Database,s:Student,b:Row,t=now()){
     message:'🚨 Fair-Play Penalty: −150 XP deducted for repeated suspicious activity this week. Your winning streak has been reset to 0.'
   })
 }
+
+export async function updateLiveState(db:D1Database,s:Student,b:Row,t=now()){
+  shape(b,'instanceId stage draftAnswer')
+  const {instanceId,stage,draftAnswer}=b
+  if(typeof instanceId!=='string' || typeof stage!=='string' || typeof draftAnswer!=='string') fail(400,'INVALID_REQUEST')
+  if(!['tutor','confirm','quiz','idle'].includes(stage)) fail(400,'INVALID_REQUEST')
+  const safeDraft=[...draftAnswer].slice(0,500).join('')
+  let lessonId='',subject='',questionId='',questionText='',optionsJson='[]',mode=''
+  if(instanceId){
+    const inst=await stmt(db,`SELECT i.lesson_id,i.question_id,i.cycle,v.public_json,v.private_json,m.mode
+      FROM question_instances i
+      JOIN lesson_versions v USING(lesson_id,version)
+      LEFT JOIN instance_modes m USING(instance_id)
+      WHERE i.instance_id=? AND i.student_id=?`,instanceId,s.student_id).first<Row>()
+    if(inst){
+      lessonId=String(inst.lesson_id??'')
+      questionId=String(inst.question_id??'')
+      mode=String(inst.mode??'')
+      const pub=JSON.parse(String(inst.public_json)) as Row
+      subject=String(pub.subject??'')
+      const baseQ=(pub.questions as Row[]|undefined)?.find(x=>x.questionId===inst.question_id)
+      let srcPrompt=baseQ?.prompt as Row|undefined
+      if(Number(inst.cycle)>0 && inst.private_json){
+        const priv=JSON.parse(String(inst.private_json)) as Row
+        const keyQ=(priv.questions as Row[]|undefined)?.find(x=>x.questionId===inst.question_id)
+        const rv=keyQ?.retryVariants?.[Number(inst.cycle)-1]?.prompt as Row|undefined
+        if(rv) srcPrompt=rv
+      }
+      questionText=String(srcPrompt?.text??'')
+      if(Array.isArray(srcPrompt?.options)) optionsJson=JSON.stringify(srcPrompt.options)
+    }
+  }
+  await stmt(db,`INSERT INTO student_live_state(student_id,instance_id,lesson_id,subject,question_id,question_text,options_json,stage,mode,draft_answer,updated_at)
+    VALUES(?,?,?,?,?,?,?,?,?,?,?)
+    ON CONFLICT(student_id) DO UPDATE SET
+      instance_id=excluded.instance_id,lesson_id=excluded.lesson_id,subject=excluded.subject,
+      question_id=excluded.question_id,question_text=excluded.question_text,options_json=excluded.options_json,
+      stage=excluded.stage,mode=excluded.mode,draft_answer=excluded.draft_answer,updated_at=excluded.updated_at`,
+    s.student_id,instanceId,lessonId,subject,questionId,questionText,optionsJson,stage,mode,safeDraft,t).run()
+  return json({ok:true,updatedAt:t})
+}

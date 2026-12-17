@@ -815,3 +815,31 @@ test('Audit P0/P1 Regressions: Monday weekParity, Tue/Thu/Fri fallbacks, 409 MOD
     assert.match(ov.links.textbookVault,/drive\.google\.com\/drive\/folders/)
   }
 })
+
+test('live watch state and parent submittedAnswer feed',async t=>{
+  const {env,api,login}=fixture(t)
+  env.PARENT_PASSCODE='851227'
+  await login('john')
+  const cur=await api('session/daily',{})
+  assert.ok(cur.item,'John has an active daily question')
+  const liveRes=await api('session/live',{instanceId:cur.item.instanceId,stage:'quiz',draftAnswer:'typing-live-test'})
+  assert.equal(liveRes.ok,true)
+  if(cur.item.prompt.kind==='choice' && isFitbEligible(cur.item.prompt)){
+    await api('attempt/mode',{instanceId:cur.item.instanceId,mode:'mtpc'})
+  }
+  const ans=answer(cur.item)
+  await api('attempt/submit',body(cur.item,ans))
+
+  const pLogin=await worker.fetch(new Request(origin+'/api/parent/login',{
+    method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},
+    body:JSON.stringify({passcode:'851227'})
+  }),env)
+  const pCookie=pLogin.headers.get('Set-Cookie').split(';')[0]
+  const ov=await (await worker.fetch(new Request(origin+'/api/parent/overview',{headers:{Cookie:pCookie}}),env)).json()
+  assert.equal(ov.liveStates.john.stage,'quiz')
+  assert.equal(ov.liveStates.john.draftAnswer,'typing-live-test')
+  assert.equal(ov.liveStates.john.questionText,cur.item.prompt.text)
+  assert.ok(Array.isArray(ov.liveAttempts) && ov.liveAttempts.length>=1)
+  assert.equal(ov.liveAttempts[0].submittedAnswer,String(ans).trim())
+  assert.equal(ov.liveAttempts[0].questionText,cur.item.prompt.text)
+})

@@ -197,6 +197,7 @@ export async function submit(env:Env,s:Student,b:Row,t=now()){
 
   const receipt={
     acknowledged:true,attemptId,instanceId,submittedAt:t,correct,xpDelta,skillId,mastery,next,
+    submittedAnswer:answer.trim(),
     ...(isReflection?{reflection:true,spotOn,coachFeedback,spotOnTip}:{}),
     ...(lockedMode?{mode:lockedMode,streak:streakOut,streakBonusPct:streakBonusOut}:{})
   }

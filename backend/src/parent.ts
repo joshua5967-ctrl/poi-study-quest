@@ -48,7 +48,7 @@ export function parentLogout(){
 export async function parentOverview(env:Env,r:Request){
   await verifyParentCookie(env,r)
   const db=env.DB, t=now()
-  const [studentsRes,masteryRes,reviewsRes,outboxStatsRes,attemptsRes,lessonsRes,signalsRes,adjustmentsRes]=await Promise.all([
+  const [studentsRes,masteryRes,reviewsRes,outboxStatsRes,attemptsRes,lessonsRes,signalsRes,adjustmentsRes,liveRes,recentAttRes]=await Promise.all([
     stmt(db,'SELECT student_id,login_name,year_level FROM students WHERE active=1 ORDER BY login_name').all<Row>(),
     stmt(db,'SELECT student_id,skill_id,state,updated_at FROM skill_mastery ORDER BY updated_at DESC').all<Row>(),
     stmt(db,'SELECT student_id,skill_id,day_offset,due_at,completed_at FROM review_schedule WHERE completed_at IS NULL ORDER BY due_at').all<Row>(),
@@ -62,7 +62,11 @@ export async function parentOverview(env:Env,r:Request){
       WHERE destination='Attempt Archive 2027' ORDER BY row_id DESC LIMIT 200`).all<Row>(),
     stmt(db,'SELECT lesson_id,skill_id,public_json FROM lesson_versions WHERE retired_at IS NULL ORDER BY lesson_id').all<Row>(),
     stmt(db,'SELECT signal_id,student_id,instance_id,signal_code,observed_at FROM integrity_signals ORDER BY observed_at DESC LIMIT 30').all<Row>(),
-    stmt(db,'SELECT adjustment_id,student_id,delta,reason,category,created_at FROM xp_adjustments ORDER BY created_at DESC LIMIT 30').all<Row>()
+    stmt(db,'SELECT adjustment_id,student_id,delta,reason,category,created_at FROM xp_adjustments ORDER BY created_at DESC LIMIT 30').all<Row>(),
+    stmt(db,'SELECT student_id,instance_id,lesson_id,subject,question_id,question_text,options_json,stage,mode,draft_answer,updated_at FROM student_live_state').all<Row>(),
+    stmt(db,`SELECT a.attempt_id,a.student_id,a.instance_id,a.submitted_at,a.correct,a.acknowledged_json,i.lesson_id,i.question_id,i.cycle
+      FROM attempts a JOIN question_instances i USING(instance_id)
+      ORDER BY a.submitted_at DESC LIMIT 60`).all<Row>()
   ])
 
   const studentById=new Map<string,string>()
@@ -101,11 +105,17 @@ export async function parentOverview(env:Env,r:Request){
     }
   }
 
+  const lessonMeta=new Map<string,{subject:string,questions:Map<string,string>}>()
   const units=lessonsRes.results.map(l=>{
     const pub=JSON.parse(String(l.public_json)) as Row
     const lid=String(l.lesson_id)
     const student=lid.startsWith('s_')?'joseph':'john'
-    const qCount=Array.isArray(pub.questions)?pub.questions.length:0
+    const qList=Array.isArray(pub.questions)?(pub.questions as Row[]):[]
+    const qMap=new Map<string,string>()
+    for(const q of qList){
+      qMap.set(String(q.questionId??''),String((q.prompt as Row|undefined)?.text??''))
+    }
+    lessonMeta.set(lid,{subject:String(pub.subject||''),questions:qMap})
     return {
       student,
       lessonId:lid,
@@ -113,7 +123,7 @@ export async function parentOverview(env:Env,r:Request){
       subject:String(pub.subject||''),
       title:String(pub.title||''),
       tier:lid.includes('_life_')?'Open Reflection':(pub.secondary?'Secondary MCQ':(lid.includes('_zh_')?'Prime + Verbal/Writing':'Prime')),
-      questions:qCount
+      questions:qList.length
     }
   })
 
@@ -167,6 +177,49 @@ export async function parentOverview(env:Env,r:Request){
     createdAt:Number(ad.created_at)||0
   }))
 
+  const liveStates:Record<string,Row>={}
+  for(const lv of liveRes.results){
+    const key=studentById.get(String(lv.student_id))??'john'
+    let options:string[]=[]
+    try{const parsed=JSON.parse(String(lv.options_json||'[]'));if(Array.isArray(parsed)) options=parsed.map(String)}catch{}
+    liveStates[key]={
+      instanceId:String(lv.instance_id??''),
+      lessonId:String(lv.lesson_id??''),
+      subject:String(lv.subject??''),
+      questionId:String(lv.question_id??''),
+      questionText:String(lv.question_text??''),
+      options,
+      stage:String(lv.stage??'idle'),
+      mode:String(lv.mode??''),
+      draftAnswer:String(lv.draft_answer??''),
+      updatedAt:Number(lv.updated_at)||0
+    }
+  }
+
+  const liveAttempts=recentAttRes.results.map(a=>{
+    let rec:Row={}
+    try{rec=JSON.parse(String(a.acknowledged_json||'{}')) as Row}catch{}
+    const lid=String(a.lesson_id??'')
+    const qid=String(a.question_id??'')
+    const meta=lessonMeta.get(lid)
+    const baseText=meta?.questions.get(qid)??''
+    const cycle=Number(a.cycle)||0
+    return {
+      attemptId:String(a.attempt_id??''),
+      student:studentById.get(String(a.student_id))??(lid.startsWith('s_')?'joseph':'john'),
+      submittedAt:Number(a.submitted_at)||0,
+      lessonId:lid,
+      subject:meta?.subject??lid,
+      questionId:qid,
+      questionText:baseText?(cycle>0?`${baseText} (Retry ${cycle})`:baseText):qid,
+      submittedAnswer:typeof rec.submittedAnswer==='string'?rec.submittedAnswer:'',
+      correct:Boolean(a.correct),
+      xpDelta:Number(rec.xpDelta)||0,
+      mode:typeof rec.mode==='string'?rec.mode:(rec.reflection?'reflection':''),
+      cycle
+    }
+  })
+
   return json({
     students,
     units,
@@ -178,6 +231,8 @@ export async function parentOverview(env:Env,r:Request){
     gameStates,
     integritySignals,
     adjustments,
+    liveStates,
+    liveAttempts,
     links:{
       parentSheet:'https://docs.google.com/spreadsheets/d/1Qr-UL_ewUK3HSuo5dGrWCjeh9ydhvI7I-cVlnlQvDRc/edit',
       archiveSheet:'https://docs.google.com/spreadsheets/d/1PL5HMCGCxI6aDjrQwmG8cYHKDFKo67SlBjy14hkMQjU/edit',

@@ -168,3 +168,17 @@ CREATE TABLE IF NOT EXISTS instance_modes (
   typo_used INTEGER NOT NULL DEFAULT 0 CHECK (typo_used IN (0,1)),
   locked_at INTEGER NOT NULL
 ) STRICT;
+
+CREATE TABLE IF NOT EXISTS student_live_state (
+  student_id TEXT PRIMARY KEY NOT NULL REFERENCES students(student_id),
+  instance_id TEXT NOT NULL DEFAULT '',
+  lesson_id TEXT NOT NULL DEFAULT '',
+  subject TEXT NOT NULL DEFAULT '',
+  question_id TEXT NOT NULL DEFAULT '',
+  question_text TEXT NOT NULL DEFAULT '',
+  options_json TEXT NOT NULL DEFAULT '[]',
+  stage TEXT NOT NULL DEFAULT 'idle',
+  mode TEXT NOT NULL DEFAULT '',
+  draft_answer TEXT NOT NULL DEFAULT '',
+  updated_at INTEGER NOT NULL
+) STRICT;
