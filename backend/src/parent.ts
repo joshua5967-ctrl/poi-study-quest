@@ -4,7 +4,7 @@ import {ensureMilestones,getGameState,getTotalXp,streakBonusPct} from './game.ts
 
 const parentCookie=(r:Request)=>r.headers.get('Cookie')?.match(/(?:^|;\s*)__Host-poi-parent=([0-9]+\.[a-f0-9]{16}\.[a-f0-9]{64})(?:;|$)/)?.[1]??''
 
-async function verifyParentCookie(env:Env,r:Request){
+export async function verifyParentCookie(env:Env,r:Request){
   const raw=parentCookie(r)
   if(!raw) fail(401,'UNAUTHENTICATED')
   const parts=raw.split('.')
@@ -48,7 +48,7 @@ export function parentLogout(){
 export async function parentOverview(env:Env,r:Request){
   await verifyParentCookie(env,r)
   const db=env.DB, t=now()
-  const [studentsRes,masteryRes,reviewsRes,outboxStatsRes,attemptsRes,lessonsRes,signalsRes,adjustmentsRes,liveRes,recentAttRes]=await Promise.all([
+  const [studentsRes,masteryRes,reviewsRes,outboxStatsRes,attemptsRes,lessonsRes,signalsRes,adjustmentsRes,liveRes,recentAttRes,techLogsRes]=await Promise.all([
     stmt(db,'SELECT student_id,login_name,year_level FROM students WHERE active=1 ORDER BY login_name').all<Row>(),
     stmt(db,'SELECT student_id,skill_id,state,updated_at FROM skill_mastery ORDER BY updated_at DESC').all<Row>(),
     stmt(db,'SELECT student_id,skill_id,day_offset,due_at,completed_at FROM review_schedule WHERE completed_at IS NULL ORDER BY due_at').all<Row>(),
@@ -66,7 +66,10 @@ export async function parentOverview(env:Env,r:Request){
     stmt(db,'SELECT student_id,instance_id,lesson_id,subject,question_id,question_text,options_json,stage,mode,draft_answer,updated_at FROM student_live_state').all<Row>(),
     stmt(db,`SELECT a.attempt_id,a.student_id,a.instance_id,a.submitted_at,a.correct,a.acknowledged_json,i.lesson_id,i.question_id,i.cycle
       FROM attempts a JOIN question_instances i USING(instance_id)
-      ORDER BY a.submitted_at DESC LIMIT 60`).all<Row>()
+      ORDER BY a.submitted_at DESC LIMIT 60`).all<Row>(),
+    stmt(db,`SELECT log_id,student_id,instance_id,lesson_id,subject,question_id,question_text,issue_category,student_note,
+      diagnostics_json,triage_type,kid_message,parent_diagnosis,safe_skip_used,status,parent_note,created_at,resolved_at
+      FROM tech_support_logs ORDER BY created_at DESC LIMIT 60`).all<Row>()
   ])
 
   const studentById=new Map<string,string>()
@@ -220,6 +223,27 @@ export async function parentOverview(env:Env,r:Request){
     }
   })
 
+  const techLogs=techLogsRes.results.map(lg=>({
+    logId:String(lg.log_id??''),
+    student:studentById.get(String(lg.student_id))??'john',
+    instanceId:String(lg.instance_id??''),
+    lessonId:String(lg.lesson_id??''),
+    subject:String(lg.subject??''),
+    questionId:String(lg.question_id??''),
+    questionText:String(lg.question_text??''),
+    category:String(lg.issue_category??'other'),
+    studentNote:String(lg.student_note??''),
+    diagnosticsJson:String(lg.diagnostics_json??'{}'),
+    triageType:String(lg.triage_type??'needs_parent_review'),
+    kidMessage:String(lg.kid_message??''),
+    parentDiagnosis:String(lg.parent_diagnosis??''),
+    safeSkipUsed:Boolean(lg.safe_skip_used),
+    status:String(lg.status??'OPEN'),
+    parentNote:String(lg.parent_note??''),
+    createdAt:Number(lg.created_at)||0,
+    resolvedAt:lg.resolved_at==null?null:Number(lg.resolved_at)
+  }))
+
   return json({
     students,
     units,
@@ -233,6 +257,8 @@ export async function parentOverview(env:Env,r:Request){
     adjustments,
     liveStates,
     liveAttempts,
+    techLogs,
+    openTechLogCount:techLogs.filter(x=>x.status==='OPEN').length,
     links:{
       parentSheet:'https://docs.google.com/spreadsheets/d/1Qr-UL_ewUK3HSuo5dGrWCjeh9ydhvI7I-cVlnlQvDRc/edit',
       archiveSheet:'https://docs.google.com/spreadsheets/d/1PL5HMCGCxI6aDjrQwmG8cYHKDFKo67SlBjy14hkMQjU/edit',

@@ -7,6 +7,7 @@ import {lockMode,reportFraud,updateLiveState} from './game.ts'
 import {tutorHelp} from './ai.ts'
 import {libraryFor} from './library.ts'
 import {parentAdjustXp,parentLogin,parentLogout,parentOverview,parentSaveRewards} from './parent.ts'
+import {parentResolveTechLog,reportTechIssue,safeSkipQuestion} from './support.ts'
 import {submit} from './grading.ts'
 import {sync} from './sync.ts'
 
@@ -29,7 +30,7 @@ async function read(r:Request):Promise<Row>{
   }catch {}
   fail(400,'INVALID_REQUEST')
 }
-const routes=['/api/auth/login','/api/session/daily','/api/attempt/submit','/api/dashboard/summary','/api/sync/sheets','/api/auth/logout','/api/demo/lessons','/api/library/reference','/api/parent/login','/api/parent/logout','/api/parent/overview','/api/attempt/mode','/api/attempt/fraud','/api/parent/rewards','/api/parent/penalty','/api/tutor/help','/api/session/live']
+const routes=['/api/auth/login','/api/session/daily','/api/attempt/submit','/api/dashboard/summary','/api/sync/sheets','/api/auth/logout','/api/demo/lessons','/api/library/reference','/api/parent/login','/api/parent/logout','/api/parent/overview','/api/attempt/mode','/api/attempt/fraud','/api/parent/rewards','/api/parent/penalty','/api/tutor/help','/api/session/live','/api/support/report','/api/support/safe-skip','/api/parent/tech-resolve']
 async function handle(r:Request,env:Env){
   const url=new URL(r.url), route=routes.indexOf(url.pathname)
   const local=env.LOCAL_DEMO==='true' && ['localhost','127.0.0.1'].includes(url.hostname)
@@ -61,6 +62,7 @@ async function handle(r:Request,env:Env){
   if(route===10) return parentOverview(env,r)
   if(route===13) return parentSaveRewards(env,r,await read(r))
   if(route===14) return parentAdjustXp(env,r,await read(r))
+  if(route===19) return parentResolveTechLog(env,r,await read(r))
   if(route===0) return login(env.DB,r,await read(r))
   if(route===5){
     shape(await read(r),'')
@@ -77,6 +79,8 @@ async function handle(r:Request,env:Env){
   if(route===12) return reportFraud(env.DB,s,body)
   if(route===15) return tutorHelp(env,s,body)
   if(route===16) return updateLiveState(env.DB,s,body)
+  if(route===17) return reportTechIssue(env,s,body)
+  if(route===18) return safeSkipQuestion(env,s,body)
   if(route===1) shape(body,'')
   for(let n=0;n<2;n++){
     try {return json(route===1?await daily(env,s):await submit(env,s,body))}

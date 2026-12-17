@@ -10,6 +10,7 @@ import {LanguageSupport} from './LanguageSupport'
 import {DemoPreview} from './DemoPreview'
 import {ParentTracker} from './ParentTracker'
 import {TextbookLibrary} from './TextbookLibrary'
+import {TechSupportModal} from './TechSupportModal'
 import './style.css'
 
 const demo=import.meta.env.DEV && import.meta.env.VITE_DEMO==='true'
@@ -226,6 +227,8 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
   const [minutes,setMinutes]=useState(0)
   const [brainBreak,setBrainBreak]=useState<{completedSubject:string,nextSubject:string}|null>(null)
   const [showLibrary,setShowLibrary]=useState(false)
+  const [techHelpOpen,setTechHelpOpen]=useState(false)
+  const [techAutoError,setTechAutoError]=useState<string>('')
   const reducedMotion=useReducedMotion()
   const lessonReduced=useRef(false)
   const lastLesson=useRef<{lessonId:string,subject:string}|null>(null)
@@ -384,14 +387,37 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
       const delay=Math.max(retryAfter.current-Date.now(),Math.min(300000,2000*2**retry.current++))
       const issue=e instanceof DOMException && e.name!=='TimeoutError'?'Device storage unavailable':'Waiting for confirmation'
       setStatus(issue+' · retrying in '+Math.ceil(delay/1000)+'s. Keep this tab open.')
+      if(retry.current>=2){
+        setTechAutoError(issue+' — connection or server error while loading/saving your quiz.')
+        setTechHelpOpen(true)
+      }
       timer.current=window.setTimeout(refresh,delay)
     }finally{running.current=false}
   }
   useEffect(()=>{
     void refresh()
     const reconnect=()=>{if(retry.current && Date.now()>=retryAfter.current) void refresh()}
+    const onWinError=(ev:ErrorEvent)=>{
+      if(!ev.message) return
+      setTechAutoError('Unexpected page error: '+ev.message.slice(0,140))
+      setTechHelpOpen(true)
+    }
+    const onRejection=(ev:PromiseRejectionEvent)=>{
+      const msg=String(ev.reason?.message??ev.reason??'').slice(0,140)
+      if(!msg || /abort/i.test(msg)) return
+      setTechAutoError('Unexpected app glitch: '+msg)
+      setTechHelpOpen(true)
+    }
     window.addEventListener('online',reconnect)
-    return ()=>{controller.current.abort();clearTimeout(timer.current);window.removeEventListener('online',reconnect)}
+    window.addEventListener('error',onWinError)
+    window.addEventListener('unhandledrejection',onRejection)
+    return ()=>{
+      controller.current.abort()
+      clearTimeout(timer.current)
+      window.removeEventListener('online',reconnect)
+      window.removeEventListener('error',onWinError)
+      window.removeEventListener('unhandledrejection',onRejection)
+    }
   },[])
   function change(value:string){
     if(!item || busy) return
@@ -422,10 +448,35 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
   return <main>
     <header><Brand/>{minutes>0 && <Clock minutes={minutes}/>}
       <div className="header-actions">
+        <button type="button" className="tech-trigger" onClick={()=>{setTechAutoError('');setTechHelpOpen(true)}}>🛠️ Tech Help</button>
         <button type="button" className="lib-trigger" onClick={()=>setShowLibrary(true)}>📚 Textbook</button>
         <button onClick={async()=>{try{await api('auth/logout',{},id)}catch{}finally{leave('Sign in to continue.')}}}>Switch student</button>
       </div></header>
     {showLibrary && <TextbookLibrary studentId={id} activeLessonId={item?.lesson.lessonId} activeSubject={item?.lesson.subject} onClose={()=>setShowLibrary(false)}/>}
+    {techHelpOpen && <TechSupportModal
+      studentId={id}
+      instanceId={item?.instanceId??''}
+      subject={item?.lesson.subject}
+      questionId={item?.questionId}
+      autoError={techAutoError}
+      onClose={()=>{setTechHelpOpen(false);setTechAutoError('')}}
+      onRetrySync={()=>{retry.current=0;void refresh()}}
+      onSafeSkipped={async msg=>{
+        setTechHelpOpen(false)
+        setTechAutoError('')
+        if(item){
+          const pending=await list<Attempt>(id,'pending')
+          for(const a of pending){
+            if(a.instanceId===item.instanceId) await settle(id,a)
+          }
+        }
+        setItem(undefined)
+        setAnswer('')
+        setFeedback({ok:true,id:Date.now(),reduced:lessonReduced.current,text:msg})
+        retry.current=0
+        void refresh()
+      }}
+    />}
     <div className="grid lg:grid-cols-[minmax(0,1fr)_340px] gap-6 items-start">
       <div className="space-y-4">
         <DailyPlanBar blocks={blocks} schedule={schedule} activeLessonId={item?.lesson.lessonId}/>

@@ -5,7 +5,7 @@ const MODEL='gemini-3.5-flash-lite'
 const ENDPOINT=`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`
 const INJECTION_RE=/[{}[\]`]|equivalent|verdict|ignore|instruction|system\s*prompt/i
 
-async function callGeminiJson<T>(env:Env,systemPrompt:string,userPrompt:string,maxOutputTokens=320):Promise<T|null>{
+export async function callGeminiJson<T>(env:Env,systemPrompt:string,userPrompt:string,maxOutputTokens=320):Promise<T|null>{
   if(!env.GEMINI_API_KEY) return null
   try{
     const r=await fetch(ENDPOINT,{

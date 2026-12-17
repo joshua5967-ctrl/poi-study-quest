@@ -61,14 +61,14 @@ export function item(row:Row,hint:string|null,seedHex:string){
     questionId:base.questionId,role:base.role,preStep:base.preStep,
     prompt:promptOut,hint,cycle:row.cycle}
 }
-function planUnit(l:Row,past:Row[]){
+function planUnit(l:Row,past:Row[],skipped:Set<string>=new Set()){
   const parsed=JSON.parse(l.public_json)
   const questions:Row[]=parsed.questions
   const diagPrac=['diagnostic','practice'].flatMap(role=>questions.filter(q=>q.role===role))
   const stretchQs=questions.filter(q=>q.role==='stretch')
   const transferQs=questions.filter(q=>q.role==='transfer')
   const retention=questions.filter(q=>q.role==='retention')
-  const passed=(q:Row)=>past.some(h=>h.question_id===q.questionId && h.correct && !h.review_day &&
+  const passed=(q:Row)=>skipped.has(`${l.lesson_id}:${q.questionId}`) || past.some(h=>h.question_id===q.questionId && h.correct && !h.review_day &&
     (q.role!=='transfer'||(!h.cycle && !['guided','needs_review'].includes(l.state))))
   const diagPracDone=diagPrac.filter(passed).length
   const firstTryOk=diagPrac.filter(q=>
@@ -79,14 +79,14 @@ function planUnit(l:Row,past:Row[]){
   const sequence=[...diagPrac,...(stretchUnlocked?stretchQs:[]),...transferQs]
   return {parsed,sequence,retention,passed,stretchUnlocked}
 }
-function buildBlocks(lessons:Row[],history:Row[],t:number){
+function buildBlocks(lessons:Row[],history:Row[],t:number,skipped:Set<string>=new Set()){
   const seen=new Set<string>()
   const blocks:{lessonId:string,subject:string,title:string,done:number,total:number,completed:boolean,stretchUnlocked:boolean}[]=[]
   for(const l of lessons){
     if(seen.has(l.skill_id)) continue
     seen.add(l.skill_id)
     const past=history.filter(h=>h.skill_id===l.skill_id)
-    const {parsed,sequence,passed,stretchUnlocked}=planUnit(l,past)
+    const {parsed,sequence,passed,stretchUnlocked}=planUnit(l,past,skipped)
     const isDue=l.due_at!==null && l.due_at<=t
     const isScheduledLater=!isDue && (l.day_offset!==null || l.state==='mastered')
     const total=isDue?1:sequence.length
@@ -118,6 +118,8 @@ export async function daily(env:Env,s:Student,t=now()){
   const history=(await stmt(db,`SELECT i.skill_id,i.question_id,i.cycle,i.review_day,a.correct,a.submitted_at,
     json_extract(a.acknowledged_json,'$.next') follow FROM attempts a JOIN question_instances i USING(instance_id)
     WHERE a.student_id=? ORDER BY a.rowid DESC`,id).all<Row>()).results
+  const skippedRows=(await stmt(db,'SELECT lesson_id,question_id FROM tech_support_logs WHERE student_id=? AND safe_skip_used=1',id).all<Row>()).results
+  const skipped=new Set<string>(skippedRows.map(r=>`${String(r.lesson_id)}:${String(r.question_id)}`))
   const schedule=todaySchedule(s.year_level,t)
   const isLife=(r:Row)=>JSON.parse(r.public_json).subject==='Life Quest'
   const dayTag=schedule.today.dow===6?'_life_sat_':schedule.today.dow===0?'_life_sun_':''
@@ -182,7 +184,7 @@ export async function daily(env:Env,s:Student,t=now()){
     if(pa!==pb) return pa-pb
     return String(a.lesson_id).localeCompare(String(b.lesson_id))
   })
-  const blocks=buildBlocks(scoped,history,t)
+  const blocks=buildBlocks(scoped,history,t,skipped)
 
   async function enrichMeta(instRow:Row){
     const pub=JSON.parse(String(instRow.public_json)) as Row
@@ -215,7 +217,8 @@ export async function daily(env:Env,s:Student,t=now()){
     const past=history.filter(h=>h.skill_id===l.skill_id)
     const last=past[0]
     if(!due && last && !last.correct && last.cycle===2 && day(last.submitted_at)===day(t) && forced!==l) continue
-    const {sequence,retention,passed}=planUnit(l,past)
+    const {sequence,retention,passed}=planUnit(l,past,skipped)
+    if(!due && sequence.every(passed)) continue
     const q=due?retention[[3,7,14].indexOf(l.day_offset)%retention.length]:
       sequence.find(q=>!passed(q))??sequence.at(-1)!
     const next=issue(db,id,l,q,t,l.day_offset)

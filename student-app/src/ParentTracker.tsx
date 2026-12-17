@@ -19,6 +19,11 @@ type LiveAttempt={
   attemptId:string,student:string,submittedAt:number,lessonId:string,subject:string,
   questionId:string,questionText:string,submittedAnswer:string,correct:boolean,xpDelta:number,mode:string,cycle:number
 }
+type TechLog={
+  logId:string,student:string,instanceId:string,lessonId:string,subject:string,questionId:string,questionText:string,
+  category:string,studentNote:string,diagnosticsJson:string,triageType:string,kidMessage:string,parentDiagnosis:string,
+  safeSkipUsed:boolean,status:'OPEN'|'RESOLVED'|'DISMISSED',parentNote:string,createdAt:number,resolvedAt:number|null
+}
 type Overview={
   students:{studentId:string,loginName:string,yearLevel:string}[]
   units:Unit[]
@@ -32,6 +37,8 @@ type Overview={
   adjustments?:XpAdjustment[]
   liveStates?:Record<string,LiveState>
   liveAttempts?:LiveAttempt[]
+  techLogs?:TechLog[]
+  openTechLogCount?:number
   links?:{parentSheet:string,archiveSheet:string,textbookVault:string}
   fetchedAt:number
 }
@@ -60,7 +67,10 @@ export function ParentTracker(){
   const [busy,setBusy]=useState(false)
 
   const [student,setStudent]=useState<'all'|'john'|'joseph'>('all')
-  const [tab,setTab]=useState<'overview'|'live'|'rewards'|'archive'|'syllabus'|'sync'>('overview')
+  const [tab,setTab]=useState<'overview'|'live'|'tech'|'rewards'|'archive'|'syllabus'|'sync'>('overview')
+  const [techFilter,setTechFilter]=useState<'all'|'OPEN'|'RESOLVED'>('all')
+  const [techNotes,setTechNotes]=useState<Record<string,string>>({})
+  const [resolvingId,setResolvingId]=useState<string>('')
   const [autoRefresh,setAutoRefresh]=useState(true)
   const [weekMode,setWeekMode]=useState<'A'|'B'>('A')
   const [skillSearch,setSkillSearch]=useState('')
@@ -163,6 +173,15 @@ export function ParentTracker(){
     }catch{
       setRewardMsg('Could not save rewards. Check that all XP targets (100–500,000) and reward texts are filled in.')
     }finally{setSavingRewards(false)}
+  }
+
+  async function resolveTechLog(logId:string,status:'OPEN'|'RESOLVED'|'DISMISSED'){
+    if(resolvingId) return
+    setResolvingId(logId)
+    try{
+      await api('parent/tech-resolve',{logId,status,parentNote:(techNotes[logId]??'').trim()})
+      await loadOverview()
+    }finally{setResolvingId('')}
   }
 
   async function applyXpAdjustment(delta:number,reason:string,kind:'fraud_penalty'|'parent_bonus'|'parent_penalty'){
@@ -395,6 +414,7 @@ export function ParentTracker(){
           {([
             ['overview','Parent Overview'],
             ['live','🔴 Live Watch'],
+            ['tech',`🛠️ Tech Logs${(data?.openTechLogCount??0)>0?` (${data?.openTechLogCount})`:''}`],
             ['rewards','🎁 Mom’s Rewards & Integrity'],
             ['archive','Attempt Archive & Reflections'],
             ['syllabus','18-Unit Syllabus & Schedule'],
@@ -414,6 +434,86 @@ export function ParentTracker(){
           {data?.links?.textbookVault && <a href={data.links.textbookVault} target="_blank" rel="noreferrer" className="hover:underline">Textbook Vault ↗</a>}
         </div>
       </nav>
+
+      {tab==='tech' && <section className="space-y-4">
+        <div className="bg-[#fffdf6] border border-[#d6e2d8] rounded-2xl p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="text-base font-bold text-[#143930]">🛠️ Gemini Tech Support &amp; Safe-Skip Log Report</h2>
+            <p className="text-xs text-[#58786c]">Every technical issue reported by John or Joseph is logged here with Gemini’s diagnosis so you can follow up or settle later.</p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {(['all','OPEN','RESOLVED'] as const).map(f=>(
+              <button key={f} type="button" onClick={()=>setTechFilter(f)}
+                className={`pt-btn text-xs ${techFilter===f?'pt-active':''}`}>
+                {f==='all'?'All Logs':f==='OPEN'?'Open Only':'Resolved'}
+              </button>
+            ))}
+          </div>
+        </div>
+        {(()=>{
+          const logs=(data?.techLogs??[]).filter(lg=>
+            (student==='all' || lg.student===student) &&
+            (techFilter==='all' || (techFilter==='RESOLVED'?lg.status!=='OPEN':lg.status==='OPEN'))
+          )
+          if(!logs.length) return <div className="bg-[#fffdf6] border border-[#d6e2d8] rounded-2xl p-6 text-sm text-[#58786c]">
+            No technical issues logged for this filter yet.
+          </div>
+          return <div className="space-y-3">
+            {logs.map(lg=>(
+              <article key={lg.logId} className="bg-[#fffdf6] border border-[#d6e2d8] rounded-2xl p-5 shadow-sm space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-extrabold text-sm text-[#143930] capitalize">{lg.student==='john'?'John (Std 4)':'Joseph (Form 1)'}</span>
+                    <span className={`px-2.5 py-0.5 rounded-full text-xs font-bold border ${lg.status==='OPEN'?'bg-[#fff2cc] text-[#7a4a09] border-[#d98a2b]':'bg-[#d7f2e3] text-[#124535] border-[#288264]'}`}>
+                      {lg.status}
+                    </span>
+                    {lg.safeSkipUsed && <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#e0f2f6] text-[#1d5e6d] border border-[#9dcad4]">
+                      ⏭️ Safe Skip Used (0 XP · Streak Kept)
+                    </span>}
+                    <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#f1f5f3] text-[#4a6b5f] border border-[#cde0d3]">
+                      {lg.category.replace(/_/g,' ')}
+                    </span>
+                  </div>
+                  <span className="text-xs text-[#58786c]">{fmtDate(lg.createdAt)}</span>
+                </div>
+
+                {(lg.subject || lg.questionId) && <div className="text-xs text-[#4a6b5f] bg-[#f7faf8] border border-[#d5e3db] rounded-xl p-3 space-y-1">
+                  <div className="font-bold">{lg.subject || 'General'} · <span className="font-mono">{lg.lessonId}/{lg.questionId}</span></div>
+                  {lg.questionText && <div className="text-[#143930]">{lg.questionText}</div>}
+                </div>}
+
+                <div className="grid md:grid-cols-2 gap-3 text-xs">
+                  <div className="p-3 rounded-xl bg-[#fff8e6] border border-[#e6c97a]">
+                    <div className="font-bold text-[#7a4a09] mb-1">Student Note</div>
+                    <div>{lg.studentNote || <span className="text-[#7a5a18] italic">No extra note typed</span>}</div>
+                  </div>
+                  <div className="p-3 rounded-xl bg-[#edf7f1] border border-[#bcd2c5]">
+                    <div className="font-bold text-[#165747] mb-1">🤖 Gemini Diagnosis ({lg.triageType.replace(/_/g,' ')})</div>
+                    <div>{lg.parentDiagnosis}</div>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#e5eee8]">
+                  <input value={techNotes[lg.logId]??lg.parentNote}
+                    onChange={e=>setTechNotes(prev=>({...prev,[lg.logId]:e.target.value}))}
+                    placeholder="Add parent follow-up note (optional)…"
+                    className="flex-1 min-w-[200px] px-3 py-1.5 rounded-xl border border-[#bcd2c5] bg-white text-xs"/>
+                  {lg.status==='OPEN'?<>
+                    <button type="button" disabled={resolvingId===lg.logId} onClick={()=>void resolveTechLog(lg.logId,'RESOLVED')} className="pt-primary text-xs">
+                      {resolvingId===lg.logId?'Saving…':'✓ Mark Resolved'}
+                    </button>
+                    <button type="button" disabled={resolvingId===lg.logId} onClick={()=>void resolveTechLog(lg.logId,'DISMISSED')} className="pt-btn text-xs">
+                      Dismiss
+                    </button>
+                  </>:<button type="button" disabled={resolvingId===lg.logId} onClick={()=>void resolveTechLog(lg.logId,'OPEN')} className="pt-btn text-xs">
+                    Reopen
+                  </button>}
+                </div>
+              </article>
+            ))}
+          </div>
+        })()}
+      </section>}
 
       {tab==='live' && <section className="space-y-6">
         <div className="bg-[#fffdf6] border border-[#d6e2d8] rounded-2xl p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">

@@ -843,3 +843,82 @@ test('live watch state and parent submittedAnswer feed',async t=>{
   assert.equal(ov.liveAttempts[0].submittedAnswer,String(ans).trim())
   assert.equal(ov.liveAttempts[0].questionText,cur.item.prompt.text)
 })
+
+test('gemini tech support report, penalty-free safe skip, daily cap, and parent resolve',async t=>{
+  const {env,api,login}=fixture(t)
+  env.PARENT_PASSCODE='851227'
+  await login('john')
+
+  // Answer 1st question correctly to build XP + streak
+  const first=await api('session/daily',{})
+  assert.ok(first.item)
+  if(first.item.prompt.kind==='choice' && isFitbEligible(first.item.prompt)){
+    await api('attempt/mode',{instanceId:first.item.instanceId,mode:'mtpc'})
+  }
+  await api('attempt/submit',body(first.item,answer(first.item)))
+  const beforeSum=await api('dashboard/summary')
+  assert.ok(beforeSum.xpTotal>0,'XP earned before tech issue')
+  assert.equal(beforeSum.streak,1,'Streak is 1 before tech issue')
+
+  // Hit a tech issue on question 2 -> report -> Safe Skip -> 0 XP lost & streak preserved & moves to question 3
+  const q2=await api('session/daily',{})
+  assert.ok(q2.item)
+  const rep1=await api('support/report',{
+    instanceId:q2.item.instanceId,
+    category:'broken_question',
+    note:'Diagram did not load on tablet',
+    diagnostics:{online:true,autoError:'Image load failed'}
+  })
+  assert.ok(rep1.logId)
+  assert.equal(rep1.canSafeSkip,true)
+  assert.equal(rep1.recommendedSkip,true)
+  assert.equal(rep1.recordedForParent,true)
+
+  const skip1=await api('support/safe-skip',{logId:rep1.logId,instanceId:q2.item.instanceId})
+  assert.equal(skip1.skipped,true)
+  assert.equal(skip1.xpDelta,0)
+  assert.equal(skip1.streakPreserved,true)
+  assert.equal(skip1.safeSkipsUsedToday,1)
+
+  const afterSum=await api('dashboard/summary')
+  assert.equal(afterSum.xpTotal,beforeSum.xpTotal,'Safe skip must not deduct XP')
+  assert.equal(afterSum.streak,beforeSum.streak,'Safe skip must preserve winning streak')
+
+  const q3=await api('session/daily',{})
+  assert.ok(q3.item)
+  assert.notEqual(q3.item.questionId,q2.item.questionId,'Daily session advances past safe-skipped question')
+
+  // Use 2nd Safe Skip today -> allowed
+  const rep2=await api('support/report',{instanceId:q3.item.instanceId,category:'input_stuck',note:'Keyboard frozen',diagnostics:{}})
+  const skip2=await api('support/safe-skip',{logId:rep2.logId,instanceId:q3.item.instanceId})
+  assert.equal(skip2.safeSkipsUsedToday,2)
+
+  // 3rd Safe Skip today -> still logged, but blocked by 2/day fair-play cap
+  const q4=await api('session/daily',{})
+  assert.ok(q4.item)
+  const rep3=await api('support/report',{instanceId:q4.item.instanceId,category:'other',note:'Third glitch',diagnostics:{}})
+  assert.equal(rep3.canSafeSkip,false,'3rd safe skip in same day must be capped')
+  await api('support/safe-skip',{logId:rep3.logId,instanceId:q4.item.instanceId},409)
+
+  // Parent Tracker sees all 3 logs and can resolve log 1
+  const pLogin=await worker.fetch(new Request(origin+'/api/parent/login',{
+    method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},
+    body:JSON.stringify({passcode:'851227'})
+  }),env)
+  const pCookie=pLogin.headers.get('Set-Cookie').split(';')[0]
+  const ov1=await (await worker.fetch(new Request(origin+'/api/parent/overview',{headers:{Cookie:pCookie}}),env)).json()
+  assert.equal(ov1.openTechLogCount,3)
+  assert.equal(ov1.techLogs.length,3)
+  assert.equal(ov1.techLogs.filter(x=>x.safeSkipUsed).length,2)
+
+  const resResp=await worker.fetch(new Request(origin+'/api/parent/tech-resolve',{
+    method:'POST',headers:{Origin:origin,Cookie:pCookie,'Content-Type':'application/json'},
+    body:JSON.stringify({logId:rep1.logId,status:'RESOLVED',parentNote:'Checked tablet & fixed image'})
+  }),env)
+  assert.equal(resResp.status,200)
+  const ov2=await (await worker.fetch(new Request(origin+'/api/parent/overview',{headers:{Cookie:pCookie}}),env)).json()
+  assert.equal(ov2.openTechLogCount,2)
+  const resolved=ov2.techLogs.find(x=>x.logId===rep1.logId)
+  assert.equal(resolved.status,'RESOLVED')
+  assert.equal(resolved.parentNote,'Checked tablet & fixed image')
+})
