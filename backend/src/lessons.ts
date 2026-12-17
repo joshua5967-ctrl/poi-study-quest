@@ -1,7 +1,7 @@
 import {day,fail,now,sign,stmt} from './core.ts'
 import type {Env,Row,Student} from './core.ts'
-import {ensureMilestones,getGameState,getTotalXp,streakBonusPct} from './game.ts'
-import {subjectPriority,todaySchedule} from './schedule.ts'
+import {ensureMilestones,getGameState,getLessonMtpcStats,getTotalXp,streakBonusPct} from './game.ts'
+import {isSecondarySubject,subjectPriority,todaySchedule} from './schedule.ts'
 
 export const shuffleSeed=(secret:string,instanceId:string)=>sign(secret,'shuffle:'+instanceId)
 
@@ -43,7 +43,12 @@ export function item(row:Row,hint:string|null,seedHex:string){
   const {lesson:l,base,variant}=material(row)
   const {lessonId,version,curriculum,edition,yearLevel,subject,language,spCode,textbookRef,title,ui,widgets}=l
   const srcPrompt=variant?.prompt??base.prompt
-  const {kind,text,options,support,visual,clarification}=srcPrompt
+  const {kind,text,options,clarification}=srcPrompt
+  // Preserve language glossary + live TTS audio on retry variants without leaking mismatched cycle-0 guides/diagrams.
+  const support=srcPrompt.support??(row.cycle>0 && base.prompt.support
+    ? {audioText:text,glossary:base.prompt.support.glossary}
+    : base.prompt.support)
+  const visual=srcPrompt.visual??(row.cycle===0?base.prompt.visual:undefined)
   // Derive shuffle bytes from a server-keyed HMAC seed so reconnects keep the
   // same order while preventing client-side inversion from instanceId.
   const choices:string[]=options?shuffleOptions(options,seedHex):[]
@@ -122,37 +127,83 @@ export async function daily(env:Env,s:Student,t=now()){
   let scoped=dayTag && modeLessons.some(r=>String(r.lesson_id).includes(dayTag))
     ?modeLessons.filter(r=>String(r.lesson_id).includes(dayTag))
     :modeLessons
+  const accuracyOf=(skillId:string)=>{
+    const past=history.filter(h=>h.skill_id===skillId)
+    if(!past.length) return 1
+    return past.filter(h=>h.correct).length/past.length
+  }
   if(schedule.today.mode==='weekday'){
-    const matched=modeLessons.filter(r=>subjectPriority(JSON.parse(r.public_json).subject,schedule.today)<99)
-    if(matched.length) scoped=matched
+    const chosen:Row[]=[]
+    const chosenIds=new Set<string>()
+    for(const blk of schedule.today.blocks){
+      const direct=modeLessons.filter(r=>blk.matchSubjects.includes(JSON.parse(r.public_json).subject) && !chosenIds.has(String(r.lesson_id)))
+      if(direct.length){
+        for(const d of direct){chosen.push(d);chosenIds.add(String(d.lesson_id))}
+      }else{
+        // Slot has no published unit yet (e.g. Week 1 Tue/Thu) -> pick best same-tier fallback unit so student always gets a full 2-block session.
+        const wantSecondary=blk.tier==='secondary'
+        const pool=modeLessons.filter(r=>!chosenIds.has(String(r.lesson_id)) && isSecondarySubject(JSON.parse(r.public_json).subject)===wantSecondary)
+        pool.sort((a,b)=>{
+          const aDue=a.due_at!==null && a.due_at<=t?0:1, bDue=b.due_at!==null && b.due_at<=t?0:1
+          if(aDue!==bDue) return aDue-bDue
+          const aDone=(a.day_offset!==null || a.state==='mastered')?1:0
+          const bDone=(b.day_offset!==null || b.state==='mastered')?1:0
+          if(aDone!==bDone) return aDone-bDone
+          const accDiff=accuracyOf(a.skill_id)-accuracyOf(b.skill_id)
+          if(Math.abs(accDiff)>0.001) return accDiff
+          return String(a.lesson_id).localeCompare(String(b.lesson_id))
+        })
+        if(pool[0]){chosen.push(pool[0]);chosenIds.add(String(pool[0].lesson_id))}
+      }
+    }
+    if(chosen.length) scoped=chosen
   }
   const target=history.length?JSON.parse(history[0].follow):null
   const forced=target?.kind==='prerequisite'?modeLessons.find(l=>l.lesson_id===target.lessonId && l.version===target.version):null
   if(forced && !forced.day_offset && forced.state!=='mastered' && !scoped.some(l=>l.lesson_id===forced.lesson_id && l.version===forced.version)){
     scoped=[forced,...scoped]
   }
-  const accuracyOf=(skillId:string)=>{
-    const past=history.filter(h=>h.skill_id===skillId)
-    if(!past.length) return 1
-    return past.filter(h=>h.correct).length/past.length
-  }
   scoped.sort((a,b)=>{
     if(forced && a===forced) return -1
     if(forced && b===forced) return 1
     const aDue=a.due_at!==null && a.due_at<=t?0:1, bDue=b.due_at!==null && b.due_at<=t?0:1
     if(aDue!==bDue) return aDue-bDue
+    const aSubj=JSON.parse(a.public_json).subject, bSubj=JSON.parse(b.public_json).subject
     if(schedule.today.mode==='booster'){
+      const aSec=isSecondarySubject(aSubj)?1:0, bSec=isSecondarySubject(bSubj)?1:0
+      if(aSec!==bSec) return aSec-bSec
       const accDiff=accuracyOf(a.skill_id)-accuracyOf(b.skill_id)
       if(Math.abs(accDiff)>0.001) return accDiff
     }
-    const pa=subjectPriority(JSON.parse(a.public_json).subject,schedule.today)
-    const pb=subjectPriority(JSON.parse(b.public_json).subject,schedule.today)
+    const pa=subjectPriority(aSubj,schedule.today)
+    const pb=subjectPriority(bSubj,schedule.today)
     if(pa!==pb) return pa-pb
+    const aSec=isSecondarySubject(aSubj)?1:0, bSec=isSecondarySubject(bSubj)?1:0
+    if(aSec!==bSec) return aSec-bSec
     return String(a.lesson_id).localeCompare(String(b.lesson_id))
   })
   const blocks=buildBlocks(scoped,history,t)
+
+  async function enrichMeta(instRow:Row){
+    const pub=JSON.parse(String(instRow.public_json)) as Row
+    const [mRow,hRow,stats]=await Promise.all([
+      stmt(db,'SELECT mode FROM instance_modes WHERE instance_id=?',instRow.instance_id).first<Row>(),
+      stmt(db,"SELECT COUNT(*) AS n FROM integrity_signals WHERE student_id=? AND instance_id=? AND signal_code LIKE 'help:%'",id,instRow.instance_id).first<Row>(),
+      getLessonMtpcStats(db,id,String(instRow.lesson_id),pub)
+    ])
+    return {
+      lockedMode:mRow?(mRow.mode==='fitb'?'fitb':'mtpc'):null,
+      mtpcUsed:stats.mtpcUsed,
+      mtpcCap:stats.mtpcCap,
+      tutorUsed:Number(hRow?.n)||0
+    }
+  }
+
   const openInScope=!!open && scoped.some(l=>l.lesson_id===open.lesson_id && l.version===open.version)
-  if(open && openInScope && open.expires_at>t && open.retired_at===null) return {day:day(t),item:item(open,open.hint,await shuffleSeed(secret,open.instance_id)),blocks,schedule}
+  if(open && openInScope && open.expires_at>t && open.retired_at===null){
+    const meta=await enrichMeta(open)
+    return {day:day(t),item:item(open,open.hint,await shuffleSeed(secret,open.instance_id)),blocks,schedule,...meta}
+  }
   const actions=[guard(db,s)]
   if(open) actions.push(stmt(db,'UPDATE question_instances SET closed_at=? WHERE instance_id=?',t,open.instance_id))
   const due=scoped.find(l=>l.due_at!==null && l.due_at<=t)
@@ -169,7 +220,24 @@ export async function daily(env:Env,s:Student,t=now()){
       sequence.find(q=>!passed(q))??sequence.at(-1)!
     const next=issue(db,id,l,q,t,l.day_offset)
     await db.batch([...actions,next.insert])
-    return {day:day(t),item:item(next.row,null,await shuffleSeed(secret,next.row.instance_id)),blocks,schedule}
+    const meta=await enrichMeta(next.row)
+    return {day:day(t),item:item(next.row,null,await shuffleSeed(secret,next.row.instance_id)),blocks,schedule,...meta}
+  }
+  // Friday Mastery Booster fallback: when all multi-unit lessons are scheduled for future review, serve weakest unpracticed-today Prime/Secondary refresh.
+  if(schedule.today.mode==='booster' && modeLessons.length>=2){
+    for(const l of scoped){
+      const past=history.filter(h=>h.skill_id===l.skill_id)
+      const doneToday=past.some(h=>day(h.submitted_at)===day(t))
+      if(doneToday) continue
+      const parsed=JSON.parse(l.public_json) as Row
+      const qs=(parsed.questions as Row[]).filter(q=>q.role==='practice' || q.role==='stretch')
+      const pick=qs[0]??(parsed.questions as Row[])[0]
+      if(!pick) continue
+      const next=issue(db,id,l,pick,t,null)
+      await db.batch([...actions,next.insert])
+      const meta=await enrichMeta(next.row)
+      return {day:day(t),item:item(next.row,null,await shuffleSeed(secret,next.row.instance_id)),blocks,schedule,...meta}
+    }
   }
   if(open) await db.batch(actions)
   return {day:day(t),item:null,blocks,schedule}

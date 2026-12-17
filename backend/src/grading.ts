@@ -3,6 +3,7 @@ import type {Env,Row,Student} from './core.ts'
 import {checkFitbEquivalence,coachLifeQuest,coachWrongAnswer} from './ai.ts'
 import {getGameState,levenshtein1,streakBonusPct,streakMultiplier} from './game.ts'
 import {guard,issue,item,material,shuffleSeed} from './lessons.ts'
+import {isFitbEligible,isSecondarySubject} from './schedule.ts'
 import {norm} from './json.ts'
 
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/
@@ -34,9 +35,21 @@ export async function submit(env:Env,s:Student,b:Row,t=now()){
   const prompt=variant?.prompt??base.prompt, value=norm(answer)
   const isReflection=prompt.kind==='reflection'
 
+  const pub=JSON.parse(String(row.public_json)) as Row
   const modeRow=await stmt(db,'SELECT mode,typo_used FROM instance_modes WHERE instance_id=?',instanceId).first<Row>()
     ?? (row.previous_instance_id?await stmt(db,'SELECT mode,0 AS typo_used FROM instance_modes WHERE instance_id=?',row.previous_instance_id).first<Row>():null)
-  const lockedMode:('fitb'|'mtpc'|null)=modeRow?(modeRow.mode==='fitb'?'fitb':'mtpc'):null
+  let lockedMode:('fitb'|'mtpc'|null)=modeRow?(modeRow.mode==='fitb'?'fitb':'mtpc'):null
+  let autoLockNeeded=false
+
+  if(!isReflection && !lockedMode){
+    const secondary=isSecondarySubject(String(pub.subject??''))
+    const fitbOk=isFitbEligible(prompt)
+    if(!secondary && prompt.kind==='choice' && fitbOk && cycle===0){
+      fail(409,'MODE_NOT_LOCKED')
+    }
+    lockedMode=prompt.kind==='choice'?'mtpc':'fitb'
+    autoLockNeeded=true
+  }
 
   if(!value || [...answer].length>500 || (isReflection && [...value].length<3) || (prompt.kind==='choice' && lockedMode!=='fitb' && !prompt.options.some((o:string)=>norm(o)===value))) fail(422,'INVALID_ANSWER')
   if((variant?.variantId??null)!==row.variant_id || (base.role==='retention')!==!!review) fail(410,'INSTANCE_EXPIRED')
@@ -45,7 +58,6 @@ export async function submit(env:Env,s:Student,b:Row,t=now()){
     if(!due || due.day_offset!==review || due.due_at>t) fail(410,'INSTANCE_EXPIRED')
   }
 
-  const pub=JSON.parse(String(row.public_json)) as Row
   const acceptedStrings:string[]=(variant??key).acceptedAnswers.flatMap((a:string|Row)=>
     typeof a==='string'?[a]:a.reviewed===true?[a.simplified,a.traditional]:[])
   let correct:boolean=isReflection?true:acceptedStrings.some(x=>norm(x)===value)
@@ -98,12 +110,20 @@ export async function submit(env:Env,s:Student,b:Row,t=now()){
   }
 
   const independent=correct && cycle===0
-  const paid=independent && await stmt(db,'SELECT 1 FROM attempts JOIN question_instances USING(instance_id,student_id) WHERE student_id=? AND skill_id=? AND question_id=? AND review_day IS ? AND cycle=0 AND correct=1 LIMIT 1',id,skillId,row.question_id,review).first()
+  // Prevent infinite XP farming on transfer/retry loops: check ANY prior positive xp_ledger payout for this question/review_day.
+  const paid=!!(await stmt(db,`SELECT 1 FROM xp_ledger l
+    JOIN attempts a USING(attempt_id,student_id)
+    JOIN question_instances i USING(instance_id,student_id)
+    WHERE l.student_id=? AND i.skill_id=? AND i.question_id=? AND i.review_day IS ? AND l.delta>0
+    LIMIT 1`,id,skillId,row.question_id,review).first())
 
   let xpDelta=0, ledgerDelta=0, adjDelta=0, streakOut:number|undefined, streakBonusOut:number|undefined
   const actions:D1PreparedStatement[]=[guard(db,s,instanceId),stmt(db,'UPDATE question_instances SET closed_at=? WHERE instance_id=?',t,instanceId)]
+  if(autoLockNeeded && lockedMode){
+    actions.push(stmt(db,'INSERT OR IGNORE INTO instance_modes(instance_id,student_id,mode,typo_used,locked_at) VALUES(?,?,?,0,?)',instanceId,id,lockedMode,t))
+  }
 
-  if(lockedMode && !isReflection){
+  if(!isReflection && lockedMode){
     const gs=await getGameState(db,id,t)
     let nextStreak=gs.streak
     let nextBest=gs.bestStreak
@@ -143,7 +163,7 @@ export async function submit(env:Env,s:Student,b:Row,t=now()){
         'wpen-'+attemptId,id,adjDelta,`Wrong answer (${lockedMode.toUpperCase()} try ${cycle+1}: ${row.lesson_id}/${row.question_id})`,'wrong_penalty',t))
     }
   }else{
-    const baseXp=isReflection?(spotOn?Math.ceil((rules.mastery.xpPerIndependentCorrect||25)*1.5):(rules.mastery.xpPerIndependentCorrect||25)):rules.mastery.xpPerIndependentCorrect
+    const baseXp=spotOn?Math.ceil((rules.mastery.xpPerIndependentCorrect||25)*1.5):(rules.mastery.xpPerIndependentCorrect||25)
     ledgerDelta=independent && !paid?baseXp:0
     xpDelta=ledgerDelta
   }

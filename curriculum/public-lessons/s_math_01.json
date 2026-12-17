@@ -15,17 +15,21 @@
   },
   "widgets": [
     {
+      "id": "science-process",
+      "params": {
+        "steps": [
+          "Directed Numbers: + moves right, − moves left (e.g. -4 + 9 = 5)",
+          "Subtracting a negative flips to + (e.g. 6 - (-4) = 6 + 4 = 10)",
+          "Algebra: 2x means 2 × x; do the same operation to both sides",
+          "2-Step Equation: undo + or − first, then divide by the number next to x"
+        ]
+      }
+    },
+    {
       "id": "balance-scale",
       "params": {
         "left": 18,
         "right": 18
-      }
-    },
-    {
-      "id": "fraction-bars",
-      "params": {
-        "parts": 8,
-        "shaded": 5
       }
     }
   ],
@@ -51,7 +55,7 @@
     {
       "questionId": "q2_prac",
       "role": "practice",
-      "preStep": "A balance scale stays level when you perform the exact same inverse operation on both sides of the equation.",
+      "preStep": "Remember 2x means 2 × x. Undo +5 on both sides first, then divide by 2.",
       "prompt": {
         "kind": "text",
         "text": "Solve for x: 2x + 5 = 17. Type only the value of x.",
@@ -94,7 +98,7 @@
     {
       "questionId": "q4_ret",
       "role": "retention",
-      "preStep": "Remember the sign rule for subtracting a negative number: subtracting -b is the same as adding +b.",
+      "preStep": "Double-negative rule: subtracting a negative (-4) flips direction and becomes adding +4.",
       "prompt": {
         "kind": "text",
         "text": "Evaluate: 6 - (-4). Type only the final integer.",
@@ -165,16 +169,16 @@
     {
       "questionId": "q8_stretch",
       "role": "stretch",
-      "preStep": "When x appears on both sides, subtract the smaller x-term from both sides first.",
+      "preStep": "Gentle 2-step algebra: subtract 5 from both sides first, then divide both sides by 3.",
       "prompt": {
         "kind": "text",
-        "text": "Solve for x: 4x - 3 = 2x + 9. Type only the value of x.",
+        "text": "Solve for x: 3x + 5 = 23. Type only the value of x.",
         "visual": {
           "kind": "equation-balance",
-          "caption": "Balance both sides: remove 2x from each pan first.",
+          "caption": "Balance both sides: remove +5 first, then divide by 3.",
           "params": {
-            "leftExpr": "4x - 3",
-            "rightExpr": "2x + 9"
+            "leftExpr": "3x + 5",
+            "rightExpr": "23"
           }
         }
       }

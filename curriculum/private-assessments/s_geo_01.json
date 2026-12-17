@@ -33,7 +33,7 @@
           "match": [
             "Timur"
           ],
-          "hint": "Jika Utara berada di bahagian atas peta, arah di bahagian bawah ialah Selatan."
+          "hint": "Utara di bahagian atas peta — cari arah bertentangan di bahagian bawah kompas."
         },
         {
           "misconceptionId": "concept_mixup",
@@ -41,12 +41,12 @@
             "Barat",
             "Timur Laut"
           ],
-          "hint": "Jika Utara berada di bahagian atas peta, arah di bahagian bawah ialah Selatan."
+          "hint": "Utara di bahagian atas peta — cari arah bertentangan di bahagian bawah kompas."
         },
         {
           "misconceptionId": "default",
           "match": [],
-          "hint": "Jika Utara berada di bahagian atas peta, arah di bahagian bawah ialah Selatan."
+          "hint": "Utara di bahagian atas peta — cari arah bertentangan di bahagian bawah kompas."
         }
       ],
       "retryVariants": [

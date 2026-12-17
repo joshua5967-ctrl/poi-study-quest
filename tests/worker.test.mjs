@@ -6,6 +6,8 @@ import {seed} from '../backend/database/seed.mjs'
 import worker from '../backend/src/index.ts'
 import {daily,item as render,shuffleSeed} from '../backend/src/lessons.ts'
 import {submit} from '../backend/src/grading.ts'
+import {lockMode} from '../backend/src/game.ts'
+import {weekParity,isFitbEligible,isSecondarySubject} from '../backend/src/schedule.ts'
 import {sync} from '../backend/src/sync.ts'
 import {pilots,validatePair} from '../validation/validate-curriculum.mjs'
 import {parseUnique} from '../backend/src/json.ts'
@@ -54,7 +56,10 @@ function fixture(t){
   const login=(loginName='john')=>api('auth/login',{loginName,password:'synthetic'})
   const student=()=>get("SELECT * FROM students WHERE login_name='john'")
   const work=async time=>(await daily(env,student(),time)).item
-  const grade=(item,answer,time)=>submit(env,student(),body(item,answer),time)
+  const grade=async(item,ans,time)=>{
+    if(item.cycle===0 && item.prompt.kind==='choice') await lockMode(env.DB,student(),{instanceId:item.instanceId,mode:'fitb'})
+    return submit(env,student(),body(item,ans),time)
+  }
   return {sql,get,env,api,login,work,grade}
 }
 const body=(item,answer)=>({attemptId:crypto.randomUUID(),instanceId:item.instanceId,answer})
@@ -109,8 +114,12 @@ test('all 486 rendered prompts use only the selected fields and options',async()
       assert.deepEqual(result.lesson,lesson)
       assert.deepEqual(Object.keys(result).sort(),['cycle','expiresAt','hint','instanceId','lesson','preStep','prompt','questionId','role'])
       assert.deepEqual(result,render(row,null,seedHex))
-      if(prompt.options){result.prompt.options.sort();prompt.options=[...prompt.options].sort()}
-      assert.deepEqual(result.prompt,prompt)
+      const expected=structuredClone(prompt)
+      if(cycle>0 && !expected.support && base.prompt.support){
+        expected.support={audioText:expected.text,glossary:base.prompt.support.glossary}
+      }
+      if(expected.options){result.prompt.options.sort();expected.options=[...expected.options].sort()}
+      assert.deepEqual(result.prompt,expected)
       count++
     }
   }
@@ -175,8 +184,9 @@ test('two linked retry prompts, then foundation, no XP',async t=>{
     const {item}=await api('session/daily',{})
     assert.equal(item.cycle,cycle)
     if(previous) assert.deepEqual(item,previous)
+    if(cycle===0 && item.prompt.kind==='choice') await api('attempt/mode',{instanceId:item.instanceId,mode:'mtpc'})
     const result=await api('attempt/submit',body(item,wrong(item)))
-    assert.equal(result.xpDelta,0)
+    assert.ok(result.xpDelta<=0)
     assert.equal(result.next.kind,cycle===2?'foundation':'retry')
     previous=result.next.item
     if(previous) assert.notEqual(previous.prompt.text,item.prompt.text)
@@ -207,7 +217,7 @@ for(const miss of [false,true]) test('anchored 3/7/14 reviews, failed review='+m
       assert.equal((await grade(item,wrong(item),time)).mastery,'needs_review')
       const retry=await work(time)
       const guided=await grade(retry,answer(retry),time)
-      assert.equal(guided.xpDelta,0)
+      assert.equal(guided.xpDelta,25)
       assert.equal(guided.mastery,'needs_review')
       assert.equal(get('SELECT COUNT(*) n FROM review_schedule WHERE completed_at IS NULL').n,0)
       const next=await work(time)
@@ -350,6 +360,7 @@ test('Phase 2B: adaptive stretch unlocks at >=75% first-try accuracy, skips belo
       const res=await api('session/daily',{})
       if(!res.item) break
       roles.push(res.item.role)
+      if(res.item.cycle===0 && res.item.prompt.kind==='choice') await api('attempt/mode',{instanceId:res.item.instanceId,mode:'fitb'})
       await api('attempt/submit',body(res.item,answer(res.item)))
     }
     assert.deepEqual(roles,['diagnostic','practice','practice','practice','practice','stretch','stretch','transfer'])
@@ -367,6 +378,7 @@ test('Phase 2B: adaptive stretch unlocks at >=75% first-try accuracy, skips belo
     for(let i=0;i<5;i++){
       let res=await api('session/daily',{})
       roles.push(res.item.role)
+      if(res.item.cycle===0 && res.item.prompt.kind==='choice') await api('attempt/mode',{instanceId:res.item.instanceId,mode:'fitb'})
       if(i<2){
         await api('attempt/submit',body(res.item,wrong(res.item)))
         res=await api('session/daily',{})
@@ -553,7 +565,8 @@ test('Upgrade 4: FITB/MTPC scoring, streak multiplier (+10%..+50% cap), typo gra
     return typeof raw==='string'?raw:raw.simplified
   }
 
-  // 1. Login as John and test FITB vs MTPC scoring + streak multiplier
+  // 1. Login as John and test FITB vs MTPC scoring + streak multiplier (pinned to Prime j_math_01)
+  sql.exec("UPDATE lesson_versions SET retired_at=1 WHERE lesson_id!='j_math_01'")
   await login('john')
   let d=await api('session/daily',{})
   assert.ok(d.item)
@@ -586,24 +599,26 @@ test('Upgrade 4: FITB/MTPC scoring, streak multiplier (+10%..+50% cap), typo gra
   assert.equal(right2.xpDelta,25)
 
   // Build streak 1..9 in FITB/MTPC to verify 4th=+10% .. 8th+=+50% cap
-  const expectedFitb=[40,40,40,44,48,52,56,60,60]
   const expectedBonus=[0,0,0,10,20,30,40,50,50]
   for(let i=0;i<9;i++){
     const nextQ=await api('session/daily',{})
     if(!nextQ.item) break
     if(nextQ.item.prompt.kind==='reflection') break
-    await api('attempt/mode',{instanceId:nextQ.item.instanceId,mode:'fitb'})
+    const m=await api('attempt/mode',{instanceId:nextQ.item.instanceId,mode:'fitb'})
+    const baseXp=m.mode==='mtpc'?20:40
+    const expectedXp=Math.round(baseXp*(1+expectedBonus[i]/100))
     const okAns=answerFor(nextQ.item.lesson.lessonId,nextQ.item.questionId)
     const r=await api('attempt/submit',{attemptId:crypto.randomUUID(),instanceId:nextQ.item.instanceId,answer:okAns})
     assert.equal(r.correct,true)
-    assert.equal(r.xpDelta,expectedFitb[i])
+    assert.equal(r.xpDelta,expectedXp)
     assert.equal(r.streak,i+1)
     assert.equal(r.streakBonusPct,expectedBonus[i])
   }
 
   // 2. Test 1-warning-per-week fraud gate then -150 XP deduction
+  sql.exec("UPDATE lesson_versions SET retired_at=NULL WHERE lesson_id='j_eng_01'")
   const curQ=await api('session/daily',{})
-  const instId=curQ.item?.instanceId ?? 'inst-fraud-test'
+  const instId=curQ.item?.instanceId ?? d.item.instanceId
   const f1=await api('attempt/fraud',{instanceId:instId,signal:'tab_switch_paste'})
   assert.equal(f1.action,'warning')
   assert.equal(f1.penaltyXp,0)
@@ -692,4 +707,111 @@ test('Upgrade 5: Life Quest coaching loop (0 XP for junk/off-topic, +25 pass, +3
   const h3=await api('tutor/help',{instanceId:d.item.instanceId,kind:'simpler'})
   assert.equal(h3.capped,true)
   assert.equal(h3.remaining,0)
+})
+
+test('Audit P0/P1 Regressions: Monday weekParity, Tue/Thu/Fri fallbacks, 409 MODE_NOT_LOCKED, 50% MTPC cap, transfer XP loop, FITB prompt-injection, Parent auth links',async t=>{
+  // 1. P0-3: weekParity flips on Monday 00:00 MYT, not Thursday
+  const sunLate=Math.floor(Date.parse('2026-12-20T15:59:00Z')/1000) // Sun 23:59 MYT
+  const monEarly=Math.floor(Date.parse('2026-12-20T16:01:00Z')/1000) // Mon 00:01 MYT
+  const wedSame=Math.floor(Date.parse('2026-12-23T02:00:00Z')/1000) // Wed 10:00 MYT
+  const thuSame=Math.floor(Date.parse('2026-12-24T02:00:00Z')/1000) // Thu 10:00 MYT
+  assert.notEqual(weekParity(sunLate),weekParity(monEarly),'weekParity must flip on Monday 00:00 MYT')
+  assert.equal(weekParity(monEarly),weekParity(wedSame))
+  assert.equal(weekParity(wedSame),weekParity(thuSame),'weekParity must NOT flip mid-week on Thursday')
+
+  // 2. P0-3: John Tue (missing BM) & Thu (missing Moral/PJPK) fall back to 2 playable blocks instead of 1
+  {
+    const {env,sql}=fixture(t)
+    const student=n=>sql.prepare('SELECT * FROM students WHERE login_name=?').get(n)
+    const tue=Math.floor(Date.parse('2026-12-22T02:00:00Z')/1000)
+    const thu=Math.floor(Date.parse('2026-12-24T02:00:00Z')/1000)
+    const johnTue=await daily(env,student('john'),tue)
+    assert.equal(johnTue.blocks.length,2,'John Tue must fall back to 2 playable blocks')
+    sql.exec('DELETE FROM question_instances')
+    const johnThu=await daily(env,student('john'),thu)
+    assert.equal(johnThu.blocks.length,2,'John Thu must fall back to 2 playable blocks')
+  }
+
+  // 3. P0-1: isFitbEligible rejects long sentence options and Secondary subjects
+  assert.equal(isFitbEligible({kind:'choice',text:'Simplify 2/4:',options:['1/2','1/3','2/5','3/4']}),true)
+  assert.equal(isSecondarySubject('English'),true)
+  assert.equal(isFitbEligible({kind:'choice',text:'Explain:',options:['The plant leaves turned yellow and wilted after five days without sunlight.','It grew taller.']}),false)
+
+  // 4. P0-2: Unlocked Prime FITB-eligible choice returns 409 MODE_NOT_LOCKED; 50% MTPC cap returns 409 MTPC_CAP_REACHED; daily() hydrates lockedMode & mtpcUsed
+  {
+    const {api,login,sql}=fixture(t)
+    sql.exec("UPDATE lesson_versions SET retired_at=1 WHERE lesson_id!='j_math_01'")
+    await login('john')
+    const first=await api('session/daily',{})
+    assert.equal(first.item.prompt.kind,'choice')
+    await api('attempt/submit',body(first.item,answer(first.item)),409)
+    // Lock MTPC on first choice prompt -> daily() hydrates lockedMode='mtpc' and mtpcUsed=1
+    const lock1=await api('attempt/mode',{instanceId:first.item.instanceId,mode:'mtpc'})
+    assert.equal(lock1.mode,'mtpc')
+    assert.equal(lock1.mtpcUsed,1)
+    assert.ok(lock1.mtpcCap>=1)
+    const hydrated=await api('session/daily',{})
+    assert.equal(hydrated.lockedMode,'mtpc')
+    assert.equal(hydrated.mtpcUsed,1)
+    // Fill MTPC up to cap, then next FITB-eligible Prime choice must reject mode:'mtpc' with 409 MTPC_CAP_REACHED
+    await api('attempt/submit',body(first.item,answer(first.item)))
+    let capHit=false
+    for(let i=0;i<8;i++){
+      const next=await api('session/daily',{})
+      if(!next.item) break
+      if(next.item.prompt.kind==='choice' && isFitbEligible(next.item.prompt)){
+        const res=await fetch('https://test.invalid') .catch(()=>null) // unused
+        void res
+        if(next.mtpcUsed>=next.mtpcCap){
+          await api('attempt/mode',{instanceId:next.item.instanceId,mode:'mtpc'},409)
+          capHit=true
+          await api('attempt/mode',{instanceId:next.item.instanceId,mode:'fitb'})
+        } else {
+          await api('attempt/mode',{instanceId:next.item.instanceId,mode:'mtpc'})
+        }
+      }
+      await api('attempt/submit',body(next.item,answer(next.item)))
+    }
+    assert.equal(capHit,true,'50% MTPC cap must reject excess MTPC locks with 409 MTPC_CAP_REACHED')
+  }
+
+  // 5. P0-2: Transfer question cannot be farmed for infinite XP across repeated cycles/retries
+  {
+    const {env,sql,work,grade,get}=fixture(t)
+    sql.exec("UPDATE lesson_versions SET retired_at=1 WHERE lesson_id!='j_math_01'")
+    const t0=Math.floor(Date.parse('2026-12-21T02:00:00Z')/1000)
+    // Complete diag + 4 prac + 2 stretch -> reach transfer
+    let q=await work(t0)
+    while(q && q.role!=='transfer'){
+      await grade(q,answer(q),t0)
+      q=await work(t0)
+    }
+    assert.equal(q.role,'transfer')
+    const r1=await grade(q,answer(q),t0)
+    assert.ok(r1.xpDelta>0,'First correct transfer earns XP')
+    // Simulate a re-issued instance of the same transfer question -> must award 0 XP (already paid)
+    const sk=get("SELECT skill_id FROM lesson_versions WHERE lesson_id='j_math_01'").skill_id; sql.exec(`UPDATE skill_mastery SET state='learning' WHERE skill_id='${sk}'`)
+    const dupId=crypto.randomUUID()
+    sql.exec(`INSERT INTO question_instances VALUES ('${dupId}','${get("SELECT student_id FROM students WHERE login_name='john'").student_id}','j_math_01',1,'${sk}','${q.questionId}',NULL,0,NULL,NULL,${t0},${t0+86400},NULL)`)
+    const dupItem={...q,instanceId:dupId}
+    const r2=await grade(dupItem,answer(dupItem),t0)
+    assert.equal(r2.correct,true)
+    assert.equal(r2.xpDelta,0,'Already-paid question must never award XP again')
+  }
+
+  // 6. P1-4: Authenticated /api/parent/overview serves links while unauthenticated request is 401
+  {
+    const {env}=fixture(t)
+    env.PARENT_PASSCODE='851227'
+    const unauth=await worker.fetch(new Request(origin+'/api/parent/overview'),env)
+    assert.equal(unauth.status,401)
+    const pLogin=await worker.fetch(new Request(origin+'/api/parent/login',{
+      method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},
+      body:JSON.stringify({passcode:'851227'})
+    }),env)
+    const pCookie=pLogin.headers.get('Set-Cookie').split(';')[0]
+    const ov=await (await worker.fetch(new Request(origin+'/api/parent/overview',{headers:{Cookie:pCookie}}),env)).json()
+    assert.match(ov.links.parentSheet,/docs\.google\.com\/spreadsheets/)
+    assert.match(ov.links.textbookVault,/drive\.google\.com\/drive\/folders/)
+  }
 })

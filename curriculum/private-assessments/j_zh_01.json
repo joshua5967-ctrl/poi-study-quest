@@ -142,6 +142,11 @@
           "simplified": "图书馆",
           "traditional": "圖書館",
           "reviewed": true
+        },
+        {
+          "simplified": "tushuguan",
+          "traditional": "tu shu guan",
+          "reviewed": true
         }
       ],
       "tutorNote": {
@@ -177,6 +182,11 @@
               "simplified": "图书馆",
               "traditional": "圖書館",
               "reviewed": true
+            },
+            {
+              "simplified": "tushuguan",
+              "traditional": "tu shu guan",
+              "reviewed": true
             }
           ],
           "misconceptions": [
@@ -205,6 +215,11 @@
             {
               "simplified": "书包",
               "traditional": "書包",
+              "reviewed": true
+            },
+            {
+              "simplified": "shubao",
+              "traditional": "shu bao",
               "reviewed": true
             }
           ],
@@ -334,6 +349,11 @@
           "simplified": "老师",
           "traditional": "老師",
           "reviewed": true
+        },
+        {
+          "simplified": "laoshi",
+          "traditional": "lao shi",
+          "reviewed": true
         }
       ],
       "tutorNote": {
@@ -370,6 +390,11 @@
               "simplified": "朋友",
               "traditional": "朋友",
               "reviewed": true
+            },
+            {
+              "simplified": "pengyou",
+              "traditional": "peng you",
+              "reviewed": true
             }
           ],
           "misconceptions": [
@@ -398,6 +423,11 @@
             {
               "simplified": "学校",
               "traditional": "學校",
+              "reviewed": true
+            },
+            {
+              "simplified": "xuexiao",
+              "traditional": "xue xiao",
               "reviewed": true
             }
           ],
@@ -628,6 +658,11 @@
           "simplified": "书包",
           "traditional": "書包",
           "reviewed": true
+        },
+        {
+          "simplified": "shubao",
+          "traditional": "shu bao",
+          "reviewed": true
         }
       ],
       "tutorNote": {
@@ -662,6 +697,11 @@
               "simplified": "书包",
               "traditional": "書包",
               "reviewed": true
+            },
+            {
+              "simplified": "shubao",
+              "traditional": "shu bao",
+              "reviewed": true
             }
           ],
           "misconceptions": [
@@ -689,6 +729,11 @@
             {
               "simplified": "学校",
               "traditional": "學校",
+              "reviewed": true
+            },
+            {
+              "simplified": "xuexiao",
+              "traditional": "xue xiao",
               "reviewed": true
             }
           ],

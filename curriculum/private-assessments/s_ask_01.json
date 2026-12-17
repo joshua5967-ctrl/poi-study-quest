@@ -33,7 +33,7 @@
           "match": [
             "Binary conversion"
           ],
-          "hint": "Breaking a large problem into smaller pieces is called Decomposition."
+          "hint": "Think of the CT technique that breaks a big task into smaller parts."
         },
         {
           "misconceptionId": "concept_mixup",
@@ -41,12 +41,12 @@
             "Random guessing",
             "Hardware soldering"
           ],
-          "hint": "Breaking a large problem into smaller pieces is called Decomposition."
+          "hint": "Think of the CT technique that breaks a big task into smaller parts."
         },
         {
           "misconceptionId": "default",
           "match": [],
-          "hint": "Breaking a large problem into smaller pieces is called Decomposition."
+          "hint": "Think of the CT technique that breaks a big task into smaller parts."
         }
       ],
       "retryVariants": [

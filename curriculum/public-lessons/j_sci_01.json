@@ -52,7 +52,7 @@
     {
       "questionId": "q2_prac",
       "role": "practice",
-      "preStep": "An inference gives a reasonable explanation for why an observation happened.",
+      "preStep": "An inference explains WHY something happened. (Beginner clue: condense = water vapour cools into tiny water drops.)",
       "prompt": {
         "kind": "choice",
         "text": "You observe water droplets on the outside of a cold glass. Which statement is an inference?",
@@ -134,7 +134,7 @@
     {
       "questionId": "q6_prac",
       "role": "practice",
-      "preStep": "An inference explains the hidden cause behind what you observe.",
+      "preStep": "An inference explains the hidden cause behind what you see. (Beginner clue: evaporate = liquid water turns into invisible water vapour in the air.)",
       "prompt": {
         "kind": "choice",
         "text": "A puddle in the school field disappears after a sunny afternoon. Which statement is an inference?",

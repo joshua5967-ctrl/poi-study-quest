@@ -1,5 +1,6 @@
 import {fail,json,now,shape,stmt} from './core.ts'
 import type {Row,Student} from './core.ts'
+import {isFitbEligible,isSecondarySubject} from './schedule.ts'
 
 export const DEFAULT_MILESTONES_JOHN=[
   {tier:1,tierName:'Starter Spark',targetXp:800,rewardText:'Pick weekend dessert or +30 min hobby time'},
@@ -90,16 +91,66 @@ export async function getTotalXp(db:D1Database,studentId:string):Promise<number>
   return Number(row?.total)||0
 }
 
+export async function getLessonMtpcStats(db:D1Database,studentId:string,lessonId:string,pub:Row){
+  const questions=Array.isArray(pub.questions)?(pub.questions as Row[]):[]
+  const eligibleIds=new Set<string>()
+  let fitbPool=0
+  for(const q of questions){
+    if(q.role==='retention' || q.role==='stretch') continue
+    if(q.prompt?.kind==='text'){
+      fitbPool++
+    }else if(isFitbEligible(q.prompt)){
+      fitbPool++
+      eligibleIds.add(String(q.questionId))
+    }
+  }
+  const mtpcCap=Math.max(1,Math.floor(eligibleIds.size/2))
+  const rows=(await stmt(db,`SELECT DISTINCT i.question_id FROM instance_modes m
+    JOIN question_instances i USING(instance_id)
+    WHERE m.student_id=? AND i.lesson_id=? AND m.mode='mtpc'`,studentId,lessonId).all<Row>()).results
+  let mtpcUsed=0
+  for(const r of rows){
+    if(eligibleIds.has(String(r.question_id))) mtpcUsed++
+  }
+  return {mtpcUsed,mtpcCap}
+}
+
 export async function lockMode(db:D1Database,s:Student,b:Row,t=now()){
   shape(b,'instanceId mode')
   const {instanceId,mode}=b
   if(typeof instanceId!=='string' || (mode!=='fitb' && mode!=='mtpc')) fail(400,'INVALID_REQUEST')
-  const inst=await stmt(db,'SELECT instance_id,closed_at FROM question_instances WHERE instance_id=? AND student_id=?',instanceId,s.student_id).first<Row>()
+  const inst=await stmt(db,`SELECT i.instance_id,i.lesson_id,i.question_id,i.cycle,i.closed_at,v.public_json,v.private_json
+    FROM question_instances i JOIN lesson_versions v USING(lesson_id,version)
+    WHERE i.instance_id=? AND i.student_id=?`,instanceId,s.student_id).first<Row>()
   if(!inst || inst.closed_at!==null) fail(404,'NOT_FOUND')
+  const pub=JSON.parse(String(inst.public_json)) as Row
+  const {mtpcUsed,mtpcCap}=await getLessonMtpcStats(db,s.student_id,String(inst.lesson_id),pub)
   const existing=await stmt(db,'SELECT mode FROM instance_modes WHERE instance_id=?',instanceId).first<Row>()
-  if(existing) return json({instanceId,mode:String(existing.mode),locked:true,alreadyLocked:true})
-  await stmt(db,'INSERT OR IGNORE INTO instance_modes(instance_id,student_id,mode,typo_used,locked_at) VALUES(?,?,?,0,?)',instanceId,s.student_id,mode,t).run()
-  return json({instanceId,mode,locked:true,alreadyLocked:false})
+  if(existing) return json({instanceId,mode:String(existing.mode),locked:true,alreadyLocked:true,mtpcUsed,mtpcCap})
+
+  const baseQ=(pub.questions as Row[]).find(x=>x.questionId===inst.question_id)
+  const priv=JSON.parse(String(inst.private_json)) as Row
+  const keyQ=(priv.questions as Row[]).find(x=>x.questionId===inst.question_id)
+  const srcPrompt=Number(inst.cycle)>0 && keyQ?.retryVariants?.[Number(inst.cycle)-1]?.prompt
+    ?keyQ.retryVariants[Number(inst.cycle)-1].prompt
+    :baseQ?.prompt
+  const secondary=isSecondarySubject(String(pub.subject??''))
+  const fitbOk=isFitbEligible(srcPrompt)
+
+  let finalMode:'fitb'|'mtpc'=mode
+  if(srcPrompt?.kind==='text'){
+    finalMode='fitb'
+  }else if(srcPrompt?.kind==='choice' && !fitbOk){
+    finalMode='mtpc'
+  }else if(secondary && srcPrompt?.kind==='choice'){
+    finalMode='mtpc'
+  }else if(finalMode==='mtpc' && !secondary && fitbOk && mtpcUsed>=mtpcCap){
+    fail(409,'MTPC_CAP_REACHED')
+  }
+
+  await stmt(db,'INSERT OR IGNORE INTO instance_modes(instance_id,student_id,mode,typo_used,locked_at) VALUES(?,?,?,0,?)',instanceId,s.student_id,finalMode,t).run()
+  const nextUsed=(finalMode==='mtpc' && !secondary && fitbOk)?mtpcUsed+1:mtpcUsed
+  return json({instanceId,mode:finalMode,locked:true,alreadyLocked:false,mtpcUsed:nextUsed,mtpcCap})
 }
 
 export async function reportFraud(db:D1Database,s:Student,b:Row,t=now()){

@@ -19,11 +19,10 @@
       "params": {
         "language": "ms",
         "segments": [
-          "U = 0 darjah",
-          "T = 90 darjah",
-          "S = 180 darjah",
-          "B = 270 darjah",
-          "Garisan Khatulistiwa = 0 darjah"
+          "U = 0° · T = 90° · S = 180° · B = 270°",
+          "Timur Laut = 45° · Tenggara = 135°",
+          "Barat Daya = 225° · Barat Laut = 315°",
+          "Garisan Khatulistiwa = latitud 0°"
         ]
       }
     }
@@ -44,7 +43,7 @@
         ],
         "visual": {
           "kind": "context-scene",
-          "caption": "Lihat kompas: empat arah utama ialah Utara, Timur, Selatan dan Barat.",
+          "caption": "Lihat kompas: empat arah mata angin utama di atas, bawah, kiri dan kanan.",
           "params": {
             "scene": "compass-map"
           }
@@ -64,10 +63,6 @@
             {
               "term": "Utara",
               "en": "North"
-            },
-            {
-              "term": "Selatan",
-              "en": "South"
             }
           ]
         }
@@ -104,10 +99,6 @@
             {
               "term": "terletak di antara",
               "en": "located between"
-            },
-            {
-              "term": "Timur Laut",
-              "en": "North-East"
             }
           ]
         }
@@ -236,7 +227,7 @@
     {
       "questionId": "q6_str",
       "role": "stretch",
-      "preStep": "Garisan Khatulistiwa membahagikan bumi kepada Hemisfera Utara dan Hemisfera Selatan.",
+      "preStep": "Ingat garisan latitud 0 darjah yang membahagikan bumi kepada dua hemisfera.",
       "prompt": {
         "kind": "choice",
         "text": "Garisan latitud 0 darjah yang membahagikan bumi kepada Hemisfera Utara dan Hemisfera Selatan ialah ____.",
@@ -260,10 +251,6 @@
             {
               "term": "latitud",
               "en": "latitude"
-            },
-            {
-              "term": "Garisan Khatulistiwa",
-              "en": "Equator"
             },
             {
               "term": "Hemisfera",
@@ -374,12 +361,12 @@
           "englishGuide": "The intercardinal direction between North and West is ____.",
           "glossary": [
             {
-              "term": "Barat Laut",
-              "en": "North-West"
+              "term": "arah perantaraan",
+              "en": "intercardinal direction"
             },
             {
-              "term": "Barat Daya",
-              "en": "South-West"
+              "term": "sukuan",
+              "en": "quadrant"
             }
           ]
         }

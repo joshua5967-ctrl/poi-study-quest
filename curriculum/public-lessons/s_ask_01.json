@@ -18,11 +18,11 @@
       "id": "science-process",
       "params": {
         "steps": [
-          "Decomposition (split)",
-          "Pattern Recognition",
-          "Abstraction (focus)",
-          "Algorithm (steps)",
-          "Binary (8-4-2-1)"
+          "Decomposition: split a big problem into smaller parts",
+          "Pattern Recognition: spot repeating rules or trends",
+          "Abstraction: keep key details, hide clutter",
+          "Algorithm: clear ordered steps like a recipe",
+          "Binary (base 2): 4-bit place values 8, 4, 2, 1 (1=ON, 0=OFF)"
         ]
       }
     }
@@ -109,7 +109,7 @@
         ],
         "visual": {
           "kind": "context-scene",
-          "caption": "Computers use binary (base 2): only digits 0 and 1.",
+          "caption": "Binary (base 2) uses switches that are OFF or ON.",
           "params": {
             "scene": "mini-builder"
           }

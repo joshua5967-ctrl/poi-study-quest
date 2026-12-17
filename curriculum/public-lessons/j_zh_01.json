@@ -83,11 +83,11 @@
       "preStep": "先想一想借书和看书的地方，再回忆每个字的写法。",
       "prompt": {
         "kind": "text",
-        "text": "请写出“library”的中文词语（简体或繁体都可以）：",
+        "text": "请写出“library”的中文词语（简体、繁体或拼音 Pinyin 都可以）：",
         "support": {
           "pinyin": "Qǐng xiě chū \"library\" de Zhōng wén cí yǔ (jiǎn tǐ huò fán tǐ dōu kě yǐ):",
           "audioText": "请写出 library 的中文词语，简体或繁体都可以。",
-          "englishGuide": "Please write the Chinese word for \"library\" (Simplified or Traditional Chinese are both accepted).",
+          "englishGuide": "Please write the Chinese word for \"library\" (Simplified, Traditional, or Pinyin are all accepted).",
           "glossary": [
             {
               "term": "请写出",
@@ -180,11 +180,11 @@
       "preStep": "回想在课室里教我们读书写字的人叫什么。",
       "prompt": {
         "kind": "text",
-        "text": "请写出“teacher”的中文词语（简体或繁体都可以）：",
+        "text": "请写出“teacher”的中文词语（简体、繁体或拼音 Pinyin 都可以）：",
         "support": {
           "pinyin": "Qǐng xiě chū \"teacher\" de Zhōng wén cí yǔ (jiǎn tǐ huò fán tǐ dōu kě yǐ):",
           "audioText": "请写出 teacher 的中文词语，简体或繁体都可以。",
-          "englishGuide": "Please write the Chinese word for \"teacher\" (Simplified or Traditional Chinese are both accepted).",
+          "englishGuide": "Please write the Chinese word for \"teacher\" (Simplified, Traditional, or Pinyin are all accepted).",
           "glossary": [
             {
               "term": "请写出",
@@ -311,11 +311,11 @@
       "preStep": "想一想每天背去学校装书的物品，再写出两个汉字。",
       "prompt": {
         "kind": "text",
-        "text": "请写出“schoolbag”的中文词语（简体或繁体都可以）：",
+        "text": "请写出“schoolbag”的中文词语（简体、繁体或拼音 Pinyin 都可以）：",
         "support": {
           "pinyin": "Qǐng xiě chū \"schoolbag\" de Zhōng wén cí yǔ (jiǎn tǐ huò fán tǐ dōu kě yǐ):",
           "audioText": "请写出 schoolbag 的中文词语，简体或繁体都可以。",
-          "englishGuide": "Please write the Chinese word for \"schoolbag\" (Simplified or Traditional Chinese are both accepted).",
+          "englishGuide": "Please write the Chinese word for \"schoolbag\" (Simplified, Traditional, or Pinyin are all accepted).",
           "glossary": [
             {
               "term": "请写出",

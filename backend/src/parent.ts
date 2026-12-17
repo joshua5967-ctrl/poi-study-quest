@@ -178,6 +178,11 @@ export async function parentOverview(env:Env,r:Request){
     gameStates,
     integritySignals,
     adjustments,
+    links:{
+      parentSheet:'https://docs.google.com/spreadsheets/d/1Qr-UL_ewUK3HSuo5dGrWCjeh9ydhvI7I-cVlnlQvDRc/edit',
+      archiveSheet:'https://docs.google.com/spreadsheets/d/1PL5HMCGCxI6aDjrQwmG8cYHKDFKo67SlBjy14hkMQjU/edit',
+      textbookVault:'https://drive.google.com/drive/folders/1WUfzIOUIk8lxd1FiP8kpyjOl3K7BpgcZ'
+    },
     fetchedAt:t
   })
 }

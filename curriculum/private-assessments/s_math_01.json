@@ -617,16 +617,16 @@
         {
           "misconceptionId": "combined_terms_wrong_sign",
           "match": [
-            "3",
-            "2",
-            "12"
+            "28",
+            "18",
+            "9"
           ],
-          "hint": "Subtract 2x from both sides first, then add 3 to both sides."
+          "hint": "Subtract 5 from 23 first to get 18, then divide 18 by 3."
         },
         {
           "misconceptionId": "default",
           "match": [],
-          "hint": "Gather x terms on one side and constants on the other, keeping both sides balanced."
+          "hint": "Undo +5 on both sides first, then divide by 3."
         }
       ],
       "retryVariants": [
@@ -634,7 +634,7 @@
           "variantId": "q8_v1",
           "prompt": {
             "kind": "text",
-            "text": "Solve for x: 5x - 4 = 2x + 11. Type only the value of x."
+            "text": "Solve for x: 4x + 3 = 23. Type only the value of x."
           },
           "acceptedAnswers": [
             "5"
@@ -658,7 +658,7 @@
           "variantId": "q8_v2",
           "prompt": {
             "kind": "text",
-            "text": "Solve for x: 6x + 2 = 3x + 14. Type only the value of x."
+            "text": "Solve for x: 5x + 2 = 22. Type only the value of x."
           },
           "acceptedAnswers": [
             "4"

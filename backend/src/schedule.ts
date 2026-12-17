@@ -15,9 +15,34 @@ export type DayPlan={
 
 const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']
 
+export const SECONDARY_SUBJECTS=new Set([
+  'English','Sejarah','Geografi','RBT','ASK','Pendidikan Moral','PJPK'
+])
+
+export function isSecondarySubject(subject:string):boolean{
+  return SECONDARY_SUBJECTS.has(subject)
+}
+
+const MCQ_ONLY_STEM=/\b(which (one|statement|sentence|option|answer|pair|group|set|order|step|method|action|rule|reason|example|diagram|graph)|choose the|select the|pilih (ayat|pernyataan|jawapan|urutan|langkah|cara)|manakah|yang manakah)\b/i
+const MCQ_ONLY_ZH=/哪一(个|句|项|种)/
+
+export function isFitbEligible(prompt:{kind?:string,text?:string,options?:string[]} | null | undefined):boolean{
+  if(!prompt || prompt.kind!=='choice' || !Array.isArray(prompt.options) || prompt.options.length===0) return false
+  const text=String(prompt.text??'')
+  if(MCQ_ONLY_STEM.test(text) || MCQ_ONLY_ZH.test(text)) return false
+  for(const opt of prompt.options){
+    const s=String(opt??'').trim()
+    const words=s.split(/\s+/).filter(Boolean)
+    if(words.length>=4 || [...s].length>=28) return false
+    if(/[\u4e00-\u9fff]/.test(s) && s.replace(/\s+/g,'').length>=8) return false
+  }
+  return true
+}
+
 export function weekParity(t:number){
-  // Malaysia time (UTC+8) week index parity: 0 = Week A (RBT), 1 = Week B (ASK)
-  return Math.floor((t+28800)/(7*86400))%2
+  // Malaysia time (UTC+8) Monday-aligned week index parity: 0 = Week A (RBT), 1 = Week B (ASK)
+  // Unix epoch (1970-01-01) was Thursday, so +3 days (259200s) aligns boundaries to Monday 00:00 MYT.
+  return Math.floor((t+28800+259200)/(7*86400))%2
 }
 
 export function weeklySchedule(yearLevel:string,t:number):DayPlan[]{

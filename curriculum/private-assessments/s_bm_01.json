@@ -242,7 +242,7 @@
           "variantId": "q3_v1",
           "prompt": {
             "kind": "choice",
-            "text": "Mengapakah penyajak ingin berterima kasih kepada hujan dalam sajak tersebut?",
+            "text": "Dalam sajak 'Kuingin Berterima Kasih', mengapakah penyajak ingin berterima kasih kepada hujan?",
             "options": [
               "Kerana hujan menyuburkan tanaman dan menyejukkan bumi.",
               "Kerana hujan membatalkan latihan sukan sekolah.",

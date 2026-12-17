@@ -13,6 +13,27 @@ import {TextbookLibrary} from './TextbookLibrary'
 import './style.css'
 
 const demo=import.meta.env.DEV && import.meta.env.VITE_DEMO==='true'
+const SECONDARY_SUBJECTS=new Set(['English','Sejarah','Geografi','RBT','ASK','Pendidikan Moral','PJPK'])
+const MCQ_ONLY_STEM=/\b(which (one|statement|sentence|option|answer|pair|group|set|order|step|method|action|rule|reason|example|diagram|graph)|choose the|select the|pilih (ayat|pernyataan|jawapan|urutan|langkah|cara)|manakah|yang manakah)\b/i
+const MCQ_ONLY_ZH=/哪一(个|句|项|种)/
+
+function isSecondarySubject(subject:string):boolean{
+  return SECONDARY_SUBJECTS.has(subject)
+}
+
+function isFitbEligible(prompt:{kind?:string,text?:string,options?:string[]} | null | undefined):boolean{
+  if(!prompt || prompt.kind!=='choice' || !Array.isArray(prompt.options) || prompt.options.length===0) return false
+  const text=String(prompt.text??'')
+  if(MCQ_ONLY_STEM.test(text) || MCQ_ONLY_ZH.test(text)) return false
+  for(const opt of prompt.options){
+    const s=String(opt??'').trim()
+    const words=s.split(/\s+/).filter(Boolean)
+    if(words.length>=4 || [...s].length>=28) return false
+    if(/[\u4e00-\u9fff]/.test(s) && s.replace(/\s+/g,'').length>=8) return false
+  }
+  return true
+}
+
 type Profile={id:string,name:string}
 function Brand(){
   return <div className="brand"><svg width="42" height="42" viewBox="0 0 44 44" aria-hidden="true">
@@ -199,6 +220,8 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
   const [fraudBanner,setFraudBanner]=useState<{message:string,severe:boolean}|null>(null)
   const [modeLocks,setModeLocks]=useState<Record<string,'fitb'|'mtpc'>>({})
   const [mtpcByLesson,setMtpcByLesson]=useState<Record<string,number>>({})
+  const [mtpcCapByLesson,setMtpcCapByLesson]=useState<Record<string,number>>({})
+  const [tutorUsedByInst,setTutorUsedByInst]=useState<Record<string,number>>({})
   const [busy,setBusy]=useState(true),[blocked,setBlocked]=useState<(Attempt & {reason:string})[]>([])
   const [minutes,setMinutes]=useState(0)
   const [brainBreak,setBrainBreak]=useState<{completedSubject:string,nextSubject:string}|null>(null)
@@ -211,10 +234,15 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
 
   async function handleLockMode(instanceId:string,lessonId:string,mode:'fitb'|'mtpc'){
     try{
-      const res=await api<{mode:'fitb'|'mtpc',alreadyLocked?:boolean}>('attempt/mode',{instanceId,mode},id)
+      const res=await api<{mode:'fitb'|'mtpc',alreadyLocked?:boolean,mtpcUsed?:number,mtpcCap?:number}>('attempt/mode',{instanceId,mode},id)
       setModeLocks(prev=>({...prev,[instanceId]:res.mode}))
-      if(res.mode==='mtpc' && !res.alreadyLocked){
+      if(typeof res.mtpcUsed==='number'){
+        setMtpcByLesson(prev=>({...prev,[lessonId]:res.mtpcUsed!}))
+      }else if(res.mode==='mtpc' && !res.alreadyLocked){
         setMtpcByLesson(prev=>({...prev,[lessonId]:(prev[lessonId]??0)+1}))
+      }
+      if(typeof res.mtpcCap==='number'){
+        setMtpcCapByLesson(prev=>({...prev,[lessonId]:res.mtpcCap!}))
       }
       return res.mode
     }catch{
@@ -305,12 +333,27 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
       setHistory((await list<Summary>(id,'history')).slice(-14))
       setBlocked(await list<Attempt & {reason:string}>(id,'blocked'))
       if(!keptForTypo){
-        const data=await api<{item:Item|null,blocks?:BlockProgress[],schedule?:ScheduleSummary}>('session/daily',{},id,signal)
+        const data=await api<{
+          item:Item|null,blocks?:BlockProgress[],schedule?:ScheduleSummary,
+          lockedMode?:'fitb'|'mtpc'|null,mtpcUsed?:number,mtpcCap?:number,tutorUsed?:number
+        }>('session/daily',{},id,signal)
         const nextBlocks=data.blocks??[]
         setBlocks(nextBlocks)
         setSchedule(data.schedule)
         if(data.schedule) setMinutes(data.schedule.today.mode==='life-quest'?60:90)
         if(data.item){
+          if(data.lockedMode){
+            setModeLocks(prev=>({...prev,[data.item!.instanceId]:data.lockedMode!}))
+          }
+          if(typeof data.mtpcUsed==='number'){
+            setMtpcByLesson(prev=>({...prev,[data.item!.lesson.lessonId]:data.mtpcUsed!}))
+          }
+          if(typeof data.mtpcCap==='number'){
+            setMtpcCapByLesson(prev=>({...prev,[data.item!.lesson.lessonId]:data.mtpcCap!}))
+          }
+          if(typeof data.tutorUsed==='number'){
+            setTutorUsedByInst(prev=>({...prev,[data.item!.instanceId]:data.tutorUsed!}))
+          }
           lessonReduced.current=data.item.lesson.ui.motion==='reduced'
           if(!data.schedule) setMinutes(data.item.lesson.yearLevel==='Standard 4'?72:85)
           setAnswer(await load<string>([id,'draft',data.item.instanceId])??'')
@@ -366,7 +409,7 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
   const activeScheduleBlock=schedule?.today.blocks.find(sb=>
     item && sb.matchSubjects.some(ms=>item.lesson.subject.toLowerCase().includes(ms.toLowerCase()))
   )
-  const isSecondaryBlock=activeScheduleBlock?.tier==='secondary'
+  const isSecondaryBlock=!!item && (isSecondarySubject(item.lesson.subject) || activeScheduleBlock?.tier==='secondary')
 
   return <main>
     <header><Brand/>{minutes>0 && <Clock minutes={minutes}/>}
@@ -395,6 +438,8 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
             lockedMode={modeLocks[item.instanceId]??null}
             isSecondaryBlock={isSecondaryBlock}
             mtpcUsed={mtpcByLesson[item.lesson.lessonId]??0}
+            mtpcCapServer={mtpcCapByLesson[item.lesson.lessonId]}
+            tutorUsedServer={tutorUsedByInst[item.instanceId]??0}
             blockTotal={activeBlock?.total??4}
             onLockMode={mode=>handleLockMode(item.instanceId,item.lesson.lessonId,mode)}
             onFraudSignal={sig=>handleFraudSignal(item.instanceId,sig)}
@@ -409,9 +454,9 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
   </main>
 }
 
-function Lesson({item,answer,change,send,busy,lockedMode,isSecondaryBlock,mtpcUsed,blockTotal,onLockMode,onFraudSignal,onAskTutor,onOpenLibrary}:{
+function Lesson({item,answer,change,send,busy,lockedMode,isSecondaryBlock,mtpcUsed,mtpcCapServer,tutorUsedServer,blockTotal,onLockMode,onFraudSignal,onAskTutor,onOpenLibrary}:{
   item:Item,answer:string,change:(s:string)=>void,send:()=>void,busy:boolean,
-  lockedMode:'fitb'|'mtpc'|null,isSecondaryBlock:boolean,mtpcUsed:number,blockTotal:number,
+  lockedMode:'fitb'|'mtpc'|null,isSecondaryBlock:boolean,mtpcUsed:number,mtpcCapServer?:number,tutorUsedServer:number,blockTotal:number,
   onLockMode:(mode:'fitb'|'mtpc')=>Promise<'fitb'|'mtpc'|null>,
   onFraudSignal:(signal:string)=>Promise<void>,
   onAskTutor:(kind:'simpler'|'example')=>Promise<{helpText:string,remaining:number,capped?:boolean}>,
@@ -423,7 +468,7 @@ function Lesson({item,answer,change,send,busy,lockedMode,isSecondaryBlock,mtpcUs
   const [locking,setLocking]=useState(false)
   const [tutorReply,setTutorReply]=useState<string>('')
   const [tutorBusy,setTutorBusy]=useState(false)
-  const [tutorLeft,setTutorLeft]=useState(2)
+  const [tutorLeft,setTutorLeft]=useState(()=>Math.max(0,2-tutorUsedServer))
   const [zhPractice,setZhPractice]=useState({speakDone:false,writeDone:false})
   const blurCount=useRef(0)
   const questionShownAt=useRef(Date.now())
@@ -441,22 +486,27 @@ function Lesson({item,answer,change,send,busy,lockedMode,isSecondaryBlock,mtpcUs
   const cards=item.hint?[item.hint]:item.role==='diagnostic' && !isRetry?[item.preStep]:[]
   const widgets=showIntroWidgets?l.widgets:[]
   const total=cards.length+widgets.length
-  const canRefresher=!showIntroWidgets && (item.role==='practice' || isStretch || isRetry) && l.widgets.length>0
+  const canRefresher=!showIntroWidgets && l.widgets.length>0
   const onQuestionStep=step>=total
 
-  const canChooseMode=!isReflection && !isSecondaryBlock && p.kind==='choice' && item.cycle===0
-  const mtpcCap=Math.max(1,Math.floor(blockTotal/2))
+  const fitbEligible=isFitbEligible(p)
+  const canChooseMode=!isReflection && !isSecondaryBlock && p.kind==='choice' && fitbEligible && item.cycle===0
+  const mtpcCap=mtpcCapServer??Math.max(1,Math.floor(blockTotal/2))
   const mtpcCapped=mtpcUsed>=mtpcCap
+
+  useEffect(()=>{
+    setTutorLeft(Math.max(0,2-tutorUsedServer))
+  },[tutorUsedServer,item.instanceId])
 
   useEffect(()=>{
     if(!onQuestionStep) return
     questionShownAt.current=Date.now()
     if(isReflection || lockedMode) return
-    if(item.cycle>0 || isSecondaryBlock || p.kind!=='choice'){
+    if(item.cycle>0 || isSecondaryBlock || p.kind!=='choice' || !fitbEligible){
       const autoMode=p.kind==='choice'?'mtpc':'fitb'
       void onLockMode(autoMode)
     }
-  },[onQuestionStep,item.instanceId,lockedMode,isReflection,isSecondaryBlock,p.kind,item.cycle])
+  },[onQuestionStep,item.instanceId,lockedMode,isReflection,isSecondaryBlock,p.kind,fitbEligible,item.cycle])
 
   useEffect(()=>{
     if(!onQuestionStep || isReflection) return
@@ -525,6 +575,9 @@ function Lesson({item,answer,change,send,busy,lockedMode,isSecondaryBlock,mtpcUs
         {canRefresher && <div className="mb-4">
           <button type="button" aria-expanded={showVisual} onClick={()=>setShowVisual(v=>!v)}>{showVisual?'Hide visual guide':'Show visual guide'}</button>
           {showVisual && <div className="mt-3 space-y-3">{l.widgets.map((w,idx)=><Widget key={idx} reduced={!!reduced} w={w}/>)}</div>}
+        </div>}
+        {item.preStep && (item.role!=='diagnostic' || isRetry) && <div className="prestep-callout" lang={l.language}>
+          <strong>💡 Quick Rule:</strong> {item.preStep}
         </div>}
         <QuestionVisual visual={p.visual} reduced={!!reduced}/>
         <p className="question">{p.text}</p>

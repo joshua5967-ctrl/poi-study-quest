@@ -21,9 +21,9 @@
         "segments": [
           "di (tempat)",
           "pada (masa/benda)",
-          "dari (arah/masa)",
-          "daripada (orang/asal)",
-          "nilai kesyukuran"
+          "dari (arah/tempat/masa)",
+          "daripada (orang/asal/bahan/perbandingan)",
+          "Sajak 'Kuingin Berterima Kasih': terima kasih kepada hujan, tanah, laut & pejuang"
         ]
       }
     }
@@ -128,10 +128,10 @@
     {
       "questionId": "q3_trans",
       "role": "transfer",
-      "preStep": "Fikirkan perasaan penyajak terhadap alam dan pejuang tanah air.",
+      "preStep": "Ringkasan sajak: penyajak berterima kasih kepada hujan yang menyuburkan tanaman, tanah, laut dan jasa pejuang negara.",
       "prompt": {
         "kind": "choice",
-        "text": "Apakah nilai murni utama yang ditonjolkan melalui sajak 'Kuingin Berterima Kasih'?",
+        "text": "Dalam sajak 'Kuingin Berterima Kasih', penyajak menghargai hujan, tanah, laut dan pejuang negara. Apakah nilai murni utama yang ditonjolkan?",
         "options": [
           "Kesyukuran dan menghargai jasa",
           "Keberanian menentang musuh",
@@ -376,7 +376,7 @@
     {
       "questionId": "q9_stretch",
       "role": "stretch",
-      "preStep": "Hubungkan mesej sajak KOMSAS dengan amalan harian murid di sekolah.",
+      "preStep": "Ringkasan sajak: penyajak menghargai pengorbanan pejuang negara demi keamanan tanah air. Hubungkan dengan amalan murid.",
       "prompt": {
         "kind": "choice",
         "text": "Dalam sajak Kuingin Berterima Kasih, penyajak ingin berterima kasih kepada pejuang negara. Apakah sikap yang wajar dicontohi oleh murid Tingkatan 1?",

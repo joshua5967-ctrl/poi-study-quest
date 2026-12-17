@@ -22,15 +22,10 @@ type Overview={
   gameStates?:Record<string,GameState>
   integritySignals?:IntegritySignal[]
   adjustments?:XpAdjustment[]
+  links?:{parentSheet:string,archiveSheet:string,textbookVault:string}
   fetchedAt:number
 }
 type RewardDraft={tier:number,tierName:string,targetXp:number,rewardText:string,claimed:boolean}
-
-const SHEETS={
-  parent:'https://docs.google.com/spreadsheets/d/1Qr-UL_ewUK3HSuo5dGrWCjeh9ydhvI7I-cVlnlQvDRc/edit',
-  archive:'https://docs.google.com/spreadsheets/d/1PL5HMCGCxI6aDjrQwmG8cYHKDFKo67SlBjy14hkMQjU/edit',
-  vault:'https://drive.google.com/drive/folders/1WUfzIOUIk8lxd1FiP8kpyjOl3K7BpgcZ'
-}
 
 const BADGE_STYLE:Record<string,string>={
   new:'bg-[#f1f5f3] text-[#4a6b5f] border-[#cde0d3]',
@@ -69,6 +64,7 @@ export function ParentTracker(){
 
   const [customDelta,setCustomDelta]=useState('-250')
   const [customReason,setCustomReason]=useState('')
+  const [customNegKind,setCustomNegKind]=useState<'parent_penalty'|'fraud_penalty'>('parent_penalty')
   const [adjusting,setAdjusting]=useState(false)
   const [adjustMsg,setAdjustMsg]=useState('')
 
@@ -151,7 +147,7 @@ export function ParentTracker(){
     }finally{setSavingRewards(false)}
   }
 
-  async function applyXpAdjustment(delta:number,reason:string,kind:'fraud_penalty'|'parent_bonus'|'parent_deduct'){
+  async function applyXpAdjustment(delta:number,reason:string,kind:'fraud_penalty'|'parent_bonus'|'parent_penalty'){
     const st=data?.students.find(s=>s.loginName===rewardBoy)
     if(!st || adjusting) return
     setAdjusting(true)
@@ -162,7 +158,7 @@ export function ParentTracker(){
       setCustomReason('')
       await loadOverview()
     }catch{
-      setAdjustMsg('Could not apply XP adjustment. Enter a non-zero whole number (−5000 to +5000) and a short reason.')
+      setAdjustMsg('Could not apply XP adjustment. Enter a non-zero whole number (−2500 to +500) and a short reason.')
     }finally{setAdjusting(false)}
   }
 
@@ -394,9 +390,9 @@ export function ParentTracker(){
         <div className="flex flex-wrap gap-3 text-xs font-bold text-[#165747]">
           <a href="/" className="hover:underline">Student App</a>
           <a href="/demo" className="hover:underline">Demo Preview</a>
-          <a href={SHEETS.parent} target="_blank" rel="noreferrer" className="hover:underline">Parent Sheet ↗</a>
-          <a href={SHEETS.archive} target="_blank" rel="noreferrer" className="hover:underline">Archive Sheet ↗</a>
-          <a href={SHEETS.vault} target="_blank" rel="noreferrer" className="hover:underline">Textbook Vault ↗</a>
+          {data?.links?.parentSheet && <a href={data.links.parentSheet} target="_blank" rel="noreferrer" className="hover:underline">Parent Sheet ↗</a>}
+          {data?.links?.archiveSheet && <a href={data.links.archiveSheet} target="_blank" rel="noreferrer" className="hover:underline">Archive Sheet ↗</a>}
+          {data?.links?.textbookVault && <a href={data.links.textbookVault} target="_blank" rel="noreferrer" className="hover:underline">Textbook Vault ↗</a>}
         </div>
       </nav>
 
@@ -577,25 +573,36 @@ export function ParentTracker(){
             </div>
             <div className="grid sm:grid-cols-[120px_1fr_auto] gap-2 items-end pt-2 border-t border-[#e5eee8]">
               <label className="text-xs font-bold text-[#4a6b5f]">
-                Custom XP
-                <input type="number" value={customDelta} onChange={e=>setCustomDelta(e.target.value)}
+                Custom XP (−2500 to +500)
+                <input type="number" min={-2500} max={500} value={customDelta} onChange={e=>setCustomDelta(e.target.value)}
                   className="mt-1 px-3 py-2 rounded-xl border border-[#bcd2c5] bg-white text-sm"/>
               </label>
               <label className="text-xs font-bold text-[#4a6b5f]">
                 Reason Note
                 <input type="text" value={customReason} onChange={e=>setCustomReason(e.target.value)}
-                  placeholder="e.g., Caught looking up answers / Great focus bonus"
+                  placeholder="e.g., Great focus bonus / Manual correction"
                   className="mt-1 px-3 py-2 rounded-xl border border-[#bcd2c5] bg-white text-sm"/>
               </label>
               <button type="button" disabled={adjusting || !customReason.trim()} className="pt-primary text-xs"
                 onClick={()=>{
                   const n=Number(customDelta)
-                  if(!Number.isInteger(n) || n===0) return
-                  void applyXpAdjustment(n,customReason.trim(),n<0?'fraud_penalty':'parent_bonus')
+                  if(!Number.isInteger(n) || n===0 || n<-2500 || n>500) return
+                  void applyXpAdjustment(n,customReason.trim(),n<0?customNegKind:'parent_bonus')
                 }}>
                 Apply
               </button>
             </div>
+            {Number(customDelta)<0 && <div className="flex flex-wrap items-center gap-3 text-xs text-[#4a6b5f]">
+              <span className="font-bold">Deduction type:</span>
+              <label className="flex items-center gap-1.5 cursor-pointer">
+                <input type="radio" name="negKind" checked={customNegKind==='parent_penalty'} onChange={()=>setCustomNegKind('parent_penalty')} className="!w-4 !h-4 !min-h-0 !min-w-0 !m-0"/>
+                Normal deduction (keeps streak)
+              </label>
+              <label className="flex items-center gap-1.5 cursor-pointer">
+                <input type="radio" name="negKind" checked={customNegKind==='fraud_penalty'} onChange={()=>setCustomNegKind('fraud_penalty')} className="!w-4 !h-4 !min-h-0 !min-w-0 !m-0"/>
+                Fraud penalty (resets streak to 0)
+              </label>
+            </div>}
             {adjustMsg && <p className="text-xs font-bold text-[#143930] bg-[#edf7f1] border border-[#9bc4b1] rounded-xl p-2.5 m-0">{adjustMsg}</p>}
           </div>
 
@@ -767,9 +774,9 @@ export function ParentTracker(){
             ⬇ Download Live Attempts CSV ({filteredAttempts.length} rows)
           </button>
           <div className="flex flex-col gap-2 text-sm font-semibold text-[#165747] pt-2 border-t border-[#e5eee8]">
-            <a href={SHEETS.parent} target="_blank" rel="noreferrer" className="hover:underline">Open Google Sheet: Parent Tracker 2027 ↗</a>
-            <a href={SHEETS.archive} target="_blank" rel="noreferrer" className="hover:underline">Open Google Sheet: Attempt Archive 2027 ↗</a>
-            <a href={SHEETS.vault} target="_blank" rel="noreferrer" className="hover:underline">Open Private Drive: Textbook Vault ↗</a>
+            {data?.links?.parentSheet && <a href={data.links.parentSheet} target="_blank" rel="noreferrer" className="hover:underline">Open Google Sheet: Parent Tracker 2027 ↗</a>}
+            {data?.links?.archiveSheet && <a href={data.links.archiveSheet} target="_blank" rel="noreferrer" className="hover:underline">Open Google Sheet: Attempt Archive 2027 ↗</a>}
+            {data?.links?.textbookVault && <a href={data.links.textbookVault} target="_blank" rel="noreferrer" className="hover:underline">Open Private Drive: Textbook Vault ↗</a>}
           </div>
         </div>
       </section>}

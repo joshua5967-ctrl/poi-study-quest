@@ -19,11 +19,10 @@
       "params": {
         "language": "ms",
         "segments": [
-          "Peristiwa benar",
-          "Sumber primer (asli)",
-          "Sumber sekunder (diolah)",
-          "Dekad = 10 tahun",
-          "Abad = 100 tahun"
+          "Peristiwa benar (true past event)",
+          "Sumber primer (original source)",
+          "Sumber sekunder (rewritten/book)",
+          "Dekad = 10 tahun · Abad = 100 tahun"
         ]
       }
     }
@@ -44,7 +43,7 @@
         ],
         "visual": {
           "kind": "context-scene",
-          "caption": "Fikirkan ciri utama sejarah: benar-benar berlaku pada masa lalu.",
+          "caption": "Fikirkan ciri utama sejarah pada garis masa.",
           "params": {
             "scene": "timeline-scroll"
           }
@@ -64,10 +63,6 @@
             {
               "term": "masa lalu",
               "en": "the past"
-            },
-            {
-              "term": "benar-benar berlaku",
-              "en": "truly happened"
             }
           ]
         }

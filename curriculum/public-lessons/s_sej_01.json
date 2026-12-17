@@ -31,7 +31,7 @@
     {
       "questionId": "q1_diag",
       "role": "diagnostic",
-      "preStep": "Perkataan \"syajaratun\" membawa maksud salasilah, riwayat atau pokok.",
+      "preStep": "Ingat asal-usul perkataan Arab bagi sejarah yang melambangkan salasilah dan keturunan.",
       "prompt": {
         "kind": "choice",
         "text": "Perkataan \"sejarah\" berasal daripada perkataan Arab \"syajaratun\" yang bermaksud ____.",
@@ -57,12 +57,8 @@
               "en": "originates from"
             },
             {
-              "term": "syajaratun",
-              "en": "tree / lineage"
-            },
-            {
               "term": "salasilah",
-              "en": "genealogy / family tree"
+              "en": "genealogy / family lineage"
             }
           ]
         }
@@ -71,7 +67,7 @@
     {
       "questionId": "q2_prac",
       "role": "practice",
-      "preStep": "Sebelum Masihi merujuk zaman sebelum kelahiran Nabi Isa AS.",
+      "preStep": "Fikirkan singkatan bagi zaman sebelum kelahiran Nabi Isa AS.",
       "prompt": {
         "kind": "choice",
         "text": "Apakah maksud singkatan \"SM\" dalam garis masa sejarah?",
@@ -95,10 +91,6 @@
             {
               "term": "singkatan",
               "en": "abbreviation"
-            },
-            {
-              "term": "Sebelum Masihi",
-              "en": "Before Common Era (BCE)"
             },
             {
               "term": "Masihi",
@@ -377,8 +369,8 @@
               "en": "written method"
             },
             {
-              "term": "kaedah arkeologi",
-              "en": "archaeological method"
+              "term": "tinggalan fizikal",
+              "en": "physical remains"
             }
           ]
         }

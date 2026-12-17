@@ -13,6 +13,27 @@ import book from 'hanzi-writer-data/书.json'
 import hall from 'hanzi-writer-data/馆.json'
 
 const strokes={学:learn,校:school,老:old,师:teacher,朋:friend,友:companion,图:picture,书:book,馆:hall}
+const ZH_META:Record<string,{pinyin:string,en:string,word:string}>={
+  学:{pinyin:'xué',en:'study / learn',word:'学校 (xué xiào = school)'},
+  校:{pinyin:'xiào',en:'school',word:'学校 (xué xiào = school)'},
+  老:{pinyin:'lǎo',en:'old / respected',word:'老师 (lǎo shī = teacher)'},
+  师:{pinyin:'shī',en:'teacher / master',word:'老师 (lǎo shī = teacher)'},
+  朋:{pinyin:'péng',en:'friend',word:'朋友 (péng you = friend)'},
+  友:{pinyin:'yǒu',en:'companion',word:'朋友 (péng you = friend)'},
+  图:{pinyin:'tú',en:'picture / map',word:'图书馆 (tú shū guǎn = library)'},
+  书:{pinyin:'shū',en:'book',word:'书包 (shū bāo = schoolbag)'},
+  馆:{pinyin:'guǎn',en:'hall / building',word:'图书馆 (tú shū guǎn = library)'}
+}
+function speakZh(text:string){
+  if(typeof window==='undefined' || !('speechSynthesis' in window)) return
+  try{
+    window.speechSynthesis.cancel()
+    const u=new SpeechSynthesisUtterance(text)
+    u.lang='zh-CN'
+    u.rate=0.82
+    window.speechSynthesis.speak(u)
+  }catch{}
+}
 const gcd=(a:number,b:number):number=>{
   let x=Math.abs(Math.trunc(a)),y=Math.abs(Math.trunc(b))
   while(y){const t=x%y;x=y;y=t}
@@ -24,6 +45,7 @@ function Trace({char,reduced,pause}:{char:string,reduced:boolean,pause:()=>void}
   const writer=useRef<HanziWriter|null>(null)
   const [feedback,setFeedback]=useState('')
   const data=Object.hasOwn(strokes,char)?strokes[char as keyof typeof strokes]:undefined
+  const meta=Object.hasOwn(ZH_META,char)?ZH_META[char]:undefined
   useEffect(()=>{
     const el=host.current!
     if(!data) return
@@ -36,6 +58,15 @@ function Trace({char,reduced,pause}:{char:string,reduced:boolean,pause:()=>void}
     return ()=>{w.cancelQuiz();w.pauseAnimation();writer.current=null;el.replaceChildren()}
   },[char,data,reduced])
   return <div className="text-center">
+    {meta && <div className="zh-card-meta" lang="en">
+      <div className="zh-card-head">
+        <strong className="text-lg">{char}</strong>
+        <span className="tag">{meta.pinyin}</span>
+        <span>{meta.en}</span>
+        <button type="button" className="lang-btn" onClick={()=>speakZh(char)}>🔊 Hear</button>
+      </div>
+      <div className="text-xs text-[#4f6f62] mt-1">Common word: <strong>{meta.word}</strong></div>
+    </div>}
     <div ref={host} className="trace" aria-label={'Trace '+char}/>
     {!data?<p>{char} · Stroke data unavailable</p>:<div className="controls">
       {!reduced && <button onClick={()=>{pause();writer.current?.cancelQuiz();void writer.current?.animateCharacter()}}>Watch strokes</button>}

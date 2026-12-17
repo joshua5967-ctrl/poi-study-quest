@@ -89,19 +89,23 @@ const ENTRIES: TextbookEntry[] = [
     lessonIds: ['j_zh_01'],
     summary: 'Key school places, daily classroom actions, polite expressions, and stroke-order habits for BC SK Level 2.',
     keyPoints: [
-      'School places: 学校 (xué xiào = school), 教室 (jiào shì = classroom), 图书馆 (tú shū guǎn = library), 食堂 (shí táng = canteen).',
+      'School places & items: 学校 (xué xiào = school), 课室 / 教室 (kè shì / jiào shì = classroom), 图书馆 (tú shū guǎn = library), 食堂 (shí táng = canteen), 书包 (shū bāo = schoolbag).',
+      'People at school: 老师 (lǎo shī = teacher), 朋友 (péng you = friend).',
       'Basic sentence pattern: Subject + 在 (zài, at) + Place + Action (e.g. 我在图书馆看书 = I read books at the library).',
       'Stroke order rules: top to bottom, left to right, horizontal before vertical, outside before inside, close the box last.'
     ],
     examples: [
-      '我在教室上课。(Wǒ zài jiào shì shàng kè. — I have class in the classroom.)',
+      '我在课室上课。(Wǒ zài kè shì shàng kè. — I have class in the classroom.)',
       '同学们在食堂吃午饭。(Tóng xué men zài shí táng chī wǔ fàn. — Classmates eat lunch at the canteen.)'
     ],
     glossary: [
       { term: '学校 (xué xiào)', en: 'school' },
-      { term: '教室 (jiào shì)', en: 'classroom' },
+      { term: '课室 (kè shì)', en: 'classroom' },
       { term: '图书馆 (tú shū guǎn)', en: 'library' },
-      { term: '食堂 (shí táng)', en: 'canteen' }
+      { term: '食堂 (shí táng)', en: 'canteen' },
+      { term: '书包 (shū bāo)', en: 'schoolbag' },
+      { term: '老师 (lǎo shī)', en: 'teacher' },
+      { term: '朋友 (péng you)', en: 'friend' }
     ],
     keywords: ['chinese', 'bc', 'pinyin', 'school', 'library', 'canteen', 'classroom', 'stroke', '学校', '教室', '图书馆', '食堂']
   },
@@ -207,22 +211,23 @@ const ENTRIES: TextbookEntry[] = [
     yearLevel: 'Tingkatan 1',
     subject: 'Science',
     curriculum: 'KP2027',
-    textbookRef: 'Science Form 1 (DLP · KP2027) — Chapter 1: Scientific Investigation & Density',
-    chapter: 'Chapter 1: SI Units, Measuring Tools & Density',
+    textbookRef: 'Science Form 1 (DLP · KP2027) — Chapter 1: Scientific Investigation & SI Units',
+    chapter: 'Chapter 1: Variables, Hypotheses, Fair Tests & SI Units',
     pages: 'Core Reference',
     lessonIds: ['s_sci_01'],
-    summary: 'Master SI base units, prevent parallax error when reading measuring cylinders, and calculate density to predict floating or sinking.',
+    summary: 'Design fair scientific investigations by controlling variables, writing testable hypotheses, using a control setup, repeating trials for reliability, and converting SI units.',
     keyPoints: [
-      'SI Units: Length (m), Mass (kg), Time (s), Temperature (K / °C), Electric Current (A).',
-      'Parallax Error: always place your eye directly level with the bottom of the meniscus (for water) or scale mark.',
-      'Density formula: Density = Mass ÷ Volume (g/cm³ or kg/m³).',
-      'Objects less dense than a liquid float; objects denser than the liquid sink (water = 1.0 g/cm³).'
+      'Manipulated Variable = the ONE factor you deliberately change. Responding Variable = the outcome you measure. Constant Variables = every factor kept identical for a fair test.',
+      'Testable Hypothesis: links the manipulated variable to the responding variable (e.g. "The higher the water temperature, the shorter the time taken for sugar to dissolve").',
+      'Control Setup: an unchanged comparison group (e.g. no fertilizer) kept under identical conditions to prove the tested factor caused the difference.',
+      'Repeating trials (e.g. 3× stopwatch readings) and taking the average reduces random human reaction-time errors.',
+      'SI Units: Mass = kilogram (kg), Length = metre (m), Time = second (s), Temperature = Kelvin (K). Prefix kilo- = 1000 (1 kg = 1000 g; 2.5 kg = 2500 g).'
     ],
     examples: [
-      'Mass = 50 g, Volume = 25 cm³ → Density = 50 ÷ 25 = 2.0 g/cm³ (sinks in water).',
-      'Irregular stone volume = Final water level − Initial water level (water displacement method).'
+      'Sugar dissolving test: Manipulated = water temperature; Responding = dissolving time; Constant = mass of sugar & volume of water.',
+      '2.5 kg × 1000 = 2500 g.'
     ],
-    keywords: ['science', 'density', 'mass', 'volume', 'si units', 'parallax', 'meniscus', 'float', 'sink', 'displacement']
+    keywords: ['science', 'variables', 'manipulated', 'responding', 'constant', 'hypothesis', 'control', 'fair test', 'si units', 'kilogram', 'grams']
   },
   {
     id: 'lib_s_bm_01',
@@ -239,7 +244,8 @@ const ENTRIES: TextbookEntry[] = [
       'pada → masa, benda abstrak, atau manusia/haiwan (pada pukul 3.00 petang, pada hari Isnin).',
       'dari → arah, tempat, atau masa (dari utara, dari rumah, dari pagi).',
       'daripada → punca/orang, asal kejadian bahan, atau perbandingan (daripada cikgu, daripada kayu, lebih tinggi daripada).',
-      'Nilai KOMSAS: kesyukuran, kasih sayang, ketabahan, hormat-menghormati, kerjasama.'
+      'Ringkasan Sajak "Kuingin Berterima Kasih" (Ihsan Noorzali): Penyajak ingin berterima kasih kepada hujan yang menyuburkan tanaman, tanah yang memberi rezeki, ikan di laut, dan pejuang negara yang sanggup berkorban demi keamanan tanah air.',
+      'Nilai KOMSAS: kesyukuran, menghargai jasa, kasih sayang, ketabahan, hormat-menghormati.'
     ],
     examples: [
       'Mesyuarat bermula PADA pukul 3.00 petang DI dewan sekolah.',
