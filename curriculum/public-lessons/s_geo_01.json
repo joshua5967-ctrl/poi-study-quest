@@ -107,7 +107,7 @@
     {
       "questionId": "q3_prac",
       "role": "practice",
-      "preStep": "Utara = 0 darjah, Timur = 90 darjah, Selatan = 180 darjah, Barat = 270 darjah.",
+      "preStep": "Ukur bearing sudutan mengikut pusingan jam bermula dari Utara (0 darjah).",
       "prompt": {
         "kind": "choice",
         "text": "Berapakah nilai bearing sudutan bagi arah Timur?",
@@ -187,7 +187,7 @@
     {
       "questionId": "q5_prac",
       "role": "practice",
-      "preStep": "Kedudukan relatif merujuk kepada titik rujukan di sekeliling (kiri, kanan, hadapan).",
+      "preStep": "Fikirkan jenis kedudukan yang menggunakan tempat lain sebagai titik rujukan (kiri, kanan, hadapan).",
       "prompt": {
         "kind": "choice",
         "text": "\"Kantin sekolah terletak di sebelah kanan perpustakaan.\" Pernyataan ini merujuk kepada ____.",
@@ -208,10 +208,6 @@
           "audioText": "Kantin sekolah terletak di sebelah kanan perpustakaan. Pernyataan ini merujuk kepada, tempat kosong.",
           "englishGuide": "\"The school canteen is to the right of the library.\" This statement refers to ____.",
           "glossary": [
-            {
-              "term": "kedudukan relatif",
-              "en": "relative location"
-            },
             {
               "term": "titik rujukan",
               "en": "reference point"
@@ -299,7 +295,7 @@
     {
       "questionId": "q8_trf",
       "role": "transfer",
-      "preStep": "Koordinat mutlak sentiasa menyebut latitud (U/S) dahulu, diikuti longitud (T/B).",
+      "preStep": "Ingat urutan tetap koordinat peta: satu garisan mendatar (U/S) diikuti garisan menegak (T/B).",
       "prompt": {
         "kind": "choice",
         "text": "Bagaimanakah cara membaca kedudukan mutlak sebuah bandar menggunakan latitud dan longitud?",

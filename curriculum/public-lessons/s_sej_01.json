@@ -79,7 +79,7 @@
         ],
         "visual": {
           "kind": "context-scene",
-          "caption": "Bezakan zaman Sebelum Masihi (SM) dengan zaman Masihi (M).",
+          "caption": "Bezakan singkatan zaman sebelum dan selepas tahun 1 Masihi.",
           "params": {
             "scene": "timeline-scroll"
           }
@@ -115,7 +115,7 @@
         ],
         "visual": {
           "kind": "context-scene",
-          "caption": "Kenal pasti ciri sumber primer yang belum ditafsir atau diolah.",
+          "caption": "Kenal pasti ciri bahan asal yang ditemui buat kali pertama.",
           "params": {
             "scene": "library"
           }
@@ -129,12 +129,8 @@
               "en": "main characteristic"
             },
             {
-              "term": "bersifat asli",
-              "en": "original in nature"
-            },
-            {
-              "term": "belum ditafsir",
-              "en": "not yet interpreted"
+              "term": "sumber primer",
+              "en": "primary source"
             }
           ]
         }
@@ -223,7 +219,7 @@
     {
       "questionId": "q6_str",
       "role": "stretch",
-      "preStep": "Ibn Khaldun melihat sejarah sebagai catatan perubahan masyarakat dan peradaban manusia.",
+      "preStep": "Ingat sumbangan tokoh sejarawan Ibn Khaldun dalam karyanya Muqaddimah.",
       "prompt": {
         "kind": "choice",
         "text": "Menurut Ibn Khaldun, sejarah membicarakan tentang ____.",

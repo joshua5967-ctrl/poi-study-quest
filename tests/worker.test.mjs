@@ -726,7 +726,7 @@ test('Audit P0/P1 Regressions: Monday weekParity, Tue/Thu/Fri fallbacks, 409 MOD
     const tue=Math.floor(Date.parse('2026-12-22T02:00:00Z')/1000)
     const thu=Math.floor(Date.parse('2026-12-24T02:00:00Z')/1000)
     const johnTue=await daily(env,student('john'),tue)
-    assert.equal(johnTue.blocks.length,2,'John Tue must fall back to 2 playable blocks')
+    assert.equal(johnTue.blocks.length,2,'John Tue must fall back to 2 playable blocks'); assert.equal(isSecondarySubject(johnTue.blocks[0].subject),false,'Prime before Secondary on Tue fallback')
     sql.exec('DELETE FROM question_instances')
     const johnThu=await daily(env,student('john'),thu)
     assert.equal(johnThu.blocks.length,2,'John Thu must fall back to 2 playable blocks')
@@ -735,13 +735,13 @@ test('Audit P0/P1 Regressions: Monday weekParity, Tue/Thu/Fri fallbacks, 409 MOD
   // 3. P0-1: isFitbEligible rejects long sentence options and Secondary subjects
   assert.equal(isFitbEligible({kind:'choice',text:'Simplify 2/4:',options:['1/2','1/3','2/5','3/4']}),true)
   assert.equal(isSecondarySubject('English'),true)
-  assert.equal(isFitbEligible({kind:'choice',text:'Explain:',options:['The plant leaves turned yellow and wilted after five days without sunlight.','It grew taller.']}),false)
+  assert.equal(isFitbEligible({kind:'choice',text:'Which fraction is NOT equal to 1/2?',options:['3/8','2/4','3/6','4/8']}),false); assert.equal(isFitbEligible({kind:'choice',text:'Explain:',options:['The plant leaves turned yellow and wilted after five days without sunlight.','It grew taller.']}),false)
 
   // 4. P0-2: Unlocked Prime FITB-eligible choice returns 409 MODE_NOT_LOCKED; 50% MTPC cap returns 409 MTPC_CAP_REACHED; daily() hydrates lockedMode & mtpcUsed
   {
     const {api,login,sql}=fixture(t)
-    sql.exec("UPDATE lesson_versions SET retired_at=1 WHERE lesson_id!='j_math_01'")
-    await login('john')
+    sql.exec("UPDATE lesson_versions SET retired_at=1 WHERE lesson_id!='s_bm_01'")
+    await login('joseph')
     const first=await api('session/daily',{})
     assert.equal(first.item.prompt.kind,'choice')
     await api('attempt/submit',body(first.item,answer(first.item)),409)

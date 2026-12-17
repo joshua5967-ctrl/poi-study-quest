@@ -74,7 +74,7 @@
     {
       "questionId": "q3_prac",
       "role": "practice",
-      "preStep": "Texture describes how a surface feels or looks (smooth, rough, glossy).",
+      "preStep": "Match the design element that describes how a surface feels or looks.",
       "prompt": {
         "kind": "choice",
         "text": "A designer adds a rough rubber grip to the handle of a screwdriver so it does not slip. Which Design Element is being used?",
@@ -96,7 +96,7 @@
     {
       "questionId": "q4_prac",
       "role": "practice",
-      "preStep": "Contrast puts opposite elements together so key details stand out.",
+      "preStep": "Match the design principle that makes key details stand out using opposite elements.",
       "prompt": {
         "kind": "choice",
         "text": "Why does a designer use dark navy text on a clean white instruction card?",
@@ -140,7 +140,7 @@
     {
       "questionId": "q6_str",
       "role": "stretch",
-      "preStep": "Ergonomics makes products comfortable and safe for people to use.",
+      "preStep": "Think about which design quality makes a product comfortable and safe for human use.",
       "prompt": {
         "kind": "choice",
         "text": "A student desk lamp flickers and shines straight into the user eyes. Which design criterion needs urgent improvement?",
@@ -152,7 +152,7 @@
         ],
         "visual": {
           "kind": "context-scene",
-          "caption": "Evaluate a design using ergonomics (fit for the human body).",
+          "caption": "Evaluate a product design by how well it fits the human body.",
           "params": {
             "scene": "workshop-blueprint"
           }
@@ -162,7 +162,7 @@
     {
       "questionId": "q7_str",
       "role": "stretch",
-      "preStep": "Remember: Pembenaman (embedding), Pembuangan (subtraction), Penyatuan (union), Peleraian (separation).",
+      "preStep": "Match the basic construction technique (Binaan Objek Asas) to the action described.",
       "prompt": {
         "kind": "choice",
         "text": "Carving a hollow slot out of a solid wooden block to hold a phone uses which basic object-building technique?",

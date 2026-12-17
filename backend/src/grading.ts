@@ -60,7 +60,7 @@ export async function submit(env:Env,s:Student,b:Row,t=now()){
 
   const acceptedStrings:string[]=(variant??key).acceptedAnswers.flatMap((a:string|Row)=>
     typeof a==='string'?[a]:a.reviewed===true?[a.simplified,a.traditional]:[])
-  let correct:boolean=isReflection?true:acceptedStrings.some(x=>norm(x)===value)
+  let correct:boolean=isReflection?true:acceptedStrings.some(x=>norm(x).toLowerCase()===value.toLowerCase())
   let spotOn=false, coachFeedback='', spotOnTip=''
 
   // Sat-Sun Life Quest: live Gemini coaching loop before awarding XP (+25 pass / +38 spot-on +50%)
@@ -168,11 +168,14 @@ export async function submit(env:Env,s:Student,b:Row,t=now()){
     xpDelta=ledgerDelta
   }
 
+  const curMasteryRow=await stmt(db,'SELECT state FROM skill_mastery WHERE student_id=? AND skill_id=?',id,skillId).first<Row>()
+  const curState=String(curMasteryRow?.state??'new')
   const transfer=independent && base.role==='transfer'
   let mastery='learning'
   if(!independent) mastery=review || (!correct && cycle===2)?'needs_review':'guided'
   else if(review) mastery=review===14?'mastered':'retained'
   else if(transfer) mastery='provisional'
+  else if(['provisional','retained','mastered'].includes(curState)) mastery=curState
 
   let next:Row={kind:'daily'}
   if(!correct && cycle<2){

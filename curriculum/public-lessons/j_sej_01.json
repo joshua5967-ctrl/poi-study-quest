@@ -203,7 +203,7 @@
     {
       "questionId": "q5_prac",
       "role": "practice",
-      "preStep": "Ingat: 1 dekad = 10 tahun, 1 abad = 100 tahun.",
+      "preStep": "Semak unit masa pada garis masa sejarah (dekad, abad dan alaf).",
       "prompt": {
         "kind": "choice",
         "text": "Berapakah tempoh masa bagi satu dekad?",
@@ -247,7 +247,7 @@
     {
       "questionId": "q6_str",
       "role": "stretch",
-      "preStep": "Kronologi bermaksud susunan peristiwa mengikut urutan masa.",
+      "preStep": "Fikirkan bagaimana peristiwa sejarah disusun dari dahulu hingga kini.",
       "prompt": {
         "kind": "choice",
         "text": "Apakah yang dimaksudkan dengan kronologi dalam sejarah?",

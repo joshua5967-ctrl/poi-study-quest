@@ -23,7 +23,7 @@ export function isSecondarySubject(subject:string):boolean{
   return SECONDARY_SUBJECTS.has(subject)
 }
 
-const MCQ_ONLY_STEM=/\b(which (one|statement|sentence|option|answer|pair|group|set|order|step|method|action|rule|reason|example|diagram|graph)|choose the|select the|pilih (ayat|pernyataan|jawapan|urutan|langkah|cara)|manakah|yang manakah)\b/i
+const MCQ_ONLY_STEM=/\b(which (one|statement|sentence|option|answer|pair|group|set|order|step|method|action|rule|reason|example|diagram|graph)|not equal|not a|not an|not true|except|choose the|select the|pilih (ayat|pernyataan|jawapan|urutan|langkah|cara)|manakah|yang manakah|bukan)\b/i
 const MCQ_ONLY_ZH=/哪一(个|句|项|种)/
 
 export function isFitbEligible(prompt:{kind?:string,text?:string,options?:string[]} | null | undefined):boolean{

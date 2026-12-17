@@ -873,7 +873,7 @@
           "match": [
             "Timur Laut"
           ],
-          "hint": "Di bahagian atas kiri kompas (antara 270 dan 360 darjah) ialah Barat Laut."
+          "hint": "Semak sukuan atas kiri kompas (antara 270 hingga 360 darjah, iaitu antara Barat dengan Utara)."
         },
         {
           "misconceptionId": "concept_mixup",
@@ -881,12 +881,12 @@
             "Barat Daya",
             "Tenggara"
           ],
-          "hint": "Di bahagian atas kiri kompas (antara 270 dan 360 darjah) ialah Barat Laut."
+          "hint": "Semak sukuan atas kiri kompas (antara 270 hingga 360 darjah, iaitu antara Barat dengan Utara)."
         },
         {
           "misconceptionId": "default",
           "match": [],
-          "hint": "Di bahagian atas kiri kompas (antara 270 dan 360 darjah) ialah Barat Laut."
+          "hint": "Semak sukuan atas kiri kompas (antara 270 hingga 360 darjah, iaitu antara Barat dengan Utara)."
         }
       ],
       "retryVariants": [

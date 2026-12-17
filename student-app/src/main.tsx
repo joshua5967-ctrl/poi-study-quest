@@ -14,7 +14,7 @@ import './style.css'
 
 const demo=import.meta.env.DEV && import.meta.env.VITE_DEMO==='true'
 const SECONDARY_SUBJECTS=new Set(['English','Sejarah','Geografi','RBT','ASK','Pendidikan Moral','PJPK'])
-const MCQ_ONLY_STEM=/\b(which (one|statement|sentence|option|answer|pair|group|set|order|step|method|action|rule|reason|example|diagram|graph)|choose the|select the|pilih (ayat|pernyataan|jawapan|urutan|langkah|cara)|manakah|yang manakah)\b/i
+const MCQ_ONLY_STEM=/\b(which (one|statement|sentence|option|answer|pair|group|set|order|step|method|action|rule|reason|example|diagram|graph)|not equal|not a|not an|not true|except|choose the|select the|pilih (ayat|pernyataan|jawapan|urutan|langkah|cara)|manakah|yang manakah|bukan)\b/i
 const MCQ_ONLY_ZH=/哪一(个|句|项|种)/
 
 function isSecondarySubject(subject:string):boolean{
@@ -576,7 +576,7 @@ function Lesson({item,answer,change,send,busy,lockedMode,isSecondaryBlock,mtpcUs
           <button type="button" aria-expanded={showVisual} onClick={()=>setShowVisual(v=>!v)}>{showVisual?'Hide visual guide':'Show visual guide'}</button>
           {showVisual && <div className="mt-3 space-y-3">{l.widgets.map((w,idx)=><Widget key={idx} reduced={!!reduced} w={w}/>)}</div>}
         </div>}
-        {item.preStep && (item.role!=='diagnostic' || isRetry) && <div className="prestep-callout" lang={l.language}>
+        {item.preStep && item.role!=='diagnostic' && !isRetry && <div className="prestep-callout" lang={l.language}>
           <strong>💡 Quick Rule:</strong> {item.preStep}
         </div>}
         <QuestionVisual visual={p.visual} reduced={!!reduced}/>

@@ -138,7 +138,7 @@
           "match": [
             "Abstraction"
           ],
-          "hint": "Noticing a repeating similarity across many cases is Pattern Recognition."
+          "hint": "Think of the CT technique that spots repeating similarities across examples."
         },
         {
           "misconceptionId": "concept_mixup",
@@ -146,12 +146,12 @@
             "Decomposition",
             "Debugging hardware"
           ],
-          "hint": "Noticing a repeating similarity across many cases is Pattern Recognition."
+          "hint": "Think of the CT technique that spots repeating similarities across examples."
         },
         {
           "misconceptionId": "default",
           "match": [],
-          "hint": "Noticing a repeating similarity across many cases is Pattern Recognition."
+          "hint": "Think of the CT technique that spots repeating similarities across examples."
         }
       ],
       "retryVariants": [
@@ -243,7 +243,7 @@
           "match": [
             "Decomposition"
           ],
-          "hint": "Filtering out unimportant details to focus on what matters is Abstraction."
+          "hint": "Think of the CT technique that filters out clutter to focus only on key details."
         },
         {
           "misconceptionId": "concept_mixup",
@@ -251,12 +251,12 @@
             "Binary multiplication",
             "Audio sampling"
           ],
-          "hint": "Filtering out unimportant details to focus on what matters is Abstraction."
+          "hint": "Think of the CT technique that filters out clutter to focus only on key details."
         },
         {
           "misconceptionId": "default",
           "match": [],
-          "hint": "Filtering out unimportant details to focus on what matters is Abstraction."
+          "hint": "Think of the CT technique that filters out clutter to focus only on key details."
         }
       ],
       "retryVariants": [
@@ -768,7 +768,7 @@
           "match": [
             "Hardware assembly"
           ],
-          "hint": "Creating a general model or formula that works for all similar cases is Generalisation."
+          "hint": "Think of the CT technique that turns a repeating pattern into a reusable general model or formula."
         },
         {
           "misconceptionId": "concept_mixup",
@@ -776,12 +776,12 @@
             "Random trial",
             "Image cropping"
           ],
-          "hint": "Creating a general model or formula that works for all similar cases is Generalisation."
+          "hint": "Think of the CT technique that turns a repeating pattern into a reusable general model or formula."
         },
         {
           "misconceptionId": "default",
           "match": [],
-          "hint": "Creating a general model or formula that works for all similar cases is Generalisation."
+          "hint": "Think of the CT technique that turns a repeating pattern into a reusable general model or formula."
         }
       ],
       "retryVariants": [

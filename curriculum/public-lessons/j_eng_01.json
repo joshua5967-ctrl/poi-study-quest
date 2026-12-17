@@ -207,7 +207,7 @@
     {
       "questionId": "q9_ret",
       "role": "retention",
-      "preStep": "Remember: 0% of the time = never.",
+      "preStep": "Match the adverb of frequency to 0% of the time.",
       "prompt": {
         "kind": "choice",
         "text": "John does not like spicy chilli, so he eats it zero times a week. Which word completes: \"John ____ eats spicy chilli.\"",

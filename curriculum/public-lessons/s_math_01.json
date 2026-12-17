@@ -18,8 +18,8 @@
       "id": "science-process",
       "params": {
         "steps": [
-          "Directed Numbers: + moves right, − moves left (e.g. -4 + 9 = 5)",
-          "Subtracting a negative flips to + (e.g. 6 - (-4) = 6 + 4 = 10)",
+          "Directed Numbers: + moves right, − moves left (e.g. -3 + 7 = 4)",
+          "Subtracting a negative flips to + (e.g. 5 - (-2) = 5 + 2 = 7)",
           "Algebra: 2x means 2 × x; do the same operation to both sides",
           "2-Step Equation: undo + or − first, then divide by the number next to x"
         ]

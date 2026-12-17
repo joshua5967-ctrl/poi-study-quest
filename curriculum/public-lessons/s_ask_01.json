@@ -185,7 +185,7 @@
     {
       "questionId": "q8_trf",
       "role": "transfer",
-      "preStep": "Pick the option that turns a repeating rule into a reusable formula (Generalisation).",
+      "preStep": "Pick the CT step that turns a repeating rule into a reusable formula for all similar cases.",
       "prompt": {
         "kind": "choice",
         "text": "After solving area problems for 3 different rectangles, Joseph writes the reusable rule \"Area = length × width\" for ANY rectangle. Which CT technique is this?",

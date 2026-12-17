@@ -149,7 +149,8 @@ export async function lockMode(db:D1Database,s:Student,b:Row,t=now()){
   }
 
   await stmt(db,'INSERT OR IGNORE INTO instance_modes(instance_id,student_id,mode,typo_used,locked_at) VALUES(?,?,?,0,?)',instanceId,s.student_id,finalMode,t).run()
-  const nextUsed=(finalMode==='mtpc' && !secondary && fitbOk)?mtpcUsed+1:mtpcUsed
+  const countsTowardCap=!secondary && fitbOk && baseQ?.role!=='stretch' && baseQ?.role!=='retention'
+  const nextUsed=(finalMode==='mtpc' && countsTowardCap)?mtpcUsed+1:mtpcUsed
   return json({instanceId,mode:finalMode,locked:true,alreadyLocked:false,mtpcUsed:nextUsed,mtpcCap})
 }
 

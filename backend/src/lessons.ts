@@ -175,11 +175,11 @@ export async function daily(env:Env,s:Student,t=now()){
       const accDiff=accuracyOf(a.skill_id)-accuracyOf(b.skill_id)
       if(Math.abs(accDiff)>0.001) return accDiff
     }
+    const aSec=isSecondarySubject(aSubj)?1:0, bSec=isSecondarySubject(bSubj)?1:0
+    if(aSec!==bSec) return aSec-bSec
     const pa=subjectPriority(aSubj,schedule.today)
     const pb=subjectPriority(bSubj,schedule.today)
     if(pa!==pb) return pa-pb
-    const aSec=isSecondarySubject(aSubj)?1:0, bSec=isSecondarySubject(bSubj)?1:0
-    if(aSec!==bSec) return aSec-bSec
     return String(a.lesson_id).localeCompare(String(b.lesson_id))
   })
   const blocks=buildBlocks(scoped,history,t)
@@ -222,22 +222,6 @@ export async function daily(env:Env,s:Student,t=now()){
     await db.batch([...actions,next.insert])
     const meta=await enrichMeta(next.row)
     return {day:day(t),item:item(next.row,null,await shuffleSeed(secret,next.row.instance_id)),blocks,schedule,...meta}
-  }
-  // Friday Mastery Booster fallback: when all multi-unit lessons are scheduled for future review, serve weakest unpracticed-today Prime/Secondary refresh.
-  if(schedule.today.mode==='booster' && modeLessons.length>=2){
-    for(const l of scoped){
-      const past=history.filter(h=>h.skill_id===l.skill_id)
-      const doneToday=past.some(h=>day(h.submitted_at)===day(t))
-      if(doneToday) continue
-      const parsed=JSON.parse(l.public_json) as Row
-      const qs=(parsed.questions as Row[]).filter(q=>q.role==='practice' || q.role==='stretch')
-      const pick=qs[0]??(parsed.questions as Row[])[0]
-      if(!pick) continue
-      const next=issue(db,id,l,pick,t,null)
-      await db.batch([...actions,next.insert])
-      const meta=await enrichMeta(next.row)
-      return {day:day(t),item:item(next.row,null,await shuffleSeed(secret,next.row.instance_id)),blocks,schedule,...meta}
-    }
   }
   if(open) await db.batch(actions)
   return {day:day(t),item:null,blocks,schedule}

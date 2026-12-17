@@ -88,7 +88,7 @@
         ],
         "visual": {
           "kind": "context-scene",
-          "caption": "Use \"because\" for a reason and \"so\" for a result.",
+          "caption": "Check whether the linking word introduces a reason or a result.",
           "params": {
             "scene": "school"
           }
