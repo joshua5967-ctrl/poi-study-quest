@@ -1,42 +1,27 @@
-# Poi Study Quest v2 — Full Family Tutor System Specification
+# Poi Study Quest v3 — Full Family Tutor System Specification
 
 Permanent 1-Tap URL: `https://joshua5967-ctrl.github.io/poi-study-quest/`
-Master Tracker Sheet: `https://docs.google.com/spreadsheets/d/1u9pmhBCpSxw48nauOZvDEV-twYEp2oSn2rLcX-hgwiE/edit`
+Parent Demo URL (Unlocked, Not Logged): `https://joshua5967-ctrl.github.io/poi-study-quest/?demo=dad2026`
+Master Tracker Sheet (Private): `https://docs.google.com/spreadsheets/d/1u9pmhBCpSxw48nauOZvDEV-twYEp2oSn2rLcX-hgwiE/edit`
 
-## 1. Learners, Question Volume & Adaptive Difficulty (v2 Pilot)
-- **Trimmed Core Question Volume (with Micro-Tutor enabled so sessions fit comfortably inside 10:15–11:15 AM):**
-  - **John (Standard 3 → Standard 4, KSSR SK — 20 Core Questions across 4 Rounds, 80% Pass = 16/20):**
-    - Round 1: Math (5) | Round 2: Chinese Foundation (5) | Round 3: Bahasa Melayu (5) | Round 4: Science (5)
-  - **Joseph (Standard 6 → Form 1, KSSM — 15 Core Questions across 3 Rounds, 80% Pass = 12/15):**
-    - Round 1: Bahasa Melayu (5) | Round 2: Chinese Mastery (5) | Round 3: Form 1 Science (5)
-- **Progressive Difficulty & Delayed Mastery Rule:**
-  - Judge mastery from **1st-attempt accuracy** and **2-day delayed independent checks** (not just assisted retries).
-  - Step up difficulty in small increments only when a subject shows ≥90% first-attempt accuracy and steady completion time.
+## 1. Learners, Question Volume & Adaptive Difficulty (v3)
+- **Daily Core Quest (Mon–Sun, 10:00 AM MYT unlock; 80% Pass = 20/25):**
+  - **John (Standard 3 → Standard 4, KSSR SK — 25 Core Questions across 5 Rounds):** Math (5), Chinese (5), Bahasa Melayu (5), Science (5), English (5).
+  - **Joseph (Standard 6 → Form 1, KSSM — 25 Core Questions across 5 Rounds):** Form 1 Math (5), Bahasa Melayu (5), Chinese (5), Form 1 Science (5), English (5).
+- **Mandatory Morning Unlock Gate (11:15 AM Gaming):**
+  - Core Quest ≥80% (20/25) + all **5 Life Quests** (with mandatory written reason) + all **12 Speaking Labs** (5 Chinese, 5 Bahasa Melayu, 2 Practice Together brothers demos; all 10 solo items require Listen First).
+- **Afternoon Builder Lab (Fri–Sun only, 4:00–5:30 PM):**
+  - Included only on Friday–Sunday sessions (omitted Mon–Thu) and never blocks the morning gaming gate.
 
-## 2. v2 Tutor Pillars
-- **Pillar 1 — Socratic Micro-Tutor + Isomorphic Retry:**
-  - Missing a question with `tutor` metadata opens: (1) inline SVG diagram + 2-sentence Concept Card + worked example, (2) 1-step Logic Micro-Check, (3) Attempt #2 swaps in a fresh `retryVariant` testing the exact same concept with new numbers/sentences.
-  - Sentence builders support `acceptedAnswers[]` so valid word orders (e.g., `我 早上 学 华语` / `早上 我 学 华语`) are both accepted.
-- **Pillar 2 — Optional Speaking Lab (`zh-CN` & `ms-MY`):**
-  - Listen (1.0x / Slow 0.8x) via `speechSynthesis` + Speak via Android Chrome `webkitSpeechRecognition` with 3-try gentle pass or "Practised Aloud" self-report. Kept **outside** the 80% gaming gate.
-- **Pillar 3 — Twice-Weekly "Future Great Man" Life Quest (Tue & Thu, ~5 min):**
-  - Rotates across Moral/Attitude, Money Management, Basic Engineering/Tech/AI Literacy, and Communication.
-  - Concrete choice for John, trade-off for Joseph + 1 short ungraded reason logged to `Tutor_Insights` for dinner-table discussion.
-- **Pillar 4 — Reliability & Remote Workspace Hub:**
-  - `publish.mjs` validates JSON and publishes `sessions/*.json` BEFORE `config.json`.
-  - Client queues telemetry locally with stable `eventId`s and retries; Apps Script uses `LockService` + `CacheService` dedup + formula-injection escaping (`'`).
-  - `RESET` button clicks log a `RESET` marker to `Tutor_Insights`.
+## 2. Mandatory v3 Content & Audit Rules
+- **Math input-only:** All Math main and `retryVariant` questions must be `type: "input"` (zero MCQ). Single-word BM/Chinese/Science/English answers also use `type: "input"`.
+- **Chinese Simplified + Traditional (`简体 + 繁体`):** All Chinese input and builder `acceptedAnswers` must accept both Simplified and Traditional forms.
+- **Zero Answer Leakage:** No leaks in `players.<boy>.desc`, `q.topic`, `wordPreview`, `explain`, `tutor.concept`, `workedExample`, `microCheck`, `retryVariant`, SVGs, Life Quests, or Speaking Labs.
+- **Schema & Balance:** Supported types only (`input`, `mcq`, `multi`, `builder`, `match` — never `order`), valid `svgId`s against `SVG_LIB`, 12/13 `microCheck` A/B balance, distinct `retryVariant` answers, 1-based multi-select explanations, and `seededShuffle` MCQ display slot variation between Attempt 1 and Attempt 2.
 
-## 3. Mandatory Pre-Publish Audit Gate (Codex CLI 6.3 Astra Medium)
-- **REQUIRED ON EVERY DAILY BUILD (NO EXCEPTIONS):** Before finalizing, publishing, or closing/locking the tutor link for next-day 10:00 AM standby, send every new daily quest (`sessions/YYYY-MM-DD.json`) and any `index.html` / UI edits to **Codex CLI (`gpt-6.3-astra` / 6.3 Astra, medium reasoning)** on `JoshuaPoiAsus` for a full audit check covering:
-  1. **Schema & Renderer Compatibility:** Every question `type` is natively supported by `index.html` (`input`, `mcq`, `multi`, `builder`, `match` — never unsupported types like `order`), with all required fields (`tiles`, `options`, `pairs`, `acceptedAnswers`, `answerText`, `secondTry`, `preStep`) intact.
-  2. **Answer & Language Accuracy:** All Math/Science/BM/English/Chinese answers verified; Chinese fill-in-the-blank answers accept **both 简体 and 繁体** (`acceptedAnswers` + `toSimplifiedZh`).
-  3. **UI/Layout & JS Integrity:** Zero syntax errors, broken buttons, squished cards, or missing choices.
-  4. **v3 Rules & Gate Check:** 25 Core Qs/boy (5/subject), 5 Life Quests, 12 Speaking Labs, correct `unlockAtISO` (10:00 AM MYT).
-- Only after Codex CLI passes clean (all flagged bugs fixed and re-verified) may `publish.mjs` be run to push to GitHub `main`, lock the tutor link for next-day standby, and confirm to Joshua.
-
-## 4. Automated Schedules
-- **Daily ~9:00 AM MYT:** Send today's kid-friendly holiday schedule to Messenger **Poi Family Group Chat** (WhatsApp fallback).
-- **Sun–Thu ~8:30 PM MYT:** Review `Question_Log` + `Tutor_Insights`, generate tomorrow's v2 session JSON (20 Qs John, 15 Qs Joseph, with Micro-Tutor + Isomorphic Retries + Tue/Thu Life Quest + Speaking Lab) time-locked until 10:00 AM MYT, and publish via `JoshuaPoiAsus`.
-- **Mon–Fri ~10:00 AM MYT:** Send unlock reminder to Messenger **Poi Family Group Chat** (WhatsApp fallback).
-- **Fridays ~6:00 PM MYT:** Analyze `Question_Log` + `Tutor_Insights`, create a Weekly Parent Brief Google Doc, and share highlights + dinner-table prompts.
+## 3. Mandatory Pre-Publish Audit Gate (Hybrid Drive + Antigravity CLI `agy` + GitHub Actions CI)
+- **Approved Workflow (Updated 2026-12-15, replacing Codex CLI):**
+  1. **Google Drive (`03_Agent_Handoff`) = Permanent Handoff Hub:** Store raw `sessions-YYYY-MM-DD.json`, `TO_ANTIGRAVITY_PACKET — Poi Study Quest`, and `FROM_ANTIGRAVITY_REPORT — Poi Study Quest`.
+  2. **Independent Read-Only Audit via Antigravity CLI (`agy`):** Run a fresh read-only audit on `JoshuaPoiAsus` using `agy -p "<full v3 audit checklist>" --model gemini-4-neon-high --mode plan` (do **not** use Codex CLI). Fix all blocking findings and re-run until `agy` returns **Verdict: PASS** with 0 blocking findings.
+  3. **Log & Publish to GitHub `main`:** Record verified byte size, SHA256, commit hash, and CI status in `FROM_ANTIGRAVITY_REPORT — Poi Study Quest`, then push `sessions/YYYY-MM-DD.json` and `config.json` to `main`, triggering `.github/workflows/ci-study-quest.yml` and GitHub Pages auto-deploy.
+  4. **Confirm to Joshua:** Share adaptive summary, verified SHA256, commit hash, audit verdict, Drive links, and the clickable Parent Demo Link.
