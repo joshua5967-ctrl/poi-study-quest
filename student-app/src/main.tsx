@@ -703,3 +703,6 @@ function Lesson({item,answer,change,send,busy,lockedMode,isSecondaryBlock,mtpcUs
 const isDemoPath=window.location.pathname==='/demo' || window.location.pathname==='/demo/'
 const isParentPath=window.location.pathname==='/parent' || window.location.pathname==='/parent/'
 createRoot(document.getElementById('root')!).render(isDemoPath?<DemoPreview/>:isParentPath?<ParentTracker/>:<App/>)
+if('serviceWorker' in navigator && window.isSecureContext){
+  window.addEventListener('load',()=>{void navigator.serviceWorker.register('/sw.js').catch(()=>{})})
+}

@@ -1,0 +1,15 @@
+{
+  "id": "/poi-parent-demo",
+  "name": "Poi Parent Demo Preview",
+  "short_name": "Poi Demo",
+  "description": "Unlocked parent preview of all 18 tuition units",
+  "start_url": "/demo",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f6f3e7",
+  "theme_color": "#b86b15",
+  "icons": [
+    { "src": "/icon-demo-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icon-demo-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

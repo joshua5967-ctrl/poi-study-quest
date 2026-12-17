@@ -1,0 +1,15 @@
+{
+  "id": "/poi-student-app",
+  "name": "Poi AI Tuition 2027",
+  "short_name": "Poi Tuition",
+  "description": "John & Joseph daily adaptive AI tuition",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f6f3e7",
+  "theme_color": "#165747",
+  "icons": [
+    { "src": "/icon-student-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icon-student-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
