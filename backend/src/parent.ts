@@ -48,7 +48,7 @@ export function parentLogout(){
 export async function parentOverview(env:Env,r:Request){
   await verifyParentCookie(env,r)
   const db=env.DB, t=now()
-  const [studentsRes,masteryRes,reviewsRes,outboxStatsRes,attemptsRes,lessonsRes,signalsRes,adjustmentsRes,liveRes,recentAttRes,techLogsRes]=await Promise.all([
+  const [studentsRes,masteryRes,reviewsRes,outboxStatsRes,attemptsRes,lessonsRes,signalsRes,adjustmentsRes,liveRes,recentAttRes,techLogsRes,teachbacksRes]=await Promise.all([
     stmt(db,'SELECT student_id,login_name,year_level FROM students WHERE active=1 ORDER BY login_name').all<Row>(),
     stmt(db,'SELECT student_id,skill_id,state,updated_at FROM skill_mastery ORDER BY updated_at DESC').all<Row>(),
     stmt(db,'SELECT student_id,skill_id,day_offset,due_at,completed_at FROM review_schedule WHERE completed_at IS NULL ORDER BY due_at').all<Row>(),
@@ -69,7 +69,9 @@ export async function parentOverview(env:Env,r:Request){
       ORDER BY a.submitted_at DESC LIMIT 60`).all<Row>(),
     stmt(db,`SELECT log_id,student_id,instance_id,lesson_id,subject,question_id,question_text,issue_category,student_note,
       diagnostics_json,triage_type,kid_message,parent_diagnosis,safe_skip_used,status,parent_note,created_at,resolved_at
-      FROM tech_support_logs ORDER BY created_at DESC LIMIT 60`).all<Row>()
+      FROM tech_support_logs ORDER BY created_at DESC LIMIT 60`).all<Row>(),
+    stmt(db,`SELECT teachback_id,student_id,lesson_id,subject,lesson_title,summary_text,verdict,feedback,xp_awarded,created_at
+      FROM reading_teachbacks ORDER BY created_at DESC LIMIT 40`).all<Row>()
   ])
 
   const studentById=new Map<string,string>()
@@ -244,6 +246,19 @@ export async function parentOverview(env:Env,r:Request){
     resolvedAt:lg.resolved_at==null?null:Number(lg.resolved_at)
   }))
 
+  const teachbacks=teachbacksRes.results.map(tb=>({
+    teachbackId:String(tb.teachback_id??''),
+    student:studentById.get(String(tb.student_id))??'john',
+    lessonId:String(tb.lesson_id??''),
+    subject:String(tb.subject??''),
+    lessonTitle:String(tb.lesson_title??''),
+    summaryText:String(tb.summary_text??''),
+    verdict:String(tb.verdict??'pass'),
+    feedback:String(tb.feedback??''),
+    xpAwarded:Number(tb.xp_awarded)||0,
+    createdAt:Number(tb.created_at)||0
+  }))
+
   return json({
     students,
     units,
@@ -258,6 +273,7 @@ export async function parentOverview(env:Env,r:Request){
     liveStates,
     liveAttempts,
     techLogs,
+    teachbacks,
     openTechLogCount:techLogs.filter(x=>x.status==='OPEN').length,
     links:{
       parentSheet:'https://docs.google.com/spreadsheets/d/1Qr-UL_ewUK3HSuo5dGrWCjeh9ydhvI7I-cVlnlQvDRc/edit',

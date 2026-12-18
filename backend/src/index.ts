@@ -4,7 +4,7 @@ import type {Env,Row} from './core.ts'
 import {parseUnique} from './json.ts'
 import {daily,demoLessons,summary} from './lessons.ts'
 import {lockMode,lockQuiz,reportFraud,updateLiveState} from './game.ts'
-import {tutorHelp} from './ai.ts'
+import {submitTeachback,tutorHelp} from './ai.ts'
 import {libraryFor} from './library.ts'
 import {parentAdjustXp,parentLogin,parentLogout,parentOverview,parentSaveRewards} from './parent.ts'
 import {parentResolveTechLog,reportTechIssue,safeSkipQuestion} from './support.ts'
@@ -30,7 +30,7 @@ async function read(r:Request):Promise<Row>{
   }catch {}
   fail(400,'INVALID_REQUEST')
 }
-const routes=['/api/auth/login','/api/session/daily','/api/attempt/submit','/api/dashboard/summary','/api/sync/sheets','/api/auth/logout','/api/demo/lessons','/api/library/reference','/api/parent/login','/api/parent/logout','/api/parent/overview','/api/attempt/mode','/api/attempt/fraud','/api/parent/rewards','/api/parent/penalty','/api/tutor/help','/api/session/live','/api/support/report','/api/support/safe-skip','/api/parent/tech-resolve','/api/session/lock-quiz']
+const routes=['/api/auth/login','/api/session/daily','/api/attempt/submit','/api/dashboard/summary','/api/sync/sheets','/api/auth/logout','/api/demo/lessons','/api/library/reference','/api/parent/login','/api/parent/logout','/api/parent/overview','/api/attempt/mode','/api/attempt/fraud','/api/parent/rewards','/api/parent/penalty','/api/tutor/help','/api/session/live','/api/support/report','/api/support/safe-skip','/api/parent/tech-resolve','/api/session/lock-quiz','/api/tutor/teachback']
 async function handle(r:Request,env:Env){
   const url=new URL(r.url), route=routes.indexOf(url.pathname)
   const local=env.LOCAL_DEMO==='true' && ['localhost','127.0.0.1'].includes(url.hostname)
@@ -82,6 +82,7 @@ async function handle(r:Request,env:Env){
   if(route===17) return reportTechIssue(env,s,body)
   if(route===18) return safeSkipQuestion(env,s,body)
   if(route===20) return lockQuiz(env.DB,s,body)
+  if(route===21) return submitTeachback(env,s,body)
   if(route===1) shape(body,'')
   for(let n=0;n<2;n++){
     try {return json(route===1?await daily(env,s):await submit(env,s,body))}

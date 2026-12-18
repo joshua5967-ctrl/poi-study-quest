@@ -129,6 +129,7 @@ test('expiry, stale account tab, and replay after a lost receipt',async t=>{
   const {api,login,sql,env}=fixture(t)
   const {studentId}=await login()
   const {item}=await api('session/daily',{})
+  if(item.cycle===0 && item.prompt.kind==='choice' && !isSecondarySubject(item.lesson.subject) && isFitbEligible(item.prompt)) await api('attempt/mode',{instanceId:item.instanceId,mode:'mtpc'})
   const request=body(item,answer(item))
   const first=await api('attempt/submit',request)
   sql.exec("UPDATE question_instances SET issued_at=1,expires_at=2")
@@ -149,6 +150,7 @@ test('public API, concurrent issuance, replay, XP, isolation and forged fields',
   const [a,b]=await Promise.all([api('session/daily',{}),api('session/daily',{})])
   assert.deepEqual(a,b)
   assert.equal(a.item.lesson.questions,undefined)
+  if(a.item.cycle===0 && a.item.prompt.kind==='choice' && !isSecondarySubject(a.item.lesson.subject) && isFitbEligible(a.item.prompt)) await api('attempt/mode',{instanceId:a.item.instanceId,mode:'mtpc'})
   const payload=body(a.item,answer(a.item))
   const send=(data,status)=>api('attempt/submit',data,status)
   await send({...payload,xp:50},400)
@@ -964,4 +966,44 @@ test('server-side quiz lock, safe-skip re-queue after parent resolve, and week 1
   assert.equal(wrongRec.correct,false)
   assert.equal(wrongRec.xpDelta,0)
   assert.equal(wrongRec.softLaunchNoLoss,true)
+})
+
+test('smart reading teach-back awards +10 XP once per lesson, blocks verbatim copy, and surfaces in parent overview',async t=>{
+  const {env,api,login}=fixture(t)
+  env.PARENT_PASSCODE='851227'
+  await login('john')
+  const d1=await api('session/daily',{})
+  assert.ok(d1.item)
+
+  // Low-effort reply -> coached, 0 XP
+  const tbLow=await api('tutor/teachback',{instanceId:d1.item.instanceId,summaryText:'ok yes'})
+  assert.equal(tbLow.verdict,'coach')
+  assert.equal(tbLow.xpAwarded,0)
+
+  // Verbatim copy of preStep -> coached, 0 XP
+  if(d1.item.preStep && d1.item.preStep.length>=25){
+    const tbCopy=await api('tutor/teachback',{instanceId:d1.item.instanceId,summaryText:d1.item.preStep})
+    assert.equal(tbCopy.verdict,'coach')
+    assert.equal(tbCopy.xpAwarded,0)
+  }
+
+  // Own-words explanation -> pass, +10 XP once
+  const tbOk=await api('tutor/teachback',{instanceId:d1.item.instanceId,summaryText:'In my own words this rule works because we break the problem into equal parts first'})
+  assert.equal(tbOk.verdict,'pass')
+  assert.equal(tbOk.xpAwarded,10)
+
+  // Second pass on same lesson -> 0 extra XP (no farming)
+  const tbDup=await api('tutor/teachback',{instanceId:d1.item.instanceId,summaryText:'Another explanation in my own words about why this rule works'})
+  assert.equal(tbDup.verdict,'pass')
+  assert.equal(tbDup.xpAwarded,0)
+
+  const sum=await api('dashboard/summary')
+  assert.equal(sum.xpTotal,10)
+
+  // Parent overview shows teach-backs
+  const pLogin=await worker.fetch(new Request(origin+'/api/parent/login',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify({passcode:'851227'})}),env)
+  const pCookie=pLogin.headers.get('Set-Cookie').split(';')[0]
+  const ov=await (await worker.fetch(new Request(origin+'/api/parent/overview',{headers:{Cookie:pCookie}}),env)).json()
+  assert.ok(Array.isArray(ov.teachbacks) && ov.teachbacks.length>=2)
+  assert.equal(ov.teachbacks[0].student,'john')
 })

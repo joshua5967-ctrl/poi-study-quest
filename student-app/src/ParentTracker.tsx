@@ -24,6 +24,10 @@ type TechLog={
   category:string,studentNote:string,diagnosticsJson:string,triageType:string,kidMessage:string,parentDiagnosis:string,
   safeSkipUsed:boolean,status:'OPEN'|'RESOLVED'|'DISMISSED',parentNote:string,createdAt:number,resolvedAt:number|null
 }
+type TeachbackRow={
+  teachbackId:string,student:string,lessonId:string,subject:string,lessonTitle:string,
+  summaryText:string,verdict:'pass'|'coach',feedback:string,xpAwarded:number,createdAt:number
+}
 type Overview={
   students:{studentId:string,loginName:string,yearLevel:string}[]
   units:Unit[]
@@ -38,6 +42,7 @@ type Overview={
   liveStates?:Record<string,LiveState>
   liveAttempts?:LiveAttempt[]
   techLogs?:TechLog[]
+  teachbacks?:TeachbackRow[]
   openTechLogCount?:number
   links?:{parentSheet:string,archiveSheet:string,textbookVault:string}
   fetchedAt:number
@@ -629,6 +634,44 @@ export function ParentTracker(){
                 ))}
                 {(data?.liveAttempts??[]).filter(a=>student==='all' || a.student===student).length===0 && (
                   <tr><td colSpan={6} className="py-6 text-center text-xs text-[#58786c]">No submitted attempts recorded yet. Once John or Joseph submits an answer, it appears here immediately.</td></tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div className="bg-[#fffdf6] border border-[#d6e2d8] rounded-2xl p-5 shadow-sm">
+          <div className="mb-3">
+            <h3 className="text-sm font-bold text-[#143930]">🧠 Smart Reading Teach-Backs (In Their Own Words)</h3>
+            <p className="text-xs text-[#58786c]">What John &amp; Joseph explained after closing the tutor notes before locking into each quiz.</p>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm text-left border-collapse">
+              <thead>
+                <tr className="border-b border-[#d6e2d8] text-xs uppercase text-[#58786c]">
+                  <th className="py-2 pr-3">Time</th>
+                  <th className="py-2 pr-3">Student</th>
+                  <th className="py-2 pr-3">Chapter</th>
+                  <th className="py-2 pr-3">Boy’s Own Explanation</th>
+                  <th className="py-2">Coach Check</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#eef3ef]">
+                {(data?.teachbacks??[]).filter(tb=>student==='all' || tb.student===student).slice(0,20).map(tb=>(
+                  <tr key={tb.teachbackId} className="hover:bg-[#f7faf8]">
+                    <td className="py-2 pr-3 text-xs whitespace-nowrap text-[#58786c]">{fmtDate(tb.createdAt)}</td>
+                    <td className="py-2 pr-3 font-bold capitalize">{tb.student}</td>
+                    <td className="py-2 pr-3 text-xs"><strong className="text-[#165747]">{tb.subject}</strong> · {tb.lessonTitle}</td>
+                    <td className="py-2 pr-3 text-xs font-semibold text-[#143930] max-w-sm break-words">“{tb.summaryText}”</td>
+                    <td className="py-2 whitespace-nowrap">
+                      <span className={`px-2 py-0.5 rounded-full text-xs font-bold border ${tb.verdict==='pass'?'bg-[#d7f2e3] text-[#124535] border-[#288264]':'bg-[#fff2cc] text-[#7a4a09] border-[#d98a2b]'}`}>
+                        {tb.verdict==='pass'?(tb.xpAwarded>0?`🌟 Clear +${tb.xpAwarded} XP`:'🌟 Clear'):'💬 Coached'}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+                {(data?.teachbacks??[]).filter(tb=>student==='all' || tb.student===student).length===0 && (
+                  <tr><td colSpan={5} className="py-5 text-center text-xs text-[#58786c]">No Smart Reading teach-backs recorded yet.</td></tr>
                 )}
               </tbody>
             </table>

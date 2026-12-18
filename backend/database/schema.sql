@@ -211,3 +211,18 @@ CREATE TABLE IF NOT EXISTS quiz_locks (
   student_id TEXT NOT NULL REFERENCES students(student_id),
   locked_at INTEGER NOT NULL
 ) STRICT;
+
+CREATE TABLE IF NOT EXISTS reading_teachbacks (
+  teachback_id TEXT PRIMARY KEY NOT NULL,
+  student_id TEXT NOT NULL REFERENCES students(student_id),
+  lesson_id TEXT NOT NULL,
+  instance_id TEXT NOT NULL,
+  subject TEXT NOT NULL DEFAULT '',
+  lesson_title TEXT NOT NULL DEFAULT '',
+  summary_text TEXT NOT NULL,
+  verdict TEXT NOT NULL CHECK (verdict IN ('coach','pass')),
+  feedback TEXT NOT NULL DEFAULT '',
+  xp_awarded INTEGER NOT NULL DEFAULT 0,
+  created_at INTEGER NOT NULL
+) STRICT;
+CREATE INDEX IF NOT EXISTS teachbacks_by_student ON reading_teachbacks(student_id, created_at);

@@ -269,6 +269,17 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
     return api<{helpText:string,remaining:number,capped?:boolean}>('tutor/help',{instanceId,kind},id)
   }
 
+  async function handleTeachback(instanceId:string,summaryText:string){
+    const res=await api<{teachbackId:string,verdict:'pass'|'coach',feedback:string,xpAwarded:number,canProceed:boolean}>('tutor/teachback',{instanceId,summaryText},id)
+    if(res.xpAwarded>0){
+      try{
+        const fresh=await api<Summary>('dashboard/summary',undefined,id)
+        setSummary(fresh)
+      }catch{}
+    }
+    return res
+  }
+
   function handleLiveSync(instanceId:string,stage:'tutor'|'confirm'|'quiz'|'idle',draftAnswer:string){
     void api('session/live',{instanceId,stage,draftAnswer},id).catch(()=>{})
   }
@@ -516,6 +527,7 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
             onLockQuiz={()=>handleLockQuiz(item.instanceId)}
             onFraudSignal={sig=>handleFraudSignal(item.instanceId,sig)}
             onAskTutor={kind=>handleAskTutor(item.instanceId,kind)}
+            onTeachback={text=>handleTeachback(item.instanceId,text)}
             onLiveSync={(stage,draft)=>handleLiveSync(item.instanceId,stage,draft)}
             onOpenLibrary={()=>setShowLibrary(true)}/>:
           item===null && <section className="paper"><h2>All caught up!</h2><p>{blocks.length>0 && blocks.every(b=>b.completed)?'You completed all your tuition blocks for today. Come back for your next review.':'Good effort today! Come back tomorrow to continue your next block.'}</p></section>}
@@ -527,13 +539,24 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
   </main>
 }
 
-function Lesson({item,answer,change,send,busy,lockedMode,quizLockedServer,isSecondaryBlock,mtpcUsed,mtpcCapServer,tutorUsedServer,blockTotal,onLockMode,onLockQuiz,onFraudSignal,onAskTutor,onLiveSync,onOpenLibrary}:{
+function splitReadingChunks(text:string):string[]{
+  const clean=text.trim()
+  if(!clean) return []
+  const bySentence=clean.split(/(?<=[.!?。！？;；])\s+|(?:\s*[→—]\s*)/).map(s=>s.trim()).filter(Boolean)
+  if(bySentence.length>=2) return bySentence.slice(0,4)
+  const byHinge=clean.split(/\s+(?=(?:because|so that|therefore|which means|then|when|if|kerana|supaya|menyebabkan|sehingga|lalu)\b)/i).map(s=>s.trim()).filter(Boolean)
+  if(byHinge.length>=2) return byHinge.slice(0,4)
+  return [clean]
+}
+
+function Lesson({item,answer,change,send,busy,lockedMode,quizLockedServer,isSecondaryBlock,mtpcUsed,mtpcCapServer,tutorUsedServer,blockTotal,onLockMode,onLockQuiz,onFraudSignal,onAskTutor,onTeachback,onLiveSync,onOpenLibrary}:{
   item:Item,answer:string,change:(s:string)=>void,send:()=>void,busy:boolean,
   lockedMode:'fitb'|'mtpc'|null,quizLockedServer:boolean,isSecondaryBlock:boolean,mtpcUsed:number,mtpcCapServer?:number,tutorUsedServer:number,blockTotal:number,
   onLockMode:(mode:'fitb'|'mtpc')=>Promise<'fitb'|'mtpc'|null>,
   onLockQuiz:()=>void,
   onFraudSignal:(signal:string)=>Promise<void>,
   onAskTutor:(kind:'simpler'|'example')=>Promise<{helpText:string,remaining:number,capped?:boolean}>,
+  onTeachback:(summaryText:string)=>Promise<{teachbackId:string,verdict:'pass'|'coach',feedback:string,xpAwarded:number,canProceed:boolean}>,
   onLiveSync:(stage:'tutor'|'confirm'|'quiz'|'idle',draftAnswer:string)=>void,
   onOpenLibrary:()=>void
 }){
@@ -549,6 +572,11 @@ function Lesson({item,answer,change,send,busy,lockedMode,quizLockedServer,isSeco
   })
   const [step,setStep]=useState(()=>quizLocked?total:0)
   const [confirmStart,setConfirmStart]=useState(false)
+  const [tbText,setTbText]=useState('')
+  const [tbBusy,setTbBusy]=useState(false)
+  const [tbResult,setTbResult]=useState<{verdict:'pass'|'coach',feedback:string,xpAwarded:number}|null>(null)
+  const [tbTries,setTbTries]=useState(0)
+  const [tbCopyMsg,setTbCopyMsg]=useState('')
   const [showVisual,setShowVisual]=useState(false)
   const [showClarify,setShowClarify]=useState(false)
   const [locking,setLocking]=useState(false)
@@ -662,6 +690,23 @@ function Lesson({item,answer,change,send,busy,lockedMode,quizLockedServer,isSeco
 
   const effectiveMode=isReflection?null:(lockedMode??(p.kind==='choice'?'mtpc':'fitb'))
   const waitingForModeChoice=onQuestionStep && canChooseMode && !lockedMode
+  const isStd4=l.yearLevel==='Standard 4'
+  const needsTeachback=!isReflection && !isRetry && item.role==='diagnostic' && total>0
+  const tbUnlocked=!needsTeachback || tbResult?.verdict==='pass' || tbTries>=1
+
+  async function checkTeachback(){
+    if(tbBusy || busy || [...tbText.trim()].length<3) return
+    setTbBusy(true)
+    setTbCopyMsg('')
+    try{
+      const res=await onTeachback(tbText.trim())
+      setTbResult({verdict:res.verdict,feedback:res.feedback,xpAwarded:res.xpAwarded})
+      setTbTries(n=>n+1)
+    }catch{
+      setTbResult({verdict:'coach',feedback:'Could not reach Gemini Coach right now — you can still lock in and start your quiz!',xpAwarded:0})
+      setTbTries(n=>n+1)
+    }finally{setTbBusy(false)}
+  }
 
   return <section className={'paper lesson '+l.ui.textSize}>
     <div className="flex flex-wrap justify-between items-center gap-3"><span className="tag">{l.subject} · {isReflection?'open reflection':isStretch?'level-up challenge':item.role}</span>
@@ -672,10 +717,30 @@ function Lesson({item,answer,change,send,busy,lockedMode,quizLockedServer,isSeco
     {isStretch && !isReflection && <div className="stretch-banner" role="note">⭐ LEVEL-UP CHALLENGE — Unlocked for strong accuracy!</div>}
     <h2 className="my-5" lang={l.language}>{l.title}</h2>
     {total>0 && <progress value={step+1} max={total+1} aria-label="Lesson progress"/>}
-    <motion.div className="my-6" key={step} initial={reduced?false:{opacity:0,y:14}} animate={{opacity:1,y:0}} transition={{duration:reduced?0:0.28}}>
-      {step<cards.length?<article>
-        <span className="tag">{item.hint && !step?'A little hint':'Think first'}</span>
-        <p lang={l.language}>{cards[step]}</p>
+    <motion.div className="my-6" key={confirmStart && needsTeachback?'book-closed':step} initial={reduced?false:{opacity:0,y:14}} animate={{opacity:1,y:0}} transition={{duration:reduced?0:0.28}}>
+      {confirmStart && !onQuestionStep && needsTeachback?<div className="book-closed-banner" lang="en">
+        <span className="tag">📕 Book Closed · Smart Reading Check</span>
+        <p className="m-0">Notes are hidden for a moment! Explain the logic in your own words below before starting the quiz.</p>
+      </div>:step<cards.length?<article className="space-y-3">
+        <span className="tag">{item.hint && !step?'A little hint':'Think first · Read for Logic'}</span>
+        {!item.hint && !isReflection && <div className="smart-read-box" lang="en">
+          <div className="smart-read-title">
+            {isStd4?'🧠 Smart Reading Habit: Read → Picture → Tell':'🧠 Smart Reading Habit: Question → Chain → What-If'}
+          </div>
+          {!isStd4 && <p className="smart-focus-q"><strong>1. Focus Question:</strong> How or why does <em>{l.title}</em> work?</p>}
+          <div className="smart-chunks" lang={l.language}>
+            {splitReadingChunks(cards[step]).map((ch,idx)=><div key={idx} className="smart-chunk">
+              <span className="smart-chunk-num">{idx+1}</span>
+              <span>{ch}</span>
+            </div>)}
+          </div>
+          <p className="smart-cue">
+            {isStd4
+              ?'💡 Picture this in your head! Before the quiz, you’ll explain this rule in 1 simple sentence (+10 XP bonus).'
+              :'💡 Trace the Cause → Rule → Result, and ask: “What if one condition changes?” You’ll explain it in 1–2 own words before the quiz (+10 XP bonus).'}
+          </p>
+        </div>}
+        {(item.hint || isReflection) && <p lang={l.language}>{cards[step]}</p>}
       </article>:step<total?<Widget reduced={!!reduced} w={widgets[step-cards.length]}/>:
       <div lang={l.language}>
         {canRefresher && <div className="mb-4">
@@ -756,17 +821,37 @@ function Lesson({item,answer,change,send,busy,lockedMode,quizLockedServer,isSeco
       </div>}
     </motion.div>
     {confirmStart && !onQuestionStep && <div className="quiz-confirm-box" role="alertdialog" aria-label="Confirm starting quiz" lang="en">
+      {needsTeachback && <div className="teachback-box">
+        <strong>🧠 Close the Book &amp; Teach It Back (+10 XP Smart Reader Bonus)</strong>
+        <p>{isStd4
+          ?'Tell a friend in 1 simple sentence (your own words): what is the main rule or WHY behind what you just read?'
+          :'Without peeking, explain the core logic or Cause → Effect of this lesson in 1–2 short sentences (your own words):'}</p>
+        <textarea rows={2} maxLength={300} value={tbText} disabled={tbBusy || busy}
+          placeholder={isStd4?'Example: I learned that… because…':'Example: When…, it causes… because…'}
+          onPaste={e=>{e.preventDefault();setTbCopyMsg('No pasting here — use your own words!')}}
+          onChange={e=>setTbText(e.target.value)}/>
+        {tbCopyMsg && <small className="text-[#9b1c1c] font-bold">{tbCopyMsg}</small>}
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <small className="text-[#5a370a]">0 XP risk · English, BM, or Chinese all accepted</small>
+          <button type="button" className="gemini-help-btn" disabled={tbBusy || busy || [...tbText.trim()].length<3} onClick={()=>void checkTeachback()}>
+            {tbBusy?'Checking your logic…':tbResult?.verdict==='pass'?'✓ Checked!':'🧠 Check My Understanding (+10 XP)'}
+          </button>
+        </div>
+        {tbResult && <p className={'teachback-feedback '+(tbResult.verdict==='pass'?'ok':'coach')} role="status">
+          {tbResult.xpAwarded>0?`🌟 +${tbResult.xpAwarded} XP Smart Reader Bonus! `:''}{tbResult.feedback}
+        </p>}
+      </div>}
       <strong>🔒 Are you sure you understand everything?</strong>
       <p>Once you enter the quiz, the tutor notes and flashcards will be <strong>locked</strong> — you will <strong>not</strong> be able to go back to check answers.</p>
       <div className="quiz-confirm-actions">
         <button type="button" disabled={busy} onClick={()=>{setConfirmStart(false);setStep(0)}}>← Review Tutor Again</button>
-        <button type="button" className="primary" disabled={busy} onClick={()=>{
+        <button type="button" className="primary" disabled={busy || !tbUnlocked} onClick={()=>{
           setConfirmStart(false)
           setQuizLocked(true)
           try{sessionStorage.setItem('poi_quiz_lock_'+item.instanceId,'1')}catch{}
           onLockQuiz()
           setStep(total)
-        }}>Yes, I Understand — Start Quiz 🔒</button>
+        }}>{tbUnlocked?'Yes, I Understand — Start Quiz 🔒':'Explain in 1 Sentence Above First ↑'}</button>
       </div>
     </div>}
     <div className="flex gap-3 justify-end">
