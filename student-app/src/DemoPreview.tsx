@@ -6,6 +6,7 @@ import type {LessonUI,WidgetReference} from '../animation-widgets/widget-interfa
 import {Widget} from './Widgets'
 import {QuestionVisual} from './QuestionVisual'
 import {LanguageSupport} from './LanguageSupport'
+import {SmartReadingGuide} from './SmartReadingGuide'
 
 type DemoQuestion={
   questionId:string,role:string,preStep:string,
@@ -22,15 +23,7 @@ const LEVELS=[
   {yearLevel:'Tingkatan 1',label:'Tingkatan 1 (KP2027)'}
 ]
 
-function splitReadingChunks(text:string):string[]{
-  const clean=text.trim()
-  if(!clean) return []
-  const bySentence=clean.split(/(?<=[.!?。！？;；])\s+|(?:\s*[→—]\s*)/).map(s=>s.trim()).filter(Boolean)
-  if(bySentence.length>=2) return bySentence.slice(0,4)
-  const byHinge=clean.split(/\s+(?=(?:because|so that|therefore|which means|then|when|if|kerana|supaya|menyebabkan|sehingga|lalu)\b)/i).map(s=>s.trim()).filter(Boolean)
-  if(byHinge.length>=2) return byHinge.slice(0,4)
-  return [clean]
-}
+
 
 function checkDemoTeachback(text:string,preStep:string):{verdict:'pass'|'coach',feedback:string,xpAwarded:number}{
   const norm=(s:string)=>s.toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]+/g,' ').trim()
@@ -241,23 +234,7 @@ export function DemoPreview(){
 
         {(stage==='tutor' || stage==='all') && <article className="mb-5 space-y-4">
           <span className="tag">Step 1 · Think first · Read for Logic</span>
-          {!isReflection ? <div className="smart-read-box" lang="en">
-            <div className="smart-read-title">
-              {isStd4?'🧠 Smart Reading Habit: Read → Picture → Tell':'🧠 Smart Reading Habit: Question → Chain → What-If'}
-            </div>
-            {!isStd4 && <p className="smart-focus-q"><strong>1. Focus Question:</strong> How or why does <em>{current.title}</em> work?</p>}
-            <div className="smart-chunks" lang={current.language}>
-              {splitReadingChunks(q.preStep).map((ch,idx)=><div key={idx} className="smart-chunk">
-                <span className="smart-chunk-num">{idx+1}</span>
-                <span>{ch}</span>
-              </div>)}
-            </div>
-            <p className="smart-cue">
-              {isStd4
-                ?'💡 Picture this in your head! Before the quiz, you’ll explain this rule in 1 simple sentence (+10 XP bonus).'
-                :'💡 Trace the Cause → Rule → Result, and ask: “What if one condition changes?” You’ll explain it in 1–2 own words before the quiz (+10 XP bonus).'}
-            </p>
-          </div> : <p lang={current.language}>{q.preStep}</p>}
+          {!isReflection ? <SmartReadingGuide key={current.lessonId+'-'+q.questionId+'-'+level} isStd4={isStd4} lessonTitle={current.title} language={current.language} text={q.preStep} isDemo/> : <p lang={current.language}>{q.preStep}</p>}
 
           {current.widgets.length>0 && <div className="space-y-3">
             <span className="tag">🎬 Interactive Unit Teaching Animation</span>

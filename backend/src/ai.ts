@@ -280,3 +280,126 @@ Tutor note: ${preStep.slice(0,360)}
 
   return json({teachbackId,verdict,feedback,xpAwarded,canProceed:true})
 }
+
+type ReadingExampleItem={topic:string,step1:string,step2:string,step3:string}
+
+const STD4_FALLBACK_EXAMPLES:ReadingExampleItem[]=[
+  {
+    topic:'Melting Ice (Science)',
+    step1:'Read 1 short bite: "When ice gets warm, it melts into liquid water."',
+    step2:'Picture holding an ice cube in the hot sun. Watch it drip and shrink into a puddle on your hand!',
+    step3:'Close the book and tell a friend: "Heat turns hard ice into liquid water."'
+  },
+  {
+    topic:'Comparing Big Numbers (Math)',
+    step1:'Read 1 short bite: "To compare two big numbers, check the biggest place value on the left first."',
+    step2:'Picture two tall Lego towers of RM1,000 blocks. You look at the tallest stack first, not the tiny coins!',
+    step3:'Close the book and tell a friend: "Always check the leftmost digit first to see which number is bigger."'
+  },
+  {
+    topic:'Why Plants Need Sunlight (Science)',
+    step1:'Read 1 short bite: "Green leaves use sunlight and water to make food for the plant."',
+    step2:'Picture a tiny kitchen inside a green leaf. The sun turns on the stove so the leaf can cook plant food!',
+    step3:'Close the book and tell a friend: "Without sunlight, a plant cannot cook its own food."'
+  },
+  {
+    topic:'Sharing Equally / Division (Math)',
+    step1:'Read 1 short bite: "Division means splitting a total into equal groups."',
+    step2:'Picture 12 biscuits and 3 friends. Give 1 biscuit to each friend in rounds until all 12 are shared fairly — 4 each!',
+    step3:'Close the book and tell a friend: "Dividing is just sharing things out equally so everyone gets the same."'
+  },
+  {
+    topic:'Cause & Effect in a Story (English / BM)',
+    step1:'Read 1 short bite: "Ali forgot his umbrella, so his school bag got wet in the rain."',
+    step2:'Picture Ali running home in the rain holding his bag over his head — soaked!',
+    step3:'Close the book and tell a friend: "Because he left his umbrella behind, his bag got wet."'
+  }
+]
+
+const FORM1_FALLBACK_EXAMPLES:ReadingExampleItem[]=[
+  {
+    topic:'Negative Numbers (Math)',
+    step1:'Ask: "Why is −2 actually bigger than −5?"',
+    step2:'Chain: Think of basement lift floors → B2 (−2) is higher and closer to ground floor (0) than B5 (−5) → higher floor = bigger number.',
+    step3:'What-If & Tell: "What if the temperature drops 3°C from −2°C? It goes down to −5°C. So closer to 0 on the negative side means bigger."'
+  },
+  {
+    topic:'Cells as Building Blocks (Science)',
+    step1:'Ask: "Why do living things need cells to survive?"',
+    step2:'Chain: Every organ is built from tiny cells → each cell takes in nutrients and makes energy → without working cells, the organ stops.',
+    step3:'What-If & Tell: "What if a plant cell had no chloroplast? It could not make food from sunlight. Cells are the mini-factories that keep us alive."'
+  },
+  {
+    topic:'Map Scale (Geografi)',
+    step1:'Ask: "How does a tiny paper map show a whole town accurately?"',
+    step2:'Chain: Real distance is shrunk by a fixed ratio (e.g., 1 cm = 1 km) → every road shrinks by the same rule → shapes and ratios stay true.',
+    step3:'What-If & Tell: "What if a road is 3 cm on a 1 cm : 1 km map? Then it is 3 km in real life. Scale just shrinks real distance evenly."'
+  },
+  {
+    topic:'Step-by-Step Algorithms (ASK / RBT)',
+    step1:'Ask: "Why does the order of steps matter in a computer program?"',
+    step2:'Chain: A computer follows instructions strictly line by line → if step 2 runs before step 1 prepares the data → the output breaks.',
+    step3:'What-If & Tell: "What if you brush your teeth before putting toothpaste on? Wrong order breaks the result—algorithms need clear sequence."'
+  },
+  {
+    topic:'Historical Cause & Effect (Sejarah)',
+    step1:'Ask: "Why did early kingdoms grow near rivers and sea ports?"',
+    step2:'Chain: Rivers give fresh water + easy boat transport → traders gather at the port → the town grows rich and powerful.',
+    step3:'What-If & Tell: "What if a port silted up and ships could not enter? Trade would move elsewhere. Location drove trade and power."'
+  }
+]
+
+export async function readingExample(env:Env,s:Student,b:Row){
+  shape(b,'instanceId count')
+  const {instanceId,count}=b
+  if(typeof instanceId!=='string' || typeof count!=='number' || !Number.isInteger(count) || count<0 || count>500) fail(400,'INVALID_REQUEST')
+
+  const row=await stmt(env.DB,`SELECT i.instance_id,i.question_id,i.closed_at,v.public_json
+    FROM question_instances i JOIN lesson_versions v USING(lesson_id,version)
+    WHERE i.instance_id=? AND i.student_id=?`,instanceId,s.student_id).first<Row>()
+  if(!row || row.closed_at!==null) fail(404,'NOT_FOUND')
+
+  const pub=JSON.parse(String(row.public_json)) as Row
+  const q=(pub.questions as Row[]|undefined)?.find(x=>x.questionId===row.question_id)
+  const subject=String(pub.subject??'')
+  const lessonTitle=String(pub.title??'')
+  const preStep=String(q?.preStep??'')
+  const isStd4=s.year_level==='Standard 4'
+
+  const labels=isStd4
+    ?{step1Label:'👀 1. How to Read',step2Label:'🎨 2. How to Picture',step3Label:'🗣️ 3. How to Tell'}
+    :{step1Label:'❓ 1. How to Question',step2Label:'🔗 2. How to Chain',step3Label:'🔄 3. How to What-If & Tell'}
+
+  const bank=isStd4?STD4_FALLBACK_EXAMPLES:FORM1_FALLBACK_EXAMPLES
+  const fb=bank[count%bank.length]
+
+  if(env.GEMINI_API_KEY){
+    const systemPrompt=isStd4
+      ?`You are a warm Malaysian study-skills coach teaching a child how to use the "Read → Picture → Tell" Smart Reading method.
+LEVEL RULE: Explain in VERY SIMPLE Standard 3 level English (9-year-old friendly: very short sentences, everyday kid things like toys, snacks, football, water, Lego — ZERO hard textbook words).
+CRITICAL SAFETY RULE: Use a DIFFERENT everyday mini-example related to the subject (NEVER solve, copy, or give away the exact answer to the student's quiz question). Make example #${count+1} fresh and different from earlier examples.
+Return strict JSON only: {"topic":"short 2-4 word title","step1":"1-2 very short sentences showing how to read 1 small bite","step2":"1-2 very short sentences showing how to picture it like a cartoon in the mind","step3":"1 very short own-words sentence showing how to close the book and tell a friend"}`
+      :`You are a warm Malaysian study-skills coach teaching a young teen how to use the "Question → Chain → What-If" Smart Reading method.
+LEVEL RULE: Explain in very clear, simple Standard 6 / beginner Form 1 English (short, plain sentences using everyday analogies like football, lift floors, games, phone battery — ZERO dry textbook jargon).
+CRITICAL SAFETY RULE: Use a DIFFERENT everyday mini-example related to the subject (NEVER solve, copy, or give away the exact answer to the student's quiz question). Make example #${count+1} fresh and different from earlier examples.
+Return strict JSON only: {"topic":"short 2-4 word title","step1":"1 short Focus Question asking why/how","step2":"1-2 short sentences showing Cause -> Rule -> Result","step3":"1-2 short sentences asking What-If and summarizing in own words"}`
+    const userPrompt=`Subject: ${subject}
+Lesson title: ${lessonTitle}
+Tutor note theme (for context only, do NOT reveal quiz answers): ${preStep.slice(0,260)}
+Requested example number: ${count+1}`
+    const ai=await callGeminiJson<ReadingExampleItem>(env,systemPrompt,userPrompt,320)
+    if(ai && typeof ai.step1==='string' && typeof ai.step2==='string' && typeof ai.step3==='string'
+      && ai.step1.trim() && ai.step2.trim() && ai.step3.trim()){
+      return json({
+        topic:(typeof ai.topic==='string' && ai.topic.trim()?ai.topic.trim().slice(0,60):`${subject} Example #${count+1}`),
+        ...labels,
+        step1:ai.step1.trim().slice(0,260),
+        step2:ai.step2.trim().slice(0,260),
+        step3:ai.step3.trim().slice(0,260),
+        source:'gemini'
+      })
+    }
+  }
+
+  return json({...fb,...labels,source:'guide'})
+}

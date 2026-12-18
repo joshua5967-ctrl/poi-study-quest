@@ -1007,3 +1007,20 @@ test('smart reading teach-back awards +10 XP once per lesson, blocks verbatim co
   assert.ok(Array.isArray(ov.teachbacks) && ov.teachbacks.length>=2)
   assert.equal(ov.teachbacks[0].student,'john')
 })
+
+test('smart reading examples endpoint returns age-matched 3-step examples with no cap',async t=>{
+  const {api,login}=fixture(t)
+  await login('john')
+  const dJohn=await api('session/daily',{})
+  for(let i=0;i<6;i++){
+    const ex=await api('tutor/reading-example',{instanceId:dJohn.item.instanceId,count:i})
+    assert.ok(ex.step1Label.includes('Read') && ex.step2Label.includes('Picture') && ex.step3Label.includes('Tell'))
+    assert.ok(ex.step1.length>5 && ex.step2.length>5 && ex.step3.length>5)
+  }
+
+  await login('joseph')
+  const dJoseph=await api('session/daily',{})
+  const exJ=await api('tutor/reading-example',{instanceId:dJoseph.item.instanceId,count:0})
+  assert.ok(exJ.step1Label.includes('Question') && exJ.step2Label.includes('Chain') && exJ.step3Label.includes('What-If'))
+  assert.ok(exJ.step1.length>5 && exJ.step2.length>5 && exJ.step3.length>5)
+})

@@ -11,6 +11,8 @@ import {DemoPreview} from './DemoPreview'
 import {ParentTracker} from './ParentTracker'
 import {TextbookLibrary} from './TextbookLibrary'
 import {TechSupportModal} from './TechSupportModal'
+import {SmartReadingGuide} from './SmartReadingGuide'
+import type {ReadingExampleData} from './SmartReadingGuide'
 import './style.css'
 
 const demo=import.meta.env.DEV && import.meta.env.VITE_DEMO==='true'
@@ -280,6 +282,10 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
     return res
   }
 
+  async function handleReadingExample(instanceId:string,count:number){
+    return api<ReadingExampleData>('tutor/reading-example',{instanceId,count},id)
+  }
+
   function handleLiveSync(instanceId:string,stage:'tutor'|'confirm'|'quiz'|'idle',draftAnswer:string){
     void api('session/live',{instanceId,stage,draftAnswer},id).catch(()=>{})
   }
@@ -528,6 +534,7 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
             onFraudSignal={sig=>handleFraudSignal(item.instanceId,sig)}
             onAskTutor={kind=>handleAskTutor(item.instanceId,kind)}
             onTeachback={text=>handleTeachback(item.instanceId,text)}
+            onReadingExample={count=>handleReadingExample(item.instanceId,count)}
             onLiveSync={(stage,draft)=>handleLiveSync(item.instanceId,stage,draft)}
             onOpenLibrary={()=>setShowLibrary(true)}/>:
           item===null && <section className="paper"><h2>All caught up!</h2><p>{blocks.length>0 && blocks.every(b=>b.completed)?'You completed all your tuition blocks for today. Come back for your next review.':'Good effort today! Come back tomorrow to continue your next block.'}</p></section>}
@@ -539,17 +546,7 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
   </main>
 }
 
-function splitReadingChunks(text:string):string[]{
-  const clean=text.trim()
-  if(!clean) return []
-  const bySentence=clean.split(/(?<=[.!?。！？;；])\s+|(?:\s*[→—]\s*)/).map(s=>s.trim()).filter(Boolean)
-  if(bySentence.length>=2) return bySentence.slice(0,4)
-  const byHinge=clean.split(/\s+(?=(?:because|so that|therefore|which means|then|when|if|kerana|supaya|menyebabkan|sehingga|lalu)\b)/i).map(s=>s.trim()).filter(Boolean)
-  if(byHinge.length>=2) return byHinge.slice(0,4)
-  return [clean]
-}
-
-function Lesson({item,answer,change,send,busy,lockedMode,quizLockedServer,isSecondaryBlock,mtpcUsed,mtpcCapServer,tutorUsedServer,blockTotal,onLockMode,onLockQuiz,onFraudSignal,onAskTutor,onTeachback,onLiveSync,onOpenLibrary}:{
+function Lesson({item,answer,change,send,busy,lockedMode,quizLockedServer,isSecondaryBlock,mtpcUsed,mtpcCapServer,tutorUsedServer,blockTotal,onLockMode,onLockQuiz,onFraudSignal,onAskTutor,onTeachback,onReadingExample,onLiveSync,onOpenLibrary}:{
   item:Item,answer:string,change:(s:string)=>void,send:()=>void,busy:boolean,
   lockedMode:'fitb'|'mtpc'|null,quizLockedServer:boolean,isSecondaryBlock:boolean,mtpcUsed:number,mtpcCapServer?:number,tutorUsedServer:number,blockTotal:number,
   onLockMode:(mode:'fitb'|'mtpc')=>Promise<'fitb'|'mtpc'|null>,
@@ -557,6 +554,7 @@ function Lesson({item,answer,change,send,busy,lockedMode,quizLockedServer,isSeco
   onFraudSignal:(signal:string)=>Promise<void>,
   onAskTutor:(kind:'simpler'|'example')=>Promise<{helpText:string,remaining:number,capped?:boolean}>,
   onTeachback:(summaryText:string)=>Promise<{teachbackId:string,verdict:'pass'|'coach',feedback:string,xpAwarded:number,canProceed:boolean}>,
+  onReadingExample:(count:number)=>Promise<ReadingExampleData>,
   onLiveSync:(stage:'tutor'|'confirm'|'quiz'|'idle',draftAnswer:string)=>void,
   onOpenLibrary:()=>void
 }){
@@ -723,23 +721,7 @@ function Lesson({item,answer,change,send,busy,lockedMode,quizLockedServer,isSeco
         <p className="m-0">Notes are hidden for a moment! Explain the logic in your own words below before starting the quiz.</p>
       </div>:step<cards.length?<article className="space-y-3">
         <span className="tag">{item.hint && !step?'A little hint':'Think first · Read for Logic'}</span>
-        {!item.hint && !isReflection && <div className="smart-read-box" lang="en">
-          <div className="smart-read-title">
-            {isStd4?'🧠 Smart Reading Habit: Read → Picture → Tell':'🧠 Smart Reading Habit: Question → Chain → What-If'}
-          </div>
-          {!isStd4 && <p className="smart-focus-q"><strong>1. Focus Question:</strong> How or why does <em>{l.title}</em> work?</p>}
-          <div className="smart-chunks" lang={l.language}>
-            {splitReadingChunks(cards[step]).map((ch,idx)=><div key={idx} className="smart-chunk">
-              <span className="smart-chunk-num">{idx+1}</span>
-              <span>{ch}</span>
-            </div>)}
-          </div>
-          <p className="smart-cue">
-            {isStd4
-              ?'💡 Picture this in your head! Before the quiz, you’ll explain this rule in 1 simple sentence (+10 XP bonus).'
-              :'💡 Trace the Cause → Rule → Result, and ask: “What if one condition changes?” You’ll explain it in 1–2 own words before the quiz (+10 XP bonus).'}
-          </p>
-        </div>}
+        {!item.hint && !isReflection && <SmartReadingGuide key={item.instanceId} isStd4={isStd4} lessonTitle={l.title} language={l.language} text={cards[step]} onRequestExample={onReadingExample}/>}
         {(item.hint || isReflection) && <p lang={l.language}>{cards[step]}</p>}
       </article>:step<total?<Widget reduced={!!reduced} w={widgets[step-cards.length]}/>:
       <div lang={l.language}>
