@@ -234,7 +234,7 @@ export function DemoPreview(){
 
         {(stage==='tutor' || stage==='all') && <article className="mb-5 space-y-4">
           <span className="tag">Step 1 · Think first · Read for Logic</span>
-          {!isReflection ? <SmartReadingGuide key={current.lessonId+'-'+q.questionId+'-'+level} isStd4={isStd4} lessonTitle={current.title} language={current.language} text={q.preStep} isDemo/> : <p lang={current.language}>{q.preStep}</p>}
+          {!isReflection ? <SmartReadingGuide key={current.lessonId+'-'+q.questionId+'-'+level} lessonId={current.lessonId} isStd4={isStd4} lessonTitle={current.title} language={current.language} text={q.preStep} isDemo/> : <p lang={current.language}>{q.preStep}</p>}
 
           {current.widgets.length>0 && <div className="space-y-3">
             <span className="tag">🎬 Interactive Unit Teaching Animation</span>

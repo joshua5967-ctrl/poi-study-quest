@@ -1,5 +1,6 @@
 import {fail,json,now,shape,stmt} from './core.ts'
 import type {Env,Row,Student} from './core.ts'
+import {getReviewedCard,getSampleTellSentences} from './reading-examples.ts'
 
 const MODEL='gemini-3.5-flash-lite'
 const ENDPOINT=`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`
@@ -227,7 +228,9 @@ export async function submitTeachback(env:Env,s:Student,b:Row,t=now()){
 
   const normUser=normalizeForCopyCheck(trimmed)
   const normPre=normalizeForCopyCheck(preStep)
-  const isCopied=normUser.length>=22 && normPre.includes(normUser)
+  const sampleTells=getSampleTellSentences(lessonId).map(normalizeForCopyCheck)
+  const isCopiedSample=normUser.length>=16 && sampleTells.some(s=>s && (s===normUser || s.includes(normUser) || normUser.includes(s)))
+  const isCopied=(normUser.length>=22 && normPre.includes(normUser)) || isCopiedSample
   const isCjk=/[\u4e00-\u9fff]/.test(trimmed)
   const wordCount=normUser.split(/\s+/).filter(Boolean).length
   const lowEffort=/^(idk|dunno|don t know|nothing|none|ok|okay|yes|no|test|hi|hello|asdf+|qwerty+)$/.test(normUser)
@@ -281,109 +284,79 @@ Tutor note: ${preStep.slice(0,360)}
   return json({teachbackId,verdict,feedback,xpAwarded,canProceed:true})
 }
 
-type ReadingExampleItem={topic:string,step1:string,step2:string,step3:string}
+type GeminiExampleFields={angle?:string,readExample:string,pictureExample:string,tellExample:string}
 
-const READING_ANGLES=[
-  {name:'Everyday Life',hint:'Use a super simple home, kitchen, school bag, or playground scene to explain this exact lesson rule.'},
-  {name:'Game / Sports',hint:'Use a football, swimming, video game, or race analogy to explain this exact lesson rule.'},
-  {name:'Mental Picture',hint:'Use a vivid cartoon or visual object picture (blocks, stairs, lift floors, jars) to explain this exact lesson rule.'},
-  {name:'Money / Snacks',hint:'Use coins, pocket money, biscuits, or sharing snacks with friends to explain this exact lesson rule.'},
-  {name:'Spot the Mistake',hint:'Show a funny wrong guess about this exact lesson rule first, then show the simple right logic.'},
-  {name:'What-If Twist',hint:'Ask "what if one thing changes?" on this exact lesson rule so the student sees WHY the rule works.'}
-]
+const READING_ANGLES=['Everyday Life','Sports & Games','Cartoon Picture','Food & Snacks','Home Scene','School Friends']
+const BAD_META_RE=/\b(unit\s*\d+|bab\s*\d+|get smart|form\s*1|tingkatan|standard\s*\d|turn .* into a|imagine explaining|what is the main idea|cause\s*(->|→)\s*rule|close your eyes and draw)\b/i
 
-function buildTopicFallback(isStd4:boolean,lessonTitle:string,preStep:string,count:number):ReadingExampleItem{
-  const angle=READING_ANGLES[count%READING_ANGLES.length]
-  const chunks=preStep.trim().split(/(?<=[.!?。！？;；])\s+|(?:\s*[→—]\s*)/).map(s=>s.trim()).filter(Boolean)
-  const bite=chunks[0]||preStep.trim()||lessonTitle
-  if(isStd4){
-    const step2ByAngle=[
-      `Picture using "${lessonTitle}" at home or school — turn the key idea into a tiny movie in your head: ${bite}`,
-      `Picture "${lessonTitle}" like a game rule before a match — if you know this one rule, you score easily!`,
-      `Close your eyes and draw a simple cartoon for "${lessonTitle}" with just 2 things happening.`,
-      `Imagine explaining "${lessonTitle}" using snacks, toys, or pocket money on your table.`,
-      `Imagine a friend got "${lessonTitle}" backwards! What tiny clue in "${bite}" fixes their mistake?`,
-      `Imagine changing one small number or word in "${lessonTitle}" — what changes right away?`
-    ]
-    return {
-      topic:`${lessonTitle} · Angle: ${angle.name}`,
-      step1:`Read just this 1 small bite of today’s topic: "${bite}"`,
-      step2:step2ByAngle[count%step2ByAngle.length],
-      step3:`Close the book and tell a friend in 1 simple sentence: what is the main idea of "${lessonTitle}"?`
-    }
+function isSafeConcreteExample(ai:GeminiExampleFields|null,quizText:string,quizOptions:string[]):ai is GeminiExampleFields{
+  if(!ai || typeof ai.readExample!=='string' || typeof ai.pictureExample!=='string' || typeof ai.tellExample!=='string') return false
+  const parts=[ai.readExample.trim(),ai.pictureExample.trim(),ai.tellExample.trim()]
+  if(parts.some(p=>p.length<6 || p.length>180 || BAD_META_RE.test(p))) return false
+  const joined=parts.join(' ').toLowerCase()
+  const qNorm=quizText.toLowerCase().trim()
+  if(qNorm.length>=16 && joined.includes(qNorm.slice(0,24))) return false
+  const ops=(quizText.match(/-?\d+\s*[/+\-×÷]\s*-?\d+/g)??[]).map(x=>x.replace(/\s+/g,''))
+  const joinedCompact=joined.replace(/\s+/g,'')
+  if(ops.some(op=>op.length>=3 && joinedCompact.includes(op))) return false
+  for(const opt of quizOptions){
+    const o=opt.trim().toLowerCase()
+    if(o.length>=5 && joined.includes(o)) return false
   }
-  const step2ByAngle=[
-    `Link today’s rule from "${lessonTitle}" to real life: Cause → Rule ("${bite}") → Result.`,
-    `Treat "${lessonTitle}" like a game/tactic rule: Input condition → "${bite}" → Output.`,
-    `Picture "${lessonTitle}" step by step visually: First spot the starting point → apply the rule → see the result.`,
-    `Connect "${lessonTitle}" to a daily trade-off (like budget/time/distance) to see why "${bite}" must hold true.`,
-    `Spot the trap on "${lessonTitle}": what happens if someone ignores the rule in "${bite}"?`,
-    `Test "${lessonTitle}" with a quick What-If: change one condition in "${bite}" and trace what shifts.`
-  ]
-  return {
-    topic:`${lessonTitle} · Angle: ${angle.name}`,
-    step1:`Focus on today’s topic: Why or how does "${lessonTitle}" work?`,
-    step2:step2ByAngle[count%step2ByAngle.length],
-    step3:`Close the notes and explain "${lessonTitle}" in 1–2 own sentences — include what happens if one condition changes.`
-  }
+  return true
 }
 
 export async function readingExample(env:Env,s:Student,b:Row){
   shape(b,'instanceId count')
   const {instanceId,count}=b
-  if(typeof instanceId!=='string' || typeof count!=='number' || !Number.isInteger(count) || count<0 || count>500) fail(400,'INVALID_REQUEST')
+  if(typeof instanceId!=='string' || typeof count!=='number' || !Number.isInteger(count) || count<0) fail(400,'INVALID_REQUEST')
 
-  const row=await stmt(env.DB,`SELECT i.instance_id,i.question_id,i.closed_at,v.public_json
+  const row=await stmt(env.DB,`SELECT i.instance_id,i.lesson_id,i.question_id,i.closed_at,v.public_json
     FROM question_instances i JOIN lesson_versions v USING(lesson_id,version)
     WHERE i.instance_id=? AND i.student_id=?`,instanceId,s.student_id).first<Row>()
   if(!row || row.closed_at!==null) fail(404,'NOT_FOUND')
 
   const pub=JSON.parse(String(row.public_json)) as Row
   const q=(pub.questions as Row[]|undefined)?.find(x=>x.questionId===row.question_id)
+  const lessonId=String(row.lesson_id??'')
   const subject=String(pub.subject??'')
   const lessonTitle=String(pub.title??'')
   const preStep=String(q?.preStep??'')
+  const qPrompt=(q?.prompt as Row|undefined)
+  const quizText=String(qPrompt?.text??'')
+  const quizOptions=Array.isArray(qPrompt?.options)?(qPrompt.options as string[]):[]
   const isStd4=s.year_level==='Standard 4'
-  const angle=READING_ANGLES[count%READING_ANGLES.length]
 
-  const labels=isStd4
-    ?{step1Label:'👀 1. How to Read',step2Label:'🎨 2. How to Picture',step3Label:'🗣️ 3. How to Tell'}
-    :{step1Label:'❓ 1. How to Question',step2Label:'🔗 2. How to Chain',step3Label:'🔄 3. How to What-If & Tell'}
-
-  const fb=buildTopicFallback(isStd4,lessonTitle,preStep,count)
+  const baseCard=getReviewedCard(lessonId,isStd4,count,lessonTitle)
+  const angleName=READING_ANGLES[count%READING_ANGLES.length]
 
   if(env.GEMINI_API_KEY){
-    const systemPrompt=isStd4
-      ?`You are a warm Malaysian study-skills coach helping a child learn how to smart-read THIS EXACT lesson topic using "Read → Picture → Tell".
-STRICT TOPIC RULE: Your example MUST stay 100% directly on THIS EXACT lesson topic and tutor rule — NEVER switch to an unrelated topic!
-ANGLE RULE: For attempt #${count+1}, use the "${angle.name}" angle: ${angle.hint}
-LEVEL RULE: Write in VERY SIMPLE Standard 3 level English (9-year-old friendly: very short sentences, easy everyday words — ZERO hard textbook jargon).
-SAFETY RULE: Explain the concept/logic of the topic clearly, NEVER solve or reveal the exact final answer to the student's quiz question.
-Return strict JSON only: {"topic":"${lessonTitle.slice(0,32)} · ${angle.name}","step1":"1-2 very short sentences showing which bite of THIS topic to read first","step2":"1-2 very short sentences showing how to picture THIS exact rule using the ${angle.name} angle","step3":"1 very short own-words sentence showing how to close the book and tell this exact rule to a friend"}`
-      :`You are a warm Malaysian study-skills coach helping a young teen learn how to smart-read THIS EXACT lesson topic using "Question → Chain → What-If".
-STRICT TOPIC RULE: Your example MUST stay 100% directly on THIS EXACT lesson topic and tutor rule — NEVER switch to an unrelated topic!
-ANGLE RULE: For attempt #${count+1}, use the "${angle.name}" angle: ${angle.hint}
-LEVEL RULE: Write in very clear, simple Standard 6 / beginner Form 1 English (short, plain sentences — ZERO dry textbook jargon).
-SAFETY RULE: Explain the concept/logic of the topic clearly, NEVER solve or reveal the exact final answer to the student's quiz question.
-Return strict JSON only: {"topic":"${lessonTitle.slice(0,32)} · ${angle.name}","step1":"1 short Focus Question about THIS exact lesson topic","step2":"1-2 short sentences showing Cause -> Rule -> Result for THIS topic using the ${angle.name} angle","step3":"1-2 short sentences asking a What-If on THIS topic and summarizing in own words"}`
+    const levelRule=isStd4
+      ?'Use Standard 3 English (9-year-old friendly, super short sentences, everyday words).'
+      :'Use Standard 6 English (clear, plain, short sentences — zero textbook jargon).'
+    const systemPrompt=`Demonstrate ONE specific skill from the current question.
+Give a concrete short example for Read, a concrete visual scene for Picture (with 1 fitting emoji), and one natural sentence a child could say for Tell.
+Use fresh names, countries, or numbers — NEVER reproduce quiz operands, quiz options, or quiz answers.
+NEVER output textbook unit titles, meta teaching instructions ("imagine explaining...", "what is the main idea..."), or abstract learning terminology ("Cause -> Rule -> Result").
+${levelRule}
+Use the "${angleName}" angle for variation #${count+1}.
+Return strict JSON only: {"readExample":"max 14 words concrete example","pictureExample":"1 emoji + max 18 words visual scene","tellExample":"1 natural sentence in quotes a kid could say"}`
     const userPrompt=`Subject: ${subject}
-EXACT Lesson topic (stay strictly on this topic!): ${lessonTitle}
-Tutor note rule to explain: ${preStep.slice(0,360)}
-Angle to use (#${count+1}): ${angle.name}`
-    const ai=await callGeminiJson<ReadingExampleItem>(env,systemPrompt,userPrompt,340)
-    if(ai && typeof ai.step1==='string' && typeof ai.step2==='string' && typeof ai.step3==='string'
-      && ai.step1.trim() && ai.step2.trim() && ai.step3.trim()){
+Skill topic: ${baseCard.topic}
+Rule being taught: ${preStep.slice(0,260)}
+DO NOT reuse any words/numbers from this quiz question: ${quizText.slice(0,180)}`
+    const ai=await callGeminiJson<GeminiExampleFields>(env,systemPrompt,userPrompt,260)
+    if(isSafeConcreteExample(ai,quizText,quizOptions)){
       return json({
-        topic:`${lessonTitle.slice(0,40)} · ${angle.name}`,
-        ...labels,
-        step1:ai.step1.trim().slice(0,260),
-        step2:ai.step2.trim().slice(0,260),
-        step3:ai.step3.trim().slice(0,260),
-        source:'gemini',
-        angle:angle.name
+        topic:baseCard.topic,
+        angle:angleName,
+        read:{...baseCard.read,example:ai.readExample.trim()},
+        picture:{...baseCard.picture,example:ai.pictureExample.trim()},
+        tell:{...baseCard.tell,example:ai.tellExample.trim()},
+        source:'gemini'
       })
     }
   }
 
-  return json({...fb,...labels,source:'guide',angle:angle.name})
+  return json(baseCard)
 }

@@ -12,7 +12,7 @@ import {ParentTracker} from './ParentTracker'
 import {TextbookLibrary} from './TextbookLibrary'
 import {TechSupportModal} from './TechSupportModal'
 import {SmartReadingGuide} from './SmartReadingGuide'
-import type {ReadingExampleData} from './SmartReadingGuide'
+import type {ReadingCard} from './SmartReadingGuide'
 import './style.css'
 
 const demo=import.meta.env.DEV && import.meta.env.VITE_DEMO==='true'
@@ -283,7 +283,7 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
   }
 
   async function handleReadingExample(instanceId:string,count:number){
-    return api<ReadingExampleData>('tutor/reading-example',{instanceId,count},id)
+    return api<ReadingCard>('tutor/reading-example',{instanceId,count},id)
   }
 
   function handleLiveSync(instanceId:string,stage:'tutor'|'confirm'|'quiz'|'idle',draftAnswer:string){
@@ -554,7 +554,7 @@ function Lesson({item,answer,change,send,busy,lockedMode,quizLockedServer,isSeco
   onFraudSignal:(signal:string)=>Promise<void>,
   onAskTutor:(kind:'simpler'|'example')=>Promise<{helpText:string,remaining:number,capped?:boolean}>,
   onTeachback:(summaryText:string)=>Promise<{teachbackId:string,verdict:'pass'|'coach',feedback:string,xpAwarded:number,canProceed:boolean}>,
-  onReadingExample:(count:number)=>Promise<ReadingExampleData>,
+  onReadingExample:(count:number)=>Promise<ReadingCard>,
   onLiveSync:(stage:'tutor'|'confirm'|'quiz'|'idle',draftAnswer:string)=>void,
   onOpenLibrary:()=>void
 }){
@@ -721,7 +721,7 @@ function Lesson({item,answer,change,send,busy,lockedMode,quizLockedServer,isSeco
         <p className="m-0">Notes are hidden for a moment! Explain the logic in your own words below before starting the quiz.</p>
       </div>:step<cards.length?<article className="space-y-3">
         <span className="tag">{item.hint && !step?'A little hint':'Think first · Read for Logic'}</span>
-        {!item.hint && !isReflection && <SmartReadingGuide key={item.instanceId} isStd4={isStd4} lessonTitle={l.title} language={l.language} text={cards[step]} onRequestExample={onReadingExample}/>}
+        {!item.hint && !isReflection && <SmartReadingGuide key={item.instanceId} lessonId={l.lessonId} isStd4={isStd4} lessonTitle={l.title} language={l.language} text={cards[step]} onRequestExample={onReadingExample}/>}
         {(item.hint || isReflection) && <p lang={l.language}>{cards[step]}</p>}
       </article>:step<total?<Widget reduced={!!reduced} w={widgets[step-cards.length]}/>:
       <div lang={l.language}>

@@ -1008,25 +1008,28 @@ test('smart reading teach-back awards +10 XP once per lesson, blocks verbatim co
   assert.equal(ov.teachbacks[0].student,'john')
 })
 
-test('smart reading examples endpoint returns age-matched 3-step examples strictly on the current lesson topic with rotating angles and no cap',async t=>{
+test('smart reading examples return concrete 3-line cards, allow unlimited count, and block copying displayed sample tell sentence',async t=>{
   const {api,login}=fixture(t)
   await login('john')
   const dJohn=await api('session/daily',{})
-  const anglesSeen=new Set()
-  for(let i=0;i<6;i++){
-    const ex=await api('tutor/reading-example',{instanceId:dJohn.item.instanceId,count:i})
-    assert.ok(ex.step1Label.includes('Read') && ex.step2Label.includes('Picture') && ex.step3Label.includes('Tell'))
-    assert.ok(ex.topic.includes(dJohn.item.lesson.title.slice(0,25)))
-    assert.ok(ex.angle)
-    anglesSeen.add(ex.angle)
-    assert.ok(ex.step1.length>5 && ex.step2.length>5 && ex.step3.length>5)
-  }
-  assert.equal(anglesSeen.size,6)
+  const ex0=await api('tutor/reading-example',{instanceId:dJohn.item.instanceId,count:0})
+  assert.ok(ex0.read.label.includes('How to Read') && ex0.read.cue.length>5 && ex0.read.example.length>5)
+  assert.ok(ex0.picture.label.includes('How to Picture') && ex0.picture.cue.length>5 && ex0.picture.example.length>5)
+  assert.ok(ex0.tell.label.includes('How to Tell') && ex0.tell.cue.length>5 && ex0.tell.example.length>5)
+  assert.doesNotMatch(ex0.topic,/Unit \d+|Bab \d+|Get Smart/i)
+
+  // Unlimited count (>500) works cleanly
+  const exHigh=await api('tutor/reading-example',{instanceId:dJohn.item.instanceId,count:1001})
+  assert.ok(exHigh.read.example.length>5 && exHigh.tell.example.length>5)
+
+  // Copying the displayed sample tell sentence verbatim into teach-back is coached (0 XP)
+  const copySample=await api('tutor/teachback',{instanceId:dJohn.item.instanceId,summaryText:ex0.tell.example})
+  assert.equal(copySample.verdict,'coach')
+  assert.equal(copySample.xpAwarded,0)
 
   await login('joseph')
   const dJoseph=await api('session/daily',{})
   const exJ=await api('tutor/reading-example',{instanceId:dJoseph.item.instanceId,count:0})
-  assert.ok(exJ.step1Label.includes('Question') && exJ.step2Label.includes('Chain') && exJ.step3Label.includes('What-If'))
-  assert.ok(exJ.topic.includes(dJoseph.item.lesson.title.slice(0,25)))
-  assert.ok(exJ.step1.length>5 && exJ.step2.length>5 && exJ.step3.length>5)
+  assert.ok(exJ.read.label.includes('How to Read') && exJ.picture.label.includes('How to Picture') && exJ.tell.label.includes('How to Tell'))
+  assert.doesNotMatch(exJ.topic,/Unit \d+|Bab \d+|Form 1/i)
 })

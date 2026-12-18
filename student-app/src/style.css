@@ -242,9 +242,12 @@ article p,.question,.widget strong{font-size:1.35rem;line-height:1.6;font-weight
 .smart-ex-drawer{padding:12px;border-radius:14px;background:#fffdf6;border:1.5px dashed #d98a2b;display:grid;gap:10px}
 .smart-ex-intro{margin:0;font-size:.86rem;color:#5a370a;font-weight:650;line-height:1.45}
 .smart-ex-list{display:grid;gap:8px}
-.smart-ex-card{padding:10px 12px;border-radius:12px;background:#fff;border:1px solid #e6c97a;display:grid;gap:5px;font-size:.9rem;line-height:1.45;color:#143930}
-.smart-ex-topic{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;color:#165747;font-size:.88rem}
-.smart-ex-step{padding-left:4px}
+.smart-ex-card{padding:14px 16px;border-radius:14px;background:#fff;border:1.5px solid #e6c97a;display:grid;gap:14px;color:#143930}
+.smart-ex-topic{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;color:#165747;font-size:.9rem;padding-bottom:6px;border-bottom:1px solid #f0e4bd}
+.smart-ex-step{display:grid;gap:4px}
+.smart-ex-step-head{font-size:.95rem;font-weight:850;color:#165747}
+.smart-ex-step-cue{font-size:.9rem;color:#3d5e52;line-height:1.4}
+.smart-ex-step-box{padding:10px 14px;border-radius:12px;background:#f4fbf6;border:1px solid #cde0d3;color:#102f27;font-size:1.05rem;font-weight:650;line-height:1.45}
 .smart-ex-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .smart-focus-q{margin:0;padding:8px 12px;border-radius:12px;background:#fff8e6;border:1px solid #e6c97a;color:#5a370a;font-size:.92rem}
 .smart-chunks{display:grid;gap:8px}

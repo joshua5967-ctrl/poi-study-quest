@@ -1,0 +1,516 @@
+export type ReadingStep={
+  label:string,
+  cue:string,
+  example:string
+}
+
+export type ReadingCard={
+  topic:string,
+  angle:string,
+  read:ReadingStep,
+  picture:ReadingStep,
+  tell:ReadingStep,
+  source?:'gemini'|'guide'
+}
+
+type ConcreteTriple={
+  angle:string,
+  readCue:string,
+  readExample:string,
+  pictureCue:string,
+  pictureExample:string,
+  tellCue:string,
+  tellExample:string
+}
+
+type LessonExampleSet={
+  shortTopic:string,
+  cards:ConcreteTriple[]
+}
+
+export const STEP_LABELS={
+  read:'📖 1. How to Read',
+  picture:'🎨 2. How to Picture',
+  tell:'🗣️ 3. How to Tell Your Friend (Book Closed)'
+} as const
+
+export const LESSON_EXAMPLES:Record<string,LessonExampleSet>={
+  j_eng_01:{
+    shortTopic:'Countries & Nationalities',
+    cards:[
+      {
+        angle:'Everyday Life',
+        readCue:'Find the country and the word for its people.',
+        readExample:'Japan → Japanese',
+        pictureCue:'Imagine a little cartoon.',
+        pictureExample:'🇯🇵 A boy waves a flag and says, "I’m Japanese!"',
+        tellCue:'Say it in one simple sentence.',
+        tellExample:'"Japan is the country, and its people are Japanese."'
+      },
+      {
+        angle:'Sports Jersey',
+        readCue:'Look at the country name and the player word.',
+        readExample:'Brazil → Brazilian',
+        pictureCue:'Picture a football match on TV.',
+        pictureExample:'⚽ A player in a yellow shirt scores for Brazil — he is Brazilian!',
+        tellCue:'Say it in one simple sentence.',
+        tellExample:'"A player from Brazil is called Brazilian."'
+      },
+      {
+        angle:'Food & Friends',
+        readCue:'Spot the place word and the people word.',
+        readExample:'Korea → Korean',
+        pictureCue:'Picture a friend sharing lunch.',
+        pictureExample:'🍜 Your friend from Korea brings Korean noodles to school.',
+        tellCue:'Say it in one simple sentence.',
+        tellExample:'"People and food from Korea are called Korean."'
+      }
+    ]
+  },
+  j_math_01:{
+    shortTopic:'Equivalent Fractions',
+    cards:[
+      {
+        angle:'Pizza Slices',
+        readCue:'Check if two fractions cover the same amount.',
+        readExample:'1/2 = 3/6 (same half, just smaller slices)',
+        pictureCue:'Picture two same-size pizzas.',
+        pictureExample:'🍕 Pizza A has 1 big half. Pizza B is cut into 6 slices — 3 slices cover the exact same half!',
+        tellCue:'Say it in one simple sentence.',
+        tellExample:'"Cutting a half into more equal pieces keeps the amount the same."'
+      },
+      {
+        angle:'Chocolate Bar',
+        readCue:'Multiply top and bottom by the same number.',
+        readExample:'1/3 × 2/2 = 2/6',
+        pictureCue:'Picture snapping a chocolate bar.',
+        pictureExample:'🍫 One big block out of 3 is the exact same size as 2 small blocks out of 6.',
+        tellCue:'Say it in one simple sentence.',
+        tellExample:'"When you multiply top and bottom by the same number, the fraction stays equal."'
+      },
+      {
+        angle:'Water Bottle',
+        readCue:'Compare the shaded height of the whole bar.',
+        readExample:'2/3 = 4/6 (both reach the same water line)',
+        pictureCue:'Picture two twin bottles filled to the same mark.',
+        pictureExample:'💧 Bottle 1 has 3 marks (filled to 2). Bottle 2 has 6 marks (filled to 4). Same water!',
+        tellCue:'Say it in one simple sentence.',
+        tellExample:'"Two fractions are equal if they fill up the exact same part of the whole."'
+      }
+    ]
+  },
+  j_rbt_01:{
+    shortTopic:'Workshop Safety',
+    cards:[
+      {
+        angle:'Safe Clothes',
+        readCue:'Check what keeps your hands and feet safe.',
+        readExample:'Wear closed shoes and tie up long hair.',
+        pictureCue:'Picture walking into a busy craft room.',
+        pictureExample:'👟 Closed shoes protect your toes if a heavy tool drops on the floor!',
+        tellCue:'Say it in one simple sentence.',
+        tellExample:'"We follow safety rules so nobody gets hurt while making projects."'
+      },
+      {
+        angle:'Clean Tools',
+        readCue:'Notice what to do after using sharp tools.',
+        readExample:'Put scissors and hammers back in their box.',
+        pictureCue:'Picture a neat, tidy workbench.',
+        pictureExample:'🧰 Every tool has a home so nobody trips or grabs a sharp edge by mistake.',
+        tellCue:'Say it in one simple sentence.',
+        tellExample:'"Keeping tools tidy stops accidents in the workshop."'
+      },
+      {
+        angle:'Dry Floor',
+        readCue:'Spot dangers before they cause a fall.',
+        readExample:'Wipe up spilled glue or water right away.',
+        pictureCue:'Picture a warning cone next to a puddle.',
+        pictureExample:'⚠️ A dry floor keeps everyone walking safely without slipping.',
+        tellCue:'Say it in one simple sentence.',
+        tellExample:'"Cleaning spills right away keeps the workshop safe for everyone."'
+      }
+    ]
+  },
+  j_sci_01:{
+    shortTopic:'Observing vs Guessing',
+    cards:[
+      {
+        angle:'Using Your Senses',
+        readCue:'An observation is ONLY what your 5 senses detect.',
+        readExample:'"The grass is wet." (Observation — you see and feel it)',
+        pictureCue:'Picture touching wet grass in the morning.',
+        pictureExample:'👀 Eyes see water drops. ✋ Hand feels wet. Do NOT guess "it rained" yet!',
+        tellCue:'Say it in one simple sentence.',
+        tellExample:'"An observation only tells what we directly see, hear, smell, touch, or taste."'
+      },
+      {
+        angle:'Cold Drink Cup',
+        readCue:'Separate what you see from the hidden reason.',
+        readExample:'See: "Water drops on the cup." Guess: "Ice is inside."',
+        pictureCue:'Picture a cold Milo cup on a table.',
+        pictureExample:'🥤 Your eyes see tiny water drops on the outside — that is the observation!',
+        tellCue:'Say it in one simple sentence.',
+        tellExample:'"We observe the clue first before we guess the reason."'
+      },
+      {
+        angle:'Loud Sound',
+        readCue:'Stick to the exact fact your ears hear.',
+        readExample:'"I hear a loud boom outside." (Observation)',
+        pictureCue:'Picture looking out the window during a storm.',
+        pictureExample:'👂 Your ears hear a loud boom — that fact is an observation, not a guess.',
+        tellCue:'Say it in one simple sentence.',
+        tellExample:'"Observations are real facts from our senses, without guessing."'
+      }
+    ]
+  },
+  j_sej_01:{
+    shortTopic:'Fakta Sejarah (History Facts)',
+    cards:[
+      {
+        angle:'Real Past vs Story',
+        readCue:'Check if an event really happened in the past.',
+        readExample:'Malaysia Merdeka on 31 Aug 1957 = Real history (Fakta)',
+        pictureCue:'Picture a real old photo in a museum.',
+        pictureExample:'📷 Old photos and real dates prove it truly happened — not a fairy tale!',
+        tellCue:'Say it in one simple sentence.',
+        tellExample:'"History is about real events from the past backed by proof."'
+      },
+      {
+        angle:'Family Proof',
+        readCue:'Look for real evidence from long ago.',
+        readExample:'Grandpa’s old school photo = Sumber sejarah (evidence)',
+        pictureCue:'Picture opening a family photo album.',
+        pictureExample:'🖼️ A real photo or old coin shows us how people truly lived long ago.',
+        tellCue:'Say it in one simple sentence.',
+        tellExample:'"Real objects and photos from the past help us prove history."'
+      },
+      {
+        angle:'Timeline Order',
+        readCue:'Put past events in order from oldest to newest.',
+        readExample:'Born (2016) → Started school (2023) → Std 4 (2027)',
+        pictureCue:'Picture stepping stones along a straight line.',
+        pictureExample:'👣 Each step shows what happened first, next, and last.',
+        tellCue:'Say it in one simple sentence.',
+        tellExample:'"A timeline puts real past events in order from earliest to latest."'
+      }
+    ]
+  },
+  j_zh_01:{
+    shortTopic:'认读词语 (Chinese Place Words)',
+    cards:[
+      {
+        angle:'Two Characters = One Place',
+        readCue:'Join two small Chinese words to make a place name.',
+        readExample:'公 (public) + 园 (garden) = 公园 (gōng yuán · park)',
+        pictureCue:'Picture kids playing on a park slide.',
+        pictureExample:'🛝 A big garden open to everyone = 公园 (park)!',
+        tellCue:'Say it in one simple sentence.',
+        tellExample:'"Two Chinese characters join together to name a place, like 公园 for park."'
+      },
+      {
+        angle:'Clue Inside the Word',
+        readCue:'Spot the key character that gives the meaning.',
+        readExample:'书 (book) + 店 (shop) = 书店 (shū diàn · bookshop)',
+        pictureCue:'Picture shelves full of storybooks in a shop.',
+        pictureExample:'📚 See the word 书 (book) + 店 (shop)? That means a bookshop!',
+        tellCue:'Say it in one simple sentence.',
+        tellExample:'"Looking at each character helps us guess what the place word means."'
+      },
+      {
+        angle:'Everyday Signboard',
+        readCue:'Read the pair of characters out loud with Pinyin.',
+        readExample:'医 (doctor) + 院 (building) = 医院 (yī yuàn · hospital)',
+        pictureCue:'Picture a big building with a red cross sign.',
+        pictureExample:'🏥 The building where doctors help sick people is 医院 (hospital).',
+        tellCue:'Say it in one simple sentence.',
+        tellExample:'"Matching the character meaning to a picture helps me remember Chinese words."'
+      }
+    ]
+  },
+  s_ask_01:{
+    shortTopic:'Breaking Big Problems Down',
+    cards:[
+      {
+        angle:'Daily Chore',
+        readCue:'Big tasks become easy when split into small parts.',
+        readExample:'Clean room → 1) Make bed · 2) Sort desk · 3) Sweep floor',
+        pictureCue:'Picture checking off 3 tiny boxes instead of 1 giant mess.',
+        pictureExample:'✅ Solving 3 small jobs one by one beats staring at 1 huge job.',
+        tellCue:'Explain the rule in one sentence.',
+        tellExample:'"Splitting one big problem into smaller tasks makes it easier to solve."'
+      },
+      {
+        angle:'Cooking Recipe',
+        readCue:'Notice how one meal breaks into clear mini-steps.',
+        readExample:'Make sandwich → Toast bread · Add egg · Cut in half',
+        pictureCue:'Picture a chef following 3 separate mini-stations.',
+        pictureExample:'🥪 Each mini-step is simple and easy to test on its own.',
+        tellCue:'Explain the rule in one sentence.',
+        tellExample:'"Breaking a big goal into small pieces lets us tackle each part clearly."'
+      },
+      {
+        angle:'Game Design',
+        readCue:'See how teams divide one game into separate modules.',
+        readExample:'Build game → Player movement · Scoreboard · Sound effects',
+        pictureCue:'Picture 3 puzzle pieces snapping together into one game.',
+        pictureExample:'🎮 If the score breaks, you only fix the scoreboard piece!',
+        tellCue:'Explain the rule in one sentence.',
+        tellExample:'"Dividing a big system into small parts makes building and fixing much faster."'
+      }
+    ]
+  },
+  s_bm_01:{
+    shortTopic:'Kata Sendi Nama (Prepositions)',
+    cards:[
+      {
+        angle:'Tempat (Place)',
+        readCue:'Check what word comes right after the blank.',
+        readExample:'"di rumah" — guna "di" untuk tempat (place).',
+        pictureCue:'Picture a map pin sitting on a house.',
+        pictureExample:'📍 Rumah = tempat → jadi kita guna kata sendi "di".',
+        tellCue:'Explain the rule in one sentence.',
+        tellExample:'"We check whether the word after the blank is a place, time, or direction."'
+      },
+      {
+        angle:'Arah (Direction)',
+        readCue:'Match moving toward a place with "ke".',
+        readExample:'"ke perpustakaan" — bergerak menuju satu tempat.',
+        pictureCue:'Picture an arrow pointing toward the library door.',
+        pictureExample:'➡️ Ada pergerakan menuju tempat → guna "ke".',
+        tellCue:'Explain the rule in one sentence.',
+        tellExample:'"Use ke when someone moves toward a place, and di when they stay at a place."'
+      },
+      {
+        angle:'Asal (Origin)',
+        readCue:'Match starting point of place or time with "dari".',
+        readExample:'"dari Johor" — bermula dari satu tempat.',
+        pictureCue:'Picture a bus leaving Johor station.',
+        pictureExample:'🚌 Keluar dari tempat asal → guna "dari" (bukan "daripada").',
+        tellCue:'Explain the rule in one sentence.',
+        tellExample:'"The word right after the blank tells us which kata sendi nama fits."'
+      }
+    ]
+  },
+  s_eng_01:{
+    shortTopic:'Past Tense Time Clues',
+    cards:[
+      {
+        angle:'Time Clue First',
+        readCue:'Spot the finished-time clue before picking the verb.',
+        readExample:'"Yesterday" → Ali played football. (finished = past tense)',
+        pictureCue:'Picture a calendar page already crossed off.',
+        pictureExample:'📅 Yesterday is over and done → verb changes to past tense ("played").',
+        tellCue:'Explain the rule in one sentence.',
+        tellExample:'"A finished time clue like yesterday tells me to use the past tense verb."'
+      },
+      {
+        angle:'Last Night Scene',
+        readCue:'Match a finished action with its past verb form.',
+        readExample:'"Last night" → We ate dinner at 7 p.m.',
+        pictureCue:'Picture empty plates after last night’s meal.',
+        pictureExample:'🍽️ The meal already finished → use "ate", not "eat".',
+        tellCue:'Explain the rule in one sentence.',
+        tellExample:'"When the time word shows the action is finished, the verb must be in past tense."'
+      },
+      {
+        angle:'Two Days Ago',
+        readCue:'Watch for the word "ago" as a past-tense signal.',
+        readExample:'"Two days ago" → She wrote a short email.',
+        pictureCue:'Picture a clock rewinding back two days.',
+        pictureExample:'⏪ "Ago" always points to the past → use "wrote".',
+        tellCue:'Explain the rule in one sentence.',
+        tellExample:'"Words like ago or last week signal that the verb needs past tense."'
+      }
+    ]
+  },
+  s_geo_01:{
+    shortTopic:'Compass Directions (Arah Mata Angin)',
+    cards:[
+      {
+        angle:'Opposite Pairs',
+        readCue:'Main compass points sit in opposite pairs.',
+        readExample:'East (Timur) ↔ West (Barat)',
+        pictureCue:'Picture facing the morning sunrise.',
+        pictureExample:'🌅 Sun rises in the East in front of you — West is straight behind your back!',
+        tellCue:'Explain the rule in one sentence.',
+        tellExample:'"Every main compass direction has an exact opposite partner across the compass."'
+      },
+      {
+        angle:'Clockwise Loop',
+        readCue:'Read the 4 main points clockwise around the compass.',
+        readExample:'N (Utara) → E (Timur) → S (Selatan) → W (Barat)',
+        pictureCue:'Picture a clock face: 12, 3, 6, 9.',
+        pictureExample:'🧭 12 = North, 3 = East, 6 = South, 9 = West.',
+        tellCue:'Explain the rule in one sentence.',
+        tellExample:'"The 4 main compass points go clockwise like 12, 3, 6, and 9 on a clock."'
+      },
+      {
+        angle:'Classroom Map',
+        readCue:'Use one known direction to find the other three.',
+        readExample:'Face East → Left hand = North · Right hand = South',
+        pictureCue:'Picture standing with your arms stretched out wide.',
+        pictureExample:'🧍 Once you know one direction, every opposite and side direction locks in!',
+        tellCue:'Explain the rule in one sentence.',
+        tellExample:'"Knowing one compass direction lets you find the opposite and side directions."'
+      }
+    ]
+  },
+  s_math_01:{
+    shortTopic:'Adding Directed Numbers',
+    cards:[
+      {
+        angle:'Number Line Jump',
+        readCue:'Adding a positive number means moving right.',
+        readExample:'−2 + 3 means start at −2 and move 3 steps right.',
+        pictureCue:'Imagine a frog jumping along a number line.',
+        pictureExample:'🐸 −2 → −1 → 0 → 1 (lands on +1)',
+        tellCue:'Explain the rule in one sentence.',
+        tellExample:'"Start at the first number and jump right when adding a positive number."'
+      },
+      {
+        angle:'Lift Basement Floors',
+        readCue:'Treat negative numbers like basement floors below 0.',
+        readExample:'B3 (−3) going up 5 floors → lands on Floor 2 (+2)',
+        pictureCue:'Picture pressing the UP button inside a mall lift.',
+        pictureExample:'🛗 B3 → B2 → B1 → Ground (0) → Floor 1 → Floor 2!',
+        tellCue:'Explain the rule in one sentence.',
+        tellExample:'"Moving up from a negative floor crosses zero and lands on a positive floor."'
+      },
+      {
+        angle:'Temperature Rise',
+        readCue:'Adding a positive number makes the temperature warmer.',
+        readExample:'−5°C warms up by +2°C → −3°C (still below 0, but warmer)',
+        pictureCue:'Picture red liquid rising inside a thermometer.',
+        pictureExample:'🌡️ −5°C rises 2 steps to −3°C — closer to 0 means warmer!',
+        tellCue:'Explain the rule in one sentence.',
+        tellExample:'"Adding a positive number moves a negative value upward toward and past zero."'
+      }
+    ]
+  },
+  s_rbt_01:{
+    shortTopic:'Invention vs Innovation',
+    cards:[
+      {
+        angle:'Phone Evolution',
+        readCue:'Invention = brand new first. Innovation = upgrading an old one.',
+        readExample:'First telephone = Invention · Adding a camera to a phone = Innovation',
+        pictureCue:'Picture an old wired phone next to a modern smartphone.',
+        pictureExample:'📞 → 📱 The phone already existed; making it smarter is innovation!',
+        tellCue:'Explain the rule in one sentence.',
+        tellExample:'"An invention creates something brand new, while innovation improves an existing product."'
+      },
+      {
+        angle:'Bicycle Upgrade',
+        readCue:'Check if the base product already existed before.',
+        readExample:'First bicycle = Invention · Adding a battery motor (e-bike) = Innovation',
+        pictureCue:'Picture strapping an electric motor onto a normal bicycle.',
+        pictureExample:'🚲 → ⚡🚲 Same bicycle base, upgraded with new power = innovation!',
+        tellCue:'Explain the rule in one sentence.',
+        tellExample:'"Upgrading something that already exists with a useful new feature is innovation."'
+      },
+      {
+        angle:'Cleaning Tool',
+        readCue:'Spot the difference between first-ever and improved.',
+        readExample:'First broom = Invention · Robot vacuum = Innovation',
+        pictureCue:'Picture a broom evolving into a self-driving floor cleaner.',
+        pictureExample:'🧹 → 🤖 It solves the same job in a smarter, upgraded way.',
+        tellCue:'Explain the rule in one sentence.',
+        tellExample:'"Invention comes first; innovation makes an existing idea better or smarter."'
+      }
+    ]
+  },
+  s_sci_01:{
+    shortTopic:'Fair Tests & Manipulated Variable',
+    cards:[
+      {
+        angle:'Plant Sunlight Test',
+        readCue:'The manipulated variable is the ONE thing you change on purpose.',
+        readExample:'Put 3 identical plants in dark, shade, and bright sun → Light is changed.',
+        pictureCue:'Picture 3 twin pots kept equal, except each gets different light.',
+        pictureExample:'🪴 Same soil, same water — ONLY the sunlight changes. That is the manipulated variable!',
+        tellCue:'Explain the rule in one sentence.',
+        tellExample:'"The manipulated variable is the one factor we purposely change to test its effect."'
+      },
+      {
+        angle:'Toy Car Ramp',
+        readCue:'Spot the single setting you adjust before each run.',
+        readExample:'Test ramp height at 10 cm, 20 cm, 30 cm → Ramp height is changed.',
+        pictureCue:'Picture stacking 1, 2, then 3 books under the same ramp.',
+        pictureExample:'🚗 Same car, same floor — ONLY ramp height changes each try!',
+        tellCue:'Explain the rule in one sentence.',
+        tellExample:'"In a fair test, we change only one factor on purpose so we know what caused the result."'
+      },
+      {
+        angle:'Hot Tea Cup',
+        readCue:'Look for the factor with different test values.',
+        readExample:'Pour hot tea into paper, plastic, and metal cups → Cup material is changed.',
+        pictureCue:'Picture 3 cups side by side holding the same hot tea.',
+        pictureExample:'☕ Same tea amount, same starting heat — ONLY the cup material changes!',
+        tellCue:'Explain the rule in one sentence.',
+        tellExample:'"Whatever factor we deliberately vary across test runs is the manipulated variable."'
+      }
+    ]
+  },
+  s_sej_01:{
+    shortTopic:'Konsep & Sumber Sejarah',
+    cards:[
+      {
+        angle:'Origin of the Word',
+        readCue:'History words often come from older root meanings.',
+        readExample:'English "history" comes from Greek "historia" (inquiry / finding out).',
+        pictureCue:'Picture a detective asking questions and checking clues.',
+        pictureExample:'🔍 Historians investigate real clues to find out what truly happened!',
+        tellCue:'Explain the rule in one sentence.',
+        tellExample:'"History is an investigation into real past events using trustworthy sources."'
+      },
+      {
+        angle:'Primary Source',
+        readCue:'A primary source comes straight from that time period.',
+        readExample:'An old handwritten diary or stone carving = Primary source (Sumber primer)',
+        pictureCue:'Picture holding an original letter from 100 years ago.',
+        pictureExample:'📜 Written right when it happened — untouched first-hand proof!',
+        tellCue:'Explain the rule in one sentence.',
+        tellExample:'"Primary sources are original records created directly during the historical event."'
+      },
+      {
+        angle:'Time Units',
+        readCue:'Group years into neat time blocks.',
+        readExample:'10 years = 1 decade (dekad) · 100 years = 1 century (abad)',
+        pictureCue:'Picture 10 candles = 1 decade, 100 candles = 1 century.',
+        pictureExample:'📆 Grouping years into decades and centuries makes long timelines easy to read.',
+        tellCue:'Explain the rule in one sentence.',
+        tellExample:'"Historians group years into decades and centuries to organise the past clearly."'
+      }
+    ]
+  }
+}
+
+export function getReviewedCard(lessonId:string,isStd4:boolean,count:number,fallbackTitle?:string):ReadingCard{
+  const set=LESSON_EXAMPLES[lessonId]
+  if(set && set.cards.length>0){
+    const c=set.cards[count%set.cards.length]
+    return {
+      topic:set.shortTopic,
+      angle:c.angle,
+      read:{label:STEP_LABELS.read,cue:c.readCue,example:c.readExample},
+      picture:{label:STEP_LABELS.picture,cue:c.pictureCue,example:c.pictureExample},
+      tell:{label:STEP_LABELS.tell,cue:c.tellCue,example:c.tellExample},
+      source:'guide'
+    }
+  }
+  const cleanTopic=(fallbackTitle||'This Topic').replace(/^.*:\s*/,'').slice(0,36)
+  return {
+    topic:cleanTopic,
+    angle:'Quick Guide',
+    read:{label:STEP_LABELS.read,cue:'Read one short line at a time.',example:isStd4?'Spot the 1 main rule before clicking next.':'Spot the 1 key rule before moving to the quiz.'},
+    picture:{label:STEP_LABELS.picture,cue:'Imagine a quick picture.',example:isStd4?'Picture a simple everyday scene showing how it works.':'Picture a real-life example showing why the rule works.'},
+    tell:{label:STEP_LABELS.tell,cue:'Say it in one simple sentence.',example:'Explain the main rule in your own short words with the book closed.'},
+    source:'guide'
+  }
+}
+
+export function getSampleTellSentences(lessonId:string):string[]{
+  const set=LESSON_EXAMPLES[lessonId]
+  if(!set) return []
+  return set.cards.map(c=>c.tellExample)
+}
