@@ -1167,3 +1167,50 @@ test('Phase 1B Audit Regressions (P0-A, P0-B, P0-C): server-side Teach-Back & re
     assert.equal(sql.prepare('SELECT COUNT(*) AS n FROM xp_adjustments WHERE student_id=?').get(john.student_id).n,0)
   }
 })
+
+test('P0-B mocked Gemini collision filter: blocks short English answers (won/so) and fractions across tutorHelp, readingExample, and coachWrongAnswer',async t=>{
+  const {api,login,env,sql}=fixture(t)
+  const {coachWrongAnswer}=await import('../backend/src/ai.ts')
+  env.GEMINI_API_KEY='synthetic-test-key'
+
+  const origFetch=globalThis.fetch
+  t.after(()=>{globalThis.fetch=origFetch})
+
+  let mockPayload={helpText:'The answer is 1/2 because two fourths simplify to 1/2.'}
+  globalThis.fetch=async()=>new Response(JSON.stringify({
+    candidates:[{content:{parts:[{text:JSON.stringify(mockPayload)}]}}]
+  }),{status:200,headers:{'Content-Type':'application/json'}})
+
+  // 1. j_math_01: mocked Gemini leaking "1/2" in tutorHelp and readingExample is rejected
+  sql.exec("UPDATE lesson_versions SET retired_at=1 WHERE lesson_id!='j_math_01'")
+  await login('john')
+  const dMath=await api('session/daily',{})
+  const helpMath=await api('tutor/help',{instanceId:dMath.item.instanceId,kind:'simpler'})
+  assert.doesNotMatch(helpMath.helpText,/(?<![\d/])1\/2(?![\d/])/,'tutorHelp must reject Gemini output leaking 1/2')
+
+  mockPayload={readExample:'1/2 = 2/4',pictureExample:'🍕 Half a pizza is 1/2',tellExample:'"Two quarters equals 1/2"'}
+  const exMath=await api('tutor/reading-example',{instanceId:dMath.item.instanceId,count:0})
+  assert.equal(exMath.source,'guide','Leaking Gemini readingExample must fall back to safe reviewed guide')
+  assert.doesNotMatch(`${exMath.read.example} ${exMath.picture.example} ${exMath.tell.example}`,/(?<![\d/])(1\/2|2\/4|3\/6)(?![\d/])/)
+
+  // 2. coachWrongAnswer: mocked Gemini leaking short English answers ("won", "so") is rejected
+  mockPayload={hint:'Since the team won yesterday, write won as your answer.'}
+  const coachedShort=await coachWrongAnswer(env,{
+    yearLevel:'Tingkatan 1',subject:'English',language:'en',
+    question:'Complete the past tense verb: Our school team ___ the match yesterday.',
+    studentAnswer:'win',
+    defaultHint:'Check the irregular past tense of win.',
+    acceptedAnswers:['won']
+  })
+  assert.doesNotMatch(coachedShort,/\bwon\b/i,'coachWrongAnswer must block short 3-letter English answer leak')
+
+  mockPayload={hint:'Use so because it shows a result.'}
+  const coachedTwoLetter=await coachWrongAnswer(env,{
+    yearLevel:'Tingkatan 1',subject:'English',language:'en',
+    question:'It rained heavily, ___ we stayed indoors.',
+    studentAnswer:'but',
+    defaultHint:'Pick the connector that shows a result, so the sentence links cause and effect.',
+    acceptedAnswers:['so']
+  })
+  assert.doesNotMatch(coachedTwoLetter,/\bso\b/i,'coachWrongAnswer must block 2-letter answer leak even in defaultHint fallback')
+})

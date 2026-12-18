@@ -48,6 +48,7 @@ export function DemoPreview(){
   const [passcode,setPasscode]=useState('')
   const [authError,setAuthError]=useState('')
   const [authBusy,setAuthBusy]=useState(false)
+  const [logoutFailed,setLogoutFailed]=useState(false)
   const [error,setError]=useState('')
   const [level,setLevel]=useState('Standard 4')
   const [lessonId,setLessonId]=useState('')
@@ -101,12 +102,30 @@ export function DemoPreview(){
     if(!passcode.trim() || authBusy) return
     setAuthBusy(true)
     setAuthError('')
+    setLogoutFailed(false)
     try{
       await api('parent/login',{passcode:passcode.trim()})
       setPasscode('')
       loadDemo()
     }catch(err){
       setAuthError(err instanceof ApiError && err.status===429?'Too many tries — wait a moment and try again.':'Wrong parent passcode.')
+    }finally{
+      setAuthBusy(false)
+    }
+  }
+
+  async function lockDemo(){
+    // Hide demo content immediately before awaiting network logout
+    setLessons([])
+    setNeedsParentAuth(true)
+    setAuthBusy(true)
+    setAuthError('')
+    setLogoutFailed(false)
+    try{
+      await api('parent/logout',{})
+    }catch{
+      setLogoutFailed(true)
+      setAuthError('Demo view is hidden, but the server could not clear your parent session yet. Retry Lock or close this tab so reloading does not unlock it.')
     }finally{
       setAuthBusy(false)
     }
@@ -169,10 +188,7 @@ export function DemoPreview(){
         Poi <h1 className="text-base font-medium m-0 inline">Parent Demo Preview</h1>
       </div>
       <div className="row" style={{gap:'8px',alignItems:'center'}}>
-        {!needsParentAuth && <button type="button" className="demo-link" style={{cursor:'pointer',background:'transparent'}} onClick={async()=>{
-          try{ await api('parent/logout',{}) }catch{}
-          setLessons([]); setNeedsParentAuth(true)
-        }}>🔒 Lock Demo</button>}
+        {!needsParentAuth && <button type="button" className="demo-link" style={{cursor:'pointer',background:'transparent'}} onClick={lockDemo}>🔒 Lock Demo</button>}
         <a className="demo-link" href="/">Open student login →</a>
       </div>
     </header>
@@ -192,7 +208,10 @@ export function DemoPreview(){
         </label>
         <button type="submit" className="primary" disabled={authBusy || !passcode.trim()}>{authBusy?'Unlocking…':'Unlock Demo →'}</button>
       </form>
-      {authError && <p role="alert" className="text-[#9b1c1c] font-bold m-0">{authError}</p>}
+      {authError && <div role="alert" className="space-y-2">
+        <p className="text-[#9b1c1c] font-bold m-0">{authError}</p>
+        {logoutFailed && <button type="button" disabled={authBusy} onClick={lockDemo}>{authBusy?'Locking…':'Retry Lock Session'}</button>}
+      </div>}
     </section>}
     {error && !needsParentAuth && <section className="paper"><p role="alert">{error}</p></section>}
 

@@ -192,8 +192,10 @@ export async function submit(env:Env,s:Student,b:Row,t=now()){
     if(lockedMode){
       actions.push(stmt(db,'INSERT OR IGNORE INTO instance_modes(instance_id,student_id,mode,typo_used,locked_at) VALUES(?,?,?,0,?)',retry.row.instance_id,id,lockedMode,t))
     }
+    const retryAccepted:string[]=(key?.retryVariants?.[cycle]?.acceptedAnswers??[]).flatMap((a:string|Row)=>
+      typeof a==='string'?[a]:[a?.simplified,a?.traditional,a?.pinyin].filter((x):x is string=>typeof x==='string'))
     const coachedHint=(cycle===0 && !isReflection && env.GEMINI_API_KEY)
-      ?await coachWrongAnswer(env,{yearLevel:s.year_level,subject:String(pub.subject??''),language:String(pub.language??'en'),question:String(prompt.text??''),studentAnswer:answer.trim(),defaultHint:String(card.hint)})
+      ?await coachWrongAnswer(env,{yearLevel:s.year_level,subject:String(pub.subject??''),language:String(pub.language??'en'),question:String(prompt.text??''),studentAnswer:answer.trim(),defaultHint:String(card.hint),acceptedAnswers:[...new Set([...acceptedStrings,...retryAccepted])]})
       :card.hint
     const retryItem=item(retry.row,coachedHint,await shuffleSeed(env.ATTEMPT_SECRET,retry.row.instance_id))
     if(base.role==='diagnostic' && !isReflection){
