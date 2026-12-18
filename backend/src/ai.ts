@@ -283,71 +283,50 @@ Tutor note: ${preStep.slice(0,360)}
 
 type ReadingExampleItem={topic:string,step1:string,step2:string,step3:string}
 
-const STD4_FALLBACK_EXAMPLES:ReadingExampleItem[]=[
-  {
-    topic:'Melting Ice (Science)',
-    step1:'Read 1 short bite: "When ice gets warm, it melts into liquid water."',
-    step2:'Picture holding an ice cube in the hot sun. Watch it drip and shrink into a puddle on your hand!',
-    step3:'Close the book and tell a friend: "Heat turns hard ice into liquid water."'
-  },
-  {
-    topic:'Comparing Big Numbers (Math)',
-    step1:'Read 1 short bite: "To compare two big numbers, check the biggest place value on the left first."',
-    step2:'Picture two tall Lego towers of RM1,000 blocks. You look at the tallest stack first, not the tiny coins!',
-    step3:'Close the book and tell a friend: "Always check the leftmost digit first to see which number is bigger."'
-  },
-  {
-    topic:'Why Plants Need Sunlight (Science)',
-    step1:'Read 1 short bite: "Green leaves use sunlight and water to make food for the plant."',
-    step2:'Picture a tiny kitchen inside a green leaf. The sun turns on the stove so the leaf can cook plant food!',
-    step3:'Close the book and tell a friend: "Without sunlight, a plant cannot cook its own food."'
-  },
-  {
-    topic:'Sharing Equally / Division (Math)',
-    step1:'Read 1 short bite: "Division means splitting a total into equal groups."',
-    step2:'Picture 12 biscuits and 3 friends. Give 1 biscuit to each friend in rounds until all 12 are shared fairly — 4 each!',
-    step3:'Close the book and tell a friend: "Dividing is just sharing things out equally so everyone gets the same."'
-  },
-  {
-    topic:'Cause & Effect in a Story (English / BM)',
-    step1:'Read 1 short bite: "Ali forgot his umbrella, so his school bag got wet in the rain."',
-    step2:'Picture Ali running home in the rain holding his bag over his head — soaked!',
-    step3:'Close the book and tell a friend: "Because he left his umbrella behind, his bag got wet."'
-  }
+const READING_ANGLES=[
+  {name:'Everyday Life',hint:'Use a super simple home, kitchen, school bag, or playground scene to explain this exact lesson rule.'},
+  {name:'Game / Sports',hint:'Use a football, swimming, video game, or race analogy to explain this exact lesson rule.'},
+  {name:'Mental Picture',hint:'Use a vivid cartoon or visual object picture (blocks, stairs, lift floors, jars) to explain this exact lesson rule.'},
+  {name:'Money / Snacks',hint:'Use coins, pocket money, biscuits, or sharing snacks with friends to explain this exact lesson rule.'},
+  {name:'Spot the Mistake',hint:'Show a funny wrong guess about this exact lesson rule first, then show the simple right logic.'},
+  {name:'What-If Twist',hint:'Ask "what if one thing changes?" on this exact lesson rule so the student sees WHY the rule works.'}
 ]
 
-const FORM1_FALLBACK_EXAMPLES:ReadingExampleItem[]=[
-  {
-    topic:'Negative Numbers (Math)',
-    step1:'Ask: "Why is −2 actually bigger than −5?"',
-    step2:'Chain: Think of basement lift floors → B2 (−2) is higher and closer to ground floor (0) than B5 (−5) → higher floor = bigger number.',
-    step3:'What-If & Tell: "What if the temperature drops 3°C from −2°C? It goes down to −5°C. So closer to 0 on the negative side means bigger."'
-  },
-  {
-    topic:'Cells as Building Blocks (Science)',
-    step1:'Ask: "Why do living things need cells to survive?"',
-    step2:'Chain: Every organ is built from tiny cells → each cell takes in nutrients and makes energy → without working cells, the organ stops.',
-    step3:'What-If & Tell: "What if a plant cell had no chloroplast? It could not make food from sunlight. Cells are the mini-factories that keep us alive."'
-  },
-  {
-    topic:'Map Scale (Geografi)',
-    step1:'Ask: "How does a tiny paper map show a whole town accurately?"',
-    step2:'Chain: Real distance is shrunk by a fixed ratio (e.g., 1 cm = 1 km) → every road shrinks by the same rule → shapes and ratios stay true.',
-    step3:'What-If & Tell: "What if a road is 3 cm on a 1 cm : 1 km map? Then it is 3 km in real life. Scale just shrinks real distance evenly."'
-  },
-  {
-    topic:'Step-by-Step Algorithms (ASK / RBT)',
-    step1:'Ask: "Why does the order of steps matter in a computer program?"',
-    step2:'Chain: A computer follows instructions strictly line by line → if step 2 runs before step 1 prepares the data → the output breaks.',
-    step3:'What-If & Tell: "What if you brush your teeth before putting toothpaste on? Wrong order breaks the result—algorithms need clear sequence."'
-  },
-  {
-    topic:'Historical Cause & Effect (Sejarah)',
-    step1:'Ask: "Why did early kingdoms grow near rivers and sea ports?"',
-    step2:'Chain: Rivers give fresh water + easy boat transport → traders gather at the port → the town grows rich and powerful.',
-    step3:'What-If & Tell: "What if a port silted up and ships could not enter? Trade would move elsewhere. Location drove trade and power."'
+function buildTopicFallback(isStd4:boolean,lessonTitle:string,preStep:string,count:number):ReadingExampleItem{
+  const angle=READING_ANGLES[count%READING_ANGLES.length]
+  const chunks=preStep.trim().split(/(?<=[.!?。！？;；])\s+|(?:\s*[→—]\s*)/).map(s=>s.trim()).filter(Boolean)
+  const bite=chunks[0]||preStep.trim()||lessonTitle
+  if(isStd4){
+    const step2ByAngle=[
+      `Picture using "${lessonTitle}" at home or school — turn the key idea into a tiny movie in your head: ${bite}`,
+      `Picture "${lessonTitle}" like a game rule before a match — if you know this one rule, you score easily!`,
+      `Close your eyes and draw a simple cartoon for "${lessonTitle}" with just 2 things happening.`,
+      `Imagine explaining "${lessonTitle}" using snacks, toys, or pocket money on your table.`,
+      `Imagine a friend got "${lessonTitle}" backwards! What tiny clue in "${bite}" fixes their mistake?`,
+      `Imagine changing one small number or word in "${lessonTitle}" — what changes right away?`
+    ]
+    return {
+      topic:`${lessonTitle} · Angle: ${angle.name}`,
+      step1:`Read just this 1 small bite of today’s topic: "${bite}"`,
+      step2:step2ByAngle[count%step2ByAngle.length],
+      step3:`Close the book and tell a friend in 1 simple sentence: what is the main idea of "${lessonTitle}"?`
+    }
   }
-]
+  const step2ByAngle=[
+    `Link today’s rule from "${lessonTitle}" to real life: Cause → Rule ("${bite}") → Result.`,
+    `Treat "${lessonTitle}" like a game/tactic rule: Input condition → "${bite}" → Output.`,
+    `Picture "${lessonTitle}" step by step visually: First spot the starting point → apply the rule → see the result.`,
+    `Connect "${lessonTitle}" to a daily trade-off (like budget/time/distance) to see why "${bite}" must hold true.`,
+    `Spot the trap on "${lessonTitle}": what happens if someone ignores the rule in "${bite}"?`,
+    `Test "${lessonTitle}" with a quick What-If: change one condition in "${bite}" and trace what shifts.`
+  ]
+  return {
+    topic:`${lessonTitle} · Angle: ${angle.name}`,
+    step1:`Focus on today’s topic: Why or how does "${lessonTitle}" work?`,
+    step2:step2ByAngle[count%step2ByAngle.length],
+    step3:`Close the notes and explain "${lessonTitle}" in 1–2 own sentences — include what happens if one condition changes.`
+  }
+}
 
 export async function readingExample(env:Env,s:Student,b:Row){
   shape(b,'instanceId count')
@@ -365,41 +344,46 @@ export async function readingExample(env:Env,s:Student,b:Row){
   const lessonTitle=String(pub.title??'')
   const preStep=String(q?.preStep??'')
   const isStd4=s.year_level==='Standard 4'
+  const angle=READING_ANGLES[count%READING_ANGLES.length]
 
   const labels=isStd4
     ?{step1Label:'👀 1. How to Read',step2Label:'🎨 2. How to Picture',step3Label:'🗣️ 3. How to Tell'}
     :{step1Label:'❓ 1. How to Question',step2Label:'🔗 2. How to Chain',step3Label:'🔄 3. How to What-If & Tell'}
 
-  const bank=isStd4?STD4_FALLBACK_EXAMPLES:FORM1_FALLBACK_EXAMPLES
-  const fb=bank[count%bank.length]
+  const fb=buildTopicFallback(isStd4,lessonTitle,preStep,count)
 
   if(env.GEMINI_API_KEY){
     const systemPrompt=isStd4
-      ?`You are a warm Malaysian study-skills coach teaching a child how to use the "Read → Picture → Tell" Smart Reading method.
-LEVEL RULE: Explain in VERY SIMPLE Standard 3 level English (9-year-old friendly: very short sentences, everyday kid things like toys, snacks, football, water, Lego — ZERO hard textbook words).
-CRITICAL SAFETY RULE: Use a DIFFERENT everyday mini-example related to the subject (NEVER solve, copy, or give away the exact answer to the student's quiz question). Make example #${count+1} fresh and different from earlier examples.
-Return strict JSON only: {"topic":"short 2-4 word title","step1":"1-2 very short sentences showing how to read 1 small bite","step2":"1-2 very short sentences showing how to picture it like a cartoon in the mind","step3":"1 very short own-words sentence showing how to close the book and tell a friend"}`
-      :`You are a warm Malaysian study-skills coach teaching a young teen how to use the "Question → Chain → What-If" Smart Reading method.
-LEVEL RULE: Explain in very clear, simple Standard 6 / beginner Form 1 English (short, plain sentences using everyday analogies like football, lift floors, games, phone battery — ZERO dry textbook jargon).
-CRITICAL SAFETY RULE: Use a DIFFERENT everyday mini-example related to the subject (NEVER solve, copy, or give away the exact answer to the student's quiz question). Make example #${count+1} fresh and different from earlier examples.
-Return strict JSON only: {"topic":"short 2-4 word title","step1":"1 short Focus Question asking why/how","step2":"1-2 short sentences showing Cause -> Rule -> Result","step3":"1-2 short sentences asking What-If and summarizing in own words"}`
+      ?`You are a warm Malaysian study-skills coach helping a child learn how to smart-read THIS EXACT lesson topic using "Read → Picture → Tell".
+STRICT TOPIC RULE: Your example MUST stay 100% directly on THIS EXACT lesson topic and tutor rule — NEVER switch to an unrelated topic!
+ANGLE RULE: For attempt #${count+1}, use the "${angle.name}" angle: ${angle.hint}
+LEVEL RULE: Write in VERY SIMPLE Standard 3 level English (9-year-old friendly: very short sentences, easy everyday words — ZERO hard textbook jargon).
+SAFETY RULE: Explain the concept/logic of the topic clearly, NEVER solve or reveal the exact final answer to the student's quiz question.
+Return strict JSON only: {"topic":"${lessonTitle.slice(0,32)} · ${angle.name}","step1":"1-2 very short sentences showing which bite of THIS topic to read first","step2":"1-2 very short sentences showing how to picture THIS exact rule using the ${angle.name} angle","step3":"1 very short own-words sentence showing how to close the book and tell this exact rule to a friend"}`
+      :`You are a warm Malaysian study-skills coach helping a young teen learn how to smart-read THIS EXACT lesson topic using "Question → Chain → What-If".
+STRICT TOPIC RULE: Your example MUST stay 100% directly on THIS EXACT lesson topic and tutor rule — NEVER switch to an unrelated topic!
+ANGLE RULE: For attempt #${count+1}, use the "${angle.name}" angle: ${angle.hint}
+LEVEL RULE: Write in very clear, simple Standard 6 / beginner Form 1 English (short, plain sentences — ZERO dry textbook jargon).
+SAFETY RULE: Explain the concept/logic of the topic clearly, NEVER solve or reveal the exact final answer to the student's quiz question.
+Return strict JSON only: {"topic":"${lessonTitle.slice(0,32)} · ${angle.name}","step1":"1 short Focus Question about THIS exact lesson topic","step2":"1-2 short sentences showing Cause -> Rule -> Result for THIS topic using the ${angle.name} angle","step3":"1-2 short sentences asking a What-If on THIS topic and summarizing in own words"}`
     const userPrompt=`Subject: ${subject}
-Lesson title: ${lessonTitle}
-Tutor note theme (for context only, do NOT reveal quiz answers): ${preStep.slice(0,260)}
-Requested example number: ${count+1}`
-    const ai=await callGeminiJson<ReadingExampleItem>(env,systemPrompt,userPrompt,320)
+EXACT Lesson topic (stay strictly on this topic!): ${lessonTitle}
+Tutor note rule to explain: ${preStep.slice(0,360)}
+Angle to use (#${count+1}): ${angle.name}`
+    const ai=await callGeminiJson<ReadingExampleItem>(env,systemPrompt,userPrompt,340)
     if(ai && typeof ai.step1==='string' && typeof ai.step2==='string' && typeof ai.step3==='string'
       && ai.step1.trim() && ai.step2.trim() && ai.step3.trim()){
       return json({
-        topic:(typeof ai.topic==='string' && ai.topic.trim()?ai.topic.trim().slice(0,60):`${subject} Example #${count+1}`),
+        topic:`${lessonTitle.slice(0,40)} · ${angle.name}`,
         ...labels,
         step1:ai.step1.trim().slice(0,260),
         step2:ai.step2.trim().slice(0,260),
         step3:ai.step3.trim().slice(0,260),
-        source:'gemini'
+        source:'gemini',
+        angle:angle.name
       })
     }
   }
 
-  return json({...fb,...labels,source:'guide'})
+  return json({...fb,...labels,source:'guide',angle:angle.name})
 }

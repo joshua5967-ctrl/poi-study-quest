@@ -5,7 +5,8 @@ export type ReadingExampleData={
   step1Label:string,step1:string,
   step2Label:string,step2:string,
   step3Label:string,step3:string,
-  source?:'gemini'|'guide'
+  source?:'gemini'|'guide',
+  angle?:string
 }
 
 export function splitReadingChunks(text:string):string[]{
@@ -18,107 +19,51 @@ export function splitReadingChunks(text:string):string[]{
   return [clean]
 }
 
-const STD4_STARTER_EXAMPLES:ReadingExampleData[]=[
-  {
-    topic:'Example 1 · Melting Ice (Easy Science)',
-    step1Label:'👀 1. How to Read',
-    step1:'Read 1 small bite: "When ice gets warm, it melts into liquid water."',
-    step2Label:'🎨 2. How to Picture',
-    step2:'Close your eyes and picture holding an ice cube in the hot sun. Watch it drip and shrink into a puddle on your hand!',
-    step3Label:'🗣️ 3. How to Tell (Book Closed)',
-    step3:'Tell a friend in your own simple words: "Heat turns hard ice into liquid water."'
-  },
-  {
-    topic:'Example 2 · Comparing Big Numbers (Easy Math)',
-    step1Label:'👀 1. How to Read',
-    step1:'Read 1 small bite: "To compare big numbers, check the biggest place value on the left first."',
-    step2Label:'🎨 2. How to Picture',
-    step2:'Picture two tall towers of RM1,000 blocks. You look at the tallest stack first, not the tiny 10-sen coins!',
-    step3Label:'🗣️ 3. How to Tell (Book Closed)',
-    step3:'Tell a friend in your own simple words: "Always check the leftmost number first to see which is bigger."'
-  }
-]
+const ANGLE_NAMES=['Everyday Life','Game / Sports','Mental Picture','Money / Snacks','Spot the Mistake','What-If Twist']
 
-const STD4_EXTRA_DEMO_EXAMPLES:ReadingExampleData[]=[
-  {
-    topic:'Example 3 · Green Leaves & Sunlight',
-    step1Label:'👀 1. How to Read',
-    step1:'Read 1 small bite: "Green leaves use sunlight and water to make food for the plant."',
-    step2Label:'🎨 2. How to Picture',
-    step2:'Picture a tiny kitchen inside a leaf. The sun turns on the stove so the leaf can cook plant food!',
-    step3Label:'🗣️ 3. How to Tell (Book Closed)',
-    step3:'Tell a friend: "Without sunlight, a plant cannot cook its own food."'
-  },
-  {
-    topic:'Example 4 · Sharing Equally (Division)',
-    step1Label:'👀 1. How to Read',
-    step1:'Read 1 small bite: "Division means splitting a total into equal groups."',
-    step2Label:'🎨 2. How to Picture',
-    step2:'Picture 12 biscuits and 3 friends. Give 1 biscuit each in rounds until all 12 are shared fairly — 4 each!',
-    step3Label:'🗣️ 3. How to Tell (Book Closed)',
-    step3:'Tell a friend: "Dividing just means sharing equally so everyone gets the same."'
-  },
-  {
-    topic:'Example 5 · Cause & Effect in a Story',
-    step1Label:'👀 1. How to Read',
-    step1:'Read 1 small bite: "Ali forgot his umbrella, so his school bag got wet in the rain."',
-    step2Label:'🎨 2. How to Picture',
-    step2:'Picture Ali running home in heavy rain holding his bag over his head — soaked!',
-    step3Label:'🗣️ 3. How to Tell (Book Closed)',
-    step3:'Tell a friend: "Because he left his umbrella behind, his bag got wet."'
+function buildTopicCard(isStd4:boolean,lessonTitle:string,text:string,angleIdx:number):ReadingExampleData{
+  const angle=ANGLE_NAMES[angleIdx%ANGLE_NAMES.length]
+  const chunks=splitReadingChunks(text)
+  const bite=chunks[0]||text.trim()||lessonTitle
+  if(isStd4){
+    const step2=[
+      `Picture "${lessonTitle}" at home or school — turn "${bite}" into a tiny 3-second cartoon in your head.`,
+      `Picture "${lessonTitle}" like a game rule before a match: remember "${bite}" so you know your next move!`,
+      `Close your eyes and draw a simple mental picture for "${lessonTitle}" using just 2 objects.`,
+      `Imagine showing "${lessonTitle}" using snacks, toys, or coins on your table so you can see "${bite}".`,
+      `Imagine a friend got "${lessonTitle}" backwards — what simple clue in "${bite}" fixes their mistake?`,
+      `Imagine changing one small word or number in "${lessonTitle}" — what changes right away?`
+    ]
+    return {
+      topic:`${lessonTitle} · Angle: ${angle}`,
+      angle,
+      step1Label:'👀 1. How to Read',
+      step1:`Read just this 1 small bite of today’s topic: "${bite}"`,
+      step2Label:'🎨 2. How to Picture',
+      step2:step2[angleIdx%step2.length],
+      step3Label:'🗣️ 3. How to Tell (Book Closed)',
+      step3:`Close the book and tell a friend in 1 simple sentence: what is the main idea of "${lessonTitle}"?`
+    }
   }
-]
-
-const FORM1_STARTER_EXAMPLES:ReadingExampleData[]=[
-  {
-    topic:'Example 1 · Negative Numbers (Easy Math)',
+  const step2=[
+    `Link today’s rule from "${lessonTitle}" to real life: Cause → Rule ("${bite}") → Result.`,
+    `Treat "${lessonTitle}" like a game/tactic rule: Condition → "${bite}" → Outcome.`,
+    `Picture "${lessonTitle}" step by step: starting point → apply the rule → final result.`,
+    `Connect "${lessonTitle}" to a daily trade-off (time, cost, distance, or score) to see why "${bite}" must work.`,
+    `Spot the common trap in "${lessonTitle}": what breaks if someone ignores "${bite}"?`,
+    `Test "${lessonTitle}" with a What-If: change one condition in "${bite}" and trace what shifts.`
+  ]
+  return {
+    topic:`${lessonTitle} · Angle: ${angle}`,
+    angle,
     step1Label:'❓ 1. How to Question',
-    step1:'Ask first: "Why is −2 actually bigger than −5?"',
+    step1:`Focus on today’s topic: Why or how does "${lessonTitle}" work?`,
     step2Label:'🔗 2. How to Chain (Cause → Rule → Result)',
-    step2:'Picture basement lift floors: B2 (−2) is higher and closer to ground floor (0) than B5 (−5) → higher floor = bigger number.',
+    step2:step2[angleIdx%step2.length],
     step3Label:'🔄 3. How to What-If & Tell (Book Closed)',
-    step3:'What if it gets 3°C colder from −2°C? You drop to −5°C. So on the negative side, closer to 0 means bigger.'
-  },
-  {
-    topic:'Example 2 · Plants & Sunlight (Easy Science)',
-    step1Label:'❓ 1. How to Question',
-    step1:'Ask first: "Why do plants turn yellow in a dark cupboard?"',
-    step2Label:'🔗 2. How to Chain (Cause → Rule → Result)',
-    step2:'No sunlight → leaves cannot make food → the plant runs out of energy and droops.',
-    step3Label:'🔄 3. How to What-If & Tell (Book Closed)',
-    step3:'What if we move it near a sunny window? It gets light and makes food again — sunlight powers plant food.'
+    step3:`Close the notes and explain "${lessonTitle}" in 1–2 own sentences — including what shifts if one condition changes.`
   }
-]
-
-const FORM1_EXTRA_DEMO_EXAMPLES:ReadingExampleData[]=[
-  {
-    topic:'Example 3 · Map Scale (Geografi)',
-    step1Label:'❓ 1. How to Question',
-    step1:'Ask first: "How does a small paper map show a whole town accurately?"',
-    step2Label:'🔗 2. How to Chain (Cause → Rule → Result)',
-    step2:'Every real distance shrinks by the same ratio (e.g. 1 cm = 1 km) → all roads keep their true proportions.',
-    step3Label:'🔄 3. How to What-If & Tell (Book Closed)',
-    step3:'What if a road is 3 cm on a 1 cm : 1 km map? Then it is 3 km in real life. Scale shrinks distance evenly.'
-  },
-  {
-    topic:'Example 4 · Step Order in Code (ASK / RBT)',
-    step1Label:'❓ 1. How to Question',
-    step1:'Ask first: "Why does the order of steps matter in a computer program?"',
-    step2Label:'🔗 2. How to Chain (Cause → Rule → Result)',
-    step2:'Computers follow steps strictly one by one → if step 2 runs before step 1 sets up the value → the answer breaks.',
-    step3Label:'🔄 3. How to What-If & Tell (Book Closed)',
-    step3:'What if you brush your teeth before putting toothpaste on? Wrong order breaks the result — algorithms need sequence.'
-  },
-  {
-    topic:'Example 5 · Why Ports Grew Rich (Sejarah)',
-    step1Label:'❓ 1. How to Question',
-    step1:'Ask first: "Why did early kingdoms grow near rivers and sea ports?"',
-    step2Label:'🔗 2. How to Chain (Cause → Rule → Result)',
-    step2:'Rivers give water + easy boat travel → traders meet at the port → trade grows and the town gets rich.',
-    step3Label:'🔄 3. How to What-If & Tell (Book Closed)',
-    step3:'What if ships could no longer enter the river? Trade would move away — location drove trade and power.'
-  }
-]
+}
 
 export function SmartReadingGuide({isStd4,lessonTitle,language,text,onRequestExample,isDemo}:{
   isStd4:boolean,
@@ -128,32 +73,30 @@ export function SmartReadingGuide({isStd4,lessonTitle,language,text,onRequestExa
   onRequestExample?:(count:number)=>Promise<ReadingExampleData>,
   isDemo?:boolean
 }){
-  const starters=isStd4?STD4_STARTER_EXAMPLES:FORM1_STARTER_EXAMPLES
-  const demoExtras=isStd4?STD4_EXTRA_DEMO_EXAMPLES:FORM1_EXTRA_DEMO_EXAMPLES
   const [open,setOpen]=useState(false)
-  const [examples,setExamples]=useState<ReadingExampleData[]>(starters)
+  const [examples,setExamples]=useState<ReadingExampleData[]>(()=>[buildTopicCard(isStd4,lessonTitle,text,0)])
   const [busy,setBusy]=useState(false)
   const [err,setErr]=useState('')
-  const [aiCount,setAiCount]=useState(0)
+  const [count,setCount]=useState(1)
 
-  async function requestMore(){
+  async function requestAnotherAngle(){
     if(busy) return
     setErr('')
     if(onRequestExample){
       setBusy(true)
       try{
-        const next=await onRequestExample(aiCount)
+        const next=await onRequestExample(count)
         setExamples(prev=>[...prev,next])
-        setAiCount(c=>c+1)
+        setCount(c=>c+1)
       }catch{
-        setErr('Could not load a new example right now—try pressing again!')
+        setErr('Could not load another angle right now—try pressing again!')
       }finally{
         setBusy(false)
       }
     }else{
-      const extra=demoExtras[aiCount%demoExtras.length]
-      setExamples(prev=>[...prev,{...extra,topic:`Gemini Example #${aiCount+3} · ${extra.topic.replace(/^Example \d+ · /,'')}`,source:'guide'}])
-      setAiCount(c=>c+1)
+      const next=buildTopicCard(isStd4,lessonTitle,text,count)
+      setExamples(prev=>[...prev,next])
+      setCount(c=>c+1)
     }
   }
 
@@ -163,15 +106,15 @@ export function SmartReadingGuide({isStd4,lessonTitle,language,text,onRequestExa
         {isStd4?'🧠 Smart Reading Habit: Read → Picture → Tell':'🧠 Smart Reading Habit: Question → Chain → What-If'}
       </div>
       <button type="button" className="smart-ex-toggle" aria-expanded={open} onClick={()=>setOpen(v=>!v)}>
-        {open?'Hide Step-by-Step Examples':'📖 Show Me How (Examples)'}
+        {open?'Hide Topic Guide':'✨ Guide Me on This Topic'}
       </button>
     </div>
 
     {open && <div className="smart-ex-drawer">
       <p className="smart-ex-intro">
         {isStd4
-          ?'New to this? See how easy the 3 steps are! Press the button below anytime for more super-simple examples from Gemini (no limit).'
-          :'New to this? See how the 3 steps turn reading into clear logic! Press the button below anytime for more simple examples from Gemini (no limit).'}
+          ?`Every example below stays strictly on "${lessonTitle}" in super-simple words (Standard 3 level). Press the button anytime to see another angle on this same topic!`
+          :`Every example below stays strictly on "${lessonTitle}" in clear, plain words. Press the button anytime to explore another angle on this same topic!`}
       </p>
       <div className="smart-ex-list">
         {examples.map((ex,idx)=><div key={idx} className="smart-ex-card">
@@ -186,10 +129,10 @@ export function SmartReadingGuide({isStd4,lessonTitle,language,text,onRequestExa
       </div>
       {err && <p className="m-0 text-xs text-[#9b1c1c]" role="alert">{err}</p>}
       <div className="smart-ex-actions">
-        <button type="button" className="primary" disabled={busy} onClick={()=>void requestMore()}>
-          {busy?'✨ Gemini is writing a simple example…':'✨ Ask Gemini for Another Example (No Limit)'}
+        <button type="button" className="primary" disabled={busy} onClick={()=>void requestAnotherAngle()}>
+          {busy?'✨ Gemini is writing another angle on this topic…':'✨ Show Another Angle on This Topic (No Limit)'}
         </button>
-        {isDemo && <span className="text-xs text-[#4f6f62]">Demo cycles sample cards · Live student app asks Gemini live!</span>}
+        {isDemo && <span className="text-xs text-[#4f6f62]">Demo previews topic-angle cards · Live student app asks Gemini live!</span>}
       </div>
     </div>}
 
