@@ -218,6 +218,8 @@ export async function submitTeachback(env:Env,s:Student,b:Row,t=now()){
     FROM question_instances i JOIN lesson_versions v USING(lesson_id,version)
     WHERE i.instance_id=? AND i.student_id=?`,instanceId,s.student_id).first<Row>()
   if(!row || row.closed_at!==null) fail(404,'NOT_FOUND')
+  const alreadyLocked=await stmt(env.DB,'SELECT 1 FROM quiz_locks WHERE instance_id=?',instanceId).first<Row>()
+  if(alreadyLocked) fail(409,'QUIZ_ALREADY_LOCKED')
 
   const pub=JSON.parse(String(row.public_json)) as Row
   const q=(pub.questions as Row[]|undefined)?.find(x=>x.questionId===row.question_id)
@@ -265,29 +267,28 @@ Tutor note: ${preStep.slice(0,360)}
 
   let xpAwarded=0
   const teachbackId='tb-'+crypto.randomUUID()
-  const ops:D1PreparedStatement[]=[]
   if(verdict==='pass'){
-    const priorBonus=await stmt(env.DB,
-      'SELECT 1 FROM reading_teachbacks WHERE student_id=? AND lesson_id=? AND xp_awarded>0 LIMIT 1',
-      s.student_id,lessonId).first<Row>()
-    if(!priorBonus){
-      xpAwarded=10
-      ops.push(stmt(env.DB,'INSERT INTO xp_adjustments VALUES(?,?,?,?,?,?)',
-        'srb-'+teachbackId,s.student_id,10,`Smart Reader Teach-Back (${subject}: ${lessonId})`,'parent_bonus',t))
-    }
+    // Atomic one-time Smart Reader bonus per (student, lesson) using deterministic adjustment_id.
+    const adjId=`srb-${s.student_id}-${lessonId}`
+    const ins=await stmt(env.DB,'INSERT OR IGNORE INTO xp_adjustments VALUES(?,?,?,?,?,?)',
+      adjId,s.student_id,10,`Smart Reader Teach-Back (${subject}: ${lessonId})`,'parent_bonus',t).run()
+    if(Number(ins.meta?.changes||0)>0) xpAwarded=10
   }
-  ops.push(stmt(env.DB,
+  await stmt(env.DB,
     'INSERT INTO reading_teachbacks VALUES(?,?,?,?,?,?,?,?,?,?,?)',
-    teachbackId,s.student_id,lessonId,instanceId,subject,lessonTitle,trimmed,verdict,feedback,xpAwarded,t))
-  await env.DB.batch(ops)
+    teachbackId,s.student_id,lessonId,instanceId,subject,lessonTitle,trimmed,verdict,feedback,xpAwarded,t).run()
 
-  return json({teachbackId,verdict,feedback,xpAwarded,canProceed:true})
+  return json({teachbackId,verdict,feedback,xpAwarded,canProceed:verdict==='pass'})
 }
 
 type GeminiExampleFields={angle?:string,readExample:string,pictureExample:string,tellExample:string}
 
 const READING_ANGLES=['Everyday Life','Sports & Games','Cartoon Picture','Food & Snacks','Home Scene','School Friends']
 const BAD_META_RE=/\b(unit\s*\d+|bab\s*\d+|get smart|form\s*1|tingkatan|standard\s*\d|turn .* into a|imagine explaining|what is the main idea|cause\s*(->|→)\s*rule|close your eyes and draw)\b/i
+
+function escapeReg(s:string):string{
+  return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')
+}
 
 function isSafeConcreteExample(ai:GeminiExampleFields|null,quizText:string,quizOptions:string[]):ai is GeminiExampleFields{
   if(!ai || typeof ai.readExample!=='string' || typeof ai.pictureExample!=='string' || typeof ai.tellExample!=='string') return false
@@ -301,7 +302,10 @@ function isSafeConcreteExample(ai:GeminiExampleFields|null,quizText:string,quizO
   if(ops.some(op=>op.length>=3 && joinedCompact.includes(op))) return false
   for(const opt of quizOptions){
     const o=opt.trim().toLowerCase()
+    if(!o) continue
     if(o.length>=5 && joined.includes(o)) return false
+    if(/[\u4e00-\u9fff]/.test(o) && o.length>=2 && joined.includes(o)) return false
+    if(/^-?\d+(\/\d+|\.\d+)?$/.test(o) && new RegExp(`(?<![\\d/])${escapeReg(o)}(?![\\d/])`).test(joinedCompact)) return false
   }
   return true
 }
@@ -315,6 +319,8 @@ export async function readingExample(env:Env,s:Student,b:Row){
     FROM question_instances i JOIN lesson_versions v USING(lesson_id,version)
     WHERE i.instance_id=? AND i.student_id=?`,instanceId,s.student_id).first<Row>()
   if(!row || row.closed_at!==null) fail(404,'NOT_FOUND')
+  const alreadyLocked=await stmt(env.DB,'SELECT 1 FROM quiz_locks WHERE instance_id=?',instanceId).first<Row>()
+  if(alreadyLocked) fail(409,'QUIZ_ALREADY_LOCKED')
 
   const pub=JSON.parse(String(row.public_json)) as Row
   const q=(pub.questions as Row[]|undefined)?.find(x=>x.questionId===row.question_id)

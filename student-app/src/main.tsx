@@ -177,10 +177,10 @@ function GameRulesBar({summary}:{summary?:Summary}){
     </summary>
     <div className="rules-grid">
       {noLoss && <span className="rules-chip">🌱 Week 1 Soft Launch (21–27 Dec): 0 XP lost on wrong answers while learning the app!</span>}
-      <span className="rules-chip">✍️ FITB: 1st +40 / −10 · 2nd +25 / −15 (1 typo free)</span>
-      <span className="rules-chip">🔘 MTPC: 1st +20 / −5 · 2nd +10 / −10 (50% cap Block 1)</span>
+      <span className="rules-chip">{noLoss?'✍️ FITB: 1st +40 / 0 XP loss · 2nd +25 / 0 XP loss (1 typo free)':'✍️ FITB: 1st +40 / −10 · 2nd +25 / −15 (1 typo free)'}</span>
+      <span className="rules-chip">{noLoss?'🔘 MTPC: 1st +20 / 0 XP loss · 2nd +10 / 0 XP loss (50% cap Block 1)':'🔘 MTPC: 1st +20 / −5 · 2nd +10 / −10 (50% cap Block 1)'}</span>
       <span className="rules-chip">💭 Sat–Sun Life Quest: +25 XP (+38 XP Spot-On +50%)</span>
-      <span className="rules-chip warn">⚠️ Fraud: 1st warn 0 XP · Repeat −150 XP (1 Q) · Confirmed up to 1 wk XP</span>
+      <span className="rules-chip warn">⚠️ Fair Play: Alerts logged for Mum &amp; Dad review before any penalty</span>
     </div>
   </details>
 }
@@ -225,9 +225,11 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
   const [fraudBanner,setFraudBanner]=useState<{message:string,severe:boolean}|null>(null)
   const [modeLocks,setModeLocks]=useState<Record<string,'fitb'|'mtpc'>>({})
   const [quizLockedByInst,setQuizLockedByInst]=useState<Record<string,boolean>>({})
+  const [teachbackByLesson,setTeachbackByLesson]=useState<Record<string,boolean>>({})
   const [mtpcByLesson,setMtpcByLesson]=useState<Record<string,number>>({})
   const [mtpcCapByLesson,setMtpcCapByLesson]=useState<Record<string,number>>({})
   const [tutorUsedByInst,setTutorUsedByInst]=useState<Record<string,number>>({})
+  const [bookClosedOrQuiz,setBookClosedOrQuiz]=useState(false)
   const [busy,setBusy]=useState(true),[blocked,setBlocked]=useState<(Attempt & {reason:string})[]>([])
   const [minutes,setMinutes]=useState(0)
   const [brainBreak,setBrainBreak]=useState<{completedSubject:string,nextSubject:string}|null>(null)
@@ -236,6 +238,8 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
   const [techAutoError,setTechAutoError]=useState<string>('')
   const reducedMotion=useReducedMotion()
   const lessonReduced=useRef(false)
+  const itemRef=useRef<Item|null|undefined>(undefined)
+  itemRef.current=item
   const lastLesson=useRef<{lessonId:string,subject:string}|null>(null)
   const controller=useRef(new AbortController()),running=useRef(false),retry=useRef(0),timer=useRef(0)
   const draftSeq=useRef(0),retryAfter=useRef(0)
@@ -253,7 +257,8 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
         setMtpcCapByLesson(prev=>({...prev,[lessonId]:res.mtpcCap!}))
       }
       return res.mode
-    }catch{
+    }catch(e){
+      setFeedback({ok:false,id:Date.now(),reduced:lessonReduced.current,text:e instanceof ApiError && e.status===409?'Multiple Choice cap reached for this block — please use Fill in the Blank!':'Could not lock answer mode right now — please tap again.'})
       return null
     }
   }
@@ -271,8 +276,11 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
     return api<{helpText:string,remaining:number,capped?:boolean}>('tutor/help',{instanceId,kind},id)
   }
 
-  async function handleTeachback(instanceId:string,summaryText:string){
+  async function handleTeachback(instanceId:string,lessonId:string,summaryText:string){
     const res=await api<{teachbackId:string,verdict:'pass'|'coach',feedback:string,xpAwarded:number,canProceed:boolean}>('tutor/teachback',{instanceId,summaryText},id)
+    if(res.verdict==='pass'){
+      setTeachbackByLesson(prev=>({...prev,[lessonId]:true}))
+    }
     if(res.xpAwarded>0){
       try{
         const fresh=await api<Summary>('dashboard/summary',undefined,id)
@@ -290,9 +298,17 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
     void api('session/live',{instanceId,stage,draftAnswer},id).catch(()=>{})
   }
 
-  function handleLockQuiz(instanceId:string){
-    setQuizLockedByInst(prev=>({...prev,[instanceId]:true}))
-    void api('session/lock-quiz',{instanceId},id).catch(()=>{})
+  async function handleLockQuiz(instanceId:string):Promise<{ok:boolean,error?:string}>{
+    try{
+      await api('session/lock-quiz',{instanceId},id)
+      setQuizLockedByInst(prev=>({...prev,[instanceId]:true}))
+      return {ok:true}
+    }catch(e){
+      const msg=e instanceof ApiError && e.status===409
+        ?'Complete and pass the 1-sentence Book-Closed Teach-Back above first.'
+        :'Could not lock the quiz right now — please try again.'
+      return {ok:false,error:msg}
+    }
   }
 
   useEffect(()=>{
@@ -360,7 +376,7 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
           text:receipt.reflection
             ?lqText
             :receipt.correct?(receipt.xpDelta?'✨ Correct! +'+receipt.xpDelta+' XP'+bonusNote:'✨ Good work on the retry.'):
-            '💡 '+xpLossNote+(receipt.next.text??(receipt.next.kind==='retry'?'Let’s try another example.':'Let’s revisit an earlier skill.'))
+            '💡 '+xpLossNote+(receipt.next.item?.hint??receipt.next.text??(receipt.next.kind==='retry'?'Let’s read a quick rescue hint before trying again.':'Let’s revisit an earlier skill.'))
         })
       }
       if(pending.length) current=await progress()
@@ -368,10 +384,10 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
       await save([id,'history',current.day],current)
       setHistory((await list<Summary>(id,'history')).slice(-14))
       setBlocked(await list<Attempt & {reason:string}>(id,'blocked'))
-      if(!keptForTypo){
+      if(!keptForTypo || !itemRef.current){
         const data=await api<{
           item:Item|null,blocks?:BlockProgress[],schedule?:ScheduleSummary,
-          lockedMode?:'fitb'|'mtpc'|null,quizLocked?:boolean,mtpcUsed?:number,mtpcCap?:number,tutorUsed?:number
+          lockedMode?:'fitb'|'mtpc'|null,quizLocked?:boolean,teachbackPassed?:boolean,mtpcUsed?:number,mtpcCap?:number,tutorUsed?:number
         }>('session/daily',{},id,signal)
         const nextBlocks=data.blocks??[]
         setBlocks(nextBlocks)
@@ -383,6 +399,9 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
           }
           if(data.quizLocked){
             setQuizLockedByInst(prev=>({...prev,[data.item!.instanceId]:true}))
+          }
+          if(data.teachbackPassed){
+            setTeachbackByLesson(prev=>({...prev,[data.item!.lesson.lessonId]:true}))
           }
           if(typeof data.mtpcUsed==='number'){
             setMtpcByLesson(prev=>({...prev,[data.item!.lesson.lessonId]:data.mtpcUsed!}))
@@ -477,10 +496,10 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
     <header><Brand/>{minutes>0 && <Clock minutes={minutes}/>}
       <div className="header-actions">
         <button type="button" className="tech-trigger" onClick={()=>{setTechAutoError('');setTechHelpOpen(true)}}>🛠️ Tech Help</button>
-        <button type="button" className="lib-trigger" onClick={()=>setShowLibrary(true)}>📚 Textbook</button>
+        {!bookClosedOrQuiz && <button type="button" className="lib-trigger" onClick={()=>setShowLibrary(true)}>📚 Textbook</button>}
         <button onClick={async()=>{try{await api('auth/logout',{},id)}catch{}finally{leave('Sign in to continue.')}}}>Switch student</button>
       </div></header>
-    {showLibrary && <TextbookLibrary studentId={id} activeLessonId={item?.lesson.lessonId} activeSubject={item?.lesson.subject} onClose={()=>setShowLibrary(false)}/>}
+    {showLibrary && !bookClosedOrQuiz && <TextbookLibrary studentId={id} activeLessonId={item?.lesson.lessonId} activeSubject={item?.lesson.subject} onClose={()=>setShowLibrary(false)}/>}
     {techHelpOpen && <TechSupportModal
       studentId={id}
       instanceId={item?.instanceId??''}
@@ -524,6 +543,8 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
           item?<Lesson key={item.instanceId} item={item} answer={answer} change={change} send={send} busy={busy}
             lockedMode={modeLocks[item.instanceId]??null}
             quizLockedServer={!!quizLockedByInst[item.instanceId]}
+            teachbackPassedServer={!!teachbackByLesson[item.lesson.lessonId]}
+            noLossWeek={!!summary?.softLaunchNoLoss}
             isSecondaryBlock={isSecondaryBlock}
             mtpcUsed={mtpcByLesson[item.lesson.lessonId]??0}
             mtpcCapServer={mtpcCapByLesson[item.lesson.lessonId]}
@@ -531,9 +552,10 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
             blockTotal={activeBlock?.total??4}
             onLockMode={mode=>handleLockMode(item.instanceId,item.lesson.lessonId,mode)}
             onLockQuiz={()=>handleLockQuiz(item.instanceId)}
+            onStageLockChange={locked=>{setBookClosedOrQuiz(locked);if(locked) setShowLibrary(false)}}
             onFraudSignal={sig=>handleFraudSignal(item.instanceId,sig)}
             onAskTutor={kind=>handleAskTutor(item.instanceId,kind)}
-            onTeachback={text=>handleTeachback(item.instanceId,text)}
+            onTeachback={text=>handleTeachback(item.instanceId,item.lesson.lessonId,text)}
             onReadingExample={count=>handleReadingExample(item.instanceId,count)}
             onLiveSync={(stage,draft)=>handleLiveSync(item.instanceId,stage,draft)}
             onOpenLibrary={()=>setShowLibrary(true)}/>:
@@ -546,11 +568,12 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
   </main>
 }
 
-function Lesson({item,answer,change,send,busy,lockedMode,quizLockedServer,isSecondaryBlock,mtpcUsed,mtpcCapServer,tutorUsedServer,blockTotal,onLockMode,onLockQuiz,onFraudSignal,onAskTutor,onTeachback,onReadingExample,onLiveSync,onOpenLibrary}:{
+function Lesson({item,answer,change,send,busy,lockedMode,quizLockedServer,teachbackPassedServer,noLossWeek,isSecondaryBlock,mtpcUsed,mtpcCapServer,tutorUsedServer,blockTotal,onLockMode,onLockQuiz,onStageLockChange,onFraudSignal,onAskTutor,onTeachback,onReadingExample,onLiveSync,onOpenLibrary}:{
   item:Item,answer:string,change:(s:string)=>void,send:()=>void,busy:boolean,
-  lockedMode:'fitb'|'mtpc'|null,quizLockedServer:boolean,isSecondaryBlock:boolean,mtpcUsed:number,mtpcCapServer?:number,tutorUsedServer:number,blockTotal:number,
+  lockedMode:'fitb'|'mtpc'|null,quizLockedServer:boolean,teachbackPassedServer:boolean,noLossWeek:boolean,isSecondaryBlock:boolean,mtpcUsed:number,mtpcCapServer?:number,tutorUsedServer:number,blockTotal:number,
   onLockMode:(mode:'fitb'|'mtpc')=>Promise<'fitb'|'mtpc'|null>,
-  onLockQuiz:()=>void,
+  onLockQuiz:()=>Promise<{ok:boolean,error?:string}>,
+  onStageLockChange:(locked:boolean)=>void,
   onFraudSignal:(signal:string)=>Promise<void>,
   onAskTutor:(kind:'simpler'|'example')=>Promise<{helpText:string,remaining:number,capped?:boolean}>,
   onTeachback:(summaryText:string)=>Promise<{teachbackId:string,verdict:'pass'|'coach',feedback:string,xpAwarded:number,canProceed:boolean}>,
@@ -561,19 +584,24 @@ function Lesson({item,answer,change,send,busy,lockedMode,quizLockedServer,isSeco
   const {lesson:l,prompt:p}=item
   const isRetry=!!item.hint || item.cycle>0
   const showIntroWidgets=!isRetry && item.role==='diagnostic'
-  const cards=item.hint?[item.hint]:item.role==='diagnostic' && !isRetry?[item.preStep]:[]
+  const cards=item.role==='diagnostic' && !isRetry?[item.preStep]:[]
   const widgets=showIntroWidgets?l.widgets:[]
   const total=cards.length+widgets.length
   const [quizLocked,setQuizLocked]=useState(()=>{
     if(total===0 || isRetry || !!lockedMode || quizLockedServer) return true
     try{return sessionStorage.getItem('poi_quiz_lock_'+item.instanceId)==='1'}catch{return false}
   })
+  const [rescueDismissed,setRescueDismissed]=useState(()=>{
+    if(!isRetry || !item.hint) return true
+    try{return sessionStorage.getItem('poi_rescue_seen_'+item.instanceId)==='1'}catch{return false}
+  })
   const [step,setStep]=useState(()=>quizLocked?total:0)
   const [confirmStart,setConfirmStart]=useState(false)
+  const [lockQuizBusy,setLockQuizBusy]=useState(false)
+  const [lockQuizError,setLockQuizError]=useState('')
   const [tbText,setTbText]=useState('')
   const [tbBusy,setTbBusy]=useState(false)
   const [tbResult,setTbResult]=useState<{verdict:'pass'|'coach',feedback:string,xpAwarded:number}|null>(null)
-  const [tbTries,setTbTries]=useState(0)
   const [tbCopyMsg,setTbCopyMsg]=useState('')
   const [showVisual,setShowVisual]=useState(false)
   const [showClarify,setShowClarify]=useState(false)
@@ -593,7 +621,13 @@ function Lesson({item,answer,change,send,busy,lockedMode,quizLockedServer,isSeco
   const reduced=useReducedMotion() || l.ui.motion==='reduced'
   const isStretch=item.role==='stretch'
   const canRefresher=!showIntroWidgets && !quizLocked && l.widgets.length>0
-  const onQuestionStep=step>=total
+  const showingRescue=isRetry && !!item.hint && !rescueDismissed
+  const onQuestionStep=step>=total && !showingRescue
+
+  useEffect(()=>{
+    onStageLockChange(confirmStart || quizLocked || onQuestionStep)
+    return ()=>onStageLockChange(false)
+  },[confirmStart,quizLocked,onQuestionStep,item.instanceId])
 
   useEffect(()=>{
     if((lockedMode || quizLockedServer) && !quizLocked){
@@ -690,39 +724,66 @@ function Lesson({item,answer,change,send,busy,lockedMode,quizLockedServer,isSeco
   const waitingForModeChoice=onQuestionStep && canChooseMode && !lockedMode
   const isStd4=l.yearLevel==='Standard 4'
   const needsTeachback=!isReflection && !isRetry && item.role==='diagnostic' && total>0
-  const tbUnlocked=!needsTeachback || tbResult?.verdict==='pass' || tbTries>=1
+  const tbUnlocked=!needsTeachback || tbResult?.verdict==='pass' || teachbackPassedServer
 
   async function checkTeachback(){
     if(tbBusy || busy || [...tbText.trim()].length<3) return
     setTbBusy(true)
     setTbCopyMsg('')
+    setLockQuizError('')
     try{
       const res=await onTeachback(tbText.trim())
       setTbResult({verdict:res.verdict,feedback:res.feedback,xpAwarded:res.xpAwarded})
-      setTbTries(n=>n+1)
     }catch{
-      setTbResult({verdict:'coach',feedback:'Could not reach Gemini Coach right now — you can still lock in and start your quiz!',xpAwarded:0})
-      setTbTries(n=>n+1)
+      setTbResult({verdict:'coach',feedback:'Could not reach Gemini Coach right now — please tap Check again in a moment (0 XP risk).',xpAwarded:0})
     }finally{setTbBusy(false)}
+  }
+
+  async function confirmAndLockQuiz(){
+    if(lockQuizBusy || busy || !tbUnlocked) return
+    setLockQuizBusy(true)
+    setLockQuizError('')
+    const res=await onLockQuiz()
+    setLockQuizBusy(false)
+    if(!res.ok){
+      setLockQuizError(res.error??'Could not lock the quiz right now — please try again.')
+      return
+    }
+    setConfirmStart(false)
+    setQuizLocked(true)
+    try{sessionStorage.setItem('poi_quiz_lock_'+item.instanceId,'1')}catch{}
+    setStep(total)
+  }
+
+  function dismissRescue(){
+    setRescueDismissed(true)
+    try{sessionStorage.setItem('poi_rescue_seen_'+item.instanceId,'1')}catch{}
   }
 
   return <section className={'paper lesson '+l.ui.textSize}>
     <div className="flex flex-wrap justify-between items-center gap-3"><span className="tag">{l.subject} · {isReflection?'open reflection':isStretch?'level-up challenge':item.role}</span>
       <div className="flex items-center gap-2">
-        {!isReflection && !quizLocked && <button type="button" className="lib-inline-btn" onClick={onOpenLibrary}>📚 Check Textbook</button>}
-        <b>{item.cycle?'Retry '+item.cycle+' / 2':onQuestionStep?'🔒 Quiz Locked':total>0?'Tutor Step '+(step+1)+' of '+total:'Question'}</b>
+        {!isReflection && !quizLocked && !confirmStart && <button type="button" className="lib-inline-btn" onClick={onOpenLibrary}>📚 Check Textbook</button>}
+        <b>{showingRescue?'💡 Rescue Tutor':item.cycle?'Retry '+item.cycle+' / 2':onQuestionStep?'🔒 Quiz Locked':total>0?'Tutor Step '+(step+1)+' of '+total:'Question'}</b>
       </div></div>
     {isStretch && !isReflection && <div className="stretch-banner" role="note">⭐ LEVEL-UP CHALLENGE — Unlocked for strong accuracy!</div>}
     <h2 className="my-5" lang={l.language}>{l.title}</h2>
     {total>0 && <progress value={step+1} max={total+1} aria-label="Lesson progress"/>}
-    <motion.div className="my-6" key={confirmStart && needsTeachback?'book-closed':step} initial={reduced?false:{opacity:0,y:14}} animate={{opacity:1,y:0}} transition={{duration:reduced?0:0.28}}>
-      {confirmStart && !onQuestionStep && needsTeachback?<div className="book-closed-banner" lang="en">
+    <motion.div className="my-6" key={showingRescue?'rescue':confirmStart && needsTeachback?'book-closed':step} initial={reduced?false:{opacity:0,y:14}} animate={{opacity:1,y:0}} transition={{duration:reduced?0:0.28}}>
+      {showingRescue?<article className="teachback-box space-y-3" role="region" aria-label="Rescue Tutor Hint">
+        <span className="tag">💡 Rescue Tutor · Before Your 2nd Try</span>
+        <p className="m-0 font-semibold text-[#133b30]" lang={l.language}>{item.hint}</p>
+        <p className="m-0 text-sm text-[#4f6f62]" lang="en">Take 5 seconds to see what to fix — your original tutor notes stay locked, and now you can try a fresh question!</p>
+        <div className="flex justify-end">
+          <button type="button" className="primary" onClick={dismissRescue}>I understand — Let me try again →</button>
+        </div>
+      </article>:confirmStart && !onQuestionStep && needsTeachback?<div className="book-closed-banner" lang="en">
         <span className="tag">📕 Book Closed · Smart Reading Check</span>
         <p className="m-0">Notes are hidden for a moment! Explain the logic in your own words below before starting the quiz.</p>
       </div>:step<cards.length?<article className="space-y-3">
-        <span className="tag">{item.hint && !step?'A little hint':'Think first · Read for Logic'}</span>
-        {!item.hint && !isReflection && <SmartReadingGuide key={item.instanceId} lessonId={l.lessonId} isStd4={isStd4} lessonTitle={l.title} language={l.language} text={cards[step]} onRequestExample={onReadingExample}/>}
-        {(item.hint || isReflection) && <p lang={l.language}>{cards[step]}</p>}
+        <span className="tag">Think first · Read for Logic</span>
+        {!isReflection && <SmartReadingGuide key={item.instanceId} lessonId={l.lessonId} isStd4={isStd4} lessonTitle={l.title} language={l.language} text={cards[step]} onRequestExample={onReadingExample}/>}
+        {isReflection && <p lang={l.language}>{cards[step]}</p>}
       </article>:step<total?<Widget reduced={!!reduced} w={widgets[step-cards.length]}/>:
       <div lang={l.language}>
         {canRefresher && <div className="mb-4">
@@ -771,16 +832,16 @@ function Lesson({item,answer,change,send,busy,lockedMode,quizLockedServer,isSeco
           <div className="mode-grid">
             <button type="button" className="mode-choice-btn" disabled={locking || busy} onClick={()=>void chooseMode('fitb')}>
               <strong>✍️ Fill in the Blank (FITB)</strong>
-              <span>1st try: +40 XP / −10 XP · 2nd try: +25 / −15</span>
+              <span>{noLossWeek?'1st try: +40 XP / 0 XP loss · 2nd try: +25 / 0 XP loss':'1st try: +40 XP / −10 XP · 2nd try: +25 / −15'}</span>
             </button>
             <button type="button" className="mode-choice-btn" disabled={locking || busy || mtpcCapped} onClick={()=>void chooseMode('mtpc')}>
               <strong>🔘 Multiple Choice (MTPC)</strong>
-              <span>{mtpcCapped?'50% block cap reached':'1st try: +20 XP / −5 XP · 2nd try: +10 / −10'}</span>
+              <span>{mtpcCapped?'50% block cap reached':noLossWeek?'1st try: +20 XP / 0 XP loss · 2nd try: +10 / 0 XP loss':'1st try: +20 XP / −5 XP · 2nd try: +10 / −10'}</span>
             </button>
           </div>
         </div>:<>
           {!isReflection && effectiveMode && <div className="mode-locked-pill" lang="en">
-            {effectiveMode==='fitb'?'🔒 Locked Mode: Fill-in-the-Blank (+40 / −10 XP)':'🔒 Locked Mode: Multiple Choice (+20 / −5 XP)'}
+            {effectiveMode==='fitb'?(noLossWeek?'🔒 Locked Mode: Fill-in-the-Blank (+40 XP · 0 XP loss Week 1)':'🔒 Locked Mode: Fill-in-the-Blank (+40 / −10 XP)'):(noLossWeek?'🔒 Locked Mode: Multiple Choice (+20 XP · 0 XP loss Week 1)':'🔒 Locked Mode: Multiple Choice (+20 / −5 XP)')}
           </div>}
           {p.kind==='choice' && effectiveMode==='mtpc'?(p.options??[]).map((o,i)=><button className="choice" key={o} aria-pressed={answer===o} disabled={busy} onClick={()=>change(o)}>
             <b>{'ABCDEF'[i]}</b>{o}</button>):
@@ -824,22 +885,17 @@ function Lesson({item,answer,change,send,busy,lockedMode,quizLockedServer,isSeco
       <strong>🔒 Are you sure you understand everything?</strong>
       <p>Once you enter the quiz, the tutor notes and flashcards will be <strong>locked</strong> — you will <strong>not</strong> be able to go back to check answers.</p>
       <div className="quiz-confirm-actions">
-        <button type="button" disabled={busy} onClick={()=>{setConfirmStart(false);setStep(0)}}>← Review Tutor Again</button>
-        <button type="button" className="primary" disabled={busy || !tbUnlocked} onClick={()=>{
-          setConfirmStart(false)
-          setQuizLocked(true)
-          try{sessionStorage.setItem('poi_quiz_lock_'+item.instanceId,'1')}catch{}
-          onLockQuiz()
-          setStep(total)
-        }}>🔒 Yes, Lock &amp; Start Quiz →</button>
+        <button type="button" disabled={busy || lockQuizBusy} onClick={()=>{setConfirmStart(false);setLockQuizError('');setStep(0)}}>← Review Tutor Again</button>
+        <button type="button" className="primary" disabled={busy || lockQuizBusy || !tbUnlocked} onClick={()=>void confirmAndLockQuiz()}>{lockQuizBusy?'Locking Quiz…':'🔒 Yes, Lock & Start Quiz →'}</button>
       </div>
       {!tbUnlocked && <small className="text-[#5a370a]">Complete the 1-sentence check above to unlock the quiz.</small>}
+      {lockQuizError && <small className="text-[#9b1c1c] font-bold" role="alert">{lockQuizError}</small>}
     </div>}
-    <div className="flex gap-3 justify-end">
+    {!showingRescue && <div className="flex gap-3 justify-end">
       {step>0 && !onQuestionStep && !quizLocked && <button disabled={busy} onClick={()=>{setConfirmStart(false);setStep(step-1)}}>Back</button>}
       {step<total?(!confirmStart && <button className="primary" onClick={()=>{if(step+1===total) setConfirmStart(true); else setStep(step+1)}}>{step+1===total?(needsTeachback?'I understand — Try Book-Closed Teach-Back':'I understand — Ready for Quiz'):'Continue'} →</button>):
         <button className="primary" disabled={busy || waitingForModeChoice || !zhReady || !answerReady} onClick={handleCheck}>{isReflection?'Share my thoughts →':'Check answer'}</button>}
-    </div>
+    </div>}
   </section>
 }
 const isDemoPath=window.location.pathname==='/demo' || window.location.pathname==='/demo/'

@@ -81,20 +81,57 @@ function NumberLineMini({start,delta,delta2,unit,mode,reduced}:{
       <text x="307" y="86" textAnchor="middle" fontSize="15" fontWeight="800" fill="#fffdf5">?{u}</text>
     </svg>
   }
-  return <svg viewBox="0 0 360 116" role="img" aria-label={`Number line starting at ${s} moving ${d>=0?'+':''}${d}`}>
-    <line x1="36" y1="74" x2="324" y2="74" stroke="#155947" strokeWidth="4" strokeLinecap="round"/>
-    <circle cx="96" cy="74" r="9" fill="#ed8144" stroke="#155947" strokeWidth="2.5"/>
-    <text x="96" y="102" textAnchor="middle" fontSize="15" fontWeight="800" fill="#155947">{s}{u}</text>
-    {s<0 && <>
-      <line x1="176" y1="64" x2="176" y2="84" stroke="#155947" strokeWidth="3"/>
-      <text x="176" y="102" textAnchor="middle" fontSize="14" fontWeight="700" fill="#5d7d70">0</text>
+  const end=s+d
+  const lo=Math.min(s,end,0), hi=Math.max(s,end,0)
+  const span=Math.max(1,hi-lo)
+  if(mode==='vertical'){
+    const yTop=28, yBot=132, yH=yBot-yTop
+    const mapY=(v:number)=>yBot-((v-lo)/span)*yH
+    const sy=mapY(s), ey=mapY(end), zy=mapY(0), midY=(sy+ey)/2
+    const goingUp=d>=0
+    const ctrlX=goingUp?232:128
+    const labelX=goingUp?254:106
+    const dirArrow=goingUp?'↑':'↓'
+    return <svg viewBox="0 0 360 156" role="img" aria-label={`Vertical number line starting at ${s}${u}, moving ${goingUp?'up':'down'} ${Math.abs(d)}${u}`}>
+      <line x1="180" y1="18" x2="180" y2="142" stroke="#155947" strokeWidth="4" strokeLinecap="round"/>
+      <polygon points="180,10 174,22 186,22" fill="#155947"/>
+      <polygon points="180,150 174,138 186,138" fill="#155947"/>
+      {s!==0 && end!==0 && <>
+        <line x1="168" y1={zy} x2="192" y2={zy} stroke="#5d7d70" strokeWidth="3"/>
+        <text x="156" y={zy+5} textAnchor="end" fontSize="13" fontWeight="700" fill="#5d7d70">0{u}</text>
+      </>}
+      <circle cx="180" cy={sy} r="9" fill="#ed8144" stroke="#155947" strokeWidth="2.5"/>
+      <text x={goingUp?162:198} y={sy+5} textAnchor={goingUp?'end':'start'} fontSize="14" fontWeight="800" fill="#155947">{s}{u}</text>
+      <motion.path d={`M180 ${sy} Q${ctrlX} ${midY} 180 ${ey}`} fill="none" stroke={goingUp?'#288264':'#c9571e'} strokeWidth="3.5" strokeDasharray="6 4"
+        initial={reduced?false:{pathLength:0}} animate={{pathLength:1}} transition={{duration:reduced?0:0.6}}/>
+      <rect x={labelX-38} y={midY-13} width="76" height="26" rx="13" fill={goingUp?'#288264':'#c9571e'}/>
+      <text x={labelX} y={midY+5} textAnchor="middle" fontSize="13" fontWeight="800" fill="#fffdf5">{dirArrow} {d>=0?`+${d}`:d}{u}</text>
+      <circle cx="180" cy={ey} r="13" fill="#155947"/>
+      <text x="180" y={ey+5} textAnchor="middle" fontSize="15" fontWeight="800" fill="#fffdf5">?</text>
+    </svg>
+  }
+  const xMin=54, xMax=306, xW=xMax-xMin
+  const mapX=(v:number)=>xMin+((v-lo)/span)*xW
+  const sx=mapX(s), ex=mapX(end), zx=mapX(0), midX=(sx+ex)/2
+  const goingRight=d>=0
+  const arrowDir=goingRight?'→':'←'
+  const color=goingRight?'#288264':'#c9571e'
+  return <svg viewBox="0 0 360 124" role="img" aria-label={`Number line starting at ${s}${u}, moving ${goingRight?'right':'left'} ${Math.abs(d)}${u}`}>
+    <line x1="28" y1="80" x2="332" y2="80" stroke="#155947" strokeWidth="4" strokeLinecap="round"/>
+    <polygon points="20,80 32,74 32,86" fill="#155947"/>
+    <polygon points="340,80 328,74 328,86" fill="#155947"/>
+    {s!==0 && end!==0 && <>
+      <line x1={zx} y1="70" x2={zx} y2="90" stroke="#5d7d70" strokeWidth="3"/>
+      <text x={zx} y="108" textAnchor="middle" fontSize="13" fontWeight="700" fill="#5d7d70">0</text>
     </>}
-    <motion.path d="M104 64 Q184 14 264 62" fill="none" stroke="#288264" strokeWidth="3.5" strokeDasharray="6 4"
+    <circle cx={sx} cy="80" r="9" fill="#ed8144" stroke="#155947" strokeWidth="2.5"/>
+    <text x={sx} y="108" textAnchor="middle" fontSize="14" fontWeight="800" fill="#155947">{s}{u}</text>
+    <motion.path d={`M${sx} 70 Q${midX} 22 ${ex} 68`} fill="none" stroke={color} strokeWidth="3.5" strokeDasharray="6 4"
       initial={reduced?false:{pathLength:0}} animate={{pathLength:1}} transition={{duration:reduced?0:0.6}}/>
-    <rect x="148" y="14" width="72" height="26" rx="13" fill="#288264"/>
-    <text x="184" y="32" textAnchor="middle" fontSize="14" fontWeight="800" fill="#fffdf5">{d>=0?`+${d}`:d}{u}</text>
-    <circle cx="268" cy="74" r="14" fill="#155947"/>
-    <text x="268" y="79" textAnchor="middle" fontSize="16" fontWeight="800" fill="#fffdf5">?</text>
+    <rect x={Math.max(44,Math.min(244,midX-40))} y="14" width="80" height="26" rx="13" fill={color}/>
+    <text x={Math.max(84,Math.min(284,midX))} y="32" textAnchor="middle" fontSize="13" fontWeight="800" fill="#fffdf5">{arrowDir} {d>=0?`+${d}`:d}{u}</text>
+    <circle cx={ex} cy="80" r="14" fill="#155947"/>
+    <text x={ex} y="85" textAnchor="middle" fontSize="16" fontWeight="800" fill="#fffdf5">?</text>
   </svg>
 }
 

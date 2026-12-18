@@ -6,7 +6,7 @@ import {daily,demoLessons,summary} from './lessons.ts'
 import {lockMode,lockQuiz,reportFraud,updateLiveState} from './game.ts'
 import {readingExample,submitTeachback,tutorHelp} from './ai.ts'
 import {libraryFor} from './library.ts'
-import {parentAdjustXp,parentLogin,parentLogout,parentOverview,parentSaveRewards} from './parent.ts'
+import {parentAdjustXp,parentLogin,parentLogout,parentOverview,parentSaveRewards,verifyParentCookie} from './parent.ts'
 import {parentResolveTechLog,reportTechIssue,safeSkipQuestion} from './support.ts'
 import {submit} from './grading.ts'
 import {sync} from './sync.ts'
@@ -42,6 +42,7 @@ async function handle(r:Request,env:Env){
   const origin=r.headers.get('Origin')
   if(route===6){
     if(origin!==null && origin!==env.APP_ORIGIN) fail(403,'FORBIDDEN')
+    await verifyParentCookie(env,r)
     return json(await demoLessons(env.DB,env.ATTEMPT_SECRET))
   }
   if(route===4){

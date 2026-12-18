@@ -1,6 +1,6 @@
 import {useEffect,useState} from 'react'
 import {useReducedMotion} from 'motion/react'
-import {api} from './data'
+import {ApiError,api} from './data'
 import type {PromptSupport,QuestionVisual as QVis,ScheduleSummary} from './data'
 import type {LessonUI,WidgetReference} from '../animation-widgets/widget-interfaces'
 import {Widget} from './Widgets'
@@ -44,6 +44,10 @@ export function DemoPreview(){
   const [lessons,setLessons]=useState<DemoLesson[]>([])
   const [schedules,setSchedules]=useState<Record<string,ScheduleSummary>>({})
   const [loading,setLoading]=useState(true)
+  const [needsParentAuth,setNeedsParentAuth]=useState(false)
+  const [passcode,setPasscode]=useState('')
+  const [authError,setAuthError]=useState('')
+  const [authBusy,setAuthBusy]=useState(false)
   const [error,setError]=useState('')
   const [level,setLevel]=useState('Standard 4')
   const [lessonId,setLessonId]=useState('')
@@ -58,11 +62,12 @@ export function DemoPreview(){
   const [tbResult,setTbResult]=useState<{verdict:'pass'|'coach',feedback:string,xpAwarded:number}|null>(null)
   const reducedMotion=useReducedMotion()
 
-  useEffect(()=>{
-    const c=new AbortController()
+  function loadDemo(signal?:AbortSignal){
     setLoading(true)
-    api<{lessons:DemoLesson[],schedules?:Record<string,ScheduleSummary>}>('demo/lessons',undefined,undefined,c.signal)
+    setError('')
+    api<{lessons:DemoLesson[],schedules?:Record<string,ScheduleSummary>}>('demo/lessons',undefined,undefined,signal)
       .then(d=>{
+        setNeedsParentAuth(false)
         setError('')
         setLessons(d.lessons)
         setSchedules(d.schedules??{})
@@ -73,13 +78,39 @@ export function DemoPreview(){
         }
         setLoading(false)
       })
-      .catch(()=>{
-        if(c.signal.aborted) return
+      .catch(e=>{
+        if(signal?.aborted) return
+        if(e instanceof ApiError && e.status===401){
+          setNeedsParentAuth(true)
+          setLoading(false)
+          return
+        }
         setError('Demo preview is unavailable on this environment.')
         setLoading(false)
       })
+  }
+
+  useEffect(()=>{
+    const c=new AbortController()
+    loadDemo(c.signal)
     return ()=>c.abort()
   },[])
+
+  async function unlockDemo(e:React.FormEvent){
+    e.preventDefault()
+    if(!passcode.trim() || authBusy) return
+    setAuthBusy(true)
+    setAuthError('')
+    try{
+      await api('parent/login',{passcode:passcode.trim()})
+      setPasscode('')
+      loadDemo()
+    }catch(err){
+      setAuthError(err instanceof ApiError && err.status===429?'Too many tries — wait a moment and try again.':'Wrong parent passcode.')
+    }finally{
+      setAuthBusy(false)
+    }
+  }
 
   const levelLessons=lessons.filter(l=>l.yearLevel===level)
   const current=levelLessons.find(l=>l.lessonId===lessonId)??levelLessons[0]
@@ -144,10 +175,22 @@ export function DemoPreview(){
       <strong>Read-only Parent Demo Mode:</strong> Mirrors the exact 3-step student tuition flow (<strong>1. Smart Reading Tutor → 2. Book-Closed Teach-Back &amp; Quiz Lock → 3. Quiz</strong>) without changing any student XP or progress.
     </div>
 
-    {loading && !error && <section className="paper"><p role="status">Loading demo lessons…</p></section>}
-    {error && <section className="paper"><p role="alert">{error}</p></section>}
+    {loading && !error && !needsParentAuth && <section className="paper"><p role="status">Loading demo lessons…</p></section>}
+    {needsParentAuth && <section className="paper space-y-4" aria-label="Parent Demo Passcode">
+      <h2 className="m-0">🔒 Parent Passcode Required</h2>
+      <p className="m-0 text-sm text-[#4f6f62]">Parent Demo Preview is locked so John and Joseph cannot peek at upcoming quiz or retention questions. Enter your parent passcode to unlock.</p>
+      <form className="flex flex-wrap gap-3 items-end" onSubmit={unlockDemo}>
+        <label className="flex-1 min-w-[200px]">Parent passcode
+          <input type="password" inputMode="numeric" autoComplete="current-password" value={passcode} disabled={authBusy}
+            placeholder="Enter parent passcode" onChange={e=>setPasscode(e.target.value)}/>
+        </label>
+        <button type="submit" className="primary" disabled={authBusy || !passcode.trim()}>{authBusy?'Unlocking…':'Unlock Demo →'}</button>
+      </form>
+      {authError && <p role="alert" className="text-[#9b1c1c] font-bold m-0">{authError}</p>}
+    </section>}
+    {error && !needsParentAuth && <section className="paper"><p role="alert">{error}</p></section>}
 
-    {!loading && !error && <>
+    {!loading && !error && !needsParentAuth && <>
       <section className="paper demo-controls space-y-4">
         <div className="demo-row" role="group" aria-label="Select year level">
           {LEVELS.map(lv=><button key={lv.yearLevel} type="button"

@@ -27,8 +27,10 @@ function fixture(t){
     prepare(q){
       const bind=(...args)=>{
         const st=sql.prepare(q)
-        const run=()=>({results:st.all(...args)})
-        return {bind,execute:run,all:async()=>run(),run:async()=>run(),first:async()=>st.get(...args)??null}
+        const isWrite=/^\s*(INSERT|UPDATE|DELETE)\b/i.test(q) && !/\bRETURNING\b/i.test(q)
+        const execAll=()=>({results:st.all(...args),meta:{changes:0}})
+        const execRun=()=>isWrite?{results:[],meta:{changes:Number(st.run(...args).changes||0)}}:execAll()
+        return {bind,execute:execRun,all:async()=>execAll(),run:async()=>execRun(),first:async()=>st.get(...args)??null}
       }
       return bind()
     },
@@ -409,12 +411,20 @@ test('Phase 2B: adaptive stretch unlocks at >=75% first-try accuracy, skips belo
     assert.equal((await work(day2)).role,'transfer')
   }
 })
-test('Demo preview endpoint is disabled by default, returns 162 shuffled public questions when enabled, and leaks zero private fields',async t=>{
+test('Demo preview endpoint is disabled by default, requires parent auth when enabled, returns 162 shuffled public questions, and leaks zero private fields',async t=>{
   const {api,env}=fixture(t)
+  env.PARENT_PASSCODE='851227'
   await api('demo/lessons',undefined,404)
   await api('demo/lessons',{},404)
   env.ALLOW_DEMO_PREVIEW='true'
-  const res=await api('demo/lessons')
+  // Unauthenticated access blocked so students cannot peek at upcoming questions
+  await api('demo/lessons',undefined,401)
+  const pLogin=await worker.fetch(new Request(origin+'/api/parent/login',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify({passcode:'851227'})}),env)
+  assert.equal(pLogin.status,200)
+  const pCookie=pLogin.headers.get('Set-Cookie').split(';')[0]
+  const demoResp=await worker.fetch(new Request(origin+'/api/demo/lessons',{headers:{Cookie:pCookie}}),env)
+  assert.equal(demoResp.status,200)
+  const res=await demoResp.json()
   assert.equal(res.lessons.length,18)
   const totalQs=res.lessons.reduce((sum,l)=>sum+l.questions.length,0)
   assert.equal(totalQs,162)
@@ -549,9 +559,13 @@ test('Upgrade 3E: Private Textbook Library requires auth, scopes by yearLevel, l
   for(const lid of ['s_math_01','s_sci_01','s_bm_01','s_geo_01','s_sej_01','s_rbt_01','s_ask_01','s_eng_01']){
     assert.ok(josephLib.entries.some(e=>e.lessonIds.includes(lid)),`Missing library chapter for ${lid}`)
   }
-  // Demo endpoint never leaks private Drive vault URLs
+  // Demo endpoint requires parent auth and never leaks private Drive vault URLs
   env.ALLOW_DEMO_PREVIEW='true'
-  const demo=await api('demo/lessons')
+  env.PARENT_PASSCODE='851227'
+  await api('demo/lessons',undefined,401)
+  const pLogin=await worker.fetch(new Request(origin+'/api/parent/login',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify({passcode:'851227'})}),env)
+  const pCookie=pLogin.headers.get('Set-Cookie').split(';')[0]
+  const demo=await (await worker.fetch(new Request(origin+'/api/demo/lessons',{headers:{Cookie:pCookie}}),env)).json()
   assert.doesNotMatch(JSON.stringify(demo),/drive\.google\.com/)
 })
 
@@ -588,10 +602,10 @@ test('Upgrade 4: FITB/MTPC scoring, streak multiplier (+10%..+50% cap), typo gra
     assert.equal(typoRes.xpDelta,0)
   }
 
-  // Wrong 1st try in FITB -> -10 XP; correct 2nd try -> +25 XP (net +15)
+  // Wrong 1st try in FITB -> -10 XP (or 0 XP during Week 1 No-Loss); correct 2nd try -> +25 XP
   const wrong1=await api('attempt/submit',{attemptId:crypto.randomUUID(),instanceId:d.item.instanceId,answer:'definitely_wrong_xyz'})
   assert.equal(wrong1.correct,false)
-  assert.equal(wrong1.xpDelta,-10)
+  assert.equal(wrong1.xpDelta,wrong1.softLaunchNoLoss?0:-10)
   assert.equal(wrong1.streak,0)
   assert.equal(wrong1.next.kind,'retry')
   const retryId=wrong1.next.item.instanceId
@@ -617,18 +631,18 @@ test('Upgrade 4: FITB/MTPC scoring, streak multiplier (+10%..+50% cap), typo gra
     assert.equal(r.streakBonusPct,expectedBonus[i])
   }
 
-  // 2. Test 1-warning-per-week fraud gate then -150 XP deduction
+  // 2. Test fair-play alert gate: 1st warning (0 XP) + repeat flagged for parent approval (0 auto deduction)
   sql.exec("UPDATE lesson_versions SET retired_at=NULL WHERE lesson_id='j_eng_01'")
   const curQ=await api('session/daily',{})
   const instId=curQ.item?.instanceId ?? d.item.instanceId
   const f1=await api('attempt/fraud',{instanceId:instId,signal:'tab_switch_paste'})
   assert.equal(f1.action,'warning')
   assert.equal(f1.penaltyXp,0)
-  assert.equal(f1.nextPenaltyXp,150)
+  assert.equal(f1.requiresParentApproval,true)
   const f2=await api('attempt/fraud',{instanceId:instId,signal:'tab_switch_paste'})
-  assert.equal(f2.action,'deducted')
-  assert.equal(f2.penaltyXp,150)
-  assert.equal(f2.streak,0)
+  assert.equal(f2.action,'flagged')
+  assert.equal(f2.penaltyXp,0)
+  assert.equal(f2.requiresParentApproval,true)
 
   // 3. Test Parent login, Mom's Reward Box save, and Parent Fraud Penalty
   const pLogin=await worker.fetch(new Request(origin+'/api/parent/login',{
@@ -933,11 +947,26 @@ test('server-side quiz lock, safe-skip re-queue after parent resolve, and week 1
   const d1=await api('session/daily',{})
   assert.ok(d1.item)
   assert.equal(d1.quizLocked,false)
+  // Diagnostic quiz lock requires passing Book-Closed Teach-Back first
+  if(d1.item.role==='diagnostic' && d1.item.prompt.kind!=='reflection'){
+    await api('session/lock-quiz',{instanceId:d1.item.instanceId},409)
+    const tbFail=await api('tutor/teachback',{instanceId:d1.item.instanceId,summaryText:'ok yes'})
+    assert.equal(tbFail.verdict,'coach')
+    assert.equal(tbFail.canProceed,false)
+    await api('session/lock-quiz',{instanceId:d1.item.instanceId},409)
+    const tbPass=await api('tutor/teachback',{instanceId:d1.item.instanceId,summaryText:'In my own words I understand the main rule because we compare equal parts carefully'})
+    assert.equal(tbPass.verdict,'pass')
+    assert.equal(tbPass.canProceed,true)
+  }
   const lk=await api('session/lock-quiz',{instanceId:d1.item.instanceId})
   assert.equal(lk.quizLocked,true)
+  // Once quiz is locked, reading-example and teach-back are blocked server-side
+  await api('tutor/reading-example',{instanceId:d1.item.instanceId,count:0},409)
+  await api('tutor/teachback',{instanceId:d1.item.instanceId,summaryText:'Trying after lock should fail cleanly'},409)
   const d2=await api('session/daily',{})
   assert.equal(d2.item.instanceId,d1.item.instanceId)
   assert.equal(d2.quizLocked,true)
+  assert.equal(d2.teachbackPassed,true)
 
   const rep=await api('support/report',{instanceId:d1.item.instanceId,category:'broken_question',note:'Glitch test',diagnostics:{}})
   const sk=await api('support/safe-skip',{logId:rep.logId,instanceId:d1.item.instanceId})
@@ -1032,4 +1061,26 @@ test('smart reading examples return concrete 3-line cards, allow unlimited count
   const exJ=await api('tutor/reading-example',{instanceId:dJoseph.item.instanceId,count:0})
   assert.ok(exJ.read.label.includes('How to Read') && exJ.picture.label.includes('How to Picture') && exJ.tell.label.includes('How to Tell'))
   assert.doesNotMatch(exJ.topic,/Unit \d+|Bab \d+|Form 1/i)
+})
+
+test('P0-06 regression: Safe Skip on a due retention review defers the broken review instead of looping infinitely',async t=>{
+  const {api,login,sql}=fixture(t)
+  await login('john')
+  const john=sql.prepare("SELECT student_id FROM students WHERE login_name='john'").get()
+  const mathRow=sql.prepare("SELECT skill_id FROM lesson_versions WHERE lesson_id='j_math_01' AND retired_at IS NULL").get()
+  const pastDue=Math.floor(Date.now()/1000)-3600
+  sql.prepare("INSERT INTO skill_mastery(student_id,skill_id,state,updated_at) VALUES(?,?,'mastered',?)").run(john.student_id,mathRow.skill_id,pastDue-3*86400)
+  sql.prepare('INSERT INTO review_schedule(student_id,skill_id,day_offset,anchor_at,due_at,completed_at) VALUES(?,?,3,?,?,NULL)').run(john.student_id,mathRow.skill_id,pastDue-3*86400,pastDue)
+
+  const d1=await api('session/daily',{})
+  assert.ok(d1.item)
+  const firstQid=d1.item.questionId
+  const rep=await api('support/report',{instanceId:d1.item.instanceId,category:'broken_question',note:'Broken retention visual',diagnostics:{}})
+  const sk=await api('support/safe-skip',{logId:rep.logId,instanceId:d1.item.instanceId})
+  assert.equal(sk.skipped,true)
+
+  const d2=await api('session/daily',{})
+  if(d2.item){
+    assert.notEqual(d2.item.questionId,firstQid,'Safe-skipped due retention question must not immediately loop back')
+  }
 })

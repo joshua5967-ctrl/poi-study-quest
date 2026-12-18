@@ -154,17 +154,29 @@ export async function lockMode(db:D1Database,s:Student,b:Row,t=now()){
   }
 
   await stmt(db,'INSERT OR IGNORE INTO instance_modes(instance_id,student_id,mode,typo_used,locked_at) VALUES(?,?,?,0,?)',instanceId,s.student_id,finalMode,t).run()
-  const countsTowardCap=!secondary && fitbOk && baseQ?.role!=='stretch' && baseQ?.role!=='retention'
-  const nextUsed=(finalMode==='mtpc' && countsTowardCap)?mtpcUsed+1:mtpcUsed
-  return json({instanceId,mode:finalMode,locked:true,alreadyLocked:false,mtpcUsed:nextUsed,mtpcCap})
+  const committed=await stmt(db,'SELECT mode FROM instance_modes WHERE instance_id=?',instanceId).first<Row>()
+  const winningMode=(committed?.mode==='fitb' || committed?.mode==='mtpc')?committed.mode:finalMode
+  const refreshed=await getLessonMtpcStats(db,s.student_id,String(inst.lesson_id),pub)
+  return json({instanceId,mode:winningMode,locked:true,alreadyLocked:winningMode!==finalMode,mtpcUsed:refreshed.mtpcUsed,mtpcCap:refreshed.mtpcCap})
 }
 
 export async function lockQuiz(db:D1Database,s:Student,b:Row,t=now()){
   shape(b,'instanceId')
   const {instanceId}=b
   if(typeof instanceId!=='string' || !instanceId) fail(400,'INVALID_REQUEST')
-  const inst=await stmt(db,'SELECT instance_id,closed_at FROM question_instances WHERE instance_id=? AND student_id=?',instanceId,s.student_id).first<Row>()
+  const inst=await stmt(db,`SELECT i.instance_id,i.lesson_id,i.question_id,i.cycle,i.closed_at,v.public_json
+    FROM question_instances i JOIN lesson_versions v USING(lesson_id,version)
+    WHERE i.instance_id=? AND i.student_id=?`,instanceId,s.student_id).first<Row>()
   if(!inst || inst.closed_at!==null) fail(404,'NOT_FOUND')
+  const pub=JSON.parse(String(inst.public_json)) as Row
+  const baseQ=(pub.questions as Row[]|undefined)?.find(x=>x.questionId===inst.question_id)
+  const needsTeachback=Number(inst.cycle)===0 && baseQ?.role==='diagnostic' && baseQ?.prompt?.kind!=='reflection'
+  if(needsTeachback){
+    const passedTb=await stmt(db,
+      "SELECT 1 FROM reading_teachbacks WHERE student_id=? AND lesson_id=? AND verdict='pass' LIMIT 1",
+      s.student_id,String(inst.lesson_id)).first<Row>()
+    if(!passedTb) fail(409,'TEACHBACK_REQUIRED')
+  }
   await stmt(db,'INSERT OR IGNORE INTO quiz_locks(instance_id,student_id,locked_at) VALUES(?,?,?)',instanceId,s.student_id,t).run()
   return json({instanceId,quizLocked:true,lockedAt:t})
 }
@@ -174,37 +186,29 @@ export async function reportFraud(db:D1Database,s:Student,b:Row,t=now()){
   const {instanceId,signal}=b
   if(typeof instanceId!=='string' || typeof signal!=='string' || signal.length>64) fail(400,'INVALID_REQUEST')
   const gs=await getGameState(db,s.student_id,t)
+  const nextCount=gs.fraudWarningsUsed+1
+  const codePrefix=gs.fraudWarningsUsed===0?'fraud_warn:':'fraud_review:'
+  await db.batch([
+    stmt(db,'INSERT INTO integrity_signals VALUES(?,?,?,?,?)',(gs.fraudWarningsUsed===0?'fwarn-':'frev-')+crypto.randomUUID(),s.student_id,instanceId,codePrefix+signal,t),
+    stmt(db,`INSERT INTO student_game_state(student_id,streak,best_streak,fraud_warn_week,fraud_warnings_used,updated_at)
+      VALUES(?,?,?,?,?,?) ON CONFLICT(student_id) DO UPDATE SET fraud_warn_week=excluded.fraud_warn_week,fraud_warnings_used=excluded.fraud_warnings_used,updated_at=excluded.updated_at`,
+      s.student_id,gs.streak,gs.bestStreak,gs.fraudWarnWeek,nextCount,t)
+  ])
   if(gs.fraudWarningsUsed===0){
-    await db.batch([
-      stmt(db,'INSERT INTO integrity_signals VALUES(?,?,?,?,?)','fwarn-'+crypto.randomUUID(),s.student_id,instanceId,'fraud_warn:'+signal,t),
-      stmt(db,`INSERT INTO student_game_state(student_id,streak,best_streak,fraud_warn_week,fraud_warnings_used,updated_at)
-        VALUES(?,?,?,?,1,?) ON CONFLICT(student_id) DO UPDATE SET fraud_warn_week=excluded.fraud_warn_week,fraud_warnings_used=1,updated_at=excluded.updated_at`,
-        s.student_id,gs.streak,gs.bestStreak,gs.fraudWarnWeek,t)
-    ])
     return json({
       action:'warning',
       warningsUsed:1,
       penaltyXp:0,
-      nextPenaltyXp:150,
-      message:'⚠️ Fair-Play Warning (1 of 1 this week): Suspicious activity detected. Cheating on 1 question costs −150 XP (up to 1 full week of XP for confirmed fraud). Please answer honestly!'
+      requiresParentApproval:true,
+      message:'⚠️ Fair-Play Reminder (1 of 1 this week): Focus stayed away from the quiz. Please answer honestly in your own words — Mum & Dad can review repeated alerts.'
     })
   }
-  const penalty=-150
-  await db.batch([
-    stmt(db,'INSERT INTO integrity_signals VALUES(?,?,?,?,?)','fded-'+crypto.randomUUID(),s.student_id,instanceId,'fraud_deduct:'+signal,t),
-    stmt(db,'INSERT INTO xp_adjustments VALUES(?,?,?,?,?,?)',crypto.randomUUID(),s.student_id,penalty,'Auto fraud deduction (1 question: '+signal+')','fraud_penalty',t),
-    stmt(db,`INSERT INTO student_game_state(student_id,streak,best_streak,fraud_warn_week,fraud_warnings_used,updated_at)
-      VALUES(?,0,?,?,?,?) ON CONFLICT(student_id) DO UPDATE SET streak=0,fraud_warn_week=excluded.fraud_warn_week,fraud_warnings_used=excluded.fraud_warnings_used,updated_at=excluded.updated_at`,
-      s.student_id,gs.bestStreak,gs.fraudWarnWeek,gs.fraudWarningsUsed+1,t)
-  ])
-  const xpTotal=await getTotalXp(db,s.student_id)
   return json({
-    action:'deducted',
-    warningsUsed:gs.fraudWarningsUsed+1,
-    penaltyXp:150,
-    xpTotal,
-    streak:0,
-    message:'🚨 Fair-Play Penalty: −150 XP deducted for repeated suspicious activity this week. Your winning streak has been reset to 0.'
+    action:'flagged',
+    warningsUsed:nextCount,
+    penaltyXp:0,
+    requiresParentApproval:true,
+    message:'🔎 Fair-Play Flag Logged for Mum & Dad: No XP was deducted automatically. Parents will review this alert before deciding on any penalty.'
   })
 }
 

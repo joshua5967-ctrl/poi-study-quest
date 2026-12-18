@@ -188,15 +188,17 @@ export async function daily(env:Env,s:Student,t=now()){
 
   async function enrichMeta(instRow:Row){
     const pub=JSON.parse(String(instRow.public_json)) as Row
-    const [mRow,qLockRow,hRow,stats]=await Promise.all([
+    const [mRow,qLockRow,hRow,tbRow,stats]=await Promise.all([
       stmt(db,'SELECT mode FROM instance_modes WHERE instance_id=?',instRow.instance_id).first<Row>(),
       stmt(db,'SELECT 1 AS locked FROM quiz_locks WHERE instance_id=?',instRow.instance_id).first<Row>(),
       stmt(db,"SELECT COUNT(*) AS n FROM integrity_signals WHERE student_id=? AND instance_id=? AND signal_code LIKE 'help:%'",id,instRow.instance_id).first<Row>(),
+      stmt(db,"SELECT 1 AS passed FROM reading_teachbacks WHERE student_id=? AND lesson_id=? AND verdict='pass' LIMIT 1",id,instRow.lesson_id).first<Row>(),
       getLessonMtpcStats(db,id,String(instRow.lesson_id),pub)
     ])
     return {
       lockedMode:mRow?(mRow.mode==='fitb'?'fitb':'mtpc'):null,
       quizLocked:!!qLockRow || !!mRow,
+      teachbackPassed:!!tbRow,
       mtpcUsed:stats.mtpcUsed,
       mtpcCap:stats.mtpcCap,
       tutorUsed:Number(hRow?.n)||0
@@ -210,19 +212,28 @@ export async function daily(env:Env,s:Student,t=now()){
   }
   const actions=[guard(db,s)]
   if(open) actions.push(stmt(db,'UPDATE question_instances SET closed_at=? WHERE instance_id=?',t,open.instance_id))
-  const due=scoped.find(l=>l.due_at!==null && l.due_at<=t)
   const seen=new Set<string>()
-  for(const l of due?[due]:scoped){
+  for(const l of scoped){
     if(seen.has(l.skill_id)) continue
     seen.add(l.skill_id)
-    if(!due && (l.day_offset || l.state==='mastered')) continue
+    const isDue=l.due_at!==null && l.due_at<=t
+    if(!isDue && (l.day_offset || l.state==='mastered')) continue
     const past=history.filter(h=>h.skill_id===l.skill_id)
     const last=past[0]
-    if(!due && last && !last.correct && last.cycle===2 && day(last.submitted_at)===day(t) && forced!==l) continue
+    if(!isDue && last && !last.correct && last.cycle===2 && day(last.submitted_at)===day(t) && forced!==l) continue
     const {sequence,retention,passed}=planUnit(l,past,skipped)
-    if(!due && sequence.every(passed)) continue
-    const q=due?retention[[3,7,14].indexOf(l.day_offset)%retention.length]:
-      sequence.find(q=>!passed(q))??sequence.at(-1)!
+    if(isDue){
+      const dueIdx=[3,7,14].indexOf(l.day_offset)
+      const q=retention[(dueIdx>=0?dueIdx:0)%retention.length]
+      // Defer due retention review if its question currently has an open Safe-Skip ticket.
+      if(!q || skipped.has(`${String(l.lesson_id)}:${String(q.questionId)}`)) continue
+      const next=issue(db,id,l,q,t,l.day_offset)
+      await db.batch([...actions,next.insert])
+      const meta=await enrichMeta(next.row)
+      return {day:day(t),item:item(next.row,null,await shuffleSeed(secret,next.row.instance_id)),blocks,schedule,...meta}
+    }
+    if(sequence.every(passed)) continue
+    const q=sequence.find(q=>!passed(q))??sequence.at(-1)!
     const next=issue(db,id,l,q,t,l.day_offset)
     await db.batch([...actions,next.insert])
     const meta=await enrichMeta(next.row)
