@@ -805,11 +805,9 @@ function Lesson({item,answer,change,send,busy,lockedMode,quizLockedServer,isSeco
     {confirmStart && !onQuestionStep && <div className="quiz-confirm-box" role="alertdialog" aria-label="Confirm starting quiz" lang="en">
       {needsTeachback && <div className="teachback-box">
         <strong>🧠 Close the Book &amp; Teach It Back (+10 XP Smart Reader Bonus)</strong>
-        <p>{isStd4
-          ?'Tell a friend in 1 simple sentence (your own words): what is the main rule or WHY behind what you just read?'
-          :'Without peeking, explain the core logic or Cause → Effect of this lesson in 1–2 short sentences (your own words):'}</p>
+        <p>Tell a friend in 1 simple sentence (your own words): what is the main rule you just learned?</p>
         <textarea rows={2} maxLength={300} value={tbText} disabled={tbBusy || busy}
-          placeholder={isStd4?'Example: I learned that… because…':'Example: When…, it causes… because…'}
+          placeholder="Example: I learned that…"
           onPaste={e=>{e.preventDefault();setTbCopyMsg('No pasting here — use your own words!')}}
           onChange={e=>setTbText(e.target.value)}/>
         {tbCopyMsg && <small className="text-[#9b1c1c] font-bold">{tbCopyMsg}</small>}
@@ -833,12 +831,13 @@ function Lesson({item,answer,change,send,busy,lockedMode,quizLockedServer,isSeco
           try{sessionStorage.setItem('poi_quiz_lock_'+item.instanceId,'1')}catch{}
           onLockQuiz()
           setStep(total)
-        }}>{tbUnlocked?'Yes, I Understand — Start Quiz 🔒':'Explain in 1 Sentence Above First ↑'}</button>
+        }}>🔒 Yes, Lock &amp; Start Quiz →</button>
       </div>
+      {!tbUnlocked && <small className="text-[#5a370a]">Complete the 1-sentence check above to unlock the quiz.</small>}
     </div>}
     <div className="flex gap-3 justify-end">
       {step>0 && !onQuestionStep && !quizLocked && <button disabled={busy} onClick={()=>{setConfirmStart(false);setStep(step-1)}}>Back</button>}
-      {step<total?(!confirmStart && <button className="primary" onClick={()=>{if(step+1===total) setConfirmStart(true); else setStep(step+1)}}>{step+1===total?'Ready for Quiz':'Continue'} →</button>):
+      {step<total?(!confirmStart && <button className="primary" onClick={()=>{if(step+1===total) setConfirmStart(true); else setStep(step+1)}}>{step+1===total?(needsTeachback?'I understand — Try Book-Closed Teach-Back':'I understand — Ready for Quiz'):'Continue'} →</button>):
         <button className="primary" disabled={busy || waitingForModeChoice || !zhReady || !answerReady} onClick={handleCheck}>{isReflection?'Share my thoughts →':'Check answer'}</button>}
     </div>
   </section>

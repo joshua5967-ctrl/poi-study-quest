@@ -253,36 +253,29 @@ export function DemoPreview(){
             <span className="tag">📕 Book Closed · Smart Reading Check</span>
             <p className="m-0">Notes are hidden for a moment! Explain the logic in your own words below before starting the quiz.</p>
           </div>
-          <div className="confirm-quiz-box" lang="en">
+          <div className="quiz-confirm-box" lang="en">
             <div className="teachback-box">
-              <div className="teachback-head">
-                <strong>🧠 Quick Teach-Back (+10 XP Smart Reader Bonus · 0 XP Risk)</strong>
-                <span className="tag">Step 1 of 2</span>
-              </div>
-              <p className="m-0 text-sm">
-                {isStd4
-                  ?'Pretend you are teaching a friend! In 1 simple sentence, what is the main idea or rule you just learned?'
-                  :'In 1–2 sentences of your own words, explain the main rule or cause → effect logic you just read.'}
-              </p>
+              <strong>🧠 Close the Book &amp; Teach It Back (+10 XP Smart Reader Bonus)</strong>
+              <p>Tell a friend in 1 simple sentence (your own words): what is the main rule you just learned?</p>
               <textarea rows={2} value={tbText}
-                placeholder={isStd4?'Example: To compare big numbers, check the biggest place value first…':'Example: Because the rule works by…, changing one part causes…'}
+                placeholder="Example: I learned that…"
                 onPaste={e=>{e.preventDefault();setTbPasteBlocked(true)}}
                 onChange={e=>{setTbText(e.target.value);if(tbPasteBlocked) setTbPasteBlocked(false)}}/>
-              {tbPasteBlocked && <p className="m-0 text-xs text-[#a15c00]" role="status">Paste is turned off here—type a quick sentence in your own words!</p>}
-              <div className="flex flex-wrap items-center gap-2">
-                <button type="button" className="primary" disabled={tbText.trim().length<3}
+              {tbPasteBlocked && <small className="text-[#9b1c1c] font-bold" role="status">No pasting here — use your own words!</small>}
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <small className="text-[#5a370a]">0 XP risk · English, BM, or Chinese all accepted (Demo: no XP saved)</small>
+                <button type="button" className="gemini-help-btn" disabled={tbText.trim().length<3}
                   onClick={()=>setTbResult(checkDemoTeachback(tbText,q.preStep))}>
-                  ✨ Check My Understanding (Demo)
+                  {tbResult?.verdict==='pass'?'✓ Checked!':'🧠 Check My Understanding (+10 XP)'}
                 </button>
-                <span className="text-xs text-[#4f6f62]">Demo preview · no XP saved</span>
               </div>
-              {tbResult && <div className={'teachback-feedback '+tbResult.verdict} role="status">
-                <strong>{tbResult.verdict==='pass'?'🌟 Smart Reader! (+10 XP Bonus)':'💡 Quick Coach Tip:'}</strong> {tbResult.feedback}
-              </div>}
+              {tbResult && <p className={'teachback-feedback '+(tbResult.verdict==='pass'?'ok':'coach')} role="status">
+                {tbResult.xpAwarded>0?'🌟 +10 XP Smart Reader Bonus! ':''}{tbResult.feedback}
+              </p>}
             </div>
-            <strong>🔒 Ready to lock into the quiz?</strong>
-            <p className="m-0">Once the student confirms in the live app, <b>tutor notes lock server-side</b> and cannot be reopened until the question is answered.</p>
-            {stage==='teachback' && <div className="controls">
+            <strong>🔒 Are you sure you understand everything?</strong>
+            <p>Once you enter the quiz, the tutor notes and flashcards will be <strong>locked</strong> — you will <strong>not</strong> be able to go back to check answers.</p>
+            {stage==='teachback' && <div className="quiz-confirm-actions">
               <button type="button" onClick={()=>setStage('tutor')}>← Review Tutor Again</button>
               <button type="button" className="primary" onClick={()=>setStage('quiz')}>🔒 Yes, Lock &amp; Start Quiz →</button>
             </div>}
