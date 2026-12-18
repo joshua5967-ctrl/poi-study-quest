@@ -194,11 +194,14 @@ Return strict JSON only: {"helpText":"2-4 short clear sentences"}`
   const userPrompt=`Question: ${qText}
 ${clarification?`Context: ${clarification}\n`:''}Task: ${task}`
 
+  const acceptedTerms=extractAcceptedTerms(row.private_json,String(row.question_id),cycle)
+
   const ai=await callGeminiJson<{helpText:string}>(env,systemPrompt,userPrompt,300)
   const fallback=kind==='simpler'
     ?(clarification || `Read the key clue in the question carefully and think step by step about what ${subject} rule applies here.`)
     :`Try breaking the problem into one small step at a time using a simpler number or everyday example first, then apply the same method to your question.`
-  const helpText=(ai && typeof ai.helpText==='string' && ai.helpText.trim().length>=8)?ai.helpText.trim().slice(0,500):fallback
+  const rawHelp=(ai && typeof ai.helpText==='string' && ai.helpText.trim().length>=8)?ai.helpText.trim().slice(0,500):''
+  const helpText=(rawHelp && !containsForbiddenAnswer(rawHelp,acceptedTerms))?rawHelp:fallback
 
   return json({helpText,kind,used:used+1,remaining:Math.max(0,2-(used+1)),capped:false})
 }
@@ -268,15 +271,39 @@ Tutor note: ${preStep.slice(0,360)}
   let xpAwarded=0
   const teachbackId='tb-'+crypto.randomUUID()
   if(verdict==='pass'){
-    // Atomic one-time Smart Reader bonus per (student, lesson) using deterministic adjustment_id.
+    // Atomic one-time Smart Reader bonus per (student, lesson): check legacy rows + deterministic adjustment_id,
+    // then commit xp_adjustments + reading_teachbacks together in one atomic batch.
     const adjId=`srb-${s.student_id}-${lessonId}`
-    const ins=await stmt(env.DB,'INSERT OR IGNORE INTO xp_adjustments VALUES(?,?,?,?,?,?)',
-      adjId,s.student_id,10,`Smart Reader Teach-Back (${subject}: ${lessonId})`,'parent_bonus',t).run()
-    if(Number(ins.meta?.changes||0)>0) xpAwarded=10
+    const priorBonus=await stmt(env.DB,
+      'SELECT 1 FROM reading_teachbacks WHERE student_id=? AND lesson_id=? AND xp_awarded>0 UNION SELECT 1 FROM xp_adjustments WHERE adjustment_id=? LIMIT 1',
+      s.student_id,lessonId,adjId).first<Row>()
+    if(!priorBonus){
+      try{
+        await env.DB.batch([
+          stmt(env.DB,'INSERT INTO xp_adjustments VALUES(?,?,?,?,?,?)',
+            adjId,s.student_id,10,`Smart Reader Teach-Back (${subject}: ${lessonId})`,'parent_bonus',t),
+          stmt(env.DB,'INSERT INTO reading_teachbacks VALUES(?,?,?,?,?,?,?,?,?,?,?)',
+            teachbackId,s.student_id,lessonId,instanceId,subject,lessonTitle,trimmed,verdict,feedback,10,t)
+        ])
+        xpAwarded=10
+      }catch(e){
+        const msg=String(e instanceof Error?e.message:e)
+        if(/unique|constraint|primary key/i.test(msg)){
+          await stmt(env.DB,'INSERT INTO reading_teachbacks VALUES(?,?,?,?,?,?,?,?,?,?,?)',
+            teachbackId,s.student_id,lessonId,instanceId,subject,lessonTitle,trimmed,verdict,feedback,0,t).run()
+        }else{
+          throw e
+        }
+      }
+    }else{
+      await stmt(env.DB,'INSERT INTO reading_teachbacks VALUES(?,?,?,?,?,?,?,?,?,?,?)',
+        teachbackId,s.student_id,lessonId,instanceId,subject,lessonTitle,trimmed,verdict,feedback,0,t).run()
+    }
+  }else{
+    await stmt(env.DB,
+      'INSERT INTO reading_teachbacks VALUES(?,?,?,?,?,?,?,?,?,?,?)',
+      teachbackId,s.student_id,lessonId,instanceId,subject,lessonTitle,trimmed,verdict,feedback,0,t).run()
   }
-  await stmt(env.DB,
-    'INSERT INTO reading_teachbacks VALUES(?,?,?,?,?,?,?,?,?,?,?)',
-    teachbackId,s.student_id,lessonId,instanceId,subject,lessonTitle,trimmed,verdict,feedback,xpAwarded,t).run()
 
   return json({teachbackId,verdict,feedback,xpAwarded,canProceed:verdict==='pass'})
 }
@@ -290,7 +317,51 @@ function escapeReg(s:string):string{
   return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')
 }
 
-function isSafeConcreteExample(ai:GeminiExampleFields|null,quizText:string,quizOptions:string[]):ai is GeminiExampleFields{
+function extractAcceptedTerms(privJson:unknown,questionId:string,cycle:number):string[]{
+  if(!privJson) return []
+  try{
+    const priv=JSON.parse(String(privJson)) as Row
+    const keyQ=(priv.questions as Row[]|undefined)?.find(x=>x.questionId===questionId)
+    if(!keyQ) return []
+    const buckets:Array<string|Row>=[]
+    if(Array.isArray(keyQ.acceptedAnswers)) buckets.push(...keyQ.acceptedAnswers)
+    if(cycle>0 && Array.isArray(keyQ.retryVariants?.[cycle-1]?.acceptedAnswers)){
+      buckets.push(...keyQ.retryVariants[cycle-1].acceptedAnswers)
+    }else if(Array.isArray(keyQ.retryVariants)){
+      for(const rv of keyQ.retryVariants as Row[]){
+        if(Array.isArray(rv?.acceptedAnswers)) buckets.push(...rv.acceptedAnswers)
+      }
+    }
+    const out:string[]=[]
+    for(const entry of buckets){
+      if(typeof entry==='string') out.push(entry)
+      else if(entry && typeof entry==='object'){
+        if(typeof entry.simplified==='string') out.push(entry.simplified)
+        if(typeof entry.traditional==='string') out.push(entry.traditional)
+        if(typeof entry.pinyin==='string') out.push(entry.pinyin)
+      }
+    }
+    return [...new Set(out.map(x=>x.trim()).filter(Boolean))]
+  }catch{
+    return []
+  }
+}
+
+function containsForbiddenAnswer(text:string,forbiddenTerms:string[]):boolean{
+  const lower=text.toLowerCase()
+  const compact=lower.replace(/\s+/g,'')
+  for(const term of forbiddenTerms){
+    const o=term.trim().toLowerCase()
+    if(!o) continue
+    if(o.length>=5 && lower.includes(o)) return true
+    if(/[\u4e00-\u9fff]/.test(o) && o.length>=2 && lower.includes(o)) return true
+    if(/^-?\d+(\/\d+|\.\d+)?$/.test(o) && new RegExp(`(?<![\\d/])${escapeReg(o)}(?![\\d/])`).test(compact)) return true
+    if(o.length===4 && /^[a-z]+$/.test(o) && new RegExp(`\\b${escapeReg(o)}\\b`).test(lower)) return true
+  }
+  return false
+}
+
+function isSafeConcreteExample(ai:GeminiExampleFields|null,quizText:string,forbiddenTerms:string[]):ai is GeminiExampleFields{
   if(!ai || typeof ai.readExample!=='string' || typeof ai.pictureExample!=='string' || typeof ai.tellExample!=='string') return false
   const parts=[ai.readExample.trim(),ai.pictureExample.trim(),ai.tellExample.trim()]
   if(parts.some(p=>p.length<6 || p.length>180 || BAD_META_RE.test(p))) return false
@@ -300,13 +371,7 @@ function isSafeConcreteExample(ai:GeminiExampleFields|null,quizText:string,quizO
   const ops=(quizText.match(/-?\d+\s*[/+\-×÷]\s*-?\d+/g)??[]).map(x=>x.replace(/\s+/g,''))
   const joinedCompact=joined.replace(/\s+/g,'')
   if(ops.some(op=>op.length>=3 && joinedCompact.includes(op))) return false
-  for(const opt of quizOptions){
-    const o=opt.trim().toLowerCase()
-    if(!o) continue
-    if(o.length>=5 && joined.includes(o)) return false
-    if(/[\u4e00-\u9fff]/.test(o) && o.length>=2 && joined.includes(o)) return false
-    if(/^-?\d+(\/\d+|\.\d+)?$/.test(o) && new RegExp(`(?<![\\d/])${escapeReg(o)}(?![\\d/])`).test(joinedCompact)) return false
-  }
+  if(containsForbiddenAnswer(joined,forbiddenTerms)) return false
   return true
 }
 
@@ -315,12 +380,14 @@ export async function readingExample(env:Env,s:Student,b:Row){
   const {instanceId,count}=b
   if(typeof instanceId!=='string' || typeof count!=='number' || !Number.isInteger(count) || count<0) fail(400,'INVALID_REQUEST')
 
-  const row=await stmt(env.DB,`SELECT i.instance_id,i.lesson_id,i.question_id,i.closed_at,v.public_json
+  const row=await stmt(env.DB,`SELECT i.instance_id,i.lesson_id,i.question_id,i.cycle,i.closed_at,v.public_json,v.private_json
     FROM question_instances i JOIN lesson_versions v USING(lesson_id,version)
     WHERE i.instance_id=? AND i.student_id=?`,instanceId,s.student_id).first<Row>()
   if(!row || row.closed_at!==null) fail(404,'NOT_FOUND')
-  const alreadyLocked=await stmt(env.DB,'SELECT 1 FROM quiz_locks WHERE instance_id=?',instanceId).first<Row>()
-  if(alreadyLocked) fail(409,'QUIZ_ALREADY_LOCKED')
+  const alreadyLocked=await stmt(env.DB,
+    'SELECT 1 FROM quiz_locks WHERE instance_id=? UNION SELECT 1 FROM instance_modes WHERE instance_id=? LIMIT 1',
+    instanceId,instanceId).first<Row>()
+  if(alreadyLocked || Number(row.cycle||0)>0) fail(409,'QUIZ_ALREADY_LOCKED')
 
   const pub=JSON.parse(String(row.public_json)) as Row
   const q=(pub.questions as Row[]|undefined)?.find(x=>x.questionId===row.question_id)
@@ -331,9 +398,22 @@ export async function readingExample(env:Env,s:Student,b:Row){
   const qPrompt=(q?.prompt as Row|undefined)
   const quizText=String(qPrompt?.text??'')
   const quizOptions=Array.isArray(qPrompt?.options)?(qPrompt.options as string[]):[]
+  const acceptedTerms=extractAcceptedTerms(row.private_json,String(row.question_id),Number(row.cycle||0))
+  const forbiddenTerms=[...new Set([...quizOptions,...acceptedTerms])]
   const isStd4=s.year_level==='Standard 4'
 
-  const baseCard=getReviewedCard(lessonId,isStd4,count,lessonTitle)
+  let baseCard=getReviewedCard(lessonId,isStd4,count,lessonTitle)
+  const cardSafe=(c:typeof baseCard)=>isSafeConcreteExample({readExample:c.read.example,pictureExample:c.picture.example,tellExample:c.tell.example},quizText,forbiddenTerms)
+  if(!cardSafe(baseCard)){
+    let foundSafe=false
+    for(let offset=1;offset<=3;offset++){
+      const alt=getReviewedCard(lessonId,isStd4,count+offset,lessonTitle)
+      if(cardSafe(alt)){baseCard=alt;foundSafe=true;break}
+    }
+    if(!foundSafe){
+      baseCard=getReviewedCard('__generic__',isStd4,count,lessonTitle)
+    }
+  }
   const angleName=READING_ANGLES[count%READING_ANGLES.length]
 
   if(env.GEMINI_API_KEY){
@@ -352,7 +432,7 @@ Skill topic: ${baseCard.topic}
 Rule being taught: ${preStep.slice(0,260)}
 DO NOT reuse any words/numbers from this quiz question: ${quizText.slice(0,180)}`
     const ai=await callGeminiJson<GeminiExampleFields>(env,systemPrompt,userPrompt,260)
-    if(isSafeConcreteExample(ai,quizText,quizOptions)){
+    if(isSafeConcreteExample(ai,quizText,forbiddenTerms)){
       return json({
         topic:baseCard.topic,
         angle:angleName,

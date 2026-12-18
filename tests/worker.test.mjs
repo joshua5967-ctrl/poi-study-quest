@@ -56,13 +56,20 @@ function fixture(t){
     return value
   }
   const login=(loginName='john')=>api('auth/login',{loginName,password:'synthetic'})
-  const student=()=>get("SELECT * FROM students WHERE login_name='john'")
+  const student=(loginName='john')=>get('SELECT * FROM students WHERE login_name=?',loginName)
+  const passTb=(item,loginName='john')=>{
+    if(!item || item.cycle!==0 || item.role!=='diagnostic' || item.prompt?.kind==='reflection') return
+    const st=student(loginName)
+    sql.prepare("INSERT INTO reading_teachbacks VALUES(?,?,?,?,?,?,?,'pass','Passed in test',0,?)").run(
+      'tb-test-'+crypto.randomUUID(),st.student_id,item.lesson.lessonId,item.instanceId,item.lesson.subject,item.lesson.title,'Test teachback summary',Math.floor(Date.now()/1000))
+  }
   const work=async time=>(await daily(env,student(),time)).item
   const grade=async(item,ans,time)=>{
+    passTb(item)
     if(item.cycle===0 && item.prompt.kind==='choice') await lockMode(env.DB,student(),{instanceId:item.instanceId,mode:'fitb'})
     return submit(env,student(),body(item,ans),time)
   }
-  return {sql,get,env,api,login,work,grade}
+  return {sql,get,env,api,login,work,grade,passTb}
 }
 const body=(item,answer)=>({attemptId:crypto.randomUUID(),instanceId:item.instanceId,answer})
 function answer(item,traditional=false){
@@ -128,9 +135,10 @@ test('all 486 rendered prompts use only the selected fields and options',async()
   assert.equal(count,486)
 })
 test('expiry, stale account tab, and replay after a lost receipt',async t=>{
-  const {api,login,sql,env}=fixture(t)
+  const {api,login,sql,env,passTb}=fixture(t)
   const {studentId}=await login()
   const {item}=await api('session/daily',{})
+  passTb(item)
   if(item.cycle===0 && item.prompt.kind==='choice' && !isSecondarySubject(item.lesson.subject) && isFitbEligible(item.prompt)) await api('attempt/mode',{instanceId:item.instanceId,mode:'mtpc'})
   const request=body(item,answer(item))
   const first=await api('attempt/submit',request)
@@ -146,12 +154,13 @@ test('expiry, stale account tab, and replay after a lost receipt',async t=>{
   assert.equal(result.status,401)
 })
 test('public API, concurrent issuance, replay, XP, isolation and forged fields',async t=>{
-  const {api,login,get}=fixture(t)
+  const {api,login,get,passTb}=fixture(t)
   await api('session/daily',{},401)
   await login()
   const [a,b]=await Promise.all([api('session/daily',{}),api('session/daily',{})])
   assert.deepEqual(a,b)
   assert.equal(a.item.lesson.questions,undefined)
+  passTb(a.item)
   if(a.item.cycle===0 && a.item.prompt.kind==='choice' && !isSecondarySubject(a.item.lesson.subject) && isFitbEligible(a.item.prompt)) await api('attempt/mode',{instanceId:a.item.instanceId,mode:'mtpc'})
   const payload=body(a.item,answer(a.item))
   const send=(data,status)=>api('attempt/submit',data,status)
@@ -171,23 +180,25 @@ test('public API, concurrent issuance, replay, XP, isolation and forged fields',
   assert.equal((await api('dashboard/summary')).xpTotal,0)
 })
 for(const traditional of [false,true]) test('Chinese text input, traditional='+traditional,async t=>{
-  const {api,login,sql}=fixture(t)
+  const {api,login,sql,passTb}=fixture(t)
   sql.exec("UPDATE lesson_versions SET retired_at=1 WHERE lesson_id!='j_zh_01'")
   await login()
   for(let i=0;i<2;i++){
     const {item}=await api('session/daily',{})
+    passTb(item)
     const result=await api('attempt/submit',body(item,'  '+answer(item,i===1 && traditional)+' '))
     assert.equal(result.correct,true)
   }
 })
 test('two linked retry prompts, then foundation, no XP',async t=>{
-  const {api,login}=fixture(t)
+  const {api,login,passTb}=fixture(t)
   await login()
   let previous
   for(let cycle=0;cycle<=2;cycle++){
     const {item}=await api('session/daily',{})
     assert.equal(item.cycle,cycle)
     if(previous) assert.deepEqual(item,previous)
+    if(cycle===0) passTb(item)
     if(cycle===0 && item.prompt.kind==='choice') await api('attempt/mode',{instanceId:item.instanceId,mode:'mtpc'})
     const result=await api('attempt/submit',body(item,wrong(item)))
     assert.ok(result.xpDelta<=0)
@@ -354,7 +365,7 @@ test('Phase 2A: all 162 pilot prompts include visuals and BM/Chinese prompts inc
 test('Phase 2B: adaptive stretch unlocks at >=75% first-try accuracy, skips below 75%, and returns blocks',async t=>{
   // Phase 2B: adaptive stretch unlocks at >=75% first-try accuracy, skips below 75%, and returns blocks
   {
-    const {api,login,sql}=fixture(t)
+    const {api,login,sql,passTb}=fixture(t)
     await login()
     const first=await api('session/daily',{})
     assert.ok(first.blocks.length>=1)
@@ -364,6 +375,7 @@ test('Phase 2B: adaptive stretch unlocks at >=75% first-try accuracy, skips belo
       const res=await api('session/daily',{})
       if(!res.item) break
       roles.push(res.item.role)
+      passTb(res.item)
       if(res.item.cycle===0 && res.item.prompt.kind==='choice') await api('attempt/mode',{instanceId:res.item.instanceId,mode:'fitb'})
       await api('attempt/submit',body(res.item,answer(res.item)))
     }
@@ -375,13 +387,14 @@ test('Phase 2B: adaptive stretch unlocks at >=75% first-try accuracy, skips belo
   }
   // Case 2: Struggling student (needs retries on 2 of 5 diag+prac -> 60% < 75%) skips stretch and goes straight to transfer
   {
-    const {api,login,sql}=fixture(t)
+    const {api,login,sql,passTb}=fixture(t)
     sql.exec("UPDATE lesson_versions SET retired_at=1 WHERE lesson_id!='j_math_01'")
     await login()
     const roles=[]
     for(let i=0;i<5;i++){
       let res=await api('session/daily',{})
       roles.push(res.item.role)
+      passTb(res.item)
       if(res.item.cycle===0 && res.item.prompt.kind==='choice') await api('attempt/mode',{instanceId:res.item.instanceId,mode:'fitb'})
       if(i<2){
         await api('attempt/submit',body(res.item,wrong(res.item)))
@@ -570,7 +583,7 @@ test('Upgrade 3E: Private Textbook Library requires auth, scopes by yearLevel, l
 })
 
 test('Upgrade 4: FITB/MTPC scoring, streak multiplier (+10%..+50% cap), typo grace, 1-warning fraud gate, and Mom reward box',async t=>{
-  const {api,login,env,sql}=fixture(t)
+  const {api,login,env,sql,passTb}=fixture(t)
   env.PARENT_PASSCODE='202788'
   const student=n=>sql.prepare('SELECT * FROM students WHERE login_name=?').get(n)
   const answerFor=(lessonId,questionId,cycle=0)=>{
@@ -586,6 +599,7 @@ test('Upgrade 4: FITB/MTPC scoring, streak multiplier (+10%..+50% cap), typo gra
   await login('john')
   let d=await api('session/daily',{})
   assert.ok(d.item)
+  passTb(d.item)
   // Lock FITB -> cannot re-select to MTPC
   const m1=await api('attempt/mode',{instanceId:d.item.instanceId,mode:'fitb'})
   assert.equal(m1.mode,'fitb')
@@ -755,11 +769,12 @@ test('Audit P0/P1 Regressions: Monday weekParity, Tue/Thu/Fri fallbacks, 409 MOD
 
   // 4. P0-2: Unlocked Prime FITB-eligible choice returns 409 MODE_NOT_LOCKED; 50% MTPC cap returns 409 MTPC_CAP_REACHED; daily() hydrates lockedMode & mtpcUsed
   {
-    const {api,login,sql}=fixture(t)
+    const {api,login,sql,passTb}=fixture(t)
     sql.exec("UPDATE lesson_versions SET retired_at=1 WHERE lesson_id!='s_bm_01'")
     await login('joseph')
     const first=await api('session/daily',{})
     assert.equal(first.item.prompt.kind,'choice')
+    passTb(first.item,'joseph')
     await api('attempt/submit',body(first.item,answer(first.item)),409)
     // Lock MTPC on first choice prompt -> daily() hydrates lockedMode='mtpc' and mtpcUsed=1
     const lock1=await api('attempt/mode',{instanceId:first.item.instanceId,mode:'mtpc'})
@@ -833,11 +848,12 @@ test('Audit P0/P1 Regressions: Monday weekParity, Tue/Thu/Fri fallbacks, 409 MOD
 })
 
 test('live watch state and parent submittedAnswer feed',async t=>{
-  const {env,api,login}=fixture(t)
+  const {env,api,login,passTb}=fixture(t)
   env.PARENT_PASSCODE='851227'
   await login('john')
   const cur=await api('session/daily',{})
   assert.ok(cur.item,'John has an active daily question')
+  passTb(cur.item)
   const liveRes=await api('session/live',{instanceId:cur.item.instanceId,stage:'quiz',draftAnswer:'typing-live-test'})
   assert.equal(liveRes.ok,true)
   if(cur.item.prompt.kind==='choice' && isFitbEligible(cur.item.prompt)){
@@ -861,13 +877,14 @@ test('live watch state and parent submittedAnswer feed',async t=>{
 })
 
 test('gemini tech support report, penalty-free safe skip, daily cap, and parent resolve',async t=>{
-  const {env,api,login}=fixture(t)
+  const {env,api,login,passTb}=fixture(t)
   env.PARENT_PASSCODE='851227'
   await login('john')
 
   // Answer 1st question correctly to build XP + streak
   const first=await api('session/daily',{})
   assert.ok(first.item)
+  passTb(first.item)
   if(first.item.prompt.kind==='choice' && isFitbEligible(first.item.prompt)){
     await api('attempt/mode',{instanceId:first.item.instanceId,mode:'mtpc'})
   }
@@ -1074,13 +1091,79 @@ test('P0-06 regression: Safe Skip on a due retention review defers the broken re
 
   const d1=await api('session/daily',{})
   assert.ok(d1.item)
+  assert.equal(d1.item.role,'retention','Due retention review must be served first')
   const firstQid=d1.item.questionId
   const rep=await api('support/report',{instanceId:d1.item.instanceId,category:'broken_question',note:'Broken retention visual',diagnostics:{}})
   const sk=await api('support/safe-skip',{logId:rep.logId,instanceId:d1.item.instanceId})
   assert.equal(sk.skipped,true)
 
   const d2=await api('session/daily',{})
-  if(d2.item){
-    assert.notEqual(d2.item.questionId,firstQid,'Safe-skipped due retention question must not immediately loop back')
+  assert.ok(d2.item,'Safe-skipping retention must advance to next available work')
+  assert.notEqual(d2.item.questionId,firstQid,'Safe-skipped due retention question must not immediately loop back')
+})
+
+test('Phase 1B Audit Regressions (P0-A, P0-B, P0-C): server-side Teach-Back & retry lock enforcement, zero j_math_01 answer leak, atomic Teach-Back XP',async t=>{
+  // P0-A + P0-B: Pin to j_math_01
+  {
+    const {api,login,sql}=fixture(t)
+    sql.exec("UPDATE lesson_versions SET retired_at=1 WHERE lesson_id!='j_math_01'")
+    await login('john')
+    const d0=await api('session/daily',{})
+    assert.equal(d0.item.role,'diagnostic')
+    assert.equal(d0.quizLocked,false)
+
+    // P0-B: j_math_01 reading-example cards must never leak 1/2, 2/4, or 3/6
+    for(let c=0;c<6;c++){
+      const ex=await api('tutor/reading-example',{instanceId:d0.item.instanceId,count:c})
+      const blob=`${ex.read.example} ${ex.picture.example} ${ex.tell.example}`
+      assert.doesNotMatch(blob,/(?<![\d/])(1\/2|2\/4|3\/6)(?![\d/])/,'j_math_01 reading example must never leak diagnostic/retry fractions')
+    }
+
+    // P0-A: Before Teach-Back, attempt/mode AND attempt/submit MUST fail with 409 TEACHBACK_REQUIRED
+    await api('attempt/mode',{instanceId:d0.item.instanceId,mode:'fitb'},409)
+    await api('attempt/submit',body(d0.item,answer(d0.item)),409)
+    // Library reference is still accessible before quiz lock
+    await api('library/reference',undefined,200)
+
+    // Pass Teach-Back -> attempt/mode succeeds AND atomically locks quiz + blocks library/reference
+    const tb=await api('tutor/teachback',{instanceId:d0.item.instanceId,summaryText:'Equal fractions cover the exact same part of a whole when sliced into smaller equal pieces'})
+    assert.equal(tb.verdict,'pass')
+    assert.equal(tb.xpAwarded,10)
+    const modeRes=await api('attempt/mode',{instanceId:d0.item.instanceId,mode:'fitb'})
+    assert.equal(modeRes.mode,'fitb')
+    await api('library/reference',undefined,403)
+    await api('tutor/reading-example',{instanceId:d0.item.instanceId,count:0},409)
+    const dLocked=await api('session/daily',{})
+    assert.equal(dLocked.quizLocked,true)
+    assert.equal(dLocked.item.preStep,'')
+    assert.deepEqual(dLocked.item.lesson.widgets,[])
+
+    // Wrong answer creates locked retry with stripped preStep/widgets and library/reference still 403
+    const wrongRes=await api('attempt/submit',body(d0.item,'9/9'))
+    assert.equal(wrongRes.correct,false)
+    assert.equal(wrongRes.next.kind,'retry')
+    assert.equal(wrongRes.next.item.preStep,'')
+    assert.deepEqual(wrongRes.next.item.lesson.widgets,[])
+    await api('library/reference',undefined,403)
+    await api('tutor/reading-example',{instanceId:wrongRes.next.item.instanceId,count:0},409)
+    const dRetry=await api('session/daily',{})
+    assert.equal(dRetry.quizLocked,true)
+    assert.equal(dRetry.item.preStep,'')
+    assert.deepEqual(dRetry.item.lesson.widgets,[])
+  }
+
+  // P0-C: Legacy random-ID reading_teachbacks row with xp_awarded=10 prevents double XP award
+  {
+    const {api,login,sql}=fixture(t)
+    sql.exec("UPDATE lesson_versions SET retired_at=1 WHERE lesson_id!='j_math_01'")
+    await login('john')
+    const john=sql.prepare("SELECT student_id FROM students WHERE login_name='john'").get()
+    const d0=await api('session/daily',{})
+    sql.prepare("INSERT INTO reading_teachbacks VALUES('tb-legacy-1',?,'j_math_01',?,'Mathematics','Equivalent Fractions','Earlier summary','pass','Great',10,?)").run(
+      john.student_id,d0.item.instanceId,Math.floor(Date.now()/1000))
+    const tb2=await api('tutor/teachback',{instanceId:d0.item.instanceId,summaryText:'Equal fractions represent the same portion even when the slice count changes'})
+    assert.equal(tb2.verdict,'pass')
+    assert.equal(tb2.xpAwarded,0,'Legacy xp_awarded>0 row must prevent duplicate +10 XP')
+    assert.equal(sql.prepare('SELECT COUNT(*) AS n FROM xp_adjustments WHERE student_id=?').get(john.student_id).n,0)
   }
 })

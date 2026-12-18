@@ -73,11 +73,11 @@ export const LESSON_EXAMPLES:Record<string,LessonExampleSet>={
       {
         angle:'Pizza Slices',
         readCue:'Check if two fractions cover the same amount.',
-        readExample:'1/2 = 3/6 (same half, just smaller slices)',
+        readExample:'2/5 = 4/10 (same size portion, just smaller slices)',
         pictureCue:'Picture two same-size pizzas.',
-        pictureExample:'🍕 Pizza A has 1 big half. Pizza B is cut into 6 slices — 3 slices cover the exact same half!',
+        pictureExample:'🍕 Pizza A has 2 slices out of 5. Pizza B is cut into 10 slices — 4 slices cover the exact same amount!',
         tellCue:'Say it in one simple sentence.',
-        tellExample:'"Cutting a half into more equal pieces keeps the amount the same."'
+        tellExample:'"Cutting equal slices into smaller pieces keeps the total amount the same."'
       },
       {
         angle:'Chocolate Bar',

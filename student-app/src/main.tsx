@@ -640,10 +640,14 @@ function Lesson({item,answer,change,send,busy,lockedMode,quizLockedServer,teachb
 
   useEffect(()=>{
     const stage:'tutor'|'confirm'|'quiz'=onQuestionStep?'quiz':(confirmStart?'confirm':'tutor')
+    const draft=onQuestionStep?answer:''
     const tid=window.setTimeout(()=>{
-      onLiveSync(stage,onQuestionStep?answer:'')
+      onLiveSync(stage,draft)
     },450)
-    return ()=>clearTimeout(tid)
+    const iv=window.setInterval(()=>{
+      if(!document.hidden) onLiveSync(stage,draft)
+    },30000)
+    return ()=>{clearTimeout(tid);clearInterval(iv)}
   },[onQuestionStep,confirmStart,answer,lockedMode,item.instanceId])
 
   const fitbEligible=isFitbEligible(p)
@@ -771,7 +775,7 @@ function Lesson({item,answer,change,send,busy,lockedMode,quizLockedServer,teachb
     {total>0 && <progress value={step+1} max={total+1} aria-label="Lesson progress"/>}
     <motion.div className="my-6" key={showingRescue?'rescue':confirmStart && needsTeachback?'book-closed':step} initial={reduced?false:{opacity:0,y:14}} animate={{opacity:1,y:0}} transition={{duration:reduced?0:0.28}}>
       {showingRescue?<article className="teachback-box space-y-3" role="region" aria-label="Rescue Tutor Hint">
-        <span className="tag">💡 Rescue Tutor · Before Your 2nd Try</span>
+        <span className="tag">💡 Rescue Tutor · Before Your Next Try</span>
         <p className="m-0 font-semibold text-[#133b30]" lang={l.language}>{item.hint}</p>
         <p className="m-0 text-sm text-[#4f6f62]" lang="en">Take 5 seconds to see what to fix — your original tutor notes stay locked, and now you can try a fresh question!</p>
         <div className="flex justify-end">

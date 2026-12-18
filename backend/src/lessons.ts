@@ -208,7 +208,13 @@ export async function daily(env:Env,s:Student,t=now()){
   const openInScope=!!open && scoped.some(l=>l.lesson_id===open.lesson_id && l.version===open.version)
   if(open && openInScope && open.expires_at>t && open.retired_at===null){
     const meta=await enrichMeta(open)
-    return {day:day(t),item:item(open,open.hint,await shuffleSeed(secret,open.instance_id)),blocks,schedule,...meta}
+    const built=item(open,open.hint,await shuffleSeed(secret,open.instance_id))
+    // Enforce server-side quiz lock: never release tutor notes or intro animations once locked or on retries.
+    if((meta.quizLocked || built.cycle>0) && built.role==='diagnostic' && built.prompt.kind!=='reflection'){
+      built.preStep=''
+      built.lesson={...built.lesson,widgets:[]}
+    }
+    return {day:day(t),item:built,blocks,schedule,...meta}
   }
   const actions=[guard(db,s)]
   if(open) actions.push(stmt(db,'UPDATE question_instances SET closed_at=? WHERE instance_id=?',t,open.instance_id))

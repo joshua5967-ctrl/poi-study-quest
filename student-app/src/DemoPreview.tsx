@@ -168,7 +168,13 @@ export function DemoPreview(){
         </svg>
         Poi <h1 className="text-base font-medium m-0 inline">Parent Demo Preview</h1>
       </div>
-      <a className="demo-link" href="/">Open student login →</a>
+      <div className="row" style={{gap:'8px',alignItems:'center'}}>
+        {!needsParentAuth && <button type="button" className="demo-link" style={{cursor:'pointer',background:'transparent'}} onClick={async()=>{
+          try{ await api('parent/logout',{}) }catch{}
+          setLessons([]); setNeedsParentAuth(true)
+        }}>🔒 Lock Demo</button>}
+        <a className="demo-link" href="/">Open student login →</a>
+      </div>
     </header>
 
     <div className="notice demo-banner">

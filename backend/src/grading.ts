@@ -34,6 +34,10 @@ export async function submit(env:Env,s:Student,b:Row,t=now()){
   const {cycle,review_day:review,skill_id:skillId}=row
   const prompt=variant?.prompt??base.prompt, value=norm(answer)
   const isReflection=prompt.kind==='reflection'
+  if(cycle===0 && base.role==='diagnostic' && !isReflection){
+    const passedTb=await stmt(db,"SELECT 1 FROM reading_teachbacks WHERE student_id=? AND lesson_id=? AND verdict='pass' LIMIT 1",id,String(row.lesson_id)).first<Row>()
+    if(!passedTb) fail(409,'TEACHBACK_REQUIRED')
+  }
 
   const pub=JSON.parse(String(row.public_json)) as Row
   const modeRow=await stmt(db,'SELECT mode,typo_used FROM instance_modes WHERE instance_id=?',instanceId).first<Row>()
@@ -184,13 +188,19 @@ export async function submit(env:Env,s:Student,b:Row,t=now()){
     const card=key.rescueCards.find((c:Row)=>c.misconceptionId===(match?.misconceptionId??'default'))
     const retry=issue(db,id,row,key,t,review,row)
     actions.push(retry.insert)
+    actions.push(stmt(db,'INSERT OR IGNORE INTO quiz_locks(instance_id,student_id,locked_at) VALUES(?,?,?)',retry.row.instance_id,id,t))
     if(lockedMode){
       actions.push(stmt(db,'INSERT OR IGNORE INTO instance_modes(instance_id,student_id,mode,typo_used,locked_at) VALUES(?,?,?,0,?)',retry.row.instance_id,id,lockedMode,t))
     }
     const coachedHint=(cycle===0 && !isReflection && env.GEMINI_API_KEY)
       ?await coachWrongAnswer(env,{yearLevel:s.year_level,subject:String(pub.subject??''),language:String(pub.language??'en'),question:String(prompt.text??''),studentAnswer:answer.trim(),defaultHint:String(card.hint)})
       :card.hint
-    next={kind:'retry',item:item(retry.row,coachedHint,await shuffleSeed(env.ATTEMPT_SECRET,retry.row.instance_id))}
+    const retryItem=item(retry.row,coachedHint,await shuffleSeed(env.ATTEMPT_SECRET,retry.row.instance_id))
+    if(base.role==='diagnostic' && !isReflection){
+      retryItem.preStep=''
+      retryItem.lesson={...retryItem.lesson,widgets:[]}
+    }
+    next={kind:'retry',item:retryItem}
   } else if(!correct){
     const p=rules.prerequisite
     next=p.lessonId?{kind:'prerequisite',lessonId:p.lessonId,version:p.version}:{kind:'foundation',text:p.foundationCard}

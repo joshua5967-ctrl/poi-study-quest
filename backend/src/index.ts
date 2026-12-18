@@ -74,7 +74,15 @@ async function handle(r:Request,env:Env){
   const expected=r.headers.get('X-Poi-Student')
   if(expected!==null && expected!==s.student_id) fail(401,'UNAUTHENTICATED')
   if(route===3) return json(await summary(env.DB,s))
-  if(route===7) return json(libraryFor(s.year_level))
+  if(route===7){
+    const locked=await env.DB.prepare(`SELECT 1 FROM question_instances i
+      LEFT JOIN quiz_locks q USING(instance_id)
+      LEFT JOIN instance_modes m USING(instance_id)
+      WHERE i.student_id=? AND i.closed_at IS NULL AND (q.instance_id IS NOT NULL OR m.instance_id IS NOT NULL OR i.cycle>0)
+      LIMIT 1`).bind(s.student_id).first()
+    if(locked) fail(403,'QUIZ_LOCKED')
+    return json(libraryFor(s.year_level))
+  }
   const body=await read(r)
   if(route===11) return lockMode(env.DB,s,body)
   if(route===12) return reportFraud(env.DB,s,body)

@@ -142,6 +142,14 @@ export async function lockMode(db:D1Database,s:Student,b:Row,t=now()){
   const secondary=isSecondarySubject(String(pub.subject??''))
   const fitbOk=isFitbEligible(srcPrompt)
 
+  const needsTeachback=Number(inst.cycle)===0 && baseQ?.role==='diagnostic' && baseQ?.prompt?.kind!=='reflection'
+  if(needsTeachback){
+    const passedTb=await stmt(db,
+      "SELECT 1 FROM reading_teachbacks WHERE student_id=? AND lesson_id=? AND verdict='pass' LIMIT 1",
+      s.student_id,String(inst.lesson_id)).first<Row>()
+    if(!passedTb) fail(409,'TEACHBACK_REQUIRED')
+  }
+
   let finalMode:'fitb'|'mtpc'=mode
   if(srcPrompt?.kind==='text'){
     finalMode='fitb'
@@ -153,7 +161,10 @@ export async function lockMode(db:D1Database,s:Student,b:Row,t=now()){
     fail(409,'MTPC_CAP_REACHED')
   }
 
-  await stmt(db,'INSERT OR IGNORE INTO instance_modes(instance_id,student_id,mode,typo_used,locked_at) VALUES(?,?,?,0,?)',instanceId,s.student_id,finalMode,t).run()
+  await db.batch([
+    stmt(db,'INSERT OR IGNORE INTO instance_modes(instance_id,student_id,mode,typo_used,locked_at) VALUES(?,?,?,0,?)',instanceId,s.student_id,finalMode,t),
+    stmt(db,'INSERT OR IGNORE INTO quiz_locks(instance_id,student_id,locked_at) VALUES(?,?,?)',instanceId,s.student_id,t)
+  ])
   const committed=await stmt(db,'SELECT mode FROM instance_modes WHERE instance_id=?',instanceId).first<Row>()
   const winningMode=(committed?.mode==='fitb' || committed?.mode==='mtpc')?committed.mode:finalMode
   const refreshed=await getLessonMtpcStats(db,s.student_id,String(inst.lesson_id),pub)
