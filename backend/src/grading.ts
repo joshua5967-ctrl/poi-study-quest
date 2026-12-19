@@ -7,6 +7,22 @@ import {isFitbEligible,isSecondarySubject} from './schedule.ts'
 import {norm} from './json.ts'
 
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/
+// P0-B (R4 fix-up): receipts stored by older code may hold an unchecked hint or retry preStep/widgets.
+// Rebuild the retry item through item() (the single answer gate) before replaying a stored receipt.
+async function safeReceipt(env:Env,studentId:string,raw:unknown):Promise<Row>{
+  const receipt=JSON.parse(String(raw)) as Row
+  const ri=receipt?.next?.kind==='retry'?receipt.next.item:null
+  if(!ri || typeof ri.instanceId!=='string') return receipt
+  const row=await stmt(env.DB,'SELECT i.*,l.public_json,l.private_json FROM question_instances i JOIN lesson_versions l USING(lesson_id,version) WHERE i.instance_id=? AND i.student_id=?',ri.instanceId,studentId).first<Row>()
+  if(!row){
+    receipt.next={...receipt.next,item:{...ri,hint:ri.hint?safeRetryHint('',[]):ri.hint,preStep:'',lesson:{...(ri.lesson??{}),widgets:[]}}}
+    return receipt
+  }
+  const rebuilt=item(row,typeof ri.hint==='string'?ri.hint:null,await shuffleSeed(env.ATTEMPT_SECRET,row.instance_id))
+  receipt.next={...receipt.next,item:{...ri,hint:rebuilt.hint,preStep:rebuilt.preStep,lesson:{...(ri.lesson??{}),widgets:rebuilt.lesson.widgets}}}
+  return receipt
+}
+
 export async function submit(env:Env,s:Student,b:Row,t=now()){
   const {DB:db}=env,id=s.student_id
   shape(b,'attemptId instanceId answer')
@@ -17,14 +33,14 @@ export async function submit(env:Env,s:Student,b:Row,t=now()){
   if(old){
     if(old.student_id!==id || !equal(old.request_hash,hash)) fail(409,'ATTEMPT_CONFLICT')
     await stmt(db,"INSERT INTO integrity_signals VALUES(?,?,?,'replay',?) ON CONFLICT DO NOTHING",'replay-'+attemptId,id,instanceId,t).run().catch(()=>{})
-    return JSON.parse(old.acknowledged_json)
+    return safeReceipt(env,id,old.acknowledged_json)
   }
   const row=await stmt(db,'SELECT i.*,l.public_json,l.private_json,l.retired_at,a.attempt_id FROM question_instances i JOIN lesson_versions l USING(lesson_id,version) LEFT JOIN attempts a USING(instance_id) WHERE i.instance_id=? AND i.student_id=?',instanceId,id).first<Row>()
   if(!row) fail(404,'NOT_FOUND')
   if(row.attempt_id) {
     if(row.attempt_id===attemptId){
       const committed=await stmt(db,'SELECT request_hash,acknowledged_json FROM attempts WHERE attempt_id=? AND student_id=?',attemptId,id).first<Row>()
-      if(committed && equal(committed.request_hash,hash)) return JSON.parse(committed.acknowledged_json)
+      if(committed && equal(committed.request_hash,hash)) return safeReceipt(env,id,committed.acknowledged_json)
       fail(409,'ATTEMPT_CONFLICT')
     }
     fail(409,'INSTANCE_USED')

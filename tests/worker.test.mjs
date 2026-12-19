@@ -135,7 +135,9 @@ test('all 486 rendered prompts use only the selected fields and options',async()
       const seedHex=await shuffleSeed(secret,row.instance_id)
       const result=render(row,null,seedHex)
       const {questions,...lesson}=l
-      assert.deepEqual(result.lesson,lesson)
+      // R4: retry items never carry lesson widgets or tutor notes (not shown on retries; may name a later answer)
+      assert.deepEqual(result.lesson,cycle>0?{...lesson,widgets:[]}:lesson)
+      if(cycle>0) assert.equal(result.preStep,'')
       assert.deepEqual(Object.keys(result).sort(),['cycle','expiresAt','hint','instanceId','lesson','preStep','prompt','questionId','role'])
       assert.deepEqual(result,render(row,null,seedHex))
       const expected=structuredClone(prompt)
@@ -1408,4 +1410,99 @@ test('R4 Demo Lock regression: a request started before Lock never restores cont
   assert.match(src,/server could not clear your parent session yet/)
   assert.match(src,/Retry Lock Session/)
   assert.doesNotMatch(src,/api<[^>]*>\('demo\/lessons'[^)]*\)\s*\n?\s*\.then/,'content load must go through the lock controller')
+})
+
+test('R4 fix-up regression: stored receipts, cycle>0 Gemini help, retry preStep/widgets and numeric equivalents never reveal an answer',async t=>{
+  const {containsForbiddenAnswer,allAcceptedTerms}=await import('../backend/src/ai.ts')
+  const time=Math.floor(Date.now()/1000)
+  const leak=/(?<![\d/])(1\/2)(?![\d/])/
+
+  // 1. A receipt written by OLDER code already holds a leaky hint + retry preStep/widgets:
+  //    reload (session/daily) and replay (same attemptId) must both serve sanitized content.
+  {
+    const {sql,env,get,work,passTb}=fixture(t)
+    sql.exec("UPDATE lesson_versions SET retired_at=1 WHERE lesson_id!='j_math_01'")
+    const john=()=>get("SELECT * FROM students WHERE login_name='john'") // fresh revision each call
+    const first=await work(time)
+    passTb(first)
+    await lockMode(env.DB,john(),{instanceId:first.instanceId,mode:'fitb'})
+    const b=body(first,'zzzz')
+    const r1=await submit(env,john(),b,time)
+    assert.equal(r1.next.kind,'retry')
+    const stored=JSON.parse(get('SELECT acknowledged_json j FROM attempts WHERE attempt_id=?',b.attemptId).j)
+    stored.next.item.hint='Old code said: the answer is 1/2.'
+    stored.next.item.preStep='Remember 1/2 is the answer.'
+    stored.next.item.lesson.widgets=[{id:'fraction-bars',params:{parts:2,shaded:1}}]
+    sql.prepare('UPDATE attempts SET acknowledged_json=? WHERE attempt_id=?').run(JSON.stringify(stored),b.attemptId)
+    const reloaded=await work(time)
+    assert.equal(reloaded.instanceId,r1.next.item.instanceId)
+    assert.ok(reloaded.hint,'reloaded retry keeps coaching text')
+    assert.doesNotMatch(reloaded.hint,leak,'reload must re-check a stored leaky hint')
+    assert.equal(reloaded.preStep,'')
+    assert.deepEqual(reloaded.lesson.widgets,[])
+    const replay=await submit(env,john(),b,time)
+    assert.equal(replay.next.item.instanceId,r1.next.item.instanceId)
+    assert.ok(replay.next.item.hint)
+    assert.doesNotMatch(replay.next.item.hint,leak,'replayed receipt must re-check a stored leaky hint')
+    assert.equal(replay.next.item.preStep,'','replayed retry must not carry preStep')
+    assert.deepEqual(replay.next.item.lesson.widgets,[],'replayed retry must not carry widgets')
+  }
+
+  // 2. Gemini Tutor help on a cycle-1 retry must not name a LATER cycle's answer.
+  {
+    const {api,login,sql,env}=fixture(t)
+    sql.exec("UPDATE lesson_versions SET retired_at=1 WHERE lesson_id!='j_math_01'")
+    for(const row of sql.prepare("SELECT lesson_id,version,private_json FROM lesson_versions WHERE lesson_id='j_math_01'").all()){
+      const p=JSON.parse(row.private_json)
+      p.questions.find(q=>q.questionId==='q1_diag').retryVariants[1].acceptedAnswers=['7/9']
+      sql.prepare('UPDATE lesson_versions SET private_json=? WHERE lesson_id=? AND version=?').run(JSON.stringify(p),row.lesson_id,row.version)
+    }
+    await login('john')
+    const d0=await api('session/daily',{})
+    await api('tutor/teachback',{instanceId:d0.item.instanceId,summaryText:'Equal fractions cover the exact same part of a whole when sliced into smaller equal pieces'})
+    await api('attempt/mode',{instanceId:d0.item.instanceId,mode:'fitb'})
+    const wrong1=await api('attempt/submit',body(d0.item,'zzzz'))
+    assert.equal(wrong1.next.item.cycle,1)
+    env.GEMINI_API_KEY='synthetic-test-key'
+    const origFetch=globalThis.fetch
+    t.after(()=>{globalThis.fetch=origFetch})
+    globalThis.fetch=async()=>new Response(JSON.stringify({candidates:[{content:{parts:[{text:JSON.stringify({helpText:'Think about 7/9 here, it is the next one.'})}]}}]}),{status:200,headers:{'Content-Type':'application/json'}})
+    const help=await api('tutor/help',{instanceId:wrong1.next.item.instanceId,kind:'simpler'})
+    assert.doesNotMatch(help.helpText,/7\/9/,'cycle-1 help must be checked against every retry variant answer')
+    globalThis.fetch=origFetch
+  }
+
+  // 3. Retry items never carry preStep/widgets, and no other retry field names an accepted answer (all lessons).
+  {
+    const secret=crypto.randomUUID()
+    let checked=0
+    for(const {l,p} of pairs) for(const k of p.questions){
+      const terms=allAcceptedTerms(k)
+      for(let cycle=1;cycle<=k.retryVariants.length;cycle++){
+        const row={public_json:JSON.stringify(l),private_json:JSON.stringify(p),instance_id:crypto.randomUUID(),cycle,question_id:k.questionId,expires_at:100}
+        const it=render(row,null,await shuffleSeed(secret,row.instance_id))
+        assert.equal(it.preStep,'',`${l.lessonId} ${k.questionId} cycle ${cycle} preStep`)
+        assert.deepEqual(it.lesson.widgets,[],`${l.lessonId} ${k.questionId} cycle ${cycle} widgets`)
+        const {audioText,...supportRest}=it.prompt.support??{} // audioText is the question text read aloud
+        for(const [f,v] of Object.entries({clarification:it.prompt.clarification,visual:it.prompt.visual,support:supportRest})){
+          if(v==null) continue
+          assert.equal(containsForbiddenAnswer(typeof v==='string'?v:JSON.stringify(v),terms),false,`${l.lessonId} ${k.questionId} cycle ${cycle} ${f} names an accepted answer`)
+        }
+        checked++
+      }
+    }
+    assert.ok(checked>=300,`checked ${checked} retry items`)
+    const zh=pairs.find(x=>x.l.lessonId==='j_zh_01')
+    const row={public_json:JSON.stringify(zh.l),private_json:JSON.stringify(zh.p),instance_id:crypto.randomUUID(),cycle:1,question_id:'q7_prac',expires_at:100}
+    const zhItem=render(row,null,await shuffleSeed(secret,row.instance_id))
+    assert.equal(zhItem.preStep,'','j_zh_01 q7_prac retry must not send the tutor note naming a later answer')
+  }
+
+  // 4. Numeric equivalents of an answer count as a leak; plain unrelated whole numbers do not.
+  assert.equal(containsForbiddenAnswer('Half is 0.5 of the bar.',['1/2']),true)
+  assert.equal(containsForbiddenAnswer('That is 50% shaded.',['1/2']),true)
+  assert.equal(containsForbiddenAnswer('Same as 2/4.',['1/2']),true)
+  assert.equal(containsForbiddenAnswer('18/3 gives x.',['6']),true)
+  assert.equal(containsForbiddenAnswer('Pizza A has 2 slices out of 5.',['4/2']),false)
+  assert.equal(containsForbiddenAnswer('2/5 = 4/10 (same portion).',['1/2','1/4','2/6','4/2']),false)
 })

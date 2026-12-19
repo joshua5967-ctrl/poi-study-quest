@@ -2,6 +2,7 @@ import {day,fail,now,sign,stmt} from './core.ts'
 import type {Env,Row,Student} from './core.ts'
 import {ensureMilestones,getGameState,getLessonMtpcStats,getTotalXp,isSoftLaunchNoLossWeek,streakBonusPct} from './game.ts'
 import {isSecondarySubject,subjectPriority,todaySchedule} from './schedule.ts'
+import {allAcceptedTerms,safeRetryHint} from './answer-guard.ts'
 
 export const shuffleSeed=(secret:string,instanceId:string)=>sign(secret,'shuffle:'+instanceId)
 
@@ -40,7 +41,7 @@ function shuffleOptions(options:string[],seedHex:string){
 }
 export function item(row:Row,hint:string|null,seedHex:string){
   if(!/^[0-9a-f]{16,}$/i.test(seedHex)) fail(503,'TEMPORARILY_UNAVAILABLE')
-  const {lesson:l,base,variant}=material(row)
+  const {lesson:l,base,key,variant}=material(row)
   const {lessonId,version,curriculum,edition,yearLevel,subject,language,spCode,textbookRef,title,ui,widgets}=l
   const srcPrompt=variant?.prompt??base.prompt
   const {kind,text,options,clarification}=srcPrompt
@@ -56,10 +57,15 @@ export function item(row:Row,hint:string|null,seedHex:string){
   if(clarification) promptOut.clarification=clarification
   if(support) promptOut.support=support
   if(visual) promptOut.visual=visual
+  // P0-B (R4 fix-up): this builder serves every new retry, reload and replay, so it is the one gate.
+  // Hints (incl. ones stored in receipts by older code) are re-checked against EVERY accepted answer,
+  // and retry items carry no tutor notes or widgets (never displayed on retries; may name a later answer).
+  const isRetry=Number(row.cycle)>0
+  const safeHint=typeof hint==='string' && hint.trim()?safeRetryHint(hint,allAcceptedTerms(key)):null
   return {instanceId:row.instance_id,expiresAt:row.expires_at,
-    lesson:{lessonId,version,curriculum,edition,yearLevel,subject,language,spCode,textbookRef,title,ui,widgets},
-    questionId:base.questionId,role:base.role,preStep:base.preStep,
-    prompt:promptOut,hint,cycle:row.cycle}
+    lesson:{lessonId,version,curriculum,edition,yearLevel,subject,language,spCode,textbookRef,title,ui,widgets:isRetry?[]:widgets},
+    questionId:base.questionId,role:base.role,preStep:isRetry?'':base.preStep,
+    prompt:promptOut,hint:safeHint,cycle:row.cycle}
 }
 function planUnit(l:Row,past:Row[],skipped:Set<string>=new Set()){
   const parsed=JSON.parse(l.public_json)

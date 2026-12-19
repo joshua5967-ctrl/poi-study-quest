@@ -138,7 +138,7 @@
           "match": [
             "never"
           ],
-          "hint": "When something happens every single time with no missed days, choose the frequency word that means 100% of the time."
+          "hint": "Frequency words tell how often something happens. Find the clue in the sentence that shows how often, then pick the word that matches that amount."
         },
         {
           "misconceptionId": "concept_mixup",
@@ -146,12 +146,12 @@
             "rarely",
             "yesterday"
           ],
-          "hint": "When something happens every single time with no missed days, choose the frequency word that means 100% of the time."
+          "hint": "Frequency words tell how often something happens. Find the clue in the sentence that shows how often, then pick the word that matches that amount."
         },
         {
           "misconceptionId": "default",
           "match": [],
-          "hint": "When something happens every single time with no missed days, choose the frequency word that means 100% of the time."
+          "hint": "Frequency words tell how often something happens. Find the clue in the sentence that shows how often, then pick the word that matches that amount."
         }
       ],
       "retryVariants": [
