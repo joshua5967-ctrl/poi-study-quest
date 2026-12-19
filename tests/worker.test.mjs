@@ -13,6 +13,19 @@ import {pilots,validatePair} from '../validation/validate-curriculum.mjs'
 import {parseUnique} from '../backend/src/json.ts'
 import {matches} from '../student-app/src/data.ts'
 
+// Deterministic test clock: the worker reads Date.now() for weekday/weekend routing and the
+// Week 1 no-loss window, so tests must not depend on the day CI happens to run. Start the clock
+// at Mon 21 Dec 2026 10:00 MYT (launch day) and let it keep ticking from there.
+const TEST_CLOCK_START=Date.parse('2026-12-21T02:00:00Z')
+const TEST_PUBLISHED_AT=Math.floor(Date.parse('2026-12-01T00:00:00Z')/1000)
+{
+  const RealDate=Date,offset=TEST_CLOCK_START-RealDate.now()
+  globalThis.Date=class extends RealDate{
+    constructor(...a){a.length?super(...a):super(RealDate.now()+offset)}
+    static now(){return RealDate.now()+offset}
+  }
+}
+
 const pairs=pilots(false)
 const setup=await seed({john:'synthetic',joseph:'synthetic'})
 const origin='https://test.invalid'
@@ -22,6 +35,8 @@ function fixture(t){
   sql.exec('PRAGMA foreign_keys = ON')
   sql.exec(readFileSync(new URL('../backend/database/schema.sql',import.meta.url),'utf8'))
   sql.exec(setup)
+  // seed.mjs stamps lessons with SQLite unixepoch() (real wall clock); pin it before the test clock
+  sql.prepare('UPDATE lesson_versions SET published_at=?').run(TEST_PUBLISHED_AT)
   const get=(q,...a)=>sql.prepare(q).get(...a)
   const DB={
     prepare(q){
