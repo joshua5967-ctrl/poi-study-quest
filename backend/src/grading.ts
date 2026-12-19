@@ -1,6 +1,6 @@
 import {equal,fail,now,shape,sign,stmt} from './core.ts'
 import type {Env,Row,Student} from './core.ts'
-import {checkFitbEquivalence,coachLifeQuest,coachWrongAnswer} from './ai.ts'
+import {allAcceptedTerms,checkFitbEquivalence,coachLifeQuest,coachWrongAnswer,safeRetryHint} from './ai.ts'
 import {getGameState,isSoftLaunchNoLossWeek,levenshtein1,streakBonusPct,streakMultiplier} from './game.ts'
 import {guard,issue,item,material,shuffleSeed} from './lessons.ts'
 import {isFitbEligible,isSecondarySubject} from './schedule.ts'
@@ -192,11 +192,12 @@ export async function submit(env:Env,s:Student,b:Row,t=now()){
     if(lockedMode){
       actions.push(stmt(db,'INSERT OR IGNORE INTO instance_modes(instance_id,student_id,mode,typo_used,locked_at) VALUES(?,?,?,0,?)',retry.row.instance_id,id,lockedMode,t))
     }
-    const retryAccepted:string[]=(key?.retryVariants?.[cycle]?.acceptedAnswers??[]).flatMap((a:string|Row)=>
-      typeof a==='string'?[a]:[a?.simplified,a?.traditional,a?.pinyin].filter((x):x is string=>typeof x==='string'))
+    // P0-B: every retry path (Gemini, static/no-key, later cycles, reflection) passes through safeRetryHint
+    // against ALL accepted answers for this question (base + every retry variant).
+    const forbiddenAnswers=[...new Set([...acceptedStrings,...allAcceptedTerms(key)])]
     const coachedHint=(cycle===0 && !isReflection && env.GEMINI_API_KEY)
-      ?await coachWrongAnswer(env,{yearLevel:s.year_level,subject:String(pub.subject??''),language:String(pub.language??'en'),question:String(prompt.text??''),studentAnswer:answer.trim(),defaultHint:String(card.hint),acceptedAnswers:[...new Set([...acceptedStrings,...retryAccepted])]})
-      :card.hint
+      ?await coachWrongAnswer(env,{yearLevel:s.year_level,subject:String(pub.subject??''),language:String(pub.language??'en'),question:String(prompt.text??''),studentAnswer:answer.trim(),defaultHint:String(card?.hint??''),acceptedAnswers:forbiddenAnswers})
+      :safeRetryHint(card?.hint,forbiddenAnswers)
     const retryItem=item(retry.row,coachedHint,await shuffleSeed(env.ATTEMPT_SECRET,retry.row.instance_id))
     if(base.role==='diagnostic' && !isReflection){
       retryItem.preStep=''

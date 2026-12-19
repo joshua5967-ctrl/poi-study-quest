@@ -7,6 +7,7 @@ import {Widget} from './Widgets'
 import {QuestionVisual} from './QuestionVisual'
 import {LanguageSupport} from './LanguageSupport'
 import {SmartReadingGuide} from './SmartReadingGuide'
+import {createDemoLockController} from './demoLock'
 
 type DemoQuestion={
   questionId:string,role:string,preStep:string,
@@ -63,39 +64,45 @@ export function DemoPreview(){
   const [tbResult,setTbResult]=useState<{verdict:'pass'|'coach',feedback:string,xpAwarded:number}|null>(null)
   const reducedMotion=useReducedMotion()
 
-  function loadDemo(signal?:AbortSignal){
-    setLoading(true)
-    setError('')
-    api<{lessons:DemoLesson[],schedules?:Record<string,ScheduleSummary>}>('demo/lessons',undefined,undefined,signal)
-      .then(d=>{
-        setNeedsParentAuth(false)
-        setError('')
-        setLessons(d.lessons)
-        setSchedules(d.schedules??{})
-        const first=d.lessons.find(l=>l.yearLevel==='Standard 4')??d.lessons[0]
-        if(first){
-          setLevel(first.yearLevel)
-          setLessonId(first.lessonId)
-        }
-        setLoading(false)
-      })
-      .catch(e=>{
-        if(signal?.aborted) return
-        if(e instanceof ApiError && e.status===401){
-          setNeedsParentAuth(true)
-          setLoading(false)
-          return
-        }
-        setError('Demo preview is unavailable on this environment.')
-        setLoading(false)
-      })
-  }
+  // R4 fix 3b: content loads / logins started before a Lock can never restore content or unlock the view.
+  const [lockCtl]=useState(()=>createDemoLockController<{lessons:DemoLesson[],schedules?:Record<string,ScheduleSummary>}>({
+    fetchContent:signal=>api<{lessons:DemoLesson[],schedules?:Record<string,ScheduleSummary>}>('demo/lessons',undefined,undefined,signal),
+    login:code=>api('parent/login',{passcode:code}),
+    logout:()=>api('parent/logout',{}),
+    isAuthError:e=>e instanceof ApiError && e.status===401
+  },{
+    onLoadStart:()=>{
+      setLoading(true)
+      setError('')
+    },
+    onContent:d=>{
+      setNeedsParentAuth(false)
+      setError('')
+      setLessons(d.lessons)
+      setSchedules(d.schedules??{})
+      const first=d.lessons.find(l=>l.yearLevel==='Standard 4')??d.lessons[0]
+      if(first){
+        setLevel(first.yearLevel)
+        setLessonId(first.lessonId)
+      }
+      setLoading(false)
+    },
+    onNeedsAuth:()=>{
+      setNeedsParentAuth(true)
+      setLoading(false)
+    },
+    onLoadError:()=>{
+      setError('Demo preview is unavailable on this environment.')
+      setLoading(false)
+    }
+  }))
 
   useEffect(()=>{
-    const c=new AbortController()
-    loadDemo(c.signal)
-    return ()=>c.abort()
-  },[])
+    lockCtl.load()
+    return ()=>lockCtl.dispose()
+  },[lockCtl])
+
+  const LOGOUT_FAILED_MSG='Demo view is hidden, but the server could not clear your parent session yet. Retry Lock or close this tab so reloading does not unlock it.'
 
   async function unlockDemo(e:React.FormEvent){
     e.preventDefault()
@@ -104,9 +111,12 @@ export function DemoPreview(){
     setAuthError('')
     setLogoutFailed(false)
     try{
-      await api('parent/login',{passcode:passcode.trim()})
+      const result=await lockCtl.unlock(passcode.trim())
       setPasscode('')
-      loadDemo()
+      if(result==='stale-logout-failed'){
+        setLogoutFailed(true)
+        setAuthError(LOGOUT_FAILED_MSG)
+      }
     }catch(err){
       setAuthError(err instanceof ApiError && err.status===429?'Too many tries — wait a moment and try again.':'Wrong parent passcode.')
     }finally{
@@ -118,17 +128,16 @@ export function DemoPreview(){
     // Hide demo content immediately before awaiting network logout
     setLessons([])
     setNeedsParentAuth(true)
+    setLoading(false)
     setAuthBusy(true)
     setAuthError('')
     setLogoutFailed(false)
-    try{
-      await api('parent/logout',{})
-    }catch{
+    const ok=await lockCtl.lock()
+    if(!ok){
       setLogoutFailed(true)
-      setAuthError('Demo view is hidden, but the server could not clear your parent session yet. Retry Lock or close this tab so reloading does not unlock it.')
-    }finally{
-      setAuthBusy(false)
+      setAuthError(LOGOUT_FAILED_MSG)
     }
+    setAuthBusy(false)
   }
 
   const levelLessons=lessons.filter(l=>l.yearLevel===level)

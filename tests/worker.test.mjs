@@ -441,13 +441,13 @@ test('Phase 2B: adaptive stretch unlocks at >=75% first-try accuracy, skips belo
 })
 test('Demo preview endpoint is disabled by default, requires parent auth when enabled, returns 162 shuffled public questions, and leaks zero private fields',async t=>{
   const {api,env}=fixture(t)
-  env.PARENT_PASSCODE='851227'
+  env.PARENT_PASSCODE='112233'
   await api('demo/lessons',undefined,404)
   await api('demo/lessons',{},404)
   env.ALLOW_DEMO_PREVIEW='true'
   // Unauthenticated access blocked so students cannot peek at upcoming questions
   await api('demo/lessons',undefined,401)
-  const pLogin=await worker.fetch(new Request(origin+'/api/parent/login',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify({passcode:'851227'})}),env)
+  const pLogin=await worker.fetch(new Request(origin+'/api/parent/login',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify({passcode:'112233'})}),env)
   assert.equal(pLogin.status,200)
   const pCookie=pLogin.headers.get('Set-Cookie').split(';')[0]
   const demoResp=await worker.fetch(new Request(origin+'/api/demo/lessons',{headers:{Cookie:pCookie}}),env)
@@ -589,9 +589,9 @@ test('Upgrade 3E: Private Textbook Library requires auth, scopes by yearLevel, l
   }
   // Demo endpoint requires parent auth and never leaks private Drive vault URLs
   env.ALLOW_DEMO_PREVIEW='true'
-  env.PARENT_PASSCODE='851227'
+  env.PARENT_PASSCODE='112233'
   await api('demo/lessons',undefined,401)
-  const pLogin=await worker.fetch(new Request(origin+'/api/parent/login',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify({passcode:'851227'})}),env)
+  const pLogin=await worker.fetch(new Request(origin+'/api/parent/login',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify({passcode:'112233'})}),env)
   const pCookie=pLogin.headers.get('Set-Cookie').split(';')[0]
   const demo=await (await worker.fetch(new Request(origin+'/api/demo/lessons',{headers:{Cookie:pCookie}}),env)).json()
   assert.doesNotMatch(JSON.stringify(demo),/drive\.google\.com/)
@@ -599,7 +599,7 @@ test('Upgrade 3E: Private Textbook Library requires auth, scopes by yearLevel, l
 
 test('Upgrade 4: FITB/MTPC scoring, streak multiplier (+10%..+50% cap), typo grace, 1-warning fraud gate, and Mom reward box',async t=>{
   const {api,login,env,sql,passTb}=fixture(t)
-  env.PARENT_PASSCODE='202788'
+  env.PARENT_PASSCODE='445566'
   const student=n=>sql.prepare('SELECT * FROM students WHERE login_name=?').get(n)
   const answerFor=(lessonId,questionId,cycle=0)=>{
     const row=sql.prepare('SELECT private_json FROM lesson_versions WHERE lesson_id=? AND retired_at IS NULL').get(lessonId)
@@ -676,7 +676,7 @@ test('Upgrade 4: FITB/MTPC scoring, streak multiplier (+10%..+50% cap), typo gra
   // 3. Test Parent login, Mom's Reward Box save, and Parent Fraud Penalty
   const pLogin=await worker.fetch(new Request(origin+'/api/parent/login',{
     method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},
-    body:JSON.stringify({passcode:'202788'})
+    body:JSON.stringify({passcode:'445566'})
   }),env)
   assert.equal(pLogin.status,200)
   const pCookie=pLogin.headers.get('Set-Cookie').split(';')[0]
@@ -848,12 +848,12 @@ test('Audit P0/P1 Regressions: Monday weekParity, Tue/Thu/Fri fallbacks, 409 MOD
   // 6. P1-4: Authenticated /api/parent/overview serves links while unauthenticated request is 401
   {
     const {env}=fixture(t)
-    env.PARENT_PASSCODE='851227'
+    env.PARENT_PASSCODE='112233'
     const unauth=await worker.fetch(new Request(origin+'/api/parent/overview'),env)
     assert.equal(unauth.status,401)
     const pLogin=await worker.fetch(new Request(origin+'/api/parent/login',{
       method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},
-      body:JSON.stringify({passcode:'851227'})
+      body:JSON.stringify({passcode:'112233'})
     }),env)
     const pCookie=pLogin.headers.get('Set-Cookie').split(';')[0]
     const ov=await (await worker.fetch(new Request(origin+'/api/parent/overview',{headers:{Cookie:pCookie}}),env)).json()
@@ -864,7 +864,7 @@ test('Audit P0/P1 Regressions: Monday weekParity, Tue/Thu/Fri fallbacks, 409 MOD
 
 test('live watch state and parent submittedAnswer feed',async t=>{
   const {env,api,login,passTb}=fixture(t)
-  env.PARENT_PASSCODE='851227'
+  env.PARENT_PASSCODE='112233'
   await login('john')
   const cur=await api('session/daily',{})
   assert.ok(cur.item,'John has an active daily question')
@@ -879,7 +879,7 @@ test('live watch state and parent submittedAnswer feed',async t=>{
 
   const pLogin=await worker.fetch(new Request(origin+'/api/parent/login',{
     method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},
-    body:JSON.stringify({passcode:'851227'})
+    body:JSON.stringify({passcode:'112233'})
   }),env)
   const pCookie=pLogin.headers.get('Set-Cookie').split(';')[0]
   const ov=await (await worker.fetch(new Request(origin+'/api/parent/overview',{headers:{Cookie:pCookie}}),env)).json()
@@ -893,7 +893,7 @@ test('live watch state and parent submittedAnswer feed',async t=>{
 
 test('gemini tech support report, penalty-free safe skip, daily cap, and parent resolve',async t=>{
   const {env,api,login,passTb}=fixture(t)
-  env.PARENT_PASSCODE='851227'
+  env.PARENT_PASSCODE='112233'
   await login('john')
 
   // Answer 1st question correctly to build XP + streak
@@ -951,7 +951,7 @@ test('gemini tech support report, penalty-free safe skip, daily cap, and parent 
   // Parent Tracker sees all 3 logs and can resolve log 1
   const pLogin=await worker.fetch(new Request(origin+'/api/parent/login',{
     method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},
-    body:JSON.stringify({passcode:'851227'})
+    body:JSON.stringify({passcode:'112233'})
   }),env)
   const pCookie=pLogin.headers.get('Set-Cookie').split(';')[0]
   const ov1=await (await worker.fetch(new Request(origin+'/api/parent/overview',{headers:{Cookie:pCookie}}),env)).json()
@@ -973,7 +973,7 @@ test('gemini tech support report, penalty-free safe skip, daily cap, and parent 
 
 test('server-side quiz lock, safe-skip re-queue after parent resolve, and week 1 no-loss soft launch',async t=>{
   const {env,api,login}=fixture(t)
-  env.PARENT_PASSCODE='851227'
+  env.PARENT_PASSCODE='112233'
   await login('john')
 
   const d1=await api('session/daily',{})
@@ -1005,7 +1005,7 @@ test('server-side quiz lock, safe-skip re-queue after parent resolve, and week 1
   assert.equal(sk.skipped,true)
   const d3=await api('session/daily',{})
   assert.notEqual(d3.item.questionId,d1.item.questionId)
-  const pLogin=await worker.fetch(new Request(origin+'/api/parent/login',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify({passcode:'851227'})}),env)
+  const pLogin=await worker.fetch(new Request(origin+'/api/parent/login',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify({passcode:'112233'})}),env)
   const pCookie=pLogin.headers.get('Set-Cookie').split(';')[0]
   const resResp=await worker.fetch(new Request(origin+'/api/parent/tech-resolve',{method:'POST',headers:{Origin:origin,Cookie:pCookie,'Content-Type':'application/json'},body:JSON.stringify({logId:rep.logId,status:'RESOLVED',parentNote:'Fixed and ready for retry'})}),env)
   assert.equal(resResp.status,200)
@@ -1031,7 +1031,7 @@ test('server-side quiz lock, safe-skip re-queue after parent resolve, and week 1
 
 test('smart reading teach-back awards +10 XP once per lesson, blocks verbatim copy, and surfaces in parent overview',async t=>{
   const {env,api,login}=fixture(t)
-  env.PARENT_PASSCODE='851227'
+  env.PARENT_PASSCODE='112233'
   await login('john')
   const d1=await api('session/daily',{})
   assert.ok(d1.item)
@@ -1062,7 +1062,7 @@ test('smart reading teach-back awards +10 XP once per lesson, blocks verbatim co
   assert.equal(sum.xpTotal,10)
 
   // Parent overview shows teach-backs
-  const pLogin=await worker.fetch(new Request(origin+'/api/parent/login',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify({passcode:'851227'})}),env)
+  const pLogin=await worker.fetch(new Request(origin+'/api/parent/login',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify({passcode:'112233'})}),env)
   const pCookie=pLogin.headers.get('Set-Cookie').split(';')[0]
   const ov=await (await worker.fetch(new Request(origin+'/api/parent/overview',{headers:{Cookie:pCookie}}),env)).json()
   assert.ok(Array.isArray(ov.teachbacks) && ov.teachbacks.length>=2)
@@ -1228,4 +1228,184 @@ test('P0-B mocked Gemini collision filter: blocks short English answers (won/so)
     acceptedAnswers:['so']
   })
   assert.doesNotMatch(coachedTwoLetter,/\bso\b/i,'coachWrongAnswer must block 2-letter answer leak even in defaultHint fallback')
+})
+
+test('R4 P0-B regression: retry coaching never reveals a correct answer on static/fallback and later retry paths',async t=>{
+  const {safeRetryHint,containsForbiddenAnswer,allAcceptedTerms}=await import('../backend/src/ai.ts')
+  const {readdirSync}=await import('node:fs')
+
+  // 1. Reviewed curriculum: no rescue hint contains any accepted answer of its question (base + every retry variant).
+  const dir=new URL('../curriculum/private-assessments/',import.meta.url)
+  let hints=0
+  for(const f of readdirSync(dir).filter(x=>x.endsWith('.json'))){
+    const p=JSON.parse(readFileSync(new URL(f,dir),'utf8').replace(/^\uFEFF/,''))
+    for(const q of p.questions){
+      const terms=allAcceptedTerms(q)
+      for(const c of q.rescueCards??[]){
+        hints++
+        assert.equal(containsForbiddenAnswer(c.hint,terms),false,`${f} ${q.questionId} ${c.misconceptionId} rescue hint reveals an accepted answer`)
+      }
+    }
+  }
+  assert.ok(hints>=300,`expected to scan the full curriculum, scanned ${hints} hints`)
+
+  // 2. The gate covers short and mixed answer formats and never echoes the answer in its fallback.
+  for(const [hint,ans] of [['Undo +5 on both sides.','+5'],['Add them: RM5 in total.','RM5'],['The diver is at -9 m now.','-9 m'],
+    ['Pick Jug C because it is fullest.','C'],['Its base unit is m.','m'],['答案是大。','大'],['Use so because it shows a result.','so'],
+    ['Simplify to 1/2.','1/2'],['Turn on bits: 1001.','1001'],['Choose always here.','always']]){
+    const out=safeRetryHint(hint,[ans])
+    assert.notEqual(out,hint,`leaky hint for ${ans} must be replaced`)
+    assert.ok(out.length>0)
+    assert.equal(containsForbiddenAnswer(out,[ans]),false,`fallback must not reveal ${ans}`)
+  }
+  const fine='Keep the part count on top. Divide both counts by the same factor.'
+  assert.equal(safeRetryHint(fine,['1/2']),fine,'a safe reviewed hint passes through unchanged')
+  assert.ok(safeRetryHint(undefined,['1/2']).length>0)
+
+  // 3. End to end with NO Gemini key (static/fallback path) on cycle-0 AND cycle-1 retries, with poisoned hints.
+  const {sql,env,work,grade}=fixture(t)
+  assert.equal(env.GEMINI_API_KEY,undefined)
+  sql.exec("UPDATE lesson_versions SET retired_at=1 WHERE lesson_id!='j_math_01'")
+  const poison=row=>{
+    const p=JSON.parse(row.private_json)
+    for(const q of p.questions) for(const c of q.rescueCards) c.hint='Just write '+allAcceptedTerms(q)[0]+' - that is the answer.'
+    sql.prepare('UPDATE lesson_versions SET private_json=? WHERE lesson_id=? AND version=?').run(JSON.stringify(p),row.lesson_id,row.version)
+  }
+  for(const row of sql.prepare("SELECT lesson_id,version,private_json FROM lesson_versions WHERE lesson_id='j_math_01'").all()) poison(row)
+  const leak=/(?<![\d/])(1\/2)(?![\d/])/
+  const time=Math.floor(Date.now()/1000)
+  const first=await work(time)
+  assert.equal(first.questionId,'q1_diag')
+  const r1=await grade(first,'zzzz',time)
+  assert.equal(r1.correct,false)
+  assert.equal(r1.next.kind,'retry')
+  assert.ok(r1.next.item.hint,'cycle-0 retry must still carry coaching text')
+  assert.doesNotMatch(r1.next.item.hint,leak,'static cycle-0 retry hint must not reveal the answer')
+  const reloaded=await work(time)
+  assert.equal(reloaded.instanceId,r1.next.item.instanceId)
+  assert.doesNotMatch(String(reloaded.hint),leak,'reloaded retry hint must not reveal the answer')
+  const r2=await grade(reloaded,'zzzz',time)
+  assert.equal(r2.correct,false)
+  assert.equal(r2.next.kind,'retry')
+  assert.equal(r2.next.item.cycle,2)
+  assert.ok(r2.next.item.hint)
+  assert.doesNotMatch(r2.next.item.hint,leak,'later (cycle-1) retry hint must not reveal the answer')
+
+  // 4. With a (mocked) Gemini key: a leaky Gemini hint AND a leaky reviewed hint both fall back safely.
+  {
+    const f2=fixture(t)
+    f2.sql.exec("UPDATE lesson_versions SET retired_at=1 WHERE lesson_id!='j_math_01'")
+    for(const row of f2.sql.prepare("SELECT lesson_id,version,private_json FROM lesson_versions WHERE lesson_id='j_math_01'").all()){
+      const p=JSON.parse(row.private_json)
+      for(const q of p.questions) for(const c of q.rescueCards) c.hint='The answer is 1/2.'
+      f2.sql.prepare('UPDATE lesson_versions SET private_json=? WHERE lesson_id=? AND version=?').run(JSON.stringify(p),row.lesson_id,row.version)
+    }
+    f2.env.GEMINI_API_KEY='synthetic-test-key'
+    const origFetch=globalThis.fetch
+    t.after(()=>{globalThis.fetch=origFetch})
+    globalThis.fetch=async()=>new Response(JSON.stringify({candidates:[{content:{parts:[{text:JSON.stringify({hint:'Write 1/2 as your answer.'})}]}}]}),{status:200,headers:{'Content-Type':'application/json'}})
+    const it=await f2.work(time)
+    const g=await f2.grade(it,'zzzz',time)
+    assert.equal(g.next.kind,'retry')
+    assert.ok(g.next.item.hint)
+    assert.doesNotMatch(g.next.item.hint,leak,'Gemini-path retry hint must not reveal the answer')
+    globalThis.fetch=origFetch
+  }
+})
+
+test('R4 Demo Lock regression: a request started before Lock never restores content or unlocks; a real unlock still works',async()=>{
+  const {createDemoLockController}=await import('../student-app/src/demoLock.ts')
+  const deferred=()=>{let resolve,reject;const promise=new Promise((a,b)=>{resolve=a;reject=b});return {promise,resolve,reject}}
+  const tick=()=>new Promise(r=>setTimeout(r,0))
+  const FAKE_CODE='test-only-0000' // made-up value, not a real passcode
+  const calls={fetch:[],login:[],logout:[]}
+  const ui={locked:false,lessons:[],loading:false,error:''}
+  const ctl=createDemoLockController({
+    fetchContent:signal=>{const d=deferred();calls.fetch.push({...d,signal});return d.promise},
+    login:code=>{const d=deferred();calls.login.push({...d,code});return d.promise},
+    logout:()=>{const d=deferred();calls.logout.push(d);return d.promise},
+    isAuthError:e=>e?.status===401
+  },{
+    onLoadStart:()=>{ui.loading=true;ui.error=''},
+    onContent:d=>{ui.locked=false;ui.lessons=d.lessons;ui.loading=false},
+    onNeedsAuth:()=>{ui.locked=true;ui.loading=false},
+    onLoadError:()=>{ui.error='unavailable';ui.loading=false}
+  })
+  // Mirrors DemoPreview.lockDemo: hide content in the UI first, then ask the controller.
+  const lockUi=()=>{ui.lessons=[];ui.locked=true;ui.loading=false;return ctl.lock()}
+
+  // A. Initial content load in flight -> Lock -> the old load resolves: content must stay hidden, lock stays on.
+  ctl.load()
+  assert.equal(calls.fetch.length,1)
+  const lockA=lockUi()
+  assert.equal(calls.fetch[0].signal.aborted,true,'Lock must abort the in-flight content load')
+  calls.logout[0].resolve({})
+  assert.equal(await lockA,true)
+  calls.fetch[0].resolve({lessons:[{lessonId:'secret-quiz'}]})
+  await tick()
+  assert.equal(ui.locked,true,'stale load must not unlock the view')
+  assert.deepEqual(ui.lessons,[],'stale load must not restore demo content')
+  // ...and a stale load that fails afterwards must not touch the view either.
+  ctl.load(); const lockA2=lockUi(); calls.logout[1].resolve({}); await lockA2
+  calls.fetch[1].reject(new Error('network'))
+  await tick()
+  assert.equal(ui.error,'','stale failure must not change the view')
+  assert.equal(ui.locked,true)
+
+  // B. Logout failure keeps the lock on and reports failure (UI shows the warning + Retry Lock); retry then succeeds.
+  const lockB=lockUi()
+  calls.logout[2].reject(new Error('offline'))
+  assert.equal(await lockB,false,'failed logout must be reported so the warning and retry control appear')
+  assert.equal(ui.locked,true)
+  const retry=lockUi()
+  calls.logout[3].resolve({})
+  assert.equal(await retry,true,'Retry Lock succeeds')
+
+  // C. Login started before Lock -> Lock -> login resolves: stays locked, no content load, server session cleared again.
+  const loginsBefore=calls.login.length, fetchesBefore=calls.fetch.length
+  const unlockC=ctl.unlock(FAKE_CODE)
+  assert.equal(calls.login[loginsBefore].code,FAKE_CODE)
+  const lockC=lockUi(); calls.logout[4].resolve({}); await lockC
+  calls.login[loginsBefore].resolve({})
+  await tick()
+  assert.equal(calls.fetch.length,fetchesBefore,'stale login must not start a content load')
+  assert.equal(calls.logout.length,6,'stale login must trigger a follow-up logout')
+  calls.logout[5].resolve({})
+  assert.equal(await unlockC,'stale')
+  assert.equal(ui.locked,true)
+  assert.deepEqual(ui.lessons,[])
+  // Same race but the follow-up logout fails -> caller is told so it can show the warning + retry control.
+  const unlockC2=ctl.unlock(FAKE_CODE)
+  const lockC2=lockUi(); calls.logout[6].resolve({}); await lockC2
+  calls.login[loginsBefore+1].resolve({})
+  await tick()
+  calls.logout[7].reject(new Error('offline'))
+  assert.equal(await unlockC2,'stale-logout-failed')
+  assert.equal(ui.locked,true)
+
+  // D. A real unlock after locking still works end to end.
+  const unlockD=ctl.unlock(FAKE_CODE)
+  calls.login.at(-1).resolve({})
+  assert.equal(await unlockD,'ok')
+  assert.equal(calls.fetch.at(-1).signal.aborted,false)
+  calls.fetch.at(-1).resolve({lessons:[{lessonId:'demo-lesson'}]})
+  await tick()
+  assert.equal(ui.locked,false,'real unlock must open the view')
+  assert.deepEqual(ui.lessons,[{lessonId:'demo-lesson'}])
+
+  // E. Wrong passcode still surfaces as an error to the caller and keeps the view locked.
+  const lockE=lockUi(); calls.logout.at(-1).resolve({}); assert.equal(await lockE,true)
+  const bad=ctl.unlock('wrong-made-up')
+  calls.login.at(-1).reject(Object.assign(new Error('bad'),{status:401}))
+  await assert.rejects(bad)
+  assert.equal(ui.locked,true)
+
+  // F. DemoPreview is wired to the guard and keeps the logout-failure warning + Retry Lock control.
+  const src=readFileSync(new URL('../student-app/src/DemoPreview.tsx',import.meta.url),'utf8')
+  assert.match(src,/createDemoLockController/)
+  assert.match(src,/lockCtl\.lock\(\)/)
+  assert.match(src,/lockCtl\.unlock\(/)
+  assert.match(src,/server could not clear your parent session yet/)
+  assert.match(src,/Retry Lock Session/)
+  assert.doesNotMatch(src,/api<[^>]*>\('demo\/lessons'[^)]*\)\s*\n?\s*\.then/,'content load must go through the lock controller')
 })

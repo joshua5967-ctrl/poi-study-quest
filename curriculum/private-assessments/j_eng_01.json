@@ -138,7 +138,7 @@
           "match": [
             "never"
           ],
-          "hint": "When something happens 100% of the time, choose \"always\"."
+          "hint": "When something happens every single time with no missed days, choose the frequency word that means 100% of the time."
         },
         {
           "misconceptionId": "concept_mixup",
@@ -146,12 +146,12 @@
             "rarely",
             "yesterday"
           ],
-          "hint": "When something happens 100% of the time, choose \"always\"."
+          "hint": "When something happens every single time with no missed days, choose the frequency word that means 100% of the time."
         },
         {
           "misconceptionId": "default",
           "match": [],
-          "hint": "When something happens 100% of the time, choose \"always\"."
+          "hint": "When something happens every single time with no missed days, choose the frequency word that means 100% of the time."
         }
       ],
       "retryVariants": [

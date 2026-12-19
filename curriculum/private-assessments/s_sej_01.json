@@ -33,7 +33,7 @@
           "match": [
             "gunung"
           ],
-          "hint": "Seperti pokok yang berakar dan bercabang, sejarah mempunyai salasilah dan keturunan."
+          "hint": "Fikirkan sesuatu dalam alam semula jadi yang berakar dan bercabang, sama seperti salasilah dan keturunan dalam sejarah."
         },
         {
           "misconceptionId": "concept_mixup",
@@ -41,12 +41,12 @@
             "lautan",
             "bintang"
           ],
-          "hint": "Seperti pokok yang berakar dan bercabang, sejarah mempunyai salasilah dan keturunan."
+          "hint": "Fikirkan sesuatu dalam alam semula jadi yang berakar dan bercabang, sama seperti salasilah dan keturunan dalam sejarah."
         },
         {
           "misconceptionId": "default",
           "match": [],
-          "hint": "Seperti pokok yang berakar dan bercabang, sejarah mempunyai salasilah dan keturunan."
+          "hint": "Fikirkan sesuatu dalam alam semula jadi yang berakar dan bercabang, sama seperti salasilah dan keturunan dalam sejarah."
         }
       ],
       "retryVariants": [

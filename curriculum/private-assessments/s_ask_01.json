@@ -558,7 +558,7 @@
           "match": [
             "1010"
           ],
-          "hint": "9 = 8 + 1, so turn ON the 8-bit and the 1-bit: 1001."
+          "hint": "Write the place values of the four bits from left to right, then switch ON only the bits whose values add up to the target number."
         },
         {
           "misconceptionId": "concept_mixup",
@@ -566,12 +566,12 @@
             "0110",
             "1100"
           ],
-          "hint": "9 = 8 + 1, so turn ON the 8-bit and the 1-bit: 1001."
+          "hint": "Write the place values of the four bits from left to right, then switch ON only the bits whose values add up to the target number."
         },
         {
           "misconceptionId": "default",
           "match": [],
-          "hint": "9 = 8 + 1, so turn ON the 8-bit and the 1-bit: 1001."
+          "hint": "Write the place values of the four bits from left to right, then switch ON only the bits whose values add up to the target number."
         }
       ],
       "retryVariants": [
@@ -873,7 +873,7 @@
           "match": [
             "16"
           ],
-          "hint": "8 + 4 + 2 + 1 = 15."
+          "hint": "Add up the place values of every bit that is switched ON. Each bit is worth double the bit to its right."
         },
         {
           "misconceptionId": "concept_mixup",
@@ -881,12 +881,12 @@
             "8",
             "4"
           ],
-          "hint": "8 + 4 + 2 + 1 = 15."
+          "hint": "Add up the place values of every bit that is switched ON. Each bit is worth double the bit to its right."
         },
         {
           "misconceptionId": "default",
           "match": [],
-          "hint": "8 + 4 + 2 + 1 = 15."
+          "hint": "Add up the place values of every bit that is switched ON. Each bit is worth double the bit to its right."
         }
       ],
       "retryVariants": [

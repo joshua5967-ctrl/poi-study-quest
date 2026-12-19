@@ -320,12 +320,12 @@
             "pada",
             "di"
           ],
-          "hint": "Bezakan bahan asal daripada tempat asal."
+          "hint": "\"Dari\" digunakan untuk tempat atau masa. Bahan asal sesuatu benda memerlukan kata sendi nama yang lain."
         },
         {
           "misconceptionId": "default",
           "match": [],
-          "hint": "Bezakan bahan asal daripada tempat asal."
+          "hint": "\"Dari\" digunakan untuk tempat atau masa. Bahan asal sesuatu benda memerlukan kata sendi nama yang lain."
         }
       ],
       "retryVariants": [

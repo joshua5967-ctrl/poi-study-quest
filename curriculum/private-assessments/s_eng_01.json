@@ -348,7 +348,7 @@
           "match": [
             "are"
           ],
-          "hint": "The subject is \"list\" (singular), not \"rules\"."
+          "hint": "Find the main noun that the verb belongs to (ignore the noun after \"of\"), then decide: one thing, or more than one?"
         },
         {
           "misconceptionId": "concept_mixup",
@@ -356,12 +356,12 @@
             "were",
             "have"
           ],
-          "hint": "The subject is \"list\" (singular), not \"rules\"."
+          "hint": "Find the main noun that the verb belongs to (ignore the noun after \"of\"), then decide: one thing, or more than one?"
         },
         {
           "misconceptionId": "default",
           "match": [],
-          "hint": "The subject is \"list\" (singular), not \"rules\"."
+          "hint": "Find the main noun that the verb belongs to (ignore the noun after \"of\"), then decide: one thing, or more than one?"
         }
       ],
       "retryVariants": [
@@ -873,7 +873,7 @@
           "match": [
             "much"
           ],
-          "hint": "\"Pages\" can be counted (1 page, 2 pages), so use \"many\"."
+          "hint": "Ask yourself: can you count this noun one by one, or not? Countable and uncountable nouns take different quantity words."
         },
         {
           "misconceptionId": "concept_mixup",
@@ -881,12 +881,12 @@
             "little",
             "amount"
           ],
-          "hint": "\"Pages\" can be counted (1 page, 2 pages), so use \"many\"."
+          "hint": "Ask yourself: can you count this noun one by one, or not? Countable and uncountable nouns take different quantity words."
         },
         {
           "misconceptionId": "default",
           "match": [],
-          "hint": "\"Pages\" can be counted (1 page, 2 pages), so use \"many\"."
+          "hint": "Ask yourself: can you count this noun one by one, or not? Countable and uncountable nouns take different quantity words."
         }
       ],
       "retryVariants": [

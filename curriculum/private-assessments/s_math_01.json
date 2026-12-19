@@ -621,12 +621,12 @@
             "18",
             "9"
           ],
-          "hint": "Subtract 5 from 23 first to get 18, then divide 18 by 3."
+          "hint": "Undo the adding first: take the same amount away from both sides. Then divide what is left by the number in front of x."
         },
         {
           "misconceptionId": "default",
           "match": [],
-          "hint": "Undo +5 on both sides first, then divide by 3."
+          "hint": "Undo the adding on both sides first, then divide by the number in front of x."
         }
       ],
       "retryVariants": [
