@@ -1,25 +1,37 @@
 import {equal,fail,now,shape,sign,stmt} from './core.ts'
 import type {Env,Row,Student} from './core.ts'
 import {allAcceptedTerms,checkFitbEquivalence,coachLifeQuest,coachWrongAnswer,safeRetryHint} from './ai.ts'
+import {lessonAcceptedTerms,safeFoundationText} from './answer-guard.ts'
 import {getGameState,isSoftLaunchNoLossWeek,levenshtein1,streakBonusPct,streakMultiplier} from './game.ts'
 import {guard,issue,item,material,shuffleSeed} from './lessons.ts'
 import {isFitbEligible,isSecondarySubject} from './schedule.ts'
 import {norm} from './json.ts'
 
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/
-// P0-B (R4 fix-up): receipts stored by older code may hold an unchecked hint or retry preStep/widgets.
-// Rebuild the retry item through item() (the single answer gate) before replaying a stored receipt.
+// P0-B (R4/R5): receipts stored by older code may hold unchecked retry content or a foundation card that
+// names an answer. Replays rebuild the retry item through item() (the single gate, incl. locked-FITB option
+// stripping) and re-check the foundation card against every answer in the lesson.
 async function safeReceipt(env:Env,studentId:string,raw:unknown):Promise<Row>{
   const receipt=JSON.parse(String(raw)) as Row
-  const ri=receipt?.next?.kind==='retry'?receipt.next.item:null
-  if(!ri || typeof ri.instanceId!=='string') return receipt
-  const row=await stmt(env.DB,'SELECT i.*,l.public_json,l.private_json FROM question_instances i JOIN lesson_versions l USING(lesson_id,version) WHERE i.instance_id=? AND i.student_id=?',ri.instanceId,studentId).first<Row>()
-  if(!row){
-    receipt.next={...receipt.next,item:{...ri,hint:ri.hint?safeRetryHint('',[]):ri.hint,preStep:'',lesson:{...(ri.lesson??{}),widgets:[]}}}
+  const next=receipt?.next as Row|undefined
+  if(next?.kind==='foundation'){
+    const row=typeof receipt.instanceId==='string'
+      ?await stmt(env.DB,'SELECT l.private_json FROM question_instances i JOIN lesson_versions l USING(lesson_id,version) WHERE i.instance_id=? AND i.student_id=?',receipt.instanceId,studentId).first<Row>()
+      :null
+    const terms=row?lessonAcceptedTerms(JSON.parse(String(row.private_json))):[]
+    receipt.next={...next,text:row?safeFoundationText(next.text,terms):safeFoundationText('',[])}
     return receipt
   }
-  const rebuilt=item(row,typeof ri.hint==='string'?ri.hint:null,await shuffleSeed(env.ATTEMPT_SECRET,row.instance_id))
-  receipt.next={...receipt.next,item:{...ri,hint:rebuilt.hint,preStep:rebuilt.preStep,lesson:{...(ri.lesson??{}),widgets:rebuilt.lesson.widgets}}}
+  const ri=next?.kind==='retry'?next.item:null
+  if(!ri || typeof ri.instanceId!=='string') return receipt
+  const row=await stmt(env.DB,'SELECT i.*,l.public_json,l.private_json,m.mode locked_mode FROM question_instances i JOIN lesson_versions l USING(lesson_id,version) LEFT JOIN instance_modes m ON m.instance_id=i.instance_id WHERE i.instance_id=? AND i.student_id=?',ri.instanceId,studentId).first<Row>()
+  if(!row){
+    const {prompt:_p,...rest}=ri
+    receipt.next={...next,item:{...rest,prompt:{kind:ri.prompt?.kind,text:ri.prompt?.text},hint:ri.hint?safeRetryHint('',[]):ri.hint,preStep:'',lesson:{...(ri.lesson??{}),widgets:[]}}}
+    return receipt
+  }
+  const rebuilt=item(row,typeof ri.hint==='string'?ri.hint:null,await shuffleSeed(env.ATTEMPT_SECRET,row.instance_id),row.locked_mode)
+  receipt.next={...next,item:rebuilt}
   return receipt
 }
 
@@ -214,7 +226,7 @@ export async function submit(env:Env,s:Student,b:Row,t=now()){
     const coachedHint=(cycle===0 && !isReflection && env.GEMINI_API_KEY)
       ?await coachWrongAnswer(env,{yearLevel:s.year_level,subject:String(pub.subject??''),language:String(pub.language??'en'),question:String(prompt.text??''),studentAnswer:answer.trim(),defaultHint:String(card?.hint??''),acceptedAnswers:forbiddenAnswers})
       :safeRetryHint(card?.hint,forbiddenAnswers)
-    const retryItem=item(retry.row,coachedHint,await shuffleSeed(env.ATTEMPT_SECRET,retry.row.instance_id))
+    const retryItem=item(retry.row,coachedHint,await shuffleSeed(env.ATTEMPT_SECRET,retry.row.instance_id),lockedMode)
     if(base.role==='diagnostic' && !isReflection){
       retryItem.preStep=''
       retryItem.lesson={...retryItem.lesson,widgets:[]}
@@ -222,7 +234,7 @@ export async function submit(env:Env,s:Student,b:Row,t=now()){
     next={kind:'retry',item:retryItem}
   } else if(!correct){
     const p=rules.prerequisite
-    next=p.lessonId?{kind:'prerequisite',lessonId:p.lessonId,version:p.version}:{kind:'foundation',text:p.foundationCard}
+    next=p.lessonId?{kind:'prerequisite',lessonId:p.lessonId,version:p.version}:{kind:'foundation',text:safeFoundationText(p.foundationCard,lessonAcceptedTerms(rules))}
   }
 
   const receipt={

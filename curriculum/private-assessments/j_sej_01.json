@@ -453,7 +453,7 @@
           "match": [
             "100 tahun"
           ],
-          "hint": "Dekad ialah sepuluh tahun; abad ialah seratus tahun."
+          "hint": "Dekad, abad dan alaf ialah tempoh masa yang berbeza panjangnya. Fikirkan berapa tahun yang diwakili oleh setiap istilah."
         },
         {
           "misconceptionId": "concept_mixup",
@@ -461,12 +461,12 @@
             "1000 tahun",
             "5 tahun"
           ],
-          "hint": "Dekad ialah sepuluh tahun; abad ialah seratus tahun."
+          "hint": "Dekad, abad dan alaf ialah tempoh masa yang berbeza panjangnya. Fikirkan berapa tahun yang diwakili oleh setiap istilah."
         },
         {
           "misconceptionId": "default",
           "match": [],
-          "hint": "Dekad ialah sepuluh tahun; abad ialah seratus tahun."
+          "hint": "Dekad, abad dan alaf ialah tempoh masa yang berbeza panjangnya. Fikirkan berapa tahun yang diwakili oleh setiap istilah."
         }
       ],
       "retryVariants": [

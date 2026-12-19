@@ -2,7 +2,7 @@ import {day,fail,now,sign,stmt} from './core.ts'
 import type {Env,Row,Student} from './core.ts'
 import {ensureMilestones,getGameState,getLessonMtpcStats,getTotalXp,isSoftLaunchNoLossWeek,streakBonusPct} from './game.ts'
 import {isSecondarySubject,subjectPriority,todaySchedule} from './schedule.ts'
-import {allAcceptedTerms,safeRetryHint} from './answer-guard.ts'
+import {allAcceptedTerms,containsForbiddenAnswer,safeRetryHint} from './answer-guard.ts'
 
 export const shuffleSeed=(secret:string,instanceId:string)=>sign(secret,'shuffle:'+instanceId)
 
@@ -39,7 +39,7 @@ function shuffleOptions(options:string[],seedHex:string){
   }
   return choices
 }
-export function item(row:Row,hint:string|null,seedHex:string){
+export function item(row:Row,hint:string|null,seedHex:string,lockedMode?:string|null){
   if(!/^[0-9a-f]{16,}$/i.test(seedHex)) fail(503,'TEMPORARILY_UNAVAILABLE')
   const {lesson:l,base,key,variant}=material(row)
   const {lessonId,version,curriculum,edition,yearLevel,subject,language,spCode,textbookRef,title,ui,widgets}=l
@@ -53,10 +53,22 @@ export function item(row:Row,hint:string|null,seedHex:string){
   // Derive shuffle bytes from a server-keyed HMAC seed so reconnects keep the
   // same order while preventing client-side inversion from instanceId.
   const choices:string[]=options?shuffleOptions(options,seedHex):[]
-  const promptOut:Record<string,unknown>=kind==='choice'?{kind,text,options:choices}:{kind,text}
-  if(clarification) promptOut.clarification=clarification
-  if(support) promptOut.support=support
-  if(visual) promptOut.visual=visual
+  // R5: a question locked to Fill-in-the-Blank never ships its option list (it holds the correct answer).
+  const promptOut:Record<string,unknown>=kind==='choice' && lockedMode!=='fitb'?{kind,text,options:choices}:{kind,text}
+  // R5: on retries, extra prompt fields are checked against EVERY accepted answer and dropped when they reveal one.
+  const retryTerms=Number(row.cycle)>0?allAcceptedTerms(key):[]
+  const reveals=(v:unknown)=>retryTerms.length>0 && v!=null && containsForbiddenAnswer(typeof v==='string'?v:JSON.stringify(v),retryTerms)
+  if(clarification && !reveals(clarification)) promptOut.clarification=clarification
+  if(support){
+    const out:Record<string,unknown>={}
+    for(const [k,v] of Object.entries(support as Record<string,unknown>)){
+      if(k==='audioText' && v===text){ out[k]=v; continue }          // the question itself, read aloud
+      if(k==='glossary' && Array.isArray(v)){ const g=v.filter(e=>!reveals(e)); if(g.length) out[k]=g; continue }
+      if(!reveals(v)) out[k]=v
+    }
+    if(Object.keys(out).length) promptOut.support=out
+  }
+  if(visual && !reveals(visual)) promptOut.visual=visual
   // P0-B (R4 fix-up): this builder serves every new retry, reload and replay, so it is the one gate.
   // Hints (incl. ones stored in receipts by older code) are re-checked against EVERY accepted answer,
   // and retry items carry no tutor notes or widgets (never displayed on retries; may name a later answer).
@@ -214,7 +226,7 @@ export async function daily(env:Env,s:Student,t=now()){
   const openInScope=!!open && scoped.some(l=>l.lesson_id===open.lesson_id && l.version===open.version)
   if(open && openInScope && open.expires_at>t && open.retired_at===null){
     const meta=await enrichMeta(open)
-    const built=item(open,open.hint,await shuffleSeed(secret,open.instance_id))
+    const built=item(open,open.hint,await shuffleSeed(secret,open.instance_id),meta.lockedMode)
     // Enforce server-side quiz lock: never release tutor notes or intro animations once locked or on retries.
     if((meta.quizLocked || built.cycle>0) && built.role==='diagnostic' && built.prompt.kind!=='reflection'){
       built.preStep=''

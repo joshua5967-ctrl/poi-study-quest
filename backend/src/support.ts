@@ -1,6 +1,7 @@
 import {fail,json,now,shape,stmt} from './core.ts'
 import type {Env,Row,Student} from './core.ts'
 import {callGeminiJson} from './ai.ts'
+import {allAcceptedTerms,containsForbiddenAnswer} from './answer-guard.ts'
 import {guard} from './lessons.ts'
 import {verifyParentCookie} from './parent.ts'
 
@@ -61,6 +62,7 @@ export async function reportTechIssue(env:Env,s:Student,b:Row,t=now()){
   }
 
   let lessonId='',subject='',questionId='',questionText=''
+  let acceptedTerms:string[]=[]
   let hasOpenInstance=false
   if(instanceId){
     const inst=await stmt(env.DB,`SELECT i.instance_id,i.lesson_id,i.question_id,i.cycle,i.closed_at,v.public_json,v.private_json
@@ -74,10 +76,12 @@ export async function reportTechIssue(env:Env,s:Student,b:Row,t=now()){
       subject=String(pub.subject??'')
       const baseQ=(pub.questions as Row[]|undefined)?.find(x=>x.questionId===inst.question_id)
       let srcPrompt=baseQ?.prompt as Row|undefined
-      if(Number(inst.cycle)>0 && inst.private_json){
+      if(inst.private_json){
         const priv=JSON.parse(String(inst.private_json)) as Row
         const keyQ=(priv.questions as Row[]|undefined)?.find(x=>x.questionId===inst.question_id)
-        const rv=keyQ?.retryVariants?.[Number(inst.cycle)-1]?.prompt as Row|undefined
+        // R5: Tech Help replies are checked against EVERY accepted answer of this question (base + all variants).
+        acceptedTerms=allAcceptedTerms(keyQ)
+        const rv=Number(inst.cycle)>0?keyQ?.retryVariants?.[Number(inst.cycle)-1]?.prompt as Row|undefined:undefined
         if(rv) srcPrompt=rv
       }
       questionText=String(srcPrompt?.text??'').slice(0,400)
@@ -113,8 +117,11 @@ Question text: ${questionText||'N/A'}
   const fallback=localTechFallback(category,hasOpenInstance,canSafeSkip)
   const triageType=(ai && ['resolved_immediately','valid_blocker_skip','needs_parent_review'].includes(ai.triageType))
     ?ai.triageType:fallback.triageType
-  const kidMessage=(ai && typeof ai.kidMessage==='string' && ai.kidMessage.trim().length>=12)
-    ?ai.kidMessage.trim().slice(0,480):fallback.kidMessage
+  const rawKid=(ai && typeof ai.kidMessage==='string' && ai.kidMessage.trim().length>=12)?ai.kidMessage.trim().slice(0,480):''
+  const SAFE_KID='Your XP and streak are safe. Tell Mum or Dad what happened, and try the question again when you are ready.'
+  const kidMessage=rawKid && !containsForbiddenAnswer(rawKid,acceptedTerms)
+    ?rawKid
+    :(!containsForbiddenAnswer(fallback.kidMessage,acceptedTerms)?fallback.kidMessage:SAFE_KID)
   const parentDiagnosis=(ai && typeof ai.parentDiagnosis==='string' && ai.parentDiagnosis.trim().length>=8)
     ?ai.parentDiagnosis.trim().slice(0,400):fallback.parentDiagnosis
 

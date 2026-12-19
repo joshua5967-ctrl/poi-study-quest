@@ -7,7 +7,7 @@ import {Widget} from './Widgets'
 import {QuestionVisual} from './QuestionVisual'
 import {LanguageSupport} from './LanguageSupport'
 import {SmartReadingGuide} from './SmartReadingGuide'
-import {createDemoLockController} from './demoLock'
+import {browserLockStore,createDemoLockController} from './demoLock'
 
 type DemoQuestion={
   questionId:string,role:string,preStep:string,
@@ -69,7 +69,8 @@ export function DemoPreview(){
     fetchContent:signal=>api<{lessons:DemoLesson[],schedules?:Record<string,ScheduleSummary>}>('demo/lessons',undefined,undefined,signal),
     login:code=>api('parent/login',{passcode:code}),
     logout:()=>api('parent/logout',{}),
-    isAuthError:e=>e instanceof ApiError && e.status===401
+    isAuthError:e=>e instanceof ApiError && e.status===401,
+    store:browserLockStore()
   },{
     onLoadStart:()=>{
       setLoading(true)
@@ -94,12 +95,18 @@ export function DemoPreview(){
     onLoadError:()=>{
       setError('Demo preview is unavailable on this environment.')
       setLoading(false)
+    },
+    onExternalLock:()=>{
+      setLessons([])
+      setNeedsParentAuth(true)
+      setLoading(false)
     }
   }))
 
   useEffect(()=>{
     lockCtl.load()
-    return ()=>lockCtl.dispose()
+    const unwatch=lockCtl.watch()
+    return ()=>{ unwatch(); lockCtl.dispose() }
   },[lockCtl])
 
   const LOGOUT_FAILED_MSG='Demo view is hidden, but the server could not clear your parent session yet. Retry Lock or close this tab so reloading does not unlock it.'

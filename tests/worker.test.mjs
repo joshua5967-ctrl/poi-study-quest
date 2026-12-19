@@ -1194,9 +1194,10 @@ test('P0-B mocked Gemini collision filter: blocks short English answers (won/so)
   t.after(()=>{globalThis.fetch=origFetch})
 
   let mockPayload={helpText:'The answer is 1/2 because two fourths simplify to 1/2.'}
-  globalThis.fetch=async()=>new Response(JSON.stringify({
+  let geminiCalls=0 // R5: prove the mocked Gemini path is really exercised
+  globalThis.fetch=async()=>{geminiCalls++;return new Response(JSON.stringify({
     candidates:[{content:{parts:[{text:JSON.stringify(mockPayload)}]}}]
-  }),{status:200,headers:{'Content-Type':'application/json'}})
+  }),{status:200,headers:{'Content-Type':'application/json'}})}
 
   // 1. j_math_01: mocked Gemini leaking "1/2" in tutorHelp and readingExample is rejected
   sql.exec("UPDATE lesson_versions SET retired_at=1 WHERE lesson_id!='j_math_01'")
@@ -1230,6 +1231,7 @@ test('P0-B mocked Gemini collision filter: blocks short English answers (won/so)
     acceptedAnswers:['so']
   })
   assert.doesNotMatch(coachedTwoLetter,/\bso\b/i,'coachWrongAnswer must block 2-letter answer leak even in defaultHint fallback')
+  assert.ok(geminiCalls>=4,`mocked Gemini must be called by tutorHelp, readingExample and both coachWrongAnswer calls (got ${geminiCalls})`)
 })
 
 test('R4 P0-B regression: retry coaching never reveals a correct answer on static/fallback and later retry paths',async t=>{
@@ -1347,41 +1349,40 @@ test('R4 Demo Lock regression: a request started before Lock never restores cont
   await tick()
   assert.equal(ui.locked,true,'stale load must not unlock the view')
   assert.deepEqual(ui.lessons,[],'stale load must not restore demo content')
-  // ...and a stale load that fails afterwards must not touch the view either.
-  ctl.load(); const lockA2=lockUi(); calls.logout[1].resolve({}); await lockA2
-  calls.fetch[1].reject(new Error('network'))
-  await tick()
-  assert.equal(ui.error,'','stale failure must not change the view')
+  // ...and (R5) a load requested while locked fetches nothing and keeps the passcode gate up.
+  const fetchesWhileLocked=calls.fetch.length
+  ctl.load()
+  assert.equal(calls.fetch.length,fetchesWhileLocked,'no content load while the demo is locked')
   assert.equal(ui.locked,true)
 
   // B. Logout failure keeps the lock on and reports failure (UI shows the warning + Retry Lock); retry then succeeds.
   const lockB=lockUi()
-  calls.logout[2].reject(new Error('offline'))
+  calls.logout[1].reject(new Error('offline'))
   assert.equal(await lockB,false,'failed logout must be reported so the warning and retry control appear')
   assert.equal(ui.locked,true)
   const retry=lockUi()
-  calls.logout[3].resolve({})
+  calls.logout[2].resolve({})
   assert.equal(await retry,true,'Retry Lock succeeds')
 
   // C. Login started before Lock -> Lock -> login resolves: stays locked, no content load, server session cleared again.
   const loginsBefore=calls.login.length, fetchesBefore=calls.fetch.length
   const unlockC=ctl.unlock(FAKE_CODE)
   assert.equal(calls.login[loginsBefore].code,FAKE_CODE)
-  const lockC=lockUi(); calls.logout[4].resolve({}); await lockC
+  const lockC=lockUi(); calls.logout[3].resolve({}); await lockC
   calls.login[loginsBefore].resolve({})
   await tick()
   assert.equal(calls.fetch.length,fetchesBefore,'stale login must not start a content load')
-  assert.equal(calls.logout.length,6,'stale login must trigger a follow-up logout')
-  calls.logout[5].resolve({})
+  assert.equal(calls.logout.length,5,'stale login must trigger a follow-up logout')
+  calls.logout[4].resolve({})
   assert.equal(await unlockC,'stale')
   assert.equal(ui.locked,true)
   assert.deepEqual(ui.lessons,[])
   // Same race but the follow-up logout fails -> caller is told so it can show the warning + retry control.
   const unlockC2=ctl.unlock(FAKE_CODE)
-  const lockC2=lockUi(); calls.logout[6].resolve({}); await lockC2
+  const lockC2=lockUi(); calls.logout[5].resolve({}); await lockC2
   calls.login[loginsBefore+1].resolve({})
   await tick()
-  calls.logout[7].reject(new Error('offline'))
+  calls.logout[6].reject(new Error('offline'))
   assert.equal(await unlockC2,'stale-logout-failed')
   assert.equal(ui.locked,true)
 
@@ -1503,6 +1504,173 @@ test('R4 fix-up regression: stored receipts, cycle>0 Gemini help, retry preStep/
   assert.equal(containsForbiddenAnswer('That is 50% shaded.',['1/2']),true)
   assert.equal(containsForbiddenAnswer('Same as 2/4.',['1/2']),true)
   assert.equal(containsForbiddenAnswer('18/3 gives x.',['6']),true)
-  assert.equal(containsForbiddenAnswer('Pizza A has 2 slices out of 5.',['4/2']),false)
-  assert.equal(containsForbiddenAnswer('2/5 = 4/10 (same portion).',['1/2','1/4','2/6','4/2']),false)
+  // R5: a bare whole number DOES reveal an accepted answer written as a fraction (4/2 -> 2), but wrong quiz
+  // options are checked with wholeValue:false so ordinary counts in examples are not blocked.
+  assert.equal(containsForbiddenAnswer('Pizza A has 2 slices out of 5.',['4/2']),true)
+  assert.equal(containsForbiddenAnswer('Pizza A has 2 slices out of 5.',['4/2'],{wholeValue:false}),false)
+  assert.equal(containsForbiddenAnswer('2/5 = 4/10 (same portion).',['1/2','1/4','2/6','4/2'],{wholeValue:false}),false)
+})
+
+test('R5 regression: foundation card, Tech Help, guard rewrites, locked-FITB retry options and persisted Demo Lock never leak',async t=>{
+  const {containsForbiddenAnswer,allAcceptedTerms}=await import('../backend/src/ai.ts')
+  const time=Math.floor(Date.now()/1000)
+  const geminiMock=(t,payload)=>{
+    const orig=globalThis.fetch; let calls=0
+    t.after(()=>{globalThis.fetch=orig})
+    globalThis.fetch=async()=>{calls++;return new Response(JSON.stringify({candidates:[{content:{parts:[{text:JSON.stringify(payload())}]}}]}),{status:200,headers:{'Content-Type':'application/json'}})}
+    return {calls:()=>calls,restore:()=>{globalThis.fetch=orig}}
+  }
+
+  // 1. Foundation card after the last failed retry: submit AND replay never reveal any answer in the lesson.
+  {
+    const {sql,env,get,work,passTb}=fixture(t)
+    sql.exec("UPDATE lesson_versions SET retired_at=1 WHERE lesson_id!='j_eng_01'")
+    const john=()=>get("SELECT * FROM students WHERE login_name='john'")
+    const priv=JSON.parse(get("SELECT private_json p FROM lesson_versions WHERE lesson_id='j_eng_01'").p)
+    const lessonTerms=[...new Set(priv.questions.flatMap(q=>allAcceptedTerms(q)))]
+    assert.equal(containsForbiddenAnswer(priv.prerequisite.foundationCard,lessonTerms),true,'fixture: the reviewed j_eng_01 card names an answer')
+    let it=await work(time),last,lastBody
+    for(let i=0;i<3;i++){
+      if(i===0) passTb(it)
+      lastBody=body(it,wrong(it))
+      last=await submit(env,john(),lastBody,time)
+      if(last.next.kind==='retry') it=last.next.item
+    }
+    assert.equal(last.next.kind,'foundation')
+    assert.ok(last.next.text.length>0)
+    assert.equal(containsForbiddenAnswer(last.next.text,lessonTerms),false,'foundation card must not reveal any lesson answer')
+    // A receipt written by older code holds the raw card: replay must re-check it.
+    const stored=JSON.parse(get('SELECT acknowledged_json j FROM attempts WHERE attempt_id=?',lastBody.attemptId).j)
+    stored.next.text=priv.prerequisite.foundationCard
+    sql.prepare('UPDATE attempts SET acknowledged_json=? WHERE attempt_id=?').run(JSON.stringify(stored),lastBody.attemptId)
+    const replay=await submit(env,john(),lastBody,time)
+    assert.equal(replay.next.kind,'foundation')
+    assert.equal(containsForbiddenAnswer(replay.next.text,lessonTerms),false,'replayed foundation card must be re-checked')
+  }
+
+  // 2. Gemini Tech Help reply that names the current question's answer is filtered (response level).
+  {
+    const {api,login,sql,env}=fixture(t)
+    sql.exec("UPDATE lesson_versions SET retired_at=1 WHERE lesson_id!='j_math_01'")
+    await login('john')
+    const d=await api('session/daily',{})
+    env.GEMINI_API_KEY='synthetic-test-key'
+    const g=geminiMock(t,()=>({triageType:'resolved_immediately',kidMessage:'No worries! The answer is 1/2, just type it in.',parentDiagnosis:'Student asked for help.'}))
+    const rep=await api('support/report',{instanceId:d.item.instanceId,category:'other',note:'Help me',diagnostics:{}})
+    assert.ok(g.calls()>=1,'mocked Gemini must be used')
+    assert.ok(rep.kidMessage.length>0)
+    assert.doesNotMatch(rep.kidMessage,/(?<![\d/])1\/2(?![\d/])/,'Tech Help kidMessage must not reveal the answer')
+    g.restore()
+  }
+
+  // 3. Guard catches rewrites: unit level and through a response (tutor/help with a mocked ".5").
+  for(const [text,ans] of [['Try .5 here.','1/2'],['It is one half.','1/2'],['答案是０.５','1/2'],['Write 2.','4/2'],['Write al-ways.','always'],
+    ['A L W A Y S','always'],['ａｌｗａｙｓ','always'],['二分之一','1/2'],['Dekad ialah sepuluh tahun.','10 tahun']]){
+    assert.equal(containsForbiddenAnswer(text,[ans]),true,`guard must catch ${JSON.stringify(text)} for ${ans}`)
+  }
+  assert.equal(containsForbiddenAnswer('Keep the part count on top. Divide both counts by the same factor.',['1/2']),false)
+  {
+    const {api,login,sql,env}=fixture(t)
+    sql.exec("UPDATE lesson_versions SET retired_at=1 WHERE lesson_id!='j_math_01'")
+    await login('john')
+    const d=await api('session/daily',{})
+    env.GEMINI_API_KEY='synthetic-test-key'
+    const g=geminiMock(t,()=>({helpText:'Think of it as .5 of the bar, or one half.'}))
+    const help=await api('tutor/help',{instanceId:d.item.instanceId,kind:'simpler'})
+    assert.ok(g.calls()>=1)
+    assert.doesNotMatch(help.helpText,/\.5|one half/i,'tutor/help must block rewritten answers')
+    g.restore()
+  }
+
+  // 4. A retry locked to Fill-in-the-Blank never ships the option list (submit, reload, replay).
+  {
+    const {sql,env,get,work,passTb}=fixture(t)
+    sql.exec("UPDATE lesson_versions SET retired_at=1 WHERE lesson_id!='j_math_01'")
+    const john=()=>get("SELECT * FROM students WHERE login_name='john'")
+    const first=await work(time)
+    assert.equal(first.prompt.kind,'choice')
+    assert.ok(Array.isArray(first.prompt.options),'cycle-0 choice question still offers options before the mode lock')
+    passTb(first)
+    await lockMode(env.DB,john(),{instanceId:first.instanceId,mode:'fitb'})
+    const b=body(first,'zzzz')
+    const r=await submit(env,john(),b,time)
+    assert.equal(r.next.kind,'retry')
+    assert.equal(r.next.item.prompt.options,undefined,'FITB retry on submit must not send options')
+    const reloaded=await work(time)
+    assert.equal(reloaded.instanceId,r.next.item.instanceId)
+    assert.equal(reloaded.prompt.options,undefined,'FITB retry on reload must not send options')
+    const stored=JSON.parse(get('SELECT acknowledged_json j FROM attempts WHERE attempt_id=?',b.attemptId).j)
+    stored.next.item.prompt.options=['1/2','1/3','3/12','6/3'] // receipt written by older code
+    sql.prepare('UPDATE attempts SET acknowledged_json=? WHERE attempt_id=?').run(JSON.stringify(stored),b.attemptId)
+    const replay=await submit(env,john(),b,time)
+    assert.equal(replay.next.item.prompt.options,undefined,'FITB retry on replay must not send options')
+    // An MTPC (multiple-choice) retry still gets its options.
+    const f2=fixture(t)
+    f2.sql.exec("UPDATE lesson_versions SET retired_at=1 WHERE lesson_id!='j_math_01'")
+    const j2=()=>f2.get("SELECT * FROM students WHERE login_name='john'")
+    const q2=await f2.work(time); f2.passTb(q2)
+    await lockMode(f2.env.DB,j2(),{instanceId:q2.instanceId,mode:'mtpc'})
+    const m=await submit(f2.env,j2(),body(q2,q2.prompt.options.find(o=>o!=='1/2')),time)
+    assert.equal(m.next.kind,'retry')
+    assert.ok(Array.isArray(m.next.item.prompt.options) && m.next.item.prompt.options.length>0,'MTPC retry keeps its options')
+  }
+
+  // 5. Demo Lock persists across reload and other tabs while logout is pending or failed; a real unlock clears it.
+  {
+    const {createDemoLockController}=await import('../student-app/src/demoLock.ts')
+    const deferred=()=>{let resolve,reject;const promise=new Promise((a,b)=>{resolve=a;reject=b});return {promise,resolve,reject}}
+    const tick=()=>new Promise(r=>setTimeout(r,0))
+    // Shared store = localStorage + 'storage' events between tabs (events go to OTHER tabs only).
+    let flag=false; const subs=new Set()
+    const storeFor=()=>{const mine=new Set();return {get:()=>flag,set:v=>{flag=v;for(const s of subs) if(!mine.has(s)) s(v)},subscribe:cb=>{subs.add(cb);mine.add(cb);return ()=>{subs.delete(cb);mine.delete(cb)}}}}
+    const tab=()=>{
+      const calls={fetch:[],login:[],logout:[]},ui={locked:false,lessons:[],error:''}
+      const ctl=createDemoLockController({
+        fetchContent:signal=>{const d=deferred();calls.fetch.push({...d,signal});return d.promise},
+        login:code=>{const d=deferred();calls.login.push(d);return d.promise},
+        logout:()=>{const d=deferred();calls.logout.push(d);return d.promise},
+        isAuthError:e=>e?.status===401,
+        store:storeFor()
+      },{
+        onLoadStart:()=>{},
+        onContent:d=>{ui.locked=false;ui.lessons=d.lessons},
+        onNeedsAuth:()=>{ui.locked=true},
+        onLoadError:()=>{ui.error='unavailable'},
+        onExternalLock:()=>{ui.locked=true;ui.lessons=[]}
+      })
+      const unwatch=ctl.watch()
+      return {ctl,calls,ui,unwatch}
+    }
+    const A=tab(), C=tab()
+    A.ctl.load(); A.calls.fetch[0].resolve({lessons:[{lessonId:'secret'}]})
+    C.ctl.load()                                   // tab C: content load still in flight
+    await tick()
+    assert.equal(A.ui.locked,false)
+    // Tab A locks; the server logout FAILS.
+    A.ui.lessons=[];A.ui.locked=true
+    const lockA=A.ctl.lock(); A.calls.logout[0].reject(new Error('offline'))
+    assert.equal(await lockA,false)
+    // Other tab is told at once; its in-flight load can no longer show content.
+    assert.equal(C.ui.locked,true,'other tab must lock on the storage event')
+    assert.equal(C.calls.fetch[0].signal.aborted,true)
+    C.calls.fetch[0].resolve({lessons:[{lessonId:'secret'}]}); await tick()
+    assert.deepEqual(C.ui.lessons,[],'other tab must not show content from a stale load')
+    // ...and a stale load that FAILS afterwards does not touch the view either.
+    assert.equal(C.ui.error,'')
+    // Reload of tab A (new controller, same store) while the server session may still be valid: stays locked.
+    A.unwatch()
+    const R=tab()
+    R.ctl.load()
+    assert.equal(R.calls.fetch.length,0,'reload while locked must not fetch demo content')
+    assert.equal(R.ui.locked,true,'reload after failed logout must show the passcode gate')
+    // A real unlock in the reloaded tab still works and clears the persisted lock.
+    const un=R.ctl.unlock('test-only-0000') // made-up value
+    R.calls.login[0].resolve({})
+    assert.equal(await un,'ok')
+    R.calls.fetch[0].resolve({lessons:[{lessonId:'demo'}]}); await tick()
+    assert.equal(R.ui.locked,false)
+    assert.deepEqual(R.ui.lessons,[{lessonId:'demo'}])
+    assert.equal(flag,false,'real unlock clears the persisted lock')
+    R.unwatch(); C.unwatch()
+  }
 })

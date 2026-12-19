@@ -338,7 +338,7 @@ function extractAcceptedTerms(privJson:unknown,questionId:string,_cycle?:number)
   }
 }
 
-function isSafeConcreteExample(ai:GeminiExampleFields|null,quizText:string,forbiddenTerms:string[]):ai is GeminiExampleFields{
+function isSafeConcreteExample(ai:GeminiExampleFields|null,quizText:string,forbiddenTerms:string[],optionTerms:string[]=[]):ai is GeminiExampleFields{
   if(!ai || typeof ai.readExample!=='string' || typeof ai.pictureExample!=='string' || typeof ai.tellExample!=='string') return false
   const parts=[ai.readExample.trim(),ai.pictureExample.trim(),ai.tellExample.trim()]
   if(parts.some(p=>p.length<6 || p.length>180 || BAD_META_RE.test(p))) return false
@@ -349,6 +349,7 @@ function isSafeConcreteExample(ai:GeminiExampleFields|null,quizText:string,forbi
   const joinedCompact=joined.replace(/\s+/g,'')
   if(ops.some(op=>op.length>=3 && joinedCompact.includes(op))) return false
   if(containsForbiddenAnswer(joined,forbiddenTerms)) return false
+  if(containsForbiddenAnswer(joined,optionTerms,{wholeValue:false})) return false
   return true
 }
 
@@ -376,11 +377,13 @@ export async function readingExample(env:Env,s:Student,b:Row){
   const quizText=String(qPrompt?.text??'')
   const quizOptions=Array.isArray(qPrompt?.options)?(qPrompt.options as string[]):[]
   const acceptedTerms=extractAcceptedTerms(row.private_json,String(row.question_id),Number(row.cycle||0))
-  const forbiddenTerms=[...new Set([...quizOptions,...acceptedTerms])]
+  // Accepted answers are matched strictly (incl. whole-number values); wrong options without whole-number values.
+  const forbiddenTerms=acceptedTerms
+  const leaks=(t:string)=>containsForbiddenAnswer(t,acceptedTerms) || containsForbiddenAnswer(t,quizOptions,{wholeValue:false})
   const isStd4=s.year_level==='Standard 4'
 
   let baseCard=getReviewedCard(lessonId,isStd4,count,lessonTitle)
-  const cardSafe=(c:typeof baseCard)=>isSafeConcreteExample({readExample:c.read.example,pictureExample:c.picture.example,tellExample:c.tell.example},quizText,forbiddenTerms)
+  const cardSafe=(c:typeof baseCard)=>isSafeConcreteExample({readExample:c.read.example,pictureExample:c.picture.example,tellExample:c.tell.example},quizText,forbiddenTerms,quizOptions)
   if(!cardSafe(baseCard)){
     let foundSafe=false
     for(let offset=1;offset<=3;offset++){
@@ -391,9 +394,9 @@ export async function readingExample(env:Env,s:Student,b:Row){
       const g=getReviewedCard('__generic__',isStd4,count,lessonTitle)
       baseCard={
         ...g,
-        read:{...g.read,example:containsForbiddenAnswer(g.read.example,forbiddenTerms)?'Focus on the single key rule before moving forward.':g.read.example},
-        picture:{...g.picture,example:containsForbiddenAnswer(g.picture.example,forbiddenTerms)?'Picture an everyday scene illustrating the main rule.':g.picture.example},
-        tell:{...g.tell,example:containsForbiddenAnswer(g.tell.example,forbiddenTerms)?'Explain the core rule in your own brief words.':g.tell.example}
+        read:{...g.read,example:leaks(g.read.example)?'Focus on the single key rule before moving forward.':g.read.example},
+        picture:{...g.picture,example:leaks(g.picture.example)?'Picture an everyday scene illustrating the main rule.':g.picture.example},
+        tell:{...g.tell,example:leaks(g.tell.example)?'Explain the core rule in your own brief words.':g.tell.example}
       }
     }
   }
@@ -415,7 +418,7 @@ Skill topic: ${baseCard.topic}
 Rule being taught: ${preStep.slice(0,260)}
 DO NOT reuse any words/numbers from this quiz question: ${quizText.slice(0,180)}`
     const ai=await callGeminiJson<GeminiExampleFields>(env,systemPrompt,userPrompt,260)
-    if(isSafeConcreteExample(ai,quizText,forbiddenTerms)){
+    if(isSafeConcreteExample(ai,quizText,forbiddenTerms,quizOptions)){
       return json({
         topic:baseCard.topic,
         angle:angleName,

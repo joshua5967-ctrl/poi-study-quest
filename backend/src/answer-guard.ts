@@ -22,7 +22,7 @@ function numericValue(tok:string):number|null{
   return pct?v/100:v
 }
 
-export function containsForbiddenAnswer(text:string,forbiddenTerms:string[]):boolean{
+function coreContains(text:string,forbiddenTerms:string[],wholeValue:boolean):boolean{
   const lower=text.toLowerCase()
   const compact=lower.replace(/\s+/g,'')
   for(const term of forbiddenTerms){
@@ -43,14 +43,48 @@ export function containsForbiddenAnswer(text:string,forbiddenTerms:string[]):boo
   }
   // Numeric equivalence (R4 fix-up): 1/2 = 2/4 = 0.5 = 50% count as the same answer.
   const answerValues=forbiddenTerms.map(numericValue).filter((v):v is number=>v!==null)
+  // Whole-number value of an answer written as a fraction/decimal/percent ("4/2" -> 2): a bare "2" reveals it.
+  const wholeAnswerValues=forbiddenTerms.filter(t=>/[./%]/.test(t)).map(numericValue).filter((v):v is number=>v!==null && Number.isInteger(v))
   if(answerValues.length){
     for(const tok of compact.match(NUM_TOKEN)??[]){
-      // Bare whole numbers are already matched literally above; only written fractions/decimals/percents
-      // are compared by value, so "2 slices" never counts as the fraction 4/2.
-      if(!/[./%]/.test(tok)) continue
       const v=numericValue(tok)
-      if(v!==null && answerValues.some(a=>Math.abs(a-v)<1e-9)) return true
+      if(v===null) continue
+      if(/[./%]/.test(tok)){
+        if(answerValues.some(a=>Math.abs(a-v)<1e-9)) return true
+      }else if(wholeValue && wholeAnswerValues.some(a=>Math.abs(a-v)<1e-9)) return true
     }
+  }
+  return false
+}
+
+// R5: undo common rewrites so the same answer written differently is still caught.
+const NUMBER_WORDS:Record<string,string>={zero:'0',one:'1',two:'2',three:'3',four:'4',five:'5',six:'6',seven:'7',eight:'8',nine:'9',ten:'10',
+  eleven:'11',twelve:'12',thirteen:'13',fourteen:'14',fifteen:'15',sixteen:'16',seventeen:'17',eighteen:'18',nineteen:'19',twenty:'20',
+  thirty:'30',forty:'40',fifty:'50',sixty:'60',seventy:'70',eighty:'80',ninety:'90',hundred:'100',
+  kosong:'0',satu:'1',dua:'2',tiga:'3',empat:'4',lima:'5',enam:'6',tujuh:'7',lapan:'8',sembilan:'9',sepuluh:'10',seratus:'100',seribu:'1000',thousand:'1000'}
+const FRACTION_WORDS:Array<[RegExp,string]>=[
+  [/\b(?:one|a)[\s-]+half\b/g,'1/2'],[/\b(?:setengah|separuh|satu\s+perdua)\b/g,'1/2'],[/一半|二分之一/g,'1/2'],
+  [/\b(?:one|a)[\s-]+quarter\b/g,'1/4'],[/\bthree[\s-]+quarters\b/g,'3/4'],[/\b(?:one|a)[\s-]+third\b/g,'1/3'],[/\btwo[\s-]+thirds\b/g,'2/3'],
+  [/([一二三四五六七八九十])分之([一二三四五六七八九十])/g,'$2/$1']]
+const ZH_DIGIT:Record<string,string>={一:'1',二:'2',三:'3',四:'4',五:'5',六:'6',七:'7',八:'8',九:'9',十:'10'}
+function undoRewrites(text:string):string{
+  let t=text.normalize('NFKC').toLowerCase()
+  for(const [re,v] of FRACTION_WORDS) t=t.replace(re,(m,a,b)=>re.source.includes('分之')?`${ZH_DIGIT[b]??b}/${ZH_DIGIT[a]??a}`:v)
+  t=t.replace(/\b[a-z]+\b/g,w=>NUMBER_WORDS[w]??w)
+  t=t.replace(/(^|[^\d])\.(\d)/g,'$10.$2')                                    // .5 -> 0.5
+  t=t.replace(/(?<=\p{L})[-_.·•'’\u00ad\u200b\u200c\u200d*]+(?=\p{L})/gu,'')   // al-ways, al.ways -> always
+  t=t.replace(/(?:(?<![\p{L}\p{N}])\p{L}[\s,]+){2,}\p{L}(?![\p{L}\p{N}])/gu,m=>m.replace(/[\s,]+/g,'')) // a l w a y s -> always
+  return t
+}
+
+/** True when text reveals any forbidden term, as written or rewritten (full-width, spaced, hyphenated,
+ *  leading-dot decimals, number words, equivalent fractions/decimals/percents).
+ *  wholeValue:false for wrong quiz options, so a plain "2" never counts as the option 4/2. */
+export function containsForbiddenAnswer(text:string,forbiddenTerms:string[],opts:{wholeValue?:boolean}={}):boolean{
+  const terms=forbiddenTerms.map(t=>t.normalize('NFKC'))
+  const wholeValue=opts.wholeValue!==false
+  for(const view of new Set([text,text.normalize('NFKC'),undoRewrites(text)])){
+    if(coreContains(view,terms,wholeValue)) return true
   }
   return false
 }
@@ -78,3 +112,17 @@ export function allAcceptedTerms(keyQ:Row|undefined|null):string[]{
   return [...new Set(out.map(x=>x.trim()).filter(Boolean))]
 }
 
+
+/** Every accepted answer of every question in a lesson's private rules. */
+export function lessonAcceptedTerms(rules:Row|undefined|null):string[]{
+  const qs=Array.isArray(rules?.questions)?rules!.questions as Row[]:[]
+  return [...new Set(qs.flatMap(q=>allAcceptedTerms(q)))]
+}
+
+const SAFE_FOUNDATION='Let’s go back over the key ideas of this lesson together. Re-read the lesson notes with Mum or Dad, then try a fresh question.'
+/** R5: the lesson-wide foundation card shown after the last failed retry must not reveal any answer in the lesson. */
+export function safeFoundationText(card:unknown,lessonTerms:string[]):string{
+  const c=typeof card==='string'?card.trim():''
+  if(c && !containsForbiddenAnswer(c,lessonTerms)) return c
+  return containsForbiddenAnswer(SAFE_FOUNDATION,lessonTerms)?'📘 🔁':SAFE_FOUNDATION
+}
