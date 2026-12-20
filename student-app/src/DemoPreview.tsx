@@ -109,7 +109,7 @@ export function DemoPreview(){
     return ()=>{ unwatch(); lockCtl.dispose() }
   },[lockCtl])
 
-  const LOGOUT_FAILED_MSG='Demo view is hidden, but the server could not clear your parent session yet. Retry Lock or close this tab so reloading does not unlock it.'
+  const LOGOUT_FAILED_MSG='Demo view is hidden and stays locked on this device, even after a reload. The server could not end the parent sign-in yet, so press Retry Lock Session to finish signing out.'
 
   async function unlockDemo(e:React.FormEvent){
     e.preventDefault()
@@ -204,7 +204,7 @@ export function DemoPreview(){
         Poi <h1 className="text-base font-medium m-0 inline">Parent Demo Preview</h1>
       </div>
       <div className="row" style={{gap:'8px',alignItems:'center'}}>
-        {!needsParentAuth && <button type="button" className="demo-link" style={{cursor:'pointer',background:'transparent'}} onClick={lockDemo}>🔒 Lock Demo</button>}
+        {!needsParentAuth && <button type="button" className="demo-link" style={{cursor:'pointer',background:'transparent'}} disabled={authBusy} onClick={lockDemo}>🔒 Lock Demo</button>}
         <a className="demo-link" href="/">Open student login →</a>
       </div>
     </header>

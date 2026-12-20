@@ -97,7 +97,7 @@
       "preStep": "Check if a fraction can be simplified by dividing both top and bottom by the same common factor.",
       "prompt": {
         "kind": "text",
-        "text": "Write 6/8 in its simplest form (example format: 1/2).",
+        "text": "Write 6/8 in its simplest form (example format: 5/9).",
         "visual": {
           "kind": "fraction-bar",
           "caption": "Group the 8 pieces in pairs — how many groups are shaded out of the total groups?",
@@ -156,7 +156,7 @@
       "preStep": "Find the largest common factor of 4 and 12, then divide both top and bottom by it.",
       "prompt": {
         "kind": "text",
-        "text": "Write 4/12 in its simplest form (example format: 1/2).",
+        "text": "Write 4/12 in its simplest form (example format: 5/9).",
         "visual": {
           "kind": "fraction-bar",
           "caption": "Group the 12 pieces in sets of 4 — how many groups are shaded?",

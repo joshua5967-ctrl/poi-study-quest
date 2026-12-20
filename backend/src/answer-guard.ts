@@ -30,15 +30,15 @@ function coreContains(text:string,forbiddenTerms:string[],wholeValue:boolean):bo
     if(!o) continue
     if(o.length>=5 && lower.includes(o)) return true
     if(/[\u4e00-\u9fff]/.test(o) && lower.includes(o)) return true
-    if(/^-?\d+(\/\d+|\.\d+)?$/.test(o) && new RegExp(`(?<![\\d/])${escapeReg(o)}(?![\\d/])`).test(compact)) return true
+    if(/^-?\d+(\/\d+|\.\d+)?$/.test(o) && new RegExp(`(?<![\\d/,])${escapeReg(o)}(?![\\d/]|,\\d{3})`).test(compact)) return true
     if(o.length>=2 && o.length<=4 && /^[a-z]+$/.test(o) && new RegExp(`\\b${escapeReg(o)}\\b`).test(lower)) return true
     // Short mixed tokens ("+5", "RM5", "-9 m", single letters like "C"): match as a whole token, spaces ignored.
     const oc=o.replace(/\s+/g,'')
-    const tok=new RegExp(`(?<![a-z0-9])${escapeReg(oc)}(?![a-z0-9])`)
+    const tok=new RegExp(`(?<![a-z0-9]|\\d,)${escapeReg(oc)}(?![a-z0-9]|,\\d{3})`)
     if(oc.length<=4 && (tok.test(lower) || tok.test(compact))) return true
     // Any answer carrying a number ("+5", "RM5", "-9 m", "RM 5.00"): its number alone also counts as a leak.
     for(const n of o.match(/\d+(?:[./]\d+)?/g)??[]){
-      if(new RegExp(`(?<![\\d./])${escapeReg(n)}(?![\\d/]|\\.\\d)`).test(compact)) return true
+      if(new RegExp(`(?<![\\d./,])${escapeReg(n)}(?![\\d/]|\\.\\d|,\\d{3})`).test(compact)) return true
     }
   }
   // Numeric equivalence (R4 fix-up): 1/2 = 2/4 = 0.5 = 50% count as the same answer.
@@ -63,14 +63,17 @@ const NUMBER_WORDS:Record<string,string>={zero:'0',one:'1',two:'2',three:'3',fou
   thirty:'30',forty:'40',fifty:'50',sixty:'60',seventy:'70',eighty:'80',ninety:'90',hundred:'100',
   kosong:'0',satu:'1',dua:'2',tiga:'3',empat:'4',lima:'5',enam:'6',tujuh:'7',lapan:'8',sembilan:'9',sepuluh:'10',seratus:'100',seribu:'1000',thousand:'1000'}
 const FRACTION_WORDS:Array<[RegExp,string]>=[
-  [/\b(?:one|a)[\s-]+half\b/g,'1/2'],[/\b(?:setengah|separuh|satu\s+perdua)\b/g,'1/2'],[/一半|二分之一/g,'1/2'],
+  [/\b(?:one|a)[\s-]+half\b/g,'1/2'],[/\bhalf\b/g,'1/2'],[/\b(?:setengah|separuh|satu\s+perdua)\b/g,'1/2'],[/一半|二分之一/g,'1/2'],
   [/\b(?:one|a)[\s-]+quarter\b/g,'1/4'],[/\bthree[\s-]+quarters\b/g,'3/4'],[/\b(?:one|a)[\s-]+third\b/g,'1/3'],[/\btwo[\s-]+thirds\b/g,'2/3'],
   [/([一二三四五六七八九十])分之([一二三四五六七八九十])/g,'$2/$1']]
 const ZH_DIGIT:Record<string,string>={一:'1',二:'2',三:'3',四:'4',五:'5',六:'6',七:'7',八:'8',九:'9',十:'10'}
 function undoRewrites(text:string):string{
-  let t=text.normalize('NFKC').toLowerCase()
+  let t=text.normalize('NFKC').toLowerCase().replace(/\u2044/g,'/')   // ½ -> 1⁄2 -> 1/2
   for(const [re,v] of FRACTION_WORDS) t=t.replace(re,(m,a,b)=>re.source.includes('分之')?`${ZH_DIGIT[b]??b}/${ZH_DIGIT[a]??a}`:v)
   t=t.replace(/\b[a-z]+\b/g,w=>NUMBER_WORDS[w]??w)
+  t=t.replace(/\b([2-9]0)[\s-]+([1-9])\b/g,(_m,a,b)=>String(Number(a)+Number(b)))  // twenty six -> 26, not "20 6"
+  t=t.replace(/\b(\d+)\s+(?:point|perpuluhan)\s+(\d+)\b/g,'$1.$2')             // zero point five -> 0.5
+  t=t.replace(/\b0,(\d+)\b/g,'0.$1')                                              // 0,5 -> 0.5 (leading-zero comma decimals only)
   t=t.replace(/(^|[^\d])\.(\d)/g,'$10.$2')                                    // .5 -> 0.5
   t=t.replace(/(?<=\p{L})[-_.·•'’\u00ad\u200b\u200c\u200d*]+(?=\p{L})/gu,'')   // al-ways, al.ways -> always
   t=t.replace(/(?:(?<![\p{L}\p{N}])\p{L}[\s,]+){2,}\p{L}(?![\p{L}\p{N}])/gu,m=>m.replace(/[\s,]+/g,'')) // a l w a y s -> always
@@ -83,8 +86,22 @@ function undoRewrites(text:string):string{
 export function containsForbiddenAnswer(text:string,forbiddenTerms:string[],opts:{wholeValue?:boolean}={}):boolean{
   const terms=forbiddenTerms.map(t=>t.normalize('NFKC'))
   const wholeValue=opts.wholeValue!==false
-  for(const view of new Set([text,text.normalize('NFKC'),undoRewrites(text)])){
+  const undone=undoRewrites(text)
+  for(const view of new Set([text,text.normalize('NFKC'),undone])){
     if(coreContains(view,terms,wholeValue)) return true
+  }
+  // R6: a word answer split by spaces ("al ways"): 2-4 neighbouring words that join to EXACTLY the answer.
+  const words=undone.split(/[^\p{L}]+/u).filter(Boolean)
+  for(const term of terms){
+    const o=term.toLowerCase().replace(/\s+/g,'')
+    if(o.length<3 || !/^\p{L}+$/u.test(o)) continue
+    for(let i=0;i<words.length;i++){
+      let joined=words[i]
+      for(let k=1;k<4 && i+k<words.length && joined.length<o.length;k++){
+        joined+=words[i+k]
+        if(joined===o) return true
+      }
+    }
   }
   return false
 }

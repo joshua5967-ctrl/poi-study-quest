@@ -24,7 +24,7 @@ async function safeReceipt(env:Env,studentId:string,raw:unknown):Promise<Row>{
   }
   const ri=next?.kind==='retry'?next.item:null
   if(!ri || typeof ri.instanceId!=='string') return receipt
-  const row=await stmt(env.DB,'SELECT i.*,l.public_json,l.private_json,m.mode locked_mode FROM question_instances i JOIN lesson_versions l USING(lesson_id,version) LEFT JOIN instance_modes m ON m.instance_id=i.instance_id WHERE i.instance_id=? AND i.student_id=?',ri.instanceId,studentId).first<Row>()
+  const row=await stmt(env.DB,'SELECT i.*,l.public_json,l.private_json,COALESCE(m.mode,pm.mode) locked_mode FROM question_instances i JOIN lesson_versions l USING(lesson_id,version) LEFT JOIN instance_modes m ON m.instance_id=i.instance_id LEFT JOIN instance_modes pm ON pm.instance_id=i.previous_instance_id WHERE i.instance_id=? AND i.student_id=?',ri.instanceId,studentId).first<Row>()
   if(!row){
     const {prompt:_p,...rest}=ri
     receipt.next={...next,item:{...rest,prompt:{kind:ri.prompt?.kind,text:ri.prompt?.text},hint:ri.hint?safeRetryHint('',[]):ri.hint,preStep:'',lesson:{...(ri.lesson??{}),widgets:[]}}}

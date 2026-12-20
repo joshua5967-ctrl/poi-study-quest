@@ -157,8 +157,10 @@ export async function tutorHelp(env:Env,s:Student,b:Row,t=now()){
     s.student_id,instanceId).first<Row>()
   const used=Number(usedRow?.n)||0
   if(used>=2){
+    // R6: even fixed messages pass the answer gate before reaching the student.
     return json({
-      helpText:'You have used both Gemini Tutor hints for this question — give your best try now! You can do this!',
+      helpText:safeRetryHint('You have used both Gemini Tutor hints for this question — give your best try now! You can do this!',
+        extractAcceptedTerms(row.private_json,String(row.question_id))),
       kind,used,remaining:0,capped:true
     })
   }
@@ -212,7 +214,8 @@ ${clarification?`Context: ${clarification}\n`:''}Task: ${task}`
   const rawHelp=(ai && typeof ai.helpText==='string' && ai.helpText.trim().length>=8)?ai.helpText.trim().slice(0,500):''
   const helpText=(rawHelp && !containsForbiddenAnswer(rawHelp,acceptedTerms))?rawHelp:fallback
 
-  return json({helpText,kind,used:used+1,remaining:Math.max(0,2-(used+1)),capped:false})
+  // R6: final gate covers every fallback string as well as Gemini output.
+  return json({helpText:safeRetryHint(helpText,acceptedTerms),kind,used:used+1,remaining:Math.max(0,2-(used+1)),capped:false})
 }
 
 function normalizeForCopyCheck(s:string):string{

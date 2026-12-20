@@ -207,7 +207,8 @@ export async function daily(env:Env,s:Student,t=now()){
   async function enrichMeta(instRow:Row){
     const pub=JSON.parse(String(instRow.public_json)) as Row
     const [mRow,qLockRow,hRow,tbRow,stats]=await Promise.all([
-      stmt(db,'SELECT mode FROM instance_modes WHERE instance_id=?',instRow.instance_id).first<Row>(),
+      // R6 P2-3: same rule as grading — the question's own mode, else the mode inherited from the question it retries.
+      stmt(db,'SELECT COALESCE((SELECT mode FROM instance_modes WHERE instance_id=?),(SELECT mode FROM instance_modes WHERE instance_id=?)) AS mode',instRow.instance_id,instRow.previous_instance_id??null).first<Row>().then(r=>r?.mode?r:null),
       stmt(db,'SELECT 1 AS locked FROM quiz_locks WHERE instance_id=?',instRow.instance_id).first<Row>(),
       stmt(db,"SELECT COUNT(*) AS n FROM integrity_signals WHERE student_id=? AND instance_id=? AND signal_code LIKE 'help:%'",id,instRow.instance_id).first<Row>(),
       stmt(db,"SELECT 1 AS passed FROM reading_teachbacks WHERE student_id=? AND lesson_id=? AND verdict='pass' LIMIT 1",id,instRow.lesson_id).first<Row>(),

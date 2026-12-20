@@ -119,9 +119,10 @@ Question text: ${questionText||'N/A'}
     ?ai.triageType:fallback.triageType
   const rawKid=(ai && typeof ai.kidMessage==='string' && ai.kidMessage.trim().length>=12)?ai.kidMessage.trim().slice(0,480):''
   const SAFE_KID='Your XP and streak are safe. Tell Mum or Dad what happened, and try the question again when you are ready.'
-  const kidMessage=rawKid && !containsForbiddenAnswer(rawKid,acceptedTerms)
-    ?rawKid
-    :(!containsForbiddenAnswer(fallback.kidMessage,acceptedTerms)?fallback.kidMessage:SAFE_KID)
+  // R6: fail safe. With no question to check against (no/unknown instance), never show Gemini's free text.
+  const canCheck=acceptedTerms.length>0
+  const kidMessage=[canCheck?rawKid:'',fallback.kidMessage,SAFE_KID]
+    .find(m=>m && !containsForbiddenAnswer(m,acceptedTerms)) ?? '🔧 💪'
   const parentDiagnosis=(ai && typeof ai.parentDiagnosis==='string' && ai.parentDiagnosis.trim().length>=8)
     ?ai.parentDiagnosis.trim().slice(0,400):fallback.parentDiagnosis
 

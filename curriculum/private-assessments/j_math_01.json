@@ -335,7 +335,7 @@
           "variantId": "q4_v1",
           "prompt": {
             "kind": "text",
-            "text": "Write 4/6 in its simplest form (example format: 1/2)."
+            "text": "Write 4/6 in its simplest form (example format: 5/9)."
           },
           "acceptedAnswers": [
             "2/3"
@@ -359,7 +359,7 @@
           "variantId": "q4_v2",
           "prompt": {
             "kind": "text",
-            "text": "Write 6/10 in its simplest form (example format: 1/2)."
+            "text": "Write 6/10 in its simplest form (example format: 5/9)."
           },
           "acceptedAnswers": [
             "3/5"
@@ -597,7 +597,7 @@
           "variantId": "q7_v1",
           "prompt": {
             "kind": "text",
-            "text": "Write 8/12 in its simplest form (example format: 1/2)."
+            "text": "Write 8/12 in its simplest form (example format: 5/9)."
           },
           "acceptedAnswers": [
             "2/3"
@@ -621,7 +621,7 @@
           "variantId": "q7_v2",
           "prompt": {
             "kind": "text",
-            "text": "Write 5/10 in its simplest form (example format: 1/2)."
+            "text": "Write 5/10 in its simplest form (example format: 5/9)."
           },
           "acceptedAnswers": [
             "1/2"
