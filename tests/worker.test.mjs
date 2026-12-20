@@ -1975,8 +1975,20 @@ const GUARD_TABLE=[
   ['45,1,000',['1,000'],true],['45,1,000',['1000'],true],['Compare 1,000,45 before choosing.',['1000'],true],['1,000,45',['1000'],true],
   ['Pick 1,000,45 tahun',['1000 tahun'],true],['Compare 45,2,500 first.',['2500','2,500'],true],['Compare 45,2,500 first.',['2500'],true],
   ['Compare 45,2,500 first.',['2,500'],true],['45, 1,000 tahun',['1000 tahun'],true],['1,800, 2,500',['2500'],true],
+  // R11: fractions and numbers written in words / other forms (EN + BM), dot thousands, fraction then comma
+  ['three fifths of it',['3/5'],true],['3 out of 5',['3/5'],true],['three over five',['3/5'],true],['tiga perlima',['3/5'],true],
+  ['ratio 3 : 5',['3/5'],true],['3:5',['3/5'],true],['two fifths',['2/5'],true],['three eighths',['3/8'],true],['three sixths',['3/6'],true],
+  ['3 sixths',['1/2'],true],['dua perlima',['2/5'],true],['tiga perlapan',['3/8'],true],['lima per dua belas',['5/12'],true],
+  ['two thousand five hundred',['2500'],true],['dua ribu lima ratus',['2500'],true],['sembilan puluh darjah',['90 darjah'],true],
+  ['seratus tiga puluh lima darjah',['135 darjah'],true],['one hundred and thirty-five degrees',['135 darjah'],true],['three hundred ml',['300 ml'],true],
+  ['tiga ratus ml',['300 ml'],true],['seribu tahun',['1000 tahun'],true],['one thousand years',['1000 tahun'],true],['dua belas',['12'],true],
+  ['1.000 tahun',['1000 tahun'],true],['2.500',['2500'],true],['Try 1/2,125 here',['1/2'],true],['Try 1/2,125 here',['125'],true],
+  // R11 safe look-alikes: must NOT block
+  ['the third question',['3/5'],false],['at 10:30 today',['1/3'],false],['two three people',['5'],false],['three and five',['8'],false],
+  ['game over',['3/5'],false],['two thousand',['2500'],false],['dua ratus',['2500'],false],['sembilan',['90'],false],['5 out of 10',['3/5'],false],
+  ['three people and five dogs',['3/5'],false],['a hundred reasons',['300'],false],
   // known ambiguous: behaviour recorded only
-  ['Choose 50,100',['100'],null],['1,000,100%',['1,000'],null]
+  ['Choose 50,100',['100'],null],['1,000,100%',['1,000'],null],['two thousand, five hundred',['2500'],null]
 ]
 
 test('R9 answer-guard table: every case from Rounds 5-9 in one list',async()=>{

@@ -24,7 +24,7 @@ function numericValue(tok:string):number|null{
 
 // R7: only a REAL thousands number ("1,000", "12,345": groups of exactly 3 digits) loses its commas, so "1" is not
 // read inside "1,000". Lists such as "2,3,4" or "1,3" keep their commas and every number in them is still checked.
-const dethousand=(s:string)=>s.replace(/(?<![\d,.])(\d{1,3})((?:,\d{3})+)(?!\d|,\d)/g,(_m,a:string,g:string)=>a+g.replace(/,/g,''))
+const dethousand=(s:string)=>s.replace(/(?<![\d,./])(\d{1,3})((?:,\d{3})+)(?!\d|,\d)/g,(_m,a:string,g:string)=>a+g.replace(/,/g,''))
 
 function coreContains(text:string,forbiddenTerms:string[],wholeValue:boolean):boolean{
   const lower=dethousand(text.toLowerCase())
@@ -82,11 +82,71 @@ const FRACTION_WORDS:Array<[RegExp,string]>=[
   [/\b(?:one|a)[\s-]+half\b/g,'1/2'],[/\bhalf\b/g,'1/2'],[/\b(?:setengah|separuh|satu\s+perdua)\b/g,'1/2'],[/一半|二分之一/g,'1/2'],
   [/\b(?:one|a)[\s-]+quarter\b/g,'1/4'],[/\bthree[\s-]+quarters\b/g,'3/4'],[/\b(?:one|a)[\s-]+third\b/g,'1/3'],[/\btwo[\s-]+thirds\b/g,'2/3'],
   [/([一二三四五六七八九十])分之([一二三四五六七八九十])/g,'$2/$1']]
+// R11: compound number words (English and BM) -> one number: "two thousand five hundred" / "dua ribu lima ratus" -> 2500.
+const UNIT_WORDS:Record<string,number>={zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,
+  thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,twenty:20,thirty:30,forty:40,fifty:50,sixty:60,
+  seventy:70,eighty:80,ninety:90,kosong:0,satu:1,dua:2,tiga:3,empat:4,lima:5,enam:6,tujuh:7,lapan:8,sembilan:9,sepuluh:10,sebelas:11}
+const SCALE_WORDS=new Set(['hundred','thousand','ratus','ribu','belas','puluh','seratus','seribu'])
+function compoundNumbers(t:string):string{
+  const isNum=(w:string)=>w in UNIT_WORDS || SCALE_WORDS.has(w)
+  return t.replace(/\b[a-z]+(?:(?:[\s-]+(?:and|dan))?[\s-]+[a-z]+)+\b/g,run=>{
+    const words=run.split(/[\s-]+/)
+    let out:string[]=[],i=0
+    while(i<words.length){
+      if(!isNum(words[i])){ out.push(words[i]); i++; continue }
+      let total=0,current=0,last=0,n=0,j=i,prev=''
+      for(;j<words.length;j++){
+        const w=words[j]
+        // "and"/"dan" only joins after hundred/thousand ("three hundred and five"), never two separate numbers
+        if((w==='and'||w==='dan') && ['hundred','thousand','ratus','ribu','seratus','seribu'].includes(prev) && j+1<words.length && words[j+1] in UNIT_WORDS) continue
+        if(!isNum(w)) break
+        if(w in UNIT_WORDS && prev){
+          // a number word after another: only "twenty six" (tens then 1-9) or after a scale word; else a new number
+          const p=prev in UNIT_WORDS?UNIT_WORDS[prev]:-1
+          const okAfterTens=p>=20 && p%10===0 && p<100 && UNIT_WORDS[w]<10
+          const okAfterScale=SCALE_WORDS.has(prev) && prev!=='belas'
+          if(!(okAfterTens||okAfterScale)) break
+        }
+        if((w==='belas'||w==='puluh') && !(prev in UNIT_WORDS && UNIT_WORDS[prev]<10)) break
+        if((w==='hundred'||w==='ratus'||w==='thousand'||w==='ribu') && prev && !(prev in UNIT_WORDS) && prev!=='belas' && prev!=='puluh' && !(w==='thousand'||w==='ribu')) break
+        n++; prev=w
+        if(w in UNIT_WORDS){ last=UNIT_WORDS[w]; current+=last }
+        else if(w==='belas'){ current+=10; last+=10 }
+        else if(w==='puluh'){ current+=last*9; last*=10 }
+        else if(w==='hundred'||w==='ratus'){ current=(current||1)*100; last=0 }
+        else if(w==='seratus'){ current+=100; last=0 }
+        else if(w==='thousand'||w==='ribu'){ total+=(current||1)*1000; current=0; last=0 }
+        else if(w==='seribu'){ total+=1000; current=0; last=0 }
+      }
+      while(j>i && (words[j-1]==='and'||words[j-1]==='dan')) j--
+      if(n>=2) out.push(String(total+current)); else out.push(...words.slice(i,j))
+      i=j
+    }
+    return out.join(' ')
+  })
+}
+// R11: fraction words for denominators 2-12 (after number words became digits): "3 fifths", "3 perlima", "3 out of 5".
+const DENOM:Record<string,number>={half:2,halves:2,third:3,thirds:3,quarter:4,quarters:4,fourth:4,fourths:4,fifth:5,fifths:5,sixth:6,sixths:6,
+  seventh:7,sevenths:7,eighth:8,eighths:8,ninth:9,ninths:9,tenth:10,tenths:10,eleventh:11,elevenths:11,twelfth:12,twelfths:12}
+const BM_DENOM:Record<string,number>={dua:2,tiga:3,empat:4,lima:5,enam:6,tujuh:7,lapan:8,sembilan:9,sepuluh:10,sebelas:11}
+function fractionForms(t:string):string{
+  t=t.replace(/\b(\d+)[\s-]+([a-z]+)\b/g,(m,n,w)=>w in DENOM?`${n}/${DENOM[w]}`:m)
+  t=t.replace(/\b(\d+)\s+per\s*(dua\s+belas|[a-z]+|\d+)\b/g,(m,n,w)=>{
+    const d=/^\d+$/.test(w)?Number(w):w.replace(/\s+/g,' ')==='dua belas'?12:BM_DENOM[w]
+    return d?`${n}/${d}`:m
+  })
+  t=t.replace(/\b(\d+)\s+(?:out\s+of|over|daripada)\s+(\d+)\b/g,'$1/$2')
+  // ratio "3 : 5" / "3:5" (one-digit right side or spaced colon only, so clock times like 10:30 stay as they are)
+  t=t.replace(/(?<![\d:])(\d{1,2})(?:\s+:\s*|\s*:\s+|:)(\d{1,2})(?![\d:])/g,(m,a,b)=>/\s/.test(m)||b.length===1?`${a}/${b}`:m)
+  return t
+}
 const ZH_DIGIT:Record<string,string>={一:'1',二:'2',三:'3',四:'4',五:'5',六:'6',七:'7',八:'8',九:'9',十:'10'}
 function undoRewrites(text:string):string{
   let t=text.normalize('NFKC').toLowerCase().replace(/\u2044/g,'/')   // ½ -> 1⁄2 -> 1/2
   for(const [re,v] of FRACTION_WORDS) t=t.replace(re,(m,a,b)=>re.source.includes('分之')?`${ZH_DIGIT[b]??b}/${ZH_DIGIT[a]??a}`:v)
+  t=compoundNumbers(t)
   t=t.replace(/\b[a-z]+\b/g,w=>NUMBER_WORDS[w]??w)
+  t=fractionForms(t)
   t=t.replace(/\b([2-9]0)[\s-]+([1-9])\b/g,(_m,a,b)=>String(Number(a)+Number(b)))  // twenty six -> 26, not "20 6"
   t=t.replace(/\b(\d+)\s+(?:point|perpuluhan)\s+(\d+)\b/g,'$1.$2')             // zero point five -> 0.5
   t=t.replace(/\b0,(\d+)\b/g,'0.$1')                                              // 0,5 -> 0.5 (leading-zero comma decimals only)
@@ -103,7 +163,7 @@ function undoRewrites(text:string):string{
 // It is written out as every number it could contain (each group, and each valid thousands run inside it), so the
 // answer is found whatever way its key is stored ("1000", "1,000", "2500", "1000 tahun").
 function expandCommaLists(text:string):string{
-  return text.replace(/(?<![\d,.])\d+(?:,\d+)+(?!\d|,\d)/g,tok=>{
+  return text.replace(/(?<![\d,./])\d+(?:,\d+)+(?!\d|,\d)/g,tok=>{
     if(/^\d{1,3}(?:,\d{3})+$/.test(tok)) return tok // a real thousands number: left as it is
     const g=tok.split(',')
     const out=new Set<string>(g)
@@ -120,7 +180,9 @@ export function containsForbiddenAnswer(text:string,forbiddenTerms:string[],opts
   const terms=forbiddenTerms.map(t=>t.normalize('NFKC'))
   const wholeValue=opts.wholeValue!==false
   const undone=undoRewrites(text)
-  const base=[text,text.normalize('NFKC'),undone]
+  // R11: dot thousands ("1.000 tahun", "2.500") read as one number in an extra view; the decimal reading stays too.
+  const dotThousands=(v:string)=>v.replace(/(?<![\d.,/])(\d{1,3})((?:\.\d{3})+)(?![\d]|\.\d)/g,(_m,a:string,g:string)=>a+g.replace(/\./g,''))
+  const base=[text,text.normalize('NFKC'),undone,dotThousands(text),dotThousands(undone)]
   for(const view of new Set([...base,...base.map(expandCommaLists)])){
     if(coreContains(view,terms,wholeValue)) return true
   }
