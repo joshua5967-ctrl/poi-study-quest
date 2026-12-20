@@ -4,7 +4,7 @@
   "language": "en",
   "skillId": "kp2027_t1_ask_ct_binary",
   "prerequisite": {
-    "foundationCard": "Computational Thinking uses 4 techniques: Decomposition (breaking down), Pattern Recognition (spotting repeats), Abstraction (keeping only key details), and Generalisation/Algorithm (step-by-step rules). Computers store data in binary (base 2: 0 and 1), where place values are 8, 4, 2, 1."
+    "foundationCard": "Computational thinking breaks a big problem into small parts, looks for things that repeat, keeps only the important details, and turns the steps into a clear rule. Computers store data using only two digits, and each place in a binary number is worth double the place to its right."
   },
   "mastery": {
     "maxRescueCycles": 2,

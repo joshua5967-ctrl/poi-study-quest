@@ -4,7 +4,7 @@
   "language": "en",
   "skillId": "kp2027_t1_eng_reading_grammar_connectors",
   "prerequisite": {
-    "foundationCard": "In Form 1 English, match tense clues cleanly (Past Simple for finished past time like \"yesterday\", Present Simple for habits), and choose accurate connectors: \"because\" (reason), \"although\" (contrast), \"so\" (result)."
+    "foundationCard": "Look for time clues in the sentence to choose the right tense: finished past time needs the past form of the verb, while habits use the present. For joining words, ask whether the second part gives a reason, shows a contrast, or tells a result."
   },
   "mastery": {
     "maxRescueCycles": 2,

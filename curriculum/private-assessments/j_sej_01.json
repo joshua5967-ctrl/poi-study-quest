@@ -4,7 +4,7 @@
   "language": "ms",
   "skillId": "kssr_y4_sej_unit1_mengenali_sejarah",
   "prerequisite": {
-    "foundationCard": "Sejarah ialah peristiwa yang benar-benar berlaku pada masa lalu. Sumber primer ialah bahan asli (fosil, artifak, manuskrip), manakala sumber sekunder ialah bahan yang sudah diolah (buku teks, majalah)."
+    "foundationCard": "Sejarah mengkaji kisah benar dari masa lampau yang ada bukti. Sumber yang dibuat pada zaman itu sendiri lebih asli, manakala sumber yang ditulis kemudian sudah diolah oleh orang lain. Fikirkan siapa yang membuatnya dan bila."
   },
   "mastery": {
     "maxRescueCycles": 2,
@@ -684,7 +684,7 @@
           "variantId": "q7_str_v1",
           "prompt": {
             "kind": "choice",
-            "text": "Ali rajin mengulang kaji pelajaran setiap hari, lalu dia mendapat keputusan cemerlang. Apakah akibatnya?",
+            "text": "Ali rajin mengulang kaji pelajaran setiap hari. Apabila keputusan peperiksaan diumumkan, dia berasa sangat gembira kerana usahanya berhasil. Apakah akibat daripada sikap rajin Ali?",
             "options": [
               "Dia mendapat keputusan cemerlang",
               "Dia rajin mengulang kaji",
@@ -719,7 +719,7 @@
           "variantId": "q7_str_v2",
           "prompt": {
             "kind": "choice",
-            "text": "Hujan lebat turun tanpa henti sehingga menyebabkan banjir kilat. Apakah sebab banjir kilat itu?",
+            "text": "Hujan turun dengan sangat lebat sepanjang malam dan tidak berhenti-henti. Pagi esoknya, banjir kilat melanda kampung. Apakah sebab banjir kilat itu?",
             "options": [
               "Hujan lebat turun tanpa henti",
               "Air sungai surut dengan cepat",

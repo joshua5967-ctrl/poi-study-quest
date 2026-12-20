@@ -4,7 +4,7 @@
   "language": "en",
   "skillId": "kssr_y4_rbt_unit1_safety_design",
   "prerequisite": {
-    "foundationCard": "In the RBT workshop, always ask teacher permission before entering, wear covered shoes and an apron, keep tools tidy, and sketch your design before building a prototype."
+    "foundationCard": "Before working in the RBT workshop, think about what keeps your body, clothes and hands safe, keep every tool in its place, and plan your idea on paper first, then build and test it."
   },
   "mastery": {
     "maxRescueCycles": 2,

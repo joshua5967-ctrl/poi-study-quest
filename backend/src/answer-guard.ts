@@ -186,8 +186,12 @@ function expandCommaLists(text:string):string{
   })
 }
 
+export const MAX_GUARD_TEXT=2000
 export function containsForbiddenAnswer(text:string,forbiddenTerms:string[],opts:{wholeValue?:boolean}={}):boolean{
   const terms=forbiddenTerms.map(t=>t.normalize('NFKC'))
+  // R14: very long text is never checked word by word (keeps every check fast); it is treated as revealing (fail closed).
+  // Real curriculum text is at most ~550 characters and AI replies are cut to 500 before this check.
+  if(text.length>MAX_GUARD_TEXT && terms.some(t=>t.trim().length>0)) return true
   const wholeValue=opts.wholeValue!==false
   const undone=undoRewrites(text)
   const undoneUnjoined=undoRewrites(text,false)

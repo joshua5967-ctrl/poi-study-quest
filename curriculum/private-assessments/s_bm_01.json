@@ -4,7 +4,7 @@
   "language": "ms",
   "skillId": "kp2027_t1_bm_kata_sendi_komsas",
   "prerequisite": {
-    "foundationCard": "Kata sendi nama menghubungkan kata nama dengan bahagian ayat lain: 'di' untuk tempat, 'pada' untuk masa, 'dari' untuk arah/tempat/masa, dan 'daripada' untuk orang/asal."
+    "foundationCard": "Kata sendi nama ialah perkataan kecil sebelum kata nama. Tanya diri: adakah ayat itu tentang tempat, masa, arah, atau orang dan bahan asal? Pilih kata sendi yang sesuai dengan maksud tersebut."
   },
   "mastery": {
     "maxRescueCycles": 2,

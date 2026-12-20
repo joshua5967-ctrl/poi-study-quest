@@ -4,7 +4,7 @@
   "language": "ms",
   "skillId": "kp2027_t1_geo_arah_kedudukan",
   "prerequisite": {
-    "foundationCard": "Empat arah mata angin utama ialah Utara (U), Timur (T), Selatan (S) dan Barat (B). Empat arah perantaraan ialah Timur Laut, Tenggara, Barat Daya dan Barat Laut. Bearing sudutan diukur mengikut arah pusingan jam dari Utara (0 darjah)."
+    "foundationCard": "Kompas menunjukkan empat arah utama dan empat arah di antaranya. Untuk bearing sudutan, mula dari arah jarum kompas menunjuk ke atas (sifar darjah) dan ukur mengikut pusingan jam dengan jangka sudut."
   },
   "mastery": {
     "maxRescueCycles": 2,
@@ -54,10 +54,10 @@
           "variantId": "q1_diag_v1",
           "prompt": {
             "kind": "choice",
-            "text": "Apakah arah mata angin utama yang bertentangan dengan Timur?",
+            "text": "Arah mata angin utama di sebelah kiri apabila kita menghadap Utara ialah ____.",
             "options": [
               "Barat",
-              "Utara",
+              "Timur Laut",
               "Selatan",
               "Tenggara"
             ]
@@ -69,7 +69,7 @@
             {
               "misconceptionId": "close_distractor",
               "match": [
-                "Utara"
+                "Timur Laut"
               ]
             },
             {
@@ -474,7 +474,7 @@
           "variantId": "q5_prac_v1",
           "prompt": {
             "kind": "choice",
-            "text": "Apakah yang dimaksudkan dengan titik rujukan dalam kedudukan relatif?",
+            "text": "Apabila kita menerangkan letak sesuatu tempat berbanding tempat lain, apakah maksud titik rujukan?",
             "options": [
               "Objek atau tempat utama yang dijadikan panduan menentukan kedudukan tempat lain",
               "Garisan yang membahagikan hemisfera utara dan selatan",
@@ -509,7 +509,7 @@
           "variantId": "q5_prac_v2",
           "prompt": {
             "kind": "choice",
-            "text": "Antara berikut, yang manakah contoh kedudukan relatif di dalam kelas?",
+            "text": "Antara berikut, yang manakah menerangkan letak sesuatu benda berbanding benda lain di dalam kelas?",
             "options": [
               "Meja Joseph berada di hadapan papan putih",
               "Johor Bahru terletak pada latitud 1 darjah Utara",

@@ -1545,7 +1545,10 @@ test('R5 regression: foundation card, Tech Help, guard rewrites, locked-FITB ret
     const john=()=>get("SELECT * FROM students WHERE login_name='john'")
     const priv=JSON.parse(get("SELECT private_json p FROM lesson_versions WHERE lesson_id='j_eng_01'").p)
     const lessonTerms=[...new Set(priv.questions.flatMap(q=>allAcceptedTerms(q)))]
-    assert.equal(containsForbiddenAnswer(priv.prerequisite.foundationCard,lessonTerms),true,'fixture: the reviewed j_eng_01 card names an answer')
+    // R14 rewrote the real card; inject an old-style card that names an answer so the runtime check is still exercised.
+    priv.prerequisite.foundationCard=`Remember: a person from Malaysia is Malaysian; habit words like always and never go before the verb.`
+    sql.prepare("UPDATE lesson_versions SET private_json=? WHERE lesson_id='j_eng_01'").run(JSON.stringify(priv))
+    assert.equal(containsForbiddenAnswer(priv.prerequisite.foundationCard,lessonTerms),true,'fixture: the injected j_eng_01 card names an answer')
     let it=await work(time),last,lastBody
     for(let i=0;i<3;i++){
       if(i===0) passTb(it)
@@ -1712,12 +1715,8 @@ test('R6 regression: example formats, guard rewrites, Tech Help without a questi
       'j_math_01:q9_stretch:1:prompt.text','j_math_01:q9_stretch:2:prompt.text',
       's_math_01:q3_trans:2:prompt.text','s_math_01:q7_prac:1:prompt.text','s_math_01:q7_prac:2:prompt.text',
       's_math_01:q8_stretch:1:prompt.text','s_math_01:q8_stretch:2:prompt.text','s_math_01:q9_stretch:1:prompt.text',
-      's_ask_01:q4_prac:1:prompt.text','s_ask_01:q4_prac:2:prompt.text','s_eng_01:q5_prac:1:prompt.text','s_eng_01:q5_prac:2:prompt.text',
-      // By design, content owner to confirm: a find-the-cause question whose sentence contains the retry's OWN answer.
-      'j_sej_01:q7_str:1:prompt.text','j_sej_01:q7_str:1:support.audioText','j_sej_01:q7_str:2:prompt.text','j_sej_01:q7_str:2:support.audioText',
-      // Known content issue (listed for a content rewrite): the retry wording contains another cycle's answer.
-      's_geo_01:q1_diag:1:prompt.text','s_geo_01:q1_diag:1:support.audioText',
-      's_geo_01:q5_prac:1:prompt.text','s_geo_01:q5_prac:1:support.audioText','s_geo_01:q5_prac:2:prompt.text','s_geo_01:q5_prac:2:support.audioText'
+      's_ask_01:q4_prac:1:prompt.text','s_ask_01:q4_prac:2:prompt.text','s_eng_01:q5_prac:1:prompt.text','s_eng_01:q5_prac:2:prompt.text'
+      // R14: j_sej_01 q7_str and s_geo_01 q1_diag / q5_prac retries were rewritten and must now pass with no exception.
     ])
     const found=[]; let checked=0
     for(const {l,p} of pilots(false)){
@@ -1740,6 +1739,18 @@ test('R6 regression: example formats, guard rewrites, Tech Help without a questi
     }
     assert.ok(checked>=400,`sweep must cover every retry prompt and read-aloud text (checked ${checked})`)
     assert.deepEqual(found.filter(x=>!REVIEWED.has(x)),[],'new retry prompt / read-aloud text names an answer')
+    assert.deepEqual(found.filter(x=>/^(j_sej_01:q7_str|s_geo_01:q1_diag|s_geo_01:q5_prac):/.test(x)),[],'R14 rewritten retries must not name any answer')
+    // R14: every summary (foundation) card is real text that names no answer anywhere in its lesson.
+    let cards=0
+    for(const {l,p} of pilots(false)){
+      const card=p.prerequisite?.foundationCard
+      if(typeof card!=='string') continue
+      cards++
+      assert.ok([...card.trim()].length>=20,`${l.lessonId}: foundation card must be real text`)
+      const lessonTerms=[...new Set(p.questions.flatMap(q=>allAcceptedTerms(q)))]
+      assert.equal(containsForbiddenAnswer(card,lessonTerms),false,`${l.lessonId}: foundation card names an answer of its lesson`)
+    }
+    assert.ok(cards>=9,`foundation card sweep must cover the lessons (checked ${cards})`)
   }
 
   // 2. Guard rewrites (P1-2, P3-2) without false positives.
@@ -1999,6 +2010,8 @@ const GUARD_TABLE=[
   ['one thousand, two thousand years',['1000 tahun'],true],['one thousand, two',['1000 tahun'],true],['seribu, lapan ratus',['1800'],true],
   // R13: bare multipliers are plain words (and must not freeze the check)
   ['rasa belas kasihan',['1/2'],false],['beberapa puluh orang',['10'],false],
+  // R14: text over 2,000 characters is blocked (fail closed); at the cap it is checked normally
+  ['Try again. '.repeat(182)+'x',['7'],true],['Try again. '.repeat(181),['7'],false],
   // known ambiguous: behaviour recorded only
   ['Choose 50,100',['100'],null],['1,000,100%',['1,000'],null]
 ]
@@ -2015,7 +2028,7 @@ test('R9 answer-guard table: every case from Rounds 5-9 in one list',async()=>{
   assert.deepEqual(wrong,[],`guard table rows wrong (${wrong.length}/${GUARD_TABLE.length})`)
 })
 
-test('R13 answer check always finishes: bare multipliers and random number-word mixes (submit must never freeze)',async()=>{
+test('R13 answer check always finishes: bare multipliers and random number-word mixes (submit must never freeze)',{timeout:10000},async()=>{
   const {containsForbiddenAnswer}=await import('../backend/src/answer-guard.ts')
   const bare=['rasa belas kasihan','beberapa puluh orang','ratus','ribu','hundred','thousand','belas','puluh','seratus','seribu','and hundred','dan ribu',
     'belas belas puluh puluh','hundred thousand ribu ratus','puluh dan belas','the hundred and thousand','dua dan belas']
@@ -2026,4 +2039,21 @@ test('R13 answer check always finishes: bare multipliers and random number-word 
   const t0=Date.now()
   for(const text of inputs) containsForbiddenAnswer(text,['1000 tahun','1/2'])
   assert.ok(Date.now()-t0<5000,`answer check must finish quickly (took ${Date.now()-t0} ms for ${inputs.length} inputs)`)
+})
+
+test('R14 answer check caps text length: over 2,000 characters is blocked (fail closed) and stays fast',{timeout:10000},async()=>{
+  const {containsForbiddenAnswer,MAX_GUARD_TEXT}=await import('../backend/src/answer-guard.ts')
+  assert.equal(MAX_GUARD_TEXT,2000)
+  const safe='Think about the clues in the sentence and try again. '
+  const atCap=safe.repeat(60).slice(0,2000)
+  assert.equal(atCap.length,2000)
+  assert.equal(containsForbiddenAnswer(atCap,['Malaysian']),false,'text at the cap is still checked normally')
+  assert.equal(containsForbiddenAnswer(atCap.slice(0,1990)+' Malaysian',['Malaysian']),true,'an answer inside capped text is still found')
+  const over=atCap+'x'
+  assert.equal(containsForbiddenAnswer(over,['Malaysian']),true,'over the cap is treated as revealing')
+  assert.equal(containsForbiddenAnswer(over,[]),false,'no answers to protect: nothing to block')
+  const huge=('lima puluh ribu dan seratus belas '.repeat(20000))
+  const t0=Date.now()
+  assert.equal(containsForbiddenAnswer(huge,['7']),true)
+  assert.ok(Date.now()-t0<200,'a huge text returns at once')
 })
