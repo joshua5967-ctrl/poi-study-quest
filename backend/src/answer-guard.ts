@@ -99,11 +99,29 @@ function undoRewrites(text:string):string{
 /** True when text reveals any forbidden term, as written or rewritten (full-width, spaced, hyphenated,
  *  leading-dot decimals, number words, equivalent fractions/decimals/percents).
  *  wholeValue:false for wrong quiz options, so a plain "2" never counts as the option 4/2. */
+// R10: a comma-joined digit run that is NOT one valid thousands number ("1,000,45", "45,2,500", "2,3,4") is a list.
+// It is written out as every number it could contain (each group, and each valid thousands run inside it), so the
+// answer is found whatever way its key is stored ("1000", "1,000", "2500", "1000 tahun").
+function expandCommaLists(text:string):string{
+  return text.replace(/(?<![\d,.])\d+(?:,\d+)+(?!\d|,\d)/g,tok=>{
+    if(/^\d{1,3}(?:,\d{3})+$/.test(tok)) return tok // a real thousands number: left as it is
+    const g=tok.split(',')
+    const out=new Set<string>(g)
+    for(let i=0;i<g.length;i++){
+      if(g[i].length>3) continue
+      let run=g[i]
+      for(let j=i+1;j<g.length && g[j].length===3;j++){ run+=g[j]; out.add(run) }
+    }
+    return ' '+[...out].join(' ')+' '
+  })
+}
+
 export function containsForbiddenAnswer(text:string,forbiddenTerms:string[],opts:{wholeValue?:boolean}={}):boolean{
   const terms=forbiddenTerms.map(t=>t.normalize('NFKC'))
   const wholeValue=opts.wholeValue!==false
   const undone=undoRewrites(text)
-  for(const view of new Set([text,text.normalize('NFKC'),undone])){
+  const base=[text,text.normalize('NFKC'),undone]
+  for(const view of new Set([...base,...base.map(expandCommaLists)])){
     if(coreContains(view,terms,wholeValue)) return true
   }
   // R6: a word answer split by spaces ("al ways"): 2-4 neighbouring words that join to EXACTLY the answer.

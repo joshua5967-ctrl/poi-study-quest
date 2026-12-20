@@ -1971,8 +1971,12 @@ const GUARD_TABLE=[
   ['There are 123,456 people.',['23456'],false],['1,000,000 people',['1,000'],false],['21,000 people',['1,000'],false],['nothing here at all',['always'],false],
   ['in all ways',['always'],false],['the small ways',['always'],false],['scores 3,4,5',['3/4'],false],['twenty six apples',['6'],false],
   ['Keep the part count on top. Divide both counts by the same factor.',['1/2'],false],
+  // R10: a comma run that is not one thousands number is a list, whatever form the key has
+  ['45,1,000',['1,000'],true],['45,1,000',['1000'],true],['Compare 1,000,45 before choosing.',['1000'],true],['1,000,45',['1000'],true],
+  ['Pick 1,000,45 tahun',['1000 tahun'],true],['Compare 45,2,500 first.',['2500','2,500'],true],['Compare 45,2,500 first.',['2500'],true],
+  ['Compare 45,2,500 first.',['2,500'],true],['45, 1,000 tahun',['1000 tahun'],true],['1,800, 2,500',['2500'],true],
   // known ambiguous: behaviour recorded only
-  ['Choose 50,100',['100'],null],['45,1,000',['1,000'],null],['1,000,45',['1000'],null]
+  ['Choose 50,100',['100'],null],['1,000,100%',['1,000'],null]
 ]
 
 test('R9 answer-guard table: every case from Rounds 5-9 in one list',async()=>{
