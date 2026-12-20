@@ -187,6 +187,23 @@ function expandCommaLists(text:string):string{
 }
 
 export const MAX_GUARD_TEXT=2000
+// R15: a short label answer written "Word (word)" ("Balance (symmetrical)", "Jangka sudut (protraktor)") is also revealed
+// by either part on its own. Only labels (outer part up to 4 words, ending with the bracket) are split, never sentences;
+// parts holding "/" ("U/S"), shorter than 3 characters or plain common words are skipped. Parts match as whole words.
+const PART_STOP=new Set(['the','and','for','with','dan','yang','atau','not','tidak','one','two','satu','dua'])
+function bracketParts(terms:string[]):RegExp[]{
+  const out:RegExp[]=[]
+  for(const t of terms){
+    const m=t.trim().match(/^([^()]{1,60}?)\s*\(([^()]{1,60})\)$/)
+    if(!m || m[1].trim().split(/\s+/).length>4) continue
+    for(const part of [m[1],m[2]].map(x=>x.trim())){
+      if(part.length<3 || part.includes('/') || PART_STOP.has(part.toLowerCase())) continue
+      const body=part.split(/\s+/).map(escapeReg).join('[\\s\\-]+')
+      out.push(new RegExp(`(?<![\\p{L}\\p{N}])${body}(?![\\p{L}\\p{N}])`,'iu'))
+    }
+  }
+  return out
+}
 export function containsForbiddenAnswer(text:string,forbiddenTerms:string[],opts:{wholeValue?:boolean}={}):boolean{
   const terms=forbiddenTerms.map(t=>t.normalize('NFKC'))
   // R14: very long text is never checked word by word (keeps every check fast); it is treated as revealing (fail closed).
@@ -198,8 +215,10 @@ export function containsForbiddenAnswer(text:string,forbiddenTerms:string[],opts
   // R11: dot thousands ("1.000 tahun", "2.500") read as one number in an extra view; the decimal reading stays too.
   const dotThousands=(v:string)=>v.replace(/(?<![\d.,/])(\d{1,3})((?:\.\d{3})+)(?![\d]|\.\d)/g,(_m,a:string,g:string)=>a+g.replace(/\./g,''))
   const base=[text,text.normalize('NFKC'),undone,undoneUnjoined,dotThousands(text),dotThousands(undone)]
+  const parts=bracketParts(terms)
   for(const view of new Set([...base,...base.map(expandCommaLists)])){
     if(coreContains(view,terms,wholeValue)) return true
+    if(parts.some(r=>r.test(view))) return true
   }
   // R6: a word answer split by spaces ("al ways"): 2-4 neighbouring words that join to EXACTLY the answer.
   const words=undone.split(/[^\p{L}]+/u).filter(Boolean)

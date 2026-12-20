@@ -4,7 +4,7 @@
   "language": "ms",
   "skillId": "kp2027_t1_geo_arah_kedudukan",
   "prerequisite": {
-    "foundationCard": "Kompas menunjukkan empat arah utama dan empat arah di antaranya. Untuk bearing sudutan, mula dari arah jarum kompas menunjuk ke atas (sifar darjah) dan ukur mengikut pusingan jam dengan jangka sudut."
+    "foundationCard": "Kompas menunjukkan empat arah utama dan empat arah di antaranya. Untuk bearing sudutan, mula dari arah jarum kompas menunjuk ke atas (sifar darjah) dan ukur mengikut pusingan jam."
   },
   "mastery": {
     "maxRescueCycles": 2,
@@ -33,7 +33,7 @@
           "match": [
             "Timur"
           ],
-          "hint": "Utara di bahagian atas peta — cari arah bertentangan di bahagian bawah kompas."
+          "hint": "Lukis kompas kecil dan tandakan bahagian atas, bawah, kiri dan kanan. Baca soalan sekali lagi, bayangkan diri anda di tengah kompas itu, kemudian ikut arah yang diminta."
         },
         {
           "misconceptionId": "concept_mixup",
@@ -41,12 +41,12 @@
             "Barat",
             "Timur Laut"
           ],
-          "hint": "Utara di bahagian atas peta — cari arah bertentangan di bahagian bawah kompas."
+          "hint": "Lukis kompas kecil dan tandakan bahagian atas, bawah, kiri dan kanan. Baca soalan sekali lagi, bayangkan diri anda di tengah kompas itu, kemudian ikut arah yang diminta."
         },
         {
           "misconceptionId": "default",
           "match": [],
-          "hint": "Utara di bahagian atas peta — cari arah bertentangan di bahagian bawah kompas."
+          "hint": "Lukis kompas kecil dan tandakan bahagian atas, bawah, kiri dan kanan. Baca soalan sekali lagi, bayangkan diri anda di tengah kompas itu, kemudian ikut arah yang diminta."
         }
       ],
       "retryVariants": [

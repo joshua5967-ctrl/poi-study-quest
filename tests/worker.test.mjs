@@ -2012,6 +2012,15 @@ const GUARD_TABLE=[
   ['rasa belas kasihan',['1/2'],false],['beberapa puluh orang',['10'],false],
   // R14: text over 2,000 characters is blocked (fail closed); at the cap it is checked normally
   ['Try again. '.repeat(182)+'x',['7'],true],['Try again. '.repeat(181),['7'],false],
+  // R15: a "Word (word)" label answer is revealed by either part alone (whole words); sentences and "U/S" parts are not split
+  ['Use a protraktor.',['Jangka sudut (protraktor)'],true],['ukur dengan jangka sudut',['Jangka sudut (protraktor)'],true],
+  ['Think about balance.',['Balance (symmetrical)'],true],['It looks symmetrical.',['Balance (symmetrical)'],true],
+  ['Try a Union of the shapes',['Union (Penyatuan)'],true],['penyatuan bentuk',['Union (Penyatuan)'],true],
+  ['the GMP line',['Garisan Meridian Pangkal (GMP)'],true],['garisan meridian pangkal',['Garisan Meridian Pangkal (GMP)'],true],
+  ['Leraian',['Decomposition (Leraian)'],true],
+  ['an imbalance here',['Balance (symmetrical)'],false],['a family reunion',['Union (Penyatuan)'],false],
+  ['Sebut nilai U/S',['Sebut nilai latitud (U/S) dahulu, kemudian diikuti nilai longitud (T/B)'],false],
+  ['two variables',['Two variables (light colour and water amount) were changed at the same time.'],false],
   // known ambiguous: behaviour recorded only
   ['Choose 50,100',['100'],null],['1,000,100%',['1,000'],null]
 ]
@@ -2056,4 +2065,23 @@ test('R14 answer check caps text length: over 2,000 characters is blocked (fail 
   const t0=Date.now()
   assert.equal(containsForbiddenAnswer(huge,['7']),true)
   assert.ok(Date.now()-t0<200,'a huge text returns at once')
+})
+
+test('R15 bracket-label answers: card and hints in the reviewed lessons name no part of any answer',async()=>{
+  const {containsForbiddenAnswer,allAcceptedTerms}=await import('../backend/src/answer-guard.ts')
+  const {pilots}=await import('../validation/validate-curriculum.mjs')
+  const all=new Map(pilots(false).map(({l,p})=>[l.lessonId,p]))
+  const geo=all.get('s_geo_01')
+  const geoTerms=[...new Set(geo.questions.flatMap(q=>allAcceptedTerms(q)))]
+  assert.ok(geoTerms.includes('Jangka sudut (protraktor)'),'fixture: s_geo_01 has the bracket answer')
+  assert.equal(/jangka\s+sudut|protraktor/i.test(geo.prerequisite.foundationCard),false,'s_geo_01 card must not name the tool')
+  assert.equal(containsForbiddenAnswer(geo.prerequisite.foundationCard,geoTerms),false)
+  // One hint per question is shown with every retry, so it must fit (and not reveal) every cycle.
+  for(const [lesson,qid,old] of [['s_geo_01','q1_diag','bahagian bawah kompas'],['j_sej_01','q7_str','sekolah menjadi bersih']]){
+    const q=all.get(lesson).questions.find(x=>x.questionId===qid)
+    for(const r of q.rescueCards){
+      assert.equal(r.hint.includes(old),false,`${lesson} ${qid}: hint still points at the first question only`)
+      assert.equal(containsForbiddenAnswer(r.hint,allAcceptedTerms(q)),false,`${lesson} ${qid}: hint names an answer`)
+    }
+  }
 })

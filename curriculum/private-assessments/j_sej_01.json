@@ -663,7 +663,7 @@
           "match": [
             "Kawasan sekolah menjadi kotor"
           ],
-          "hint": "Cari tindakan awal yang menyebabkan sekolah menjadi bersih."
+          "hint": "Sebab ialah perkara yang berlaku dahulu, akibat ialah perkara yang berlaku kemudian. Lihat sama ada soalan bertanya sebab atau akibat, kemudian pilih jawapan yang sepadan dengan cerita."
         },
         {
           "misconceptionId": "concept_mixup",
@@ -671,12 +671,12 @@
             "Murid tidak datang ke sekolah",
             "Hujan turun sepanjang minggu"
           ],
-          "hint": "Cari tindakan awal yang menyebabkan sekolah menjadi bersih."
+          "hint": "Sebab ialah perkara yang berlaku dahulu, akibat ialah perkara yang berlaku kemudian. Lihat sama ada soalan bertanya sebab atau akibat, kemudian pilih jawapan yang sepadan dengan cerita."
         },
         {
           "misconceptionId": "default",
           "match": [],
-          "hint": "Cari tindakan awal yang menyebabkan sekolah menjadi bersih."
+          "hint": "Sebab ialah perkara yang berlaku dahulu, akibat ialah perkara yang berlaku kemudian. Lihat sama ada soalan bertanya sebab atau akibat, kemudian pilih jawapan yang sepadan dengan cerita."
         }
       ],
       "retryVariants": [
