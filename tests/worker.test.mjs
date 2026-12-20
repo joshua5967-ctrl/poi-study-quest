@@ -1425,7 +1425,7 @@ test('R4 Demo Lock regression: a request started before Lock never restores cont
   assert.match(src,/createDemoLockController/)
   assert.match(src,/lockCtl\.lock\(\)/)
   assert.match(src,/lockCtl\.unlock\(/)
-  assert.match(src,/stays locked on this device, even after a reload\. The server could not end the parent sign-in yet/)
+  assert.match(src,/server could not end the parent sign-in yet\. Press Retry Lock Session to finish signing out before you reload or close this tab/)
   assert.match(src,/Retry Lock Session/)
   assert.doesNotMatch(src,/api<[^>]*>\('demo\/lessons'[^)]*\)\s*\n?\s*\.then/,'content load must go through the lock controller')
 })
@@ -1713,8 +1713,9 @@ test('R6 regression: example formats, guard rewrites, Tech Help without a questi
       's_math_01:q3_trans:2:prompt.text','s_math_01:q7_prac:1:prompt.text','s_math_01:q7_prac:2:prompt.text',
       's_math_01:q8_stretch:1:prompt.text','s_math_01:q8_stretch:2:prompt.text','s_math_01:q9_stretch:1:prompt.text',
       's_ask_01:q4_prac:1:prompt.text','s_ask_01:q4_prac:2:prompt.text','s_eng_01:q5_prac:1:prompt.text','s_eng_01:q5_prac:2:prompt.text',
-      // Known content issue (listed for a content rewrite): the retry wording contains another cycle's answer.
+      // By design, content owner to confirm: a find-the-cause question whose sentence contains the retry's OWN answer.
       'j_sej_01:q7_str:1:prompt.text','j_sej_01:q7_str:1:support.audioText','j_sej_01:q7_str:2:prompt.text','j_sej_01:q7_str:2:support.audioText',
+      // Known content issue (listed for a content rewrite): the retry wording contains another cycle's answer.
       's_geo_01:q1_diag:1:prompt.text','s_geo_01:q1_diag:1:support.audioText',
       's_geo_01:q5_prac:1:prompt.text','s_geo_01:q5_prac:1:support.audioText','s_geo_01:q5_prac:2:prompt.text','s_geo_01:q5_prac:2:support.audioText'
     ])
@@ -1744,7 +1745,9 @@ test('R6 regression: example formats, guard rewrites, Tech Help without a questi
   // 2. Guard rewrites (P1-2, P3-2) without false positives.
   for(const [text,ans,want] of [['Write al ways here.','always',true],['½ of the bar','1/2',true],['It is half.','1/2',true],['zero point five','1/2',true],
     ['0,5 shaded','1/2',true],['twenty six apples','26',true],
-    ['1/20 of the class','1/2',false],['twelve pencils','2',false],['In 2026 we start','2',false],['Use 1,000 grams','1',false],['in all ways','always',false]]){
+    ['1/20 of the class','1/2',false],['twelve pencils','2',false],['In 2026 we start','2',false],['Use 1,000 grams','1',false],['in all ways','always',false],
+    // R7: a comma list is not a thousands number, so every number in it is still checked.
+    ['Look at 2,3,4. Write the middle number.','3',true],['Try 1,3 then pick.','3',true],['12,345 people','345',false],['It costs 1000','1,000',true]]){
     assert.equal(containsForbiddenAnswer(text,[ans]),want,`guard on ${JSON.stringify(text)} vs ${ans}`)
   }
 
@@ -1873,5 +1876,72 @@ test('R6 regression: example formats, guard rewrites, Tech Help without a questi
     assert.equal(calls.login.length,2,'login goes out after the logout settled')
     calls.login[1].resolve({}); assert.equal(await u2,'ok')
     assert.equal(data.get(DEMO_LOCK_KEY),'0')
+  }
+})
+
+test('R7 regression: comma lists still leak-checked in tutor and Tech Help replies; a Lock that cannot be saved always warns',async t=>{
+  const time=Math.floor(Date.now()/1000)
+  const geminiMock=(t,payload)=>{
+    const orig=globalThis.fetch; let calls=0
+    t.after(()=>{globalThis.fetch=orig})
+    globalThis.fetch=async()=>{calls++;return new Response(JSON.stringify({candidates:[{content:{parts:[{text:JSON.stringify(payload())}]}}]}),{status:200,headers:{'Content-Type':'application/json'}})}
+    return {calls:()=>calls,restore:()=>{globalThis.fetch=orig}}
+  }
+  // 1. Response level: a question whose answer is "3" (synthetic), Gemini hides it in a comma list.
+  {
+    const {api,login,sql,env,get}=fixture(t)
+    sql.exec("UPDATE lesson_versions SET retired_at=1 WHERE lesson_id!='j_math_01'")
+    await login('john')
+    const d=await api('session/daily',{})
+    const qid=get('SELECT question_id q FROM question_instances WHERE instance_id=?',d.item.instanceId).q
+    const pv=JSON.parse(get("SELECT private_json p FROM lesson_versions WHERE lesson_id='j_math_01' AND retired_at IS NULL").p)
+    pv.questions.find(q=>q.questionId===qid).acceptedAnswers.push('3')
+    sql.prepare("UPDATE lesson_versions SET private_json=? WHERE lesson_id='j_math_01' AND retired_at IS NULL").run(JSON.stringify(pv))
+    env.GEMINI_API_KEY='synthetic-test-key'
+    let reply='Look at 2,3,4. Write the middle number.'
+    const g=geminiMock(t,()=>({helpText:reply,triageType:'resolved_immediately',kidMessage:reply,parentDiagnosis:'Student asked for help.'}))
+    const h1=await api('tutor/help',{instanceId:d.item.instanceId,kind:'simpler'})
+    assert.notEqual(h1.helpText,reply,'tutor/help must block "2,3,4" when the answer is 3')
+    reply='Try 1,3 then pick.'
+    const h2=await api('tutor/help',{instanceId:d.item.instanceId,kind:'simpler'})
+    assert.notEqual(h2.helpText,reply,'tutor/help must block "1,3" when the answer is 3')
+    const rep=await api('support/report',{instanceId:d.item.instanceId,category:'other',note:'Help me',diagnostics:{}})
+    assert.notEqual(rep.kidMessage,reply,'Tech Help must block "1,3" when the answer is 3')
+    assert.ok(g.calls()>=3,'mocked Gemini must be used')
+    g.restore()
+  }
+  // 2. Storage can be read but the Lock write fails (e.g. full) and the logout fails: warn, and stay locked in this page.
+  {
+    const {browserLockStore,createDemoLockController,DEMO_LOCK_KEY}=await import('../student-app/src/demoLock.ts')
+    const saved={ls:Object.getOwnPropertyDescriptor(globalThis,'localStorage'),win:Object.getOwnPropertyDescriptor(globalThis,'window')}
+    t.after(()=>{ for(const [k,d] of [['localStorage',saved.ls],['window',saved.win]]){ if(d) Object.defineProperty(globalThis,k,d); else delete globalThis[k] } })
+    const data=new Map([[DEMO_LOCK_KEY,'0']]); let full=false
+    const fakeLS={getItem:k=>data.has(k)?data.get(k):null,setItem:(k,v)=>{ if(full) throw new Error('QuotaExceededError'); data.set(k,String(v)) },removeItem:k=>{data.delete(k)}}
+    Object.defineProperty(globalThis,'localStorage',{configurable:true,get:()=>fakeLS})
+    Object.defineProperty(globalThis,'window',{configurable:true,value:{addEventListener:()=>{},removeEventListener:()=>{}}})
+    const deferred=()=>{let resolve,reject;const promise=new Promise((a,b)=>{resolve=a;reject=b});return {promise,resolve,reject}}
+    const tick=()=>new Promise(r=>setTimeout(r,0))
+    const calls={fetch:[],logout:[]},ui={locked:true}
+    const store=browserLockStore()
+    const ctl=createDemoLockController({
+      fetchContent:signal=>{const d=deferred();calls.fetch.push({...d,signal});return d.promise},
+      login:async()=>({}),
+      logout:()=>{const d=deferred();calls.logout.push(d);return d.promise},
+      isAuthError:e=>e?.status===401,
+      store
+    },{onLoadStart:()=>{},onContent:()=>{ui.locked=false},onNeedsAuth:()=>{ui.locked=true},onLoadError:()=>{}})
+    ctl.load(); calls.fetch[0].resolve({lessons:[]}); await tick()
+    assert.equal(ui.locked,false,'previously unlocked on this device')
+    full=true
+    const l=ctl.lock(); calls.logout[0].reject(new Error('offline'))
+    assert.equal(await l,false,'a Lock that could not be saved, with a failed logout, must show the warning')
+    assert.equal(store.get(),true,'this page stays locked even though the save failed')
+    ctl.load()
+    assert.equal(calls.fetch.length,1,'no content load while the unsaved Lock holds')
+    // With the logout succeeding, an unsaved Lock is safe (the server session is gone): no warning.
+    const l2=ctl.lock(); calls.logout[1].resolve({})
+    assert.equal(await l2,true)
+    full=false
+    assert.equal(store.set(true),true,'a working store reports a verified save')
   }
 })

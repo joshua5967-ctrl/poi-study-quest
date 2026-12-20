@@ -5,7 +5,8 @@
 /** R5: persisted lock flag shared by reloads and other tabs (localStorage + 'storage' event in the browser). */
 export type DemoLockStore={
   get:()=>boolean,
-  set:(locked:boolean)=>void,
+  /** R7: returns false when the value could not be saved (checked by reading it back). */
+  set:(locked:boolean)=>boolean|void,
   subscribe:(onChange:(locked:boolean)=>void)=>()=>void
 }
 
@@ -24,16 +25,27 @@ export const DEMO_LOCK_KEY='poi_demo_locked'
  *  counts as unlocked. A missing/cleared key, any other value, or blocked storage reads as LOCKED. */
 export function browserLockStore(key=DEMO_LOCK_KEY):DemoLockStore{
   let memory=true // used only while storage is unavailable; starts locked
+  let lockNotSaved=false // R7: a Lock this page could not save (e.g. storage full) still holds here
   const ls=():Storage|null=>{ try{ return typeof localStorage!=='undefined'?localStorage:null }catch{ return null } }
   return {
     get:()=>{
+      if(lockNotSaved) return true
       try{
         const store=ls()
         if(!store) return memory
         return store.getItem(key)!=='0'
       }catch{ return memory }
     },
-    set:locked=>{ memory=locked; try{ ls()?.setItem(key,locked?'1':'0') }catch{} },
+    set:locked=>{
+      memory=locked
+      let saved=false
+      try{
+        const store=ls()
+        if(store){ store.setItem(key,locked?'1':'0'); saved=store.getItem(key)===(locked?'1':'0') }
+      }catch{ saved=false }
+      lockNotSaved=locked && !saved
+      return saved
+    },
     subscribe:onChange=>{
       if(typeof window==='undefined') return ()=>{}
       // key===null: another tab cleared all storage. Treat that as a Lock too.
@@ -101,7 +113,9 @@ export function createDemoLockController<T>(deps:DemoLockDeps<T>,h:DemoLockHandl
 
   /** Call AFTER hiding content in the UI. Returns false if the server logout failed. */
   async function lock():Promise<boolean>{
-    store.set(true) // persisted BEFORE the network call, so a pending/failed logout still stays locked
+    // Persisted BEFORE the network call, so a pending/failed logout still stays locked.
+    // R7: if that save fails (storage full/blocked), a reload could unlock: only a successful logout is then safe.
+    const saved=store.set(true)!==false
     epoch++
     pending?.abort()
     pending=null
@@ -112,8 +126,10 @@ export function createDemoLockController<T>(deps:DemoLockDeps<T>,h:DemoLockHandl
       p.finally(()=>{ if(logoutInFlight===p) logoutInFlight=null })
     }
     const ok=await logoutInFlight
+    if(ok) return true
+    if(!saved) return false // logout failed and the lock is not saved: always warn
     // A newer successful unlock since this Lock means its result no longer matters: no stale warning.
-    return ok || !store.get()
+    return !store.get()
   }
 
   /** Unmount: abandon in-flight work (safe to call load() again afterwards, e.g. React StrictMode remount). */

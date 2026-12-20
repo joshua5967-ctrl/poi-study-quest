@@ -109,7 +109,7 @@ export function DemoPreview(){
     return ()=>{ unwatch(); lockCtl.dispose() }
   },[lockCtl])
 
-  const LOGOUT_FAILED_MSG='Demo view is hidden and stays locked on this device, even after a reload. The server could not end the parent sign-in yet, so press Retry Lock Session to finish signing out.'
+  const LOGOUT_FAILED_MSG='Demo view is hidden, but the server could not end the parent sign-in yet. Press Retry Lock Session to finish signing out before you reload or close this tab.'
 
   async function unlockDemo(e:React.FormEvent){
     e.preventDefault()

@@ -22,23 +22,27 @@ function numericValue(tok:string):number|null{
   return pct?v/100:v
 }
 
+// R7: only a REAL thousands number ("1,000", "12,345": groups of exactly 3 digits) loses its commas, so "1" is not
+// read inside "1,000". Lists such as "2,3,4" or "1,3" keep their commas and every number in them is still checked.
+const dethousand=(s:string)=>s.replace(/(?<![\d,.])(\d{1,3})((?:,\d{3})+)(?!\d|,\d)/g,(_m,a:string,g:string)=>a+g.replace(/,/g,''))
+
 function coreContains(text:string,forbiddenTerms:string[],wholeValue:boolean):boolean{
-  const lower=text.toLowerCase()
+  const lower=dethousand(text.toLowerCase())
   const compact=lower.replace(/\s+/g,'')
   for(const term of forbiddenTerms){
-    const o=term.trim().toLowerCase()
+    const o=dethousand(term.trim().toLowerCase())
     if(!o) continue
     if(o.length>=5 && lower.includes(o)) return true
     if(/[\u4e00-\u9fff]/.test(o) && lower.includes(o)) return true
-    if(/^-?\d+(\/\d+|\.\d+)?$/.test(o) && new RegExp(`(?<![\\d/,])${escapeReg(o)}(?![\\d/]|,\\d{3})`).test(compact)) return true
+    if(/^-?\d+(\/\d+|\.\d+)?$/.test(o) && new RegExp(`(?<![\\d/])${escapeReg(o)}(?![\\d/])`).test(compact)) return true
     if(o.length>=2 && o.length<=4 && /^[a-z]+$/.test(o) && new RegExp(`\\b${escapeReg(o)}\\b`).test(lower)) return true
     // Short mixed tokens ("+5", "RM5", "-9 m", single letters like "C"): match as a whole token, spaces ignored.
     const oc=o.replace(/\s+/g,'')
-    const tok=new RegExp(`(?<![a-z0-9]|\\d,)${escapeReg(oc)}(?![a-z0-9]|,\\d{3})`)
+    const tok=new RegExp(`(?<![a-z0-9])${escapeReg(oc)}(?![a-z0-9])`)
     if(oc.length<=4 && (tok.test(lower) || tok.test(compact))) return true
     // Any answer carrying a number ("+5", "RM5", "-9 m", "RM 5.00"): its number alone also counts as a leak.
     for(const n of o.match(/\d+(?:[./]\d+)?/g)??[]){
-      if(new RegExp(`(?<![\\d./,])${escapeReg(n)}(?![\\d/]|\\.\\d|,\\d{3})`).test(compact)) return true
+      if(new RegExp(`(?<![\\d./])${escapeReg(n)}(?![\\d/]|\\.\\d)`).test(compact)) return true
     }
   }
   // Numeric equivalence (R4 fix-up): 1/2 = 2/4 = 0.5 = 50% count as the same answer.
