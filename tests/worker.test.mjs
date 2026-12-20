@@ -1987,8 +1987,16 @@ const GUARD_TABLE=[
   ['the third question',['3/5'],false],['at 10:30 today',['1/3'],false],['two three people',['5'],false],['three and five',['8'],false],
   ['game over',['3/5'],false],['two thousand',['2500'],false],['dua ratus',['2500'],false],['sembilan',['90'],false],['5 out of 10',['3/5'],false],
   ['three people and five dogs',['3/5'],false],['a hundred reasons',['300'],false],
+  // R12: percent as a word, "point N", sebelas, BM one-word fractions, number words across a comma
+  ['It is 50 percent.',['1/2'],true],['about 60 per cent',['3/5'],true],['40 peratus',['2/5'],true],['50 pct',['3/6'],true],
+  ['seventy-five percent',['3/4'],true],['37.5 percent',['3/8'],true],['lima puluh peratus',['1/2'],true],['point 6',['3/5'],true],
+  ['It is point five.',['1/2'],true],['sebelas',['11'],true],['seperdua',['1/2'],true],['sepertiga',['1/3'],true],['seperempat',['1/4'],true],
+  ['two thousand, five hundred',['2500'],true],['dua ribu, lima ratus',['2500'],true],
+  // R12 safe look-alikes: must NOT block
+  ['100 percent sure',['1/2'],false],['20 percent',['1/2'],false],['the main point is this',['3/5'],false],['point of view',['1/2'],false],
+  ['two, three',['5'],false],['per cent means out of a hundred',['1/2'],false],['sebelas',['1'],false],['12.5 point scale',['3/5'],false],
   // known ambiguous: behaviour recorded only
-  ['Choose 50,100',['100'],null],['1,000,100%',['1,000'],null],['two thousand, five hundred',['2500'],null]
+  ['Choose 50,100',['100'],null],['1,000,100%',['1,000'],null]
 ]
 
 test('R9 answer-guard table: every case from Rounds 5-9 in one list',async()=>{

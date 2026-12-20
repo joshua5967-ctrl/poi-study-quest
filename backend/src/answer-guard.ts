@@ -77,7 +77,7 @@ function coreContains(text:string,forbiddenTerms:string[],wholeValue:boolean):bo
 const NUMBER_WORDS:Record<string,string>={zero:'0',one:'1',two:'2',three:'3',four:'4',five:'5',six:'6',seven:'7',eight:'8',nine:'9',ten:'10',
   eleven:'11',twelve:'12',thirteen:'13',fourteen:'14',fifteen:'15',sixteen:'16',seventeen:'17',eighteen:'18',nineteen:'19',twenty:'20',
   thirty:'30',forty:'40',fifty:'50',sixty:'60',seventy:'70',eighty:'80',ninety:'90',hundred:'100',
-  kosong:'0',satu:'1',dua:'2',tiga:'3',empat:'4',lima:'5',enam:'6',tujuh:'7',lapan:'8',sembilan:'9',sepuluh:'10',seratus:'100',seribu:'1000',thousand:'1000'}
+  kosong:'0',satu:'1',sebelas:'11',dua:'2',tiga:'3',empat:'4',lima:'5',enam:'6',tujuh:'7',lapan:'8',sembilan:'9',sepuluh:'10',seratus:'100',seribu:'1000',thousand:'1000'}
 const FRACTION_WORDS:Array<[RegExp,string]>=[
   [/\b(?:one|a)[\s-]+half\b/g,'1/2'],[/\bhalf\b/g,'1/2'],[/\b(?:setengah|separuh|satu\s+perdua)\b/g,'1/2'],[/一半|二分之一/g,'1/2'],
   [/\b(?:one|a)[\s-]+quarter\b/g,'1/4'],[/\bthree[\s-]+quarters\b/g,'3/4'],[/\b(?:one|a)[\s-]+third\b/g,'1/3'],[/\btwo[\s-]+thirds\b/g,'2/3'],
@@ -144,11 +144,17 @@ const ZH_DIGIT:Record<string,string>={一:'1',二:'2',三:'3',四:'4',五:'5',�
 function undoRewrites(text:string):string{
   let t=text.normalize('NFKC').toLowerCase().replace(/\u2044/g,'/')   // ½ -> 1⁄2 -> 1/2
   for(const [re,v] of FRACTION_WORDS) t=t.replace(re,(m,a,b)=>re.source.includes('分之')?`${ZH_DIGIT[b]??b}/${ZH_DIGIT[a]??a}`:v)
+  // R12: BM one-word unit fractions ("seperdua" -> 1/2) and "two thousand, five hundred" (comma after thousand/ribu)
+  t=t.replace(/\bseper(dua|tiga|empat|lima|enam|tujuh|lapan|sembilan|sepuluh)\b/g,(_m,w)=>`1/${BM_DENOM[w]}`)
+  t=t.replace(/\b(thousand|ribu),\s+(?=[a-z])/g,'$1 ')
   t=compoundNumbers(t)
   t=t.replace(/\b[a-z]+\b/g,w=>NUMBER_WORDS[w]??w)
+  // R12: percent written as a word ("50 percent", "60 per cent", "40 peratus", "50 pct") -> "50%"
+  t=t.replace(/\b(\d+(?:\.\d+)?)\s*(?:percent|per\s+cent|peratus|pct)\b/g,'$1%')
   t=fractionForms(t)
   t=t.replace(/\b([2-9]0)[\s-]+([1-9])\b/g,(_m,a,b)=>String(Number(a)+Number(b)))  // twenty six -> 26, not "20 6"
   t=t.replace(/\b(\d+)\s+(?:point|perpuluhan)\s+(\d+)\b/g,'$1.$2')             // zero point five -> 0.5
+  t=t.replace(/(?<![\d.]\s*)\b(?:point|perpuluhan)\s+(\d+)\b/g,'0.$1')             // R12: point 6 -> 0.6
   t=t.replace(/\b0,(\d+)\b/g,'0.$1')                                              // 0,5 -> 0.5 (leading-zero comma decimals only)
   t=t.replace(/(^|[^\d])\.(\d)/g,'$10.$2')                                    // .5 -> 0.5
   t=t.replace(/(?<=\p{L})[-_.·•'’\u00ad\u200b\u200c\u200d*]+(?=\p{L})/gu,'')   // al-ways, al.ways -> always
