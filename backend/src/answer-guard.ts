@@ -35,12 +35,15 @@ function coreContains(text:string,forbiddenTerms:string[],wholeValue:boolean):bo
     if(!o) continue
     // R8: an answer written with a thousands comma ("1,000") is also checked exactly as written, so it is still
     // caught where the text keeps its commas ("1,000,45" is a list, not a thousands number).
-    if(raw!==o && new RegExp(`(?<![\\d,.])${escapeReg(raw)}(?!\\d)`).test(text.toLowerCase())) return true
+    // R9: not when the next group makes it a bigger thousands number ("1,000,000").
+    if(raw!==o && new RegExp(`(?<![\\d,.])${escapeReg(raw)}(?!\\d|,\\d{3}(?!\\d))`).test(text.toLowerCase())) return true
     const isNumber=/^-?\d+(\/\d+|\.\d+)?$/.test(o)
     // R8: a plain number is matched only with digit boundaries (next rule), never inside a longer number.
     if(o.length>=5 && !isNumber && lower.includes(o)) return true
     if(/[\u4e00-\u9fff]/.test(o) && lower.includes(o)) return true
-    if(isNumber && new RegExp(`(?<![\\d/])${escapeReg(o)}(?![\\d/])`).test(compact)) return true
+    // R9: checked with spaces kept too, so "23456 45" (two numbers) still shows 23456.
+    const numRe=new RegExp(`(?<![\\d/])${escapeReg(o)}(?![\\d/])`)
+    if(isNumber && (numRe.test(lower) || numRe.test(compact))) return true
     if(o.length>=2 && o.length<=4 && /^[a-z]+$/.test(o) && new RegExp(`\\b${escapeReg(o)}\\b`).test(lower)) return true
     // Short mixed tokens ("+5", "RM5", "-9 m", single letters like "C"): match as a whole token, spaces ignored.
     const oc=o.replace(/\s+/g,'')
@@ -48,15 +51,18 @@ function coreContains(text:string,forbiddenTerms:string[],wholeValue:boolean):bo
     if(oc.length<=4 && (tok.test(lower) || tok.test(compact))) return true
     // Any answer carrying a number ("+5", "RM5", "-9 m", "RM 5.00"): its number alone also counts as a leak.
     for(const n of o.match(/\d+(?:[./]\d+)?/g)??[]){
-      if(new RegExp(`(?<![\\d./])${escapeReg(n)}(?![\\d/]|\\.\\d)`).test(compact)) return true
+      const coreRe=new RegExp(`(?<![\\d./])${escapeReg(n)}(?![\\d/]|\\.\\d)`)
+      if(coreRe.test(lower) || coreRe.test(compact)) return true
     }
   }
   // Numeric equivalence (R4 fix-up): 1/2 = 2/4 = 0.5 = 50% count as the same answer.
-  const answerValues=forbiddenTerms.map(numericValue).filter((v):v is number=>v!==null)
+  // R9: answers lose real thousands commas first ("1,000.5" -> 1000.5), like the text does.
+  const plainTerms=forbiddenTerms.map(t=>dethousand(t.trim().toLowerCase()))
+  const answerValues=plainTerms.map(numericValue).filter((v):v is number=>v!==null)
   // Whole-number value of an answer written as a fraction/decimal/percent ("4/2" -> 2): a bare "2" reveals it.
-  const wholeAnswerValues=forbiddenTerms.filter(t=>/[./%]/.test(t)).map(numericValue).filter((v):v is number=>v!==null && Number.isInteger(v))
+  const wholeAnswerValues=plainTerms.filter(t=>/[./%]/.test(t)).map(numericValue).filter((v):v is number=>v!==null && Number.isInteger(v))
   if(answerValues.length){
-    for(const tok of compact.match(NUM_TOKEN)??[]){
+    for(const tok of [...(lower.match(NUM_TOKEN)??[]),...(compact.match(NUM_TOKEN)??[])]){
       const v=numericValue(tok)
       if(v===null) continue
       if(/[./%]/.test(tok)){

@@ -1947,3 +1947,42 @@ test('R7 regression: comma lists still leak-checked in tutor and Tech Help repli
     assert.equal(store.set(true),true,'a working store reports a verified save')
   }
 })
+
+// R9: ONE table of every answer-guard case from Rounds 5-8 plus the Round 9 additions.
+// [text, accepted answers, expected: true = must block, false = must NOT block, null = known ambiguous (recorded, not asserted)]
+const GUARD_TABLE=[
+  // R5 rewrites
+  ['Try .5 here.',['0.5'],true],['Try .5 here.',['1/2'],true],['It is one half.',['1/2'],true],['It is one-half.',['1/2'],true],['Take half.',['1/2'],true],
+  ['½ of the bar',['1/2'],true],['Write 2/4.',['1/2'],true],['About 50% of it.',['1/2'],true],['答案是０.５',['1/2'],true],['二分之一',['1/2'],true],
+  ['zero point five',['0.5'],true],['0,5 shaded',['0.5'],true],['zero point five',['1/2'],true],['0,5 shaded',['1/2'],true],
+  ['Write al-ways.',['always'],true],['Write al ways here.',['always'],true],['Write a.l.w.a.y.s now.',['always'],true],['A L W A Y S',['always'],true],
+  ['ａｌｗａｙｓ',['always'],true],['ALWAYS!',['always'],true],['alwayss',['always'],true],
+  ['Write 2.',['4/2'],true],['Write 2.0.',['4/2'],true],['Write two.',['4/2'],true],
+  ['twenty six apples',['26'],true],['Dekad ialah sepuluh tahun.',['10 tahun'],true],
+  // R7 comma lists
+  ['Look at 2,3,4. Write the middle number.',['3'],true],['Try 1,3 then pick.',['3'],true],['scores 3,4,5',['4'],true],['The answer is 3, not 4.',['3'],true],
+  // R8 / R9 thousands
+  ['Compare 1,000,45 before choosing.',['1,000'],true],['It costs 1,000',['1,000'],true],['It costs 1000',['1,000'],true],
+  ['Values: 23456 45',['23456'],true],['There are 23,456 people.',['23456'],true],['Write 23456.',['23456'],true],
+  ['It is 1,000.50 today.',['1,000.5'],true],['It is 1000.50 today.',['1,000.5'],true],['RM5 each',['RM5'],true],['Write 12.50',['12.50'],true],
+  // must NOT block
+  ['1/20 of it',['1/2'],false],['twelve apples',['2'],false],['the year 2026',['2'],false],['Use 1,000 grams',['1'],false],
+  ['Use 1,000 grams',['2'],false],['Use 1,000 grams',['3'],false],['12,345 people',['3'],false],['12,345 people',['345'],false],['12,345 people',['12'],false],
+  ['There are 123,456 people.',['23456'],false],['1,000,000 people',['1,000'],false],['21,000 people',['1,000'],false],['nothing here at all',['always'],false],
+  ['in all ways',['always'],false],['the small ways',['always'],false],['scores 3,4,5',['3/4'],false],['twenty six apples',['6'],false],
+  ['Keep the part count on top. Divide both counts by the same factor.',['1/2'],false],
+  // known ambiguous: behaviour recorded only
+  ['Choose 50,100',['100'],null],['45,1,000',['1,000'],null],['1,000,45',['1000'],null]
+]
+
+test('R9 answer-guard table: every case from Rounds 5-9 in one list',async()=>{
+  const {containsForbiddenAnswer}=await import('../backend/src/answer-guard.ts')
+  const wrong=[],ambiguous=[]
+  for(const [text,answers,want] of GUARD_TABLE){
+    const got=containsForbiddenAnswer(text,answers)
+    if(want===null) ambiguous.push(`${JSON.stringify(text)} vs ${answers} -> ${got}`)
+    else if(got!==want) wrong.push(`${JSON.stringify(text)} vs ${answers}: expected ${want?'BLOCK':'allow'}, got ${got?'BLOCK':'allow'}`)
+  }
+  if(ambiguous.length) console.log('# R9 ambiguous (not asserted):',ambiguous.join(' | '))
+  assert.deepEqual(wrong,[],`guard table rows wrong (${wrong.length}/${GUARD_TABLE.length})`)
+})
