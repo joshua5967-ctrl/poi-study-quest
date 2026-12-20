@@ -1747,7 +1747,9 @@ test('R6 regression: example formats, guard rewrites, Tech Help without a questi
     ['0,5 shaded','1/2',true],['twenty six apples','26',true],
     ['1/20 of the class','1/2',false],['twelve pencils','2',false],['In 2026 we start','2',false],['Use 1,000 grams','1',false],['in all ways','always',false],
     // R7: a comma list is not a thousands number, so every number in it is still checked.
-    ['Look at 2,3,4. Write the middle number.','3',true],['Try 1,3 then pick.','3',true],['12,345 people','345',false],['It costs 1000','1,000',true]]){
+    ['Look at 2,3,4. Write the middle number.','3',true],['Try 1,3 then pick.','3',true],['12,345 people','345',false],['It costs 1000','1,000',true],
+    // R8: an answer written with a thousands comma is still caught inside a comma list; no match inside a longer number.
+    ['Compare 1,000,45 before choosing.','1,000',true],['21,000 people','1,000',false],['There are 123,456 people.','23456',false],['There are 23,456 people.','23456',true]]){
     assert.equal(containsForbiddenAnswer(text,[ans]),want,`guard on ${JSON.stringify(text)} vs ${ans}`)
   }
 

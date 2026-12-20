@@ -30,11 +30,17 @@ function coreContains(text:string,forbiddenTerms:string[],wholeValue:boolean):bo
   const lower=dethousand(text.toLowerCase())
   const compact=lower.replace(/\s+/g,'')
   for(const term of forbiddenTerms){
-    const o=dethousand(term.trim().toLowerCase())
+    const raw=term.trim().toLowerCase()
+    const o=dethousand(raw)
     if(!o) continue
-    if(o.length>=5 && lower.includes(o)) return true
+    // R8: an answer written with a thousands comma ("1,000") is also checked exactly as written, so it is still
+    // caught where the text keeps its commas ("1,000,45" is a list, not a thousands number).
+    if(raw!==o && new RegExp(`(?<![\\d,.])${escapeReg(raw)}(?!\\d)`).test(text.toLowerCase())) return true
+    const isNumber=/^-?\d+(\/\d+|\.\d+)?$/.test(o)
+    // R8: a plain number is matched only with digit boundaries (next rule), never inside a longer number.
+    if(o.length>=5 && !isNumber && lower.includes(o)) return true
     if(/[\u4e00-\u9fff]/.test(o) && lower.includes(o)) return true
-    if(/^-?\d+(\/\d+|\.\d+)?$/.test(o) && new RegExp(`(?<![\\d/])${escapeReg(o)}(?![\\d/])`).test(compact)) return true
+    if(isNumber && new RegExp(`(?<![\\d/])${escapeReg(o)}(?![\\d/])`).test(compact)) return true
     if(o.length>=2 && o.length<=4 && /^[a-z]+$/.test(o) && new RegExp(`\\b${escapeReg(o)}\\b`).test(lower)) return true
     // Short mixed tokens ("+5", "RM5", "-9 m", single letters like "C"): match as a whole token, spaces ignored.
     const oc=o.replace(/\s+/g,'')
