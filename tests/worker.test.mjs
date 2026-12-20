@@ -1995,6 +1995,10 @@ const GUARD_TABLE=[
   // R12 safe look-alikes: must NOT block
   ['100 percent sure',['1/2'],false],['20 percent',['1/2'],false],['the main point is this',['3/5'],false],['point of view',['1/2'],false],
   ['two, three',['5'],false],['per cent means out of a hundred',['1/2'],false],['sebelas',['1'],false],['12.5 point scale',['3/5'],false],
+  // R13: number-word lists across a comma are checked joined AND unjoined; seribu joins too
+  ['one thousand, two thousand years',['1000 tahun'],true],['one thousand, two',['1000 tahun'],true],['seribu, lapan ratus',['1800'],true],
+  // R13: bare multipliers are plain words (and must not freeze the check)
+  ['rasa belas kasihan',['1/2'],false],['beberapa puluh orang',['10'],false],
   // known ambiguous: behaviour recorded only
   ['Choose 50,100',['100'],null],['1,000,100%',['1,000'],null]
 ]
@@ -2009,4 +2013,17 @@ test('R9 answer-guard table: every case from Rounds 5-9 in one list',async()=>{
   }
   if(ambiguous.length) console.log('# R9 ambiguous (not asserted):',ambiguous.join(' | '))
   assert.deepEqual(wrong,[],`guard table rows wrong (${wrong.length}/${GUARD_TABLE.length})`)
+})
+
+test('R13 answer check always finishes: bare multipliers and random number-word mixes (submit must never freeze)',async()=>{
+  const {containsForbiddenAnswer}=await import('../backend/src/answer-guard.ts')
+  const bare=['rasa belas kasihan','beberapa puluh orang','ratus','ribu','hundred','thousand','belas','puluh','seratus','seribu','and hundred','dan ribu',
+    'belas belas puluh puluh','hundred thousand ribu ratus','puluh dan belas','the hundred and thousand','dua dan belas']
+  const W=['belas','puluh','ratus','ribu','seratus','seribu','hundred','thousand','and','dan','dua','tiga','sebelas','twenty','six','one','rasa',',','-','percent','point','5','1,000']
+  let seed=12345; const rnd=()=>(seed=(seed*1103515245+12345)%2147483648)/2147483648
+  const inputs=[...bare]
+  for(let k=0;k<2000;k++){ const n=1+Math.floor(rnd()*8); inputs.push(Array.from({length:n},()=>W[Math.floor(rnd()*W.length)]).join(rnd()<0.5?' ':', ')) }
+  const t0=Date.now()
+  for(const text of inputs) containsForbiddenAnswer(text,['1000 tahun','1/2'])
+  assert.ok(Date.now()-t0<5000,`answer check must finish quickly (took ${Date.now()-t0} ms for ${inputs.length} inputs)`)
 })

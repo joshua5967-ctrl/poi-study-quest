@@ -119,6 +119,9 @@ function compoundNumbers(t:string):string{
         else if(w==='seribu'){ total+=1000; current=0; last=0 }
       }
       while(j>i && (words[j-1]==='and'||words[j-1]==='dan')) j--
+      // R13: a bare multiplier ("rasa belas kasihan", "beberapa puluh") consumes nothing: keep the word and move on.
+      // The loop must ALWAYS advance, or the answer check never finishes and the submit fails.
+      if(j<=i){ out.push(words[i]); i++; continue }
       if(n>=2) out.push(String(total+current)); else out.push(...words.slice(i,j))
       i=j
     }
@@ -141,12 +144,13 @@ function fractionForms(t:string):string{
   return t
 }
 const ZH_DIGIT:Record<string,string>={一:'1',二:'2',三:'3',四:'4',五:'5',六:'6',七:'7',八:'8',九:'9',十:'10'}
-function undoRewrites(text:string):string{
+function undoRewrites(text:string,joinCommaNumbers=true):string{
   let t=text.normalize('NFKC').toLowerCase().replace(/\u2044/g,'/')   // ½ -> 1⁄2 -> 1/2
   for(const [re,v] of FRACTION_WORDS) t=t.replace(re,(m,a,b)=>re.source.includes('分之')?`${ZH_DIGIT[b]??b}/${ZH_DIGIT[a]??a}`:v)
   // R12: BM one-word unit fractions ("seperdua" -> 1/2) and "two thousand, five hundred" (comma after thousand/ribu)
   t=t.replace(/\bseper(dua|tiga|empat|lima|enam|tujuh|lapan|sembilan|sepuluh)\b/g,(_m,w)=>`1/${BM_DENOM[w]}`)
-  t=t.replace(/\b(thousand|ribu),\s+(?=[a-z])/g,'$1 ')
+  // R13: only in the joined view; the caller also checks the unjoined view, so "one thousand, two thousand" still shows 1000
+  if(joinCommaNumbers) t=t.replace(/\b(thousand|ribu|seribu),\s+(?=[a-z])/g,'$1 ')
   t=compoundNumbers(t)
   t=t.replace(/\b[a-z]+\b/g,w=>NUMBER_WORDS[w]??w)
   // R12: percent written as a word ("50 percent", "60 per cent", "40 peratus", "50 pct") -> "50%"
@@ -186,9 +190,10 @@ export function containsForbiddenAnswer(text:string,forbiddenTerms:string[],opts
   const terms=forbiddenTerms.map(t=>t.normalize('NFKC'))
   const wholeValue=opts.wholeValue!==false
   const undone=undoRewrites(text)
+  const undoneUnjoined=undoRewrites(text,false)
   // R11: dot thousands ("1.000 tahun", "2.500") read as one number in an extra view; the decimal reading stays too.
   const dotThousands=(v:string)=>v.replace(/(?<![\d.,/])(\d{1,3})((?:\.\d{3})+)(?![\d]|\.\d)/g,(_m,a:string,g:string)=>a+g.replace(/\./g,''))
-  const base=[text,text.normalize('NFKC'),undone,dotThousands(text),dotThousands(undone)]
+  const base=[text,text.normalize('NFKC'),undone,undoneUnjoined,dotThousands(text),dotThousands(undone)]
   for(const view of new Set([...base,...base.map(expandCommaLists)])){
     if(coreContains(view,terms,wholeValue)) return true
   }
