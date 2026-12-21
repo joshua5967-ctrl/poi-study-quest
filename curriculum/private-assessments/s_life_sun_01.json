@@ -502,6 +502,384 @@
           ]
         }
       ]
+    },
+    {
+      "questionId": "wu2",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "open_reflection"
+      ],
+      "tutorNote": {
+        "rationale": "Thinking back: existing automatic routines and why they work.",
+        "source": "Weekend Life Quest · Sunday: Communication, Habits & Mini-Builder"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "There is no right or wrong answer — just share what you honestly think in your own words, with one real example."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu2_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "What is one thing you do every day without anyone reminding you? How did it become a habit?",
+            "clarification": "In simple words: Maybe you always pack your bag the night before, or brush your teeth right after breakfast. Which part of your day happens almost on autopilot, and what makes it stick?"
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu2_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Which part of your day often goes wrong or feels messy? What do you think causes it?",
+            "clarification": "In simple words: Maybe you always pack your bag the night before, or brush your teeth right after breakfast. Which part of your day happens almost on autopilot, and what makes it stick?"
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "open_reflection"
+      ],
+      "tutorNote": {
+        "rationale": "Part A (voice): clear explanation and awareness of what makes communication land.",
+        "source": "Weekend Life Quest · Sunday: Communication, Habits & Mini-Builder"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "There is no right or wrong answer — just share what you honestly think in your own words, with one real example."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa1_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "When someone explains something to you really well, what do they usually do? Give an example.",
+            "clarification": "In simple words: Maybe you taught a friend a game, explained a homework trick or shared a plan with your family. What helped them get it — an example, a drawing, short steps, or something else?"
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa1_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Think of a time people did not understand your idea. What would you change if you explained it again?",
+            "clarification": "In simple words: Maybe you taught a friend a game, explained a homework trick or shared a plan with your family. What helped them get it — an example, a drawing, short steps, or something else?"
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "open_reflection"
+      ],
+      "tutorNote": {
+        "rationale": "Part A (voice): confidence to speak up across different settings.",
+        "source": "Weekend Life Quest · Sunday: Communication, Habits & Mini-Builder"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "There is no right or wrong answer — just share what you honestly think in your own words, with one real example."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa2_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Describe a time you disagreed with someone but said it kindly. How did it go?",
+            "clarification": "In simple words: Maybe you talk freely with close friends but stay quiet in class or with adults. When does your voice come out easily, when does it hide, and why do you think that is?"
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa2_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "If you had an idea that could help your class, how would you make sure it gets heard?",
+            "clarification": "In simple words: Maybe you talk freely with close friends but stay quiet in class or with adults. When does your voice come out easily, when does it hide, and why do you think that is?"
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "open_reflection"
+      ],
+      "tutorNote": {
+        "rationale": "Part B (systems): personal productivity systems and environment design.",
+        "source": "Weekend Life Quest · Sunday: Communication, Habits & Mini-Builder"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "There is no right or wrong answer — just share what you honestly think in your own words, with one real example."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb1_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "If you could set up your desk or room to help you focus better, what would you change? Why?",
+            "clarification": "In simple words: A system is a small set-up you repeat, like keeping your phone in another room while studying or writing a to-do list. What do you use, or what could you try, and why would it help?"
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb1_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Which reminder or routine would make your mornings easier? Explain how it would help.",
+            "clarification": "In simple words: A system is a small set-up you repeat, like keeping your phone in another room while studying or writing a to-do list. What do you use, or what could you try, and why would it help?"
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "open_reflection"
+      ],
+      "tutorNote": {
+        "rationale": "Part B (systems + motivation): identifying intrinsic and extrinsic drivers.",
+        "source": "Weekend Life Quest · Sunday: Communication, Habits & Mini-Builder"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "There is no right or wrong answer — just share what you honestly think in your own words, with one real example."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb2_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "When you have a boring task, what helps you push through — a reward, a timer, music, or a friend? Why?",
+            "clarification": "In simple words: Maybe you practised a sport, drew every day or levelled up in a game for weeks. Was it the fun, the progress, a reward, friends, or a goal? Tell us what really kept you going."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb2_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "What is a goal you care about so much that you would work on it even with no one watching? Why?",
+            "clarification": "In simple words: Maybe you practised a sport, drew every day or levelled up in a game for weeks. Was it the fun, the progress, a reward, friends, or a goal? Tell us what really kept you going."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch3",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "open_reflection"
+      ],
+      "tutorNote": {
+        "rationale": "Challenge (voice + systems): proposing a system and persuading peers to adopt it.",
+        "source": "Weekend Life Quest · Sunday: Communication, Habits & Mini-Builder"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "There is no right or wrong answer — just share what you honestly think in your own words, with one real example."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch3_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Your family wants less screen time at home. What system would you suggest, and how would you convince everyone to try it?",
+            "clarification": "In simple words: Your group keeps missing deadlines. What small plan could fix it — a shared checklist, a weekly check-in, splitting jobs? And how would you say it so your group mates actually want to try it?"
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch3_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Your club keeps forgetting meeting tasks. What simple fix would you pitch, and what would you say to get people on board?",
+            "clarification": "In simple words: Your group keeps missing deadlines. What small plan could fix it — a shared checklist, a weekly check-in, splitting jobs? And how would you say it so your group mates actually want to try it?"
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "tb1",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "open_reflection"
+      ],
+      "tutorNote": {
+        "rationale": "Teach-back: turning reflections on voice, systems and motivation into one concrete action.",
+        "source": "Weekend Life Quest · Sunday: Communication, Habits & Mini-Builder"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "There is no right or wrong answer — just share what you honestly think in your own words, with one real example."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "tb1_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "What is one habit or system you will try this week, and why do you think it will help?",
+            "clarification": "In simple words: Think about today — your voice, your systems, and what drives you. Choose one small thing you will try this week and tell us why it matters to you."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "tb1_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Which idea from today will you actually use this week, and in what situation?",
+            "clarification": "In simple words: Think about today — your voice, your systems, and what drives you. Choose one small thing you will try this week and tell us why it matters to you."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
     }
   ]
 }

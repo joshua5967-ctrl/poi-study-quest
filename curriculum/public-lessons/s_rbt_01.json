@@ -224,6 +224,331 @@
           }
         }
       }
+    },
+    {
+      "questionId": "wu2",
+      "role": "diagnostic",
+      "preStep": "Colour is one of the design elements. Primary colours cannot be made by mixing other colours; a secondary colour is made by mixing two primary colours.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Which of these is a primary colour?",
+        "options": [
+          "Purple",
+          "Blue",
+          "Green",
+          "Orange"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Warm-up: colour is a design element.",
+          "params": {
+            "scene": "workshop-blueprint"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "wu3",
+      "role": "diagnostic",
+      "preStep": "A shape is flat and 2D (length and width only). A form is solid and 3D (length, width and depth).",
+      "prompt": {
+        "kind": "choice",
+        "text": "Which of these is a 3D solid?",
+        "options": [
+          "Circle",
+          "Triangle",
+          "Cube",
+          "Square"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Warm-up: flat or solid?",
+          "params": {
+            "scene": "workshop-blueprint"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa1",
+      "role": "practice",
+      "preStep": "Design elements are the basic ingredients of a design, for example line and colour. Design principles are the ways we arrange those elements, for example contrast and repetition. Worked example: a road sign uses a thick line and a bright red colour (elements) placed on a white background so it stands out (the principle of contrast).",
+      "prompt": {
+        "kind": "choice",
+        "text": "Which design element describes how big or small a product is?",
+        "options": [
+          "Texture",
+          "Line",
+          "Colour",
+          "Size"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: elements and principles of design.",
+          "params": {
+            "scene": "workshop-blueprint"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa2",
+      "role": "practice",
+      "preStep": "Tip: strokes that join points, flat 2D outlines and solid 3D objects are three different elements. Look closely at what the designer used.",
+      "prompt": {
+        "kind": "choice",
+        "text": "A map uses thin and thick strokes to show roads and rivers. Which element is used most?",
+        "options": [
+          "Line",
+          "Colour",
+          "Texture",
+          "Space"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: spot the element in a product.",
+          "params": {
+            "scene": "workshop-blueprint"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa3",
+      "role": "practice",
+      "preStep": "Tip: a principle is about arrangement. Ask how the parts are placed, not what the parts are.",
+      "prompt": {
+        "kind": "choice",
+        "text": "A shelf has equal visual weight on its left and right sides. Which principle is shown?",
+        "options": [
+          "Texture",
+          "Balance",
+          "Contrast",
+          "Repetition"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: principles arrange the elements.",
+          "params": {
+            "scene": "workshop-blueprint"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa4",
+      "role": "practice",
+      "preStep": "Tip: elements are WHAT is used; principles are HOW they are arranged. Cross out any element in the options first.",
+      "prompt": {
+        "kind": "choice",
+        "text": "A school's badges, banners and bags all use the same colours and style, so they look like one family. Which principle is shown?",
+        "options": [
+          "Texture",
+          "Size",
+          "Unity",
+          "Contrast"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: elements are WHAT, principles are HOW.",
+          "params": {
+            "scene": "workshop-blueprint"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb1",
+      "role": "practice",
+      "preStep": "An invention is a product or idea that did not exist before. An innovation changes or improves an existing product so it works better. Worked example: the first bicycle was an invention; adding gears to a bicycle so it climbs hills more easily is an innovation.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Which of these is an INVENTION?",
+        "options": [
+          "A brighter LED bulb",
+          "A smart bulb with an app",
+          "A bulb in a new colour",
+          "The first light bulb"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: invention and innovation.",
+          "params": {
+            "scene": "mini-builder"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb2",
+      "role": "practice",
+      "preStep": "Tip: ask whether the product existed before the change. Brand new from nothing, or an existing product made better?",
+      "prompt": {
+        "kind": "choice",
+        "text": "Adding wheels and a pull handle to a suitcase is an example of ____.",
+        "options": [
+          "innovation",
+          "invention",
+          "imitation",
+          "decoration"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: brand new or made better?",
+          "params": {
+            "scene": "mini-builder"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb3",
+      "role": "practice",
+      "preStep": "Tip: an innovation always starts from a problem users have with an existing product.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Which is the main reason designers innovate a product?",
+        "options": [
+          "To create more waste",
+          "To meet users' needs better",
+          "To make it harder to use",
+          "To copy a rival exactly"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: why products are improved.",
+          "params": {
+            "scene": "mini-builder"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb4",
+      "role": "practice",
+      "preStep": "Tip: compare the product before and after the designer worked on it. Did it already exist?",
+      "prompt": {
+        "kind": "choice",
+        "text": "A food cover (tudung saji) is made foldable so it stores flat. Which reason makes this an innovation?",
+        "options": [
+          "It copies another brand",
+          "It uses no materials",
+          "It improves an existing product",
+          "It is the first of its kind"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: compare before and after.",
+          "params": {
+            "scene": "mini-builder"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch3",
+      "role": "stretch",
+      "preStep": "Quick Rule: solve it in two steps. First name the design feature, then decide if the product is brand new or improved.",
+      "prompt": {
+        "kind": "choice",
+        "text": "An old water bottle is redesigned with a rough rubber grip so it does not slip. Which pair is correct?",
+        "options": [
+          "Texture and invention",
+          "Colour and invention",
+          "Space and innovation",
+          "Texture and innovation"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Challenge: name the feature, then the type of change.",
+          "params": {
+            "scene": "mini-builder"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz2",
+      "role": "transfer",
+      "preStep": "Quick Rule: choose elements that suit the user and the place where the product is used.",
+      "prompt": {
+        "kind": "choice",
+        "text": "A shop sign must be read from far away at night. Which design choice works best?",
+        "options": [
+          "Bright colour on dark",
+          "Thin pale lines",
+          "Very small text",
+          "Colours that blend in"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Quiz: elements chosen for real users.",
+          "params": {
+            "scene": "workshop-blueprint"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz3",
+      "role": "transfer",
+      "preStep": "Quick Rule: compare the product with what people already had before the change.",
+      "prompt": {
+        "kind": "choice",
+        "text": "A food stall adds a QR code stand so customers can pay by phone. This change is ____.",
+        "options": [
+          "decoration",
+          "innovation",
+          "invention",
+          "imitation"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Quiz: new or improved products around us.",
+          "params": {
+            "scene": "mini-builder"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz4",
+      "role": "transfer",
+      "preStep": "Quick Rule: a real innovation adds or improves a useful function of an existing product.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Mei Ling plans to improve her school's dustbin. Which idea is a true innovation?",
+        "options": [
+          "Throwing the bin away",
+          "Moving it to a corner",
+          "Adding a foot-pedal lid",
+          "Copying the old bin exactly"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Quiz: plan a real innovation.",
+          "params": {
+            "scene": "mini-builder"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "tb1",
+      "role": "transfer",
+      "preStep": "Teach-back: imagine you are explaining this chapter to a classmate who was absent.",
+      "prompt": {
+        "kind": "reflection",
+        "text": "Explain in your own words how design elements, design principles and innovation work together to make a better product.",
+        "clarification": "In simple words: name one element and one principle, say how they are used, and say how improving a product helps its users.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Teach-back: explain the chapter in your own words.",
+          "params": {
+            "scene": "mini-builder"
+          }
+        }
+      }
     }
   ]
 }

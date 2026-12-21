@@ -179,6 +179,125 @@
           }
         }
       }
+    },
+    {
+      "questionId": "wu2",
+      "role": "diagnostic",
+      "preStep": "Think back to the last thing you bought or asked someone to buy for you.",
+      "prompt": {
+        "kind": "reflection",
+        "text": "Think of the last thing you bought with your own money. Was it worth what you paid? Give a reason.",
+        "clarification": "In simple words: Remember something you paid for recently — a snack, a game item, stationery, anything. Looking back now, was it a good use of your money or not? Tell us why.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Looking back — was your last buy worth it?",
+          "params": {
+            "scene": "wallet-budget"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa1",
+      "role": "practice",
+      "preStep": "Price is what you pay. Value is how much good it actually brings you over time.",
+      "prompt": {
+        "kind": "reflection",
+        "text": "Name something cheap that gives you a lot of value, and something expensive that gives you little. Why the difference?",
+        "clarification": "In simple words: Some cheap things help you every day, like a good pen or a library card. Some costly things get boring fast. Give one example of each and explain what makes the difference.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Price vs value — what is really worth it to you?",
+          "params": {
+            "scene": "wallet-budget"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa2",
+      "role": "practice",
+      "preStep": "Wants feel urgent. Needs keep going even when the hype fades.",
+      "prompt": {
+        "kind": "reflection",
+        "text": "How do you tell whether you truly need something or just want it because others have it? Use a real example.",
+        "clarification": "In simple words: Maybe friends all got the same shoes, phone case or game skin. How do you check if YOU really need it, or if it is just the hype? Share an example and the test you use.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Need it or just want it? Spot the hype.",
+          "params": {
+            "scene": "pitch-stage"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb1",
+      "role": "practice",
+      "preStep": "Independence means doing things for yourself, even when it is slower at first.",
+      "prompt": {
+        "kind": "reflection",
+        "text": "What is one thing you can now do on your own that you used to need help with? How did you learn it?",
+        "clarification": "In simple words: Maybe you can now cook a simple meal, take the bus, fix your bicycle or plan your homework without reminders. What is it, and what helped you get there?",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Something you can now do all on your own.",
+          "params": {
+            "scene": "mini-builder"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb2",
+      "role": "practice",
+      "preStep": "Thinking for yourself does not mean always disagreeing — it means checking before you follow.",
+      "prompt": {
+        "kind": "reflection",
+        "text": "Describe a time you made your own choice even though your friends chose differently. Why did you decide that way?",
+        "clarification": "In simple words: Maybe everyone picked one activity, food or game and you went another way. What did you choose, why, and how did it feel to stand on your own?",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Making your own call when the crowd goes another way.",
+          "params": {
+            "scene": "habit-loop"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch3",
+      "role": "stretch",
+      "preStep": "Smart choices weigh value AND who is really making the decision — you or the crowd.",
+      "prompt": {
+        "kind": "reflection",
+        "text": "Imagine you saved RM80 and your friends want you to spend it on a trip to the mall today. How would you decide what to do with it?",
+        "clarification": "In simple words: You worked hard to save RM80. Your friends say \"Come on, let us spend it today!\" Would you join, save it, or find a middle way? Explain how you would weigh the fun now against what you are saving for.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Saved RM80 — spend it now with friends or keep it?",
+          "params": {
+            "scene": "wallet-budget"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "tb1",
+      "role": "transfer",
+      "preStep": "Pick one small, real change you can try this week.",
+      "prompt": {
+        "kind": "reflection",
+        "text": "What will you do differently this week when you spend money or make a choice on your own, and why?",
+        "clarification": "In simple words: Think about everything we talked about today — value, needs and wants, and thinking for yourself. Choose one small thing you will try this week and tell us why it matters to you.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "One small change you will try this week.",
+          "params": {
+            "scene": "habit-loop"
+          }
+        }
+      }
     }
   ]
 }

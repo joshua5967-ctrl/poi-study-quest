@@ -106,7 +106,8 @@ function buildBlocks(lessons:Row[],history:Row[],t:number,skipped:Set<string>=ne
     const past=history.filter(h=>h.skill_id===l.skill_id)
     const {parsed,sequence,passed,stretchUnlocked}=planUnit(l,past,skipped)
     const isDue=l.due_at!==null && l.due_at<=t
-    const isScheduledLater=!isDue && (l.day_offset!==null || l.state==='mastered')
+    // R16: a finished unit that later gained new questions (a longer chapter) is not "done" until those are passed too.
+    const isScheduledLater=!isDue && (l.day_offset!==null || l.state==='mastered') && sequence.every(passed)
     const total=isDue?1:sequence.length
     const done=isDue?0:isScheduledLater?total:sequence.filter(passed).length
     blocks.push({
@@ -242,11 +243,12 @@ export async function daily(env:Env,s:Student,t=now()){
     if(seen.has(l.skill_id)) continue
     seen.add(l.skill_id)
     const isDue=l.due_at!==null && l.due_at<=t
-    if(!isDue && (l.day_offset || l.state==='mastered')) continue
     const past=history.filter(h=>h.skill_id===l.skill_id)
+    const {sequence,retention,passed}=planUnit(l,past,skipped)
+    // R16: a unit waiting for its next review still serves questions added after it was finished (new chapter parts).
+    if(!isDue && (l.day_offset || l.state==='mastered') && sequence.every(passed)) continue
     const last=past[0]
     if(!isDue && last && !last.correct && last.cycle===2 && day(last.submitted_at)===day(t) && forced!==l) continue
-    const {sequence,retention,passed}=planUnit(l,past,skipped)
     if(isDue){
       const dueIdx=[3,7,14].indexOf(l.day_offset)
       const q=retention[(dueIdx>=0?dueIdx:0)%retention.length]
@@ -259,7 +261,8 @@ export async function daily(env:Env,s:Student,t=now()){
     }
     if(sequence.every(passed)) continue
     const q=sequence.find(q=>!passed(q))??sequence.at(-1)!
-    const next=issue(db,id,l,q,t,l.day_offset)
+    // R16: only a due review is a review; a new chapter question of a unit waiting for review is ordinary work.
+    const next=issue(db,id,l,q,t,null)
     await db.batch([...actions,next.insert])
     const meta=await enrichMeta(next.row)
     return {day:day(t),item:item(next.row,null,await shuffleSeed(secret,next.row.instance_id)),blocks,schedule,...meta}

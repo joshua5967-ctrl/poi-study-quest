@@ -961,6 +961,1465 @@
           ]
         }
       ]
+    },
+    {
+      "questionId": "wu2",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "50",
+        "fifty"
+      ],
+      "tutorNote": {
+        "rationale": "Warm-up: decimal place value, the base-10 idea that binary place value builds on.",
+        "source": "Asas Sains Komputer Tingkatan 1 Bab 1 & 2: Pemikiran Komputasional dan Perwakilan Data"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "5"
+          ],
+          "hint": "Find which place the digit sits in (ones, tens or hundreds), then multiply the digit by that place value."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "500",
+            "5000"
+          ],
+          "hint": "Find which place the digit sits in (ones, tens or hundreds), then multiply the digit by that place value."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Find which place the digit sits in (ones, tens or hundreds), then multiply the digit by that place value."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu2_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "In the decimal number 748, how much is the digit 4 worth? Type only the number."
+          },
+          "acceptedAnswers": [
+            "40",
+            "forty"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "4"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "400",
+                "4000"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu2_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "In the decimal number 691, how much is the digit 6 worth? Type only the number."
+          },
+          "acceptedAnswers": [
+            "600",
+            "six hundred"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "6"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "60",
+                "6000"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "wu3",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "16"
+      ],
+      "tutorNote": {
+        "rationale": "Warm-up: doubling sequences, needed for binary place values.",
+        "source": "Asas Sains Komputer Tingkatan 1 Bab 1 & 2: Pemikiran Komputasional dan Perwakilan Data"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "12"
+          ],
+          "hint": "Look at how each number changes to become the next one, then do the same change again."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "10",
+            "9"
+          ],
+          "hint": "Look at how each number changes to become the next one, then do the same change again."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Look at how each number changes to become the next one, then do the same change again."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "What number comes next: 3, 6, 12, 24, ___ ?",
+            "options": [
+              "48",
+              "30",
+              "36",
+              "27"
+            ]
+          },
+          "acceptedAnswers": [
+            "48"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "36"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "30",
+                "27"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "What number comes next: 5, 10, 20, 40, ___ ?",
+            "options": [
+              "80",
+              "50",
+              "60",
+              "45"
+            ]
+          },
+          "acceptedAnswers": [
+            "80"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "60"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "50",
+                "45"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "A map with only main roads"
+      ],
+      "tutorNote": {
+        "rationale": "Teach step: recognise an example of each CT technique (Decomposition, Pattern Recognition, Abstraction).",
+        "source": "Asas Sains Komputer Tingkatan 1 Bab 1 & 2: Pemikiran Komputasional dan Perwakilan Data"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Listing jobs for sports day",
+            "Seeing rain every afternoon"
+          ],
+          "hint": "Recall the job of the named technique: split, spot a repeat, keep key details, or list steps. Then find the choice doing that job."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Steps to wash your hands"
+          ],
+          "hint": "Recall the job of the named technique: split, spot a repeat, keep key details, or list steps. Then find the choice doing that job."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Recall the job of the named technique: split, spot a repeat, keep key details, or list steps. Then find the choice doing that job."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which of these is an example of DECOMPOSITION?",
+            "options": [
+              "Splitting a game into levels",
+              "An icon with no details",
+              "Noticing buses come hourly",
+              "Steps to tie a shoe"
+            ]
+          },
+          "acceptedAnswers": [
+            "Splitting a game into levels"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "An icon with no details",
+                "Noticing buses come hourly"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Steps to tie a shoe"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which of these is an example of PATTERN RECOGNITION?",
+            "options": [
+              "Seeing scores rise each week",
+              "Dividing an essay into parts",
+              "A logo with few details",
+              "Steps to boil an egg"
+            ]
+          },
+          "acceptedAnswers": [
+            "Seeing scores rise each week"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Dividing an essay into parts",
+                "A logo with few details"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Steps to boil an egg"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Pattern recognition"
+      ],
+      "tutorNote": {
+        "rationale": "Identify Pattern Recognition in everyday situations.",
+        "source": "Asas Sains Komputer Tingkatan 1 Bab 1 & 2: Pemikiran Komputasional dan Perwakilan Data"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Abstraction"
+          ],
+          "hint": "Ask what the person is doing with the information: splitting it, spotting something that happens again and again, hiding detail, or ordering steps."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Decomposition",
+            "Algorithm"
+          ],
+          "hint": "Ask what the person is doing with the information: splitting it, spotting something that happens again and again, hiding detail, or ordering steps."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Ask what the person is doing with the information: splitting it, spotting something that happens again and again, hiding detail, or ordering steps."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling sees that her phone battery always drops fastest on days she plays games. Which CT technique is this?",
+            "options": [
+              "Decomposition",
+              "Pattern recognition",
+              "Algorithm",
+              "Abstraction"
+            ]
+          },
+          "acceptedAnswers": [
+            "Pattern recognition"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Abstraction"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Decomposition",
+                "Algorithm"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Comparing three past-year papers, Ali finds that a fractions question appears in every paper. Which CT technique is this?",
+            "options": [
+              "Abstraction",
+              "Algorithm",
+              "Pattern recognition",
+              "Decomposition"
+            ]
+          },
+          "acceptedAnswers": [
+            "Pattern recognition"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Abstraction"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Decomposition",
+                "Algorithm"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa3",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Too vague"
+      ],
+      "tutorNote": {
+        "rationale": "Algorithms must be precise and unambiguous; spot a step that is not.",
+        "source": "Asas Sains Komputer Tingkatan 1 Bab 1 & 2: Pemikiran Komputasional dan Perwakilan Data"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Too short"
+          ],
+          "hint": "Ask: would two different people do exactly the same thing from this step?"
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Uses English",
+            "Has a verb"
+          ],
+          "hint": "Ask: would two different people do exactly the same thing from this step?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Ask: would two different people do exactly the same thing from this step?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "A robot's algorithm says: \"Walk a bit, then turn.\" What is wrong with this step?",
+            "options": [
+              "Too short",
+              "Too vague",
+              "Has a verb",
+              "Uses English"
+            ]
+          },
+          "acceptedAnswers": [
+            "Too vague"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Too short"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Uses English",
+                "Has a verb"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "A cake recipe step says: \"Bake until it looks okay.\" What is wrong with this step?",
+            "options": [
+              "Has a verb",
+              "Uses English",
+              "Too vague",
+              "Too short"
+            ]
+          },
+          "acceptedAnswers": [
+            "Too vague"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Too short"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Uses English",
+                "Has a verb"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa4",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Abstraction"
+      ],
+      "tutorNote": {
+        "rationale": "Harder: tell apart Decomposition, Abstraction and Algorithm in app and robot design.",
+        "source": "Asas Sains Komputer Tingkatan 1 Bab 1 & 2: Pemikiran Komputasional dan Perwakilan Data"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Decomposition"
+          ],
+          "hint": "Ignore the topic of the story and look only at the action: is it splitting, hiding unneeded detail, or giving exact ordered instructions?"
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Algorithm",
+            "Pattern recognition"
+          ],
+          "hint": "Ignore the topic of the story and look only at the action: is it splitting, hiding unneeded detail, or giving exact ordered instructions?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Ignore the topic of the story and look only at the action: is it splitting, hiding unneeded detail, or giving exact ordered instructions?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah writes numbered instructions for a robot: move 3 squares forward, turn left, move 2 squares, stop. Which CT technique is this?",
+            "options": [
+              "Abstraction",
+              "Algorithm",
+              "Decomposition",
+              "Pattern recognition"
+            ]
+          },
+          "acceptedAnswers": [
+            "Algorithm"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Decomposition"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Abstraction",
+                "Pattern recognition"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Before building a school website, Siva splits it into a home page, a news page and a contact page. Which CT technique is this?",
+            "options": [
+              "Algorithm",
+              "Decomposition",
+              "Pattern recognition",
+              "Abstraction"
+            ]
+          },
+          "acceptedAnswers": [
+            "Decomposition"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Algorithm"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Abstraction",
+                "Pattern recognition"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "13",
+        "thirteen"
+      ],
+      "tutorNote": {
+        "rationale": "Teach step: convert a 4-bit binary number to decimal using place values.",
+        "source": "Asas Sains Komputer Tingkatan 1 Bab 1 & 2: Pemikiran Komputasional dan Perwakilan Data"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "reversed_bits",
+          "match": [
+            "11"
+          ],
+          "hint": "Write the place values above each bit, starting from the right, then add only the ones that sit above a 1."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "3",
+            "1101"
+          ],
+          "hint": "Write the place values above each bit, starting from the right, then add only the ones that sit above a 1."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Write the place values above each bit, starting from the right, then add only the ones that sit above a 1."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb1_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "What is the decimal value of the binary number 0011? Type only the number."
+          },
+          "acceptedAnswers": [
+            "3",
+            "three"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "reversed_bits",
+              "match": [
+                "12"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "2",
+                "11"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb1_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "What is the decimal value of the binary number 1110? Type only the number."
+          },
+          "acceptedAnswers": [
+            "14",
+            "fourteen"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "reversed_bits",
+              "match": [
+                "7"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "3",
+                "1110"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "1010"
+      ],
+      "tutorNote": {
+        "rationale": "Convert a decimal number (up to 15) to 4-bit binary.",
+        "source": "Asas Sains Komputer Tingkatan 1 Bab 1 & 2: Pemikiran Komputasional dan Perwakilan Data"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "reversed_bits",
+          "match": [
+            "0101"
+          ],
+          "hint": "Pick place values that add up exactly to the target number, then put a 1 under each one you used and a 0 everywhere else."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "1100",
+            "1001"
+          ],
+          "hint": "Pick place values that add up exactly to the target number, then put a 1 under each one you used and a 0 everywhere else."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Pick place values that add up exactly to the target number, then put a 1 under each one you used and a 0 everywhere else."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which 4-bit binary number equals decimal 5?",
+            "options": [
+              "0110",
+              "0101",
+              "1010",
+              "0011"
+            ]
+          },
+          "acceptedAnswers": [
+            "0101"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "reversed_bits",
+              "match": [
+                "1010"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "0110",
+                "0011"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which 4-bit binary number equals decimal 11?",
+            "options": [
+              "1101",
+              "0111",
+              "1011",
+              "1110"
+            ]
+          },
+          "acceptedAnswers": [
+            "1011"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "reversed_bits",
+              "match": [
+                "1101"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "0111",
+                "1110"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb3",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "18",
+        "eighteen"
+      ],
+      "tutorNote": {
+        "rationale": "Convert a 5-bit binary number to decimal.",
+        "source": "Asas Sains Komputer Tingkatan 1 Bab 1 & 2: Pemikiran Komputasional dan Perwakilan Data"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "missed_fifth_bit",
+          "match": [
+            "2",
+            "10"
+          ],
+          "hint": "Write all five place values above the bits, doubling as you move left, then add only the values above a 1."
+        },
+        {
+          "misconceptionId": "read_as_decimal",
+          "match": [
+            "10010"
+          ],
+          "hint": "Write all five place values above the bits, doubling as you move left, then add only the values above a 1."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Write all five place values above the bits, doubling as you move left, then add only the values above a 1."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb3_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "What is the decimal value of the 5-bit binary number 10101? Type only the number."
+          },
+          "acceptedAnswers": [
+            "21",
+            "twenty-one",
+            "twenty one"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "missed_fifth_bit",
+              "match": [
+                "5",
+                "13"
+              ]
+            },
+            {
+              "misconceptionId": "read_as_decimal",
+              "match": [
+                "10101"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb3_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "What is the decimal value of the 5-bit binary number 11000? Type only the number."
+          },
+          "acceptedAnswers": [
+            "24",
+            "twenty-four",
+            "twenty four"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "missed_fifth_bit",
+              "match": [
+                "8",
+                "16"
+              ]
+            },
+            {
+              "misconceptionId": "read_as_decimal",
+              "match": [
+                "11000"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb4",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "10011"
+      ],
+      "tutorNote": {
+        "rationale": "Harder: convert a decimal number (16 to 31) to 5-bit binary.",
+        "source": "Asas Sains Komputer Tingkatan 1 Bab 1 & 2: Pemikiran Komputasional dan Perwakilan Data"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "reversed_bits",
+          "match": [
+            "11001"
+          ],
+          "hint": "Take away the biggest place value that fits, write a 1 there, and keep going right; write a 0 for each place you skip."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "0011",
+            "1011"
+          ],
+          "hint": "Take away the biggest place value that fits, write a 1 there, and keep going right; write a 0 for each place you skip."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Take away the biggest place value that fits, write a 1 there, and keep going right; write a 0 for each place you skip."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb4_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Write the decimal number 22 as a 5-bit binary number. Type only the 5 digits."
+          },
+          "acceptedAnswers": [
+            "10110"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "reversed_bits",
+              "match": [
+                "01101"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "0110",
+                "1110"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb4_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Write the decimal number 25 as a 5-bit binary number. Type only the 5 digits."
+          },
+          "acceptedAnswers": [
+            "11001"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "reversed_bits",
+              "match": [
+                "10011"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "1001",
+                "11010"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch3",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "1111"
+      ],
+      "tutorNote": {
+        "rationale": "Stretch: combine Pattern Recognition (Part A) with binary-decimal conversion (Part B).",
+        "source": "Asas Sains Komputer Tingkatan 1 Bab 1 & 2: Pemikiran Komputasional dan Perwakilan Data"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_rule",
+          "match": [
+            "1110",
+            "1000"
+          ],
+          "hint": "Change each value to decimal, find how the numbers grow, then turn the next value back into four bits."
+        },
+        {
+          "misconceptionId": "decimal_answer",
+          "match": [
+            "15"
+          ],
+          "hint": "Change each value to decimal, find how the numbers grow, then turn the next value back into four bits."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Change each value to decimal, find how the numbers grow, then turn the next value back into four bits."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch3_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Look at this binary sequence: 0011, 0101, 0111, ____. What comes next? Type the 4 binary digits."
+          },
+          "acceptedAnswers": [
+            "1001"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_rule",
+              "match": [
+                "1000",
+                "1011"
+              ]
+            },
+            {
+              "misconceptionId": "decimal_answer",
+              "match": [
+                "9"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch3_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Look at this binary sequence: 0010, 0100, 0110, ____. What comes next? Type the 4 binary digits."
+          },
+          "acceptedAnswers": [
+            "1000"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_rule",
+              "match": [
+                "0111",
+                "1010"
+              ]
+            },
+            {
+              "misconceptionId": "decimal_answer",
+              "match": [
+                "8"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz2",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "10",
+        "ten"
+      ],
+      "tutorNote": {
+        "rationale": "Transfer: read a real-life ON/OFF code as binary and convert to decimal.",
+        "source": "Asas Sains Komputer Tingkatan 1 Bab 1 & 2: Pemikiran Komputasional dan Perwakilan Data"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "reversed_bits",
+          "match": [
+            "5"
+          ],
+          "hint": "Write a bit for each light from left to right, put the place values above them, and add the values above each ON light."
+        },
+        {
+          "misconceptionId": "counted_lights",
+          "match": [
+            "2",
+            "1010"
+          ],
+          "hint": "Write a bit for each light from left to right, put the place values above them, and add the values above each ON light."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Write a bit for each light from left to right, put the place values above them, and add the values above each ON light."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz2_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "A row of 4 lights on a game board shows a binary code (ON = 1, OFF = 0). From left to right they show OFF, ON, ON, ON. What decimal number is this? Type only the number."
+          },
+          "acceptedAnswers": [
+            "7",
+            "seven"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "reversed_bits",
+              "match": [
+                "14"
+              ]
+            },
+            {
+              "misconceptionId": "counted_lights",
+              "match": [
+                "3",
+                "0111"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz2_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "A row of 4 lights on a shop sign shows a binary code (ON = 1, OFF = 0). From left to right they show ON, ON, OFF, OFF. What decimal number is this? Type only the number."
+          },
+          "acceptedAnswers": [
+            "12",
+            "twelve"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "reversed_bits",
+              "match": [
+                "3"
+              ]
+            },
+            {
+              "misconceptionId": "counted_lights",
+              "match": [
+                "2",
+                "1100"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz3",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "Wrong step order"
+      ],
+      "tutorNote": {
+        "rationale": "Transfer: debug an everyday algorithm whose steps are out of sequence.",
+        "source": "Asas Sains Komputer Tingkatan 1 Bab 1 & 2: Pemikiran Komputasional dan Perwakilan Data"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Too many steps"
+          ],
+          "hint": "Picture yourself doing each step in the order given, and ask whether any step happens too early."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Needs more colour",
+            "Nothing is wrong"
+          ],
+          "hint": "Picture yourself doing each step in the order given, and ask whether any step happens too early."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Picture yourself doing each step in the order given, and ask whether any step happens too early."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva writes an algorithm to take a photo: 1. Press the shutter button. 2. Point the camera at the view. 3. Switch on the camera. What is wrong with it?",
+            "options": [
+              "Nothing is wrong",
+              "Wrong step order",
+              "Too many steps",
+              "Needs more colour"
+            ]
+          },
+          "acceptedAnswers": [
+            "Wrong step order"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Too many steps"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Needs more colour",
+                "Nothing is wrong"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah writes an algorithm to send a text message: 1. Press Send. 2. Type the message. 3. Open the chat. What is wrong with it?",
+            "options": [
+              "Too many steps",
+              "Needs more colour",
+              "Nothing is wrong",
+              "Wrong step order"
+            ]
+          },
+          "acceptedAnswers": [
+            "Wrong step order"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Too many steps"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Needs more colour",
+                "Nothing is wrong"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz4",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "32",
+        "thirty-two",
+        "thirty two"
+      ],
+      "tutorNote": {
+        "rationale": "Transfer: bits and bytes in a real text message.",
+        "source": "Asas Sains Komputer Tingkatan 1 Bab 1 & 2: Pemikiran Komputasional dan Perwakilan Data"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "forgot_multiply",
+          "match": [
+            "4"
+          ],
+          "hint": "Count the letters to get the number of bytes, then change bytes into bits."
+        },
+        {
+          "misconceptionId": "wrong_factor",
+          "match": [
+            "16",
+            "40"
+          ],
+          "hint": "Count the letters to get the number of bytes, then change bytes into bits."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Count the letters to get the number of bytes, then change bytes into bits."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz4_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "A phone stores each letter of a text message in 1 byte. How many bits are needed for the 5-letter word KELAS? Type only the number."
+          },
+          "acceptedAnswers": [
+            "40",
+            "forty"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "forgot_multiply",
+              "match": [
+                "5"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_factor",
+              "match": [
+                "20",
+                "50"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz4_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "A phone stores each letter of a text message in 1 byte. How many bits are needed for the 7-letter word SEKOLAH? Type only the number."
+          },
+          "acceptedAnswers": [
+            "56",
+            "fifty-six",
+            "fifty six"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "forgot_multiply",
+              "match": [
+                "7"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_factor",
+              "match": [
+                "28",
+                "70"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "tb1",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "open_reflection"
+      ],
+      "tutorNote": {
+        "rationale": "Teach-back: the child explains binary conversion and CT techniques in their own words.",
+        "source": "Asas Sains Komputer Tingkatan 1 Bab 1 & 2: Pemikiran Komputasional dan Perwakilan Data"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Great effort! Use your own words, go step by step, and give one small example."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "tb1_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Explain in your own words how to change a decimal number into binary, step by step.",
+            "clarification": "Say the steps in order and give one small example, as if you are teaching a friend."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "tb1_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Explain in your own words how Computational Thinking techniques help you solve a problem, with one example from today.",
+            "clarification": "Say the steps in order and give one small example, as if you are teaching a friend."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
     }
   ]
 }

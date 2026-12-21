@@ -43,7 +43,10 @@ export type LifeQuestResult={
 
 function isLowEffortLifeQuest(answer:string):boolean{
   const clean=answer.trim().toLowerCase()
-  const words=clean.split(/\s+/).filter(Boolean)
+  // R16: Chinese is written without spaces, so each Chinese character counts as one word; 6+ is a real answer.
+  const cjk=(clean.match(/[\u3400-\u9fff]/g)??[]).length
+  const words=[...clean.replace(/[\u3400-\u9fff]/g,' ').split(/\s+/).filter(Boolean),...Array(cjk).fill('字')]
+  if(cjk>0) return words.length<6 || /^(不知道|没有|不会|随便)$/.test(clean)
   const junk=/^(idk|dunno|don't know|dont know|nothing|none|boring|whatever|no idea|ok|okay|yes|no|asdf+|qwerty+|test|hi|hello|\.+)$/.test(clean)
   const negative=/\b(give up|waste all|steal|don't care|dont care|hate this|stupid|useless)\b/.test(clean) && words.length<12
   return junk || negative || words.length<4 || clean.length<16

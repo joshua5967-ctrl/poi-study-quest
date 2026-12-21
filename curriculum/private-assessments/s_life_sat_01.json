@@ -502,6 +502,384 @@
           ]
         }
       ]
+    },
+    {
+      "questionId": "wu2",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "open_reflection"
+      ],
+      "tutorNote": {
+        "rationale": "Thinking back: personal value judgement and honest review of a past purchase.",
+        "source": "Weekend Life Quest · Saturday: Real-World Thinking & Smart Decisions"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "There is no right or wrong answer — just share what you honestly think in your own words, with one real example."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu2_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "What is the best thing you ever spent your own money on, and what made it worth it?",
+            "clarification": "In simple words: Remember something you paid for recently — a snack, a game item, stationery, anything. Looking back now, was it a good use of your money or not? Tell us why."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu2_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Is there something you bought that you later regretted? What would you choose instead now?",
+            "clarification": "In simple words: Remember something you paid for recently — a snack, a game item, stationery, anything. Looking back now, was it a good use of your money or not? Tell us why."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "open_reflection"
+      ],
+      "tutorNote": {
+        "rationale": "Part A (value vs price): separating the price tag from the real benefit.",
+        "source": "Weekend Life Quest · Saturday: Real-World Thinking & Smart Decisions"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "There is no right or wrong answer — just share what you honestly think in your own words, with one real example."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa1_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "What is one free or very cheap thing in your life that you would hate to lose? Why is it so valuable to you?",
+            "clarification": "In simple words: Some cheap things help you every day, like a good pen or a library card. Some costly things get boring fast. Give one example of each and explain what makes the difference."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa1_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Have you ever paid a lot for something that you hardly used? What made its value lower than its price?",
+            "clarification": "In simple words: Some cheap things help you every day, like a good pen or a library card. Some costly things get boring fast. Give one example of each and explain what makes the difference."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "open_reflection"
+      ],
+      "tutorNote": {
+        "rationale": "Part A (value vs price): needs vs wants and peer influence on spending.",
+        "source": "Weekend Life Quest · Saturday: Real-World Thinking & Smart Decisions"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "There is no right or wrong answer — just share what you honestly think in your own words, with one real example."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa2_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "If you waited one week before buying something you want, what usually happens to how much you want it? Give an example.",
+            "clarification": "In simple words: Maybe friends all got the same shoes, phone case or game skin. How do you check if YOU really need it, or if it is just the hype? Share an example and the test you use."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa2_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Think of a time you almost bought something because it was trending. What made you buy it or stop?",
+            "clarification": "In simple words: Maybe friends all got the same shoes, phone case or game skin. How do you check if YOU really need it, or if it is just the hype? Share an example and the test you use."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "open_reflection"
+      ],
+      "tutorNote": {
+        "rationale": "Part B (independence): self-reliance growth and how the child learns new life skills.",
+        "source": "Weekend Life Quest · Saturday: Real-World Thinking & Smart Decisions"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "There is no right or wrong answer — just share what you honestly think in your own words, with one real example."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb1_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "What is one task at home you could take over fully by yourself this month? Why that one?",
+            "clarification": "In simple words: Maybe you can now cook a simple meal, take the bus, fix your bicycle or plan your homework without reminders. What is it, and what helped you get there?"
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb1_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Which everyday skill do you most want to learn to do alone, and what is stopping you right now?",
+            "clarification": "In simple words: Maybe you can now cook a simple meal, take the bus, fix your bicycle or plan your homework without reminders. What is it, and what helped you get there?"
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "open_reflection"
+      ],
+      "tutorNote": {
+        "rationale": "Part B (independence): independent judgement under peer pressure.",
+        "source": "Weekend Life Quest · Saturday: Real-World Thinking & Smart Decisions"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "There is no right or wrong answer — just share what you honestly think in your own words, with one real example."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb2_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "When your group wants to do something you are not sure about, how do you decide whether to join in? Give an example.",
+            "clarification": "In simple words: Maybe everyone picked one activity, food or game and you went another way. What did you choose, why, and how did it feel to stand on your own?"
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb2_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Who do you go to for advice on big choices, and when do you prefer to decide alone? Why?",
+            "clarification": "In simple words: Maybe everyone picked one activity, food or game and you went another way. What did you choose, why, and how did it feel to stand on your own?"
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch3",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "open_reflection"
+      ],
+      "tutorNote": {
+        "rationale": "Challenge (value + independence): balancing short-term fun, long-term value and peer pressure.",
+        "source": "Weekend Life Quest · Saturday: Real-World Thinking & Smart Decisions"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "There is no right or wrong answer — just share what you honestly think in your own words, with one real example."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch3_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "If a friend offered to sell you their used game console for half the shop price, what would you check before saying yes?",
+            "clarification": "In simple words: You worked hard to save RM80. Your friends say \"Come on, let us spend it today!\" Would you join, save it, or find a middle way? Explain how you would weigh the fun now against what you are saving for."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch3_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Your cousin says you should spend your savings on the latest phone. What questions would you ask yourself before you decide?",
+            "clarification": "In simple words: You worked hard to save RM80. Your friends say \"Come on, let us spend it today!\" Would you join, save it, or find a middle way? Explain how you would weigh the fun now against what you are saving for."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "tb1",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "open_reflection"
+      ],
+      "tutorNote": {
+        "rationale": "Teach-back: turning reflections on value and independence into one concrete action.",
+        "source": "Weekend Life Quest · Saturday: Real-World Thinking & Smart Decisions"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "There is no right or wrong answer — just share what you honestly think in your own words, with one real example."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "tb1_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "What is one smart-money or decision habit you will try this week, and why does it matter to you?",
+            "clarification": "In simple words: Think about everything we talked about today — value, needs and wants, and thinking for yourself. Choose one small thing you will try this week and tell us why it matters to you."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "tb1_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Which idea from today will you actually use this week, and in what situation?",
+            "clarification": "In simple words: Think about everything we talked about today — value, needs and wants, and thinking for yourself. Choose one small thing you will try this week and tell us why it matters to you."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
     }
   ]
 }

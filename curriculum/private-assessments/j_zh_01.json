@@ -955,6 +955,1629 @@
           ]
         }
       ]
+    },
+    {
+      "questionId": "wu2",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        {
+          "simplified": "谢谢",
+          "traditional": "謝謝",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Warm-up: recalls basic polite expressions (Year 1–3 vocabulary) used every day at school.",
+        "source": "KSSR Semakan Bahasa Cina Tahun 4 SK Unit 1: Our School (school and everyday vocabulary)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "polite_word_mixup",
+          "match": [
+            "再见",
+            "你好",
+            "早上好"
+          ],
+          "hint": "想一想这个词语在什么时候说：见面、分开、道歉还是感谢？"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "想一想这个词语在什么时候说：见面、分开、道歉还是感谢？"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "放学了，你和朋友分开回家时说什么？",
+            "options": [
+              "再见",
+              "谢谢",
+              "你好",
+              "对不起"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "再见",
+              "traditional": "再見",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "polite_word_mixup",
+              "match": [
+                "谢谢",
+                "你好",
+                "对不起"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "哪一个词语的意思是 sorry？",
+            "options": [
+              "对不起",
+              "你好",
+              "谢谢",
+              "再见"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "对不起",
+              "traditional": "對不起",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "polite_word_mixup",
+              "match": [
+                "你好",
+                "谢谢",
+                "再见"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "wu3",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        {
+          "simplified": "妈妈",
+          "traditional": "媽媽",
+          "reviewed": true
+        },
+        {
+          "simplified": "mama",
+          "traditional": "ma ma",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Warm-up: recalls a familiar two-character family word with a repeated character.",
+        "source": "KSSR Semakan Bahasa Cina Tahun 4 SK Unit 1: Our School (school and everyday vocabulary)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "single_character_only",
+          "match": [
+            "妈",
+            "媽",
+            "ma"
+          ],
+          "hint": "这个称呼由两个一样的字组成，写完后检查有没有写两次。"
+        },
+        {
+          "misconceptionId": "wrong_family_member",
+          "match": [
+            "爸爸",
+            "姐姐",
+            "哥哥"
+          ],
+          "hint": "先想一想这是家里的哪一个人，再写出称呼。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "这个称呼由两个一样的字组成，写完后检查有没有写两次。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu3_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "请写出“father”的中文词语（简体、繁体或拼音都可以）："
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "爸爸",
+              "traditional": "爸爸",
+              "reviewed": true
+            },
+            {
+              "simplified": "baba",
+              "traditional": "ba ba",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "single_character_only",
+              "match": [
+                "爸",
+                "ba"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_family_member",
+              "match": [
+                "妈妈",
+                "媽媽",
+                "哥哥"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu3_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "请写出“younger brother”的中文词语（简体、繁体或拼音都可以）："
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "弟弟",
+              "traditional": "弟弟",
+              "reviewed": true
+            },
+            {
+              "simplified": "didi",
+              "traditional": "di di",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "single_character_only",
+              "match": [
+                "弟",
+                "di"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_family_member",
+              "match": [
+                "哥哥",
+                "妹妹"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        {
+          "simplified": "操场",
+          "traditional": "操場",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Part A (school places): matches a school place word to its meaning.",
+        "source": "KSSR Semakan Bahasa Cina Tahun 4 SK Unit 1: Our School (school and everyday vocabulary)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_school_place",
+          "match": [
+            "食堂",
+            "课室",
+            "厕所"
+          ],
+          "hint": "先找出题目说的活动，再想一想这件事在学校的哪个地方做。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "先找出题目说的活动，再想一想这件事在学校的哪个地方做。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "体育课时，我们在哪里跑步和踢球？",
+            "options": [
+              "操场",
+              "图书馆",
+              "课室",
+              "办公室"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "操场",
+              "traditional": "操場",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_school_place",
+              "match": [
+                "图书馆",
+                "课室",
+                "办公室"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "哪一个词语的意思是 toilet？",
+            "options": [
+              "厕所",
+              "操场",
+              "食堂",
+              "礼堂"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "厕所",
+              "traditional": "廁所",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_school_place",
+              "match": [
+                "操场",
+                "食堂",
+                "礼堂"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        {
+          "simplified": "礼堂",
+          "traditional": "禮堂",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Part A (school places): recognises the school hall and the office.",
+        "source": "KSSR Semakan Bahasa Cina Tahun 4 SK Unit 1: Our School (school and everyday vocabulary)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_school_place",
+          "match": [
+            "厕所",
+            "操场"
+          ],
+          "hint": "想一想题目里的人在那里做什么，再选出合适的地方。"
+        },
+        {
+          "misconceptionId": "object_not_place",
+          "match": [
+            "书包"
+          ],
+          "hint": "题目问的是一个地方，不是一样物品。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "想一想题目里的人在那里做什么，再选出合适的地方。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "全校同学一起集会、看表演的大地方是哪里？",
+            "options": [
+              "礼堂",
+              "厕所",
+              "课室",
+              "铅笔"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "礼堂",
+              "traditional": "禮堂",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_school_place",
+              "match": [
+                "厕所",
+                "课室"
+              ]
+            },
+            {
+              "misconceptionId": "object_not_place",
+              "match": [
+                "铅笔"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "校长和老师们工作的房间是哪里？",
+            "options": [
+              "办公室",
+              "食堂",
+              "厕所",
+              "雨伞"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "办公室",
+              "traditional": "辦公室",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_school_place",
+              "match": [
+                "食堂",
+                "厕所"
+              ]
+            },
+            {
+              "misconceptionId": "object_not_place",
+              "match": [
+                "雨伞"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa3",
+      "tag": "practice",
+      "acceptedAnswers": [
+        {
+          "simplified": "操场",
+          "traditional": "操場",
+          "reviewed": true
+        },
+        {
+          "simplified": "caochang",
+          "traditional": "cao chang",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Part A (school places): writes a two-character school place word from memory.",
+        "source": "KSSR Semakan Bahasa Cina Tahun 4 SK Unit 1: Our School (school and everyday vocabulary)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "incomplete_word",
+          "match": [
+            "操",
+            "场",
+            "場"
+          ],
+          "hint": "先念出这个地方的名称，再检查是不是写了完整的两个字。"
+        },
+        {
+          "misconceptionId": "wrong_school_place",
+          "match": [
+            "食堂",
+            "礼堂"
+          ],
+          "hint": "想一想在那里做什么，再写出那个地方的名称。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "先念出这个地方的名称，再检查是不是写了完整的两个字。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa3_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "我们每天坐在哪里上课？请写出两个字的中文词语（简体、繁体或拼音都可以）："
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "课室",
+              "traditional": "課室",
+              "reviewed": true
+            },
+            {
+              "simplified": "教室",
+              "traditional": "教室",
+              "reviewed": true
+            },
+            {
+              "simplified": "keshi",
+              "traditional": "ke shi",
+              "reviewed": true
+            },
+            {
+              "simplified": "jiaoshi",
+              "traditional": "jiao shi",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "incomplete_word",
+              "match": [
+                "课",
+                "課",
+                "室"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_school_place",
+              "match": [
+                "食堂",
+                "操场"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa3_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "请写出“toilet”的中文词语（简体、繁体或拼音都可以）："
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "厕所",
+              "traditional": "廁所",
+              "reviewed": true
+            },
+            {
+              "simplified": "cesuo",
+              "traditional": "ce suo",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "incomplete_word",
+              "match": [
+                "厕",
+                "廁",
+                "所"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_school_place",
+              "match": [
+                "课室",
+                "食堂"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa4",
+      "tag": "practice",
+      "acceptedAnswers": [
+        {
+          "simplified": "办公室",
+          "traditional": "辦公室",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Part A (school places): chooses the right place in a sentence (cloze).",
+        "source": "KSSR Semakan Bahasa Cina Tahun 4 SK Unit 1: Our School (school and everyday vocabulary)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "cloze_place_mismatch",
+          "match": [
+            "操场",
+            "厕所",
+            "食堂"
+          ],
+          "hint": "读一读空格前后的词，想一想这件事在学校哪里做。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "读一读空格前后的词，想一想这件事在学校哪里做。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "下课了，我肚子饿，我去____买面包。",
+            "options": [
+              "食堂",
+              "礼堂",
+              "厕所",
+              "操场"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "食堂",
+              "traditional": "食堂",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "cloze_place_mismatch",
+              "match": [
+                "礼堂",
+                "厕所",
+                "操场"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "今天有运动会，同学们在____赛跑。",
+            "options": [
+              "操场",
+              "办公室",
+              "厕所",
+              "图书馆"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "操场",
+              "traditional": "操場",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "cloze_place_mismatch",
+              "match": [
+                "办公室",
+                "厕所",
+                "图书馆"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        {
+          "simplified": "铅笔",
+          "traditional": "鉛筆",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Part B (stationery and everyday items): matches an item word to its meaning.",
+        "source": "KSSR Semakan Bahasa Cina Tahun 4 SK Unit 1: Our School (school and everyday vocabulary)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_object",
+          "match": [
+            "课本",
+            "桌子",
+            "黑板"
+          ],
+          "hint": "先想一想这个东西用来做什么，再选出词语。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "先想一想这个东西用来做什么，再选出词语。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "哪一个词语的意思是 eraser？",
+            "options": [
+              "橡皮擦",
+              "铅笔",
+              "椅子",
+              "水壶"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "橡皮擦",
+              "traditional": "橡皮擦",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_object",
+              "match": [
+                "铅笔",
+                "椅子",
+                "水壶"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "上课时，我们用什么在本子上写字？",
+            "options": [
+              "铅笔",
+              "椅子",
+              "杯子",
+              "雨伞"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "铅笔",
+              "traditional": "鉛筆",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_object",
+              "match": [
+                "椅子",
+                "杯子",
+                "雨伞"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        {
+          "simplified": "椅子",
+          "traditional": "椅子",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Part B (stationery and everyday items): recognises classroom furniture and books.",
+        "source": "KSSR Semakan Bahasa Cina Tahun 4 SK Unit 1: Our School (school and everyday vocabulary)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_object",
+          "match": [
+            "黑板",
+            "铅笔",
+            "雨伞"
+          ],
+          "hint": "先想一想这个东西用来做什么，再选出词语。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "先想一想这个东西用来做什么，再选出词语。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "哪一个词语的意思是 table？",
+            "options": [
+              "桌子",
+              "雨伞",
+              "牙刷",
+              "铅笔"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "桌子",
+              "traditional": "桌子",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_object",
+              "match": [
+                "雨伞",
+                "牙刷",
+                "铅笔"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "哪一个词语的意思是 textbook？",
+            "options": [
+              "课本",
+              "椅子",
+              "杯子",
+              "雨伞"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "课本",
+              "traditional": "課本",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_object",
+              "match": [
+                "椅子",
+                "杯子",
+                "雨伞"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb3",
+      "tag": "practice",
+      "acceptedAnswers": [
+        {
+          "simplified": "杯子",
+          "traditional": "杯子",
+          "reviewed": true
+        },
+        {
+          "simplified": "beizi",
+          "traditional": "bei zi",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Part B (stationery and everyday items): writes a two-character everyday item word.",
+        "source": "KSSR Semakan Bahasa Cina Tahun 4 SK Unit 1: Our School (school and everyday vocabulary)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "incomplete_word",
+          "match": [
+            "杯",
+            "子"
+          ],
+          "hint": "先念出两个音节，再写出完整的两个字。"
+        },
+        {
+          "misconceptionId": "wrong_object",
+          "match": [
+            "水壶",
+            "碗"
+          ],
+          "hint": "想一想这个东西长什么样、用来做什么，再写一次。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "先念出两个音节，再写出完整的两个字。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb3_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "请写出“chair”的中文词语（简体、繁体或拼音都可以）："
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "椅子",
+              "traditional": "椅子",
+              "reviewed": true
+            },
+            {
+              "simplified": "yizi",
+              "traditional": "yi zi",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "incomplete_word",
+              "match": [
+                "椅",
+                "子"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_object",
+              "match": [
+                "桌子"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb3_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "请写出“umbrella”的中文词语（简体、繁体或拼音都可以）："
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "雨伞",
+              "traditional": "雨傘",
+              "reviewed": true
+            },
+            {
+              "simplified": "yusan",
+              "traditional": "yu san",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "incomplete_word",
+              "match": [
+                "雨",
+                "伞",
+                "傘"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_object",
+              "match": [
+                "雨衣"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb4",
+      "tag": "practice",
+      "acceptedAnswers": [
+        {
+          "simplified": "雨伞",
+          "traditional": "雨傘",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Part B (stationery and everyday items): chooses the right item in a daily-life sentence (cloze).",
+        "source": "KSSR Semakan Bahasa Cina Tahun 4 SK Unit 1: Our School (school and everyday vocabulary)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "cloze_object_mismatch",
+          "match": [
+            "牙刷",
+            "课本",
+            "椅子"
+          ],
+          "hint": "找出句子里的动作，再想一想做这个动作要用什么东西。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "找出句子里的动作，再想一想做这个动作要用什么东西。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "早上起床后，我用____刷牙。",
+            "options": [
+              "牙刷",
+              "雨伞",
+              "铅笔",
+              "桌子"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "牙刷",
+              "traditional": "牙刷",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "cloze_object_mismatch",
+              "match": [
+                "雨伞",
+                "铅笔",
+                "桌子"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "天气很热，我把水装进____，带去学校喝。",
+            "options": [
+              "水壶",
+              "橡皮擦",
+              "黑板",
+              "椅子"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "水壶",
+              "traditional": "水壺",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "cloze_object_mismatch",
+              "match": [
+                "橡皮擦",
+                "黑板",
+                "椅子"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch3",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        {
+          "simplified": "课室",
+          "traditional": "課室",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Challenge: links everyday items and actions (Part B) to the right school place (Part A).",
+        "source": "KSSR Semakan Bahasa Cina Tahun 4 SK Unit 1: Our School (school and everyday vocabulary)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "place_item_mismatch",
+          "match": [
+            "操场",
+            "厕所",
+            "食堂"
+          ],
+          "hint": "把句子想象成一幅画，看看人、地方和物品放在一起合不合理。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "把句子想象成一幅画，看看人、地方和物品放在一起合不合理。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "哪一个句子里的地方和物品搭配得最合理？",
+            "options": [
+              "我在食堂用杯子喝水。",
+              "我把礼堂放进书包。",
+              "椅子在操场上踢球。",
+              "我在厕所里吃午饭。"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "我在食堂用杯子喝水。",
+              "traditional": "我在食堂用杯子喝水。",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "place_item_mismatch",
+              "match": [
+                "我把礼堂放进书包。",
+                "椅子在操场上踢球。",
+                "我在厕所里吃午饭。"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "放学了，我把课本和铅笔放进____，然后背着它回家。",
+            "options": [
+              "书包",
+              "礼堂",
+              "办公室",
+              "椅子"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "书包",
+              "traditional": "書包",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "place_item_mismatch",
+              "match": [
+                "礼堂",
+                "办公室",
+                "椅子"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz2",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        {
+          "simplified": "食堂",
+          "traditional": "食堂",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Wrap-up: uses school place words in a real situation (guiding a new pupil).",
+        "source": "KSSR Semakan Bahasa Cina Tahun 4 SK Unit 1: Our School (school and everyday vocabulary)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_school_place",
+          "match": [
+            "图书馆",
+            "办公室",
+            "操场"
+          ],
+          "hint": "听清楚新同学想做什么，再想一想学校哪个地方可以做这件事。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "听清楚新同学想做什么，再想一想学校哪个地方可以做这件事。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "新同学美玲说：“我要找校长。”你带她去哪里？",
+            "options": [
+              "办公室",
+              "食堂",
+              "厕所",
+              "操场"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "办公室",
+              "traditional": "辦公室",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_school_place",
+              "match": [
+                "食堂",
+                "厕所",
+                "操场"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "新同学说：“我想安静地看故事书。”你带他去哪里？",
+            "options": [
+              "图书馆",
+              "操场",
+              "食堂",
+              "厕所"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "图书馆",
+              "traditional": "圖書館",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_school_place",
+              "match": [
+                "操场",
+                "食堂",
+                "厕所"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz3",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        {
+          "simplified": "橡皮擦",
+          "traditional": "橡皮擦",
+          "reviewed": true
+        },
+        {
+          "simplified": "橡皮",
+          "traditional": "橡皮",
+          "reviewed": true
+        },
+        {
+          "simplified": "xiangpica",
+          "traditional": "xiang pi ca",
+          "reviewed": true
+        },
+        {
+          "simplified": "xiangpi",
+          "traditional": "xiang pi",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Wrap-up: writes an everyday item word in a real shopping/school-day context.",
+        "source": "KSSR Semakan Bahasa Cina Tahun 4 SK Unit 1: Our School (school and everyday vocabulary)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "incomplete_word",
+          "match": [
+            "橡",
+            "擦"
+          ],
+          "hint": "先念出这个物品的名称，再检查有没有写完整。"
+        },
+        {
+          "misconceptionId": "wrong_object",
+          "match": [
+            "铅笔",
+            "鉛筆",
+            "尺子"
+          ],
+          "hint": "想一想这个东西用来做什么，再写一次。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "先念出这个物品的名称，再检查有没有写完整。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz3_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "上学前，我把一本 textbook 放进书包。请写出 textbook 的中文词语（简体、繁体或拼音都可以）："
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "课本",
+              "traditional": "課本",
+              "reviewed": true
+            },
+            {
+              "simplified": "keben",
+              "traditional": "ke ben",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "incomplete_word",
+              "match": [
+                "课",
+                "課",
+                "本"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_object",
+              "match": [
+                "书包",
+                "書包",
+                "铅笔"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz3_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "去学校前，我把 water bottle 装满水。请写出 water bottle 的中文词语（简体、繁体或拼音都可以）："
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "水壶",
+              "traditional": "水壺",
+              "reviewed": true
+            },
+            {
+              "simplified": "水瓶",
+              "traditional": "水瓶",
+              "reviewed": true
+            },
+            {
+              "simplified": "shuihu",
+              "traditional": "shui hu",
+              "reviewed": true
+            },
+            {
+              "simplified": "shuiping",
+              "traditional": "shui ping",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "incomplete_word",
+              "match": [
+                "水",
+                "壶",
+                "壺"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_object",
+              "match": [
+                "杯子",
+                "书包"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz4",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        {
+          "simplified": "操场",
+          "traditional": "操場",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Wrap-up: combines school places (A) and everyday items (B) in a school-day routine.",
+        "source": "KSSR Semakan Bahasa Cina Tahun 4 SK Unit 1: Our School (school and everyday vocabulary)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "context_mismatch",
+          "match": [
+            "办公室",
+            "图书馆",
+            "厕所"
+          ],
+          "hint": "找出句子里的动作，想一想需要什么地方或东西。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "找出句子里的动作，想一想需要什么地方或东西。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah 在图书馆看书，她要用什么写笔记？",
+            "options": [
+              "铅笔",
+              "雨伞",
+              "牙刷",
+              "杯子"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "铅笔",
+              "traditional": "鉛筆",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "context_mismatch",
+              "match": [
+                "雨伞",
+                "牙刷",
+                "杯子"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali 口渴了，他在食堂用____喝水。",
+            "options": [
+              "杯子",
+              "黑板",
+              "书包",
+              "铅笔"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "杯子",
+              "traditional": "杯子",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "context_mismatch",
+              "match": [
+                "黑板",
+                "书包",
+                "铅笔"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "tb1",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        {
+          "simplified": "open_reflection",
+          "traditional": "open_reflection",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Teach-back: the child explains the method (think of the use, then find the word) for school places and everyday items.",
+        "source": "KSSR Semakan Bahasa Cina Tahun 4 SK Unit 1: Our School (school and everyday vocabulary)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "你已经学会了很多词语，真棒！简单说说你用的方法就可以了。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "tb1_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "用你自己的话告诉朋友：怎样记住学校地方的中文词语？",
+            "clarification": "说一说你先想什么（比如它的用途），再怎样找出或记住词语。用中文或英文说都可以。"
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "open_reflection",
+              "traditional": "open_reflection",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "tb1_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "用你自己的话说一说：怎样记住日常物品的中文词语？",
+            "clarification": "说一说你先想什么（比如它的用途），再怎样找出或记住词语。用中文或英文说都可以。"
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "open_reflection",
+              "traditional": "open_reflection",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
     }
   ]
 }

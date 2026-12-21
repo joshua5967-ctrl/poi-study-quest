@@ -961,6 +961,1500 @@
           ]
         }
       ]
+    },
+    {
+      "questionId": "wu2",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "bought"
+      ],
+      "tutorNote": {
+        "rationale": "Warm-up: irregular Past Simple forms needed for the tense work in Part A.",
+        "source": "Form 1 English Textbook Unit 1: What Do You Like? (Reading & Grammar)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "added_ed",
+          "match": [
+            "buyed"
+          ],
+          "hint": "This verb is irregular, so adding -ed does not work."
+        },
+        {
+          "misconceptionId": "wrong_verb",
+          "match": [
+            "brought",
+            "buys"
+          ],
+          "hint": "That is a different verb or a present form. Recall the past form of this exact verb."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "This verb is irregular. Recall its special past form instead of adding -ed."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "What is the Past Simple form of \"teach\"?",
+            "options": [
+              "taught",
+              "teached",
+              "thought",
+              "teaches"
+            ]
+          },
+          "acceptedAnswers": [
+            "taught"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "added_ed",
+              "match": [
+                "teached"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_verb",
+              "match": [
+                "thought",
+                "teaches"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "What is the Past Simple form of \"write\"?",
+            "options": [
+              "wrote",
+              "writed",
+              "written",
+              "writes"
+            ]
+          },
+          "acceptedAnswers": [
+            "wrote"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "added_ed",
+              "match": [
+                "writed"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_verb",
+              "match": [
+                "written",
+                "writes"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "wu3",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "because"
+      ],
+      "tutorNote": {
+        "rationale": "Warm-up: the function of common connectors, needed for Part B.",
+        "source": "Form 1 English Textbook Unit 1: What Do You Like? (Reading & Grammar)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_job",
+          "match": [
+            "although",
+            "therefore",
+            "unless"
+          ],
+          "hint": "That connector does a different job. Match the job named in the question."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Ask what job each connector does: give a cause, show an opposite idea, or show an effect."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which connector shows contrast between two ideas?",
+            "options": [
+              "although",
+              "because",
+              "therefore",
+              "and"
+            ]
+          },
+          "acceptedAnswers": [
+            "although"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_job",
+              "match": [
+                "because",
+                "therefore",
+                "and"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which connector introduces a result at the start of a new clause?",
+            "options": [
+              "therefore",
+              "because",
+              "although",
+              "unless"
+            ]
+          },
+          "acceptedAnswers": [
+            "therefore"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_job",
+              "match": [
+                "because",
+                "although",
+                "unless"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "sings"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: Present Simple (third person -s) for a present habit signalled by a time marker.",
+        "source": "Form 1 English Textbook Unit 1: What Do You Like? (Reading & Grammar)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "past_for_habit",
+          "match": [
+            "sang"
+          ],
+          "hint": "The time marker shows a habit happening now, not a finished past event."
+        },
+        {
+          "misconceptionId": "form_error",
+          "match": [
+            "singing",
+            "sing"
+          ],
+          "hint": "A singular subject in the Present Simple needs the -s form, with no -ing."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "The time words show a regular habit now, and the subject is singular. Use the Present Simple with -s."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "These days, my mother ____ to work by LRT every morning.",
+            "options": [
+              "travels",
+              "travelled",
+              "travelling",
+              "travel"
+            ]
+          },
+          "acceptedAnswers": [
+            "travels"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "past_for_habit",
+              "match": [
+                "travelled"
+              ]
+            },
+            {
+              "misconceptionId": "form_error",
+              "match": [
+                "travelling",
+                "travel"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Nowadays, the canteen ____ fresh fruit at recess every day.",
+            "options": [
+              "sells",
+              "sold",
+              "selling",
+              "sell"
+            ]
+          },
+          "acceptedAnswers": [
+            "sells"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "past_for_habit",
+              "match": [
+                "sold"
+              ]
+            },
+            {
+              "misconceptionId": "form_error",
+              "match": [
+                "selling",
+                "sell"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "attended"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: Past Simple (regular and irregular) with finished past time markers.",
+        "source": "Form 1 English Textbook Unit 1: What Do You Like? (Reading & Grammar)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "present_for_past",
+          "match": [
+            "attends"
+          ],
+          "hint": "The time marker shows a finished past event, so a present form does not fit."
+        },
+        {
+          "misconceptionId": "form_error",
+          "match": [
+            "attending",
+            "attend"
+          ],
+          "hint": "An -ing form or base form cannot be the only verb here. Use the Past Simple."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "The time phrase points to a finished moment, so use the Past Simple form. Some verbs are irregular."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "In 2023, my family ____ to Sabah for the school holidays.",
+            "options": [
+              "flew",
+              "flies",
+              "flying",
+              "fly"
+            ]
+          },
+          "acceptedAnswers": [
+            "flew"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "present_for_past",
+              "match": [
+                "flies"
+              ]
+            },
+            {
+              "misconceptionId": "form_error",
+              "match": [
+                "flying",
+                "fly"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Yesterday, the coach ____ us a new passing drill.",
+            "options": [
+              "showed",
+              "shows",
+              "showing",
+              "show"
+            ]
+          },
+          "acceptedAnswers": [
+            "showed"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "present_for_past",
+              "match": [
+                "shows"
+              ]
+            },
+            {
+              "misconceptionId": "form_error",
+              "match": [
+                "showing",
+                "show"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa3",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "forgot"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: producing the correct tense form from a time marker, including irregular past forms.",
+        "source": "Form 1 English Textbook Unit 1: What Do You Like? (Reading & Grammar)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "base_form",
+          "match": [
+            "forget"
+          ],
+          "hint": "You typed the verb without changing it. The time marker tells you to change its form."
+        },
+        {
+          "misconceptionId": "wrong_tense",
+          "match": [
+            "forgets",
+            "forgetted",
+            "forgotten"
+          ],
+          "hint": "That form is for the other tense, or it is not a real irregular form. Check the time marker again."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Find the time marker, decide habit-now or finished-past, then change the verb to that tense. Check irregular forms."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa3_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Type only the correct form of the verb in brackets: \"Every evening, my sister (practise) the piano for an hour.\""
+          },
+          "acceptedAnswers": [
+            "practises",
+            "practices"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "base_form",
+              "match": [
+                "practise",
+                "practice"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_tense",
+              "match": [
+                "practised",
+                "practiced"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa3_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Type only the correct form of the verb in brackets: \"Three weeks ago, we (choose) a new class monitor.\""
+          },
+          "acceptedAnswers": [
+            "chose"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "base_form",
+              "match": [
+                "choose"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_tense",
+              "match": [
+                "chooses",
+                "choosed",
+                "chosen"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa4",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Every Saturday I help at my uncle's stall, but last Saturday I stayed home."
+      ],
+      "tutorNote": {
+        "rationale": "Part A: contrasting Present Simple (habit) and Past Simple (one finished event) in one sentence.",
+        "source": "Form 1 English Textbook Unit 1: What Do You Like? (Reading & Grammar)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "tenses_swapped",
+          "match": [
+            "Every Saturday I helped at my uncle's stall, but last Saturday I stay home.",
+            "Every Saturday I help at my uncle's stall, but last Saturday I stay home."
+          ],
+          "hint": "The tenses are swapped or both the same. Check each verb against its own time marker."
+        },
+        {
+          "misconceptionId": "form_error",
+          "match": [
+            "Every Saturday I am help at my uncle's stall, but last Saturday I stayed home."
+          ],
+          "hint": "\"am\" plus a base verb is not a correct tense form. Use the plain Present Simple for a habit."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Match each half to its own time marker: a habit marker needs the Present Simple, a finished-time marker needs the Past Simple."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pick the sentence where each verb matches its time marker.",
+            "options": [
+              "Joseph usually takes the bus, but yesterday his father drove him to school.",
+              "Joseph usually took the bus, but yesterday his father drives him to school.",
+              "Joseph usually takes the bus, but yesterday his father drive him to school.",
+              "Joseph usually taking the bus, but yesterday his father drove him to school."
+            ]
+          },
+          "acceptedAnswers": [
+            "Joseph usually takes the bus, but yesterday his father drove him to school."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "tenses_swapped",
+              "match": [
+                "Joseph usually took the bus, but yesterday his father drives him to school.",
+                "Joseph usually takes the bus, but yesterday his father drive him to school."
+              ]
+            },
+            {
+              "misconceptionId": "form_error",
+              "match": [
+                "Joseph usually taking the bus, but yesterday his father drove him to school."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which sentence is correct in tense?",
+            "options": [
+              "Mei Ling often bakes cookies, and last week she made a chocolate cake.",
+              "Mei Ling often baked cookies, and last week she makes a chocolate cake.",
+              "Mei Ling often bakes cookies, and last week she make a chocolate cake.",
+              "Mei Ling often baking cookies, and last week she made a chocolate cake."
+            ]
+          },
+          "acceptedAnswers": [
+            "Mei Ling often bakes cookies, and last week she made a chocolate cake."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "tenses_swapped",
+              "match": [
+                "Mei Ling often baked cookies, and last week she makes a chocolate cake.",
+                "Mei Ling often bakes cookies, and last week she make a chocolate cake."
+              ]
+            },
+            {
+              "misconceptionId": "form_error",
+              "match": [
+                "Mei Ling often baking cookies, and last week she made a chocolate cake."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "I stayed indoors because it was raining heavily."
+      ],
+      "tutorNote": {
+        "rationale": "Part B: choosing a connector that matches the logical link (reason, result, contrast).",
+        "source": "Form 1 English Textbook Unit 1: What Do You Like? (Reading & Grammar)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_link",
+          "match": [
+            "I stayed indoors although it was raining heavily.",
+            "I stayed indoors so it was raining heavily."
+          ],
+          "hint": "That connector does the wrong job here. Decide whether the link is a cause, an effect or a surprise."
+        },
+        {
+          "misconceptionId": "reversed_logic",
+          "match": [
+            "Because I stayed indoors, it was raining heavily."
+          ],
+          "hint": "The cause and the effect are the wrong way round. Which event made the other happen?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Decide how the two ideas link (cause, effect or surprise), then check that the connector does that job."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which sentence joins the two ideas logically?",
+            "options": [
+              "The shop was closed, so we went home.",
+              "The shop was closed because we went home.",
+              "The shop was closed although we went home.",
+              "So the shop was closed, we went home."
+            ]
+          },
+          "acceptedAnswers": [
+            "The shop was closed, so we went home."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_link",
+              "match": [
+                "The shop was closed although we went home.",
+                "So the shop was closed, we went home."
+              ]
+            },
+            {
+              "misconceptionId": "reversed_logic",
+              "match": [
+                "The shop was closed because we went home."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pick the sentence where the connector fits the meaning.",
+            "options": [
+              "Although Joseph was tired, he finished his essay.",
+              "Because Joseph was tired, he finished his essay.",
+              "Joseph was tired, so he finished his essay.",
+              "Although Joseph was tired, so he finished his essay."
+            ]
+          },
+          "acceptedAnswers": [
+            "Although Joseph was tired, he finished his essay."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_link",
+              "match": [
+                "Joseph was tired, so he finished his essay.",
+                "Although Joseph was tired, so he finished his essay."
+              ]
+            },
+            {
+              "misconceptionId": "reversed_logic",
+              "match": [
+                "Because Joseph was tired, he finished his essay."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "As a result"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: selecting a connector (result, contrast, reason) from the meaning of two ideas.",
+        "source": "Form 1 English Textbook Unit 1: What Do You Like? (Reading & Grammar)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "contrast_vs_cause",
+          "match": [
+            "Although"
+          ],
+          "hint": "You picked a contrast word for a cause-and-effect link, or the other way round."
+        },
+        {
+          "misconceptionId": "wrong_job",
+          "match": [
+            "Because",
+            "For example"
+          ],
+          "hint": "That connector gives an example or a cause, which is not the link here."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Read both ideas. Is the second one a cause, an effect or a surprise? Pick the connector that does that job."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "The museum was free to enter. ____, very few people visited it on Monday.",
+            "options": [
+              "However",
+              "As a result",
+              "Because of",
+              "For example"
+            ]
+          },
+          "acceptedAnswers": [
+            "However"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "contrast_vs_cause",
+              "match": [
+                "As a result"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_job",
+              "match": [
+                "Because of",
+                "For example"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Our hockey match was postponed ____ the field was waterlogged.",
+            "options": [
+              "because",
+              "however",
+              "as a result",
+              "for example"
+            ]
+          },
+          "acceptedAnswers": [
+            "because"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "contrast_vs_cause",
+              "match": [
+                "however"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_job",
+              "match": [
+                "as a result",
+                "for example"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb3",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Although it was late, the shop was still open."
+      ],
+      "tutorNote": {
+        "rationale": "Part B: avoiding double connectors and placing the comma correctly with contrast connectors.",
+        "source": "Form 1 English Textbook Unit 1: What Do You Like? (Reading & Grammar)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "double_connector",
+          "match": [
+            "Although it was late, but the shop was still open."
+          ],
+          "hint": "This sentence uses two connectors for one contrast. Keep only one."
+        },
+        {
+          "misconceptionId": "comma_error",
+          "match": [
+            "It was late, although, the shop was still open.",
+            "Although, it was late the shop was still open."
+          ],
+          "hint": "The comma or the connector is in the wrong place. The connector starts its own idea, and the comma goes where the first idea ends."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Use only one connector for one contrast, and put the comma where the first idea ends."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pick the sentence that joins the ideas correctly.",
+            "options": [
+              "Siti was nervous, but she gave a confident speech.",
+              "Although Siti was nervous, but she gave a confident speech.",
+              "Siti was nervous but, she gave a confident speech.",
+              "But Siti was nervous, she gave a confident speech."
+            ]
+          },
+          "acceptedAnswers": [
+            "Siti was nervous, but she gave a confident speech."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "double_connector",
+              "match": [
+                "Although Siti was nervous, but she gave a confident speech."
+              ]
+            },
+            {
+              "misconceptionId": "comma_error",
+              "match": [
+                "Siti was nervous but, she gave a confident speech.",
+                "But Siti was nervous, she gave a confident speech."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which pair of sentences is punctuated correctly?",
+            "options": [
+              "We wanted to swim. However, the pool was closed.",
+              "We wanted to swim, however the pool was closed.",
+              "We wanted to swim. But however, the pool was closed.",
+              "We wanted to swim. However the pool, was closed."
+            ]
+          },
+          "acceptedAnswers": [
+            "We wanted to swim. However, the pool was closed."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "double_connector",
+              "match": [
+                "We wanted to swim. But however, the pool was closed."
+              ]
+            },
+            {
+              "misconceptionId": "comma_error",
+              "match": [
+                "We wanted to swim, however the pool was closed.",
+                "We wanted to swim. However the pool, was closed."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb4",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "The match was cancelled because it rained heavily.",
+        "The match was cancelled because it rained heavily",
+        "Because it rained heavily, the match was cancelled.",
+        "Because it rained heavily, the match was cancelled",
+        "Because it rained heavily the match was cancelled.",
+        "Because it rained heavily the match was cancelled"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: producing a joined sentence with a connector, keeping the logic of cause and effect.",
+        "source": "Form 1 English Textbook Unit 1: What Do You Like? (Reading & Grammar)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "reversed_logic",
+          "match": [
+            "It rained heavily because the match was cancelled.",
+            "It rained heavily because the match was cancelled",
+            "Because the match was cancelled, it rained heavily.",
+            "Because the match was cancelled, it rained heavily"
+          ],
+          "hint": "The cause and the effect are the wrong way round. Which event made the other happen?"
+        },
+        {
+          "misconceptionId": "two_connectors",
+          "match": [
+            "Because it rained heavily, so the match was cancelled.",
+            "Because it rained heavily, so the match was cancelled"
+          ],
+          "hint": "Use only the one connector given, without adding another."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Use the connector given, keep both ideas, and make sure the cause and the effect are the right way round."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb4_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Join the two sentences using \"although\" and type the new sentence: \"The hall was crowded. We found two seats.\""
+          },
+          "acceptedAnswers": [
+            "Although the hall was crowded, we found two seats.",
+            "Although the hall was crowded, we found two seats",
+            "Although the hall was crowded we found two seats.",
+            "Although the hall was crowded we found two seats",
+            "We found two seats although the hall was crowded.",
+            "We found two seats although the hall was crowded"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "reversed_logic",
+              "match": [
+                "Although we found two seats, the hall was crowded.",
+                "Although we found two seats, the hall was crowded"
+              ]
+            },
+            {
+              "misconceptionId": "two_connectors",
+              "match": [
+                "Although the hall was crowded, but we found two seats.",
+                "Although the hall was crowded, but we found two seats"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb4_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Join the two sentences using \"so\" and type the new sentence: \"Joseph missed the bus. He walked to school.\""
+          },
+          "acceptedAnswers": [
+            "Joseph missed the bus, so he walked to school.",
+            "Joseph missed the bus, so he walked to school",
+            "Joseph missed the bus so he walked to school.",
+            "Joseph missed the bus so he walked to school"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "reversed_logic",
+              "match": [
+                "Joseph walked to school, so he missed the bus.",
+                "Joseph walked to school, so he missed the bus"
+              ]
+            },
+            {
+              "misconceptionId": "two_connectors",
+              "match": [
+                "Because Joseph missed the bus, so he walked to school.",
+                "Because Joseph missed the bus, so he walked to school"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch3",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "Joseph usually walks to school, but yesterday he took a taxi because it was raining."
+      ],
+      "tutorNote": {
+        "rationale": "Challenge: combines tense choice from time markers (Part A) with connector choice (Part B).",
+        "source": "Form 1 English Textbook Unit 1: What Do You Like? (Reading & Grammar)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "tense_error",
+          "match": [
+            "Joseph usually walks to school, but yesterday he takes a taxi because it was raining."
+          ],
+          "hint": "One verb does not match its time marker. Check each verb again."
+        },
+        {
+          "misconceptionId": "connector_error",
+          "match": [
+            "Joseph usually walks to school, so yesterday he took a taxi because it was raining.",
+            "Joseph usually walked to school, although yesterday he took a taxi so it was raining."
+          ],
+          "hint": "One connector does the wrong job. The first link is a contrast and the second gives a cause."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Check each verb against its time marker, then check that each connector shows the right link: contrast or cause."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pick the sentence that is correct in tense and in its connectors.",
+            "options": [
+              "Siti normally cycles to the market, but last Sunday she drove because her bicycle had a flat tyre.",
+              "Siti normally cycles to the market, but last Sunday she drives because her bicycle had a flat tyre.",
+              "Siti normally cycles to the market, so last Sunday she drove because her bicycle had a flat tyre.",
+              "Siti normally cycled to the market, although last Sunday she drove so her bicycle had a flat tyre."
+            ]
+          },
+          "acceptedAnswers": [
+            "Siti normally cycles to the market, but last Sunday she drove because her bicycle had a flat tyre."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "tense_error",
+              "match": [
+                "Siti normally cycles to the market, but last Sunday she drives because her bicycle had a flat tyre."
+              ]
+            },
+            {
+              "misconceptionId": "connector_error",
+              "match": [
+                "Siti normally cycles to the market, so last Sunday she drove because her bicycle had a flat tyre.",
+                "Siti normally cycled to the market, although last Sunday she drove so her bicycle had a flat tyre."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which sentence has accurate tenses and connectors?",
+            "options": [
+              "We often eat at home, but last night we ate out because it was Mum's birthday.",
+              "We often eat at home, but last night we eat out because it was Mum's birthday.",
+              "We often eat at home, so last night we ate out because it was Mum's birthday.",
+              "We often ate at home, although last night we ate out so it was Mum's birthday."
+            ]
+          },
+          "acceptedAnswers": [
+            "We often eat at home, but last night we ate out because it was Mum's birthday."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "tense_error",
+              "match": [
+                "We often eat at home, but last night we eat out because it was Mum's birthday."
+              ]
+            },
+            {
+              "misconceptionId": "connector_error",
+              "match": [
+                "We often eat at home, so last night we ate out because it was Mum's birthday.",
+                "We often ate at home, although last night we ate out so it was Mum's birthday."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz2",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "He lost but gained useful advice."
+      ],
+      "tutorNote": {
+        "rationale": "Wrap-up: reading comprehension of a hobby passage (Unit 1 theme) using connectors to understand cause and contrast.",
+        "source": "Form 1 English Textbook Unit 1: What Do You Like? (Reading & Grammar)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "opposite_detail",
+          "match": [
+            "He won first prize."
+          ],
+          "hint": "Read the part after the connector again. It tells you what really happened."
+        },
+        {
+          "misconceptionId": "not_in_text",
+          "match": [
+            "He took photos of the judges.",
+            "He stopped doing photography."
+          ],
+          "hint": "The passage does not say that. Find the sentence about the event and its outcome."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Find the connector in the passage, see how the event and its outcome are linked, then pick the choice with the same meaning."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Passage: \"Mei Ling enjoys baking. She bakes bread every Saturday. Last week she baked for a charity sale, and because her buns sold out quickly, the school asked her to help again.\" Why did the school ask her to help again?",
+            "options": [
+              "Her buns were very popular.",
+              "She bakes every Sunday.",
+              "The charity sale was cancelled.",
+              "She wanted to stop baking."
+            ]
+          },
+          "acceptedAnswers": [
+            "Her buns were very popular."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "opposite_detail",
+              "match": [
+                "The charity sale was cancelled."
+              ]
+            },
+            {
+              "misconceptionId": "not_in_text",
+              "match": [
+                "She bakes every Sunday.",
+                "She wanted to stop baking."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Passage: \"Ravi likes cycling. He rides around the park every morning. Yesterday his chain broke, so he pushed his bicycle home.\" What did Ravi do after the chain broke?",
+            "options": [
+              "He walked his bike home.",
+              "He rode faster to the park.",
+              "He fixed it in the park.",
+              "He took a bus to school."
+            ]
+          },
+          "acceptedAnswers": [
+            "He walked his bike home."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "opposite_detail",
+              "match": [
+                "He rode faster to the park."
+              ]
+            },
+            {
+              "misconceptionId": "not_in_text",
+              "match": [
+                "He fixed it in the park.",
+                "He took a bus to school."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz3",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "Last Friday, our club planned a recycling drive because the school bins were overflowing."
+      ],
+      "tutorNote": {
+        "rationale": "Wrap-up: writing a club report in the Past Simple with a suitable connector.",
+        "source": "Form 1 English Textbook Unit 1: What Do You Like? (Reading & Grammar)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "tense_error",
+          "match": [
+            "Last Friday, our club plans a recycling drive because the school bins were overflowing.",
+            "Last Friday, our club planning a recycling drive because the school bins were overflowing."
+          ],
+          "hint": "The event is finished, so the verb must be in the Past Simple."
+        },
+        {
+          "misconceptionId": "connector_error",
+          "match": [
+            "Last Friday, our club planned a recycling drive although the school bins were overflowing."
+          ],
+          "hint": "The connector does not fit the link. Is the second idea a cause, an effect or a surprise?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "A finished event needs the Past Simple. Then check that the connector fits the link between the two ideas."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "You are writing the Debate Club report. Which sentence about Monday's practice is correct?",
+            "options": [
+              "On Monday, the team practised late, so they were tired the next morning.",
+              "On Monday, the team practises late, so they were tired the next morning.",
+              "On Monday, the team practised late, although they were tired the next morning.",
+              "On Monday, the team practising late, so they were tired the next morning."
+            ]
+          },
+          "acceptedAnswers": [
+            "On Monday, the team practised late, so they were tired the next morning."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "tense_error",
+              "match": [
+                "On Monday, the team practises late, so they were tired the next morning.",
+                "On Monday, the team practising late, so they were tired the next morning."
+              ]
+            },
+            {
+              "misconceptionId": "connector_error",
+              "match": [
+                "On Monday, the team practised late, although they were tired the next morning."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "You are writing the Scouts report. Which sentence about the camping trip is correct?",
+            "options": [
+              "Two weeks ago, the Scouts went camping, but heavy rain ended the trip early.",
+              "Two weeks ago, the Scouts go camping, but heavy rain ended the trip early.",
+              "Two weeks ago, the Scouts went camping because heavy rain ended the trip early.",
+              "Two weeks ago, the Scouts going camping, but heavy rain ended the trip early."
+            ]
+          },
+          "acceptedAnswers": [
+            "Two weeks ago, the Scouts went camping, but heavy rain ended the trip early."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "tense_error",
+              "match": [
+                "Two weeks ago, the Scouts go camping, but heavy rain ended the trip early.",
+                "Two weeks ago, the Scouts going camping, but heavy rain ended the trip early."
+              ]
+            },
+            {
+              "misconceptionId": "connector_error",
+              "match": [
+                "Two weeks ago, the Scouts went camping because heavy rain ended the trip early."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz4",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "felt"
+      ],
+      "tutorNote": {
+        "rationale": "Wrap-up: choosing and forming the correct tense in a real-life text message.",
+        "source": "Form 1 English Textbook Unit 1: What Do You Like? (Reading & Grammar)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "base_form",
+          "match": [
+            "feel"
+          ],
+          "hint": "You typed the verb without changing it. Use the time clue to change its form."
+        },
+        {
+          "misconceptionId": "wrong_tense",
+          "match": [
+            "feels",
+            "feeled"
+          ],
+          "hint": "That form is for the other tense, or it is not a real irregular form. Check the time clue again."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Find the time clue in the message, decide if it is a habit or a finished event, then write that form of the verb."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz4_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Complete the club message. Type only the correct form of the verb in brackets: \"Our club (meet) every Thursday, so come to Lab 2 after school.\""
+          },
+          "acceptedAnswers": [
+            "meets"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "base_form",
+              "match": [
+                "meet"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_tense",
+              "match": [
+                "met",
+                "meeted"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz4_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Complete Siti's text message. Type only the correct form of the verb in brackets: \"I (leave) my calculator in class this morning, so can I borrow yours?\""
+          },
+          "acceptedAnswers": [
+            "left"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "base_form",
+              "match": [
+                "leave"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_tense",
+              "match": [
+                "leaves",
+                "leaved"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "tb1",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "open_reflection"
+      ],
+      "tutorNote": {
+        "rationale": "Teach-back: the student explains tense choice from time markers and connector choice from logical links.",
+        "source": "Form 1 English Textbook Unit 1: What Do You Like? (Reading & Grammar)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Good effort! Try one example sentence about your own week that uses a time word and a connector."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "tb1_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Tell a classmate how time markers help you choose a tense, and how you pick a connector that fits the meaning.",
+            "clarification": "In simple words: say how time words help you pick the Present Simple or the Past Simple, and how you decide on a connector for a reason, a result or a contrast. Give one example sentence of your own."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "tb1_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Imagine you are helping a friend check an essay. How would you check the tenses and the connectors?",
+            "clarification": "In simple words: say how time words help you pick the Present Simple or the Past Simple, and how you decide on a connector for a reason, a result or a contrast. Give one example sentence of your own."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
     }
   ]
 }

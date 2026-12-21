@@ -805,6 +805,1400 @@
           ]
         }
       ]
+    },
+    {
+      "questionId": "wu2",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "3/8"
+      ],
+      "tutorNote": {
+        "rationale": "Warm-up: checks that John can name a fraction from a real situation (part over whole).",
+        "source": "Mathematics Year 4 SK (DLP) Unit 2: Fractions, Decimals and Percentages"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "inverted_fraction",
+          "match": [
+            "8/3"
+          ],
+          "hint": "Put the eaten slices on top and all the equal slices at the bottom."
+        },
+        {
+          "misconceptionId": "part_over_rest",
+          "match": [
+            "3/5"
+          ],
+          "hint": "The bottom number counts ALL the equal slices, not just the slices left over."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Put the eaten slices on top and all the equal slices at the bottom."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu2_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "A cake is cut into 6 equal pieces. Mei Ling eats 5 pieces. What fraction of the cake does Mei Ling eat? Type your answer like 1/4."
+          },
+          "acceptedAnswers": [
+            "5/6"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "inverted_fraction",
+              "match": [
+                "6/5"
+              ]
+            },
+            {
+              "misconceptionId": "part_over_rest",
+              "match": [
+                "5/1"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu2_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "A chocolate bar has 10 equal squares. Siva eats 7 squares. What fraction of the bar does Siva eat? Type your answer like 1/4."
+          },
+          "acceptedAnswers": [
+            "7/10"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "inverted_fraction",
+              "match": [
+                "10/7"
+              ]
+            },
+            {
+              "misconceptionId": "part_over_rest",
+              "match": [
+                "7/3"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "wu3",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "5",
+        "five"
+      ],
+      "tutorNote": {
+        "rationale": "Warm-up: recalls the multiplication facts needed to scale numerators and denominators.",
+        "source": "Mathematics Year 4 SK (DLP) Unit 2: Fractions, Decimals and Percentages"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "subtracted_instead",
+          "match": [
+            "12"
+          ],
+          "hint": "This is a times question, not a take-away question. Count up in steps of the given number."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Say the times table of the given number until you reach the total. Count how many steps you took."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu3_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Find the missing number: ? × 4 = 28. Type only the number."
+          },
+          "acceptedAnswers": [
+            "7",
+            "seven"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "subtracted_instead",
+              "match": [
+                "24"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu3_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Find the missing number: ? × 6 = 48. Type only the number."
+          },
+          "acceptedAnswers": [
+            "8",
+            "eight"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "subtracted_instead",
+              "match": [
+                "42"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "3",
+        "three"
+      ],
+      "tutorNote": {
+        "rationale": "Part A (equivalent fractions): scales a unit fraction to a given denominator by multiplication.",
+        "source": "Mathematics Year 4 SK (DLP) Unit 2: Fractions, Decimals and Percentages"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "additive_scaling",
+          "match": [
+            "9"
+          ],
+          "hint": "Find what the old bottom number is MULTIPLIED by to make the new bottom number. Do not add."
+        },
+        {
+          "misconceptionId": "copied_number",
+          "match": [
+            "1",
+            "12"
+          ],
+          "hint": "The top number must change by the same multiplier as the bottom number."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Find what the old bottom number is multiplied by to make the new one, then do the same to the top."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa1_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Complete the equivalent fraction: 1/2 = ?/14. Type only the missing top number."
+          },
+          "acceptedAnswers": [
+            "7",
+            "seven"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "additive_scaling",
+              "match": [
+                "13"
+              ]
+            },
+            {
+              "misconceptionId": "copied_number",
+              "match": [
+                "1",
+                "14"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa1_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Complete the equivalent fraction: 1/4 = ?/24. Type only the missing top number."
+          },
+          "acceptedAnswers": [
+            "6",
+            "six"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "additive_scaling",
+              "match": [
+                "21"
+              ]
+            },
+            {
+              "misconceptionId": "copied_number",
+              "match": [
+                "1",
+                "24"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "10",
+        "ten"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: scales a non-unit fraction, so the numerator must be multiplied, not just copied.",
+        "source": "Mathematics Year 4 SK (DLP) Unit 2: Fractions, Decimals and Percentages"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "additive_scaling",
+          "match": [
+            "14"
+          ],
+          "hint": "Use multiplication, not adding. Find the multiplier that links the two bottom numbers."
+        },
+        {
+          "misconceptionId": "copied_number",
+          "match": [
+            "2",
+            "15"
+          ],
+          "hint": "Multiply the top number by the same multiplier you used for the bottom."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Multiply the top by the same number that turns the old bottom into the new bottom."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa2_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Complete the equivalent fraction: 3/4 = ?/16. Type only the missing top number."
+          },
+          "acceptedAnswers": [
+            "12",
+            "twelve"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "additive_scaling",
+              "match": [
+                "15"
+              ]
+            },
+            {
+              "misconceptionId": "copied_number",
+              "match": [
+                "3",
+                "16"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa2_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Complete the equivalent fraction: 2/7 = ?/21. Type only the missing top number."
+          },
+          "acceptedAnswers": [
+            "6",
+            "six"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "additive_scaling",
+              "match": [
+                "16"
+              ]
+            },
+            {
+              "misconceptionId": "copied_number",
+              "match": [
+                "2",
+                "21"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa3",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "2/3"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: simplifies a fraction to its simplest form by dividing by the highest common factor.",
+        "source": "Mathematics Year 4 SK (DLP) Unit 2: Fractions, Decimals and Percentages"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "inverted_fraction",
+          "match": [
+            "3/2"
+          ],
+          "hint": "Keep the shaded parts on top and all the parts at the bottom."
+        },
+        {
+          "misconceptionId": "used_unshaded",
+          "match": [
+            "1/3"
+          ],
+          "hint": "Count the SHADED parts, not the parts left white."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Find the biggest number that divides both the top and the bottom exactly, then divide both."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa3_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Mei Ling coloured 8 of the 10 equal squares on a card. Write the coloured fraction in its simplest form (example format: 3/11)."
+          },
+          "acceptedAnswers": [
+            "4/5"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "inverted_fraction",
+              "match": [
+                "5/4"
+              ]
+            },
+            {
+              "misconceptionId": "used_unshaded",
+              "match": [
+                "1/5"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa3_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Siva painted 9 of the 12 equal tiles on a wall. Write the painted fraction in its simplest form (example format: 3/11)."
+          },
+          "acceptedAnswers": [
+            "3/4"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "inverted_fraction",
+              "match": [
+                "4/3"
+              ]
+            },
+            {
+              "misconceptionId": "used_unshaded",
+              "match": [
+                "1/4"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa4",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "9",
+        "nine"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: uses an equivalent fraction to find a fraction of a whole cut into equal pieces.",
+        "source": "Mathematics Year 4 SK (DLP) Unit 2: Fractions, Decimals and Percentages"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "gave_pieces_left",
+          "match": [
+            "6"
+          ],
+          "hint": "The question asks for the pieces EATEN, not the pieces left."
+        },
+        {
+          "misconceptionId": "copied_fraction_number",
+          "match": [
+            "3",
+            "5"
+          ],
+          "hint": "Rename the fraction so its bottom number is the total pieces, then read the top number."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Make an equivalent fraction with the total pieces as the bottom number, then read its top number."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa4_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "A pizza has 10 equal slices. Mei Ling eats 2/5 of the pizza. How many slices does Mei Ling eat? Type only the number."
+          },
+          "acceptedAnswers": [
+            "4",
+            "four"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "gave_pieces_left",
+              "match": [
+                "6"
+              ]
+            },
+            {
+              "misconceptionId": "copied_fraction_number",
+              "match": [
+                "2",
+                "5"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa4_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "A tray has 18 equal pieces of kuih. Aisyah eats 1/3 of them. How many pieces does Aisyah eat? Type only the number."
+          },
+          "acceptedAnswers": [
+            "6",
+            "six"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "gave_pieces_left",
+              "match": [
+                "12"
+              ]
+            },
+            {
+              "misconceptionId": "copied_fraction_number",
+              "match": [
+                "1",
+                "3"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "5/7"
+      ],
+      "tutorNote": {
+        "rationale": "Part B (comparing fractions): compares fractions with the same denominator by their numerators.",
+        "source": "Mathematics Year 4 SK (DLP) Unit 2: Fractions, Decimals and Percentages"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "picked_opposite_end",
+          "match": [
+            "1/7"
+          ],
+          "hint": "Check whether the question asks for the biggest or the smallest."
+        },
+        {
+          "misconceptionId": "did_not_check_all",
+          "match": [
+            "2/7",
+            "4/7"
+          ],
+          "hint": "Line up all the top numbers and compare every one of them."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "When the bottom numbers match, compare only the top numbers."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which of these fractions is the biggest? Look at the top numbers.",
+            "options": [
+              "3/9",
+              "7/9",
+              "5/9",
+              "2/9"
+            ]
+          },
+          "acceptedAnswers": [
+            "7/9"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "picked_opposite_end",
+              "match": [
+                "2/9"
+              ]
+            },
+            {
+              "misconceptionId": "did_not_check_all",
+              "match": [
+                "3/9",
+                "5/9"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which of these fractions is the smallest? Look at the top numbers.",
+            "options": [
+              "7/10",
+              "3/10",
+              "9/10",
+              "4/10"
+            ]
+          },
+          "acceptedAnswers": [
+            "3/10"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "picked_opposite_end",
+              "match": [
+                "9/10"
+              ]
+            },
+            {
+              "misconceptionId": "did_not_check_all",
+              "match": [
+                "7/10",
+                "4/10"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "1/3"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: compares unit and same-numerator fractions (bigger denominator means smaller pieces).",
+        "source": "Mathematics Year 4 SK (DLP) Unit 2: Fractions, Decimals and Percentages"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "bigger_denominator_is_bigger",
+          "match": [
+            "1/9"
+          ],
+          "hint": "A bigger bottom number cuts the whole into MORE pieces, so each piece is smaller."
+        },
+        {
+          "misconceptionId": "did_not_check_all",
+          "match": [
+            "1/6",
+            "1/4"
+          ],
+          "hint": "Compare every bottom number before you choose."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "With the same top number, a bigger bottom number means smaller pieces."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "These fractions have the same top number. Which of these fractions is the smallest?",
+            "options": [
+              "2/5",
+              "2/9",
+              "2/3",
+              "2/7"
+            ]
+          },
+          "acceptedAnswers": [
+            "2/9"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "bigger_denominator_is_bigger",
+              "match": [
+                "2/3"
+              ]
+            },
+            {
+              "misconceptionId": "did_not_check_all",
+              "match": [
+                "2/5",
+                "2/7"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Same top numbers again. Which of these fractions is the biggest?",
+            "options": [
+              "3/10",
+              "3/4",
+              "3/8",
+              "3/5"
+            ]
+          },
+          "acceptedAnswers": [
+            "3/4"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "bigger_denominator_is_bigger",
+              "match": [
+                "3/10"
+              ]
+            },
+            {
+              "misconceptionId": "did_not_check_all",
+              "match": [
+                "3/8",
+                "3/5"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb3",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "6",
+        "six"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: renames a fraction to a common denominator as the first step of comparing.",
+        "source": "Mathematics Year 4 SK (DLP) Unit 2: Fractions, Decimals and Percentages"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "additive_scaling",
+          "match": [
+            "8"
+          ],
+          "hint": "Multiply, do not add. Find what the old bottom number is multiplied by."
+        },
+        {
+          "misconceptionId": "copied_number",
+          "match": [
+            "2"
+          ],
+          "hint": "The top number changes by the same multiplier as the bottom number."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Find the multiplier that changes the old bottom number into the new one, and use it on the top too."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb3_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "To compare 1/2 and 3/8, change 1/2 into eighths: 1/2 = ?/8. Type only the missing top number."
+          },
+          "acceptedAnswers": [
+            "4",
+            "four"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "additive_scaling",
+              "match": [
+                "7"
+              ]
+            },
+            {
+              "misconceptionId": "copied_number",
+              "match": [
+                "1"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb3_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "To compare 3/5 and 7/10, change 3/5 into tenths: 3/5 = ?/10. Type only the missing top number."
+          },
+          "acceptedAnswers": [
+            "6",
+            "six"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "additive_scaling",
+              "match": [
+                "8"
+              ]
+            },
+            {
+              "misconceptionId": "copied_number",
+              "match": [
+                "3"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb4",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "5/8"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: compares fractions with different denominators by renaming them to a common denominator.",
+        "source": "Mathematics Year 4 SK (DLP) Unit 2: Fractions, Decimals and Percentages"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "compared_bottom_only",
+          "match": [
+            "1/2",
+            "1/4"
+          ],
+          "hint": "A small bottom number does not always mean a big fraction. Rename all of them first."
+        },
+        {
+          "misconceptionId": "did_not_rename",
+          "match": [
+            "3/8"
+          ],
+          "hint": "Rename every fraction to the same bottom number, then compare the top numbers."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Rename every fraction to the same bottom number, then compare the top numbers."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "The bottom numbers are different. Change them to twelfths first. Which of these fractions is the smallest?",
+            "options": [
+              "2/3",
+              "7/12",
+              "3/4",
+              "5/6"
+            ]
+          },
+          "acceptedAnswers": [
+            "7/12"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "compared_bottom_only",
+              "match": [
+                "2/3",
+                "3/4"
+              ]
+            },
+            {
+              "misconceptionId": "did_not_rename",
+              "match": [
+                "5/6"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "The bottom numbers are different. Change them to tenths first. Which of these fractions is the biggest?",
+            "options": [
+              "4/5",
+              "7/10",
+              "1/2",
+              "3/5"
+            ]
+          },
+          "acceptedAnswers": [
+            "4/5"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "compared_bottom_only",
+              "match": [
+                "1/2",
+                "3/5"
+              ]
+            },
+            {
+              "misconceptionId": "did_not_rename",
+              "match": [
+                "7/10"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch3",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "10",
+        "ten"
+      ],
+      "tutorNote": {
+        "rationale": "Challenge: mixes Part A (fraction of a whole via equivalent fractions) and Part B (comparing the two amounts).",
+        "source": "Mathematics Year 4 SK (DLP) Unit 2: Fractions, Decimals and Percentages"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "gave_a_share",
+          "match": [
+            "18",
+            "8"
+          ],
+          "hint": "Find BOTH shares, then take the smaller from the bigger."
+        },
+        {
+          "misconceptionId": "added_shares",
+          "match": [
+            "26"
+          ],
+          "hint": "The question asks how many MORE, so find the difference, not the total."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Rename both fractions with the total as the bottom number, then subtract the top numbers."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch3_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "A tray has 20 equal kuih. Mei Ling takes 4/5 of them and Ali takes 1/4 of them. How many more kuih does Mei Ling take than Ali? Type only the number."
+          },
+          "acceptedAnswers": [
+            "11",
+            "eleven"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "gave_a_share",
+              "match": [
+                "16",
+                "5"
+              ]
+            },
+            {
+              "misconceptionId": "added_shares",
+              "match": [
+                "21"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch3_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "A tray has 18 equal pieces of kuih. Siva takes 5/6 of them and Ali takes 1/3 of them. How many more pieces does Siva take than Ali? Type only the number."
+          },
+          "acceptedAnswers": [
+            "9",
+            "nine"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "gave_a_share",
+              "match": [
+                "15",
+                "6"
+              ]
+            },
+            {
+              "misconceptionId": "added_shares",
+              "match": [
+                "21"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz2",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "5/8"
+      ],
+      "tutorNote": {
+        "rationale": "Wrap-up: compares fractions against a benchmark fraction in a cooking context.",
+        "source": "Mathematics Year 4 SK (DLP) Unit 2: Fractions, Decimals and Percentages"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "bigger_denominator_is_bigger",
+          "match": [
+            "2/5",
+            "1/4"
+          ],
+          "hint": "Rename each amount and the target to the same bottom number, then compare."
+        },
+        {
+          "misconceptionId": "less_than_target",
+          "match": [
+            "3/8"
+          ],
+          "hint": "The amount must be bigger than the target, not smaller."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Rename each amount and the target to the same bottom number, then compare the top numbers."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "A plant needs MORE than 1/3 of a jug of water each day. Which amount of water (in jugs) is enough?",
+            "options": [
+              "1/4",
+              "2/9",
+              "3/5",
+              "1/6"
+            ]
+          },
+          "acceptedAnswers": [
+            "3/5"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "bigger_denominator_is_bigger",
+              "match": [
+                "2/9",
+                "1/6"
+              ]
+            },
+            {
+              "misconceptionId": "less_than_target",
+              "match": [
+                "1/4"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali must read MORE than 3/4 of his storybook today. Which part of the book is enough?",
+            "options": [
+              "5/8",
+              "2/3",
+              "9/10",
+              "3/5"
+            ]
+          },
+          "acceptedAnswers": [
+            "9/10"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "bigger_denominator_is_bigger",
+              "match": [
+                "2/3",
+                "3/5"
+              ]
+            },
+            {
+              "misconceptionId": "less_than_target",
+              "match": [
+                "5/8"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz3",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "9",
+        "nine"
+      ],
+      "tutorNote": {
+        "rationale": "Wrap-up: finds a fraction of a quantity using equal groups (equivalent fractions) in a school context.",
+        "source": "Mathematics Year 4 SK (DLP) Unit 2: Fractions, Decimals and Percentages"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "found_one_group_only",
+          "match": [
+            "3"
+          ],
+          "hint": "You found the size of each equal group. Now multiply by the top number."
+        },
+        {
+          "misconceptionId": "gave_the_rest",
+          "match": [
+            "15"
+          ],
+          "hint": "Read again: which pupils does the question ask about?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Divide the total by the bottom number to get each group, then multiply by the top number."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz3_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Mei Ling has 20 stickers. She gives 3/5 of them to her friends. How many stickers does she give away? Type only the number."
+          },
+          "acceptedAnswers": [
+            "12",
+            "twelve"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "found_one_group_only",
+              "match": [
+                "4"
+              ]
+            },
+            {
+              "misconceptionId": "gave_the_rest",
+              "match": [
+                "8"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz3_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "A school bus has 30 seats. 3/10 of the seats are empty. How many seats are empty? Type only the number."
+          },
+          "acceptedAnswers": [
+            "9",
+            "nine"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "found_one_group_only",
+              "match": [
+                "3"
+              ]
+            },
+            {
+              "misconceptionId": "gave_the_rest",
+              "match": [
+                "21"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz4",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "4",
+        "four"
+      ],
+      "tutorNote": {
+        "rationale": "Wrap-up: compares two fractions in a real context and finds the difference using a common denominator.",
+        "source": "Mathematics Year 4 SK (DLP) Unit 2: Fractions, Decimals and Percentages"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "gave_a_share",
+          "match": [
+            "9",
+            "5"
+          ],
+          "hint": "Rename both amounts to the same bottom number, then take the smaller from the bigger."
+        },
+        {
+          "misconceptionId": "added_shares",
+          "match": [
+            "14"
+          ],
+          "hint": "The question asks how many MORE, so find the difference, not the total."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Rename both fractions to the same bottom number, then subtract the top numbers."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz4_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Ali drinks 1/2 of a bottle of water. Mei Ling drinks 11/12 of a same-size bottle. How many twelfths more does Mei Ling drink? Type only the number."
+          },
+          "acceptedAnswers": [
+            "5",
+            "five"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "gave_a_share",
+              "match": [
+                "6",
+                "11"
+              ]
+            },
+            {
+              "misconceptionId": "added_shares",
+              "match": [
+                "17"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz4_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Siva paints 7/8 of a fence. Aisyah paints 1/2 of a same-size fence. How many eighths more does Siva paint? Type only the number."
+          },
+          "acceptedAnswers": [
+            "3",
+            "three"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "gave_a_share",
+              "match": [
+                "7",
+                "4"
+              ]
+            },
+            {
+              "misconceptionId": "added_shares",
+              "match": [
+                "11"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "tb1",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "open_reflection"
+      ],
+      "tutorNote": {
+        "rationale": "Teach-back: John explains the chapter method (equivalent fractions, then comparing) in his own words.",
+        "source": "Mathematics Year 4 SK (DLP) Unit 2: Fractions, Decimals and Percentages"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Great effort! Start with one step you remember, then add the next step. Any clear explanation in your own words is fine."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "tb1_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Explain in your own words how you would check which of two fractions is bigger when their bottom numbers are different.",
+            "clarification": "Tell it like you are teaching a friend: what do you do to the top and bottom numbers, and how do you decide which fraction is bigger?"
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "tb1_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Explain in your own words what an equivalent fraction is and how it helps you compare fractions.",
+            "clarification": "Tell it like you are teaching a friend: what do you do to the top and bottom numbers, and how do you decide which fraction is bigger?"
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
     }
   ]
 }

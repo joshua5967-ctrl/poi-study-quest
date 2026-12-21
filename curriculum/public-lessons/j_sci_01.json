@@ -218,6 +218,313 @@
           }
         }
       }
+    },
+    {
+      "questionId": "wu2",
+      "role": "diagnostic",
+      "preStep": "We have five senses: sight, hearing, smell, taste and touch. Each sense uses its own body part.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Which body part do you use to smell a flower?",
+        "options": [
+          "Nose",
+          "Ears",
+          "Tongue",
+          "Skin"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Warm-up: remember what you already know.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "wu3",
+      "role": "diagnostic",
+      "preStep": "Scientists use tools to measure. Each tool measures one kind of thing, like length, temperature or time.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Which tool measures how long a pencil is?",
+        "options": [
+          "Ruler",
+          "Thermometer",
+          "Stopwatch",
+          "Beam balance"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Warm-up: remember what you already know.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa1",
+      "role": "practice",
+      "preStep": "An observation is what your senses tell you right now. An inference is a sensible guess that explains WHY it happened. Example: You see an empty plate with cake crumbs on it. \"There are crumbs on the plate\" is an observation. \"Someone ate the cake\" is an inference.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Siva sees a wet patch on the classroom floor under an open window. Which statement is an observation?",
+        "options": [
+          "The floor is wet.",
+          "Rain came in the window.",
+          "Someone spilled water.",
+          "The floor will dry soon."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: use the Quick Rule one step at a time.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa2",
+      "role": "practice",
+      "preStep": "Tip: an observation can come from any of your senses. Ask which body part collected the clue.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Aisyah holds a guava and finds it is rough and hard. Which sense did she use?",
+        "options": [
+          "Touch",
+          "Sight",
+          "Hearing",
+          "Taste"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: use the Quick Rule one step at a time.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa3",
+      "role": "practice",
+      "preStep": "Tip: an inference explains the clue. Ask yourself, \"What could have caused this?\"",
+      "prompt": {
+        "kind": "choice",
+        "text": "Ali finds that his bicycle tyre is flat. Which statement is an inference?",
+        "options": [
+          "A sharp object made a hole.",
+          "The tyre is soft and flat.",
+          "The tyre is black.",
+          "He will walk to school."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: use the Quick Rule one step at a time.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa4",
+      "role": "practice",
+      "preStep": "Tip: an observation reports a clue from the senses. An inference gives the reason behind the clue.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Siva says the milk has gone bad because it smells sour. Saying the milk has gone bad is which skill?",
+        "options": [
+          "Inferring",
+          "Observing",
+          "Predicting",
+          "Measuring"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: use the Quick Rule one step at a time.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb1",
+      "role": "practice",
+      "preStep": "Predicting means saying what WILL happen, using clues or a pattern you have observed. Look at how things change each time, then continue the pattern. Example: A candle is 18 cm, then 15 cm, then 12 cm tall after each hour. It gets 3 cm shorter every hour, so after one more hour it will be about 9 cm tall.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Dark clouds cover the sky on sports day. Which statement is a prediction?",
+        "options": [
+          "It will rain soon.",
+          "The clouds are dark grey.",
+          "The wind feels cool.",
+          "The clouds hold lots of water."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: use the new idea step by step.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb2",
+      "role": "practice",
+      "preStep": "Tip: find how much the reading changes each time, then make that same change once more.",
+      "prompt": {
+        "kind": "text",
+        "text": "A sunflower is 20 cm tall in Week 1, 24 cm in Week 2 and 28 cm in Week 3. Predict its height in Week 4. Type only the number of cm.",
+        "visual": {
+          "kind": "science-scene",
+          "caption": "Week 1, Week 2, Week 3 ... what comes next?",
+          "params": {
+            "scene": "growth-chart"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb3",
+      "role": "practice",
+      "preStep": "Tip: a prediction is about the future. An inference explains what already happened. Look for time words.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Siva sees a puddle shrinking in the hot sun. Which statement is a prediction?",
+        "options": [
+          "The puddle will be gone by noon.",
+          "The sun’s heat is drying it.",
+          "Someone washed a car here.",
+          "The puddle is shallow."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: use the new idea step by step.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb4",
+      "role": "practice",
+      "preStep": "Tip: some patterns do not change by the same amount each time. Check if each number is double or half of the one before.",
+      "prompt": {
+        "kind": "text",
+        "text": "A ball is dropped. It bounces 80 cm high, then 40 cm, then 20 cm. Predict how high the next bounce will be. Type only the number of cm.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: use the new idea step by step.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch3",
+      "role": "stretch",
+      "preStep": "Split the sentence into two parts. Decide if each part gives a reason or talks about the future.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Ali sees dry soil and droopy leaves. He says, \"The plant has not been watered, so it will droop even more by tomorrow.\" Which TWO skills are in what he says, in order?",
+        "options": [
+          "Inferring, then predicting",
+          "Predicting, then inferring",
+          "Observing, then measuring",
+          "Classifying, then predicting"
+        ],
+        "visual": {
+          "kind": "science-scene",
+          "caption": "Dry soil and droopy leaves. What does Ali say about them?",
+          "params": {
+            "scene": "droopy-plant"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz2",
+      "role": "transfer",
+      "preStep": "Quick Rule: an inference gives a sensible reason for what you observe.",
+      "prompt": {
+        "kind": "choice",
+        "text": "At the night market, Ali sees a long queue at one satay stall but no queue at the next stall. Which statement is an inference?",
+        "options": [
+          "Its satay is very tasty.",
+          "Many people are in the queue.",
+          "The stall has a red sign.",
+          "The queue will be shorter later."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Chapter quiz: show what you learned today.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz3",
+      "role": "transfer",
+      "preStep": "Quick Rule: to predict from data, find the change between readings and continue the pattern.",
+      "prompt": {
+        "kind": "text",
+        "text": "Mei Ling records her room temperature: 25 C at 8 am, 27 C at 9 am and 29 C at 10 am. If the pattern continues, what will it be at 11 am? Type only the number.",
+        "visual": {
+          "kind": "science-scene",
+          "caption": "Readings every hour. Spot the pattern and continue it.",
+          "params": {
+            "scene": "temp-beakers"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz4",
+      "role": "transfer",
+      "preStep": "Quick Rule: forecasting the future, explaining a cause and taking a reading with a tool are three different skills.",
+      "prompt": {
+        "kind": "choice",
+        "text": "A weather presenter on TV says, \"Tomorrow will be rainy in Kuantan.\" Which skill is the presenter using?",
+        "options": [
+          "Predicting",
+          "Inferring",
+          "Observing",
+          "Classifying"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Chapter quiz: show what you learned today.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "tb1",
+      "role": "transfer",
+      "preStep": "Think about one thing you noticed today, why it happened, and what might happen next.",
+      "prompt": {
+        "kind": "reflection",
+        "text": "Explain in your own words how to tell an observation, an inference and a prediction apart.",
+        "clarification": "Say what each one means and give one small example of each from your day.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Teach-back: explain it in your own words.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
     }
   ]
 }

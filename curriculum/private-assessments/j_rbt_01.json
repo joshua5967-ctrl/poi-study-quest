@@ -961,6 +961,1530 @@
           ]
         }
       ]
+    },
+    {
+      "questionId": "wu2",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "Plastic sheet"
+      ],
+      "tutorNote": {
+        "rationale": "Warm-up: recalls basic material properties needed to choose materials for a product.",
+        "source": "RBT Tahun 4 Unit 1 & 2: Keselamatan Bengkel dan Pengenalan Reka Bentuk"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Cotton cloth"
+          ],
+          "hint": "Think about what each material is like when you touch it, bend it or get it wet."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Tissue paper",
+            "Newspaper"
+          ],
+          "hint": "Think about what each material is like when you touch it, bend it or get it wet."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Think about what each material is like when you touch it, bend it or get it wet."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which material is the hardest?",
+            "options": [
+              "Cotton wool",
+              "Paper towel",
+              "Steel nail",
+              "Sponge"
+            ]
+          },
+          "acceptedAnswers": [
+            "Steel nail"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Sponge"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Cotton wool",
+                "Paper towel"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which material can stretch and bend without breaking?",
+            "options": [
+              "Glass cup",
+              "Clay brick",
+              "Chalk stick",
+              "Rubber band"
+            ]
+          },
+          "acceptedAnswers": [
+            "Rubber band"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Glass cup"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Clay brick",
+                "Chalk stick"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "wu3",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "Ruler"
+      ],
+      "tutorNote": {
+        "rationale": "Warm-up: recalls basic hand tools and their uses before workshop work.",
+        "source": "RBT Tahun 4 Unit 1 & 2: Keselamatan Bengkel dan Pengenalan Reka Bentuk"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Scissors"
+          ],
+          "hint": "Match the tool to the job in the question: measuring, cutting or joining."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Glue stick",
+            "Eraser"
+          ],
+          "hint": "Match the tool to the job in the question: measuring, cutting or joining."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Match the tool to the job in the question: measuring, cutting or joining."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which tool do you use to cut a sheet of paper?",
+            "options": [
+              "Ruler",
+              "Pencil",
+              "Eraser",
+              "Scissors"
+            ]
+          },
+          "acceptedAnswers": [
+            "Scissors"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Ruler"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Pencil",
+                "Eraser"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which tool sticks two pieces of paper together?",
+            "options": [
+              "Glue stick",
+              "Ruler",
+              "Eraser",
+              "Pencil"
+            ]
+          },
+          "acceptedAnswers": [
+            "Glue stick"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Ruler"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Eraser",
+                "Pencil"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Safety goggles"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: matches personal safety gear to the body part it protects.",
+        "source": "RBT Tahun 4 Unit 1 & 2: Keselamatan Bengkel dan Pengenalan Reka Bentuk"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "A cap"
+          ],
+          "hint": "Think about which part of your body needs protecting, then pick the gear made for it."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "A name tag",
+            "A face towel"
+          ],
+          "hint": "Think about which part of your body needs protecting, then pick the gear made for it."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Think about which part of your body needs protecting, then pick the gear made for it."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which item keeps your hands safe when you carry rough wood?",
+            "options": [
+              "Work gloves",
+              "Rubber bands",
+              "A wristwatch",
+              "A bracelet"
+            ]
+          },
+          "acceptedAnswers": [
+            "Work gloves"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Rubber bands"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "A wristwatch",
+                "A bracelet"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which item covers your nose and mouth from fine dust?",
+            "options": [
+              "Wristwatch",
+              "Face mask",
+              "Hair clip",
+              "Name tag"
+            ]
+          },
+          "acceptedAnswers": [
+            "Face mask"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Hair clip"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Name tag",
+                "Wristwatch"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Tie it back"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: applies the rule about loose hair and clothing near tools.",
+        "source": "RBT Tahun 4 Unit 1 & 2: Keselamatan Bengkel dan Pengenalan Reka Bentuk"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Let it hang loose"
+          ],
+          "hint": "Pick the action that keeps it close to your body and away from the tools."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Cover her eyes",
+            "Wet it with water"
+          ],
+          "hint": "Pick the action that keeps it close to your body and away from the tools."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Pick the action that keeps it close to your body and away from the tools."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali wears a long school tie in the workshop. What should he do first?",
+            "options": [
+              "Dip it in glue",
+              "Tuck it in",
+              "Let it hang down",
+              "Wave it around"
+            ]
+          },
+          "acceptedAnswers": [
+            "Tuck it in"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Let it hang down"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Wave it around",
+                "Dip it in glue"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling has long, wide sleeves. What should she do before cutting?",
+            "options": [
+              "Wet them",
+              "Pull them over her hands",
+              "Roll them up",
+              "Let them flap"
+            ]
+          },
+          "acceptedAnswers": [
+            "Roll them up"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Let them flap"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Wet them",
+                "Pull them over her hands"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa3",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Points facing down"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: safe carrying, passing and storing of sharp tools.",
+        "source": "RBT Tahun 4 Unit 1 & 2: Keselamatan Bengkel dan Pengenalan Reka Bentuk"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Points facing up"
+          ],
+          "hint": "Keep the sharp part away from people at all times."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Swinging in hand",
+            "In your back pocket"
+          ],
+          "hint": "Keep the sharp part away from people at all times."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Keep the sharp part away from people at all times."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "How should you pass a cutter to a friend?",
+            "options": [
+              "Throw it over",
+              "Slide it fast",
+              "Handle first",
+              "Blade first"
+            ]
+          },
+          "acceptedAnswers": [
+            "Handle first"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Blade first"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Throw it over",
+                "Slide it fast"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Where should a cutter blade be when you finish cutting?",
+            "options": [
+              "Left sticking out",
+              "Pointed at a friend",
+              "Hidden in paper",
+              "Pulled back in"
+            ]
+          },
+          "acceptedAnswers": [
+            "Pulled back in"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Left sticking out"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Pointed at a friend",
+                "Hidden in paper"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa4",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Report and clean it up"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: chooses the correct response to hazards and end-of-lesson routines.",
+        "source": "RBT Tahun 4 Unit 1 & 2: Keselamatan Bengkel dan Pengenalan Reka Bentuk"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Walk around it"
+          ],
+          "hint": "Choose what a responsible pupil would do so that nobody gets hurt."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Cover it with paper",
+            "Ignore it"
+          ],
+          "hint": "Choose what a responsible pupil would do so that nobody gets hurt."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Choose what a responsible pupil would do so that nobody gets hurt."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "The wire of a glue gun at the workbench is torn. What should Siva do?",
+            "options": [
+              "Tape it himself",
+              "Keep using it",
+              "Pull the wire hard",
+              "Stop and tell the teacher"
+            ]
+          },
+          "acceptedAnswers": [
+            "Stop and tell the teacher"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Tape it himself"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Keep using it",
+                "Pull the wire hard"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "The bell rings while you are working. What do you do before leaving?",
+            "options": [
+              "Tidy up and return tools",
+              "Leave tools on the bench",
+              "Run out first",
+              "Hide tools in your bag"
+            ]
+          },
+          "acceptedAnswers": [
+            "Tidy up and return tools"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Leave tools on the bench"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Run out first",
+                "Hide tools in your bag"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Identify the need"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: orders the stages of the simple design process.",
+        "source": "RBT Tahun 4 Unit 1 & 2: Keselamatan Bengkel dan Pengenalan Reka Bentuk"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Paint the model"
+          ],
+          "hint": "Think of the design steps in order, from the user's problem to the finished model."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Pack the product",
+            "Sell the product"
+          ],
+          "hint": "Think of the design steps in order, from the user's problem to the finished model."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Think of the design steps in order, from the user's problem to the finished model."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which step comes right after sketching your idea?",
+            "options": [
+              "Choose materials",
+              "Identify the need",
+              "Sell the product",
+              "Throw the sketch away"
+            ]
+          },
+          "acceptedAnswers": [
+            "Choose materials"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Identify the need"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Sell the product",
+                "Throw the sketch away"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which step comes LAST in the design process?",
+            "options": [
+              "Choose materials",
+              "Test and improve",
+              "Draw a sketch",
+              "Identify the need"
+            ]
+          },
+          "acceptedAnswers": [
+            "Test and improve"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Draw a sketch"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Identify the need",
+                "Choose materials"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "A pencil holder"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: matches a product idea to a user need.",
+        "source": "RBT Tahun 4 Unit 1 & 2: Keselamatan Bengkel dan Pengenalan Reka Bentuk"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "A bigger school bag"
+          ],
+          "hint": "Ask yourself which product would make this exact problem go away."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "A new eraser",
+            "A louder alarm"
+          ],
+          "hint": "Ask yourself which product would make this exact problem go away."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Ask yourself which product would make this exact problem go away."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah's plant gets too much hot afternoon sun. Which product meets her need?",
+            "options": [
+              "A bigger speaker",
+              "A shade cover",
+              "A water heater",
+              "A brighter lamp"
+            ]
+          },
+          "acceptedAnswers": [
+            "A shade cover"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "A water heater"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "A brighter lamp",
+                "A bigger speaker"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mud from shoes keeps making the house floor dirty. Which product meets the family's need?",
+            "options": [
+              "A paintbrush",
+              "A pillow",
+              "A doormat",
+              "A torchlight"
+            ]
+          },
+          "acceptedAnswers": [
+            "A doormat"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "A torchlight"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "A paintbrush",
+                "A pillow"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb3",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "To show parts and sizes"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: understands the purpose of labelled sketches.",
+        "source": "RBT Tahun 4 Unit 1 & 2: Keselamatan Bengkel dan Pengenalan Reka Bentuk"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "To make it colourful"
+          ],
+          "hint": "Think about what someone needs to read on the drawing to build the model correctly."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "To hide the idea",
+            "To use up paper"
+          ],
+          "hint": "Think about what someone needs to read on the drawing to build the model correctly."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Think about what someone needs to read on the drawing to build the model correctly."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "What should a sketch include so others can build the model?",
+            "options": [
+              "Lots of scribbles",
+              "No words at all",
+              "Labels and measurements",
+              "Only bright colours"
+            ]
+          },
+          "acceptedAnswers": [
+            "Labels and measurements"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Only bright colours"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Lots of scribbles",
+                "No words at all"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "What does a label on a sketch tell the builder?",
+            "options": [
+              "The weather today",
+              "The price of lunch",
+              "The day of the week",
+              "The name of each part"
+            ]
+          },
+          "acceptedAnswers": [
+            "The name of each part"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "The weather today"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "The price of lunch",
+                "The day of the week"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb4",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Use a waterproof material"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: chooses an improvement after testing a model.",
+        "source": "RBT Tahun 4 Unit 1 & 2: Keselamatan Bengkel dan Pengenalan Reka Bentuk"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Make it more colourful"
+          ],
+          "hint": "Find the reason it failed, then pick the change that fixes that reason."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Draw a new label",
+            "Use thinner paper"
+          ],
+          "hint": "Find the reason it failed, then pick the change that fixes that reason."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Find the reason it failed, then pick the change that fixes that reason."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling's cardboard pencil holder falls over easily. What should she improve?",
+            "options": [
+              "Make it taller and thinner",
+              "Paint it red",
+              "Remove the base",
+              "Make the base wider"
+            ]
+          },
+          "acceptedAnswers": [
+            "Make the base wider"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Make it taller and thinner"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Paint it red",
+                "Remove the base"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva's paper bookmark tears after two uses. What should he improve?",
+            "options": [
+              "Use stronger card",
+              "Use thinner tissue",
+              "Add more glitter",
+              "Make it longer"
+            ]
+          },
+          "acceptedAnswers": [
+            "Use stronger card"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Use thinner tissue"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Add more glitter",
+                "Make it longer"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch3",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "Measure, mark, then cut"
+      ],
+      "tutorNote": {
+        "rationale": "Challenge: combines workshop safety (Part A) with design decisions (Part B).",
+        "source": "RBT Tahun 4 Unit 1 & 2: Keselamatan Bengkel dan Pengenalan Reka Bentuk"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Cut first, measure later"
+          ],
+          "hint": "Pick the choice that is safe for you AND helps the product work well."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Guess and cut quickly",
+            "Cut while a friend holds it near the blade"
+          ],
+          "hint": "Pick the choice that is safe for you AND helps the product work well."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Pick the choice that is safe for you AND helps the product work well."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah tests her model and a sharp edge scratches her finger. What is the best fix?",
+            "options": [
+              "Sand or tape the edge",
+              "Paint over it",
+              "Ignore the scratch",
+              "Make the edge thinner"
+            ]
+          },
+          "acceptedAnswers": [
+            "Sand or tape the edge"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Paint over it"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Ignore the scratch",
+                "Make the edge thinner"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva wants a strong, safe base for his desk lamp model. Which material fits best?",
+            "options": [
+              "A rusty tin lid",
+              "Thick cardboard",
+              "Tissue paper",
+              "Broken tiles"
+            ]
+          },
+          "acceptedAnswers": [
+            "Thick cardboard"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Tissue paper"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Broken tiles",
+                "A rusty tin lid"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz2",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "Let an adult cut"
+      ],
+      "tutorNote": {
+        "rationale": "Wrap-up: transfers workshop safety rules to home and school events.",
+        "source": "RBT Tahun 4 Unit 1 & 2: Keselamatan Bengkel dan Pengenalan Reka Bentuk"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Give him the cutter"
+          ],
+          "hint": "Choose the action that keeps every person, especially younger children, away from danger."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Cut near his hand",
+            "Leave the cutter open"
+          ],
+          "hint": "Choose the action that keeps every person, especially younger children, away from danger."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Choose the action that keeps every person, especially younger children, away from danger."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "At home, Siva cuts card with a craft knife on the dining table. What should he put under the card?",
+            "options": [
+              "A glass plate",
+              "A cutting mat",
+              "His other hand",
+              "The tablecloth"
+            ]
+          },
+          "acceptedAnswers": [
+            "A cutting mat"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "His other hand"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "The tablecloth",
+                "A glass plate"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "While pupils build a booth for Sports Day, paint spills on the floor. What should they do first?",
+            "options": [
+              "Walk through it",
+              "Hide it with a box",
+              "Warn others and clean it",
+              "Keep painting"
+            ]
+          },
+          "acceptedAnswers": [
+            "Warn others and clean it"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Keep painting"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Walk through it",
+                "Hide it with a box"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz3",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "Ask about the problem"
+      ],
+      "tutorNote": {
+        "rationale": "Wrap-up: applies the design process to real users at home and school.",
+        "source": "RBT Tahun 4 Unit 1 & 2: Keselamatan Bengkel dan Pengenalan Reka Bentuk"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Buy a gold spoon"
+          ],
+          "hint": "Think about the design steps and what the user really needs."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Paint the spoon",
+            "Throw the spoon away"
+          ],
+          "hint": "Think about the design steps and what the user really needs."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Think about the design steps and what the user really needs."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva builds a cup holder so canteen drinks stop spilling. What should he do after building it?",
+            "options": [
+              "Hide it in class",
+              "Only paint it",
+              "Try it at the canteen",
+              "Throw away the sketch"
+            ]
+          },
+          "acceptedAnswers": [
+            "Try it at the canteen"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Throw away the sketch"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Hide it in class",
+                "Only paint it"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali's family keeps losing the house keys. Which is the best simple product to design?",
+            "options": [
+              "A bigger front door",
+              "A key-shaped cake",
+              "A new sofa",
+              "A wall key hook"
+            ]
+          },
+          "acceptedAnswers": [
+            "A wall key hook"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "A bigger front door"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "A key-shaped cake",
+                "A new sofa"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz4",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "Soft cloth ball"
+      ],
+      "tutorNote": {
+        "rationale": "Wrap-up: judges product safety for young users, mixing safety and design.",
+        "source": "RBT Tahun 4 Unit 1 & 2: Keselamatan Bengkel dan Pengenalan Reka Bentuk"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Sharp tin toy"
+          ],
+          "hint": "Think about how the user, especially a small child, might get hurt, and avoid that."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Tiny loose beads",
+            "Glass marble jar"
+          ],
+          "hint": "Think about how the user, especially a small child, might get hurt, and avoid that."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Think about how the user, especially a small child, might get hurt, and avoid that."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva designs a lunchbox for his little sister. Which material is safest?",
+            "options": [
+              "Rusty tin",
+              "Cracked glass",
+              "Wet newspaper",
+              "Food-safe plastic"
+            ]
+          },
+          "acceptedAnswers": [
+            "Food-safe plastic"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Rusty tin"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Cracked glass",
+                "Wet newspaper"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling designs a night light for a baby's room. Which feature is safest?",
+            "options": [
+              "Rounded edges",
+              "Sharp corners",
+              "A very hot bulb",
+              "Loose small parts"
+            ]
+          },
+          "acceptedAnswers": [
+            "Rounded edges"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Sharp corners"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "A very hot bulb",
+                "Loose small parts"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "tb1",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "open_reflection"
+      ],
+      "tutorNote": {
+        "rationale": "Teach-back: pupil explains workshop safety and the simple design process.",
+        "source": "RBT Tahun 4 Unit 1 & 2: Keselamatan Bengkel dan Pengenalan Reka Bentuk"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Great effort! Share one safety rule and one design step in your own words."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "tb1_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Explain in your own words how you would design and make a safe pencil holder.",
+            "clarification": "In simple words: tell one safety rule you follow, then the design steps you would use, from the problem to testing."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "tb1_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Explain in your own words why safety and planning both matter when you make a product.",
+            "clarification": "In simple words: tell one safety rule you follow, then the design steps you would use, from the problem to testing."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
     }
   ]
 }

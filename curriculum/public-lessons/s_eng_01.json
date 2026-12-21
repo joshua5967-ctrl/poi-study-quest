@@ -226,6 +226,313 @@
           }
         }
       }
+    },
+    {
+      "questionId": "wu2",
+      "role": "diagnostic",
+      "preStep": "Many common verbs are irregular in the Past Simple: they do not take -ed. For example, go becomes went and eat becomes ate.",
+      "prompt": {
+        "kind": "choice",
+        "text": "What is the Past Simple form of \"buy\"?",
+        "options": [
+          "bought",
+          "buyed",
+          "brought",
+          "buys"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Recall the irregular past form of the verb.",
+          "params": {
+            "scene": "library"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "wu3",
+      "role": "diagnostic",
+      "preStep": "Connectors join ideas, and each one has a job: giving a cause, showing an opposite idea, or showing what happened as an effect.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Which connector introduces a reason?",
+        "options": [
+          "because",
+          "although",
+          "therefore",
+          "unless"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Think about the job each connector does.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa1",
+      "role": "practice",
+      "preStep": "Time markers decide the tense. Habits and facts now (every day, usually, these days) take the Present Simple: \"Aina cycles to school every day.\" Finished past time (yesterday, last week, two days ago, in 2020) takes the Past Simple: \"Aina cycled to school yesterday.\" Irregular verbs change form: catch becomes caught.",
+      "prompt": {
+        "kind": "choice",
+        "text": "This year, Joseph ____ in the school choir every Tuesday.",
+        "options": [
+          "sings",
+          "sang",
+          "singing",
+          "sing"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Find the time marker before you choose the verb.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa2",
+      "role": "practice",
+      "preStep": "Tip: a finished time in the past (ago, last, yesterday, a past year) needs the Past Simple. Watch out for irregular verbs.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Two days ago, our class ____ a talk about online safety.",
+        "options": [
+          "attended",
+          "attends",
+          "attending",
+          "attend"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Check whether the time marker is finished past time.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa3",
+      "role": "practice",
+      "preStep": "Tip: find the time marker first. A habit now takes the Present Simple (add -s for he, she or it); a finished past time takes the Past Simple.",
+      "prompt": {
+        "kind": "text",
+        "text": "Type only the correct form of the verb in brackets: \"Last Monday, Joseph (forget) his PE shirt at home.\"",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: use the Quick Rule one step at a time.",
+          "params": {
+            "scene": "library"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa4",
+      "role": "practice",
+      "preStep": "Tip: one sentence can have two time markers. Match each verb to its own marker: habit means Present Simple, finished time means Past Simple.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Which sentence uses both tenses correctly?",
+        "options": [
+          "Every Saturday I help at my uncle's stall, but last Saturday I stayed home.",
+          "Every Saturday I helped at my uncle's stall, but last Saturday I stay home.",
+          "Every Saturday I help at my uncle's stall, but last Saturday I stay home.",
+          "Every Saturday I am help at my uncle's stall, but last Saturday I stayed home."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Match each verb to its own time marker.",
+          "params": {
+            "scene": "timeline-scroll"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb1",
+      "role": "practice",
+      "preStep": "Connectors show how two ideas link. \"because\" gives a reason, \"so\" gives a result, and \"although\" or \"but\" show contrast. Example: \"Aiman skipped breakfast, so he bought a sandwich. He bought it because he was hungry. Although it was expensive, he enjoyed it.\" Ask: is the second idea a cause, an effect or a surprise?",
+      "prompt": {
+        "kind": "choice",
+        "text": "Which sentence uses the connector correctly?",
+        "options": [
+          "I stayed indoors because it was raining heavily.",
+          "I stayed indoors although it was raining heavily.",
+          "I stayed indoors so it was raining heavily.",
+          "Because I stayed indoors, it was raining heavily."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Decide how the two ideas are linked.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb2",
+      "role": "practice",
+      "preStep": "Tip: name the link first (cause, effect or surprise), then choose the connector with that job. A connector that starts a new sentence is followed by a comma.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Joseph revised every night for a week. ____, he scored an A in the test.",
+        "options": [
+          "As a result",
+          "Although",
+          "Because",
+          "For example"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Is the second idea a cause, an effect or a surprise?",
+          "params": {
+            "scene": "library"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb3",
+      "role": "practice",
+      "preStep": "Tip: use only ONE contrast connector for one contrast, for example \"Although X, Y.\" or \"X, but Y.\" Never put two together.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Which sentence is joined and punctuated correctly?",
+        "options": [
+          "Although it was late, the shop was still open.",
+          "Although it was late, but the shop was still open.",
+          "It was late, although, the shop was still open.",
+          "Although, it was late the shop was still open."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Count the connectors and check the commas.",
+          "params": {
+            "scene": "library"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb4",
+      "role": "practice",
+      "preStep": "Tip: keep both ideas and add the connector given. If the connector starts the sentence, put a comma after the first idea. Check which idea is the cause.",
+      "prompt": {
+        "kind": "text",
+        "text": "Join the two sentences using \"because\" and type the new sentence: \"It rained heavily. The match was cancelled.\"",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: use the new idea step by step.",
+          "params": {
+            "scene": "library"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch3",
+      "role": "stretch",
+      "preStep": "Check every verb against its time marker, then check that every connector does the right job.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Which sentence is correct in both tense and connectors?",
+        "options": [
+          "Joseph usually walks to school, but yesterday he took a taxi because it was raining.",
+          "Joseph usually walks to school, but yesterday he takes a taxi because it was raining.",
+          "Joseph usually walks to school, so yesterday he took a taxi because it was raining.",
+          "Joseph usually walked to school, although yesterday he took a taxi so it was raining."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Check the verbs first, then the connectors.",
+          "params": {
+            "scene": "timeline-scroll"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz2",
+      "role": "transfer",
+      "preStep": "Find the connector in the passage: it shows how an event and its outcome are linked. The right answer says the same thing in different words.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Passage: \"Aiman loves photography. He takes photos of birds every weekend. Last month he entered a competition, and although he did not win, he learnt a lot from the judges.\" Which choice says what happened at the competition?",
+        "options": [
+          "He lost but gained useful advice.",
+          "He won first prize.",
+          "He took photos of the judges.",
+          "He stopped doing photography."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Read the passage and find the key connector.",
+          "params": {
+            "scene": "library"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz3",
+      "role": "transfer",
+      "preStep": "A report about an event that has finished uses the Past Simple. Then check that the connector fits the link between the two ideas.",
+      "prompt": {
+        "kind": "choice",
+        "text": "You are writing the Environment Club report. Which sentence about last Friday's meeting is correct?",
+        "options": [
+          "Last Friday, our club planned a recycling drive because the school bins were overflowing.",
+          "Last Friday, our club plans a recycling drive because the school bins were overflowing.",
+          "Last Friday, our club planned a recycling drive although the school bins were overflowing.",
+          "Last Friday, our club planning a recycling drive because the school bins were overflowing."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "A report is about something that is already finished.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz4",
+      "role": "transfer",
+      "preStep": "In a message, look for the time clue. A regular habit takes the Present Simple; a finished event takes the Past Simple.",
+      "prompt": {
+        "kind": "text",
+        "text": "Complete Joseph's text message. Type only the correct form of the verb in brackets: \"Sorry I missed practice. I (feel) sick yesterday, so I stayed home.\"",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Chapter quiz: show what you learned today.",
+          "params": {
+            "scene": "library"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "tb1",
+      "role": "transfer",
+      "preStep": "Think about the whole chapter: time markers and tenses, and connectors that link ideas.",
+      "prompt": {
+        "kind": "reflection",
+        "text": "Explain in your own words how to choose the right tense and the right connector in a sentence.",
+        "clarification": "In simple words: say how time words help you pick the Present Simple or the Past Simple, and how you decide on a connector for a reason, a result or a contrast. Give one example sentence of your own.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Teach-back: explain it in your own words.",
+          "params": {
+            "scene": "library"
+          }
+        }
+      }
     }
   ]
 }

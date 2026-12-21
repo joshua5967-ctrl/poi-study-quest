@@ -821,6 +821,1424 @@
           ]
         }
       ]
+    },
+    {
+      "questionId": "wu2",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "di"
+      ],
+      "tutorNote": {
+        "rationale": "Warm-up: recalls the preposition used before a fixed location.",
+        "source": "Bahasa Melayu Tingkatan 1 (KP2027) dan Antologi KOMSAS Kuingin Berterima Kasih"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_place_prep",
+          "match": [
+            "pada",
+            "ke",
+            "dari"
+          ],
+          "hint": "Tanya diri: adakah perkataan selepas tempat kosong ialah satu lokasi yang tetap atau satu waktu?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Tanya diri: adakah perkataan selepas tempat kosong ialah satu lokasi yang tetap atau satu waktu?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pilih kata sendi nama yang betul: Ayah meletakkan kereta ____ tempat letak kereta.",
+            "options": [
+              "di",
+              "pada",
+              "daripada",
+              "kepada"
+            ]
+          },
+          "acceptedAnswers": [
+            "di"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_place_prep",
+              "match": [
+                "pada",
+                "daripada",
+                "kepada"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pilih kata sendi nama yang betul: Kami berkhemah ____ tepi sungai.",
+            "options": [
+              "di",
+              "pada",
+              "kepada",
+              "daripada"
+            ]
+          },
+          "acceptedAnswers": [
+            "di"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_place_prep",
+              "match": [
+                "pada",
+                "kepada",
+                "daripada"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "wu3",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "dari"
+      ],
+      "tutorNote": {
+        "rationale": "Warm-up: recalls the ATM preposition for the start of a time span.",
+        "source": "Bahasa Melayu Tingkatan 1 (KP2027) dan Antologi KOMSAS Kuingin Berterima Kasih"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "daripada_for_time",
+          "match": [
+            "daripada"
+          ],
+          "hint": "Perhatikan perkataan \"hingga\": ayat ini menunjukkan titik mula sesuatu tempoh masa, bukan orang atau perbandingan."
+        },
+        {
+          "misconceptionId": "other_prep",
+          "match": [
+            "kepada",
+            "di"
+          ],
+          "hint": "Perhatikan perkataan \"hingga\": ayat ini menunjukkan titik mula sesuatu tempoh masa."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Perhatikan perkataan \"hingga\": ayat ini menunjukkan titik mula sesuatu tempoh masa, bukan orang atau perbandingan."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pilih kata sendi nama yang betul: Cuti sekolah bermula ____ 20 Disember hingga awal Januari.",
+            "options": [
+              "dari",
+              "daripada",
+              "kepada",
+              "di"
+            ]
+          },
+          "acceptedAnswers": [
+            "dari"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "daripada_for_time",
+              "match": [
+                "daripada"
+              ]
+            },
+            {
+              "misconceptionId": "other_prep",
+              "match": [
+                "kepada",
+                "di"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pilih kata sendi nama yang betul: Pameran itu dibuka ____ hari Isnin hingga hari Jumaat.",
+            "options": [
+              "dari",
+              "daripada",
+              "ke",
+              "di"
+            ]
+          },
+          "acceptedAnswers": [
+            "dari"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "daripada_for_time",
+              "match": [
+                "daripada"
+              ]
+            },
+            {
+              "misconceptionId": "other_prep",
+              "match": [
+                "ke",
+                "di"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "kepada"
+      ],
+      "tutorNote": {
+        "rationale": "Part A teach: the receiver preposition for people, animals and bodies versus the place preposition.",
+        "source": "Bahasa Melayu Tingkatan 1 (KP2027) dan Antologi KOMSAS Kuingin Berterima Kasih"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "ke_for_person",
+          "match": [
+            "ke"
+          ],
+          "hint": "Tanya diri: adakah penerima dalam ayat ini manusia atau haiwan, bukan sesuatu tempat?"
+        },
+        {
+          "misconceptionId": "other_prep",
+          "match": [
+            "di",
+            "dari"
+          ],
+          "hint": "Tanya diri: siapakah yang menerima benda itu? Penerima yang hidup memerlukan kata sendi khas."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Tanya diri: adakah penerima dalam ayat ini manusia atau haiwan, bukan sesuatu tempat?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pilih kata sendi nama yang betul: Cikgu Rahman memberikan hadiah ____ murid terbaik.",
+            "options": [
+              "kepada",
+              "ke",
+              "di",
+              "dari"
+            ]
+          },
+          "acceptedAnswers": [
+            "kepada"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "ke_for_person",
+              "match": [
+                "ke"
+              ]
+            },
+            {
+              "misconceptionId": "other_prep",
+              "match": [
+                "di",
+                "dari"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pilih kata sendi nama yang betul: Siva memberi makanan ____ kucing jalanan.",
+            "options": [
+              "kepada",
+              "ke",
+              "di",
+              "daripada"
+            ]
+          },
+          "acceptedAnswers": [
+            "kepada"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "ke_for_person",
+              "match": [
+                "ke"
+              ]
+            },
+            {
+              "misconceptionId": "other_prep",
+              "match": [
+                "di",
+                "daripada"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "ke"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: the direction preposition before a place name.",
+        "source": "Bahasa Melayu Tingkatan 1 (KP2027) dan Antologi KOMSAS Kuingin Berterima Kasih"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "kepada_for_place",
+          "match": [
+            "kepada"
+          ],
+          "hint": "Sasaran dalam ayat ini ialah satu lokasi, bukan manusia. Pilih kata sendi yang menunjukkan pergerakan menuju lokasi itu."
+        },
+        {
+          "misconceptionId": "other_prep",
+          "match": [
+            "pada",
+            "daripada"
+          ],
+          "hint": "Ayat ini menunjukkan pergerakan menuju satu lokasi. Pilih kata sendi untuk arah tujuan."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Sasaran dalam ayat ini ialah satu lokasi, bukan manusia. Pilih kata sendi yang menunjukkan pergerakan menuju lokasi itu."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pilih kata sendi nama yang betul: Mei Ling berlari ____ kantin selepas loceng berbunyi.",
+            "options": [
+              "ke",
+              "kepada",
+              "pada",
+              "daripada"
+            ]
+          },
+          "acceptedAnswers": [
+            "ke"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "kepada_for_place",
+              "match": [
+                "kepada"
+              ]
+            },
+            {
+              "misconceptionId": "other_prep",
+              "match": [
+                "pada",
+                "daripada"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pilih kata sendi nama yang betul: Keluarga Ali berpindah ____ Sabah tahun lalu.",
+            "options": [
+              "ke",
+              "kepada",
+              "pada",
+              "daripada"
+            ]
+          },
+          "acceptedAnswers": [
+            "ke"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "kepada_for_place",
+              "match": [
+                "kepada"
+              ]
+            },
+            {
+              "misconceptionId": "other_prep",
+              "match": [
+                "pada",
+                "daripada"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa3",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "kepada",
+        "Kepada"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: recalls (types) the receiver preposition for people and bodies.",
+        "source": "Bahasa Melayu Tingkatan 1 (KP2027) dan Antologi KOMSAS Kuingin Berterima Kasih"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "ke_for_person",
+          "match": [
+            "ke",
+            "Ke"
+          ],
+          "hint": "Tanya diri: siapakah yang menerima ucapan, barang atau surat itu? Penerima manusia atau pihak tidak boleh didahului kata sendi untuk tempat."
+        },
+        {
+          "misconceptionId": "wrong_receiver_prep",
+          "match": [
+            "pada",
+            "Pada",
+            "di",
+            "dari",
+            "daripada"
+          ],
+          "hint": "Tanya diri: siapakah yang menerima ucapan, barang atau surat itu? Penerima manusia atau pihak memerlukan kata sendi khas."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Tanya diri: siapakah yang menerima ucapan, barang atau surat itu? Penerima manusia atau pihak tidak boleh didahului kata sendi untuk tempat."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa3_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Lengkapkan ayat dengan satu kata sendi nama yang betul: Mei Ling meminjamkan pensel warna ____ rakannya."
+          },
+          "acceptedAnswers": [
+            "kepada",
+            "Kepada"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "ke_for_person",
+              "match": [
+                "ke",
+                "Ke"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_receiver_prep",
+              "match": [
+                "pada",
+                "Pada",
+                "di",
+                "dari",
+                "daripada"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa3_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Lengkapkan ayat dengan satu kata sendi nama yang betul: Surat aduan itu ditujukan ____ pihak majlis perbandaran."
+          },
+          "acceptedAnswers": [
+            "kepada",
+            "Kepada"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "ke_for_person",
+              "match": [
+                "ke",
+                "Ke"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_receiver_prep",
+              "match": [
+                "pada",
+                "Pada",
+                "di",
+                "dari",
+                "daripada"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa4",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Ali menyerahkan borang itu kepada kerani."
+      ],
+      "tutorNote": {
+        "rationale": "Part A: error spotting across place and receiver prepositions.",
+        "source": "Bahasa Melayu Tingkatan 1 (KP2027) dan Antologi KOMSAS Kuingin Berterima Kasih"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "place_receiver_swap",
+          "match": [
+            "Ali menyerahkan borang itu ke kerani.",
+            "Ali pergi kepada pejabat sekolah.",
+            "Ali menulis surat ke ibunya."
+          ],
+          "hint": "Semak setiap ayat: tempat memerlukan satu jenis kata sendi, manusia memerlukan jenis yang lain."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Semak setiap ayat: tempat memerlukan satu jenis kata sendi, manusia memerlukan jenis yang lain."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pilih ayat yang tepat penggunaan kata sendi namanya:",
+            "options": [
+              "Adik berlari ke padang sekolah.",
+              "Adik berlari kepada padang sekolah.",
+              "Adik memberi bola ke kawannya.",
+              "Adik bertanya ke cikgunya."
+            ]
+          },
+          "acceptedAnswers": [
+            "Adik berlari ke padang sekolah."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "place_receiver_swap",
+              "match": [
+                "Adik berlari kepada padang sekolah.",
+                "Adik memberi bola ke kawannya.",
+                "Adik bertanya ke cikgunya."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ayat manakah yang betul tatabahasanya?",
+            "options": [
+              "Pesanan itu disampaikan kepada ketua kelas.",
+              "Pesanan itu disampaikan ke ketua kelas.",
+              "Kami bertolak kepada Melaka pagi ini.",
+              "Ayah menghantar wang ke datuk."
+            ]
+          },
+          "acceptedAnswers": [
+            "Pesanan itu disampaikan kepada ketua kelas."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "place_receiver_swap",
+              "match": [
+                "Pesanan itu disampaikan ke ketua kelas.",
+                "Kami bertolak kepada Melaka pagi ini.",
+                "Ayah menghantar wang ke datuk."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Kerajinan"
+      ],
+      "tutorNote": {
+        "rationale": "Part B teach: naming the moral value behind a character's action.",
+        "source": "Bahasa Melayu Tingkatan 1 (KP2027) dan Antologi KOMSAS Kuingin Berterima Kasih"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_value",
+          "match": [
+            "Kesyukuran",
+            "Keberanian",
+            "Kejujuran"
+          ],
+          "hint": "Fokus pada perbuatan watak, kemudian tanya: sikap baik apakah yang mendorong perbuatan itu?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Fokus pada perbuatan watak, kemudian tanya: sikap baik apakah yang mendorong perbuatan itu?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah memulangkan dompet yang dijumpainya kepada pemiliknya. Apakah nilai murni yang ditunjukkan?",
+            "options": [
+              "Kejujuran",
+              "Kerajinan",
+              "Keberanian",
+              "Kesyukuran"
+            ]
+          },
+          "acceptedAnswers": [
+            "Kejujuran"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_value",
+              "match": [
+                "Kerajinan",
+                "Keberanian",
+                "Kesyukuran"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali tetap mengucapkan terima kasih walaupun hadiah yang diterimanya kecil. Apakah nilai murni yang ditunjukkan?",
+            "options": [
+              "Kesyukuran",
+              "Kejujuran",
+              "Kerajinan",
+              "Keberanian"
+            ]
+          },
+          "acceptedAnswers": [
+            "Kesyukuran"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_value",
+              "match": [
+                "Kejujuran",
+                "Kerajinan",
+                "Keberanian"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Menghargai alam"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: links what the poet thanks to the matching moral value (KOMSAS).",
+        "source": "Bahasa Melayu Tingkatan 1 (KP2027) dan Antologi KOMSAS Kuingin Berterima Kasih"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "negative_value",
+          "match": [
+            "Bermegah diri",
+            "Sikap boros",
+            "Mementingkan diri"
+          ],
+          "hint": "Penyajak menunjukkan perasaan positif. Pilih sikap baik yang sepadan dengan ucapan terima kasih itu."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Penyajak menunjukkan perasaan positif. Pilih sikap baik yang sepadan dengan ucapan terima kasih itu."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Dalam sajak yang sama, penyajak berterima kasih kepada pejuang negara. Apakah nilai yang ditunjukkan?",
+            "options": [
+              "Menghargai jasa",
+              "Bermegah diri",
+              "Sikap boros",
+              "Mementingkan diri"
+            ]
+          },
+          "acceptedAnswers": [
+            "Menghargai jasa"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "negative_value",
+              "match": [
+                "Bermegah diri",
+                "Sikap boros",
+                "Mementingkan diri"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Penyajak berterima kasih kepada hujan yang menyuburkan tanaman. Apakah nilai yang ditunjukkan?",
+            "options": [
+              "Bersyukur",
+              "Bermegah diri",
+              "Sikap boros",
+              "Mementingkan diri"
+            ]
+          },
+          "acceptedAnswers": [
+            "Bersyukur"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "negative_value",
+              "match": [
+                "Bermegah diri",
+                "Sikap boros",
+                "Mementingkan diri"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb3",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Menghabiskan makanan tanpa membazir"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: matching a given moral value to a real action.",
+        "source": "Bahasa Melayu Tingkatan 1 (KP2027) dan Antologi KOMSAS Kuingin Berterima Kasih"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "negative_action",
+          "match": [
+            "Membuang makanan yang masih elok",
+            "Merungut kerana lauk tidak sedap",
+            "Meminta hadiah yang lebih mahal"
+          ],
+          "hint": "Pilih perbuatan yang positif dan sepadan dengan nilai yang disebut dalam soalan. Tolak perbuatan yang merugikan."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Pilih perbuatan yang positif dan sepadan dengan nilai yang disebut dalam soalan. Tolak perbuatan yang merugikan."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Manakah perbuatan yang menunjukkan nilai menghargai jasa?",
+            "options": [
+              "Berterima kasih kepada pengawal",
+              "Mengabaikan nasihat guru",
+              "Mengejek pekerja kebersihan",
+              "Merosakkan kemudahan awam"
+            ]
+          },
+          "acceptedAnswers": [
+            "Berterima kasih kepada pengawal"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "negative_action",
+              "match": [
+                "Mengabaikan nasihat guru",
+                "Mengejek pekerja kebersihan",
+                "Merosakkan kemudahan awam"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Manakah perbuatan yang menunjukkan nilai menyayangi alam sekitar?",
+            "options": [
+              "Menanam pokok di sekolah",
+              "Membuang sampah ke longkang",
+              "Memetik bunga di taman awam",
+              "Membakar sampah terbuka"
+            ]
+          },
+          "acceptedAnswers": [
+            "Menanam pokok di sekolah"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "negative_action",
+              "match": [
+                "Membuang sampah ke longkang",
+                "Memetik bunga di taman awam",
+                "Membakar sampah terbuka"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb4",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Syukur atas rezeki hari ini"
+      ],
+      "tutorNote": {
+        "rationale": "Part B (harder): choosing textual evidence (bukti) for a moral value.",
+        "source": "Bahasa Melayu Tingkatan 1 (KP2027) dan Antologi KOMSAS Kuingin Berterima Kasih"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "scene_not_value",
+          "match": [
+            "Aku berlari mengejar mimpi",
+            "Ombak memukul pantai sepi",
+            "Langit gelap tanpa bintang"
+          ],
+          "hint": "Cari baris yang menyatakan perasaan penyajak, bukan baris yang hanya menggambarkan suasana alam."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Cari baris yang menyatakan perasaan penyajak, bukan baris yang hanya menggambarkan suasana alam."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Dalam sebuah sajak, manakah baris yang paling jelas membuktikan nilai menghargai jasa?",
+            "options": [
+              "Jasamu, guru, tetap kukenang",
+              "Angin petang bertiup lembut",
+              "Burung terbang pulang petang",
+              "Hujan turun membasahi bumi"
+            ]
+          },
+          "acceptedAnswers": [
+            "Jasamu, guru, tetap kukenang"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "scene_not_value",
+              "match": [
+                "Angin petang bertiup lembut",
+                "Burung terbang pulang petang",
+                "Hujan turun membasahi bumi"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Dalam sebuah sajak, manakah baris yang paling jelas membuktikan nilai kasih sayang?",
+            "options": [
+              "Ibu, kudakap erat dirimu",
+              "Bulan bersinar di malam hari",
+              "Sungai mengalir tenang",
+              "Daun gugur ditiup bayu"
+            ]
+          },
+          "acceptedAnswers": [
+            "Ibu, kudakap erat dirimu"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "scene_not_value",
+              "match": [
+                "Bulan bersinar di malam hari",
+                "Sungai mengalir tenang",
+                "Daun gugur ditiup bayu"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch3",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "Penyajak berterima kasih kepada pejuang tanda menghargai jasa."
+      ],
+      "tutorNote": {
+        "rationale": "Stretch: combines receiver/place prepositions (Part A) with moral values (Part B).",
+        "source": "Bahasa Melayu Tingkatan 1 (KP2027) dan Antologi KOMSAS Kuingin Berterima Kasih"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "grammar_error",
+          "match": [
+            "Penyajak berterima kasih ke pejuang tanda menghargai jasa.",
+            "Penyajak berterima kasih ke pejuang tanda bermegah diri."
+          ],
+          "hint": "Semak dua perkara: adakah sasaran itu tempat atau manusia, dan adakah perbuatan itu menunjukkan sikap baik?"
+        },
+        {
+          "misconceptionId": "value_error",
+          "match": [
+            "Penyajak berterima kasih kepada pejuang tanda bermegah diri."
+          ],
+          "hint": "Kata sendinya mungkin betul, tetapi semak juga sama ada nilai itu benar-benar sikap baik yang sepadan dengan perbuatan."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Semak dua perkara: adakah sasaran itu tempat atau manusia, dan adakah perbuatan itu menunjukkan sikap baik?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pilih ayat yang betul dari segi kata sendi nama dan nilai murni:",
+            "options": [
+              "Ali menghantar kad kepada guru tanda menghargai jasa.",
+              "Ali menghantar kad ke guru tanda menghargai jasa.",
+              "Ali menghantar kad kepada guru tanda bermegah diri.",
+              "Ali menghantar kad ke guru tanda bermegah diri."
+            ]
+          },
+          "acceptedAnswers": [
+            "Ali menghantar kad kepada guru tanda menghargai jasa."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "grammar_error",
+              "match": [
+                "Ali menghantar kad ke guru tanda menghargai jasa.",
+                "Ali menghantar kad ke guru tanda bermegah diri."
+              ]
+            },
+            {
+              "misconceptionId": "value_error",
+              "match": [
+                "Ali menghantar kad kepada guru tanda bermegah diri."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ayat manakah yang tiada kesalahan kata sendi nama dan nilai murni?",
+            "options": [
+              "Mei Ling membawa sampah ke tong sampah tanda menyayangi alam.",
+              "Mei Ling membawa sampah kepada tong sampah tanda menyayangi alam.",
+              "Mei Ling membawa sampah ke tong sampah tanda mementingkan diri.",
+              "Mei Ling membawa sampah kepada tong sampah tanda mementingkan diri."
+            ]
+          },
+          "acceptedAnswers": [
+            "Mei Ling membawa sampah ke tong sampah tanda menyayangi alam."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "grammar_error",
+              "match": [
+                "Mei Ling membawa sampah kepada tong sampah tanda menyayangi alam.",
+                "Mei Ling membawa sampah kepada tong sampah tanda mementingkan diri."
+              ]
+            },
+            {
+              "misconceptionId": "value_error",
+              "match": [
+                "Mei Ling membawa sampah ke tong sampah tanda mementingkan diri."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz2",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "kepada"
+      ],
+      "tutorNote": {
+        "rationale": "Transfer: chooses place vs receiver prepositions in a Teachers' Day writing task.",
+        "source": "Bahasa Melayu Tingkatan 1 (KP2027) dan Antologi KOMSAS Kuingin Berterima Kasih"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "place_receiver_swap",
+          "match": [
+            "ke"
+          ],
+          "hint": "Tanya diri: adakah sasaran itu manusia atau sesuatu lokasi? Pilih kata sendi yang sepadan dengan jenis sasaran itu."
+        },
+        {
+          "misconceptionId": "other_prep",
+          "match": [
+            "di",
+            "dari"
+          ],
+          "hint": "Ayat ini menunjukkan sasaran tujuan. Tanya diri: manusia atau lokasi?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Tanya diri: adakah sasaran itu manusia atau sesuatu lokasi? Pilih kata sendi yang sepadan dengan jenis sasaran itu."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Selepas sambutan Hari Guru, murid membawa hadiah ____ bilik guru. Pilih kata sendi nama yang betul.",
+            "options": [
+              "ke",
+              "kepada",
+              "di",
+              "pada"
+            ]
+          },
+          "acceptedAnswers": [
+            "ke"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "place_receiver_swap",
+              "match": [
+                "kepada"
+              ]
+            },
+            {
+              "misconceptionId": "other_prep",
+              "match": [
+                "di",
+                "pada"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pada majlis Hari Guru, ketua kelas menyampaikan sejambak bunga ____ Cikgu Lim. Pilih kata sendi nama yang betul.",
+            "options": [
+              "kepada",
+              "ke",
+              "di",
+              "dari"
+            ]
+          },
+          "acceptedAnswers": [
+            "kepada"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "place_receiver_swap",
+              "match": [
+                "ke"
+              ]
+            },
+            {
+              "misconceptionId": "other_prep",
+              "match": [
+                "di",
+                "dari"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz3",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "Menghargai jasa"
+      ],
+      "tutorNote": {
+        "rationale": "Transfer: identifies a moral value in a real school situation.",
+        "source": "Bahasa Melayu Tingkatan 1 (KP2027) dan Antologi KOMSAS Kuingin Berterima Kasih"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "negative_value",
+          "match": [
+            "Bermegah diri",
+            "Sikap boros",
+            "Mementingkan diri"
+          ],
+          "hint": "Lihat perbuatan watak itu dan tanya: sikap baik apakah yang mendorongnya?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Lihat perbuatan watak itu dan tanya: sikap baik apakah yang mendorongnya?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Selepas banjir, penduduk kampung bergotong-royong membersihkan surau. Apakah nilai murni yang ditunjukkan?",
+            "options": [
+              "Bekerjasama",
+              "Bermegah diri",
+              "Sikap boros",
+              "Mementingkan diri"
+            ]
+          },
+          "acceptedAnswers": [
+            "Bekerjasama"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "negative_value",
+              "match": [
+                "Bermegah diri",
+                "Sikap boros",
+                "Mementingkan diri"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva menutup paip air yang bocor di tandas sekolah dan melaporkannya kepada guru. Apakah nilai murni yang ditunjukkan?",
+            "options": [
+              "Bertanggungjawab",
+              "Bermegah diri",
+              "Sikap boros",
+              "Mementingkan diri"
+            ]
+          },
+          "acceptedAnswers": [
+            "Bertanggungjawab"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "negative_value",
+              "match": [
+                "Bermegah diri",
+                "Sikap boros",
+                "Mementingkan diri"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz4",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "kepada",
+        "Kepada"
+      ],
+      "tutorNote": {
+        "rationale": "Transfer: corrects a place preposition wrongly used before a person in real writing.",
+        "source": "Bahasa Melayu Tingkatan 1 (KP2027) dan Antologi KOMSAS Kuingin Berterima Kasih"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "kept_ke",
+          "match": [
+            "ke",
+            "Ke"
+          ],
+          "hint": "Penerima dalam ayat itu ialah manusia. Taip kata sendi yang khusus untuk penerima manusia, bukan untuk tempat."
+        },
+        {
+          "misconceptionId": "wrong_receiver_prep",
+          "match": [
+            "pada",
+            "Pada",
+            "di",
+            "dari",
+            "daripada"
+          ],
+          "hint": "Penerima dalam ayat itu ialah manusia. Kata sendi untuk masa, tempat tetap atau asal tidak sesuai."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Penerima dalam ayat itu ialah manusia. Taip kata sendi yang khusus untuk penerima manusia, bukan untuk tempat."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz4_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Ayat ini ada satu kesalahan kata sendi nama: \"Adik memberikan bunga ke nenek.\" Taip kata sendi nama yang betul untuk menggantikan kesalahan itu."
+          },
+          "acceptedAnswers": [
+            "kepada",
+            "Kepada"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "kept_ke",
+              "match": [
+                "ke",
+                "Ke"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_receiver_prep",
+              "match": [
+                "pada",
+                "Pada",
+                "di",
+                "dari",
+                "daripada"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz4_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Ayat ini ada satu kesalahan kata sendi nama: \"Surat itu dihantar ke Puan Aminah.\" Taip kata sendi nama yang betul untuk menggantikan kesalahan itu."
+          },
+          "acceptedAnswers": [
+            "kepada",
+            "Kepada"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "kept_ke",
+              "match": [
+                "ke",
+                "Ke"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_receiver_prep",
+              "match": [
+                "pada",
+                "Pada",
+                "di",
+                "dari",
+                "daripada"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "tb1",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "open_reflection"
+      ],
+      "tutorNote": {
+        "rationale": "Teach-back: the child explains both methods of the chapter in their own words.",
+        "source": "Bahasa Melayu Tingkatan 1 (KP2027) dan Antologi KOMSAS Kuingin Berterima Kasih"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Tiada jawapan salah di sini. Tulis langkah yang anda gunakan hari ini dengan ayat yang mudah."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "tb1_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Bayangkan anda mengajar rakan sekelas. Bagaimanakah anda menerangkan cara memilih kata sendi nama dan cara mengenal pasti nilai murni?",
+            "clarification": "Tulis 2 hingga 3 ayat. Contohnya: bagaimana anda tahu sasaran itu tempat atau orang, dan bagaimana anda mencari nilai murni daripada perbuatan watak."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "tb1_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Dengan perkataan sendiri, kongsikan langkah-langkah yang anda gunakan hari ini untuk memilih kata sendi nama dan menamakan nilai murni.",
+            "clarification": "Tulis 2 hingga 3 ayat. Contohnya: bagaimana anda tahu sasaran itu tempat atau orang, dan bagaimana anda mencari nilai murni daripada perbuatan watak."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -502,6 +502,384 @@
           ]
         }
       ]
+    },
+    {
+      "questionId": "wu2",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "open_reflection"
+      ],
+      "tutorNote": {
+        "rationale": "Diagnostic warm-up: identifies trusted listeners and what makes communication comfortable.",
+        "source": "Weekend Life Quest · Sunday: Communication, Habits & Mini-Builder"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "There is no right or wrong answer — picture a real moment from your own week, then tell us what happened and why."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu2_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Who do you like to tell good news to first, and why?",
+            "clarification": "In simple words: Is it a parent, a brother, a friend, or a teacher? Tell us who you find easy to talk to and what makes talking to them feel comfortable."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu2_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "When something is bothering you, who do you go to? Why them?",
+            "clarification": "In simple words: Is it a parent, a brother, a friend, or a teacher? Tell us who you find easy to talk to and what makes talking to them feel comfortable."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "open_reflection"
+      ],
+      "tutorNote": {
+        "rationale": "Part A (listening and speaking clearly): recalls good listening behaviours from real life.",
+        "source": "Weekend Life Quest · Sunday: Communication, Habits & Mini-Builder"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "There is no right or wrong answer — picture a real moment from your own week, then tell us what happened and why."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa1_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Think of a friend who is a good listener. What do they do that you like? Why?",
+            "clarification": "In simple words: Remember when you told someone something and they really paid attention. Did they look at you, nod, or ask questions? Tell us what they did and how it felt."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa1_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Remember a time you felt nobody was listening. What would have helped? Why?",
+            "clarification": "In simple words: Remember when you told someone something and they really paid attention. Did they look at you, nod, or ask questions? Tell us what they did and how it felt."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "open_reflection"
+      ],
+      "tutorNote": {
+        "rationale": "Part A (listening and speaking clearly): plans a clear, step-by-step explanation.",
+        "source": "Weekend Life Quest · Sunday: Communication, Habits & Mini-Builder"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "There is no right or wrong answer — picture a real moment from your own week, then tell us what happened and why."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa2_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "How would you teach a younger cousin to play a simple game? What would you do first, and why?",
+            "clarification": "In simple words: Pretend a new kid joins your class and wants to play your game. What would you say first, second and third? Would you show them too? Tell us why."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa2_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "How would you explain to a friend the way to get from your class to the canteen? Why that way?",
+            "clarification": "In simple words: Pretend a new kid joins your class and wants to play your game. What would you say first, second and third? Would you show them too? Tell us why."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "open_reflection"
+      ],
+      "tutorNote": {
+        "rationale": "Part B (building habits): picks a habit and plans a small first step.",
+        "source": "Weekend Life Quest · Sunday: Communication, Habits & Mini-Builder"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "There is no right or wrong answer — picture a real moment from your own week, then tell us what happened and why."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb1_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Which good habit do you want to start this month? What small step would you try first? Why?",
+            "clarification": "In simple words: Pick a good habit, like reading, tidying your bag, or drinking more water. What very small step could you do every day to begin? Why this habit?"
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb1_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Think of a habit that would make your mornings easier. How could you start it in a tiny way? Why?",
+            "clarification": "In simple words: Pick a good habit, like reading, tidying your bag, or drinking more water. What very small step could you do every day to begin? Why this habit?"
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "open_reflection"
+      ],
+      "tutorNote": {
+        "rationale": "Part B (building habits): chooses a reminder strategy and explains why it suits them.",
+        "source": "Weekend Life Quest · Sunday: Communication, Habits & Mini-Builder"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "There is no right or wrong answer — picture a real moment from your own week, then tell us what happened and why."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb2_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "If you forgot your new habit for two days, how would you get back on track? Why?",
+            "clarification": "In simple words: New habits are easy to forget. Would a sticky note, an alarm, a family member, or a tick chart help you? Tell us which and why."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb2_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Which works better for you — a tick chart or a friend reminding you? Why?",
+            "clarification": "In simple words: New habits are easy to forget. Would a sticky note, an alarm, a family member, or a tick chart help you? Tell us which and why."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch3",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "open_reflection"
+      ],
+      "tutorNote": {
+        "rationale": "Stretch: combines clear communication with habit-building in a longer building project.",
+        "source": "Weekend Life Quest · Sunday: Communication, Habits & Mini-Builder"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "There is no right or wrong answer — picture a real moment from your own week, then tell us what happened and why."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch3_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Your family wants to make a small garden together. How would you share jobs and keep it going each week? Why?",
+            "clarification": "In simple words: Building something big takes time and teamwork. How would you talk about your plan, listen to your friend, and make sure you keep going every week? Tell us your plan."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch3_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "You and a classmate are making a comic over a month. How would you agree on ideas and keep working on it? Why?",
+            "clarification": "In simple words: Building something big takes time and teamwork. How would you talk about your plan, listen to your friend, and make sure you keep going every week? Tell us your plan."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "tb1",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "open_reflection"
+      ],
+      "tutorNote": {
+        "rationale": "Teach-back: commits to one communication or habit change and explains the reason.",
+        "source": "Weekend Life Quest · Sunday: Communication, Habits & Mini-Builder"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "There is no right or wrong answer — picture a real moment from your own week, then tell us what happened and why."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "tb1_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Which new habit or listening skill will you practise this week, and why?",
+            "clarification": "In simple words: After today, is there one thing you want to try — like listening better, explaining step by step, or starting a tiny habit? Tell us what and why."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "tb1_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "What is one thing you want to do better when talking with your family this week? Why?",
+            "clarification": "In simple words: After today, is there one thing you want to try — like listening better, explaining step by step, or starting a tiny habit? Tell us what and why."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
     }
   ]
 }

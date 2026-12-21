@@ -416,6 +416,589 @@
           }
         }
       }
+    },
+    {
+      "questionId": "wu2",
+      "role": "diagnostic",
+      "preStep": "Ingat semula: setiap kata sendi nama ada tugasnya sendiri. Ada yang menunjukkan tempat, ada yang menunjukkan masa.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Pilih kata sendi nama yang betul: Adik bermain ____ taman permainan.",
+        "options": [
+          "di",
+          "pada",
+          "ke",
+          "dari"
+        ],
+        "support": {
+          "audioText": "Pilih kata sendi nama yang betul: Adik bermain ____ taman permainan.",
+          "englishGuide": "Choose the correct preposition: Little brother plays ____ the playground.",
+          "glossary": [
+            {
+              "term": "kata sendi nama",
+              "en": "preposition"
+            },
+            {
+              "term": "bermain",
+              "en": "play"
+            },
+            {
+              "term": "taman permainan",
+              "en": "playground"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Warm-up: remember what you already know.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "wu3",
+      "role": "diagnostic",
+      "preStep": "Ingat semula: titik mula sesuatu tempoh masa, seperti \"pukul 8 hingga pukul 10\", memerlukan kata sendi nama untuk arah, tempat dan masa (ATM).",
+      "prompt": {
+        "kind": "choice",
+        "text": "Pilih kata sendi nama yang betul: Kedai buku itu dibuka ____ pukul 8 pagi hingga pukul 10 malam.",
+        "options": [
+          "dari",
+          "daripada",
+          "kepada",
+          "di"
+        ],
+        "support": {
+          "audioText": "Pilih kata sendi nama yang betul: Kedai buku itu dibuka ____ pukul 8 pagi hingga pukul 10 malam.",
+          "englishGuide": "Choose the correct preposition: The bookshop is open ____ 8 am until 10 pm.",
+          "glossary": [
+            {
+              "term": "dibuka",
+              "en": "is open"
+            },
+            {
+              "term": "hingga",
+              "en": "until"
+            },
+            {
+              "term": "pukul 8 pagi",
+              "en": "8 o'clock in the morning"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Warm-up: remember what you already know.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa1",
+      "role": "practice",
+      "preStep": "Peraturan: \"ke\" digunakan di hadapan tempat atau arah, contohnya \"Siva pergi ke perpustakaan.\" Untuk penerima yang hidup, iaitu orang, haiwan atau pihak (guru, kucing, kerajaan), kita TIDAK menggunakan \"ke\". Kita gunakan kata sendi nama khas untuk penerima. Contoh: \"Bas itu menuju ke Ipoh\" (tempat) berbeza dengan \"Hadiah itu untuk Puan Lim\" (orang, perlukan kata sendi penerima).",
+      "prompt": {
+        "kind": "choice",
+        "text": "Pilih kata sendi nama yang betul: Aisyah menghantar kad ucapan ____ ibunya.",
+        "options": [
+          "kepada",
+          "ke",
+          "di",
+          "dari"
+        ],
+        "support": {
+          "audioText": "Pilih kata sendi nama yang betul: Aisyah menghantar kad ucapan ____ ibunya.",
+          "englishGuide": "Choose the correct preposition: Aisyah sends a greeting card ____ her mother.",
+          "glossary": [
+            {
+              "term": "menghantar",
+              "en": "send"
+            },
+            {
+              "term": "kad ucapan",
+              "en": "greeting card"
+            },
+            {
+              "term": "ibunya",
+              "en": "her mother"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: use the Quick Rule one step at a time.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa2",
+      "role": "practice",
+      "preStep": "Tip: ikut kaedah tadi. Tentukan dahulu sama ada sasaran itu tempat atau penerima. \"Kepada\" hanya untuk orang, haiwan atau pihak.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Pilih kata sendi nama yang betul: Pasukan bola sepak sekolah akan pergi ____ Kuantan esok.",
+        "options": [
+          "ke",
+          "kepada",
+          "pada",
+          "daripada"
+        ],
+        "support": {
+          "audioText": "Pilih kata sendi nama yang betul: Pasukan bola sepak sekolah akan pergi ____ Kuantan esok.",
+          "englishGuide": "Choose the correct preposition: The school football team will go ____ Kuantan tomorrow.",
+          "glossary": [
+            {
+              "term": "pasukan bola sepak",
+              "en": "football team"
+            },
+            {
+              "term": "akan pergi",
+              "en": "will go"
+            },
+            {
+              "term": "esok",
+              "en": "tomorrow"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: use the Quick Rule one step at a time.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa3",
+      "role": "practice",
+      "preStep": "Tip: sasaran berupa orang atau pihak memerlukan kata sendi khas untuk penerima. Taip satu perkataan sahaja.",
+      "prompt": {
+        "kind": "text",
+        "text": "Lengkapkan ayat dengan satu kata sendi nama yang betul: Pengetua mengucapkan tahniah ____ semua guru.",
+        "support": {
+          "audioText": "Lengkapkan ayat dengan satu kata sendi nama yang betul: Pengetua mengucapkan tahniah ____ semua guru.",
+          "englishGuide": "Complete the sentence with one correct preposition: The principal congratulates ____ all the teachers.",
+          "glossary": [
+            {
+              "term": "pengetua",
+              "en": "principal"
+            },
+            {
+              "term": "mengucapkan tahniah",
+              "en": "congratulates"
+            },
+            {
+              "term": "semua guru",
+              "en": "all the teachers"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: use the Quick Rule one step at a time.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa4",
+      "role": "practice",
+      "preStep": "Tip: baca setiap ayat dan tanya, adakah sasaran itu tempat atau penerima? Hanya satu ayat betul.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Manakah ayat yang menggunakan kata sendi nama dengan betul?",
+        "options": [
+          "Ali menyerahkan borang itu kepada kerani.",
+          "Ali menyerahkan borang itu ke kerani.",
+          "Ali pergi kepada pejabat sekolah.",
+          "Ali menulis surat ke ibunya."
+        ],
+        "support": {
+          "audioText": "Manakah ayat yang menggunakan kata sendi nama dengan betul?",
+          "englishGuide": "Which sentence uses the preposition correctly?",
+          "glossary": [
+            {
+              "term": "menyerahkan",
+              "en": "hand over"
+            },
+            {
+              "term": "borang",
+              "en": "form"
+            },
+            {
+              "term": "kerani",
+              "en": "clerk"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: use the Quick Rule one step at a time.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb1",
+      "role": "practice",
+      "preStep": "Nilai murni ialah sikap baik yang ditunjukkan oleh watak atau penyajak. Caranya: (1) cari perbuatan watak, (2) tanya diri, sikap baik apakah yang mendorong perbuatan itu? Contoh: Watak membantu jiran tua mengangkat barang ke rumahnya, maka nilai murninya ialah tolong-menolong.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Siva bangun awal setiap hari untuk mengulang kaji pelajaran sebelum ke sekolah. Apakah nilai murni yang ditunjukkan?",
+        "options": [
+          "Kerajinan",
+          "Kesyukuran",
+          "Keberanian",
+          "Kejujuran"
+        ],
+        "support": {
+          "audioText": "Siva bangun awal setiap hari untuk mengulang kaji pelajaran sebelum ke sekolah. Apakah nilai murni yang ditunjukkan?",
+          "englishGuide": "Siva wakes up early every day to revise lessons before school. Which moral value is shown?",
+          "glossary": [
+            {
+              "term": "nilai murni",
+              "en": "moral value"
+            },
+            {
+              "term": "bangun awal",
+              "en": "wake up early"
+            },
+            {
+              "term": "mengulang kaji",
+              "en": "revise"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: use the new idea step by step.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb2",
+      "role": "practice",
+      "preStep": "Tip: ikut kaedah tadi. Lihat kepada siapa atau apa penyajak berterima kasih, kemudian namakan sikap baiknya.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Dalam sajak \"Kuingin Berterima Kasih\", penyajak turut berterima kasih kepada laut. Apakah nilai yang ditunjukkan?",
+        "options": [
+          "Menghargai alam",
+          "Bermegah diri",
+          "Sikap boros",
+          "Mementingkan diri"
+        ],
+        "support": {
+          "audioText": "Dalam sajak \"Kuingin Berterima Kasih\", penyajak turut berterima kasih kepada laut. Apakah nilai yang ditunjukkan?",
+          "englishGuide": "In the poem \"Kuingin Berterima Kasih\", the poet also thanks the sea. Which value is shown?",
+          "glossary": [
+            {
+              "term": "sajak",
+              "en": "poem"
+            },
+            {
+              "term": "penyajak",
+              "en": "poet"
+            },
+            {
+              "term": "laut",
+              "en": "sea"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: use the new idea step by step.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb3",
+      "role": "practice",
+      "preStep": "Tip: kali ini kaedah diterbalikkan. Mula dengan nilai yang diberi, kemudian cari perbuatan yang sepadan dengannya.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Manakah perbuatan yang menunjukkan nilai kesyukuran?",
+        "options": [
+          "Menghabiskan makanan tanpa membazir",
+          "Membuang makanan yang masih elok",
+          "Merungut kerana lauk tidak sedap",
+          "Meminta hadiah yang lebih mahal"
+        ],
+        "support": {
+          "audioText": "Manakah perbuatan yang menunjukkan nilai kesyukuran?",
+          "englishGuide": "Which action shows the value of gratitude (kesyukuran)?",
+          "glossary": [
+            {
+              "term": "perbuatan",
+              "en": "action"
+            },
+            {
+              "term": "kesyukuran",
+              "en": "gratitude"
+            },
+            {
+              "term": "membazir",
+              "en": "to waste"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: use the new idea step by step.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb4",
+      "role": "practice",
+      "preStep": "Tip: bukti mesti menyokong nilai. Pilih baris yang menunjukkan perasaan atau sikap penyajak secara langsung.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Dalam sebuah sajak, manakah baris yang paling jelas membuktikan nilai kesyukuran?",
+        "options": [
+          "Syukur atas rezeki hari ini",
+          "Aku berlari mengejar mimpi",
+          "Ombak memukul pantai sepi",
+          "Langit gelap tanpa bintang"
+        ],
+        "support": {
+          "audioText": "Dalam sebuah sajak, manakah baris yang paling jelas membuktikan nilai kesyukuran?",
+          "englishGuide": "In a poem, which line most clearly proves the value of gratitude?",
+          "glossary": [
+            {
+              "term": "baris",
+              "en": "line (of a poem)"
+            },
+            {
+              "term": "membuktikan",
+              "en": "proves"
+            },
+            {
+              "term": "kesyukuran",
+              "en": "gratitude"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: use the new idea step by step.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch3",
+      "role": "stretch",
+      "preStep": "Tip: semak dua perkara dalam setiap ayat, iaitu kata sendi nama dan nilai murni. Kedua-duanya mesti betul.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Manakah ayat yang betul kata sendi namanya dan tepat nilai murninya?",
+        "options": [
+          "Penyajak berterima kasih kepada pejuang tanda menghargai jasa.",
+          "Penyajak berterima kasih ke pejuang tanda menghargai jasa.",
+          "Penyajak berterima kasih kepada pejuang tanda bermegah diri.",
+          "Penyajak berterima kasih ke pejuang tanda bermegah diri."
+        ],
+        "support": {
+          "audioText": "Manakah ayat yang betul kata sendi namanya dan tepat nilai murninya?",
+          "englishGuide": "Which sentence has the correct preposition AND the correct moral value?",
+          "glossary": [
+            {
+              "term": "tanda",
+              "en": "as a sign of"
+            },
+            {
+              "term": "pejuang",
+              "en": "fighters / heroes"
+            },
+            {
+              "term": "penyajak",
+              "en": "poet"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Challenge: take your time and check each step.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz2",
+      "role": "transfer",
+      "preStep": "Tip: untuk setiap ayat, tanya sama ada sasaran itu manusia atau lokasi sebelum memilih kata sendi nama.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Sempena Hari Guru, murid Kelas 1 Bestari menulis kad ucapan. Pilih kata sendi nama yang betul: \"Kad ini kami tujukan ____ guru kelas kami.\"",
+        "options": [
+          "kepada",
+          "ke",
+          "di",
+          "dari"
+        ],
+        "support": {
+          "audioText": "Sempena Hari Guru, murid Kelas 1 Bestari menulis kad ucapan. Pilih kata sendi nama yang betul: \"Kad ini kami tujukan ____ guru kelas kami.\"",
+          "englishGuide": "For Teachers' Day, the pupils of Class 1 Bestari write greeting cards. Choose the correct preposition: \"We dedicate this card ____ our class teacher.\"",
+          "glossary": [
+            {
+              "term": "sempena Hari Guru",
+              "en": "in conjunction with Teachers' Day"
+            },
+            {
+              "term": "tujukan",
+              "en": "dedicate / address"
+            },
+            {
+              "term": "guru kelas",
+              "en": "class teacher"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Chapter quiz: show what you learned today.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz3",
+      "role": "transfer",
+      "preStep": "Tip: ikut kaedah nilai murni. Cari perbuatan watak, kemudian namakan sikap baik di sebaliknya.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Pada Hari Guru, Aisyah menulis: \"Terima kasih, cikgu, kerana sabar mengajar kami.\" Apakah nilai murni yang ditunjukkan oleh Aisyah?",
+        "options": [
+          "Menghargai jasa",
+          "Bermegah diri",
+          "Sikap boros",
+          "Mementingkan diri"
+        ],
+        "support": {
+          "audioText": "Pada Hari Guru, Aisyah menulis: \"Terima kasih, cikgu, kerana sabar mengajar kami.\" Apakah nilai murni yang ditunjukkan oleh Aisyah?",
+          "englishGuide": "On Teachers' Day, Aisyah writes: \"Thank you, teacher, for patiently teaching us.\" Which moral value does Aisyah show?",
+          "glossary": [
+            {
+              "term": "sabar",
+              "en": "patient"
+            },
+            {
+              "term": "mengajar",
+              "en": "teach"
+            },
+            {
+              "term": "nilai murni",
+              "en": "moral value"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Chapter quiz: show what you learned today.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz4",
+      "role": "transfer",
+      "preStep": "Tip: cari kata sendi nama yang salah, kemudian fikirkan sama ada sasarannya manusia atau tempat. Taip satu perkataan sahaja.",
+      "prompt": {
+        "kind": "text",
+        "text": "Ayat dalam kad ucapan ini ada satu kesalahan: \"Kami mengucapkan terima kasih ke pak cik pengawal.\" Taip kata sendi nama yang betul untuk menggantikan kesalahan itu.",
+        "support": {
+          "audioText": "Ayat dalam kad ucapan ini ada satu kesalahan: \"Kami mengucapkan terima kasih ke pak cik pengawal.\" Taip kata sendi nama yang betul untuk menggantikan kesalahan itu.",
+          "englishGuide": "This sentence in a thank-you card has one error: \"We say thank you ke the security guard.\" Type the correct preposition to replace the error.",
+          "glossary": [
+            {
+              "term": "kesalahan",
+              "en": "error"
+            },
+            {
+              "term": "menggantikan",
+              "en": "replace"
+            },
+            {
+              "term": "pak cik pengawal",
+              "en": "security guard (uncle)"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Chapter quiz: show what you learned today.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "tb1",
+      "role": "transfer",
+      "preStep": "Tip: fikirkan semula dua kaedah hari ini, iaitu memilih kata sendi nama dan mengenal pasti nilai murni.",
+      "prompt": {
+        "kind": "reflection",
+        "text": "Terangkan dengan perkataan sendiri cara memilih kata sendi nama yang betul dan cara mencari nilai murni dalam sesuatu karya.",
+        "clarification": "Tulis 2 hingga 3 ayat. Contohnya: bagaimana anda tahu sasaran itu tempat atau orang, dan bagaimana anda mencari nilai murni daripada perbuatan watak.",
+        "support": {
+          "audioText": "Terangkan dengan perkataan sendiri cara memilih kata sendi nama yang betul dan cara mencari nilai murni dalam sesuatu karya.",
+          "englishGuide": "Explain in your own words how to choose the correct preposition and how to find the moral value in a literary work.",
+          "glossary": [
+            {
+              "term": "perkataan sendiri",
+              "en": "your own words"
+            },
+            {
+              "term": "karya",
+              "en": "literary work"
+            },
+            {
+              "term": "nilai murni",
+              "en": "moral value"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Teach-back: explain it in your own words.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
     }
   ]
 }

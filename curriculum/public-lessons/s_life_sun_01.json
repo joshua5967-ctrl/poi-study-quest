@@ -179,6 +179,125 @@
           }
         }
       }
+    },
+    {
+      "questionId": "wu2",
+      "role": "diagnostic",
+      "preStep": "Think about an ordinary school day from start to finish.",
+      "prompt": {
+        "kind": "reflection",
+        "text": "Which part of your normal day already runs smoothly without you thinking about it? Why do you think it works?",
+        "clarification": "In simple words: Maybe you always pack your bag the night before, or brush your teeth right after breakfast. Which part of your day happens almost on autopilot, and what makes it stick?",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Which part of your day runs on autopilot?",
+          "params": {
+            "scene": "habit-loop"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa1",
+      "role": "practice",
+      "preStep": "Your voice is strongest when you know your point and say it simply.",
+      "prompt": {
+        "kind": "reflection",
+        "text": "Think of a time you explained an idea and people really understood you. What did you do that made it clear?",
+        "clarification": "In simple words: Maybe you taught a friend a game, explained a homework trick or shared a plan with your family. What helped them get it — an example, a drawing, short steps, or something else?",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "When your idea really clicked with people.",
+          "params": {
+            "scene": "pitch-stage"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa2",
+      "role": "practice",
+      "preStep": "Speaking up politely is a skill you can practise, like any other.",
+      "prompt": {
+        "kind": "reflection",
+        "text": "When do you find it easy to share your opinion, and when do you stay quiet? What makes the difference?",
+        "clarification": "In simple words: Maybe you talk freely with close friends but stay quiet in class or with adults. When does your voice come out easily, when does it hide, and why do you think that is?",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "When your voice comes out — and when it hides.",
+          "params": {
+            "scene": "pitch-stage"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb1",
+      "role": "practice",
+      "preStep": "A system is a simple set-up that makes the good choice the easy choice.",
+      "prompt": {
+        "kind": "reflection",
+        "text": "What is one simple system or trick that helps you get things done, like a checklist, alarm or fixed study spot? Why does it work for you?",
+        "clarification": "In simple words: A system is a small set-up you repeat, like keeping your phone in another room while studying or writing a to-do list. What do you use, or what could you try, and why would it help?",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Your simple system for getting things done.",
+          "params": {
+            "scene": "habit-loop"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb2",
+      "role": "practice",
+      "preStep": "What drives you matters — rewards, curiosity and goals all pull in different ways.",
+      "prompt": {
+        "kind": "reflection",
+        "text": "Think of something you kept doing for a long time without being told. What kept you going?",
+        "clarification": "In simple words: Maybe you practised a sport, drew every day or levelled up in a game for weeks. Was it the fun, the progress, a reward, friends, or a goal? Tell us what really kept you going.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "What kept you going without anyone telling you?",
+          "params": {
+            "scene": "mini-builder"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch3",
+      "role": "stretch",
+      "preStep": "Combine your voice and your systems: plans work better when you can explain them.",
+      "prompt": {
+        "kind": "reflection",
+        "text": "Imagine your group project keeps falling behind. What simple system would you suggest, and how would you explain it so the group agrees?",
+        "clarification": "In simple words: Your group keeps missing deadlines. What small plan could fix it — a shared checklist, a weekly check-in, splitting jobs? And how would you say it so your group mates actually want to try it?",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Fix the group project with a system — and sell the idea.",
+          "params": {
+            "scene": "mini-builder"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "tb1",
+      "role": "transfer",
+      "preStep": "Pick one small, real change you can try this week.",
+      "prompt": {
+        "kind": "reflection",
+        "text": "What will you do differently this week to speak up or build a better habit, and why?",
+        "clarification": "In simple words: Think about today — your voice, your systems, and what drives you. Choose one small thing you will try this week and tell us why it matters to you.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "One small change you will try this week.",
+          "params": {
+            "scene": "habit-loop"
+          }
+        }
+      }
     }
   ]
 }

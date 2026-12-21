@@ -961,6 +961,1354 @@
           ]
         }
       ]
+    },
+    {
+      "questionId": "wu2",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "lalu"
+      ],
+      "tutorNote": {
+        "rationale": "Warm-up: sejarah is about events that have already happened; checks past/present/future time words.",
+        "source": "Buku Teks Sejarah Tahun 4 Unit 1: Mengenali Sejarah"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "time_mixup",
+          "match": [
+            "kini",
+            "depan"
+          ],
+          "hint": "Lihat perkataan masa dalam ayat itu. Adakah ia sudah, sedang atau akan berlaku?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Tanya diri: adakah peristiwa itu sudah berlaku, sedang berlaku atau belum berlaku?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Cuti sekolah tahun akan datang berlaku pada masa ____.",
+            "options": [
+              "lalu",
+              "kini",
+              "depan"
+            ]
+          },
+          "acceptedAnswers": [
+            "depan"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "time_mixup",
+              "match": [
+                "lalu",
+                "kini"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Kamu sedang membaca soalan ini sekarang. Ini berlaku pada masa ____.",
+            "options": [
+              "lalu",
+              "kini",
+              "depan"
+            ]
+          },
+          "acceptedAnswers": [
+            "kini"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "time_mixup",
+              "match": [
+                "lalu",
+                "depan"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "wu3",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "12",
+        "dua belas"
+      ],
+      "tutorNote": {
+        "rationale": "Warm-up: basic time units needed before dekad and abad.",
+        "source": "Buku Teks Sejarah Tahun 4 Unit 1: Mengenali Sejarah"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "unit_mixup",
+          "match": [
+            "10",
+            "30",
+            "31",
+            "52",
+            "365"
+          ],
+          "hint": "Jangan keliru dengan unit masa yang lain. Kira satu per satu."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Bayangkan kalendar atau jam di kelas, kemudian kira dengan teliti."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu3_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Satu minggu ada berapa hari? Taip nombor sahaja."
+          },
+          "acceptedAnswers": [
+            "7",
+            "tujuh"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "unit_mixup",
+              "match": [
+                "5",
+                "10",
+                "30",
+                "12"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu3_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Satu hari ada berapa jam? Taip nombor sahaja."
+          },
+          "acceptedAnswers": [
+            "24",
+            "dua puluh empat"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "unit_mixup",
+              "match": [
+                "12",
+                "60",
+                "7",
+                "10"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Syiling lama asli"
+      ],
+      "tutorNote": {
+        "rationale": "Part A (easy): picks an original object from the past as a primary source.",
+        "source": "Buku Teks Sejarah Tahun 4 Unit 1: Mengenali Sejarah"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "secondary_pick",
+          "match": [
+            "Buku cerita sejarah",
+            "Majalah sekolah"
+          ],
+          "hint": "Buku dan majalah ditulis kemudian. Cari bahan asli dari zaman dahulu."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Cari bahan asli dari zaman dahulu yang belum ditulis semula oleh orang lain."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pilih bahan yang merupakan sumber primer.",
+            "options": [
+              "Buku teks Sejarah",
+              "Surat lama tulisan asal",
+              "Ensiklopedia kanak-kanak"
+            ]
+          },
+          "acceptedAnswers": [
+            "Surat lama tulisan asal"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "secondary_pick",
+              "match": [
+                "Buku teks Sejarah",
+                "Ensiklopedia kanak-kanak"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah melawat muzium. Bahan manakah sumber primer?",
+            "options": [
+              "Risalah muzium baharu",
+              "Pedang lama asli",
+              "Buku panduan pelawat"
+            ]
+          },
+          "acceptedAnswers": [
+            "Pedang lama asli"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "secondary_pick",
+              "match": [
+                "Risalah muzium baharu",
+                "Buku panduan pelawat"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Ensiklopedia sejarah"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: identifies a book-type reference written later as a secondary source.",
+        "source": "Buku Teks Sejarah Tahun 4 Unit 1: Mengenali Sejarah"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "primary_pick",
+          "match": [
+            "Batu bersurat asli",
+            "Duit kertas lama"
+          ],
+          "hint": "Bahan itu asli dari zaman dahulu. Cari bahan yang ditulis kemudian."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Cari bahan yang ditulis kemudian oleh pengarang, bukan bahan asli dari zaman itu."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pilih satu sumber sekunder.",
+            "options": [
+              "Mangkuk tembikar purba",
+              "Buku rujukan sejarah",
+              "Diari asli datuk"
+            ]
+          },
+          "acceptedAnswers": [
+            "Buku rujukan sejarah"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "primary_pick",
+              "match": [
+                "Mangkuk tembikar purba",
+                "Diari asli datuk"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling membaca bahan tentang zaman dahulu di perpustakaan. Manakah sumber sekunder?",
+            "options": [
+              "Peta lama asli",
+              "Gambar lama asli",
+              "Majalah sejarah"
+            ]
+          },
+          "acceptedAnswers": [
+            "Majalah sejarah"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "primary_pick",
+              "match": [
+                "Peta lama asli",
+                "Gambar lama asli"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa3",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Sumber sekunder"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: classifies a given item as primary or secondary.",
+        "source": "Buku Teks Sejarah Tahun 4 Unit 1: Mengenali Sejarah"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "type_swap",
+          "match": [
+            "Sumber primer"
+          ],
+          "hint": "Semak bila bahan itu dibuat. Adakah ia dari zaman peristiwa itu atau ditulis kemudian?"
+        },
+        {
+          "misconceptionId": "not_source",
+          "match": [
+            "Bukan sumber sejarah"
+          ],
+          "hint": "Bahan ini memang memberi maklumat sejarah. Tentukan pula jenisnya."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Fikirkan: adakah bahan ini asli dari zaman peristiwa itu, atau ditulis kemudian oleh orang lain?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Batu bersurat yang asli dari zaman dahulu ialah ____.",
+            "options": [
+              "Sumber primer",
+              "Sumber sekunder",
+              "Bukan sumber sejarah"
+            ]
+          },
+          "acceptedAnswers": [
+            "Sumber primer"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "type_swap",
+              "match": [
+                "Sumber sekunder"
+              ]
+            },
+            {
+              "misconceptionId": "not_source",
+              "match": [
+                "Bukan sumber sejarah"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ensiklopedia di perpustakaan sekolah ialah ____.",
+            "options": [
+              "Sumber primer",
+              "Sumber sekunder",
+              "Bukan sumber sejarah"
+            ]
+          },
+          "acceptedAnswers": [
+            "Sumber sekunder"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "type_swap",
+              "match": [
+                "Sumber primer"
+              ]
+            },
+            {
+              "misconceptionId": "not_source",
+              "match": [
+                "Bukan sumber sejarah"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa4",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Gambar lama istana itu"
+      ],
+      "tutorNote": {
+        "rationale": "Part A (harder): chooses the most suitable primary source for a research question.",
+        "source": "Buku Teks Sejarah Tahun 4 Unit 1: Mengenali Sejarah"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "later_made",
+          "match": [
+            "Buku cerita tentang istana",
+            "Video kartun istana"
+          ],
+          "hint": "Bahan itu dibuat kemudian. Cari bahan yang dibuat pada zaman itu sendiri."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Pilih bahan yang dibuat pada zaman itu sendiri, bukan yang dicipta kemudian."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali mahu tahu cara orang dahulu menulis. Manakah sumber primer terbaik?",
+            "options": [
+              "Buku latihan menulis",
+              "Manuskrip lama asli",
+              "Poster sekolah baharu"
+            ]
+          },
+          "acceptedAnswers": [
+            "Manuskrip lama asli"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "later_made",
+              "match": [
+                "Buku latihan menulis",
+                "Poster sekolah baharu"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling mengkaji duit zaman dahulu. Manakah sumber primer terbaik?",
+            "options": [
+              "Buku teks tentang duit",
+              "Iklan bank hari ini",
+              "Syiling lama yang dijumpai"
+            ]
+          },
+          "acceptedAnswers": [
+            "Syiling lama yang dijumpai"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "later_made",
+              "match": [
+                "Buku teks tentang duit",
+                "Iklan bank hari ini"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "1998"
+      ],
+      "tutorNote": {
+        "rationale": "Part B (easy): orders years on a timeline (smaller year = earlier).",
+        "source": "Buku Teks Sejarah Tahun 4 Unit 1: Mengenali Sejarah"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "reverse_order",
+          "match": [
+            "2020",
+            "2010",
+            "2005"
+          ],
+          "hint": "Tahun yang lebih besar berlaku kemudian. Bandingkan semula nombor tahun itu."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Bandingkan tahun-tahun itu. Tahun yang lebih kecil berlaku lebih awal."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva menyusun garis masa keluarganya. Tahun manakah diletakkan paling kiri?",
+            "options": [
+              "2019",
+              "2015",
+              "2022"
+            ]
+          },
+          "acceptedAnswers": [
+            "2015"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "reverse_order",
+              "match": [
+                "2019",
+                "2022"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Manakah tahun yang paling terkini pada garis masa?",
+            "options": [
+              "2008",
+              "2016",
+              "2024"
+            ]
+          },
+          "acceptedAnswers": [
+            "2024"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "reverse_order",
+              "match": [
+                "2008",
+                "2016"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "20",
+        "dua puluh"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: converts decades to years.",
+        "source": "Buku Teks Sejarah Tahun 4 Unit 1: Mengenali Sejarah"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "abad_mixup",
+          "match": [
+            "200",
+            "300",
+            "500"
+          ],
+          "hint": "Itu nilai bagi abad. Gunakan nilai bagi dekad."
+        },
+        {
+          "misconceptionId": "no_multiply",
+          "match": [
+            "10",
+            "2",
+            "3",
+            "5"
+          ],
+          "hint": "Jangan lupa darab dengan bilangan dekad."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Tulis nilai satu dekad dalam tahun, kemudian darab dengan bilangan dekad dalam soalan."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb2_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Berapakah bilangan tahun dalam tiga dekad? Taip nombor sahaja."
+          },
+          "acceptedAnswers": [
+            "30",
+            "tiga puluh"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "abad_mixup",
+              "match": [
+                "300",
+                "200"
+              ]
+            },
+            {
+              "misconceptionId": "no_multiply",
+              "match": [
+                "10",
+                "3"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb2_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Berapakah bilangan tahun dalam lima dekad? Taip nombor sahaja."
+          },
+          "acceptedAnswers": [
+            "50",
+            "lima puluh"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "abad_mixup",
+              "match": [
+                "500",
+                "300"
+              ]
+            },
+            {
+              "misconceptionId": "no_multiply",
+              "match": [
+                "10",
+                "5"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb3",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "200",
+        "dua ratus"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: converts centuries to years and centuries to decades.",
+        "source": "Buku Teks Sejarah Tahun 4 Unit 1: Mengenali Sejarah"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "dekad_mixup",
+          "match": [
+            "20",
+            "30",
+            "40"
+          ],
+          "hint": "Itu nilai bagi dekad. Gunakan nilai bagi abad."
+        },
+        {
+          "misconceptionId": "no_multiply",
+          "match": [
+            "100",
+            "2",
+            "3"
+          ],
+          "hint": "Jangan lupa kira untuk semua abad dalam soalan."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Ingat berapa tahun dalam satu abad, kemudian kira langkah demi langkah."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb3_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Berapakah bilangan tahun dalam tiga abad? Taip nombor sahaja."
+          },
+          "acceptedAnswers": [
+            "300",
+            "tiga ratus"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "dekad_mixup",
+              "match": [
+                "30",
+                "20"
+              ]
+            },
+            {
+              "misconceptionId": "no_multiply",
+              "match": [
+                "100",
+                "3"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb3_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Berapakah bilangan dekad dalam satu abad? Taip nombor sahaja."
+          },
+          "acceptedAnswers": [
+            "10",
+            "sepuluh"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "dekad_mixup",
+              "match": [
+                "100"
+              ]
+            },
+            {
+              "misconceptionId": "no_multiply",
+              "match": [
+                "1",
+                "1000"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb4",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "6",
+        "enam"
+      ],
+      "tutorNote": {
+        "rationale": "Part B (harder): finds the gap between two dates on a timeline by subtraction.",
+        "source": "Buku Teks Sejarah Tahun 4 Unit 1: Mengenali Sejarah"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "add_instead",
+          "match": [
+            "3920",
+            "3919",
+            "4036",
+            "4028"
+          ],
+          "hint": "Jangan tambah tahun itu. Gunakan tolak."
+        },
+        {
+          "misconceptionId": "calc_slip",
+          "match": [
+            "16",
+            "7",
+            "5",
+            "14",
+            "3",
+            "9",
+            "12"
+          ],
+          "hint": "Semak semula kiraan tolak kamu digit demi digit."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Tolak tahun yang lebih kecil daripada tahun yang lebih besar, kemudian semak jawapan kamu."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb4_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Ali lahir pada tahun 2016. Adiknya lahir pada tahun 2020. Berapakah jarak tahun antara kelahiran mereka? Taip nombor sahaja."
+          },
+          "acceptedAnswers": [
+            "4",
+            "empat"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "add_instead",
+              "match": [
+                "4036"
+              ]
+            },
+            {
+              "misconceptionId": "calc_slip",
+              "match": [
+                "14",
+                "3",
+                "5"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb4_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Sekolah Aisyah dibina pada tahun 2010 dan perpustakaannya dibina pada tahun 2018. Berapakah jarak tahun antara dua peristiwa ini? Taip nombor sahaja."
+          },
+          "acceptedAnswers": [
+            "8",
+            "lapan"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "add_instead",
+              "match": [
+                "4028"
+              ]
+            },
+            {
+              "misconceptionId": "calc_slip",
+              "match": [
+                "7",
+                "9",
+                "12"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch3",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "Primer, 30 tahun"
+      ],
+      "tutorNote": {
+        "rationale": "Challenge: combines source type (Part A) with time-unit conversion (Part B).",
+        "source": "Buku Teks Sejarah Tahun 4 Unit 1: Mengenali Sejarah"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_type",
+          "match": [
+            "Sekunder, 30 tahun"
+          ],
+          "hint": "Semak semula jenis sumber: adakah bahan itu asli atau ditulis kemudian?"
+        },
+        {
+          "misconceptionId": "wrong_unit",
+          "match": [
+            "Primer, 300 tahun"
+          ],
+          "hint": "Semak semula unit masa: dekad dan abad tidak sama panjang."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Selesaikan dua bahagian: jenis sumber dahulu, kemudian tukar unit masa kepada tahun."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling membaca sebuah buku sejarah yang ditulis 2 dekad dahulu tentang zaman purba. Manakah pernyataan yang betul?",
+            "options": [
+              "Primer, 20 tahun",
+              "Sekunder, 20 tahun",
+              "Sekunder, 200 tahun"
+            ]
+          },
+          "acceptedAnswers": [
+            "Sekunder, 20 tahun"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_type",
+              "match": [
+                "Primer, 20 tahun"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_unit",
+              "match": [
+                "Sekunder, 200 tahun"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva melihat pinggan tembikar asli yang berusia 2 abad di muzium. Manakah pernyataan yang betul?",
+            "options": [
+              "Sekunder, 200 tahun",
+              "Primer, 20 tahun",
+              "Primer, 200 tahun"
+            ]
+          },
+          "acceptedAnswers": [
+            "Primer, 200 tahun"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_type",
+              "match": [
+                "Sekunder, 200 tahun"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_unit",
+              "match": [
+                "Primer, 20 tahun"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz2",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "Sijil lahir asli datuk"
+      ],
+      "tutorNote": {
+        "rationale": "Wrap-up: applies primary/secondary sources to a real family or school project.",
+        "source": "Buku Teks Sejarah Tahun 4 Unit 1: Mengenali Sejarah"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "type_swap",
+          "match": [
+            "Komik sejarah baharu",
+            "Buku teks Sejarah"
+          ],
+          "hint": "Semak bila bahan itu dibuat dan siapa yang membuatnya."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Tanya: adakah bahan ini asli dari zaman itu, atau ditulis kemudian oleh orang lain?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali mengkaji sejarah sekolahnya. Manakah sumber primer?",
+            "options": [
+              "Foto asal sekolah dahulu",
+              "Buku cerita sekolah",
+              "Poster kartun baharu"
+            ]
+          },
+          "acceptedAnswers": [
+            "Foto asal sekolah dahulu"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "type_swap",
+              "match": [
+                "Buku cerita sekolah",
+                "Poster kartun baharu"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling mengkaji sejarah pekannya. Manakah sumber sekunder?",
+            "options": [
+              "Peta lama asli pekan",
+              "Buku sejarah pekan itu",
+              "Syiling lama yang dijumpai"
+            ]
+          },
+          "acceptedAnswers": [
+            "Buku sejarah pekan itu"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "type_swap",
+              "match": [
+                "Peta lama asli pekan",
+                "Syiling lama yang dijumpai"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz3",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "Q, R, P"
+      ],
+      "tutorNote": {
+        "rationale": "Wrap-up: builds a personal timeline in chronological order.",
+        "source": "Buku Teks Sejarah Tahun 4 Unit 1: Mengenali Sejarah"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "reverse_order",
+          "match": [
+            "P, R, Q"
+          ],
+          "hint": "Susunan itu terbalik. Mulakan dengan peristiwa yang paling awal."
+        },
+        {
+          "misconceptionId": "mixed_order",
+          "match": [
+            "R, Q, P"
+          ],
+          "hint": "Bandingkan masa setiap peristiwa satu demi satu sebelum menyusun."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Cari peristiwa yang berlaku paling awal dahulu, kemudian peristiwa seterusnya."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Kakak Aisyah membuat garis masa. P: masuk universiti (2020). Q: mula bekerja (2024). R: tamat sekolah (2019). Susun dari yang paling awal.",
+            "options": [
+              "Q, P, R",
+              "R, P, Q",
+              "P, R, Q"
+            ]
+          },
+          "acceptedAnswers": [
+            "R, P, Q"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "reverse_order",
+              "match": [
+                "Q, P, R"
+              ]
+            },
+            {
+              "misconceptionId": "mixed_order",
+              "match": [
+                "P, R, Q"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Sekolah Ali ada tiga acara tahun ini. P: Hari Guru (Mei). Q: Hari Sukan (Mac). R: Hari Kebangsaan (Ogos). Susun dari yang paling awal.",
+            "options": [
+              "Q, P, R",
+              "R, P, Q",
+              "P, Q, R"
+            ]
+          },
+          "acceptedAnswers": [
+            "Q, P, R"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "reverse_order",
+              "match": [
+                "R, P, Q"
+              ]
+            },
+            {
+              "misconceptionId": "mixed_order",
+              "match": [
+                "P, Q, R"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz4",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "5",
+        "lima"
+      ],
+      "tutorNote": {
+        "rationale": "Wrap-up: uses subtraction and decade/century units with a real building.",
+        "source": "Buku Teks Sejarah Tahun 4 Unit 1: Mengenali Sejarah"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "years_not_units",
+          "match": [
+            "50",
+            "40",
+            "200"
+          ],
+          "hint": "Itu bilangan tahun. Tukar pula kepada unit yang diminta."
+        },
+        {
+          "misconceptionId": "wrong_unit",
+          "match": [
+            "500",
+            "400",
+            "20"
+          ],
+          "hint": "Semak sama ada soalan meminta dekad atau abad."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Tolak tahun dahulu, kemudian tukar bilangan tahun kepada dekad atau abad."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz4_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Jam besar di pekan Ali dibina pada tahun 1984. Pada tahun 2024, berapa dekadkah usia jam besar itu? Taip nombor sahaja."
+          },
+          "acceptedAnswers": [
+            "4",
+            "empat"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "years_not_units",
+              "match": [
+                "40"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_unit",
+              "match": [
+                "400"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz4_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Sebuah kubu lama dibina pada tahun 1824. Pada tahun 2024, berapa abadkah usia kubu itu? Taip nombor sahaja."
+          },
+          "acceptedAnswers": [
+            "2",
+            "dua"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "years_not_units",
+              "match": [
+                "200"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_unit",
+              "match": [
+                "20"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "tb1",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "open_reflection"
+      ],
+      "tutorNote": {
+        "rationale": "Teach-back: child explains the chapter (sources and timelines) in own words.",
+        "source": "Buku Teks Sejarah Tahun 4 Unit 1: Mengenali Sejarah"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Tiada jawapan salah. Terangkan dengan ayat kamu sendiri dan beri satu contoh."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "tb1_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Bayangkan kamu guru kelas. Terangkan cara mengenal sumber primer dan sumber sekunder, serta cara membina garis masa.",
+            "clarification": "Dalam bahasa mudah: beri satu contoh bahan asli dan satu contoh bahan yang ditulis kemudian. Kemudian terangkan cara kamu menyusun beberapa tahun dari yang paling awal."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "tb1_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Ceritakan kepada rakan bagaimana kamu tahu sesuatu bahan itu asli atau ditulis kemudian, dan bagaimana kamu menyusun tahun pada garis masa.",
+            "clarification": "Dalam bahasa mudah: beri satu contoh bahan asli dan satu contoh bahan yang ditulis kemudian. Kemudian terangkan cara kamu menyusun beberapa tahun dari yang paling awal."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
     }
   ]
 }

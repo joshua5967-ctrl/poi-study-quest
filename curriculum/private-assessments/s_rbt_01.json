@@ -961,6 +961,1530 @@
           ]
         }
       ]
+    },
+    {
+      "questionId": "wu2",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "Blue"
+      ],
+      "tutorNote": {
+        "rationale": "Warm-up: recalls primary and secondary colours from primary-school Art, needed for the colour element.",
+        "source": "RBT Tingkatan 1 Bab 1: Pengenalan Kepada Reka Bentuk dan Teknologi"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Green"
+          ],
+          "hint": "Recall the colour wheel: which colours are mixed from others and which are not?"
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Orange",
+            "Purple"
+          ],
+          "hint": "Recall the colour wheel: which colours are mixed from others and which are not?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Recall the colour wheel: which colours are mixed from others and which are not?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which of these is a secondary colour?",
+            "options": [
+              "Yellow",
+              "Blue",
+              "Green",
+              "Red"
+            ]
+          },
+          "acceptedAnswers": [
+            "Green"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Red"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Yellow",
+                "Blue"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mixing red paint with yellow paint gives which colour?",
+            "options": [
+              "Purple",
+              "Green",
+              "Brown",
+              "Orange"
+            ]
+          },
+          "acceptedAnswers": [
+            "Orange"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Purple"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Green",
+                "Brown"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "wu3",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "Cube"
+      ],
+      "tutorNote": {
+        "rationale": "Warm-up: recalls 2D shapes and 3D forms from primary Mathematics and Art.",
+        "source": "RBT Tingkatan 1 Bab 1: Pengenalan Kepada Reka Bentuk dan Teknologi"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Square"
+          ],
+          "hint": "Ask: is it flat like a drawing on paper, or solid with depth?"
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Circle",
+            "Triangle"
+          ],
+          "hint": "Ask: is it flat like a drawing on paper, or solid with depth?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Ask: is it flat like a drawing on paper, or solid with depth?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which of these is a flat 2D figure?",
+            "options": [
+              "Sphere",
+              "Cylinder",
+              "Cone",
+              "Circle"
+            ]
+          },
+          "acceptedAnswers": [
+            "Circle"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Sphere"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Cylinder",
+                "Cone"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "A tin of milk powder has which 3D solid form?",
+            "options": [
+              "Cylinder",
+              "Cube",
+              "Pyramid",
+              "Rectangle"
+            ]
+          },
+          "acceptedAnswers": [
+            "Cylinder"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Cube"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Pyramid",
+                "Rectangle"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Size"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: identifies design elements from their definitions.",
+        "source": "RBT Tingkatan 1 Bab 1: Pengenalan Kepada Reka Bentuk dan Teknologi"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Texture"
+          ],
+          "hint": "Find the clue words in the question and match them to the element they describe."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Line",
+            "Colour"
+          ],
+          "hint": "Find the clue words in the question and match them to the element they describe."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Find the clue words in the question and match them to the element they describe."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which design element describes how a surface feels when touched?",
+            "options": [
+              "Texture",
+              "Size",
+              "Colour",
+              "Line"
+            ]
+          },
+          "acceptedAnswers": [
+            "Texture"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Size"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Colour",
+                "Line"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which design element is the empty area around and between objects?",
+            "options": [
+              "Line",
+              "Space",
+              "Texture",
+              "Colour"
+            ]
+          },
+          "acceptedAnswers": [
+            "Space"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Texture"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Colour",
+                "Line"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Line"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: distinguishes line, shape and form in real products.",
+        "source": "RBT Tingkatan 1 Bab 1: Pengenalan Kepada Reka Bentuk dan Teknologi"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Colour"
+          ],
+          "hint": "Look at what the designer is using: strokes, a flat outline or a solid object with depth?"
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Texture",
+            "Space"
+          ],
+          "hint": "Look at what the designer is using: strokes, a flat outline or a solid object with depth?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Look at what the designer is using: strokes, a flat outline or a solid object with depth?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "A tissue box is a solid object with length, width and depth. Which element is this?",
+            "options": [
+              "Colour",
+              "Form",
+              "Line",
+              "Texture"
+            ]
+          },
+          "acceptedAnswers": [
+            "Form"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Line"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Texture",
+                "Colour"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "A logo is made of a flat circle and a flat triangle. Which element is this?",
+            "options": [
+              "Space",
+              "Size",
+              "Shape",
+              "Texture"
+            ]
+          },
+          "acceptedAnswers": [
+            "Shape"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Texture"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Space",
+                "Size"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa3",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Balance"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: identifies balance, repetition and contrast in examples.",
+        "source": "RBT Tingkatan 1 Bab 1: Pengenalan Kepada Reka Bentuk dan Teknologi"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Contrast"
+          ],
+          "hint": "Ask how the parts are arranged in the example, then pick the principle that fits."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Repetition",
+            "Texture"
+          ],
+          "hint": "Ask how the parts are arranged in the example, then pick the principle that fits."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Ask how the parts are arranged in the example, then pick the principle that fits."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "A fence uses the same post pattern again and again. Which principle is shown?",
+            "options": [
+              "Contrast",
+              "Colour",
+              "Repetition",
+              "Balance"
+            ]
+          },
+          "acceptedAnswers": [
+            "Repetition"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Balance"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Contrast",
+                "Colour"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Black text on a yellow warning sign stands out clearly. Which principle is shown?",
+            "options": [
+              "Repetition",
+              "Balance",
+              "Line",
+              "Contrast"
+            ]
+          },
+          "acceptedAnswers": [
+            "Contrast"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Repetition"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Balance",
+                "Line"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa4",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Unity"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: identifies unity, emphasis and proportion and separates principles from elements.",
+        "source": "RBT Tingkatan 1 Bab 1: Pengenalan Kepada Reka Bentuk dan Teknologi"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Contrast"
+          ],
+          "hint": "First cross out the elements, then choose the principle that matches the effect described."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Texture",
+            "Size"
+          ],
+          "hint": "First cross out the elements, then choose the principle that matches the effect described."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "First cross out the elements, then choose the principle that matches the effect described."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "A poster has one huge, bright title that catches the eye first. Which principle is shown?",
+            "options": [
+              "Repetition",
+              "Space",
+              "Texture",
+              "Emphasis"
+            ]
+          },
+          "acceptedAnswers": [
+            "Emphasis"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Repetition"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Space",
+                "Texture"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "The seat, legs and backrest of a chair are sized correctly in relation to each other. Which principle is shown?",
+            "options": [
+              "Proportion",
+              "Contrast",
+              "Colour",
+              "Line"
+            ]
+          },
+          "acceptedAnswers": [
+            "Proportion"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Contrast"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Colour",
+                "Line"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "The first light bulb"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: classifies products as inventions or innovations.",
+        "source": "RBT Tingkatan 1 Bab 1: Pengenalan Kepada Reka Bentuk dan Teknologi"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "A brighter LED bulb"
+          ],
+          "hint": "Ask: did this product exist before, or is it an existing product made better?"
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "A smart bulb with an app",
+            "A bulb in a new colour"
+          ],
+          "hint": "Ask: did this product exist before, or is it an existing product made better?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Ask: did this product exist before, or is it an existing product made better?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which of these is an INNOVATION?",
+            "options": [
+              "A pencil with an eraser",
+              "The first pencil",
+              "The first paper",
+              "The first wheel"
+            ]
+          },
+          "acceptedAnswers": [
+            "A pencil with an eraser"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "The first pencil"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "The first paper",
+                "The first wheel"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which product was the very first of its kind when it was made?",
+            "options": [
+              "A waterproof phone",
+              "The first telephone",
+              "A foldable phone",
+              "A phone with two cameras"
+            ]
+          },
+          "acceptedAnswers": [
+            "The first telephone"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "A foldable phone"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "A phone with two cameras",
+                "A waterproof phone"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "innovation"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: labels a product change as invention or innovation.",
+        "source": "RBT Tingkatan 1 Bab 1: Pengenalan Kepada Reka Bentuk dan Teknologi"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "invention"
+          ],
+          "hint": "Check whether the product already existed before the change, then choose the matching word."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "imitation",
+            "decoration"
+          ],
+          "hint": "Check whether the product already existed before the change, then choose the matching word."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Check whether the product already existed before the change, then choose the matching word."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "The very first aeroplane that could fly was an example of ____.",
+            "options": [
+              "decoration",
+              "invention",
+              "innovation",
+              "imitation"
+            ]
+          },
+          "acceptedAnswers": [
+            "invention"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "innovation"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "imitation",
+                "decoration"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "A ceiling fan that now comes with a remote control is an example of ____.",
+            "options": [
+              "imitation",
+              "decoration",
+              "innovation",
+              "invention"
+            ]
+          },
+          "acceptedAnswers": [
+            "innovation"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "invention"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "imitation",
+                "decoration"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb3",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "To meet users' needs better"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: explains the purpose of innovation (meeting user needs).",
+        "source": "RBT Tingkatan 1 Bab 1: Pengenalan Kepada Reka Bentuk dan Teknologi"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "To make it harder to use"
+          ],
+          "hint": "Think about who the product is for and what it helps them do."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "To copy a rival exactly",
+            "To create more waste"
+          ],
+          "hint": "Think about who the product is for and what it helps them do."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Think about who the product is for and what it helps them do."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which is a GOOD reason to improve an existing school bag?",
+            "options": [
+              "To remove the straps",
+              "To let rain in",
+              "To reduce back pain",
+              "To make it heavier"
+            ]
+          },
+          "acceptedAnswers": [
+            "To reduce back pain"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "To make it heavier"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "To remove the straps",
+                "To let rain in"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which reason explains why companies add new features to existing products?",
+            "options": [
+              "To confuse buyers",
+              "To waste materials",
+              "To stop all sales",
+              "To solve new problems"
+            ]
+          },
+          "acceptedAnswers": [
+            "To solve new problems"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "To confuse buyers"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "To waste materials",
+                "To stop all sales"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb4",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "It improves an existing product"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: justifies the classification of invention or innovation.",
+        "source": "RBT Tingkatan 1 Bab 1: Pengenalan Kepada Reka Bentuk dan Teknologi"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "It is the first of its kind"
+          ],
+          "hint": "Decide whether a product like this existed before the designer worked on it."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "It copies another brand",
+            "It uses no materials"
+          ],
+          "hint": "Decide whether a product like this existed before the designer worked on it."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Decide whether a product like this existed before the designer worked on it."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "A designer creates a completely new device that nobody has made before. Which reason makes it an invention?",
+            "options": [
+              "It improves an old product",
+              "It copies another brand",
+              "It is cheaper to make",
+              "It did not exist before"
+            ]
+          },
+          "acceptedAnswers": [
+            "It did not exist before"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "It improves an old product"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "It copies another brand",
+                "It is cheaper to make"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "A rice cooker gets a timer so rice is ready after school. Which reason makes this an innovation?",
+            "options": [
+              "It upgrades an existing product",
+              "It is the first rice cooker",
+              "It copies another brand",
+              "It uses no electricity"
+            ]
+          },
+          "acceptedAnswers": [
+            "It upgrades an existing product"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "It is the first rice cooker"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "It copies another brand",
+                "It uses no electricity"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch3",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "Texture and innovation"
+      ],
+      "tutorNote": {
+        "rationale": "Challenge: combines design elements/principles (Part A) with invention vs innovation (Part B).",
+        "source": "RBT Tingkatan 1 Bab 1: Pengenalan Kepada Reka Bentuk dan Teknologi"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Texture and invention"
+          ],
+          "hint": "First name the element or principle used, then decide whether the product existed before."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Colour and invention",
+            "Space and innovation"
+          ],
+          "hint": "First name the element or principle used, then decide whether the product existed before."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "First name the element or principle used, then decide whether the product existed before."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "A brand-new kind of toy that never existed before uses bright red against black. Which pair is correct?",
+            "options": [
+              "Contrast and invention",
+              "Contrast and innovation",
+              "Balance and invention",
+              "Unity and innovation"
+            ]
+          },
+          "acceptedAnswers": [
+            "Contrast and invention"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Contrast and innovation"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Balance and invention",
+                "Unity and innovation"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "An old desk lamp is redesigned so its base has equal weight on both sides. Which pair is correct?",
+            "options": [
+              "Repetition and invention",
+              "Balance and innovation",
+              "Balance and invention",
+              "Texture and innovation"
+            ]
+          },
+          "acceptedAnswers": [
+            "Balance and innovation"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Balance and invention"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Texture and innovation",
+                "Repetition and invention"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz2",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "Bright colour on dark"
+      ],
+      "tutorNote": {
+        "rationale": "Wrap-up: applies design elements to real-life user needs.",
+        "source": "RBT Tingkatan 1 Bab 1: Pengenalan Kepada Reka Bentuk dan Teknologi"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Thin pale lines"
+          ],
+          "hint": "Picture the real user using the product, then choose the feature that helps them most."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Very small text",
+            "Colours that blend in"
+          ],
+          "hint": "Picture the real user using the product, then choose the feature that helps them most."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Picture the real user using the product, then choose the feature that helps them most."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "A walking stick for elderly users keeps slipping from the hand. Which change works best?",
+            "options": [
+              "A longer box",
+              "A rough rubber handle",
+              "A new tip colour",
+              "A bigger price label"
+            ]
+          },
+          "acceptedAnswers": [
+            "A rough rubber handle"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "A new tip colour"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "A bigger price label",
+                "A longer box"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "A playground slide must be safe for small children. Which design choice works best?",
+            "options": [
+              "Thin jagged rails",
+              "Rough splinters",
+              "Rounded edges",
+              "Sharp corners"
+            ]
+          },
+          "acceptedAnswers": [
+            "Rounded edges"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Sharp corners"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Thin jagged rails",
+                "Rough splinters"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz3",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "innovation"
+      ],
+      "tutorNote": {
+        "rationale": "Wrap-up: classifies everyday Malaysian products as invention or innovation.",
+        "source": "RBT Tingkatan 1 Bab 1: Pengenalan Kepada Reka Bentuk dan Teknologi"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "invention"
+          ],
+          "hint": "Ask whether people already had this kind of product before the change."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "imitation",
+            "decoration"
+          ],
+          "hint": "Ask whether people already had this kind of product before the change."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Ask whether people already had this kind of product before the change."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "A tiffin carrier (mangkuk tingkat) gets an inner layer that keeps food hot longer. This is ____.",
+            "options": [
+              "imitation",
+              "decoration",
+              "innovation",
+              "invention"
+            ]
+          },
+          "acceptedAnswers": [
+            "innovation"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "invention"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "imitation",
+                "decoration"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "The first camera that could record moving pictures, which had never existed before, was ____.",
+            "options": [
+              "innovation",
+              "imitation",
+              "decoration",
+              "invention"
+            ]
+          },
+          "acceptedAnswers": [
+            "invention"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "innovation"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "imitation",
+                "decoration"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz4",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "Adding a foot-pedal lid"
+      ],
+      "tutorNote": {
+        "rationale": "Wrap-up: proposes a valid innovation for a school or home product.",
+        "source": "RBT Tingkatan 1 Bab 1: Pengenalan Kepada Reka Bentuk dan Teknologi"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Copying the old bin exactly"
+          ],
+          "hint": "Choose the idea that makes the existing product more useful for its user."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Throwing the bin away",
+            "Moving it to a corner"
+          ],
+          "hint": "Choose the idea that makes the existing product more useful for its user."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Choose the idea that makes the existing product more useful for its user."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva wants to improve his water bottle. Which idea is a true innovation?",
+            "options": [
+              "Buying the same bottle",
+              "Leaving it unwashed",
+              "Hiding it in his bag",
+              "Adding a fruit infuser"
+            ]
+          },
+          "acceptedAnswers": [
+            "Adding a fruit infuser"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Buying the same bottle"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Leaving it unwashed",
+                "Hiding it in his bag"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which idea shows a true innovation of a classroom chair?",
+            "options": [
+              "Adding a fold-out desk",
+              "Copying it exactly",
+              "Removing the legs",
+              "Selling it as it is"
+            ]
+          },
+          "acceptedAnswers": [
+            "Adding a fold-out desk"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Copying it exactly"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Removing the legs",
+                "Selling it as it is"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "tb1",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "open_reflection"
+      ],
+      "tutorNote": {
+        "rationale": "Teach-back: pupil links elements, principles, invention and innovation.",
+        "source": "RBT Tingkatan 1 Bab 1: Pengenalan Kepada Reka Bentuk dan Teknologi"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Great effort! Use one example product and explain your ideas in your own words."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "tb1_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Explain in your own words the difference between an invention and an innovation, with one example of each.",
+            "clarification": "In simple words: name one element and one principle, say how they are used, and say how improving a product helps its users."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "tb1_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Explain in your own words how you would use design elements and principles to improve a school bag.",
+            "clarification": "In simple words: name one element and one principle, say how they are used, and say how improving a product helps its users."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
     }
   ]
 }

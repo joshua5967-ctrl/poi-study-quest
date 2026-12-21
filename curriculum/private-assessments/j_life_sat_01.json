@@ -502,6 +502,384 @@
           ]
         }
       ]
+    },
+    {
+      "questionId": "wu2",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "open_reflection"
+      ],
+      "tutorNote": {
+        "rationale": "Diagnostic warm-up: recalls a recent spending choice and its value to the child.",
+        "source": "Weekend Life Quest · Saturday: Real-World Thinking & Smart Decisions"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "There is no right or wrong answer — think of a real time in your own life, then add one reason using the word because."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu2_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Think of something your family bought for you lately. Was it a good choice? Why?",
+            "clarification": "In simple words: Think of a snack, toy, book, or gift you bought or got bought for you. Was it worth the money? Tell us why it made you happy."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu2_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "What is one thing you used your pocket money on that you still feel good about? Why?",
+            "clarification": "In simple words: Think of a snack, toy, book, or gift you bought or got bought for you. Was it worth the money? Tell us why it made you happy."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "open_reflection"
+      ],
+      "tutorNote": {
+        "rationale": "Part A (needs vs wants): child sorts real items and explains the reason.",
+        "source": "Weekend Life Quest · Saturday: Real-World Thinking & Smart Decisions"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "There is no right or wrong answer — think of a real time in your own life, then add one reason using the word because."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa1_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Look around your school bag. Which item is a need and which is a want? Why?",
+            "clarification": "In simple words: A need is something you really must have. A want is something fun but you could live without. Give one of each from your own life and say how you decided."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa1_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Think about your bedroom. Name one thing you need and one thing you just want. How do you know?",
+            "clarification": "In simple words: A need is something you really must have. A want is something fun but you could live without. Give one of each from your own life and say how you decided."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "open_reflection"
+      ],
+      "tutorNote": {
+        "rationale": "Part A (needs vs wants): applies the need-first idea to a real canteen choice.",
+        "source": "Weekend Life Quest · Saturday: Real-World Thinking & Smart Decisions"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "There is no right or wrong answer — think of a real time in your own life, then add one reason using the word because."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa2_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "With RM2 at recess, would you buy a drink and bun or a packet of sweets? Why?",
+            "clarification": "In simple words: You only have a little money at recess. Do you fill your tummy first or buy the yummy treat? Tell us what you would pick and the reason."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa2_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "If you had RM4 at the canteen, how would you split it between food and treats? Why?",
+            "clarification": "In simple words: You only have a little money at recess. Do you fill your tummy first or buy the yummy treat? Tell us what you would pick and the reason."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "open_reflection"
+      ],
+      "tutorNote": {
+        "rationale": "Part B (saving for a goal): child sets a savings goal and a simple weekly plan.",
+        "source": "Weekend Life Quest · Saturday: Real-World Thinking & Smart Decisions"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "There is no right or wrong answer — think of a real time in your own life, then add one reason using the word because."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb1_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "If you wanted a new football or book, how would you save for it week by week? Why?",
+            "clarification": "In simple words: Pick something you really want that costs more than your pocket money. How much could you keep aside each week? How would you stop yourself from spending it?"
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb1_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Think of a gift you want to buy for someone. How could you save up for it? Why does it matter to you?",
+            "clarification": "In simple words: Pick something you really want that costs more than your pocket money. How much could you keep aside each week? How would you stop yourself from spending it?"
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "open_reflection"
+      ],
+      "tutorNote": {
+        "rationale": "Part B (saving for a goal): reflects on temptation and self-control strategies.",
+        "source": "Weekend Life Quest · Saturday: Real-World Thinking & Smart Decisions"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "There is no right or wrong answer — think of a real time in your own life, then add one reason using the word because."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb2_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "When you see something fun in a shop, what helps you not spend your savings? Why?",
+            "clarification": "In simple words: Sometimes we want to spend money right away. What tempts you? What trick — like a piggy bank, a chart, or a reminder — could help you wait?"
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb2_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Have you ever stopped saving halfway? What happened, and what could you try next time?",
+            "clarification": "In simple words: Sometimes we want to spend money right away. What tempts you? What trick — like a piggy bank, a chart, or a reminder — could help you wait?"
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch3",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "open_reflection"
+      ],
+      "tutorNote": {
+        "rationale": "Stretch: combines needs vs wants with saving in one personal money plan.",
+        "source": "Weekend Life Quest · Saturday: Real-World Thinking & Smart Decisions"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "There is no right or wrong answer — think of a real time in your own life, then add one reason using the word because."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch3_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "You get RM15 for your birthday. How much would you save, spend on a need, and enjoy now? Why?",
+            "clarification": "In simple words: Imagine RM20 in your hand. How much would you use for something you need, how much would you save, and how much would you enjoy now? Tell us why you chose that split."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch3_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "You earned RM25 helping at home. How would you divide it between needs, saving and fun? Why?",
+            "clarification": "In simple words: Imagine RM20 in your hand. How much would you use for something you need, how much would you save, and how much would you enjoy now? Tell us why you chose that split."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "tb1",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "open_reflection"
+      ],
+      "tutorNote": {
+        "rationale": "Teach-back: commits to one money or choice change and explains the reason.",
+        "source": "Weekend Life Quest · Saturday: Real-World Thinking & Smart Decisions"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "There is no right or wrong answer — think of a real time in your own life, then add one reason using the word because."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "tb1_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "What is one new money habit you want to try this week, and why?",
+            "clarification": "In simple words: After today, is there one thing you want to change — like saving a little, thinking before buying, or choosing needs first? Tell us what and why."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "tb1_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Which spending choice will you think about more carefully this week? Why?",
+            "clarification": "In simple words: After today, is there one thing you want to change — like saving a little, thinking before buying, or choosing needs first? Tell us what and why."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
     }
   ]
 }

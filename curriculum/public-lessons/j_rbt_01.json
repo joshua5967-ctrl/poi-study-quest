@@ -225,6 +225,331 @@
           }
         }
       }
+    },
+    {
+      "questionId": "wu2",
+      "role": "diagnostic",
+      "preStep": "Every material has properties: hard or soft, lets water through or keeps it out, bends or stays stiff. Designers choose materials by these properties.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Which material is best for a rain cover that keeps a bag dry?",
+        "options": [
+          "Newspaper",
+          "Plastic sheet",
+          "Cotton cloth",
+          "Tissue paper"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Warm-up: what are everyday materials like?",
+          "params": {
+            "scene": "workshop-blueprint"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "wu3",
+      "role": "diagnostic",
+      "preStep": "Each tool has one main job. Some tools measure, some tools cut and some tools join pieces together.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Which tool do you use to measure a 15 cm line?",
+        "options": [
+          "Glue stick",
+          "Eraser",
+          "Ruler",
+          "Scissors"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Warm-up: every tool has its own job.",
+          "params": {
+            "scene": "workshop-blueprint"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa1",
+      "role": "practice",
+      "preStep": "Workshop safety rules: wear the right safety gear for the job, use tools only when the teacher allows, keep the floor tidy and report any danger. Example: Siva sees water spilled near a plug. He does not touch it. He keeps friends away and tells the teacher at once.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Which item protects your eyes when you sand a piece of wood?",
+        "options": [
+          "A cap",
+          "A name tag",
+          "A face towel",
+          "Safety goggles"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: workshop safety rules.",
+          "params": {
+            "scene": "workshop-blueprint"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa2",
+      "role": "practice",
+      "preStep": "Remember the safety rule: nothing should hang near tools or machines where it can get caught.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Aisyah has long hair. Which action should she take before using tools?",
+        "options": [
+          "Tie it back",
+          "Let it hang loose",
+          "Cover her eyes",
+          "Wet it with water"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: dress safely for the workshop.",
+          "params": {
+            "scene": "workshop-blueprint"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa3",
+      "role": "practice",
+      "preStep": "Tip: a sharp tool must always be held so that its sharp part cannot hurt anyone, including you.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Which way should you carry scissors in the workshop?",
+        "options": [
+          "In your back pocket",
+          "Points facing down",
+          "Points facing up",
+          "Swinging in hand"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: handle sharp tools with care.",
+          "params": {
+            "scene": "workshop-blueprint"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa4",
+      "role": "practice",
+      "preStep": "Tip: when you see a danger, make it safe and let the teacher know. Leave the workshop safe for the next person.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Aisyah sees glue spilled on the workshop floor. Which action is BEST?",
+        "options": [
+          "Cover it with paper",
+          "Ignore it",
+          "Report and clean it up",
+          "Walk around it"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: act fast when you see a danger.",
+          "params": {
+            "scene": "workshop-blueprint"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb1",
+      "role": "practice",
+      "preStep": "Designers work in order: find out what the user needs, sketch ideas, pick suitable materials, build the model, then try it out and make it better. Example: Mei Ling's water bottle keeps rolling off her desk. She wants it to stay still, sketches a holder, picks a cardboard tube, builds it, then checks if the bottle stays put.",
+      "prompt": {
+        "kind": "choice",
+        "text": "What is the FIRST step when designing a product?",
+        "options": [
+          "Paint the model",
+          "Pack the product",
+          "Sell the product",
+          "Identify the need"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: the steps of designing a product.",
+          "params": {
+            "scene": "mini-builder"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb2",
+      "role": "practice",
+      "preStep": "Tip: a good product solves the user's real problem. Read the problem first, then match a product to it.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Siva's pencils keep rolling off his desk. Which product meets his need?",
+        "options": [
+          "A pencil holder",
+          "A bigger school bag",
+          "A new eraser",
+          "A louder alarm"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: a product must solve the user's problem.",
+          "params": {
+            "scene": "mini-builder"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb3",
+      "role": "practice",
+      "preStep": "Tip: a sketch is a plan on paper. Ask what a builder must be able to read from it.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Which reason explains why a designer writes labels on a sketch?",
+        "options": [
+          "To use up paper",
+          "To show parts and sizes",
+          "To make it colourful",
+          "To hide the idea"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: a sketch is a plan on paper.",
+          "params": {
+            "scene": "mini-builder"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb4",
+      "role": "practice",
+      "preStep": "Tip: testing shows the weak point. Fix the cause of the problem, not just the look of the product.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Ali's paper boat sinks after one minute in water. Which improvement should he make?",
+        "options": [
+          "Draw a new label",
+          "Use thinner paper",
+          "Use a waterproof material",
+          "Make it more colourful"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: testing shows what to improve.",
+          "params": {
+            "scene": "mini-builder"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch3",
+      "role": "stretch",
+      "preStep": "Quick Rule: good design needs safe making. Plan before you act and check safety at every step.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Mei Ling must cut a cardboard tube to the right length for her model. Which plan is best?",
+        "options": [
+          "Cut first, measure later",
+          "Guess and cut quickly",
+          "Cut while a friend holds it near the blade",
+          "Measure, mark, then cut"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Challenge: safe making and good design together.",
+          "params": {
+            "scene": "mini-builder"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz2",
+      "role": "transfer",
+      "preStep": "Quick Rule: workshop safety rules also work at home and at school events.",
+      "prompt": {
+        "kind": "choice",
+        "text": "At home, Aisyah makes a phone stand from old boxes. Her little brother wants to use the cutter. Which action should she take?",
+        "options": [
+          "Let an adult cut",
+          "Give him the cutter",
+          "Cut near his hand",
+          "Leave the cutter open"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Quiz: safety rules work outside the workshop too.",
+          "params": {
+            "scene": "workshop-blueprint"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz3",
+      "role": "transfer",
+      "preStep": "Quick Rule: the design steps work for any user. Start with the user, plan, make, then check that it works.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Mei Ling's grandmother finds a thin spoon hard to hold. Which step should Mei Ling take FIRST as a designer?",
+        "options": [
+          "Throw the spoon away",
+          "Ask about the problem",
+          "Buy a gold spoon",
+          "Paint the spoon"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Quiz: design for people in real life.",
+          "params": {
+            "scene": "mini-builder"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz4",
+      "role": "transfer",
+      "preStep": "Quick Rule: a good product is safe for its user, especially young children.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Which toy idea is safest for a 5-year-old?",
+        "options": [
+          "Tiny loose beads",
+          "Glass marble jar",
+          "Soft cloth ball",
+          "Sharp tin toy"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Quiz: a good product is safe for its user.",
+          "params": {
+            "scene": "mini-builder"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "tb1",
+      "role": "transfer",
+      "preStep": "Teach-back: imagine you are teaching a younger friend what you learned today.",
+      "prompt": {
+        "kind": "reflection",
+        "text": "Explain in your own words how to stay safe in the RBT workshop and how to design a simple product.",
+        "clarification": "In simple words: tell one safety rule you follow, then the design steps you would use, from the problem to testing.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Teach-back: share what you learned today.",
+          "params": {
+            "scene": "mini-builder"
+          }
+        }
+      }
     }
   ]
 }

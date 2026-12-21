@@ -179,6 +179,125 @@
           }
         }
       }
+    },
+    {
+      "questionId": "wu2",
+      "role": "diagnostic",
+      "preStep": "Think about a time you told someone about your day.",
+      "prompt": {
+        "kind": "reflection",
+        "text": "Who is the easiest person for you to talk to, and why?",
+        "clarification": "In simple words: Is it a parent, a brother, a friend, or a teacher? Tell us who you find easy to talk to and what makes talking to them feel comfortable.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Who makes talking feel easy for you?",
+          "params": {
+            "scene": "pitch-stage"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa1",
+      "role": "practice",
+      "preStep": "Good communication has two parts: speak clearly and listen well. A good listener looks at the speaker, waits for their turn, and asks a question to check they understood.",
+      "prompt": {
+        "kind": "reflection",
+        "text": "Think of a time someone really listened to you. What did they do that made you feel heard?",
+        "clarification": "In simple words: Remember when you told someone something and they really paid attention. Did they look at you, nod, or ask questions? Tell us what they did and how it felt.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Being heard feels good — what does a good listener do?",
+          "params": {
+            "scene": "pitch-stage"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa2",
+      "role": "practice",
+      "preStep": "Tip: when explaining, go step by step and give an example.",
+      "prompt": {
+        "kind": "reflection",
+        "text": "How would you explain the rules of your favourite game to a new friend so they understand quickly?",
+        "clarification": "In simple words: Pretend a new kid joins your class and wants to play your game. What would you say first, second and third? Would you show them too? Tell us why.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Explain it so a new friend gets it.",
+          "params": {
+            "scene": "pitch-stage"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb1",
+      "role": "practice",
+      "preStep": "A habit is something you do so often it becomes automatic. Good habits grow from tiny steps: start small, do it at the same time every day, and give yourself a little reward.",
+      "prompt": {
+        "kind": "reflection",
+        "text": "What is one good habit you would like to build, and what tiny first step could you start with?",
+        "clarification": "In simple words: Pick a good habit, like reading, tidying your bag, or drinking more water. What very small step could you do every day to begin? Why this habit?",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Tiny steps every day build big habits.",
+          "params": {
+            "scene": "habit-loop"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb2",
+      "role": "practice",
+      "preStep": "Tip: linking a new habit to something you already do helps you remember it.",
+      "prompt": {
+        "kind": "reflection",
+        "text": "What could help you remember your new habit every day — a reminder, a buddy, or a chart? Why would it work for you?",
+        "clarification": "In simple words: New habits are easy to forget. Would a sticky note, an alarm, a family member, or a tick chart help you? Tell us which and why.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "What reminder would work best for you?",
+          "params": {
+            "scene": "habit-loop"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch3",
+      "role": "stretch",
+      "preStep": "Big builds are made of small steps, clear teamwork and steady habits.",
+      "prompt": {
+        "kind": "reflection",
+        "text": "You and a friend want to build a model or project together over many Sundays. How would you share ideas and keep working on it each week?",
+        "clarification": "In simple words: Building something big takes time and teamwork. How would you talk about your plan, listen to your friend, and make sure you keep going every week? Tell us your plan.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "A big build needs talking, listening and steady steps.",
+          "params": {
+            "scene": "mini-builder"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "tb1",
+      "role": "transfer",
+      "preStep": "Think about one small change you could try this week.",
+      "prompt": {
+        "kind": "reflection",
+        "text": "What will you do differently this week when you talk, listen or build habits, and why?",
+        "clarification": "In simple words: After today, is there one thing you want to try — like listening better, explaining step by step, or starting a tiny habit? Tell us what and why.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "One small change to try this week.",
+          "params": {
+            "scene": "habit-loop"
+          }
+        }
+      }
     }
   ]
 }

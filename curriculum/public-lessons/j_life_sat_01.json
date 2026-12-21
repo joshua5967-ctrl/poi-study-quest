@@ -179,6 +179,125 @@
           }
         }
       }
+    },
+    {
+      "questionId": "wu2",
+      "role": "diagnostic",
+      "preStep": "Think back to the last thing you bought or asked your parents to buy.",
+      "prompt": {
+        "kind": "reflection",
+        "text": "What is one thing you spent money on recently that you were happy about, and why?",
+        "clarification": "In simple words: Think of a snack, toy, book, or gift you bought or got bought for you. Was it worth the money? Tell us why it made you happy.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Remember a time spending money felt good.",
+          "params": {
+            "scene": "wallet-budget"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa1",
+      "role": "practice",
+      "preStep": "A need is something you must have to stay healthy and safe, like food or a school uniform. A want is something nice to have, like a new toy. Both are okay — needs come first.",
+      "prompt": {
+        "kind": "reflection",
+        "text": "Name one NEED and one WANT in your life. How do you tell which is which?",
+        "clarification": "In simple words: A need is something you really must have. A want is something fun but you could live without. Give one of each from your own life and say how you decided.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Needs first, then wants.",
+          "params": {
+            "scene": "wallet-budget"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa2",
+      "role": "practice",
+      "preStep": "Tip: ask yourself, \"Can I manage without it?\" That helps you sort needs and wants.",
+      "prompt": {
+        "kind": "reflection",
+        "text": "At the school canteen with RM3, would you buy a proper meal or a fun snack first? Explain why.",
+        "clarification": "In simple words: You only have a little money at recess. Do you fill your tummy first or buy the yummy treat? Tell us what you would pick and the reason.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Meal or treat — what comes first for you?",
+          "params": {
+            "scene": "canteen"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb1",
+      "role": "practice",
+      "preStep": "Saving means keeping some money now so you can buy something bigger later. A good trick is to set a goal, then put a little aside every week until you reach it.",
+      "prompt": {
+        "kind": "reflection",
+        "text": "What is something you would like to save up for, and how could you save a little every week?",
+        "clarification": "In simple words: Pick something you really want that costs more than your pocket money. How much could you keep aside each week? How would you stop yourself from spending it?",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Small savings each week can grow into something big.",
+          "params": {
+            "scene": "wallet-budget"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb2",
+      "role": "practice",
+      "preStep": "Tip: waiting is easier when you can see your progress, like a jar or a chart.",
+      "prompt": {
+        "kind": "reflection",
+        "text": "What makes saving money hard for you, and what could help you keep going?",
+        "clarification": "In simple words: Sometimes we want to spend money right away. What tempts you? What trick — like a piggy bank, a chart, or a reminder — could help you wait?",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "What helps you wait for something bigger?",
+          "params": {
+            "scene": "habit-loop"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch3",
+      "role": "stretch",
+      "preStep": "Think like a smart planner: needs first, then saving, then fun.",
+      "prompt": {
+        "kind": "reflection",
+        "text": "You get RM20 for Hari Raya or Chinese New Year. How would you split it between needs, saving and fun? Explain your plan.",
+        "clarification": "In simple words: Imagine RM20 in your hand. How much would you use for something you need, how much would you save, and how much would you enjoy now? Tell us why you chose that split.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Plan your RM20 — needs, saving and fun.",
+          "params": {
+            "scene": "wallet-budget"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "tb1",
+      "role": "transfer",
+      "preStep": "Think about one small money choice you can make this week.",
+      "prompt": {
+        "kind": "reflection",
+        "text": "What will you do differently with your money or choices this week, and why?",
+        "clarification": "In simple words: After today, is there one thing you want to change — like saving a little, thinking before buying, or choosing needs first? Tell us what and why.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "One small smart-money change for this week.",
+          "params": {
+            "scene": "wallet-budget"
+          }
+        }
+      }
     }
   ]
 }

@@ -202,6 +202,268 @@
           }
         }
       }
+    },
+    {
+      "questionId": "wu2",
+      "role": "diagnostic",
+      "preStep": "On a number line, numbers get smaller as you move left. Every negative number is less than zero, and a negative number further from zero is smaller.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Which of these integers is the smallest?",
+        "options": [
+          "-8",
+          "-3",
+          "0",
+          "5"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Warm-up: remember what you already know.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "wu3",
+      "role": "diagnostic",
+      "preStep": "Dividing undoes multiplying. You will use this idea to solve equations later in this chapter.",
+      "prompt": {
+        "kind": "text",
+        "text": "Find the missing number: ? × 6 = 54. Type only the number.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Warm-up: remember what you already know.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa1",
+      "role": "practice",
+      "preStep": "On a number line, adding a positive integer moves right and adding a negative integer moves left. Subtracting an integer is the same as adding its opposite. Example: 3 - (-8) = 3 + 8 = 11.",
+      "prompt": {
+        "kind": "text",
+        "text": "Evaluate: -9 + 4. Type only the final integer.",
+        "visual": {
+          "kind": "number-line",
+          "caption": "Start at -9 and move 4 steps to the right.",
+          "params": {
+            "start": -9,
+            "delta": 4,
+            "mode": "horizontal"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa2",
+      "role": "practice",
+      "preStep": "Subtracting a positive integer and adding a negative integer both move left on the number line.",
+      "prompt": {
+        "kind": "text",
+        "text": "Evaluate: -6 - 9. Type only the final integer.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: use the Quick Rule one step at a time.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa3",
+      "role": "practice",
+      "preStep": "Subtracting a negative integer is the same as adding its opposite: change the two minus signs into a plus.",
+      "prompt": {
+        "kind": "text",
+        "text": "Evaluate: -5 - (-12). Type only the final integer.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: use the Quick Rule one step at a time.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa4",
+      "role": "practice",
+      "preStep": "Work one change at a time: rising or warming adds, sinking or cooling subtracts.",
+      "prompt": {
+        "kind": "text",
+        "text": "A freezer is at -18 °C. During a power cut it warms up by 7 °C, then it cools down by 4 °C. What is the final temperature in °C? Type only the integer.",
+        "visual": {
+          "kind": "number-line",
+          "caption": "Start at -18 °C, warm up by 7 °C, then cool down by 4 °C.",
+          "params": {
+            "start": -18,
+            "delta": 7,
+            "delta2": -4,
+            "unit": "°C",
+            "mode": "vertical"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb1",
+      "role": "practice",
+      "preStep": "An equation is like a balance: whatever you do to one side, do to the other. Undo the operations in reverse order: first undo + or -, then undo × by dividing. Example: 4x + 6 = 30. Subtract 6 from both sides: 4x = 24. Divide both sides by 4: x = 6.",
+      "prompt": {
+        "kind": "text",
+        "text": "Solve for x: x + 9 = 16. Type only the value of x.",
+        "visual": {
+          "kind": "equation-balance",
+          "caption": "Take the same amount from both pans to keep the scale level.",
+          "params": {
+            "leftExpr": "x + 9",
+            "rightExpr": "16"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb2",
+      "role": "practice",
+      "preStep": "If x is multiplied by a number, divide both sides by that number to get x on its own.",
+      "prompt": {
+        "kind": "text",
+        "text": "Solve for x: 5x = 45. Type only the value of x.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: use the new idea step by step.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb3",
+      "role": "practice",
+      "preStep": "Two-step equation: undo the adding or subtracting first, then divide by the coefficient of x.",
+      "prompt": {
+        "kind": "text",
+        "text": "Solve for x: 3x + 8 = 29. Type only the value of x.",
+        "visual": {
+          "kind": "equation-balance",
+          "caption": "Remove the constant from both sides first, then share into equal groups.",
+          "params": {
+            "leftExpr": "3x + 8",
+            "rightExpr": "29"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb4",
+      "role": "practice",
+      "preStep": "Let x be the unknown number. Write the words as an equation, then solve it with the balance steps.",
+      "prompt": {
+        "kind": "text",
+        "text": "Ali thinks of a number. He multiplies it by 4, then subtracts 7. The result is 29. What is the number? Type only the number.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: use the new idea step by step.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch3",
+      "role": "stretch",
+      "preStep": "Use the balance steps from Part B together with the integer rules from Part A. Watch the signs carefully.",
+      "prompt": {
+        "kind": "text",
+        "text": "Solve for x: 3x + 10 = -8. Type only the value of x.",
+        "visual": {
+          "kind": "equation-balance",
+          "caption": "Remove the constant from both sides using integer rules, then divide.",
+          "params": {
+            "leftExpr": "3x + 10",
+            "rightExpr": "-8"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz2",
+      "role": "transfer",
+      "preStep": "To find the change from a low value to a high value, subtract: high value minus low value.",
+      "prompt": {
+        "kind": "choice",
+        "text": "At night the temperature on a mountain is -7 °C. At noon it is 12 °C. How many degrees Celsius warmer is it at noon?",
+        "options": [
+          "19",
+          "5",
+          "-19",
+          "-5"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Chapter quiz: show what you learned today.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz3",
+      "role": "transfer",
+      "preStep": "Let x be the unknown amount. Write the total cost as an equation, then undo the fixed charge before dividing.",
+      "prompt": {
+        "kind": "text",
+        "text": "Aisyah buys 5 exercise books of the same price and a pencil for RM3. She pays RM23 altogether. What is the price of each exercise book in RM? Type only the number.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Chapter quiz: show what you learned today.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz4",
+      "role": "transfer",
+      "preStep": "Find the marks gained and the marks lost, then add a positive integer and a negative integer.",
+      "prompt": {
+        "kind": "text",
+        "text": "In a quiz, each correct answer gives +4 marks and each wrong answer gives -3 marks. Mei Ling gets 2 correct and 5 wrong. What is her total score? Type only the integer.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Chapter quiz: show what you learned today.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "tb1",
+      "role": "transfer",
+      "preStep": "Think back over today: the integer rules on the number line and the balance steps for equations.",
+      "prompt": {
+        "kind": "reflection",
+        "text": "Explain in your own words how to solve a linear equation like 2x + 5 = -3, including how you deal with the negative number.",
+        "clarification": "Describe the steps as if teaching a classmate: how you keep the equation balanced, and how you handle negative numbers on the way.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Teach-back: explain it in your own words.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
     }
   ]
 }

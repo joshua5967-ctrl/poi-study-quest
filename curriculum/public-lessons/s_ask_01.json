@@ -225,6 +225,289 @@
           }
         }
       }
+    },
+    {
+      "questionId": "wu2",
+      "role": "diagnostic",
+      "preStep": "Reminder: in our normal base-10 numbers, each place is worth ten times the place on its right: ones, tens, hundreds.",
+      "prompt": {
+        "kind": "text",
+        "text": "In the decimal number 352, how much is the digit 5 worth? Type only the number.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Every digit has a place value.",
+          "params": {
+            "scene": "mini-builder"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "wu3",
+      "role": "diagnostic",
+      "preStep": "Reminder: binary place values grow by doubling, so each value is two times the one before it.",
+      "prompt": {
+        "kind": "choice",
+        "text": "What number comes next: 1, 2, 4, 8, ___ ?",
+        "options": [
+          "16",
+          "10",
+          "12",
+          "9"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Spot how the numbers grow.",
+          "params": {
+            "scene": "mini-builder"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa1",
+      "role": "practice",
+      "preStep": "Rule: Decomposition splits a big problem into small parts. Pattern recognition spots what repeats. Abstraction keeps the key details and drops the rest. An algorithm is a set of clear steps in order. Example: for a class party, listing the food, games and music jobs is decomposition; noticing that every party needs plates is pattern recognition.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Which of these is an example of ABSTRACTION?",
+        "options": [
+          "A map with only main roads",
+          "Listing jobs for sports day",
+          "Seeing rain every afternoon",
+          "Steps to wash your hands"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Four Computational Thinking techniques.",
+          "params": {
+            "scene": "workshop-blueprint"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa2",
+      "role": "practice",
+      "preStep": "Tip: use the method from the rule. Decide if the person is splitting, spotting a repeat, keeping only key details, or writing steps.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Siva notices that the school canteen runs out of nasi lemak by 10 a.m. every Monday. Which CT technique is this?",
+        "options": [
+          "Pattern recognition",
+          "Decomposition",
+          "Abstraction",
+          "Algorithm"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Spot the CT technique in action.",
+          "params": {
+            "scene": "mini-builder"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa3",
+      "role": "practice",
+      "preStep": "Tip: every step of an algorithm must be exact, so anyone (or a computer) following it gets the same result.",
+      "prompt": {
+        "kind": "choice",
+        "text": "An algorithm for making sirap says: \"Add some sugar.\" What is wrong with this step?",
+        "options": [
+          "Too vague",
+          "Too short",
+          "Uses English",
+          "Has a verb"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "A good algorithm has clear, exact steps.",
+          "params": {
+            "scene": "mini-builder"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa4",
+      "role": "practice",
+      "preStep": "Tip: same method as before. Look at the action first (split, spot a repeat, keep key details, or give ordered steps), then name the technique.",
+      "prompt": {
+        "kind": "choice",
+        "text": "A school bus app shows only the bus number, the stop and the arrival time. It hides the driver's name and the bus colour. Which CT technique is this?",
+        "options": [
+          "Decomposition",
+          "Abstraction",
+          "Algorithm",
+          "Pattern recognition"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Name the CT technique from the action.",
+          "params": {
+            "scene": "workshop-blueprint"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb1",
+      "role": "practice",
+      "preStep": "Rule: in binary, place values double from right to left: 1, 2, 4, 8 (and 16 for a 5th bit). Write the place value above each bit, then add only the values that sit above a 1. Example: 1011 gives 8 + 0 + 2 + 1 = 11.",
+      "prompt": {
+        "kind": "text",
+        "text": "What is the decimal value of the binary number 1101? Type only the number.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Binary place values double from right to left.",
+          "params": {
+            "scene": "mini-builder"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb2",
+      "role": "practice",
+      "preStep": "Tip: to go from decimal to binary, start at the biggest place value that fits, switch that bit ON, subtract, then repeat with what is left.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Which 4-bit binary number equals decimal 10?",
+        "options": [
+          "1010",
+          "1100",
+          "0101",
+          "1001"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Switch ON the bits whose values add up to the number.",
+          "params": {
+            "scene": "mini-builder"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb3",
+      "role": "practice",
+      "preStep": "Tip: same method with 5 bits. The new bit on the far left is worth 16, double the 8 beside it. Add only the place values above each 1.",
+      "prompt": {
+        "kind": "text",
+        "text": "What is the decimal value of the 5-bit binary number 10010? Type only the number.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "A 5th bit doubles the biggest place value again.",
+          "params": {
+            "scene": "mini-builder"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb4",
+      "role": "practice",
+      "preStep": "Tip: 5-bit place values are 16, 8, 4, 2, 1. Start with the biggest, decide ON or OFF for each place, and subtract as you go.",
+      "prompt": {
+        "kind": "text",
+        "text": "Write the decimal number 19 as a 5-bit binary number. Type only the 5 digits.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Build the number from the biggest place value down.",
+          "params": {
+            "scene": "mini-builder"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch3",
+      "role": "stretch",
+      "preStep": "Challenge tip: change each binary value to decimal, spot the rule (pattern recognition), then change the next value back into 4-bit binary.",
+      "prompt": {
+        "kind": "text",
+        "text": "Look at this binary sequence: 0001, 0011, 0111, ____. What comes next? Type the 4 binary digits.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Use pattern recognition on binary numbers.",
+          "params": {
+            "scene": "mini-builder"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz2",
+      "role": "transfer",
+      "preStep": "Quick rule: treat each light as one bit (ON = 1, OFF = 0), then use the place values to change the code into decimal.",
+      "prompt": {
+        "kind": "text",
+        "text": "A row of 4 lights in a classroom shows a binary code (ON = 1, OFF = 0). From left to right they show ON, OFF, ON, OFF. What decimal number is this? Type only the number.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Lights can show a binary code.",
+          "params": {
+            "scene": "mini-builder"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz3",
+      "role": "transfer",
+      "preStep": "Quick rule: act out each step of the algorithm in your head, one at a time, and check that it makes sense at that moment.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Mei Ling writes an algorithm to cross the road: 1. Cross the road. 2. Look right, left, then right again. 3. Wait until no cars are coming. What is wrong with it?",
+        "options": [
+          "Wrong step order",
+          "Too many steps",
+          "Needs more colour",
+          "Nothing is wrong"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Test an algorithm before you use it.",
+          "params": {
+            "scene": "workshop-blueprint"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz4",
+      "role": "transfer",
+      "preStep": "Quick rule: 1 byte = 8 bits. Find how many bytes are needed, then multiply by 8 to get the bits.",
+      "prompt": {
+        "kind": "text",
+        "text": "A phone stores each letter of a text message in 1 byte. How many bits are needed for the 4-letter word SAYA? Type only the number.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Letters are stored as bits and bytes.",
+          "params": {
+            "scene": "mini-builder"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "tb1",
+      "role": "transfer",
+      "preStep": "Teach-back: imagine you are explaining today's chapter to a friend in Form 1.",
+      "prompt": {
+        "kind": "reflection",
+        "text": "Explain in your own words how to change a binary number into a decimal number, and how one Computational Thinking technique helps you.",
+        "clarification": "Say the steps in order and give one small example, as if you are teaching a friend.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Teach it back in your own words.",
+          "params": {
+            "scene": "workshop-blueprint"
+          }
+        }
+      }
     }
   ]
 }

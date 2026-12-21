@@ -847,6 +847,1455 @@
           ]
         }
       ]
+    },
+    {
+      "questionId": "wu2",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "Nose"
+      ],
+      "tutorNote": {
+        "rationale": "Warm-up: recalls the five senses and their sense organs, needed for making observations.",
+        "source": "Science Year 4 SK (DLP) Unit 1: Scientific Skills"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_organ",
+          "match": [
+            "Ears",
+            "Tongue",
+            "Skin"
+          ],
+          "hint": "Think about which sense the question names, then the body part that does that job."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Think about which sense the question names, then the body part that does that job."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which body part do you use to hear a school bell?",
+            "options": [
+              "Ears",
+              "Eyes",
+              "Nose",
+              "Skin"
+            ]
+          },
+          "acceptedAnswers": [
+            "Ears"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_organ",
+              "match": [
+                "Eyes",
+                "Nose",
+                "Skin"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which body part helps you find out that sugar is sweet?",
+            "options": [
+              "Tongue",
+              "Ears",
+              "Eyes",
+              "Nose"
+            ]
+          },
+          "acceptedAnswers": [
+            "Tongue"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_organ",
+              "match": [
+                "Ears",
+                "Eyes",
+                "Nose"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "wu3",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "Ruler"
+      ],
+      "tutorNote": {
+        "rationale": "Warm-up: recalls basic measuring tools used when collecting data for patterns and predictions.",
+        "source": "Science Year 4 SK (DLP) Unit 1: Scientific Skills"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_tool",
+          "match": [
+            "Thermometer",
+            "Stopwatch",
+            "Beam balance"
+          ],
+          "hint": "Decide what is being measured first: length, hotness, time or mass. Then pick the tool made for it."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Decide what is being measured first: length, hotness, time or mass. Then pick the tool made for it."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which tool measures how hot a cup of water is?",
+            "options": [
+              "Thermometer",
+              "Ruler",
+              "Stopwatch",
+              "Beam balance"
+            ]
+          },
+          "acceptedAnswers": [
+            "Thermometer"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_tool",
+              "match": [
+                "Ruler",
+                "Stopwatch",
+                "Beam balance"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which tool measures the time a runner takes to finish a race?",
+            "options": [
+              "Stopwatch",
+              "Ruler",
+              "Thermometer",
+              "Beam balance"
+            ]
+          },
+          "acceptedAnswers": [
+            "Stopwatch"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_tool",
+              "match": [
+                "Ruler",
+                "Thermometer",
+                "Beam balance"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "The floor is wet."
+      ],
+      "tutorNote": {
+        "rationale": "Teaches the difference between an observation (sense data now) and an inference (explanation).",
+        "source": "Science Year 4 SK (DLP) Unit 1: Scientific Skills"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "inference_as_observation",
+          "match": [
+            "Rain came in the window.",
+            "Someone spilled water."
+          ],
+          "hint": "That sentence gives a reason. Choose what the senses tell you right now."
+        },
+        {
+          "misconceptionId": "prediction_as_observation",
+          "match": [
+            "The floor will dry soon."
+          ],
+          "hint": "That sentence talks about later. Choose what the senses tell you right now."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Pick what your senses tell you now. Leave out causes and guesses about later."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling touches a metal spoon that was left in hot soup. Which statement is an observation?",
+            "options": [
+              "The spoon feels hot.",
+              "Heat moved from the soup.",
+              "The soup was just boiled.",
+              "The spoon will cool later."
+            ]
+          },
+          "acceptedAnswers": [
+            "The spoon feels hot."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "inference_as_observation",
+              "match": [
+                "Heat moved from the soup.",
+                "The soup was just boiled."
+              ]
+            },
+            {
+              "misconceptionId": "prediction_as_observation",
+              "match": [
+                "The spoon will cool later."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali walks into the kitchen and notices a strong smell. Which statement is an observation?",
+            "options": [
+              "There is a burning smell.",
+              "The rice got burnt.",
+              "Mum forgot the stove.",
+              "The smell will go away soon."
+            ]
+          },
+          "acceptedAnswers": [
+            "There is a burning smell."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "inference_as_observation",
+              "match": [
+                "The rice got burnt.",
+                "Mum forgot the stove."
+              ]
+            },
+            {
+              "misconceptionId": "prediction_as_observation",
+              "match": [
+                "The smell will go away soon."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Touch"
+      ],
+      "tutorNote": {
+        "rationale": "Links each observation to the sense used to make it.",
+        "source": "Science Year 4 SK (DLP) Unit 1: Scientific Skills"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_sense",
+          "match": [
+            "Sight",
+            "Hearing",
+            "Taste"
+          ],
+          "hint": "Ask yourself which body part gathered this clue, then name its sense."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Ask yourself which body part gathered this clue, then name its sense."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva notices that a drum is very loud when it is hit. Which sense did he use?",
+            "options": [
+              "Hearing",
+              "Sight",
+              "Touch",
+              "Smell"
+            ]
+          },
+          "acceptedAnswers": [
+            "Hearing"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_sense",
+              "match": [
+                "Sight",
+                "Touch",
+                "Smell"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling puts a slice of lemon in her mouth and finds it is sour. Which sense did she use?",
+            "options": [
+              "Taste",
+              "Hearing",
+              "Sight",
+              "Touch"
+            ]
+          },
+          "acceptedAnswers": [
+            "Taste"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_sense",
+              "match": [
+                "Hearing",
+                "Sight",
+                "Touch"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa3",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "A sharp object made a hole."
+      ],
+      "tutorNote": {
+        "rationale": "Checks that the child can pick a reasonable explanation (inference) for an observation.",
+        "source": "Science Year 4 SK (DLP) Unit 1: Scientific Skills"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "observation_as_inference",
+          "match": [
+            "The tyre is soft and flat.",
+            "The tyre is black."
+          ],
+          "hint": "That sentence only describes what you can see or feel. Look for a possible cause."
+        },
+        {
+          "misconceptionId": "prediction_as_inference",
+          "match": [
+            "He will walk to school."
+          ],
+          "hint": "That sentence is about later. Look for a possible cause of what already happened."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "An inference explains the clue. Ask: what could have caused this?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "An ice cream left on the table has turned into a puddle. Which statement is an inference?",
+            "options": [
+              "The warm air melted it.",
+              "There is a sticky puddle.",
+              "The puddle is pink.",
+              "Ants will come soon."
+            ]
+          },
+          "acceptedAnswers": [
+            "The warm air melted it."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "observation_as_inference",
+              "match": [
+                "There is a sticky puddle.",
+                "The puddle is pink."
+              ]
+            },
+            {
+              "misconceptionId": "prediction_as_inference",
+              "match": [
+                "Ants will come soon."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling sees that her pot plant bends towards the window. Which statement is an inference?",
+            "options": [
+              "The plant grows towards light.",
+              "The stem is bent.",
+              "The pot is blue.",
+              "It will bend more next week."
+            ]
+          },
+          "acceptedAnswers": [
+            "The plant grows towards light."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "observation_as_inference",
+              "match": [
+                "The stem is bent.",
+                "The pot is blue."
+              ]
+            },
+            {
+              "misconceptionId": "prediction_as_inference",
+              "match": [
+                "It will bend more next week."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa4",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Inferring"
+      ],
+      "tutorNote": {
+        "rationale": "Names the skill being used: separates observing from inferring in one short statement.",
+        "source": "Science Year 4 SK (DLP) Unit 1: Scientific Skills"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "observation_vs_inference",
+          "match": [
+            "Observing"
+          ],
+          "hint": "Check whether the part asked about is a clue from the senses, or a reason for the clue."
+        },
+        {
+          "misconceptionId": "other_skill",
+          "match": [
+            "Predicting",
+            "Measuring"
+          ],
+          "hint": "Nothing here is about the future or about a reading on a tool. Is it a clue or a reason?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Ask: is the child reporting a sense clue, or explaining why it happened?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali sees a wet umbrella at the door and says it rained outside. Saying it rained is which skill?",
+            "options": [
+              "Inferring",
+              "Observing",
+              "Predicting",
+              "Classifying"
+            ]
+          },
+          "acceptedAnswers": [
+            "Inferring"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "observation_vs_inference",
+              "match": [
+                "Observing"
+              ]
+            },
+            {
+              "misconceptionId": "other_skill",
+              "match": [
+                "Predicting",
+                "Classifying"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah touches the sand at the beach and says it feels hot. Saying it feels hot is which skill?",
+            "options": [
+              "Observing",
+              "Inferring",
+              "Predicting",
+              "Classifying"
+            ]
+          },
+          "acceptedAnswers": [
+            "Observing"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "observation_vs_inference",
+              "match": [
+                "Inferring"
+              ]
+            },
+            {
+              "misconceptionId": "other_skill",
+              "match": [
+                "Predicting",
+                "Classifying"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "It will rain soon."
+      ],
+      "tutorNote": {
+        "rationale": "Teaches that a prediction states a future event based on observations or patterns.",
+        "source": "Science Year 4 SK (DLP) Unit 1: Scientific Skills"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "observation_as_prediction",
+          "match": [
+            "The clouds are dark grey.",
+            "The wind feels cool."
+          ],
+          "hint": "That sentence tells what is happening now. Look for one about the future."
+        },
+        {
+          "misconceptionId": "inference_as_prediction",
+          "match": [
+            "The clouds hold lots of water."
+          ],
+          "hint": "That sentence explains why. Look for one about what comes next."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Look for the sentence about what will happen next, not what is happening now."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali’s goldfish swims up quickly every time he taps the tank. Which statement is a prediction?",
+            "options": [
+              "It will swim up at the next tap.",
+              "The goldfish is orange.",
+              "The water is clear.",
+              "The fish is hungry."
+            ]
+          },
+          "acceptedAnswers": [
+            "It will swim up at the next tap."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "observation_as_prediction",
+              "match": [
+                "The goldfish is orange.",
+                "The water is clear."
+              ]
+            },
+            {
+              "misconceptionId": "inference_as_prediction",
+              "match": [
+                "The fish is hungry."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "A banana is yellow with a few brown spots. Which statement is a prediction?",
+            "options": [
+              "It will get more brown spots.",
+              "The peel is yellow.",
+              "The banana feels soft.",
+              "It was picked last week."
+            ]
+          },
+          "acceptedAnswers": [
+            "It will get more brown spots."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "observation_as_prediction",
+              "match": [
+                "The peel is yellow.",
+                "The banana feels soft."
+              ]
+            },
+            {
+              "misconceptionId": "inference_as_prediction",
+              "match": [
+                "It was picked last week."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "32",
+        "thirty-two",
+        "thirty two"
+      ],
+      "tutorNote": {
+        "rationale": "Uses a steady number pattern to make a prediction.",
+        "source": "Science Year 4 SK (DLP) Unit 1: Scientific Skills"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "copied_last_value",
+          "match": [
+            "28"
+          ],
+          "hint": "The pattern keeps going. Work out the change each week and add it once more."
+        },
+        {
+          "misconceptionId": "wrong_step_size",
+          "match": [
+            "30",
+            "36"
+          ],
+          "hint": "Check the change between each pair of readings again. Is it the same each time?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Find the change between each pair of readings, then apply that same change one more time."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb2_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "A tank has 50 litres of water. After Day 1 it has 45 litres, and after Day 2 it has 40 litres. Predict the litres left after Day 3. Type only the number."
+          },
+          "acceptedAnswers": [
+            "35",
+            "thirty-five",
+            "thirty five"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "copied_last_value",
+              "match": [
+                "40"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_step_size",
+              "match": [
+                "30",
+                "38"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb2_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Water is heated. It is 30 C at the start, 40 C after 2 minutes and 50 C after 4 minutes. Predict its temperature after 6 minutes. Type only the number."
+          },
+          "acceptedAnswers": [
+            "60",
+            "sixty"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "copied_last_value",
+              "match": [
+                "50"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_step_size",
+              "match": [
+                "55",
+                "70"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb3",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "The puddle will be gone by noon."
+      ],
+      "tutorNote": {
+        "rationale": "Separates a prediction from an inference and an observation about the same scene.",
+        "source": "Science Year 4 SK (DLP) Unit 1: Scientific Skills"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "inference_as_prediction",
+          "match": [
+            "The sun’s heat is drying it.",
+            "Someone washed a car here."
+          ],
+          "hint": "That sentence explains why. Find the one about what comes next."
+        },
+        {
+          "misconceptionId": "observation_as_prediction",
+          "match": [
+            "The puddle is shallow."
+          ],
+          "hint": "That sentence describes now. Find the one about what comes next."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Sort each sentence: is it about now, about why, or about later? Choose the one about later."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah’s bread has a few green mould spots today. Which statement is a prediction?",
+            "options": [
+              "More mould will grow in two days.",
+              "It was kept in a damp place.",
+              "The bread is old.",
+              "The spots are green and fuzzy."
+            ]
+          },
+          "acceptedAnswers": [
+            "More mould will grow in two days."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "inference_as_prediction",
+              "match": [
+                "It was kept in a damp place.",
+                "The bread is old."
+              ]
+            },
+            {
+              "misconceptionId": "observation_as_prediction",
+              "match": [
+                "The spots are green and fuzzy."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "The school bell rings at 10 am every day for recess. Which statement is a prediction?",
+            "options": [
+              "It will ring again tomorrow.",
+              "A teacher pressed the button.",
+              "The bell is loud.",
+              "The bell rang today."
+            ]
+          },
+          "acceptedAnswers": [
+            "It will ring again tomorrow."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "inference_as_prediction",
+              "match": [
+                "A teacher pressed the button."
+              ]
+            },
+            {
+              "misconceptionId": "observation_as_prediction",
+              "match": [
+                "The bell is loud.",
+                "The bell rang today."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb4",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "10",
+        "ten"
+      ],
+      "tutorNote": {
+        "rationale": "Extends prediction to a halving/doubling pattern instead of a fixed step.",
+        "source": "Science Year 4 SK (DLP) Unit 1: Scientific Skills"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "same_step",
+          "match": [
+            "0"
+          ],
+          "hint": "Here the change is not the same each time. Compare each number with the one before: is it doubling or halving?"
+        },
+        {
+          "misconceptionId": "copied_last_value",
+          "match": [
+            "20"
+          ],
+          "hint": "The pattern keeps going, so the next number is different. What happens to each number?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Compare each reading with the one before it. Is it changing by the same amount, or doubling or halving?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb4_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Mould covers 1 square of bread on Day 1, 2 squares on Day 2 and 4 squares on Day 3. Predict how many squares on Day 4. Type only the number."
+          },
+          "acceptedAnswers": [
+            "8",
+            "eight"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "same_step",
+              "match": [
+                "6"
+              ]
+            },
+            {
+              "misconceptionId": "copied_last_value",
+              "match": [
+                "4"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb4_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "A spring toy jumps 48 cm, then 24 cm, then 12 cm. Predict how high the next jump will be. Type only the number of cm."
+          },
+          "acceptedAnswers": [
+            "6",
+            "six"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "same_step",
+              "match": [
+                "0"
+              ]
+            },
+            {
+              "misconceptionId": "copied_last_value",
+              "match": [
+                "12"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch3",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "Inferring, then predicting"
+      ],
+      "tutorNote": {
+        "rationale": "Mixes Part A and Part B: identifies inference and prediction together and their order.",
+        "source": "Science Year 4 SK (DLP) Unit 1: Scientific Skills"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_order",
+          "match": [
+            "Predicting, then inferring"
+          ],
+          "hint": "Both skills may be right, but check which part comes first in the sentence."
+        },
+        {
+          "misconceptionId": "wrong_skill",
+          "match": [
+            "Observing, then measuring",
+            "Classifying, then predicting"
+          ],
+          "hint": "Look at each part again. Is it a sense clue, a reason, a reading or a future event?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Split it into two parts. Is each part a sense clue, a reason or a future event?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva hears thunder and sees lightning. He says, \"A storm is coming to our school soon.\" Which TWO skills did he use, in order?",
+            "options": [
+              "Observing, then predicting",
+              "Predicting, then observing",
+              "Classifying, then inferring",
+              "Measuring, then classifying"
+            ]
+          },
+          "acceptedAnswers": [
+            "Observing, then predicting"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_order",
+              "match": [
+                "Predicting, then observing"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_skill",
+              "match": [
+                "Classifying, then inferring",
+                "Measuring, then classifying"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah smells smoke in the kitchen. She says, \"The rice in the pot is burning.\" Which TWO skills did she use, in order?",
+            "options": [
+              "Observing, then inferring",
+              "Inferring, then observing",
+              "Measuring, then predicting",
+              "Classifying, then measuring"
+            ]
+          },
+          "acceptedAnswers": [
+            "Observing, then inferring"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_order",
+              "match": [
+                "Inferring, then observing"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_skill",
+              "match": [
+                "Measuring, then predicting",
+                "Classifying, then measuring"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz2",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "Its satay is very tasty."
+      ],
+      "tutorNote": {
+        "rationale": "Transfers making inferences to an everyday Malaysian setting.",
+        "source": "Science Year 4 SK (DLP) Unit 1: Scientific Skills"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "observation_as_inference",
+          "match": [
+            "Many people are in the queue.",
+            "The stall has a red sign."
+          ],
+          "hint": "That sentence only describes what Ali can see. Look for a possible reason."
+        },
+        {
+          "misconceptionId": "prediction_as_inference",
+          "match": [
+            "The queue will be shorter later."
+          ],
+          "hint": "That sentence is about later. Look for a reason for what is happening now."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Look for the sentence that explains WHY, not what is seen or what comes later."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "At a picnic, Siva sees many ants crowding around a spilled drink. Which statement is an inference?",
+            "options": [
+              "The ants like the sugar in it.",
+              "There are many ants.",
+              "The drink is orange.",
+              "More ants will come soon."
+            ]
+          },
+          "acceptedAnswers": [
+            "The ants like the sugar in it."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "observation_as_inference",
+              "match": [
+                "There are many ants.",
+                "The drink is orange."
+              ]
+            },
+            {
+              "misconceptionId": "prediction_as_inference",
+              "match": [
+                "More ants will come soon."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah finds that the shirts on the clothesline are dry and stiff by noon. Which statement is an inference?",
+            "options": [
+              "The hot sun dried them.",
+              "The shirts feel stiff.",
+              "The shirts are white.",
+              "They will fade if left out."
+            ]
+          },
+          "acceptedAnswers": [
+            "The hot sun dried them."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "observation_as_inference",
+              "match": [
+                "The shirts feel stiff.",
+                "The shirts are white."
+              ]
+            },
+            {
+              "misconceptionId": "prediction_as_inference",
+              "match": [
+                "They will fade if left out."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz3",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "31",
+        "thirty-one",
+        "thirty one"
+      ],
+      "tutorNote": {
+        "rationale": "Applies prediction from a data pattern to a real-life temperature record.",
+        "source": "Science Year 4 SK (DLP) Unit 1: Scientific Skills"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "copied_last_value",
+          "match": [
+            "29"
+          ],
+          "hint": "The pattern keeps going. Work out the change each hour and add it once more."
+        },
+        {
+          "misconceptionId": "wrong_step_size",
+          "match": [
+            "30",
+            "33"
+          ],
+          "hint": "Check the change between each pair of readings again. Is it the same each time?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Find the change between each pair of readings, then apply that same change one more time."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz3_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "A rubber band stretches 3 cm with 1 marble hanging on it, 6 cm with 2 marbles and 9 cm with 3 marbles. Predict the stretch with 4 marbles. Type only the number of cm."
+          },
+          "acceptedAnswers": [
+            "12",
+            "twelve"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "copied_last_value",
+              "match": [
+                "9"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_step_size",
+              "match": [
+                "10",
+                "11"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz3_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "A durian tree drops 5 fruits in Week 1, 10 fruits in Week 2 and 15 fruits in Week 3. If the pattern continues, how many fruits will drop in Week 4? Type only the number."
+          },
+          "acceptedAnswers": [
+            "20",
+            "twenty"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "copied_last_value",
+              "match": [
+                "15"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_step_size",
+              "match": [
+                "16",
+                "25"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz4",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "Predicting"
+      ],
+      "tutorNote": {
+        "rationale": "Transfers naming the science process skills to jobs people do in real life.",
+        "source": "Science Year 4 SK (DLP) Unit 1: Scientific Skills"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "explain_or_forecast_mixup",
+          "match": [
+            "Inferring"
+          ],
+          "hint": "Check the time: is the person explaining something that happened, or saying what will happen?"
+        },
+        {
+          "misconceptionId": "other_skill",
+          "match": [
+            "Observing",
+            "Classifying"
+          ],
+          "hint": "Think about what the person is really doing: reading a tool, explaining a cause, or telling the future."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Ask: is the person reporting a reading, explaining a cause, or saying what will happen later?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "A doctor looks at a child’s red, itchy spots and says it is chickenpox. Which skill is the doctor using?",
+            "options": [
+              "Inferring",
+              "Predicting",
+              "Observing",
+              "Measuring"
+            ]
+          },
+          "acceptedAnswers": [
+            "Inferring"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "explain_or_forecast_mixup",
+              "match": [
+                "Predicting"
+              ]
+            },
+            {
+              "misconceptionId": "other_skill",
+              "match": [
+                "Observing",
+                "Measuring"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "A nurse reads 37 C on a thermometer and writes it on a chart. Which skill is the nurse using?",
+            "options": [
+              "Measuring",
+              "Predicting",
+              "Inferring",
+              "Classifying"
+            ]
+          },
+          "acceptedAnswers": [
+            "Measuring"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "explain_or_forecast_mixup",
+              "match": [
+                "Predicting",
+                "Inferring"
+              ]
+            },
+            {
+              "misconceptionId": "other_skill",
+              "match": [
+                "Classifying"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "tb1",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "open_reflection"
+      ],
+      "tutorNote": {
+        "rationale": "Teach-back: the child explains the three skills in their own words.",
+        "source": "Science Year 4 SK (DLP) Unit 1: Scientific Skills"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Great effort! Think of one thing you saw, a reason for it, and what could happen next."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "tb1_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Explain in your own words how you can make a good prediction from a pattern.",
+            "clarification": "Say what each one means and give one small example of each from your day."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "tb1_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Explain in your own words the difference between what you observe and what you infer.",
+            "clarification": "Say what each one means and give one small example of each from your day."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
     }
   ]
 }

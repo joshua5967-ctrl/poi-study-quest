@@ -961,6 +961,1343 @@
           ]
         }
       ]
+    },
+    {
+      "questionId": "wu2",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "1000",
+        "seribu",
+        "1,000"
+      ],
+      "tutorNote": {
+        "rationale": "Warm-up: recalls dekad/abad/alaf, needed for century and duration work.",
+        "source": "Sejarah Tingkatan 1 Bab 1: Mengenali Sejarah"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "unit_mixup",
+          "match": [
+            "100",
+            "10",
+            "10000"
+          ],
+          "hint": "Jangan keliru antara dekad, abad dan alaf. Setiap satu berbeza panjangnya."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Susun dekad, abad dan alaf dari yang paling pendek, kemudian ingat nilai setiap satu."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu2_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Berapakah bilangan tahun dalam satu abad? Taip nombor sahaja."
+          },
+          "acceptedAnswers": [
+            "100",
+            "seratus"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "unit_mixup",
+              "match": [
+                "10",
+                "1000"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu2_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Berapakah bilangan dekad dalam satu abad? Taip nombor sahaja."
+          },
+          "acceptedAnswers": [
+            "10",
+            "sepuluh"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "unit_mixup",
+              "match": [
+                "100",
+                "1000"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "wu3",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "Buku rujukan sejarah"
+      ],
+      "tutorNote": {
+        "rationale": "Warm-up: reviews primary vs secondary sources from primary school.",
+        "source": "Sejarah Tingkatan 1 Bab 1: Mengenali Sejarah"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "type_swap",
+          "match": [
+            "Batu bersurat asli",
+            "Duit syiling purba"
+          ],
+          "hint": "Bahan itu berasal dari zaman peristiwa. Semak semula jenis sumber yang diminta."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Tanya: adakah bahan ini dibuat pada zaman peristiwa itu, atau ditulis kemudian oleh pengkaji?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Manakah contoh sumber primer?",
+            "options": [
+              "Ensiklopedia sejarah",
+              "Manuskrip asal",
+              "Buku teks Sejarah"
+            ]
+          },
+          "acceptedAnswers": [
+            "Manuskrip asal"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "type_swap",
+              "match": [
+                "Ensiklopedia sejarah",
+                "Buku teks Sejarah"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pilih satu contoh sumber sekunder.",
+            "options": [
+              "Surat asli pembesar",
+              "Jurnal kajian sejarah",
+              "Artifak gangsa purba"
+            ]
+          },
+          "acceptedAnswers": [
+            "Jurnal kajian sejarah"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "type_swap",
+              "match": [
+                "Surat asli pembesar",
+                "Artifak gangsa purba"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "250 SM"
+      ],
+      "tutorNote": {
+        "rationale": "Part A (easy): orders SM and M years correctly.",
+        "source": "Sejarah Tingkatan 1 Bab 1: Mengenali Sejarah"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "sm_reversed",
+          "match": [
+            "120 SM"
+          ],
+          "hint": "Tahun SM dikira ke belakang. Bandingkan semula nombor tahun SM."
+        },
+        {
+          "misconceptionId": "m_before_sm",
+          "match": [
+            "80 M",
+            "300 M"
+          ],
+          "hint": "Tahun M sentiasa datang selepas tahun SM."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Bagi tahun SM, nombor lebih besar bermakna lebih awal. Semua tahun M datang selepas tahun SM."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pada garis masa, manakah tahun yang paling lewat?",
+            "options": [
+              "400 SM",
+              "90 SM",
+              "20 M",
+              "60 M"
+            ]
+          },
+          "acceptedAnswers": [
+            "60 M"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "sm_reversed",
+              "match": [
+                "400 SM",
+                "90 SM"
+              ]
+            },
+            {
+              "misconceptionId": "m_before_sm",
+              "match": [
+                "20 M"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Tahun manakah perlu diletakkan pertama pada garis masa?",
+            "options": [
+              "30 SM",
+              "610 SM",
+              "15 M",
+              "900 M"
+            ]
+          },
+          "acceptedAnswers": [
+            "610 SM"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "sm_reversed",
+              "match": [
+                "30 SM"
+              ]
+            },
+            {
+              "misconceptionId": "m_before_sm",
+              "match": [
+                "15 M",
+                "900 M"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "16",
+        "enam belas",
+        "ke-16",
+        "abad ke-16"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: works out the century of a given year.",
+        "source": "Sejarah Tingkatan 1 Bab 1: Mengenali Sejarah"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "forgot_plus_one",
+          "match": [
+            "15",
+            "14"
+          ],
+          "hint": "Jangan lupa tambah satu selepas membuang dua digit akhir."
+        },
+        {
+          "misconceptionId": "used_year",
+          "match": [
+            "1511",
+            "1500"
+          ],
+          "hint": "Soalan meminta abad, bukan tahun. Gunakan cara buang dan tambah."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Lihat dua digit pertama tahun itu, kemudian tambah satu untuk mendapat abadnya."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa2_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Tanah Melayu mencapai kemerdekaan pada tahun 1957. Tahun ini dalam abad ke-berapa? Taip nombor sahaja."
+          },
+          "acceptedAnswers": [
+            "20",
+            "dua puluh",
+            "ke-20",
+            "abad ke-20"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "forgot_plus_one",
+              "match": [
+                "19"
+              ]
+            },
+            {
+              "misconceptionId": "used_year",
+              "match": [
+                "1957"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa2_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Perjanjian Inggeris-Belanda ditandatangani pada tahun 1824. Tahun ini dalam abad ke-berapa? Taip nombor sahaja."
+          },
+          "acceptedAnswers": [
+            "19",
+            "sembilan belas",
+            "ke-19",
+            "abad ke-19"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "forgot_plus_one",
+              "match": [
+                "18"
+              ]
+            },
+            {
+              "misconceptionId": "used_year",
+              "match": [
+                "1824"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa3",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "bulan"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: compares the Hijrah (lunar) and Masihi (solar) calendars and the start of the Hijrah calendar.",
+        "source": "Sejarah Tingkatan 1 Bab 1: Mengenali Sejarah"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "calendar_swap",
+          "match": [
+            "matahari"
+          ],
+          "hint": "Kalendar Masihi dan Hijrah menggunakan asas yang berbeza. Bandingkan semula."
+        },
+        {
+          "misconceptionId": "wrong_basis",
+          "match": [
+            "bintang"
+          ],
+          "hint": "Kalendar tidak dikira berdasarkan objek itu. Fikir semula."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Ingat asas setiap kalendar: objek di langit yang digunakan atau peristiwa yang menjadi titik mula."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Tahun pertama kalendar Hijrah bermula dengan peristiwa ____.",
+            "options": [
+              "Perang Badar",
+              "Hijrah ke Madinah",
+              "Pembukaan Kota Makkah"
+            ]
+          },
+          "acceptedAnswers": [
+            "Hijrah ke Madinah"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "calendar_swap",
+              "match": [
+                "Pembukaan Kota Makkah"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_basis",
+              "match": [
+                "Perang Badar"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Kalendar Masihi dikira berdasarkan peredaran ____.",
+            "options": [
+              "bulan",
+              "bintang",
+              "matahari"
+            ]
+          },
+          "acceptedAnswers": [
+            "matahari"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "calendar_swap",
+              "match": [
+                "bulan"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_basis",
+              "match": [
+                "bintang"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa4",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "300",
+        "tiga ratus"
+      ],
+      "tutorNote": {
+        "rationale": "Part A (harder): calculates the duration between two dates in the same era.",
+        "source": "Sejarah Tingkatan 1 Bab 1: Mengenali Sejarah"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "added",
+          "match": [
+            "700",
+            "1150",
+            "3430"
+          ],
+          "hint": "Jangan tambah. Kedua-dua tahun sama jenis, jadi gunakan tolak."
+        },
+        {
+          "misconceptionId": "calc_slip",
+          "match": [
+            "200",
+            "400",
+            "350",
+            "550",
+            "120",
+            "140"
+          ],
+          "hint": "Semak semula kiraan tolak kamu digit demi digit."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Jika kedua-dua tahun sama jenis (SM atau M), tolak nombor kecil daripada nombor besar."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa4_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Berapakah jarak tahun antara 800 SM dengan 350 SM? Taip nombor sahaja."
+          },
+          "acceptedAnswers": [
+            "450",
+            "empat ratus lima puluh"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "added",
+              "match": [
+                "1150"
+              ]
+            },
+            {
+              "misconceptionId": "calc_slip",
+              "match": [
+                "550",
+                "350"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa4_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Sebuah kota dibina pada tahun 1650 M dan dibaiki pada tahun 1780 M. Berapakah jarak tahun antara dua peristiwa ini? Taip nombor sahaja."
+          },
+          "acceptedAnswers": [
+            "130",
+            "seratus tiga puluh"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "added",
+              "match": [
+                "3430"
+              ]
+            },
+            {
+              "misconceptionId": "calc_slip",
+              "match": [
+                "120",
+                "140"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Teks asal perjanjian itu"
+      ],
+      "tutorNote": {
+        "rationale": "Part B (easy): picks the original document as a primary source.",
+        "source": "Sejarah Tingkatan 1 Bab 1: Mengenali Sejarah"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "secondary_pick",
+          "match": [
+            "Buku teks Tingkatan 1",
+            "Artikel jurnal moden"
+          ],
+          "hint": "Bahan itu ditulis kemudian oleh pengkaji. Semak jenis sumber yang diminta."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Pilih bahan yang dibuat pada zaman peristiwa itu, bukan tulisan yang menghuraikannya kemudian."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Manakah sumber sekunder tentang Kesultanan Melayu Melaka?",
+            "options": [
+              "Batu nisan asli",
+              "Buku kajian sejarawan",
+              "Syiling timah zaman itu"
+            ]
+          },
+          "acceptedAnswers": [
+            "Buku kajian sejarawan"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "secondary_pick",
+              "match": [
+                "Batu nisan asli",
+                "Syiling timah zaman itu"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Manakah sumber primer tentang kemerdekaan negara?",
+            "options": [
+              "Ensiklopedia sejarah",
+              "Majalah ulasan moden",
+              "Rakaman asal pengisytiharan"
+            ]
+          },
+          "acceptedAnswers": [
+            "Rakaman asal pengisytiharan"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "secondary_pick",
+              "match": [
+                "Ensiklopedia sejarah",
+                "Majalah ulasan moden"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Melaka jatuh pada 1511"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: distinguishes historical fact from interpretation or opinion.",
+        "source": "Sejarah Tingkatan 1 Bab 1: Mengenali Sejarah"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "fact_opinion_swap",
+          "match": [
+            "Melaka jatuh kerana nasib",
+            "Melaka kerajaan terhebat"
+          ],
+          "hint": "Pernyataan itu ialah pandangan atau penilaian. Semak semula jenis pernyataan yang diminta."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Tanya: bolehkah pernyataan ini dibuktikan dengan sumber, atau ia pandangan seseorang?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Manakah satu tafsiran sejarah?",
+            "options": [
+              "Portugis tiba di Melaka",
+              "Perpecahan melemahkan Melaka",
+              "Melaka diserang Portugis"
+            ]
+          },
+          "acceptedAnswers": [
+            "Perpecahan melemahkan Melaka"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "fact_opinion_swap",
+              "match": [
+                "Portugis tiba di Melaka",
+                "Melaka diserang Portugis"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pilih pernyataan yang merupakan fakta sejarah.",
+            "options": [
+              "Malaysia dibentuk pada 1963",
+              "Pembentukan itu paling bijak",
+              "Ia patut berlaku lebih awal"
+            ]
+          },
+          "acceptedAnswers": [
+            "Malaysia dibentuk pada 1963"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "fact_opinion_swap",
+              "match": [
+                "Pembentukan itu paling bijak",
+                "Ia patut berlaku lebih awal"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb3",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Kaedah bertulis"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: identifies the three research methods (lisan, bertulis, arkeologi).",
+        "source": "Sejarah Tingkatan 1 Bab 1: Mengenali Sejarah"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "method_mixup",
+          "match": [
+            "Kaedah lisan",
+            "Kaedah arkeologi"
+          ],
+          "hint": "Semak semula: adakah pengkaji itu bercakap dengan orang, membaca, atau menggali?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Fikirkan bagaimana maklumat itu diperoleh: melalui pertuturan, tulisan atau penemuan di tapak."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Seorang murid merakam cerita seorang veteran tentang zaman darurat. Apakah kaedah penyelidikan ini?",
+            "options": [
+              "Kaedah lisan",
+              "Kaedah bertulis",
+              "Kaedah arkeologi"
+            ]
+          },
+          "acceptedAnswers": [
+            "Kaedah lisan"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "method_mixup",
+              "match": [
+                "Kaedah bertulis",
+                "Kaedah arkeologi"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Sekumpulan pengkaji menggali tapak purba di Lembah Bujang dan menjumpai serpihan tembikar. Apakah kaedah penyelidikan ini?",
+            "options": [
+              "Kaedah lisan",
+              "Kaedah bertulis",
+              "Kaedah arkeologi"
+            ]
+          },
+          "acceptedAnswers": [
+            "Kaedah arkeologi"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "method_mixup",
+              "match": [
+                "Kaedah lisan",
+                "Kaedah bertulis"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb4",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Kaedah lisan"
+      ],
+      "tutorNote": {
+        "rationale": "Part B (harder): chooses the most suitable research method for a situation.",
+        "source": "Sejarah Tingkatan 1 Bab 1: Mengenali Sejarah"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "method_mixup",
+          "match": [
+            "Kaedah bertulis",
+            "Kaedah arkeologi"
+          ],
+          "hint": "Kaedah itu kurang sesuai untuk situasi ini. Lihat semula bukti yang ada."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Fikirkan jenis bukti yang paling mudah didapati dalam situasi itu."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva mahu tahu peralatan masyarakat prasejarah yang belum mengenal tulisan. Kaedah manakah paling sesuai?",
+            "options": [
+              "Kaedah lisan",
+              "Kaedah bertulis",
+              "Kaedah arkeologi"
+            ]
+          },
+          "acceptedAnswers": [
+            "Kaedah arkeologi"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "method_mixup",
+              "match": [
+                "Kaedah lisan",
+                "Kaedah bertulis"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling mahu menyemak isi kandungan sebuah perjanjian lama abad ke-19 yang disimpan di arkib. Kaedah manakah paling sesuai?",
+            "options": [
+              "Kaedah lisan",
+              "Kaedah bertulis",
+              "Kaedah arkeologi"
+            ]
+          },
+          "acceptedAnswers": [
+            "Kaedah bertulis"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "method_mixup",
+              "match": [
+                "Kaedah lisan",
+                "Kaedah arkeologi"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch3",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "Primer, abad ke-14"
+      ],
+      "tutorNote": {
+        "rationale": "Challenge: combines source type (Part B) with finding the century (Part A).",
+        "source": "Sejarah Tingkatan 1 Bab 1: Mengenali Sejarah"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_type",
+          "match": [
+            "Sekunder, abad ke-14",
+            "Sekunder, abad ke-13"
+          ],
+          "hint": "Semak semula jenis sumber: adakah bahan itu asal atau ditulis kemudian?"
+        },
+        {
+          "misconceptionId": "wrong_century",
+          "match": [
+            "Primer, abad ke-13"
+          ],
+          "hint": "Semak semula kiraan abad. Jangan lupa langkah tambah."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Selesaikan dua bahagian: jenis sumber dahulu, kemudian kira abad dengan cara buang dan tambah."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Sebuah buku kajian tentang Perjanjian Pangkor diterbitkan pada tahun 1985. Manakah pernyataan yang betul?",
+            "options": [
+              "Sekunder, abad ke-19",
+              "Primer, abad ke-20",
+              "Sekunder, abad ke-20",
+              "Primer, abad ke-19"
+            ]
+          },
+          "acceptedAnswers": [
+            "Sekunder, abad ke-20"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_type",
+              "match": [
+                "Primer, abad ke-20",
+                "Primer, abad ke-19"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_century",
+              "match": [
+                "Sekunder, abad ke-19"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Dokumen asal Perjanjian Inggeris-Belanda bertarikh 1824. Manakah pernyataan yang betul?",
+            "options": [
+              "Primer, abad ke-18",
+              "Sekunder, abad ke-19",
+              "Primer, abad ke-19",
+              "Sekunder, abad ke-18"
+            ]
+          },
+          "acceptedAnswers": [
+            "Primer, abad ke-19"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_type",
+              "match": [
+                "Sekunder, abad ke-19",
+                "Sekunder, abad ke-18"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_century",
+              "match": [
+                "Primer, abad ke-18"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz2",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "230",
+        "dua ratus tiga puluh"
+      ],
+      "tutorNote": {
+        "rationale": "Wrap-up: applies SM dating and duration to museum labels.",
+        "source": "Sejarah Tingkatan 1 Bab 1: Mengenali Sejarah"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "added",
+          "match": [
+            "470",
+            "1300",
+            "3397"
+          ],
+          "hint": "Jangan tambah. Gunakan tolak."
+        },
+        {
+          "misconceptionId": "calc_slip",
+          "match": [
+            "220",
+            "240",
+            "330",
+            "400",
+            "600",
+            "183",
+            "203"
+          ],
+          "hint": "Semak semula kiraan tolak kamu digit demi digit."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Kedua-dua tahun sama jenis, jadi tolak nombor kecil daripada nombor besar."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz2_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Label pameran: sebuah kapak gangsa dibuat pada 900 SM dan seutas manik kaca pada 400 SM. Berapa tahun lebih tua kapak itu? Taip nombor sahaja."
+          },
+          "acceptedAnswers": [
+            "500",
+            "lima ratus"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "added",
+              "match": [
+                "1300"
+              ]
+            },
+            {
+              "misconceptionId": "calc_slip",
+              "match": [
+                "400",
+                "600"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz2_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Di muzium, sebuah peta lama dilukis pada 1602 M dan sepucuk surat ditulis pada 1795 M. Berapa tahun lebih tua peta itu? Taip nombor sahaja."
+          },
+          "acceptedAnswers": [
+            "193",
+            "seratus sembilan puluh tiga"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "added",
+              "match": [
+                "3397"
+              ]
+            },
+            {
+              "misconceptionId": "calc_slip",
+              "match": [
+                "183",
+                "203"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz3",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "Fail pendaftaran asal"
+      ],
+      "tutorNote": {
+        "rationale": "Wrap-up: applies primary/secondary sources to a school history project.",
+        "source": "Sejarah Tingkatan 1 Bab 1: Mengenali Sejarah"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "type_swap",
+          "match": [
+            "Buku cenderamata baharu",
+            "Blog ringkasan sejarah"
+          ],
+          "hint": "Semak bila bahan itu dibuat dan oleh siapa."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Tanya: adakah bahan ini dibuat pada zaman itu, atau ditulis kemudian?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Untuk pameran yang sama, Kelab Sejarah perlukan satu sumber sekunder. Manakah pilihan yang betul?",
+            "options": [
+              "Gambar asal tahun 1955",
+              "Buku sejarah sekolah",
+              "Sijil asal murid pertama"
+            ]
+          },
+          "acceptedAnswers": [
+            "Buku sejarah sekolah"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "type_swap",
+              "match": [
+                "Gambar asal tahun 1955",
+                "Sijil asal murid pertama"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Manakah sumber primer tentang hari pembukaan sekolah itu?",
+            "options": [
+              "Ensiklopedia daerah",
+              "Poster pameran baharu",
+              "Gambar asal hari itu"
+            ]
+          },
+          "acceptedAnswers": [
+            "Gambar asal hari itu"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "type_swap",
+              "match": [
+                "Ensiklopedia daerah",
+                "Poster pameran baharu"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz4",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "Kelemahan istana puncanya"
+      ],
+      "tutorNote": {
+        "rationale": "Wrap-up: separates fact and interpretation in a classroom debate.",
+        "source": "Sejarah Tingkatan 1 Bab 1: Mengenali Sejarah"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "fact_opinion_swap",
+          "match": [
+            "Portugis menyerang Melaka",
+            "Melaka diserang pada 1511"
+          ],
+          "hint": "Pernyataan itu jenis yang lain. Semak semula apa yang diminta oleh soalan."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Tanya: bolehkah pernyataan ini dibuktikan dengan sumber, atau ia pandangan seseorang?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Dalam laporan kumpulan, manakah fakta tentang Perjanjian Pangkor?",
+            "options": [
+              "Perjanjian paling tidak adil",
+              "Ditandatangani pada 1874",
+              "Pembesar patut menolaknya"
+            ]
+          },
+          "acceptedAnswers": [
+            "Ditandatangani pada 1874"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "fact_opinion_swap",
+              "match": [
+                "Perjanjian paling tidak adil",
+                "Pembesar patut menolaknya"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Dalam forum kelas, manakah tafsiran tentang pembentukan Malaysia?",
+            "options": [
+              "Malaysia dibentuk pada 1963",
+              "Ia menguatkan ekonomi negeri",
+              "Sabah dan Sarawak menyertai"
+            ]
+          },
+          "acceptedAnswers": [
+            "Ia menguatkan ekonomi negeri"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "fact_opinion_swap",
+              "match": [
+                "Malaysia dibentuk pada 1963",
+                "Sabah dan Sarawak menyertai"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "tb1",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "open_reflection"
+      ],
+      "tutorNote": {
+        "rationale": "Teach-back: student explains the chapter (time concepts and sources) in own words.",
+        "source": "Sejarah Tingkatan 1 Bab 1: Mengenali Sejarah"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Tiada jawapan salah. Terangkan langkah demi langkah dengan ayat kamu sendiri dan beri contoh."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "tb1_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Bayangkan kamu guru Sejarah. Terangkan cara mencari abad sesuatu tahun dan cara mengenal sumber primer serta sumber sekunder.",
+            "clarification": "Dalam bahasa mudah: tunjukkan cara mencari abad bagi satu tahun pilihan kamu. Kemudian beri satu contoh bahan asal dan satu contoh bahan yang ditulis kemudian, dan terangkan bezanya."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "tb1_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Ceritakan kepada adik kamu bagaimana kamu tahu tahun itu dalam abad yang mana, dan bagaimana kamu tahu sesuatu bahan itu asal atau ditulis kemudian.",
+            "clarification": "Dalam bahasa mudah: tunjukkan cara mencari abad bagi satu tahun pilihan kamu. Kemudian beri satu contoh bahan asal dan satu contoh bahan yang ditulis kemudian, dan terangkan bezanya."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
     }
   ]
 }

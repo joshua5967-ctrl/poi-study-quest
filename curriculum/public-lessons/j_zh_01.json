@@ -450,6 +450,657 @@
           }
         }
       }
+    },
+    {
+      "questionId": "wu2",
+      "role": "diagnostic",
+      "preStep": "复习礼貌用语：见面时说“你好”，早上见到老师可以说“老师早”。",
+      "prompt": {
+        "kind": "choice",
+        "text": "哪一个词语的意思是 thank you？",
+        "options": [
+          "谢谢",
+          "再见",
+          "你好",
+          "早上好"
+        ],
+        "support": {
+          "pinyin": "Nǎ yī gè cí yǔ de yì si shì thank you?",
+          "audioText": "哪一个词语的意思是 thank you？",
+          "englishGuide": "Which Chinese word means \"thank you\"?",
+          "glossary": [
+            {
+              "term": "哪一个",
+              "pinyin": "nǎ yī gè",
+              "en": "which one"
+            },
+            {
+              "term": "词语",
+              "pinyin": "cí yǔ",
+              "en": "word / phrase"
+            },
+            {
+              "term": "的意思是",
+              "pinyin": "de yì si shì",
+              "en": "means"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Warm-up: remember what you already know.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "wu3",
+      "role": "diagnostic",
+      "preStep": "复习家人的称呼：很多家人的称呼是两个一样的字，比如“哥哥”“姐姐”。",
+      "prompt": {
+        "kind": "text",
+        "text": "请写出“mother”的中文词语（简体、繁体或拼音 Pinyin 都可以）：",
+        "support": {
+          "pinyin": "Qǐng xiě chū \"mother\" de Zhōng wén cí yǔ (jiǎn tǐ, fán tǐ huò pīn yīn dōu kě yǐ):",
+          "audioText": "请写出“mother”的中文词语（简体、繁体或拼音 Pinyin 都可以）：",
+          "englishGuide": "Please write the Chinese word for \"mother\" (Simplified, Traditional, or Pinyin are all accepted).",
+          "glossary": [
+            {
+              "term": "请写出",
+              "pinyin": "qǐng xiě chū",
+              "en": "please write"
+            },
+            {
+              "term": "中文词语",
+              "pinyin": "Zhōng wén cí yǔ",
+              "en": "Chinese word"
+            },
+            {
+              "term": "都可以",
+              "pinyin": "dōu kě yǐ",
+              "en": "all are OK"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Warm-up: remember what you already know.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa1",
+      "role": "practice",
+      "preStep": "学校里每个地方都有用途。认地方的词语时，先想“在那里做什么”，再找词语。很多地方的最后一个字告诉你它是什么：“室”是房间，“馆”是放很多东西的大房子。例子：“电脑室”就是用电脑上课的房间。",
+      "prompt": {
+        "kind": "choice",
+        "text": "哪一个词语的意思是 school field？",
+        "options": [
+          "操场",
+          "食堂",
+          "课室",
+          "厕所"
+        ],
+        "support": {
+          "pinyin": "Nǎ yī gè cí yǔ de yì si shì school field?",
+          "audioText": "哪一个词语的意思是 school field？",
+          "englishGuide": "Which Chinese word means \"school field\"?",
+          "glossary": [
+            {
+              "term": "哪一个",
+              "pinyin": "nǎ yī gè",
+              "en": "which one"
+            },
+            {
+              "term": "词语",
+              "pinyin": "cí yǔ",
+              "en": "word / phrase"
+            },
+            {
+              "term": "的意思是",
+              "pinyin": "de yì si shì",
+              "en": "means"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Look at the school grounds — where do pupils run and play games?",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa2",
+      "role": "practice",
+      "preStep": "记住方法：先想人们在那里做什么，再选出那个地方的名称。",
+      "prompt": {
+        "kind": "choice",
+        "text": "哪一个词语的意思是 school hall？",
+        "options": [
+          "礼堂",
+          "厕所",
+          "操场",
+          "书包"
+        ],
+        "support": {
+          "pinyin": "Nǎ yī gè cí yǔ de yì si shì school hall?",
+          "audioText": "哪一个词语的意思是 school hall？",
+          "englishGuide": "Which Chinese word means \"school hall\"?",
+          "glossary": [
+            {
+              "term": "哪一个",
+              "pinyin": "nǎ yī gè",
+              "en": "which one"
+            },
+            {
+              "term": "词语",
+              "pinyin": "cí yǔ",
+              "en": "word / phrase"
+            },
+            {
+              "term": "的意思是",
+              "pinyin": "de yì si shì",
+              "en": "means"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: use the Quick Rule one step at a time.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa3",
+      "role": "practice",
+      "preStep": "先想这个地方用来做什么，再说出读音，最后写出完整的词语。",
+      "prompt": {
+        "kind": "text",
+        "text": "请写出“school field”的中文词语（简体、繁体或拼音 Pinyin 都可以）：",
+        "support": {
+          "pinyin": "Qǐng xiě chū \"school field\" de Zhōng wén cí yǔ (jiǎn tǐ, fán tǐ huò pīn yīn dōu kě yǐ):",
+          "audioText": "请写出“school field”的中文词语（简体、繁体或拼音 Pinyin 都可以）：",
+          "englishGuide": "Please write the Chinese word for \"school field\" (Simplified, Traditional, or Pinyin are all accepted).",
+          "glossary": [
+            {
+              "term": "请写出",
+              "pinyin": "qǐng xiě chū",
+              "en": "please write"
+            },
+            {
+              "term": "中文词语",
+              "pinyin": "Zhōng wén cí yǔ",
+              "en": "Chinese word"
+            },
+            {
+              "term": "都可以",
+              "pinyin": "dōu kě yǐ",
+              "en": "all are OK"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: use the Quick Rule one step at a time.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa4",
+      "role": "practice",
+      "preStep": "填空时，先读空格前后的动作，再选出做这件事的地方。",
+      "prompt": {
+        "kind": "choice",
+        "text": "老师叫我把作业本拿去____交给校长。",
+        "options": [
+          "办公室",
+          "操场",
+          "厕所",
+          "食堂"
+        ],
+        "support": {
+          "pinyin": "Lǎo shī jiào wǒ bǎ zuò yè běn ná qù ____ jiāo gěi xiào zhǎng.",
+          "audioText": "老师叫我把作业本拿去，空白，交给校长。",
+          "englishGuide": "The teacher asks me to take the exercise books to the ____ and give them to the headmaster.",
+          "glossary": [
+            {
+              "term": "作业本",
+              "pinyin": "zuò yè běn",
+              "en": "exercise book"
+            },
+            {
+              "term": "交给",
+              "pinyin": "jiāo gěi",
+              "en": "hand to"
+            },
+            {
+              "term": "校长",
+              "pinyin": "xiào zhǎng",
+              "en": "headmaster"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: use the Quick Rule one step at a time.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb1",
+      "role": "practice",
+      "preStep": "认日常物品的词语，先想“它用来做什么”，再找词语。例子：“剪刀”用来剪纸，看到“剪”字，就想到剪东西的工具。",
+      "prompt": {
+        "kind": "choice",
+        "text": "哪一个词语的意思是 pencil？",
+        "options": [
+          "铅笔",
+          "课本",
+          "桌子",
+          "黑板"
+        ],
+        "support": {
+          "pinyin": "Nǎ yī gè cí yǔ de yì si shì pencil?",
+          "audioText": "哪一个词语的意思是 pencil？",
+          "englishGuide": "Which Chinese word means \"pencil\"?",
+          "glossary": [
+            {
+              "term": "哪一个",
+              "pinyin": "nǎ yī gè",
+              "en": "which one"
+            },
+            {
+              "term": "词语",
+              "pinyin": "cí yǔ",
+              "en": "word / phrase"
+            },
+            {
+              "term": "的意思是",
+              "pinyin": "de yì si shì",
+              "en": "means"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Look at the things on the classroom desk — which one do we write with?",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb2",
+      "role": "practice",
+      "preStep": "记住方法：坐的、写的、放东西的物品，名称都不一样，先想用途再选。",
+      "prompt": {
+        "kind": "choice",
+        "text": "上课时，我们坐在什么上面？",
+        "options": [
+          "椅子",
+          "黑板",
+          "铅笔",
+          "雨伞"
+        ],
+        "support": {
+          "pinyin": "Shàng kè shí, wǒ men zuò zài shén me shàng miàn?",
+          "audioText": "上课时，我们坐在什么上面？",
+          "englishGuide": "In class, what do we sit on?",
+          "glossary": [
+            {
+              "term": "上课时",
+              "pinyin": "shàng kè shí",
+              "en": "during class"
+            },
+            {
+              "term": "坐在",
+              "pinyin": "zuò zài",
+              "en": "sit on"
+            },
+            {
+              "term": "上面",
+              "pinyin": "shàng miàn",
+              "en": "on top"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: use the new idea step by step.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb3",
+      "role": "practice",
+      "preStep": "写物品的词语时，先说出读音，再一个字一个字写完整。",
+      "prompt": {
+        "kind": "text",
+        "text": "请写出“cup”的中文词语（简体、繁体或拼音 Pinyin 都可以）：",
+        "support": {
+          "pinyin": "Qǐng xiě chū \"cup\" de Zhōng wén cí yǔ (jiǎn tǐ, fán tǐ huò pīn yīn dōu kě yǐ):",
+          "audioText": "请写出“cup”的中文词语（简体、繁体或拼音 Pinyin 都可以）：",
+          "englishGuide": "Please write the Chinese word for \"cup\" (Simplified, Traditional, or Pinyin are all accepted).",
+          "glossary": [
+            {
+              "term": "请写出",
+              "pinyin": "qǐng xiě chū",
+              "en": "please write"
+            },
+            {
+              "term": "中文词语",
+              "pinyin": "Zhōng wén cí yǔ",
+              "en": "Chinese word"
+            },
+            {
+              "term": "都可以",
+              "pinyin": "dōu kě yǐ",
+              "en": "all are OK"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: use the new idea step by step.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb4",
+      "role": "practice",
+      "preStep": "读完整个句子，想一想句子里的人要做什么，需要用什么物品。",
+      "prompt": {
+        "kind": "choice",
+        "text": "下雨了，我打开____，身体就不会湿。",
+        "options": [
+          "雨伞",
+          "牙刷",
+          "课本",
+          "椅子"
+        ],
+        "support": {
+          "pinyin": "Xià yǔ le, wǒ dǎ kāi ____, shēn tǐ jiù bú huì shī.",
+          "audioText": "下雨了，我打开，空白，身体就不会湿。",
+          "englishGuide": "It is raining. I open my ____, so my body will not get wet.",
+          "glossary": [
+            {
+              "term": "下雨",
+              "pinyin": "xià yǔ",
+              "en": "it rains"
+            },
+            {
+              "term": "打开",
+              "pinyin": "dǎ kāi",
+              "en": "open"
+            },
+            {
+              "term": "不会湿",
+              "pinyin": "bú huì shī",
+              "en": "will not get wet"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: use the new idea step by step.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch3",
+      "role": "stretch",
+      "preStep": "先找出句子里的人、物品和动作，再想一想它们在哪里出现最合理。",
+      "prompt": {
+        "kind": "choice",
+        "text": "在____里，同学们坐在椅子上，看着黑板听老师讲课。",
+        "options": [
+          "课室",
+          "操场",
+          "厕所",
+          "食堂"
+        ],
+        "support": {
+          "pinyin": "Zài ____ lǐ, tóng xué men zuò zài yǐ zi shàng, kàn zhe hēi bǎn tīng lǎo shī jiǎng kè.",
+          "audioText": "在，空白，里，同学们坐在椅子上，看着黑板听老师讲课。",
+          "englishGuide": "In the ____, classmates sit on chairs and look at the board while listening to the teacher.",
+          "glossary": [
+            {
+              "term": "同学们",
+              "pinyin": "tóng xué men",
+              "en": "classmates"
+            },
+            {
+              "term": "椅子",
+              "pinyin": "yǐ zi",
+              "en": "chair"
+            },
+            {
+              "term": "黑板",
+              "pinyin": "hēi bǎn",
+              "en": "blackboard"
+            },
+            {
+              "term": "讲课",
+              "pinyin": "jiǎng kè",
+              "en": "teach a lesson"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Chairs, a board and a teacher — which school place is this?",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz2",
+      "role": "transfer",
+      "preStep": "带新同学参观学校时，先听清楚他想做什么，再告诉他去哪里。",
+      "prompt": {
+        "kind": "choice",
+        "text": "新同学阿里说：“我肚子饿了，想买东西吃。”你带他去哪里？",
+        "options": [
+          "食堂",
+          "图书馆",
+          "办公室",
+          "操场"
+        ],
+        "support": {
+          "pinyin": "Xīn tóng xué Ā Lǐ shuō: \"Wǒ dù zi è le, xiǎng mǎi dōng xi chī.\" Nǐ dài tā qù nǎ lǐ?",
+          "audioText": "新同学阿里说：“我肚子饿了，想买东西吃。”你带他去哪里？",
+          "englishGuide": "New classmate Ali says: \"I am hungry and want to buy something to eat.\" Where do you take him?",
+          "glossary": [
+            {
+              "term": "新同学",
+              "pinyin": "xīn tóng xué",
+              "en": "new classmate"
+            },
+            {
+              "term": "肚子饿",
+              "pinyin": "dù zi è",
+              "en": "hungry"
+            },
+            {
+              "term": "带他去",
+              "pinyin": "dài tā qù",
+              "en": "take him to"
+            },
+            {
+              "term": "哪里",
+              "pinyin": "nǎ lǐ",
+              "en": "where"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "You are showing a new classmate around the school.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz3",
+      "role": "transfer",
+      "preStep": "把英文的物品名称换成中文时，先想这个东西长什么样、用来做什么。只写中文词语或拼音。",
+      "prompt": {
+        "kind": "text",
+        "text": "开学前，我在文具店买了一块 eraser。请写出 eraser 的中文词语（简体、繁体或拼音都可以）：",
+        "support": {
+          "pinyin": "Kāi xué qián, wǒ zài wén jù diàn mǎi le yī kuài eraser. Qǐng xiě chū eraser de Zhōng wén cí yǔ (jiǎn tǐ, fán tǐ huò pīn yīn dōu kě yǐ):",
+          "audioText": "开学前，我在文具店买了一块 eraser。请写出 eraser 的中文词语（简体、繁体或拼音都可以）：",
+          "englishGuide": "Before school starts, I bought an eraser at the stationery shop. Write the Chinese word for \"eraser\" (Simplified, Traditional, or Pinyin).",
+          "glossary": [
+            {
+              "term": "开学前",
+              "pinyin": "kāi xué qián",
+              "en": "before school starts"
+            },
+            {
+              "term": "文具店",
+              "pinyin": "wén jù diàn",
+              "en": "stationery shop"
+            },
+            {
+              "term": "一块",
+              "pinyin": "yī kuài",
+              "en": "one piece"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Chapter quiz: show what you learned today.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz4",
+      "role": "transfer",
+      "preStep": "先看句子里的人在哪里、要做什么，再选出合适的地方或物品。",
+      "prompt": {
+        "kind": "choice",
+        "text": "Siva 上体育课前，把水壶和毛巾带到____。",
+        "options": [
+          "操场",
+          "办公室",
+          "图书馆",
+          "厕所"
+        ],
+        "support": {
+          "pinyin": "Siva shàng tǐ yù kè qián, bǎ shuǐ hú hé máo jīn dài dào ____.",
+          "audioText": "Siva 上体育课前，把水壶和毛巾带到，空白。",
+          "englishGuide": "Before PE class, Siva brings a water bottle and a towel to the ____.",
+          "glossary": [
+            {
+              "term": "体育课",
+              "pinyin": "tǐ yù kè",
+              "en": "PE class"
+            },
+            {
+              "term": "水壶",
+              "pinyin": "shuǐ hú",
+              "en": "water bottle"
+            },
+            {
+              "term": "毛巾",
+              "pinyin": "máo jīn",
+              "en": "towel"
+            },
+            {
+              "term": "带到",
+              "pinyin": "dài dào",
+              "en": "bring to"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Chapter quiz: show what you learned today.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "tb1",
+      "role": "transfer",
+      "preStep": "回想今天学的两部分：学校里的地方和日常物品，想一想你用了什么方法。",
+      "prompt": {
+        "kind": "reflection",
+        "text": "用你自己的话说一说：怎样认出学校地方和日常物品的中文词语？",
+        "clarification": "说一说你先想什么（比如它的用途），再怎样找出或记住词语。用中文或英文说都可以。",
+        "support": {
+          "pinyin": "Yòng nǐ zì jǐ de huà shuō yī shuō: zěn yàng rèn chū xué xiào dì fang hé rì cháng wù pǐn de Zhōng wén cí yǔ?",
+          "audioText": "用你自己的话说一说：怎样认出学校地方和日常物品的中文词语？",
+          "englishGuide": "Explain in your own words how to recognise Chinese words for school places and everyday things.",
+          "glossary": [
+            {
+              "term": "用你自己的话",
+              "pinyin": "yòng nǐ zì jǐ de huà",
+              "en": "in your own words"
+            },
+            {
+              "term": "怎样",
+              "pinyin": "zěn yàng",
+              "en": "how"
+            },
+            {
+              "term": "认出",
+              "pinyin": "rèn chū",
+              "en": "recognise"
+            },
+            {
+              "term": "日常物品",
+              "pinyin": "rì cháng wù pǐn",
+              "en": "everyday things"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Teach-back: explain it in your own words.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
     }
   ]
 }

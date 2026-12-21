@@ -367,6 +367,579 @@
           ]
         }
       }
+    },
+    {
+      "questionId": "wu2",
+      "role": "diagnostic",
+      "preStep": "Ingat semula: pada kompas, Utara berada di bahagian atas dan arah-arah lain disusun mengikut pusingan jam.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Apabila anda menghadap Utara, arah di sebelah kanan anda ialah ____.",
+        "options": [
+          "Timur",
+          "Barat",
+          "Selatan",
+          "Timur Laut"
+        ],
+        "support": {
+          "audioText": "Apabila anda menghadap Utara, arah di sebelah kanan anda ialah ____.",
+          "englishGuide": "When you face North (Utara), which direction is on your right?",
+          "glossary": [
+            {
+              "term": "menghadap",
+              "en": "facing"
+            },
+            {
+              "term": "sebelah kanan",
+              "en": "right side"
+            },
+            {
+              "term": "Utara",
+              "en": "North"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Memanaskan badan: ingat apa yang anda sudah tahu.",
+          "params": {
+            "scene": "compass-map"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "wu3",
+      "role": "diagnostic",
+      "preStep": "Ingat semula: sudut diukur dalam darjah, dan bulatan penuh boleh dibahagikan kepada beberapa bahagian yang sama besar.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Satu pusingan lengkap sebuah bulatan bersamaan dengan ____.",
+        "options": [
+          "360 darjah",
+          "180 darjah",
+          "90 darjah",
+          "100 darjah"
+        ],
+        "support": {
+          "audioText": "Satu pusingan lengkap sebuah bulatan bersamaan dengan ____.",
+          "englishGuide": "One complete turn of a circle is equal to ____.",
+          "glossary": [
+            {
+              "term": "pusingan lengkap",
+              "en": "complete turn"
+            },
+            {
+              "term": "bulatan",
+              "en": "circle"
+            },
+            {
+              "term": "bersamaan dengan",
+              "en": "equal to"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Memanaskan badan: ingat apa yang anda sudah tahu.",
+          "params": {
+            "scene": "compass-map"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa1",
+      "role": "practice",
+      "preStep": "Untuk mencari arah tempat B dari tempat A: (1) bayangkan anda berdiri di tempat A, iaitu tempat selepas perkataan \"dari\"; (2) ingat bahagian atas peta ialah arah jarum kompas menunjuk; (3) lihat ke mana tempat B berada dan namakan arahnya. Contoh: Pada peta, kedai berada di bahagian atas kanan rumah, jadi kedai terletak di arah Timur Laut dari rumah.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Pada sebuah peta, sekolah berada tepat di bawah balai polis. Sekolah terletak di arah ____ dari balai polis.",
+        "options": [
+          "Selatan",
+          "Utara",
+          "Timur",
+          "Barat"
+        ],
+        "support": {
+          "audioText": "Pada sebuah peta, sekolah berada tepat di bawah balai polis. Sekolah terletak di arah ____ dari balai polis.",
+          "englishGuide": "On a map, the school is directly below the police station. In which direction is the school from the police station?",
+          "glossary": [
+            {
+              "term": "peta",
+              "en": "map"
+            },
+            {
+              "term": "tepat di bawah",
+              "en": "directly below"
+            },
+            {
+              "term": "terletak",
+              "en": "is located"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian A: guna Peraturan Ringkas langkah demi langkah.",
+          "params": {
+            "scene": "compass-map"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa2",
+      "role": "practice",
+      "preStep": "Tip: apabila tempat rujukan ditukar, arah bertukar kepada arah yang bertentangan di seberang kompas (berbeza separuh pusingan).",
+      "prompt": {
+        "kind": "choice",
+        "text": "Rumah Ali terletak di arah Utara dari sekolah. Sekolah terletak di arah ____ dari rumah Ali.",
+        "options": [
+          "Selatan",
+          "Utara",
+          "Timur",
+          "Barat"
+        ],
+        "support": {
+          "audioText": "Rumah Ali terletak di arah Utara dari sekolah. Sekolah terletak di arah ____ dari rumah Ali.",
+          "englishGuide": "Ali's house is North of the school. In which direction is the school from Ali's house?",
+          "glossary": [
+            {
+              "term": "rumah",
+              "en": "house"
+            },
+            {
+              "term": "sekolah",
+              "en": "school"
+            },
+            {
+              "term": "terletak di arah",
+              "en": "is located in the direction of"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian A: guna Peraturan Ringkas langkah demi langkah.",
+          "params": {
+            "scene": "compass-map"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa3",
+      "role": "practice",
+      "preStep": "Tip: guna matahari dan pusingan badan sebagai petunjuk arah. Pusingan ke kanan mengikut arah jam. Taip nama arah sahaja.",
+      "prompt": {
+        "kind": "text",
+        "text": "Ali berjalan terus menuju ke arah matahari terbit. Ke arah mata angin manakah Ali berjalan? Taip satu arah sahaja.",
+        "support": {
+          "audioText": "Ali berjalan terus menuju ke arah matahari terbit. Ke arah mata angin manakah Ali berjalan? Taip satu arah sahaja.",
+          "englishGuide": "Ali walks straight towards the rising sun. In which compass direction is Ali walking? Type one direction only.",
+          "glossary": [
+            {
+              "term": "matahari terbit",
+              "en": "rising sun"
+            },
+            {
+              "term": "berjalan terus",
+              "en": "walks straight"
+            },
+            {
+              "term": "arah mata angin",
+              "en": "compass direction"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian A: guna Peraturan Ringkas langkah demi langkah.",
+          "params": {
+            "scene": "compass-map"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa4",
+      "role": "practice",
+      "preStep": "Tip: lakarkan laluan langkah demi langkah di atas kertas, kemudian lihat tempat akhir dari titik mula.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Dari sekolah, Ali berjalan 200 m ke Utara, kemudian 200 m ke Timur hingga sampai ke pasar. Pasar terletak di arah ____ dari sekolah.",
+        "options": [
+          "Timur Laut",
+          "Barat Laut",
+          "Tenggara",
+          "Barat Daya"
+        ],
+        "support": {
+          "audioText": "Dari sekolah, Ali berjalan 200 m ke Utara, kemudian 200 m ke Timur hingga sampai ke pasar. Pasar terletak di arah ____ dari sekolah.",
+          "englishGuide": "From the school, Ali walks 200 m North, then 200 m East to reach the market. In which direction is the market from the school?",
+          "glossary": [
+            {
+              "term": "berjalan",
+              "en": "walks"
+            },
+            {
+              "term": "kemudian",
+              "en": "then"
+            },
+            {
+              "term": "hingga sampai",
+              "en": "until reaching"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian A: guna Peraturan Ringkas langkah demi langkah.",
+          "params": {
+            "scene": "compass-map"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb1",
+      "role": "practice",
+      "preStep": "Bearing sudutan ialah sudut yang diukur dari Utara mengikut arah pusingan jam. Ia ditulis dengan tiga digit, contohnya 030°. Setiap suku pusingan bersamaan dengan 90°. Contoh: bearing 030° bermakna garis itu berpusing 30° dari Utara mengikut arah jam, iaitu sedikit ke kanan daripada Utara.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Bearing sudutan 090° menunjukkan arah ____.",
+        "options": [
+          "Timur",
+          "Barat",
+          "Selatan",
+          "Utara"
+        ],
+        "support": {
+          "audioText": "Bearing sudutan 090° menunjukkan arah ____.",
+          "englishGuide": "A compass bearing of 090° shows which direction?",
+          "glossary": [
+            {
+              "term": "bearing sudutan",
+              "en": "compass bearing"
+            },
+            {
+              "term": "menunjukkan",
+              "en": "shows"
+            },
+            {
+              "term": "arah",
+              "en": "direction"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian B: guna idea baharu langkah demi langkah.",
+          "params": {
+            "scene": "compass-map"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb2",
+      "role": "practice",
+      "preStep": "Tip: arah perantaraan berada di tengah-tengah dua arah utama, jadi bearingnya berada di tengah antara dua gandaan 90°.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Bearing sudutan 045° menunjukkan arah ____.",
+        "options": [
+          "Timur Laut",
+          "Barat Laut",
+          "Tenggara",
+          "Barat Daya"
+        ],
+        "support": {
+          "audioText": "Bearing sudutan 045° menunjukkan arah ____.",
+          "englishGuide": "A compass bearing of 045° shows which direction?",
+          "glossary": [
+            {
+              "term": "arah perantaraan",
+              "en": "intercardinal direction"
+            },
+            {
+              "term": "bearing sudutan",
+              "en": "compass bearing"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian B: guna idea baharu langkah demi langkah.",
+          "params": {
+            "scene": "compass-map"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb3",
+      "role": "practice",
+      "preStep": "Tip: pusingan mengikut arah jam menambah nilai bearing; pusingan lawan arah jam mengurangkannya. Taip nombor tiga digit sahaja.",
+      "prompt": {
+        "kind": "text",
+        "text": "Ali menghadap Timur (090°), kemudian berpusing 45° lagi mengikut arah jam. Berapakah bearing sudutan arah barunya? Taip nombor tiga digit sahaja.",
+        "support": {
+          "audioText": "Ali menghadap Timur (090°), kemudian berpusing 45° lagi mengikut arah jam. Berapakah bearing sudutan arah barunya? Taip nombor tiga digit sahaja.",
+          "englishGuide": "Ali faces East (090°), then turns another 45° clockwise. What is the bearing of the new direction? Type the three-digit number only.",
+          "glossary": [
+            {
+              "term": "berpusing",
+              "en": "turns"
+            },
+            {
+              "term": "mengikut arah jam",
+              "en": "clockwise"
+            },
+            {
+              "term": "arah barunya",
+              "en": "the new direction"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian B: guna idea baharu langkah demi langkah.",
+          "params": {
+            "scene": "compass-map"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb4",
+      "role": "practice",
+      "preStep": "Tip: gunakan bearing empat arah utama sebagai sempadan. Bearing yang diberi pasti terletak di antara dua sempadan itu.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Bearing sudutan pejabat pos dari sekolah ialah 160°. Di antara dua arah utama manakah pejabat pos itu terletak?",
+        "options": [
+          "Timur dan Selatan",
+          "Utara dan Timur",
+          "Selatan dan Barat",
+          "Barat dan Utara"
+        ],
+        "support": {
+          "audioText": "Bearing sudutan pejabat pos dari sekolah ialah 160°. Di antara dua arah utama manakah pejabat pos itu terletak?",
+          "englishGuide": "The bearing of the post office from the school is 160°. Between which two main directions does the post office lie?",
+          "glossary": [
+            {
+              "term": "pejabat pos",
+              "en": "post office"
+            },
+            {
+              "term": "di antara",
+              "en": "between"
+            },
+            {
+              "term": "arah utama",
+              "en": "main direction"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian B: guna idea baharu langkah demi langkah.",
+          "params": {
+            "scene": "compass-map"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch3",
+      "role": "stretch",
+      "preStep": "Tip: selesaikan dalam dua langkah. Terbalikkan arah dahulu, kemudian tukarkan arah baharu itu kepada bearing.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Rumah Ali terletak di arah Barat Laut dari sekolah. Berapakah bearing sudutan sekolah dari rumah Ali?",
+        "options": [
+          "135 darjah",
+          "315 darjah",
+          "045 darjah",
+          "225 darjah"
+        ],
+        "support": {
+          "audioText": "Rumah Ali terletak di arah Barat Laut dari sekolah. Berapakah bearing sudutan sekolah dari rumah Ali?",
+          "englishGuide": "Ali's house is North-West of the school. What is the bearing of the school from Ali's house?",
+          "glossary": [
+            {
+              "term": "Barat Laut",
+              "en": "North-West"
+            },
+            {
+              "term": "bearing sudutan",
+              "en": "compass bearing"
+            },
+            {
+              "term": "rumah",
+              "en": "house"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Cabaran: ambil masa dan semak setiap langkah.",
+          "params": {
+            "scene": "compass-map"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz2",
+      "role": "transfer",
+      "preStep": "Tip: namakan arah dahulu menggunakan peta, kemudian tukarkan arah itu kepada bearing tiga digit.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Semasa aktiviti orienteering, peta menunjukkan Pos B berada tepat di sebelah kanan Pos A. Berapakah bearing sudutan Pos B dari Pos A?",
+        "options": [
+          "090 darjah",
+          "180 darjah",
+          "270 darjah",
+          "000 darjah"
+        ],
+        "support": {
+          "audioText": "Semasa aktiviti orienteering, peta menunjukkan Pos B berada tepat di sebelah kanan Pos A. Berapakah bearing sudutan Pos B dari Pos A?",
+          "englishGuide": "During an orienteering activity, the map shows Checkpoint B directly to the right of Checkpoint A. What is the bearing of B from A?",
+          "glossary": [
+            {
+              "term": "aktiviti orienteering",
+              "en": "orienteering activity"
+            },
+            {
+              "term": "pos",
+              "en": "checkpoint"
+            },
+            {
+              "term": "tepat di sebelah kanan",
+              "en": "directly to the right"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Kuiz bab: tunjukkan apa yang anda pelajari hari ini.",
+          "params": {
+            "scene": "compass-map"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz3",
+      "role": "transfer",
+      "preStep": "Tip: lokasi yang diterangkan dengan nombor latitud dan longitud berbeza daripada lokasi yang diterangkan menggunakan tempat lain sebagai titik rujukan.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Di tapak perkhemahan, ketua pasukan berkata: \"Khemah kita terletak di tebing sungai, bersebelahan jambatan gantung.\" Pernyataan ini ialah contoh ____.",
+        "options": [
+          "kedudukan relatif",
+          "kedudukan mutlak",
+          "bearing sudutan",
+          "skala peta"
+        ],
+        "support": {
+          "audioText": "Di tapak perkhemahan, ketua pasukan berkata: \"Khemah kita terletak di tebing sungai, bersebelahan jambatan gantung.\" Pernyataan ini ialah contoh ____.",
+          "englishGuide": "At the campsite, the team leader says: \"Our tent is on the riverbank, next to the suspension bridge.\" This statement is an example of ____.",
+          "glossary": [
+            {
+              "term": "tapak perkhemahan",
+              "en": "campsite"
+            },
+            {
+              "term": "tebing sungai",
+              "en": "riverbank"
+            },
+            {
+              "term": "jambatan gantung",
+              "en": "suspension bridge"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Kuiz bab: tunjukkan apa yang anda pelajari hari ini.",
+          "params": {
+            "scene": "compass-map"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz4",
+      "role": "transfer",
+      "preStep": "Tip: tukarkan bearing kepada nama arah dahulu. Kemudian semak dari tempat mana soalan itu bertanya.",
+      "prompt": {
+        "kind": "text",
+        "text": "Di tapak perkhemahan, sungai berada pada bearing 225° dari khemah. Khemah berada di arah ____ dari sungai. Taip nama arah sahaja.",
+        "support": {
+          "audioText": "Di tapak perkhemahan, sungai berada pada bearing 225° dari khemah. Khemah berada di arah ____ dari sungai. Taip nama arah sahaja.",
+          "englishGuide": "At the campsite, the river is on a bearing of 225° from the tent. In which direction is the tent from the river? Type the direction name only.",
+          "glossary": [
+            {
+              "term": "sungai",
+              "en": "river"
+            },
+            {
+              "term": "khemah",
+              "en": "tent"
+            },
+            {
+              "term": "nama arah",
+              "en": "direction name"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Kuiz bab: tunjukkan apa yang anda pelajari hari ini.",
+          "params": {
+            "scene": "compass-map"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "tb1",
+      "role": "transfer",
+      "preStep": "Tip: fikirkan semula dua kaedah hari ini, iaitu menentukan arah sesuatu tempat dan menukar arah kepada bearing sudutan.",
+      "prompt": {
+        "kind": "reflection",
+        "text": "Terangkan dengan perkataan sendiri cara menentukan arah sesuatu tempat dari tempat lain dan cara menukar arah itu kepada bearing sudutan.",
+        "clarification": "Tulis 2 hingga 3 ayat. Contohnya: di mana anda berdiri dalam bayangan, dari arah mana anda mula mengukur, dan ke arah mana anda berpusing.",
+        "support": {
+          "audioText": "Terangkan dengan perkataan sendiri cara menentukan arah sesuatu tempat dari tempat lain dan cara menukar arah itu kepada bearing sudutan.",
+          "englishGuide": "Explain in your own words how to find the direction of one place from another and how to change that direction into a compass bearing.",
+          "glossary": [
+            {
+              "term": "perkataan sendiri",
+              "en": "your own words"
+            },
+            {
+              "term": "menentukan arah",
+              "en": "find the direction"
+            },
+            {
+              "term": "bearing sudutan",
+              "en": "compass bearing"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Ajar semula: terangkan dengan perkataan anda sendiri.",
+          "params": {
+            "scene": "compass-map"
+          }
+        }
+      }
     }
   ]
 }

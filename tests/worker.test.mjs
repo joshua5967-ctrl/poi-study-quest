@@ -88,6 +88,8 @@ function fixture(t){
 }
 const body=(item,answer)=>({attemptId:crypto.randomUUID(),instanceId:item.instanceId,answer})
 function answer(item,traditional=false){
+  // R16: chapters end with a teach-back reflection; a real own-words answer (a bare key word is coached, not accepted).
+  if(item.prompt?.kind==='reflection') return 'I learned the steps of this chapter because I practised each part and checked my answers carefully.'
   const key=pairs.find(x=>x.l.lessonId===item.lesson.lessonId).p.questions.find(x=>x.questionId===item.questionId)
   const entry=(item.cycle?key.retryVariants[item.cycle-1]:key).acceptedAnswers[0]
   return typeof entry==='string'?entry:traditional?entry.traditional:entry.simplified
@@ -124,7 +126,7 @@ test('internal sync requires service scope, no browser origin or cookie',async t
   assert.equal((await call({Authorization:'Bearer incorrect'})).status,401)
   assert.deepEqual(await (await call()).json(),{claimed:0,sent:0,deferred:0})
 })
-test('all 486 rendered prompts use only the selected fields and options',async()=>{
+test('all 1200 rendered prompts use only the selected fields and options',async()=>{
   let count=0
   const secret=crypto.randomUUID()
   for(const {l,p} of pairs) for(const base of l.questions) {
@@ -149,7 +151,7 @@ test('all 486 rendered prompts use only the selected fields and options',async()
       count++
     }
   }
-  assert.equal(count,486)
+  assert.equal(count,1200)
 })
 test('expiry, stale account tab, and replay after a lost receipt',async t=>{
   const {api,login,sql,env,passTb}=fixture(t)
@@ -200,12 +202,16 @@ for(const traditional of [false,true]) test('Chinese text input, traditional='+t
   const {api,login,sql,passTb}=fixture(t)
   sql.exec("UPDATE lesson_versions SET retired_at=1 WHERE lesson_id!='j_zh_01'")
   await login()
-  for(let i=0;i<2;i++){
+  let typed=0
+  for(let i=0;i<4;i++){
     const {item}=await api('session/daily',{})
     passTb(item)
-    const result=await api('attempt/submit',body(item,'  '+answer(item,i===1 && traditional)+' '))
+    const isText=item.prompt.kind==='text'
+    if(isText) typed++
+    const result=await api('attempt/submit',body(item,'  '+answer(item,isText && traditional)+' '))
     assert.equal(result.correct,true)
   }
+  assert.ok(typed>=1,'at least one typed Chinese answer was checked')
 })
 test('two linked retry prompts, then foundation, no XP',async t=>{
   const {api,login,passTb}=fixture(t)
@@ -236,7 +242,7 @@ for(const miss of [false,true]) test('anchored 3/7/14 reviews, failed review='+m
   const {sql,work,grade,get}=fixture(t)
   sql.exec("UPDATE lesson_versions SET retired_at=1 WHERE lesson_id!='j_math_01'")
   const start=Math.floor(Date.now()/1000)
-  for(let i=0;i<12;i++){
+  for(let i=0;i<40;i++){
     const item=await work(start)
     if(!item) break
     await grade(item,answer(item),start)
@@ -359,7 +365,7 @@ test('F-06: SYNC_TOKEN requires >= 32 chars and runtime grading enforces reviewe
   const res=await grade(q,answer(q,false),time)
   assert.equal(res.correct,false)
 })
-test('Phase 2A: all 162 pilot prompts include visuals and BM/Chinese prompts include leak-free support',async()=>{
+test('Phase 2A: all 400 pilot prompts include visuals and BM/Chinese prompts include leak-free support',async()=>{
   const secret=crypto.randomUUID()
   let visuals=0, langSupport=0
   for(const {l,p} of pairs) for(const base of l.questions) {
@@ -376,8 +382,8 @@ test('Phase 2A: all 162 pilot prompts include visuals and BM/Chinese prompts inc
       langSupport++
     }
   }
-  assert.equal(visuals,162)
-  assert.equal(langSupport,45)
+  assert.equal(visuals,400)
+  assert.equal(langSupport,120)
 })
 test('Phase 2B: adaptive stretch unlocks at >=75% first-try accuracy, skips below 75%, and returns blocks',async t=>{
   // Phase 2B: adaptive stretch unlocks at >=75% first-try accuracy, skips below 75%, and returns blocks
@@ -388,7 +394,7 @@ test('Phase 2B: adaptive stretch unlocks at >=75% first-try accuracy, skips belo
     assert.ok(first.blocks.length>=1)
     sql.exec("UPDATE lesson_versions SET retired_at=1 WHERE lesson_id!='j_math_01'")
     const roles=[]
-    for(let i=0;i<10;i++){
+    for(let i=0;i<30;i++){
       const res=await api('session/daily',{})
       if(!res.item) break
       roles.push(res.item.role)
@@ -396,24 +402,25 @@ test('Phase 2B: adaptive stretch unlocks at >=75% first-try accuracy, skips belo
       if(res.item.cycle===0 && res.item.prompt.kind==='choice') await api('attempt/mode',{instanceId:res.item.instanceId,mode:'fitb'})
       await api('attempt/submit',body(res.item,answer(res.item)))
     }
-    assert.deepEqual(roles,['diagnostic','practice','practice','practice','practice','stretch','stretch','transfer'])
+    const n=(r,k)=>Array(k).fill(r)
+    assert.deepEqual(roles,[...n('diagnostic',3),...n('practice',12),...n('stretch',3),...n('transfer',5)])
     const done=await api('session/daily',{})
     assert.equal(done.item,null)
     assert.equal(done.blocks[0].completed,true)
     assert.equal(done.blocks[0].stretchUnlocked,true)
   }
-  // Case 2: Struggling student (needs retries on 2 of 5 diag+prac -> 60% < 75%) skips stretch and goes straight to transfer
+  // Case 2: Struggling student (R16: retries on 4 of 15 diag+prac -> 73% < 75%) skips stretch and goes straight to transfer
   {
     const {api,login,sql,passTb}=fixture(t)
     sql.exec("UPDATE lesson_versions SET retired_at=1 WHERE lesson_id!='j_math_01'")
     await login()
     const roles=[]
-    for(let i=0;i<5;i++){
+    for(let i=0;i<15;i++){
       let res=await api('session/daily',{})
       roles.push(res.item.role)
       passTb(res.item)
       if(res.item.cycle===0 && res.item.prompt.kind==='choice') await api('attempt/mode',{instanceId:res.item.instanceId,mode:'fitb'})
-      if(i<2){
+      if(i<4){
         await api('attempt/submit',body(res.item,wrong(res.item)))
         res=await api('session/daily',{})
       }
@@ -422,7 +429,7 @@ test('Phase 2B: adaptive stretch unlocks at >=75% first-try accuracy, skips belo
     const next=await api('session/daily',{})
     assert.equal(next.item.role,'transfer')
     assert.equal(next.blocks[0].stretchUnlocked,false)
-    assert.deepEqual(roles,['diagnostic','practice','practice','practice','practice'])
+    assert.deepEqual(roles,[...Array(3).fill('diagnostic'),...Array(12).fill('practice')])
   }
   // Case 3: Multi-day retry after cycle 2 failure must not count as first-try correct
   {
@@ -431,17 +438,19 @@ test('Phase 2B: adaptive stretch unlocks at >=75% first-try accuracy, skips belo
     const day1=Math.floor(Date.now()/1000)
     // Fail q1_diag across cycles 0, 1, 2 on day 1
     for(let c=0;c<=2;c++){const q=await work(day1);await grade(q,wrong(q),day1)}
-    // Fail q2_prac on cycle 0, pass cycle 1 on day 2; pass q1_diag on day 2 cycle 0 + remaining 3 practices
+    // Day 2: pass q1_diag, then miss the first try of 3 more items (pass their retry) and pass the rest (R16: 15 diag+prac)
     const day2=day1+86400
     const q1=await work(day2); await grade(q1,answer(q1),day2)
-    const q2=await work(day2); await grade(q2,wrong(q2),day2)
-    const q2r=await work(day2); await grade(q2r,answer(q2r),day2)
-    for(let i=0;i<3;i++){const q=await work(day2);await grade(q,answer(q),day2)}
-    // True first-try accuracy is 3/5 (60% < 75%), so stretch must NOT unlock
+    for(let i=0;i<14;i++){
+      const q=await work(day2)
+      if(i<3){await grade(q,wrong(q),day2);const r=await work(day2);await grade(r,answer(r),day2)}
+      else await grade(q,answer(q),day2)
+    }
+    // True first-try accuracy is 11/15 (73% < 75%), so stretch must NOT unlock
     assert.equal((await work(day2)).role,'transfer')
   }
 })
-test('Demo preview endpoint is disabled by default, requires parent auth when enabled, returns 162 shuffled public questions, and leaks zero private fields',async t=>{
+test('Demo preview endpoint is disabled by default, requires parent auth when enabled, returns 400 shuffled public questions, and leaks zero private fields',async t=>{
   const {api,env}=fixture(t)
   env.PARENT_PASSCODE='112233'
   await api('demo/lessons',undefined,404)
@@ -457,10 +466,14 @@ test('Demo preview endpoint is disabled by default, requires parent auth when en
   const res=await demoResp.json()
   assert.equal(res.lessons.length,18)
   const totalQs=res.lessons.reduce((sum,l)=>sum+l.questions.length,0)
-  assert.equal(totalQs,162)
+  assert.equal(totalQs,400)
   let choiceCount=0, movedCount=0
   for(const l of res.lessons){
-    assert.deepEqual(l.questions.map(q=>q.role),['diagnostic','practice','practice','practice','practice','stretch','stretch','transfer','retention'])
+    // R16: grouped by role; a chapter has 3 warm-ups, 12 practice, 3 challenges, 5 quiz/teach-back, 1 review (Life Quest 2/8/3/2/1)
+    const n=(r,k)=>Array(k).fill(r), life=l.lessonId.includes('_life_')
+    assert.deepEqual(l.questions.map(q=>q.role),life
+      ?[...n('diagnostic',2),...n('practice',8),...n('stretch',3),...n('transfer',2),'retention']
+      :[...n('diagnostic',3),...n('practice',12),...n('stretch',3),...n('transfer',5),'retention'])
     const raw=JSON.parse(readFileSync(new URL(`../curriculum/public-lessons/${l.lessonId}.json`,import.meta.url),'utf8'))
     for(const q of l.questions){
       if(q.prompt.kind==='choice'){
@@ -2084,4 +2097,41 @@ test('R15 bracket-label answers: card and hints in the reviewed lessons name no 
       assert.equal(containsForbiddenAnswer(r.hint,allAcceptedTerms(q)),false,`${lesson} ${qid}: hint names an answer`)
     }
   }
+})
+
+test('R16 a finished unit that gains new chapter questions serves them (and only them) before its next review',async t=>{
+  const {sql,work,grade,get}=fixture(t)
+  sql.exec("UPDATE lesson_versions SET retired_at=1 WHERE lesson_id!='j_math_01'")
+  const start=Math.floor(Date.parse('2026-12-21T02:00:00Z')/1000)
+  for(let i=0;i<80;i++){
+    const item=await work(start)
+    if(!item) break
+    await grade(item,answer(item),start)
+  }
+  assert.equal(await work(start+60),null,'fixture: unit finished and waiting for its day-3 review')
+  assert.ok(get('SELECT COUNT(*) n FROM review_schedule WHERE completed_at IS NULL').n>0)
+  // A later chapter update appends one practice question (public + private), same lesson version.
+  const row=get("SELECT public_json p,private_json k FROM lesson_versions WHERE lesson_id='j_math_01'")
+  const pub=JSON.parse(row.p),priv=JSON.parse(row.k)
+  const srcIdx=pub.questions.findIndex(q=>q.role==='practice')
+  pub.questions.push({...pub.questions[srcIdx],questionId:'pa99'})
+  priv.questions.push({...priv.questions.find(q=>q.questionId===pub.questions[srcIdx].questionId),questionId:'pa99'})
+  sql.prepare("UPDATE lesson_versions SET public_json=?,private_json=? WHERE lesson_id='j_math_01'").run(JSON.stringify(pub),JSON.stringify(priv))
+  const next=await work(start+120)
+  assert.equal(next?.questionId,'pa99','the new question is served although a review is scheduled')
+  await grade(next,answer({...next,questionId:pub.questions[srcIdx].questionId}),start+120)
+  assert.equal(await work(start+180),null,'nothing else is served until the review is due')
+  const due=await work(start+3*86400)
+  assert.equal(due.role,'retention','the scheduled review still comes on time')
+})
+
+test('R16 Chinese teach-back answers are not rejected as too short because Chinese has no spaces',async()=>{
+  const {coachLifeQuest}=await import('../backend/src/ai.ts')
+  const env={}
+  const ask=answer=>coachLifeQuest(env,{yearLevel:'Standard 4',question:'用自己的话说一说',answer,coachingAttempt:0})
+  assert.notEqual((await ask('我学会了很多学校里的词语，比如老师和同学。')).verdict,'coach')
+  assert.equal((await ask('好的')).verdict,'coach')
+  assert.equal((await ask('不知道')).verdict,'coach')
+  assert.equal((await ask('ok')).verdict,'coach','English behaviour unchanged')
+  assert.notEqual((await ask('I learned to compare fractions because I drew bars and checked each part.')).verdict,'coach')
 })

@@ -961,6 +961,1443 @@
           ]
         }
       ]
+    },
+    {
+      "questionId": "wu2",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "goes"
+      ],
+      "tutorNote": {
+        "rationale": "Warm-up: third-person singular Present Simple, needed for daily-habit sentences.",
+        "source": "Get Smart Plus 4 Student Book Unit 1: Where Are You From?"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "base_form",
+          "match": [
+            "go"
+          ],
+          "hint": "One person is doing the action, so the verb needs its -s or -es ending."
+        },
+        {
+          "misconceptionId": "wrong_form",
+          "match": [
+            "going",
+            "is go"
+          ],
+          "hint": "For a daily habit, use the Present Simple: no -ing and no \"is\" before the verb."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Look at who is doing the action. One person or animal means the verb takes -s or -es."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah ____ her homework after dinner.",
+            "options": [
+              "does",
+              "do",
+              "doing",
+              "is do"
+            ]
+          },
+          "acceptedAnswers": [
+            "does"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "base_form",
+              "match": [
+                "do"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_form",
+              "match": [
+                "doing",
+                "is do"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Our cat ____ milk every morning.",
+            "options": [
+              "drinks",
+              "drink",
+              "drinking",
+              "is drink"
+            ]
+          },
+          "acceptedAnswers": [
+            "drinks"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "base_form",
+              "match": [
+                "drink"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_form",
+              "match": [
+                "drinking",
+                "is drink"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "wu3",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "Where are you from?"
+      ],
+      "tutorNote": {
+        "rationale": "Warm-up: the Unit 1 question for asking about a country.",
+        "source": "Get Smart Plus 4 Student Book Unit 1: Where Are You From?"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_question",
+          "match": [
+            "How old are you?",
+            "What is your name?",
+            "When is your birthday?"
+          ],
+          "hint": "That question asks about age, a name or a time, not a place. Find the one about a country."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Think about which question asks about a place or a country."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali meets a new pupil at the canteen. Which question asks about her country?",
+            "options": [
+              "Where do you come from?",
+              "How are you today?",
+              "What do you like?",
+              "Who is your teacher?"
+            ]
+          },
+          "acceptedAnswers": [
+            "Where do you come from?"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_question",
+              "match": [
+                "How are you today?",
+                "What do you like?",
+                "Who is your teacher?"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva meets a visitor at the school fair. Which question asks about the visitor's home country?",
+            "options": [
+              "Which country are you from?",
+              "What time is it?",
+              "Which class are you in?",
+              "How many brothers do you have?"
+            ]
+          },
+          "acceptedAnswers": [
+            "Which country are you from?"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_question",
+              "match": [
+                "What time is it?",
+                "Which class are you in?",
+                "How many brothers do you have?"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Indonesian"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: forming a nationality adjective from a country name (-n / -an / -ian).",
+        "source": "Get Smart Plus 4 Student Book Unit 1: Where Are You From?"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "country_not_nationality",
+          "match": [
+            "Indonesia"
+          ],
+          "hint": "That is the country, the place. To describe a person, add the nationality ending."
+        },
+        {
+          "misconceptionId": "made_up_ending",
+          "match": [
+            "Indonesias",
+            "Indonese"
+          ],
+          "hint": "That ending is not a real word. Try the -n or -an ending."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "To describe a person, use the nationality word, not the country name. It often ends in -n or -an."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Priya lives in India. She is ____.",
+            "options": [
+              "Indian",
+              "India",
+              "Indias",
+              "Indiese"
+            ]
+          },
+          "acceptedAnswers": [
+            "Indian"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "country_not_nationality",
+              "match": [
+                "India"
+              ]
+            },
+            {
+              "misconceptionId": "made_up_ending",
+              "match": [
+                "Indias",
+                "Indiese"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Lucas comes from Australia. He is ____.",
+            "options": [
+              "Australian",
+              "Australia",
+              "Australias",
+              "Australese"
+            ]
+          },
+          "acceptedAnswers": [
+            "Australian"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "country_not_nationality",
+              "match": [
+                "Australia"
+              ]
+            },
+            {
+              "misconceptionId": "made_up_ending",
+              "match": [
+                "Australias",
+                "Australese"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Japanese"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: recalling a nationality word (-ese ending) and spelling it.",
+        "source": "Get Smart Plus 4 Student Book Unit 1: Where Are You From?"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "country_not_nationality",
+          "match": [
+            "Japan",
+            "Japans"
+          ],
+          "hint": "You typed the country. Type the word that describes a person from that country."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Change the country name into the word for a person from that country, and check your spelling."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa2_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Type the nationality word only. Lee Min is from China. He is ____."
+          },
+          "acceptedAnswers": [
+            "Chinese"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "country_not_nationality",
+              "match": [
+                "China",
+                "Chinas"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa2_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Type the nationality word only. Somchai is from Thailand. He is ____."
+          },
+          "acceptedAnswers": [
+            "Thai"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "country_not_nationality",
+              "match": [
+                "Thailand",
+                "Thailandese"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa3",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Tom is from England. He is English."
+      ],
+      "tutorNote": {
+        "rationale": "Part A: using country after \"from\" and nationality after \"is\".",
+        "source": "Get Smart Plus 4 Student Book Unit 1: Where Are You From?"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "swapped",
+          "match": [
+            "Tom is from English. He is England."
+          ],
+          "hint": "The two words are swapped. The place goes after \"from\"; the person word goes after \"is\"."
+        },
+        {
+          "misconceptionId": "same_word_twice",
+          "match": [
+            "Tom is from England. He is England.",
+            "Tom is from English. He is English."
+          ],
+          "hint": "One word is used for both jobs. You need a country AND a nationality."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "After \"from\", write a place. After \"He is\" or \"She is\", write the word for a person."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which sentences about Sofia are correct?",
+            "options": [
+              "Sofia is from Spain. She is Spanish.",
+              "Sofia is from Spanish. She is Spain.",
+              "Sofia is from Spain. She is Spain.",
+              "Sofia is from Spanish. She is Spanish."
+            ]
+          },
+          "acceptedAnswers": [
+            "Sofia is from Spain. She is Spanish."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "swapped",
+              "match": [
+                "Sofia is from Spanish. She is Spain."
+              ]
+            },
+            {
+              "misconceptionId": "same_word_twice",
+              "match": [
+                "Sofia is from Spain. She is Spain.",
+                "Sofia is from Spanish. She is Spanish."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which sentences about Omar are correct?",
+            "options": [
+              "Omar is from Egypt. He is Egyptian.",
+              "Omar is from Egyptian. He is Egypt.",
+              "Omar is from Egypt. He is Egypt.",
+              "Omar is from Egyptian. He is Egyptian."
+            ]
+          },
+          "acceptedAnswers": [
+            "Omar is from Egypt. He is Egyptian."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "swapped",
+              "match": [
+                "Omar is from Egyptian. He is Egypt."
+              ]
+            },
+            {
+              "misconceptionId": "same_word_twice",
+              "match": [
+                "Omar is from Egypt. He is Egypt.",
+                "Omar is from Egyptian. He is Egyptian."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa4",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Filipino"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: irregular nationality words that differ from the country name.",
+        "source": "Get Smart Plus 4 Student Book Unit 1: Where Are You From?"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "country_not_nationality",
+          "match": [
+            "Philippines"
+          ],
+          "hint": "That is the name of the country. Choose the word for a person from there."
+        },
+        {
+          "misconceptionId": "regular_ending_guess",
+          "match": [
+            "Philippinese",
+            "Philippian"
+          ],
+          "hint": "Adding a usual ending does not work here. This nationality word is irregular."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Find the country first. Then choose the real word for a person from that country; some are irregular."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Sam lives in London, the capital of the United Kingdom. He is ____.",
+            "options": [
+              "British",
+              "Britain",
+              "Kingdomese",
+              "United Kingdom"
+            ]
+          },
+          "acceptedAnswers": [
+            "British"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "country_not_nationality",
+              "match": [
+                "Britain",
+                "United Kingdom"
+              ]
+            },
+            {
+              "misconceptionId": "regular_ending_guess",
+              "match": [
+                "Kingdomese"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Claire lives in Paris, the capital of France. She is ____.",
+            "options": [
+              "French",
+              "France",
+              "Francese",
+              "Francian"
+            ]
+          },
+          "acceptedAnswers": [
+            "French"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "country_not_nationality",
+              "match": [
+                "France"
+              ]
+            },
+            {
+              "misconceptionId": "regular_ending_guess",
+              "match": [
+                "Francese",
+                "Francian"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Siva often plays chess with his dad."
+      ],
+      "tutorNote": {
+        "rationale": "Part B: position of an adverb of frequency before the main verb, with Present Simple agreement.",
+        "source": "Get Smart Plus 4 Student Book Unit 1: Where Are You From?"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_position",
+          "match": [
+            "Siva plays often chess with his dad.",
+            "Often Siva chess plays with his dad."
+          ],
+          "hint": "The frequency word is in the wrong place. It goes just before the action verb."
+        },
+        {
+          "misconceptionId": "verb_form",
+          "match": [
+            "Siva often play chess with his dad."
+          ],
+          "hint": "The frequency word is fine, but check the verb: one person needs -s."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Find the action verb. The frequency word goes just before it, and the verb keeps its -s for one person."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pick the sentence with the frequency word in the right place.",
+            "options": [
+              "Aisyah sometimes helps her mum in the kitchen.",
+              "Aisyah helps her sometimes mum in the kitchen.",
+              "Aisyah sometimes help her mum in the kitchen.",
+              "Aisyah helps her mum in the sometimes kitchen."
+            ]
+          },
+          "acceptedAnswers": [
+            "Aisyah sometimes helps her mum in the kitchen."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_position",
+              "match": [
+                "Aisyah helps her sometimes mum in the kitchen.",
+                "Aisyah helps her mum in the sometimes kitchen."
+              ]
+            },
+            {
+              "misconceptionId": "verb_form",
+              "match": [
+                "Aisyah sometimes help her mum in the kitchen."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which sentence is correct?",
+            "options": [
+              "My cousins usually visit us at Hari Raya.",
+              "My cousins visit usually us at Hari Raya.",
+              "My cousins usually visits us at Hari Raya.",
+              "My usually cousins visit us at Hari Raya."
+            ]
+          },
+          "acceptedAnswers": [
+            "My cousins usually visit us at Hari Raya."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_position",
+              "match": [
+                "My cousins visit usually us at Hari Raya.",
+                "My usually cousins visit us at Hari Raya."
+              ]
+            },
+            {
+              "misconceptionId": "verb_form",
+              "match": [
+                "My cousins usually visits us at Hari Raya."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "usually"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: matching the meaning of frequency adverbs to a time clue.",
+        "source": "Get Smart Plus 4 Student Book Unit 1: Where Are You From?"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "too_much",
+          "match": [
+            "always"
+          ],
+          "hint": "That word is too strong or too high for this clue. Count how often it really happens."
+        },
+        {
+          "misconceptionId": "too_little",
+          "match": [
+            "never"
+          ],
+          "hint": "That word is too low for this clue. Count how often it really happens."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Ask: how many times out of ten does it happen? Match that amount to the frequency scale."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva visits his grandmother once or twice a month. He ____ visits her.",
+            "options": [
+              "sometimes",
+              "always",
+              "never",
+              "usually"
+            ]
+          },
+          "acceptedAnswers": [
+            "sometimes"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "too_much",
+              "match": [
+                "always",
+                "usually"
+              ]
+            },
+            {
+              "misconceptionId": "too_little",
+              "match": [
+                "never"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling does not like durian. She does not eat it at all. She ____ eats durian.",
+            "options": [
+              "never",
+              "always",
+              "usually"
+            ]
+          },
+          "acceptedAnswers": [
+            "never"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "too_much",
+              "match": [
+                "always"
+              ]
+            },
+            {
+              "misconceptionId": "too_little",
+              "match": [
+                "usually"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb3",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Ali is always on time for school."
+      ],
+      "tutorNote": {
+        "rationale": "Part B: adverb of frequency after the verb \"to be\".",
+        "source": "Get Smart Plus 4 Student Book Unit 1: Where Are You From?"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "before_be",
+          "match": [
+            "Ali always is on time for school.",
+            "Always Ali is on time for school."
+          ],
+          "hint": "With am, is or are, the frequency word does not go before the verb. Move it after."
+        },
+        {
+          "misconceptionId": "too_far",
+          "match": [
+            "Ali is on time always for school."
+          ],
+          "hint": "The frequency word is too far away. Put it straight after am, is or are."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Find am, is or are. The frequency word goes straight after it."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pick the correct sentence about Mei Ling's sister.",
+            "options": [
+              "My sister is often tired after netball.",
+              "My sister often is tired after netball.",
+              "My sister is tired often after netball.",
+              "My sister is tired after often netball."
+            ]
+          },
+          "acceptedAnswers": [
+            "My sister is often tired after netball."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "before_be",
+              "match": [
+                "My sister often is tired after netball."
+              ]
+            },
+            {
+              "misconceptionId": "too_far",
+              "match": [
+                "My sister is tired often after netball.",
+                "My sister is tired after often netball."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which sentence is correct?",
+            "options": [
+              "We are never late for the bus.",
+              "We never are late for the bus.",
+              "We are late never for the bus.",
+              "Never we are late for the bus."
+            ]
+          },
+          "acceptedAnswers": [
+            "We are never late for the bus."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "before_be",
+              "match": [
+                "We never are late for the bus.",
+                "Never we are late for the bus."
+              ]
+            },
+            {
+              "misconceptionId": "too_far",
+              "match": [
+                "We are late never for the bus."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb4",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Siva always walks to school.",
+        "Siva always walks to school"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: producing a sentence with a frequency adverb in the correct position.",
+        "source": "Get Smart Plus 4 Student Book Unit 1: Where Are You From?"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "after_verb",
+          "match": [
+            "Siva walks always to school.",
+            "Siva walks always to school",
+            "Siva walks to school always.",
+            "Siva walks to school always"
+          ],
+          "hint": "The frequency word comes after the action verb in your sentence. Move it in front of the verb."
+        },
+        {
+          "misconceptionId": "before_be",
+          "match": [],
+          "hint": "With am, is or are, put the frequency word after that verb."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Type every word of the sentence. Put the frequency word before an action verb, or after am, is or are."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb4_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Add the word in brackets and type the whole sentence: \"Mei Ling is late for class.\" (never)"
+          },
+          "acceptedAnswers": [
+            "Mei Ling is never late for class.",
+            "Mei Ling is never late for class"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "after_verb",
+              "match": [
+                "Mei Ling is late for class never.",
+                "Mei Ling is late for class never"
+              ]
+            },
+            {
+              "misconceptionId": "before_be",
+              "match": [
+                "Mei Ling never is late for class.",
+                "Mei Ling never is late for class"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb4_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Add the word in brackets and type the whole sentence: \"My father drinks coffee in the morning.\" (usually)"
+          },
+          "acceptedAnswers": [
+            "My father usually drinks coffee in the morning.",
+            "My father usually drinks coffee in the morning",
+            "Usually my father drinks coffee in the morning.",
+            "Usually my father drinks coffee in the morning",
+            "Usually, my father drinks coffee in the morning.",
+            "Usually, my father drinks coffee in the morning"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "after_verb",
+              "match": [
+                "My father drinks usually coffee in the morning.",
+                "My father drinks usually coffee in the morning"
+              ]
+            },
+            {
+              "misconceptionId": "before_be",
+              "match": []
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch3",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "Kenji is Japanese and he often eats sushi."
+      ],
+      "tutorNote": {
+        "rationale": "Challenge: combines nationality words (Part A) with frequency adverbs and Present Simple (Part B).",
+        "source": "Get Smart Plus 4 Student Book Unit 1: Where Are You From?"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "country_word",
+          "match": [
+            "Kenji is Japan and he often eats sushi."
+          ],
+          "hint": "After \"is\", describe the person with a nationality word, not the country."
+        },
+        {
+          "misconceptionId": "adverb_or_verb",
+          "match": [
+            "Kenji is Japanese and he eats often sushi.",
+            "Kenji is Japanese and he often eat sushi."
+          ],
+          "hint": "Check where the frequency word sits and whether the verb has its -s ending."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Check three things in order: the nationality word, the place of the frequency word, and the -s on the verb."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which sentence about Maria is completely correct?",
+            "options": [
+              "Maria is Filipino and she is always cheerful.",
+              "Maria is Philippines and she is always cheerful.",
+              "Maria is Filipino and she always is cheerful.",
+              "Maria is Filipino and she are always cheerful."
+            ]
+          },
+          "acceptedAnswers": [
+            "Maria is Filipino and she is always cheerful."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "country_word",
+              "match": [
+                "Maria is Philippines and she is always cheerful."
+              ]
+            },
+            {
+              "misconceptionId": "adverb_or_verb",
+              "match": [
+                "Maria is Filipino and she always is cheerful.",
+                "Maria is Filipino and she are always cheerful."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which sentence about Ravi is completely correct?",
+            "options": [
+              "Ravi is Indian and he never misses school.",
+              "Ravi is India and he never misses school.",
+              "Ravi is Indian and he misses never school.",
+              "Ravi is Indian and he never miss school."
+            ]
+          },
+          "acceptedAnswers": [
+            "Ravi is Indian and he never misses school."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "country_word",
+              "match": [
+                "Ravi is India and he never misses school."
+              ]
+            },
+            {
+              "misconceptionId": "adverb_or_verb",
+              "match": [
+                "Ravi is Indian and he misses never school.",
+                "Ravi is Indian and he never miss school."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz2",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "She is Canadian."
+      ],
+      "tutorNote": {
+        "rationale": "Wrap-up: reading a pen-pal letter and using nationality words and frequency meaning.",
+        "source": "Get Smart Plus 4 Student Book Unit 1: Where Are You From?"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_nationality",
+          "match": [
+            "She is British."
+          ],
+          "hint": "That nationality does not match the country in the letter."
+        },
+        {
+          "misconceptionId": "not_in_letter",
+          "match": [
+            "She never rides a bike.",
+            "She lives in London."
+          ],
+          "hint": "The letter does not say that. Read the frequency word and the place again."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Find the country in the letter and change it into a word for a person. Then check each sentence with the letter."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pen-pal letter: \"Hello! I'm Niran. I live in Bangkok. I always play football after school.\" Bangkok is the capital of Thailand. Which sentence about Niran is true?",
+            "options": [
+              "He is Thai.",
+              "He is Chinese.",
+              "He never plays football.",
+              "He lives in Japan."
+            ]
+          },
+          "acceptedAnswers": [
+            "He is Thai."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_nationality",
+              "match": [
+                "He is Chinese."
+              ]
+            },
+            {
+              "misconceptionId": "not_in_letter",
+              "match": [
+                "He never plays football.",
+                "He lives in Japan."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pen-pal letter: \"Hi! I'm Sara. I come from Cairo, in Egypt. I sometimes help at my grandmother's shop.\" Which sentence about Sara is true?",
+            "options": [
+              "She is Egyptian.",
+              "She is Indian.",
+              "She always helps at a school.",
+              "She lives in Italy."
+            ]
+          },
+          "acceptedAnswers": [
+            "She is Egyptian."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_nationality",
+              "match": [
+                "She is Indian."
+              ]
+            },
+            {
+              "misconceptionId": "not_in_letter",
+              "match": [
+                "She always helps at a school.",
+                "She lives in Italy."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz3",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "Siva always brushes his teeth."
+      ],
+      "tutorNote": {
+        "rationale": "Wrap-up: reading a habit chart and writing a correct frequency sentence.",
+        "source": "Get Smart Plus 4 Student Book Unit 1: Where Are You From?"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_meaning",
+          "match": [
+            "Siva never brushes his teeth.",
+            "Siva always plays video games."
+          ],
+          "hint": "That frequency word does not match the number of days in the chart."
+        },
+        {
+          "misconceptionId": "wrong_position",
+          "match": [
+            "Siva brushes always his teeth."
+          ],
+          "hint": "The meaning is right, but the frequency word must go before the action verb."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Change each number of days into a frequency word, then check that the word sits before the action verb."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling's habit chart: reads comics 0 out of 7 days; skips rope 7 out of 7 days. Which sentence is correct?",
+            "options": [
+              "Mei Ling never reads comics.",
+              "Mei Ling always reads comics.",
+              "Mei Ling never skips rope.",
+              "Mei Ling reads never comics."
+            ]
+          },
+          "acceptedAnswers": [
+            "Mei Ling never reads comics."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_meaning",
+              "match": [
+                "Mei Ling always reads comics.",
+                "Mei Ling never skips rope."
+              ]
+            },
+            {
+              "misconceptionId": "wrong_position",
+              "match": [
+                "Mei Ling reads never comics."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah's habit chart: helps wash the dishes 6 out of 7 days; watches TV 1 out of 7 days. Which sentence is correct?",
+            "options": [
+              "Aisyah usually helps wash the dishes.",
+              "Aisyah never helps wash the dishes.",
+              "Aisyah usually watches TV.",
+              "Aisyah helps usually wash the dishes."
+            ]
+          },
+          "acceptedAnswers": [
+            "Aisyah usually helps wash the dishes."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_meaning",
+              "match": [
+                "Aisyah never helps wash the dishes.",
+                "Aisyah usually watches TV."
+              ]
+            },
+            {
+              "misconceptionId": "wrong_position",
+              "match": [
+                "Aisyah helps usually wash the dishes."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz4",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "Italian"
+      ],
+      "tutorNote": {
+        "rationale": "Wrap-up: using a nationality adjective to describe food in a real-life sign.",
+        "source": "Get Smart Plus 4 Student Book Unit 1: Where Are You From?"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "country_not_nationality",
+          "match": [
+            "Italy",
+            "Italys"
+          ],
+          "hint": "That is the country name. A sign describing food uses the nationality word."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Change the country name into its nationality word to describe the food. Check your spelling."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz4_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Another stall sells food from Mexico. Type one word to finish its sign: \"____ Tacos\"."
+          },
+          "acceptedAnswers": [
+            "Mexican"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "country_not_nationality",
+              "match": [
+                "Mexico",
+                "Mexicos"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz4_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "A third stall sells food from Turkey. Type one word to finish its sign: \"____ Kebabs\"."
+          },
+          "acceptedAnswers": [
+            "Turkish"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "country_not_nationality",
+              "match": [
+                "Turkey",
+                "Turkeys"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "tb1",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "open_reflection"
+      ],
+      "tutorNote": {
+        "rationale": "Teach-back: the child explains nationality words and the place of frequency adverbs.",
+        "source": "Get Smart Plus 4 Student Book Unit 1: Where Are You From?"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Good try! Use your own example: a friend, their country, and one thing they do every week."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "tb1_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Tell a friend how to change a country into a nationality word, and where frequency words go in a sentence.",
+            "clarification": "In simple words: tell how you change a country name into a word for a person, and where you put words like always or never in a sentence. Give one example of your own."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "tb1_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Imagine you are teaching a younger pupil. How do you use nationality words and words like sometimes or usually?",
+            "clarification": "In simple words: tell how you change a country name into a word for a person, and where you put words like always or never in a sentence. Give one example of your own."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
     }
   ]
 }

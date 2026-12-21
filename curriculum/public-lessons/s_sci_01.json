@@ -213,6 +213,318 @@
           }
         }
       }
+    },
+    {
+      "questionId": "wu2",
+      "role": "diagnostic",
+      "preStep": "Each physical quantity is measured with its own instrument. Choosing the right instrument gives accurate data.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Which instrument measures the volume of a liquid most accurately in the laboratory?",
+        "options": [
+          "Measuring cylinder",
+          "Thermometer",
+          "Stopwatch",
+          "Metre rule"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Warm-up: remember what you already know.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "wu3",
+      "role": "diagnostic",
+      "preStep": "Every base quantity has one SI unit, so scientists all over the world can share and compare their results.",
+      "prompt": {
+        "kind": "text",
+        "text": "What is the SI unit of length? Type the full name or the symbol.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Warm-up: remember what you already know.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa1",
+      "role": "practice",
+      "preStep": "Manipulated variable (MV): the factor you choose to change. Responding variable (RV): the result you measure, which changes because of the MV. Constant variables: all other factors kept the same. Example: testing how the number of paper clips on a paper helicopter affects its falling time. MV = number of clips; RV = falling time; constants = drop height and paper size.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Ali tests how the angle of a ramp (10°, 20°, 30°) affects the distance a marble rolls. Which factor is the manipulated variable?",
+        "options": [
+          "Angle of the ramp",
+          "Distance the marble rolls",
+          "Mass of the marble",
+          "Type of floor surface"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: use the Quick Rule one step at a time.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa2",
+      "role": "practice",
+      "preStep": "Tip: the responding variable is the reading you record after each change of the manipulated variable.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Aisyah drops a ball from heights of 50 cm, 100 cm and 150 cm and records how high it bounces. Which factor is the responding variable?",
+        "options": [
+          "Height of the bounce",
+          "Height of the drop",
+          "Type of ball",
+          "Floor surface"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: use the Quick Rule one step at a time.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa3",
+      "role": "practice",
+      "preStep": "Tip: a hypothesis links the manipulated variable to the responding variable in one testable statement, in the form \"The ... the MV, the ... the RV.\"",
+      "prompt": {
+        "kind": "choice",
+        "text": "Ali investigates how the mass of a load affects how much a rubber band stretches. Which statement is a suitable hypothesis?",
+        "options": [
+          "The heavier the load, the longer the stretch.",
+          "The longer the stretch, the heavier the load.",
+          "Rubber bands stretch when pulled.",
+          "The load has a mass of 200 g."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: use the Quick Rule one step at a time.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa4",
+      "role": "practice",
+      "preStep": "Tip: constant variables are every factor except the one you change and the one you measure.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Ali tests whether the type of soil (sand, clay, loam) affects how fast water drains through it. Which factors should be kept constant?",
+        "options": [
+          "Mass of soil and volume of water",
+          "Type of soil",
+          "Time for water to drain",
+          "Type of soil and drain time"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: use the Quick Rule one step at a time.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb1",
+      "role": "practice",
+      "preStep": "A scientific investigation follows steps: identify the problem, form a hypothesis, plan the investigation (variables and apparatus), carry out the experiment and collect data, analyse and interpret the data, draw a conclusion, then write a report. Example: asking \"Does salt make ice melt faster?\" identifies the problem; recording the melting times in a table is part of carrying out the experiment.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Before starting, Aisyah writes, \"The more fertiliser given, the taller the plant grows.\" Which step of a scientific investigation is this?",
+        "options": [
+          "Making a hypothesis",
+          "Drawing a conclusion",
+          "Collecting data",
+          "Identifying the problem"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: use the new idea step by step.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb2",
+      "role": "practice",
+      "preStep": "Tip: think of it like a recipe. You must know what you want to find out before you guess the answer, and plan before you do.",
+      "prompt": {
+        "kind": "choice",
+        "text": "In a scientific investigation, which step comes right after making a hypothesis?",
+        "options": [
+          "Planning the investigation",
+          "Drawing a conclusion",
+          "Writing a report",
+          "Collecting data"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: use the new idea step by step.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb3",
+      "role": "practice",
+      "preStep": "Tip: look at how the responding variable changes as the manipulated variable increases. A conclusion describes that trend.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Mei Ling’s results: ramp height 10 cm, car travels 40 cm; 20 cm, 80 cm; 30 cm, 120 cm. Which conclusion fits the data?",
+        "options": [
+          "The higher the ramp, the further the car travels.",
+          "The higher the ramp, the shorter the distance.",
+          "Ramp height has no effect on distance.",
+          "The car travels 120 cm on every ramp."
+        ],
+        "visual": {
+          "kind": "science-scene",
+          "caption": "Read the results row by row and spot the trend.",
+          "params": {
+            "scene": "growth-chart"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb4",
+      "role": "practice",
+      "preStep": "Tip: results are more reliable with enough samples and repeated readings, and more accurate with careful measuring.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Ali tests fertiliser X on ONE plant and compares it with ONE plant without fertiliser. Which change would make his results more reliable?",
+        "options": [
+          "Use several plants in each group",
+          "Use a different fertiliser",
+          "Give the fertilised plant more water",
+          "Measure the plants only once"
+        ],
+        "visual": {
+          "kind": "science-scene",
+          "caption": "One plant with fertiliser, one without. Is that enough to be sure?",
+          "params": {
+            "scene": "unfair-plants"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch3",
+      "role": "stretch",
+      "preStep": "First check that only one factor was changed. Then compare the trend in the data with what the hypothesis said.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Ali’s hypothesis: \"The more water given, the taller the plant.\" Results: 50 ml, 6 cm; 100 ml, 9 cm; 150 ml, 12 cm. Light, soil and pot size were the same. Which statement is correct?",
+        "options": [
+          "The hypothesis is accepted.",
+          "The hypothesis is rejected.",
+          "The test is unfair.",
+          "Height is the manipulated variable."
+        ],
+        "visual": {
+          "kind": "science-scene",
+          "caption": "Does the trend in the results match the hypothesis?",
+          "params": {
+            "scene": "growth-chart"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz2",
+      "role": "transfer",
+      "preStep": "Quick Rule: keep everything the same except the factor you change and the result you measure.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Mum wants to find out whether the amount of baking powder (1, 2 or 3 teaspoons) changes how high her cake rises. Which factor must she keep the same?",
+        "options": [
+          "Oven temperature",
+          "Amount of baking powder",
+          "Height the cake rises"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Chapter quiz: show what you learned today.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz3",
+      "role": "transfer",
+      "preStep": "Quick Rule: find how much the responding variable changes for each equal step of the manipulated variable, then continue the pattern.",
+      "prompt": {
+        "kind": "text",
+        "text": "Ali tests his phone: at 25% screen brightness the battery lasts 14 hours, at 50% it lasts 11 hours, and at 75% it lasts 8 hours. If the pattern continues, how many hours will it last at 100%? Type only the number.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Chapter quiz: show what you learned today.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz4",
+      "role": "transfer",
+      "preStep": "Quick Rule: a fair test compares only ONE factor. Everything else must be kept equal.",
+      "prompt": {
+        "kind": "choice",
+        "text": "An advert says the new Super Sponge soaks up more water than an ordinary sponge. Which plan is a fair test?",
+        "options": [
+          "Same-size sponges in equal water",
+          "A big Super Sponge and a small one",
+          "Dip one for 1 min, one for 5 min",
+          "Test only the Super Sponge"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Chapter quiz: show what you learned today.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "tb1",
+      "role": "transfer",
+      "preStep": "Think about an investigation you could do at home and the steps you would follow.",
+      "prompt": {
+        "kind": "reflection",
+        "text": "Explain in your own words how to plan a fair test, naming the different kinds of variables.",
+        "clarification": "Say what you change, what you measure and what you keep the same, using one small example.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Teach-back: explain it in your own words.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
     }
   ]
 }

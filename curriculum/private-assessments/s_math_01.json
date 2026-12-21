@@ -756,6 +756,1337 @@
           ]
         }
       ]
+    },
+    {
+      "questionId": "wu2",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "-8"
+      ],
+      "tutorNote": {
+        "rationale": "Warm-up: checks ordering of integers, especially comparing two negative integers.",
+        "source": "Mathematics Form 1 (DLP KP2027): Rational Numbers and Algebraic Balance"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "closest_negative_is_smallest",
+          "match": [
+            "-3"
+          ],
+          "hint": "Picture a number line: the further left a number sits, the smaller it is."
+        },
+        {
+          "misconceptionId": "ignored_negatives",
+          "match": [
+            "0",
+            "5"
+          ],
+          "hint": "Negative integers lie to the left of zero, so they are smaller than zero and all positive integers."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Picture a number line: the further left a number sits, the smaller it is."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which of these integers is the largest?",
+            "options": [
+              "-6",
+              "-1",
+              "-10",
+              "-4"
+            ]
+          },
+          "acceptedAnswers": [
+            "-1"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "closest_negative_is_smallest",
+              "match": [
+                "-10"
+              ]
+            },
+            {
+              "misconceptionId": "ignored_negatives",
+              "match": [
+                "-6",
+                "-4"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which of these integers has the lowest value?",
+            "options": [
+              "-2",
+              "-9",
+              "4",
+              "-5"
+            ]
+          },
+          "acceptedAnswers": [
+            "-9"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "closest_negative_is_smallest",
+              "match": [
+                "-2"
+              ]
+            },
+            {
+              "misconceptionId": "ignored_negatives",
+              "match": [
+                "4",
+                "-5"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "wu3",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "9"
+      ],
+      "tutorNote": {
+        "rationale": "Warm-up: recalls inverse operations (division undoes multiplication) needed for solving linear equations.",
+        "source": "Mathematics Form 1 (DLP KP2027): Rational Numbers and Algebraic Balance"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "subtracted_instead",
+          "match": [
+            "48"
+          ],
+          "hint": "This is a multiplication fact. Divide the product by the given factor instead of subtracting."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Divide the product by the given factor to find the missing factor."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu3_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Find the missing number: ? × 4 = 32. Type only the number."
+          },
+          "acceptedAnswers": [
+            "8"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "subtracted_instead",
+              "match": [
+                "28"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu3_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Find the missing number: ? × 3 = 21. Type only the number."
+          },
+          "acceptedAnswers": [
+            "7"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "subtracted_instead",
+              "match": [
+                "18"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "-5"
+      ],
+      "tutorNote": {
+        "rationale": "Part A (directed numbers): adds a positive integer to a negative integer, with and without crossing zero.",
+        "source": "Mathematics Form 1 (DLP KP2027): Rational Numbers and Algebraic Balance"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "ignored_negative_sign",
+          "match": [
+            "13",
+            "-13"
+          ],
+          "hint": "The first number is negative. Mark it on the number line before you move."
+        },
+        {
+          "misconceptionId": "wrong_final_sign",
+          "match": [
+            "5"
+          ],
+          "hint": "Check which side of zero you land on after moving right."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Start at the first number on a number line and move right by the positive amount; check which side of zero you land on."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa1_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Evaluate: -6 + 13. Type only the final integer."
+          },
+          "acceptedAnswers": [
+            "7",
+            "+7"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "ignored_negative_sign",
+              "match": [
+                "19",
+                "-19"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_final_sign",
+              "match": [
+                "-7"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa1_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Evaluate: -12 + 10. Type only the final integer."
+          },
+          "acceptedAnswers": [
+            "-2"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "ignored_negative_sign",
+              "match": [
+                "22",
+                "-22"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_final_sign",
+              "match": [
+                "2"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "-15"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: combines two moves to the left (negative minus positive, negative plus negative).",
+        "source": "Mathematics Form 1 (DLP KP2027): Rational Numbers and Algebraic Balance"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "subtracted_magnitudes",
+          "match": [
+            "-3",
+            "3"
+          ],
+          "hint": "Both moves go left, so add the sizes of the two moves."
+        },
+        {
+          "misconceptionId": "dropped_negative",
+          "match": [
+            "15"
+          ],
+          "hint": "You end up further left than where you started, so the result stays negative."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Both moves go left: add the sizes of the moves and keep the negative sign."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa2_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Evaluate: -4 + (-13). Type only the final integer."
+          },
+          "acceptedAnswers": [
+            "-17"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "subtracted_magnitudes",
+              "match": [
+                "-9",
+                "9"
+              ]
+            },
+            {
+              "misconceptionId": "dropped_negative",
+              "match": [
+                "17"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa2_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Evaluate: -12 - 8. Type only the final integer."
+          },
+          "acceptedAnswers": [
+            "-20"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "subtracted_magnitudes",
+              "match": [
+                "-4",
+                "4"
+              ]
+            },
+            {
+              "misconceptionId": "dropped_negative",
+              "match": [
+                "20"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa3",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "7",
+        "+7"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: subtracts a negative integer by adding its opposite.",
+        "source": "Mathematics Form 1 (DLP KP2027): Rational Numbers and Algebraic Balance"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "double_negative_dropped",
+          "match": [
+            "-17",
+            "17"
+          ],
+          "hint": "Minus a negative becomes plus a positive. Rewrite the subtraction first."
+        },
+        {
+          "misconceptionId": "wrong_final_sign",
+          "match": [
+            "-7"
+          ],
+          "hint": "After rewriting as an addition, check which side of zero you land on."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Rewrite minus a negative as plus a positive, then add on the number line."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa3_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Evaluate: 4 - (-9). Type only the final integer."
+          },
+          "acceptedAnswers": [
+            "13",
+            "+13"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "double_negative_dropped",
+              "match": [
+                "-5",
+                "5"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_final_sign",
+              "match": [
+                "-13"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa3_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Evaluate: -14 - (-6). Type only the final integer."
+          },
+          "acceptedAnswers": [
+            "-8"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "double_negative_dropped",
+              "match": [
+                "-20",
+                "20"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_final_sign",
+              "match": [
+                "8"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa4",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "-15"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: applies two-step addition and subtraction of integers to a temperature context.",
+        "source": "Mathematics Form 1 (DLP KP2027): Rational Numbers and Algebraic Balance"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "missed_a_step",
+          "match": [
+            "-11"
+          ],
+          "hint": "There are two changes. Apply both of them, in order."
+        },
+        {
+          "misconceptionId": "wrong_direction",
+          "match": [
+            "-7",
+            "-29",
+            "15"
+          ],
+          "hint": "Warming moves up the number line and cooling moves down. Check each direction."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Do one change at a time: rising or warming moves up, sinking or cooling moves down."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa4_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "A diver is at -25 m. She rises 9 m, then sinks 6 m. What is her final position in metres? Type only the integer."
+          },
+          "acceptedAnswers": [
+            "-22"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "missed_a_step",
+              "match": [
+                "-16"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_direction",
+              "match": [
+                "-10",
+                "-40",
+                "22"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa4_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "A submarine is at -30 m. It rises 14 m, then dives 12 m. What is its final position in metres? Type only the integer."
+          },
+          "acceptedAnswers": [
+            "-28"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "missed_a_step",
+              "match": [
+                "-16"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_direction",
+              "match": [
+                "-4",
+                "-56",
+                "28"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "7"
+      ],
+      "tutorNote": {
+        "rationale": "Part B (linear equations): solves a one-step equation by using the inverse operation on both sides.",
+        "source": "Mathematics Form 1 (DLP KP2027): Rational Numbers and Algebraic Balance"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_inverse",
+          "match": [
+            "25"
+          ],
+          "hint": "To undo adding, subtract the same number from both sides."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Do the opposite operation to both sides so that x is left on its own."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb1_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Solve for x: x - 5 = 12. Type only the value of x."
+          },
+          "acceptedAnswers": [
+            "17"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_inverse",
+              "match": [
+                "7"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb1_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Solve for x: x + 13 = 21. Type only the value of x."
+          },
+          "acceptedAnswers": [
+            "8"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_inverse",
+              "match": [
+                "34"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "9"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: solves a one-step equation with a coefficient by dividing both sides.",
+        "source": "Mathematics Form 1 (DLP KP2027): Rational Numbers and Algebraic Balance"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "subtracted_instead",
+          "match": [
+            "40"
+          ],
+          "hint": "The number in front of x multiplies x. Undo multiplying by dividing."
+        },
+        {
+          "misconceptionId": "multiplied_instead",
+          "match": [
+            "225"
+          ],
+          "hint": "Divide both sides by the coefficient; do not multiply."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "x is multiplied by a number, so divide both sides by that same number."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb2_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Solve for x: 7x = 56. Type only the value of x."
+          },
+          "acceptedAnswers": [
+            "8"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "subtracted_instead",
+              "match": [
+                "49"
+              ]
+            },
+            {
+              "misconceptionId": "multiplied_instead",
+              "match": [
+                "392"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb2_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Solve for x: 6x = 72. Type only the value of x."
+          },
+          "acceptedAnswers": [
+            "12"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "subtracted_instead",
+              "match": [
+                "66"
+              ]
+            },
+            {
+              "misconceptionId": "multiplied_instead",
+              "match": [
+                "432"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb3",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "7"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: solves a two-step linear equation (inverse of + or -, then inverse of ×).",
+        "source": "Mathematics Form 1 (DLP KP2027): Rational Numbers and Algebraic Balance"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "forgot_division",
+          "match": [
+            "21"
+          ],
+          "hint": "After removing the constant, you still need to divide by the coefficient of x."
+        },
+        {
+          "misconceptionId": "wrong_inverse",
+          "match": [
+            "37"
+          ],
+          "hint": "To undo adding, subtract from both sides; to undo subtracting, add to both sides."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Undo the constant on both sides first, then divide both sides by the coefficient of x."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb3_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Solve for x: 4x - 5 = 31. Type only the value of x."
+          },
+          "acceptedAnswers": [
+            "9"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "forgot_division",
+              "match": [
+                "36"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_inverse",
+              "match": [
+                "26"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb3_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Solve for x: 2x + 11 = 35. Type only the value of x."
+          },
+          "acceptedAnswers": [
+            "12"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "forgot_division",
+              "match": [
+                "24"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_inverse",
+              "match": [
+                "46"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb4",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "9"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: forms a linear equation from words and solves it.",
+        "source": "Mathematics Form 1 (DLP KP2027): Rational Numbers and Algebraic Balance"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "forgot_division",
+          "match": [
+            "36"
+          ],
+          "hint": "After undoing the subtraction, divide by the multiplier as well."
+        },
+        {
+          "misconceptionId": "wrong_inverse",
+          "match": [
+            "5.5"
+          ],
+          "hint": "Undo the steps in reverse order, using the opposite operation each time."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Write an equation with x for the unknown, then undo each step in reverse order."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb4_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Mei Ling buys 3 pens of the same price and a ruler for RM5. She pays RM23 altogether. What is the price of each pen in RM? Type only the number."
+          },
+          "acceptedAnswers": [
+            "6",
+            "RM6",
+            "RM 6"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "forgot_division",
+              "match": [
+                "18"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_inverse",
+              "match": [
+                "9.33"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb4_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Twice a number plus 13 equals 35. What is the number? Type only the number."
+          },
+          "acceptedAnswers": [
+            "11"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "forgot_division",
+              "match": [
+                "22"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_inverse",
+              "match": [
+                "24"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch3",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "-6"
+      ],
+      "tutorNote": {
+        "rationale": "Challenge: mixes Part A (operations on negative integers) with Part B (two-step linear equations).",
+        "source": "Mathematics Form 1 (DLP KP2027): Rational Numbers and Algebraic Balance"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "sign_error",
+          "match": [
+            "6"
+          ],
+          "hint": "A negative number divided by a positive number gives a negative result."
+        },
+        {
+          "misconceptionId": "wrong_first_step",
+          "match": [
+            "2/3",
+            "0.67"
+          ],
+          "hint": "To undo adding, subtract from both sides. A negative minus a positive moves further left."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Undo the constant on both sides using integer rules, then divide by the coefficient of x and check the sign."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch3_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Solve for x: 4x + 9 = -11. Type only the value of x."
+          },
+          "acceptedAnswers": [
+            "-5"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "sign_error",
+              "match": [
+                "5"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_first_step",
+              "match": [
+                "-1/2",
+                "-0.5"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch3_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Solve for x: 2x - 3 = -17. Type only the value of x."
+          },
+          "acceptedAnswers": [
+            "-7"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "sign_error",
+              "match": [
+                "7"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_first_step",
+              "match": [
+                "-10"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz2",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "19"
+      ],
+      "tutorNote": {
+        "rationale": "Wrap-up: finds the difference between a negative and a positive integer in a weather context.",
+        "source": "Mathematics Form 1 (DLP KP2027): Rational Numbers and Algebraic Balance"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "subtracted_magnitudes",
+          "match": [
+            "5",
+            "-5"
+          ],
+          "hint": "Count up from the low value to zero, then from zero to the high value."
+        },
+        {
+          "misconceptionId": "negative_difference",
+          "match": [
+            "-19"
+          ],
+          "hint": "The question asks how much warmer, so the change is an increase."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Count the steps from the low value up to zero, then from zero up to the high value."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "A diver at -14 m swims straight up to a boat deck 3 m above sea level. How many metres does the diver travel?",
+            "options": [
+              "17",
+              "11",
+              "-11",
+              "-17"
+            ]
+          },
+          "acceptedAnswers": [
+            "17"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "subtracted_magnitudes",
+              "match": [
+                "11",
+                "-11"
+              ]
+            },
+            {
+              "misconceptionId": "negative_difference",
+              "match": [
+                "-17"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "In a desert, the lowest temperature in a day is -9 °C and the highest is 15 °C. What is the difference in degrees Celsius?",
+            "options": [
+              "24",
+              "6",
+              "-6",
+              "-24"
+            ]
+          },
+          "acceptedAnswers": [
+            "24"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "subtracted_magnitudes",
+              "match": [
+                "6",
+                "-6"
+              ]
+            },
+            {
+              "misconceptionId": "negative_difference",
+              "match": [
+                "-24"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz3",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "4",
+        "RM4",
+        "RM 4"
+      ],
+      "tutorNote": {
+        "rationale": "Wrap-up: forms and solves a two-step linear equation in a shopping context.",
+        "source": "Mathematics Form 1 (DLP KP2027): Rational Numbers and Algebraic Balance"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "forgot_fixed_charge",
+          "match": [
+            "4.6",
+            "4.60"
+          ],
+          "hint": "Take away the fixed charge from the total before you divide."
+        },
+        {
+          "misconceptionId": "forgot_division",
+          "match": [
+            "20"
+          ],
+          "hint": "After removing the fixed charge, divide by the number of items."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Write the total as an equation, undo the fixed charge on both sides, then divide."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz3_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "A taxi charges RM3 to start plus RM2 for each km. Siva's trip costs RM19. How many km long is the trip? Type only the number."
+          },
+          "acceptedAnswers": [
+            "8"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "forgot_fixed_charge",
+              "match": [
+                "9.5"
+              ]
+            },
+            {
+              "misconceptionId": "forgot_division",
+              "match": [
+                "16"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz3_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "A gym charges RM20 to join plus RM15 for each month. Ali pays RM110 in total. For how many months has he paid? Type only the number."
+          },
+          "acceptedAnswers": [
+            "6"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "forgot_fixed_charge",
+              "match": [
+                "7.33"
+              ]
+            },
+            {
+              "misconceptionId": "forgot_division",
+              "match": [
+                "90"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz4",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "-7"
+      ],
+      "tutorNote": {
+        "rationale": "Wrap-up: multiplies and adds integers (positive and negative marks) in a quiz-scoring context.",
+        "source": "Mathematics Form 1 (DLP KP2027): Rational Numbers and Algebraic Balance"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "ignored_negative",
+          "match": [
+            "23"
+          ],
+          "hint": "Wrong answers take marks away. Treat them as a negative total."
+        },
+        {
+          "misconceptionId": "sign_error",
+          "match": [
+            "7"
+          ],
+          "hint": "Compare the marks gained with the marks lost: which is bigger?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Work out the marks gained and the marks lost, then combine a positive and a negative integer."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz4_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "In a quiz, each correct answer gives +5 marks and each wrong answer gives -3 marks. Siva gets 2 correct and 6 wrong. What is his total score? Type only the integer."
+          },
+          "acceptedAnswers": [
+            "-8"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "ignored_negative",
+              "match": [
+                "28"
+              ]
+            },
+            {
+              "misconceptionId": "sign_error",
+              "match": [
+                "8"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz4_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "In a game, each win gives +6 points and each loss gives -4 points. Ali has 2 wins and 9 losses. What is his total score? Type only the integer."
+          },
+          "acceptedAnswers": [
+            "-24"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "ignored_negative",
+              "match": [
+                "48"
+              ]
+            },
+            {
+              "misconceptionId": "sign_error",
+              "match": [
+                "24"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "tb1",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "open_reflection"
+      ],
+      "tutorNote": {
+        "rationale": "Teach-back: Joseph explains the chapter method (balance steps plus integer rules) in his own words.",
+        "source": "Mathematics Form 1 (DLP KP2027): Rational Numbers and Algebraic Balance"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Good thinking! Start with the first step you would take, then explain the next one. Your own words are all that is needed."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "tb1_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Explain in your own words how you keep an equation balanced while you solve it, and how negative numbers change your working.",
+            "clarification": "Describe the steps as if teaching a classmate: how you keep the equation balanced, and how you handle negative numbers on the way."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "tb1_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Explain in your own words the steps for solving a two-step equation, and the rules you use when the numbers are negative.",
+            "clarification": "Describe the steps as if teaching a classmate: how you keep the equation balanced, and how you handle negative numbers on the way."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
     }
   ]
 }

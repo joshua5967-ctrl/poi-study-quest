@@ -824,6 +824,1471 @@
           ]
         }
       ]
+    },
+    {
+      "questionId": "wu2",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "Measuring cylinder"
+      ],
+      "tutorNote": {
+        "rationale": "Warm-up: recalls measuring instruments needed to record the responding variable in an investigation.",
+        "source": "Science Form 1 Synergy (DLP KP2027) Chapter 1: Introduction to Scientific Investigation"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_instrument",
+          "match": [
+            "Thermometer",
+            "Stopwatch",
+            "Metre rule"
+          ],
+          "hint": "Name the physical quantity first, then pick the instrument built to measure it."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Name the physical quantity first, then pick the instrument built to measure it."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which instrument measures the time taken for 10 swings of a pendulum?",
+            "options": [
+              "Stopwatch",
+              "Measuring cylinder",
+              "Thermometer",
+              "Metre rule"
+            ]
+          },
+          "acceptedAnswers": [
+            "Stopwatch"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_instrument",
+              "match": [
+                "Measuring cylinder",
+                "Thermometer",
+                "Metre rule"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which instrument measures the mass of a small stone?",
+            "options": [
+              "Beam balance",
+              "Measuring cylinder",
+              "Thermometer",
+              "Metre rule"
+            ]
+          },
+          "acceptedAnswers": [
+            "Beam balance"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_instrument",
+              "match": [
+                "Measuring cylinder",
+                "Thermometer",
+                "Metre rule"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "wu3",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "metre",
+        "meter",
+        "metres",
+        "meters",
+        "m"
+      ],
+      "tutorNote": {
+        "rationale": "Warm-up: recalls SI base units used when recording data in an investigation.",
+        "source": "Science Form 1 Synergy (DLP KP2027) Chapter 1: Introduction to Scientific Investigation"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "non_si_unit",
+          "match": [
+            "cm",
+            "km",
+            "mm",
+            "centimetre",
+            "inch",
+            "foot"
+          ],
+          "hint": "That unit is used in daily life, but it is not the SI base unit. Recall the table of base quantities."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Recall the table of base quantities and their SI units in your textbook."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu3_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "What is the SI unit of time? Type the full name or the symbol."
+          },
+          "acceptedAnswers": [
+            "second",
+            "seconds",
+            "s"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "non_si_unit",
+              "match": [
+                "minute",
+                "min",
+                "hour",
+                "h"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu3_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "What is the SI unit of temperature? Type the full name or the symbol."
+          },
+          "acceptedAnswers": [
+            "kelvin",
+            "K"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "non_si_unit",
+              "match": [
+                "celsius",
+                "degree celsius",
+                "C",
+                "fahrenheit"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Angle of the ramp"
+      ],
+      "tutorNote": {
+        "rationale": "Teaches the three variable types and checks the manipulated variable in a new context.",
+        "source": "Science Form 1 Synergy (DLP KP2027) Chapter 1: Introduction to Scientific Investigation"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "picked_rv",
+          "match": [
+            "Distance the marble rolls"
+          ],
+          "hint": "That is the result being measured. Look for the factor set to different values on purpose."
+        },
+        {
+          "misconceptionId": "picked_cv",
+          "match": [
+            "Mass of the marble",
+            "Type of floor surface"
+          ],
+          "hint": "That factor stays the same in every trial. Look for the one that is deliberately changed."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Look for the factor the student deliberately sets to different values before measuring."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling tests how the mass of salt (5 g, 10 g, 15 g) dissolved in 200 ml of water affects its boiling point. Which factor is the manipulated variable?",
+            "options": [
+              "Mass of salt added",
+              "Boiling point of the water",
+              "Volume of water used",
+              "Type of beaker"
+            ]
+          },
+          "acceptedAnswers": [
+            "Mass of salt added"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "picked_rv",
+              "match": [
+                "Boiling point of the water"
+              ]
+            },
+            {
+              "misconceptionId": "picked_cv",
+              "match": [
+                "Volume of water used",
+                "Type of beaker"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva tests how the colour of a container (black, white, silver) affects how fast hot water in it cools. Which factor is the manipulated variable?",
+            "options": [
+              "Colour of the container",
+              "Rate of cooling of the water",
+              "Starting volume of water",
+              "Room temperature"
+            ]
+          },
+          "acceptedAnswers": [
+            "Colour of the container"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "picked_rv",
+              "match": [
+                "Rate of cooling of the water"
+              ]
+            },
+            {
+              "misconceptionId": "picked_cv",
+              "match": [
+                "Starting volume of water",
+                "Room temperature"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Height of the bounce"
+      ],
+      "tutorNote": {
+        "rationale": "Checks identification of the responding variable.",
+        "source": "Science Form 1 Synergy (DLP KP2027) Chapter 1: Introduction to Scientific Investigation"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "picked_mv",
+          "match": [
+            "Height of the drop"
+          ],
+          "hint": "That is what Aisyah changes on purpose. Look for what she records as a result."
+        },
+        {
+          "misconceptionId": "picked_cv",
+          "match": [
+            "Type of ball",
+            "Floor surface"
+          ],
+          "hint": "That factor is kept the same. Look for the reading taken after each change."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "What reading is recorded after each change is made?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali grows bean seedlings with 0, 2 and 4 hours of light a day and measures how tall they grow after a week. Which factor is the responding variable?",
+            "options": [
+              "Height of the seedlings",
+              "Hours of light a day",
+              "Type of soil",
+              "Volume of water given"
+            ]
+          },
+          "acceptedAnswers": [
+            "Height of the seedlings"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "picked_mv",
+              "match": [
+                "Hours of light a day"
+              ]
+            },
+            {
+              "misconceptionId": "picked_cv",
+              "match": [
+                "Type of soil",
+                "Volume of water given"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva wraps cups of hot water in 1, 2 and 3 layers of cloth and records the temperature of the water after 10 minutes. Which factor is the responding variable?",
+            "options": [
+              "Final water temperature",
+              "Number of cloth layers",
+              "Starting volume of water",
+              "Type of cup"
+            ]
+          },
+          "acceptedAnswers": [
+            "Final water temperature"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "picked_mv",
+              "match": [
+                "Number of cloth layers"
+              ]
+            },
+            {
+              "misconceptionId": "picked_cv",
+              "match": [
+                "Starting volume of water",
+                "Type of cup"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa3",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "The heavier the load, the longer the stretch."
+      ],
+      "tutorNote": {
+        "rationale": "Checks that a hypothesis states the MV-to-RV relationship in the correct direction.",
+        "source": "Science Form 1 Synergy (DLP KP2027) Chapter 1: Introduction to Scientific Investigation"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "reversed_relationship",
+          "match": [
+            "The longer the stretch, the heavier the load."
+          ],
+          "hint": "That statement puts the variables the wrong way round. Start with the factor you change."
+        },
+        {
+          "misconceptionId": "not_a_relationship",
+          "match": [
+            "Rubber bands stretch when pulled.",
+            "The load has a mass of 200 g."
+          ],
+          "hint": "That is a fact or reading, not a link between two variables. Look for \"the ... , the ...\" linking what is changed to what is measured."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Find the statement that links what is changed to what is measured, starting with what is changed."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling investigates how the surface area of a wet cloth affects how fast it dries. Which statement is a suitable hypothesis?",
+            "options": [
+              "The larger the surface area, the faster the cloth dries.",
+              "The faster the cloth dries, the larger its surface area.",
+              "Wet cloths are heavier than dry cloths.",
+              "The cloth is made of cotton."
+            ]
+          },
+          "acceptedAnswers": [
+            "The larger the surface area, the faster the cloth dries."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "reversed_relationship",
+              "match": [
+                "The faster the cloth dries, the larger its surface area."
+              ]
+            },
+            {
+              "misconceptionId": "not_a_relationship",
+              "match": [
+                "Wet cloths are heavier than dry cloths.",
+                "The cloth is made of cotton."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva investigates how the height of a ramp affects the speed of a toy car. Which statement is a suitable hypothesis?",
+            "options": [
+              "The higher the ramp, the faster the toy car moves.",
+              "The faster the toy car, the higher the ramp.",
+              "Toy cars have four wheels.",
+              "The ramp is 30 cm high."
+            ]
+          },
+          "acceptedAnswers": [
+            "The higher the ramp, the faster the toy car moves."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "reversed_relationship",
+              "match": [
+                "The faster the toy car, the higher the ramp."
+              ]
+            },
+            {
+              "misconceptionId": "not_a_relationship",
+              "match": [
+                "Toy cars have four wheels.",
+                "The ramp is 30 cm high."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa4",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Mass of soil and volume of water"
+      ],
+      "tutorNote": {
+        "rationale": "Checks identification of constant variables, separating them from the MV and RV.",
+        "source": "Science Form 1 Synergy (DLP KP2027) Chapter 1: Introduction to Scientific Investigation"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "picked_mv",
+          "match": [
+            "Type of soil"
+          ],
+          "hint": "That is the factor being tested, so it must change. Look for factors that stay identical."
+        },
+        {
+          "misconceptionId": "picked_rv",
+          "match": [
+            "Time for water to drain",
+            "Type of soil and drain time"
+          ],
+          "hint": "That is (or includes) the result being measured. Look for factors that stay identical."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Take away the factor being changed and the result being measured. What is left must stay identical."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling tests which brand of battery lasts longest in a torch. Which factors should be kept constant?",
+            "options": [
+              "Type of torch and bulb",
+              "Brand of battery",
+              "Time the torch stays lit",
+              "Battery brand and time lit"
+            ]
+          },
+          "acceptedAnswers": [
+            "Type of torch and bulb"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "picked_mv",
+              "match": [
+                "Brand of battery"
+              ]
+            },
+            {
+              "misconceptionId": "picked_rv",
+              "match": [
+                "Time the torch stays lit",
+                "Battery brand and time lit"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva tests how the volume of water given each day affects the growth of a plant. Which factors should be kept constant?",
+            "options": [
+              "Plant type and amount of light",
+              "Volume of water given",
+              "Height of the plant",
+              "Water volume and plant height"
+            ]
+          },
+          "acceptedAnswers": [
+            "Plant type and amount of light"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "picked_mv",
+              "match": [
+                "Volume of water given"
+              ]
+            },
+            {
+              "misconceptionId": "picked_rv",
+              "match": [
+                "Height of the plant",
+                "Water volume and plant height"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Making a hypothesis"
+      ],
+      "tutorNote": {
+        "rationale": "Teaches the steps of a scientific investigation and places a statement in the correct step.",
+        "source": "Science Form 1 Synergy (DLP KP2027) Chapter 1: Introduction to Scientific Investigation"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "before_after_mixup",
+          "match": [
+            "Drawing a conclusion"
+          ],
+          "hint": "Check the timing: is this done before the experiment or after the results are known?"
+        },
+        {
+          "misconceptionId": "wrong_stage",
+          "match": [
+            "Collecting data",
+            "Identifying the problem"
+          ],
+          "hint": "Think about what is actually being done here and match it to the step."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Ask: is this done before the experiment, during it, or after the results are in?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "After the experiment, Ali plots his results on a graph and looks for a trend. Which step of a scientific investigation is this?",
+            "options": [
+              "Analysing data",
+              "Making a hypothesis",
+              "Identifying the problem",
+              "Planning the experiment"
+            ]
+          },
+          "acceptedAnswers": [
+            "Analysing data",
+            "Analyzing data"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "before_after_mixup",
+              "match": [
+                "Making a hypothesis",
+                "Identifying the problem"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_stage",
+              "match": [
+                "Planning the experiment"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling writes, \"Plants given more fertiliser grew taller, so the hypothesis is accepted.\" Which step of a scientific investigation is this?",
+            "options": [
+              "Drawing a conclusion",
+              "Making a hypothesis",
+              "Collecting data",
+              "Planning the experiment"
+            ]
+          },
+          "acceptedAnswers": [
+            "Drawing a conclusion"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "before_after_mixup",
+              "match": [
+                "Making a hypothesis"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_stage",
+              "match": [
+                "Collecting data",
+                "Planning the experiment"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Planning the investigation"
+      ],
+      "tutorNote": {
+        "rationale": "Checks the order of the steps of a scientific investigation.",
+        "source": "Science Form 1 Synergy (DLP KP2027) Chapter 1: Introduction to Scientific Investigation"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_order",
+          "match": [
+            "Drawing a conclusion",
+            "Writing a report",
+            "Collecting data"
+          ],
+          "hint": "That step happens at a different point. Picture the investigation from start to finish."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Picture the whole investigation from the first question to the final report, and place the steps in time order."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "In a scientific investigation, which step comes right before drawing a conclusion?",
+            "options": [
+              "Analysing and interpreting data",
+              "Making a hypothesis",
+              "Writing a report",
+              "Identifying variables"
+            ]
+          },
+          "acceptedAnswers": [
+            "Analysing and interpreting data",
+            "Analyzing and interpreting data"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_order",
+              "match": [
+                "Making a hypothesis",
+                "Writing a report",
+                "Identifying variables"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which step comes first in a scientific investigation?",
+            "options": [
+              "Identifying the problem",
+              "Making a hypothesis",
+              "Drawing a conclusion",
+              "Collecting data"
+            ]
+          },
+          "acceptedAnswers": [
+            "Identifying the problem"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_order",
+              "match": [
+                "Making a hypothesis",
+                "Drawing a conclusion",
+                "Collecting data"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb3",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "The higher the ramp, the further the car travels."
+      ],
+      "tutorNote": {
+        "rationale": "Interprets a data table to draw a conclusion that matches the trend.",
+        "source": "Science Form 1 Synergy (DLP KP2027) Chapter 1: Introduction to Scientific Investigation"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "reversed_trend",
+          "match": [
+            "The higher the ramp, the shorter the distance."
+          ],
+          "hint": "Check the direction again: as the first value goes up, does the second go up or down?"
+        },
+        {
+          "misconceptionId": "no_trend",
+          "match": [
+            "Ramp height has no effect on distance.",
+            "The car travels 120 cm on every ramp."
+          ],
+          "hint": "The readings are not all the same. Describe how one variable changes with the other."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "As the manipulated variable goes up, see whether the responding variable goes up, goes down or stays the same."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva’s results: 1 layer of cloth, water at 60 °C after 10 minutes; 2 layers, 65 °C; 3 layers, 70 °C. Which conclusion fits the data?",
+            "options": [
+              "The more cloth layers, the higher the final temperature.",
+              "The more cloth layers, the lower the final temperature.",
+              "Cloth layers do not affect the temperature.",
+              "The water always ends at 60 °C."
+            ]
+          },
+          "acceptedAnswers": [
+            "The more cloth layers, the higher the final temperature."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "reversed_trend",
+              "match": [
+                "The more cloth layers, the lower the final temperature."
+              ]
+            },
+            {
+              "misconceptionId": "no_trend",
+              "match": [
+                "Cloth layers do not affect the temperature.",
+                "The water always ends at 60 °C."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah’s results: 0 g salt, ice melts in 30 minutes; 5 g salt, 20 minutes; 10 g salt, 12 minutes. Which conclusion fits the data?",
+            "options": [
+              "The more salt added, the faster the ice melts.",
+              "The more salt added, the slower the ice melts.",
+              "Salt has no effect on how ice melts.",
+              "Ice always melts in 20 minutes."
+            ]
+          },
+          "acceptedAnswers": [
+            "The more salt added, the faster the ice melts."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "reversed_trend",
+              "match": [
+                "The more salt added, the slower the ice melts."
+              ]
+            },
+            {
+              "misconceptionId": "no_trend",
+              "match": [
+                "Salt has no effect on how ice melts.",
+                "Ice always melts in 20 minutes."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb4",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Use several plants in each group"
+      ],
+      "tutorNote": {
+        "rationale": "Checks how to improve the reliability and accuracy of results in an investigation.",
+        "source": "Science Form 1 Synergy (DLP KP2027) Chapter 1: Introduction to Scientific Investigation"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "unfair_change",
+          "match": [
+            "Use a different fertiliser",
+            "Give the fertilised plant more water"
+          ],
+          "hint": "That change adds a new difference between the setups, which makes the test less fair."
+        },
+        {
+          "misconceptionId": "less_data",
+          "match": [
+            "Measure the plants only once"
+          ],
+          "hint": "That gives less or rougher data. Trustworthy results need more care, not less."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Think about how scientists make results trustworthy: careful measuring, enough samples and repeats."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling times how long an ice cube takes to melt, but she does each setup only once. Which change would make her results more reliable?",
+            "options": [
+              "Repeat each test and average",
+              "Use a bigger beaker for one",
+              "Change two variables at once",
+              "Keep only the fastest time"
+            ]
+          },
+          "acceptedAnswers": [
+            "Repeat each test and average"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "unfair_change",
+              "match": [
+                "Use a bigger beaker for one",
+                "Change two variables at once"
+              ]
+            },
+            {
+              "misconceptionId": "less_data",
+              "match": [
+                "Keep only the fastest time"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva measures the height of his plants by looking at them from far away. Which change would make his readings more accurate?",
+            "options": [
+              "Use a ruler at eye level",
+              "Use a different plant type",
+              "Guess the height faster",
+              "Measure only the tallest plant"
+            ]
+          },
+          "acceptedAnswers": [
+            "Use a ruler at eye level"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "unfair_change",
+              "match": [
+                "Use a different plant type"
+              ]
+            },
+            {
+              "misconceptionId": "less_data",
+              "match": [
+                "Guess the height faster",
+                "Measure only the tallest plant"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch3",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "The hypothesis is accepted."
+      ],
+      "tutorNote": {
+        "rationale": "Mixes Part A and Part B: checks fairness of variables, then uses data to accept or reject a hypothesis.",
+        "source": "Science Form 1 Synergy (DLP KP2027) Chapter 1: Introduction to Scientific Investigation"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_decision",
+          "match": [
+            "The hypothesis is rejected.",
+            "The test is unfair."
+          ],
+          "hint": "Look again: was only one factor changed, and do the results show the link the hypothesis described?"
+        },
+        {
+          "misconceptionId": "variable_mixup",
+          "match": [
+            "Height is the manipulated variable."
+          ],
+          "hint": "Recheck the roles: which factor was set on purpose, and which was measured?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "First check that only one factor was changed. Then see whether the results show the link the hypothesis described."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling’s hypothesis: \"The heavier the pendulum bob, the shorter the time for 10 swings.\" Results: 50 g, 14 s; 100 g, 14 s; 150 g, 14 s. String length and angle were the same. Which statement is correct?",
+            "options": [
+              "The hypothesis is rejected.",
+              "The hypothesis is accepted.",
+              "Time is the manipulated variable.",
+              "Mass is the responding variable."
+            ]
+          },
+          "acceptedAnswers": [
+            "The hypothesis is rejected."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_decision",
+              "match": [
+                "The hypothesis is accepted."
+              ]
+            },
+            {
+              "misconceptionId": "variable_mixup",
+              "match": [
+                "Time is the manipulated variable.",
+                "Mass is the responding variable."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva’s hypothesis: \"The higher the water temperature, the faster sugar dissolves.\" Results: 30 °C, 60 s; 50 °C, 40 s; 70 °C, 20 s. But he used more sugar in the 30 °C beaker. Which statement is correct?",
+            "options": [
+              "The test is unfair.",
+              "The hypothesis is accepted.",
+              "Temperature is the responding variable.",
+              "Time is the manipulated variable."
+            ]
+          },
+          "acceptedAnswers": [
+            "The test is unfair."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_decision",
+              "match": [
+                "The hypothesis is accepted."
+              ]
+            },
+            {
+              "misconceptionId": "variable_mixup",
+              "match": [
+                "Temperature is the responding variable.",
+                "Time is the manipulated variable."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz2",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "Oven temperature"
+      ],
+      "tutorNote": {
+        "rationale": "Transfers identifying constant variables to a home-cooking investigation.",
+        "source": "Science Form 1 Synergy (DLP KP2027) Chapter 1: Introduction to Scientific Investigation"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "picked_mv",
+          "match": [
+            "Amount of baking powder"
+          ],
+          "hint": "That is the factor being tested, so it must change. Look for one that stays identical."
+        },
+        {
+          "misconceptionId": "picked_rv",
+          "match": [
+            "Height the cake rises"
+          ],
+          "hint": "That is the result being measured. Look for one that stays identical."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Take away the factor being changed and the result being measured. Which factor is left?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva wants to find out whether the type of football boot affects how far he can kick a ball. Which factor must he keep the same?",
+            "options": [
+              "Type of ball used",
+              "Type of football boot",
+              "Distance the ball travels"
+            ]
+          },
+          "acceptedAnswers": [
+            "Type of ball used"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "picked_mv",
+              "match": [
+                "Type of football boot"
+              ]
+            },
+            {
+              "misconceptionId": "picked_rv",
+              "match": [
+                "Distance the ball travels"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah wants to find out whether watering in the morning or the evening affects how fast her chilli plants grow. Which factor must she keep the same?",
+            "options": [
+              "Amount of water given",
+              "Time of day watered",
+              "Growth of the chilli plants"
+            ]
+          },
+          "acceptedAnswers": [
+            "Amount of water given"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "picked_mv",
+              "match": [
+                "Time of day watered"
+              ]
+            },
+            {
+              "misconceptionId": "picked_rv",
+              "match": [
+                "Growth of the chilli plants"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz3",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "5",
+        "five"
+      ],
+      "tutorNote": {
+        "rationale": "Applies data interpretation and prediction to an everyday device test.",
+        "source": "Science Form 1 Synergy (DLP KP2027) Chapter 1: Introduction to Scientific Investigation"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "copied_last_value",
+          "match": [
+            "8"
+          ],
+          "hint": "The pattern keeps going, so the next value is different. Work out the change for each step."
+        },
+        {
+          "misconceptionId": "wrong_step_size",
+          "match": [
+            "2",
+            "6"
+          ],
+          "hint": "Check the change between each pair of readings again and apply it once more."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Find how much the result changes for each equal step, then apply that change once more."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz3_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Mei Ling tests a toy car: from a 15 cm high ramp it travels 35 cm, from 30 cm it travels 70 cm, and from 45 cm it travels 105 cm. If the pattern continues, how far will it travel from a 60 cm ramp? Type only the number of cm."
+          },
+          "acceptedAnswers": [
+            "140",
+            "one hundred and forty",
+            "one hundred forty"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "copied_last_value",
+              "match": [
+                "105"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_step_size",
+              "match": [
+                "120",
+                "175"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz3_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Siva hangs loads on a spring: 100 g gives a 4 cm stretch, 200 g gives 8 cm and 300 g gives 12 cm. If the pattern continues, what is the stretch for 500 g? Type only the number of cm."
+          },
+          "acceptedAnswers": [
+            "20",
+            "twenty"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "copied_last_value",
+              "match": [
+                "12"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_step_size",
+              "match": [
+                "16",
+                "24"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz4",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "Same-size sponges in equal water"
+      ],
+      "tutorNote": {
+        "rationale": "Transfers fair-test planning to checking a product claim.",
+        "source": "Science Form 1 Synergy (DLP KP2027) Chapter 1: Introduction to Scientific Investigation"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "extra_variable",
+          "match": [
+            "A big Super Sponge and a small one",
+            "Dip one for 1 min, one for 5 min"
+          ],
+          "hint": "That plan lets a second factor differ, so you cannot tell what caused the result."
+        },
+        {
+          "misconceptionId": "no_comparison",
+          "match": [
+            "Test only the Super Sponge"
+          ],
+          "hint": "With only one setup there is nothing to compare against."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Check that only the factor being compared differs, and everything else is kept equal."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali wants to know if hot water dissolves a Milo cube faster than cold water. Which plan is a fair test?",
+            "options": [
+              "Same Milo and stirring",
+              "Stir the hot cup more",
+              "Use more Milo in the cold cup",
+              "Test the hot cup only"
+            ]
+          },
+          "acceptedAnswers": [
+            "Same Milo and stirring"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "extra_variable",
+              "match": [
+                "Stir the hot cup more",
+                "Use more Milo in the cold cup"
+              ]
+            },
+            {
+              "misconceptionId": "no_comparison",
+              "match": [
+                "Test the hot cup only"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling wants to find out which of two paper towel brands is stronger when wet. Which plan is a fair test?",
+            "options": [
+              "Same-size sheets, equally wet",
+              "A bigger sheet of Brand A",
+              "Wet only Brand B",
+              "Test only Brand A"
+            ]
+          },
+          "acceptedAnswers": [
+            "Same-size sheets, equally wet"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "extra_variable",
+              "match": [
+                "A bigger sheet of Brand A",
+                "Wet only Brand B"
+              ]
+            },
+            {
+              "misconceptionId": "no_comparison",
+              "match": [
+                "Test only Brand A"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "tb1",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "open_reflection"
+      ],
+      "tutorNote": {
+        "rationale": "Teach-back: Joseph explains variables and fair-test planning in his own words.",
+        "source": "Science Form 1 Synergy (DLP KP2027) Chapter 1: Introduction to Scientific Investigation"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Good effort! Pick one simple investigation and walk through what you would change, measure and keep the same."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "tb1_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Explain in your own words how you would carry out a scientific investigation from start to finish.",
+            "clarification": "Say what you change, what you measure and what you keep the same, using one small example."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "tb1_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Explain in your own words how you decide whether a hypothesis is accepted or rejected.",
+            "clarification": "Say what you change, what you measure and what you keep the same, using one small example."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
     }
   ]
 }

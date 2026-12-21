@@ -225,6 +225,312 @@
           }
         }
       }
+    },
+    {
+      "questionId": "wu2",
+      "role": "diagnostic",
+      "preStep": "Remember: with he, she or it, a Present Simple verb gets -s or -es, like \"she watches\" or \"he plays\".",
+      "prompt": {
+        "kind": "choice",
+        "text": "My brother ____ to school by bus every day.",
+        "options": [
+          "goes",
+          "go",
+          "going",
+          "is go"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Check the subject before you choose the verb.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "wu3",
+      "role": "diagnostic",
+      "preStep": "Question words have jobs. \"Who\" asks about a person, \"When\" asks about time and \"Where\" asks about a place.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Mei Ling wants to know the country of a new classmate. Which question should she ask?",
+        "options": [
+          "Where are you from?",
+          "How old are you?",
+          "What is your name?",
+          "When is your birthday?"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Pick the question that asks about a place.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa1",
+      "role": "practice",
+      "preStep": "A country is a place. A nationality word describes a person from that place. Many nationality words end in -n, -an, -ian or -ese. Example: \"Jun is from Korea. He is Korean.\" and \"Linh is from Vietnam. She is Vietnamese.\" Both kinds of words start with a capital letter.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Ali is from Indonesia. He is ____.",
+        "options": [
+          "Indonesian",
+          "Indonesia",
+          "Indonesias",
+          "Indonese"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Change the country name into a word for a person.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa2",
+      "role": "practice",
+      "preStep": "Tip: look at the country, then think of the word for a person from there. Some of these words end in -ese, and some are short. Start with a capital letter.",
+      "prompt": {
+        "kind": "text",
+        "text": "Type the nationality word only. Hana is from Japan. She is ____.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: use the Quick Rule one step at a time.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa3",
+      "role": "practice",
+      "preStep": "Tip: after \"from\" we need the country. After \"He is\" or \"She is\" we need the nationality word.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Which sentences about Tom are correct?",
+        "options": [
+          "Tom is from England. He is English.",
+          "Tom is from English. He is England.",
+          "Tom is from England. He is England.",
+          "Tom is from English. He is English."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Check each word after \"from\" and after \"is\".",
+          "params": {
+            "scene": "library"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa4",
+      "role": "practice",
+      "preStep": "Tip: find the country in the sentence first. Some nationality words are special and look quite different from the country name.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Maria lives in Manila, the capital of the Philippines. She is ____.",
+        "options": [
+          "Filipino",
+          "Philippines",
+          "Philippinese",
+          "Philippian"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Find the country, then the word for a person from it.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb1",
+      "role": "practice",
+      "preStep": "Adverbs of frequency tell how often: always (every time), usually, often, sometimes, never (not at all). Put the adverb BEFORE the action verb. Example: \"Kak Lina often cycles to the market.\" Not: \"Kak Lina cycles often to the market.\"",
+      "prompt": {
+        "kind": "choice",
+        "text": "Which sentence has the frequency word in the right place?",
+        "options": [
+          "Siva often plays chess with his dad.",
+          "Siva plays often chess with his dad.",
+          "Siva often play chess with his dad.",
+          "Often Siva chess plays with his dad."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Find the action verb, then check where the frequency word sits.",
+          "params": {
+            "scene": "habit-loop"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb2",
+      "role": "practice",
+      "preStep": "Tip: turn the time clue into \"how many times out of ten\", then match it to the frequency scale from every time down to not at all.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Ali goes swimming on almost every Saturday, but not all of them. He ____ goes swimming.",
+        "options": [
+          "usually",
+          "always",
+          "never"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "How often does it happen? Use the clue.",
+          "params": {
+            "scene": "habit-loop"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb3",
+      "role": "practice",
+      "preStep": "Tip: with am, is or are, the frequency word comes AFTER that verb. Example: \"Pak Abu is often busy.\"",
+      "prompt": {
+        "kind": "choice",
+        "text": "Which sentence about Ali is correct?",
+        "options": [
+          "Ali is always on time for school.",
+          "Ali always is on time for school.",
+          "Ali is on time always for school.",
+          "Always Ali is on time for school."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Look for am, is or are in each sentence.",
+          "params": {
+            "scene": "clock-club"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb4",
+      "role": "practice",
+      "preStep": "Tip: copy the sentence and add the word in brackets. It goes before an action verb, or after am, is or are.",
+      "prompt": {
+        "kind": "text",
+        "text": "Add the word in brackets and type the whole sentence: \"Siva walks to school.\" (always)",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: use the new idea step by step.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch3",
+      "role": "stretch",
+      "preStep": "Check three things: a nationality word for the person, the frequency word in the right place, and the -s ending on the verb.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Which sentence about Kenji is completely correct?",
+        "options": [
+          "Kenji is Japanese and he often eats sushi.",
+          "Kenji is Japan and he often eats sushi.",
+          "Kenji is Japanese and he eats often sushi.",
+          "Kenji is Japanese and he often eat sushi."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Check the nationality word, the frequency word and the verb.",
+          "params": {
+            "scene": "canteen"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz2",
+      "role": "transfer",
+      "preStep": "Read the pen-pal letter. Find the country, then think of the word for a person from there. Check each sentence against the letter.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Pen-pal letter: \"Hi! I'm Emma. I live in Toronto, Canada. I usually ride my bike to school.\" Which sentence about Emma is true?",
+        "options": [
+          "She is Canadian.",
+          "She is British.",
+          "She never rides a bike.",
+          "She lives in London."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Read the letter carefully before you choose.",
+          "params": {
+            "scene": "library"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz3",
+      "role": "transfer",
+      "preStep": "7 out of 7 days is every day. 0 out of 7 days is not at all. Most days, but not all, is in between.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Siva's habit chart: brushes his teeth 7 out of 7 days; plays video games 0 out of 7 days. Which sentence is correct?",
+        "options": [
+          "Siva always brushes his teeth.",
+          "Siva never brushes his teeth.",
+          "Siva always plays video games.",
+          "Siva brushes always his teeth."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Turn each number of days into a frequency word.",
+          "params": {
+            "scene": "habit-loop"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz4",
+      "role": "transfer",
+      "preStep": "A nationality word can describe things too, like \"Korean food\" or \"Japanese cars\". It still starts with a capital letter.",
+      "prompt": {
+        "kind": "text",
+        "text": "At the school food fair, one stall sells food from Italy. Type one word to finish its sign: \"____ Pizza\".",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Chapter quiz: show what you learned today.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "tb1",
+      "role": "transfer",
+      "preStep": "Think about the whole chapter: country and nationality words, and how often we do things.",
+      "prompt": {
+        "kind": "reflection",
+        "text": "Explain in your own words how to say where someone is from and how often they do something.",
+        "clarification": "In simple words: tell how you change a country name into a word for a person, and where you put words like always or never in a sentence. Give one example of your own.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Teach-back: explain it in your own words.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
     }
   ]
 }

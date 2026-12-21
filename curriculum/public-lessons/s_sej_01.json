@@ -371,6 +371,553 @@
           ]
         }
       }
+    },
+    {
+      "questionId": "wu2",
+      "role": "diagnostic",
+      "preStep": "Unit masa yang panjang dalam sejarah ialah dekad, abad dan alaf. Setiap unit mewakili bilangan tahun yang berbeza.",
+      "prompt": {
+        "kind": "text",
+        "text": "Berapakah bilangan tahun dalam satu alaf? Taip nombor sahaja.",
+        "support": {
+          "audioText": "Berapakah bilangan tahun dalam satu alaf? Taip nombor sahaja.",
+          "englishGuide": "How many years are there in one millennium? Type only the number.",
+          "glossary": [
+            {
+              "term": "alaf",
+              "en": "millennium"
+            },
+            {
+              "term": "bilangan",
+              "en": "number / count"
+            },
+            {
+              "term": "unit masa",
+              "en": "unit of time"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Memanaskan badan: ingat apa yang anda sudah tahu.",
+          "params": {
+            "scene": "timeline-scroll"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "wu3",
+      "role": "diagnostic",
+      "preStep": "Sumber sejarah terbahagi kepada dua: bahan asal dari zaman peristiwa, dan bahan yang ditulis kemudian oleh pengkaji.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Manakah contoh sumber sekunder?",
+        "options": [
+          "Batu bersurat asli",
+          "Buku rujukan sejarah",
+          "Duit syiling purba"
+        ],
+        "support": {
+          "audioText": "Manakah contoh sumber sekunder?",
+          "englishGuide": "Which is an example of a secondary source?",
+          "glossary": [
+            {
+              "term": "sumber sekunder",
+              "en": "secondary source"
+            },
+            {
+              "term": "batu bersurat",
+              "en": "inscribed stone"
+            },
+            {
+              "term": "purba",
+              "en": "ancient"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Memanaskan badan: ingat apa yang anda sudah tahu.",
+          "params": {
+            "scene": "timeline-scroll"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa1",
+      "role": "practice",
+      "preStep": "Tahun Masihi (M) dikira selepas kelahiran Nabi Isa AS. Tahun sebelumnya ditulis SM dan dikira ke belakang, jadi nombor SM yang lebih besar adalah lebih awal. Semua tahun SM berlaku sebelum tahun M. Mencari abad: buang dua digit akhir tahun, kemudian tambah satu (jika dua digit akhir bukan 00). Contoh: 450 SM lebih awal daripada 320 SM. Contoh abad: tahun 1786 menjadi 17 + 1, iaitu abad ke-18.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Antara tahun berikut, manakah yang paling awal?",
+        "options": [
+          "120 SM",
+          "250 SM",
+          "80 M",
+          "300 M"
+        ],
+        "support": {
+          "audioText": "Antara tahun berikut, manakah yang paling awal?",
+          "englishGuide": "Which of these years is the earliest?",
+          "glossary": [
+            {
+              "term": "SM (Sebelum Masihi)",
+              "en": "BCE"
+            },
+            {
+              "term": "M (Masihi)",
+              "en": "CE"
+            },
+            {
+              "term": "paling awal",
+              "en": "earliest"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian A: guna Peraturan Ringkas langkah demi langkah.",
+          "params": {
+            "scene": "timeline-scroll"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa2",
+      "role": "practice",
+      "preStep": "Gunakan cara: buang dua digit akhir tahun, kemudian tambah satu.",
+      "prompt": {
+        "kind": "text",
+        "text": "Melaka jatuh ke tangan Portugis pada tahun 1511. Tahun ini dalam abad ke-berapa? Taip nombor sahaja.",
+        "support": {
+          "audioText": "Melaka jatuh ke tangan Portugis pada tahun 1511. Tahun ini dalam abad ke-berapa? Taip nombor sahaja.",
+          "englishGuide": "Melaka fell to the Portuguese in 1511. Which century is this year in? Type only the number.",
+          "glossary": [
+            {
+              "term": "jatuh ke tangan",
+              "en": "fell into the hands of"
+            },
+            {
+              "term": "abad",
+              "en": "century"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian A: guna Peraturan Ringkas langkah demi langkah.",
+          "params": {
+            "scene": "timeline-scroll"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa3",
+      "role": "practice",
+      "preStep": "Setiap kalendar ada asas kiraan dan satu peristiwa yang menjadi titik permulaannya.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Kalendar Hijrah dikira berdasarkan peredaran ____.",
+        "options": [
+          "bulan",
+          "matahari",
+          "bintang"
+        ],
+        "support": {
+          "audioText": "Kalendar Hijrah dikira berdasarkan peredaran ____.",
+          "englishGuide": "The Hijrah calendar is counted based on the movement (orbit) of the ____.",
+          "glossary": [
+            {
+              "term": "kalendar",
+              "en": "calendar"
+            },
+            {
+              "term": "peredaran",
+              "en": "orbit / movement"
+            },
+            {
+              "term": "dikira",
+              "en": "counted"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian A: guna Peraturan Ringkas langkah demi langkah.",
+          "params": {
+            "scene": "timeline-scroll"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa4",
+      "role": "practice",
+      "preStep": "Jika kedua-dua tahun ialah SM, atau kedua-duanya M, cari jarak dengan menolak nombor kecil daripada nombor besar.",
+      "prompt": {
+        "kind": "text",
+        "text": "Berapakah jarak tahun antara 500 SM dengan 200 SM? Taip nombor sahaja.",
+        "support": {
+          "audioText": "Berapakah jarak tahun antara 500 SM dengan 200 SM? Taip nombor sahaja.",
+          "englishGuide": "How many years apart are 500 BCE and 200 BCE? Type only the number.",
+          "glossary": [
+            {
+              "term": "jarak",
+              "en": "gap / distance"
+            },
+            {
+              "term": "SM (Sebelum Masihi)",
+              "en": "BCE"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian A: guna Peraturan Ringkas langkah demi langkah.",
+          "params": {
+            "scene": "timeline-scroll"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb1",
+      "role": "practice",
+      "preStep": "Sumber primer ialah bahan asal dari zaman peristiwa yang belum ditafsir, contohnya dokumen asal, diari dan artifak. Sumber sekunder ditulis kemudian dengan mentafsir sumber primer, contohnya buku, jurnal dan ensiklopedia. Maklumat dikumpul melalui temu bual, pembacaan dokumen atau cari gali di tapak purba. Contoh: surat asal seorang pegawai tahun 1900 ialah sumber primer; buku moden yang menghuraikan surat itu ialah sumber sekunder.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Manakah sumber primer tentang Perjanjian Pangkor?",
+        "options": [
+          "Teks asal perjanjian itu",
+          "Buku teks Tingkatan 1",
+          "Artikel jurnal moden"
+        ],
+        "support": {
+          "audioText": "Manakah sumber primer tentang Perjanjian Pangkor?",
+          "englishGuide": "Which is a primary source about the Pangkor Treaty?",
+          "glossary": [
+            {
+              "term": "perjanjian",
+              "en": "treaty / agreement"
+            },
+            {
+              "term": "sumber primer",
+              "en": "primary source"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian B: guna idea baharu langkah demi langkah.",
+          "params": {
+            "scene": "timeline-scroll"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb2",
+      "role": "practice",
+      "preStep": "Fakta ialah perkara yang boleh dibuktikan dengan sumber. Tafsiran ialah penjelasan atau pandangan pengkaji tentang fakta itu.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Manakah satu fakta sejarah?",
+        "options": [
+          "Melaka jatuh pada 1511",
+          "Melaka jatuh kerana nasib",
+          "Melaka kerajaan terhebat"
+        ],
+        "support": {
+          "audioText": "Manakah satu fakta sejarah?",
+          "englishGuide": "Which one is a historical fact?",
+          "glossary": [
+            {
+              "term": "fakta",
+              "en": "fact"
+            },
+            {
+              "term": "tafsiran",
+              "en": "interpretation"
+            },
+            {
+              "term": "dibuktikan",
+              "en": "proven"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian B: guna idea baharu langkah demi langkah.",
+          "params": {
+            "scene": "timeline-scroll"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb3",
+      "role": "practice",
+      "preStep": "Lihat cara maklumat dikumpul: melalui pertuturan, pembacaan atau penggalian di tapak.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Seorang pengkaji membaca fail lama di Arkib Negara Malaysia. Apakah kaedah penyelidikan ini?",
+        "options": [
+          "Kaedah lisan",
+          "Kaedah bertulis",
+          "Kaedah arkeologi"
+        ],
+        "support": {
+          "audioText": "Seorang pengkaji membaca fail lama di Arkib Negara Malaysia. Apakah kaedah penyelidikan ini?",
+          "englishGuide": "A researcher reads old files at the National Archives of Malaysia. Which research method is this?",
+          "glossary": [
+            {
+              "term": "pengkaji",
+              "en": "researcher"
+            },
+            {
+              "term": "arkib",
+              "en": "archive"
+            },
+            {
+              "term": "kaedah penyelidikan",
+              "en": "research method"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian B: guna idea baharu langkah demi langkah.",
+          "params": {
+            "scene": "timeline-scroll"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb4",
+      "role": "practice",
+      "preStep": "Pilih kaedah mengikut sumber yang ada: saksi yang masih hidup, dokumen yang tersimpan, atau tinggalan di dalam tanah.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Aisyah mahu tahu pengalaman penduduk kampungnya semasa banjir besar puluhan tahun lalu. Saksinya masih hidup. Kaedah manakah paling sesuai?",
+        "options": [
+          "Kaedah lisan",
+          "Kaedah bertulis",
+          "Kaedah arkeologi"
+        ],
+        "support": {
+          "audioText": "Aisyah mahu tahu pengalaman penduduk kampungnya semasa banjir besar puluhan tahun lalu. Saksinya masih hidup. Kaedah manakah paling sesuai?",
+          "englishGuide": "Aisyah wants to know what villagers experienced during a big flood decades ago. The witnesses are still alive. Which method is most suitable?",
+          "glossary": [
+            {
+              "term": "pengalaman",
+              "en": "experience"
+            },
+            {
+              "term": "saksi",
+              "en": "witness"
+            },
+            {
+              "term": "penduduk",
+              "en": "residents"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian B: guna idea baharu langkah demi langkah.",
+          "params": {
+            "scene": "timeline-scroll"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch3",
+      "role": "stretch",
+      "preStep": "Langkah 1: tentukan jenis sumber. Langkah 2: cari abad dengan cara buang dua digit akhir dan tambah satu.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Batu Bersurat Terengganu yang asli bertarikh 1303 M. Manakah pernyataan yang betul?",
+        "options": [
+          "Primer, abad ke-14",
+          "Primer, abad ke-13",
+          "Sekunder, abad ke-14",
+          "Sekunder, abad ke-13"
+        ],
+        "support": {
+          "audioText": "Batu Bersurat Terengganu yang asli bertarikh 1303 M. Manakah pernyataan yang betul?",
+          "englishGuide": "The original Terengganu Inscribed Stone is dated 1303 CE. Which statement (source type and century) is correct?",
+          "glossary": [
+            {
+              "term": "batu bersurat",
+              "en": "inscribed stone"
+            },
+            {
+              "term": "bertarikh",
+              "en": "dated"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Cabaran: ambil masa dan semak setiap langkah.",
+          "params": {
+            "scene": "timeline-scroll"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz2",
+      "role": "transfer",
+      "preStep": "Bagi dua tahun SM, tahun dengan nombor lebih besar adalah lebih tua. Tolak untuk mencari bezanya.",
+      "prompt": {
+        "kind": "text",
+        "text": "Label di muzium: sebuah pasu dibuat pada 350 SM dan sebuah mangkuk pada 120 SM. Berapa tahun lebih tua pasu itu? Taip nombor sahaja.",
+        "support": {
+          "audioText": "Label di muzium: sebuah pasu dibuat pada 350 SM dan sebuah mangkuk pada 120 SM. Berapa tahun lebih tua pasu itu? Taip nombor sahaja.",
+          "englishGuide": "Museum label: a vase was made in 350 BCE and a bowl in 120 BCE. How many years older is the vase? Type only the number.",
+          "glossary": [
+            {
+              "term": "pasu",
+              "en": "vase"
+            },
+            {
+              "term": "mangkuk",
+              "en": "bowl"
+            },
+            {
+              "term": "lebih tua",
+              "en": "older"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Kuiz bab: tunjukkan apa yang anda pelajari hari ini.",
+          "params": {
+            "scene": "timeline-scroll"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz3",
+      "role": "transfer",
+      "preStep": "Untuk pameran sejarah, bahan asal dari zaman itu memberi bukti paling kukuh.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Kelab Sejarah membuat pameran tentang sekolah mereka yang dibuka pada tahun 1950-an. Manakah sumber primer terbaik?",
+        "options": [
+          "Buku cenderamata baharu",
+          "Fail pendaftaran asal",
+          "Blog ringkasan sejarah"
+        ],
+        "support": {
+          "audioText": "Kelab Sejarah membuat pameran tentang sekolah mereka yang dibuka pada tahun 1950-an. Manakah sumber primer terbaik?",
+          "englishGuide": "The History Club is making an exhibition about their school, which opened in the 1950s. Which is the best primary source?",
+          "glossary": [
+            {
+              "term": "pameran",
+              "en": "exhibition"
+            },
+            {
+              "term": "kelab",
+              "en": "club"
+            },
+            {
+              "term": "dibuka",
+              "en": "opened"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Kuiz bab: tunjukkan apa yang anda pelajari hari ini.",
+          "params": {
+            "scene": "timeline-scroll"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz4",
+      "role": "transfer",
+      "preStep": "Dalam perbahasan, asingkan fakta yang boleh dibuktikan daripada tafsiran atau pandangan seseorang.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Dua murid berbahas tentang kejatuhan Melaka. Manakah pernyataan yang merupakan tafsiran?",
+        "options": [
+          "Portugis menyerang Melaka",
+          "Kelemahan istana puncanya",
+          "Melaka diserang pada 1511"
+        ],
+        "support": {
+          "audioText": "Dua murid berbahas tentang kejatuhan Melaka. Manakah pernyataan yang merupakan tafsiran?",
+          "englishGuide": "Two students debate the fall of Melaka. Which statement is an interpretation?",
+          "glossary": [
+            {
+              "term": "berbahas",
+              "en": "debate"
+            },
+            {
+              "term": "kejatuhan",
+              "en": "fall"
+            },
+            {
+              "term": "pernyataan",
+              "en": "statement"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Kuiz bab: tunjukkan apa yang anda pelajari hari ini.",
+          "params": {
+            "scene": "timeline-scroll"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "tb1",
+      "role": "transfer",
+      "preStep": "Bayangkan kamu menerangkan kepada rakan sekelas. Gunakan contoh kamu sendiri.",
+      "prompt": {
+        "kind": "reflection",
+        "text": "Terangkan dengan perkataan sendiri bagaimana menentukan abad bagi sesuatu tahun, dan bagaimana membezakan sumber primer dengan sumber sekunder.",
+        "clarification": "Dalam bahasa mudah: tunjukkan cara mencari abad bagi satu tahun pilihan kamu. Kemudian beri satu contoh bahan asal dan satu contoh bahan yang ditulis kemudian, dan terangkan bezanya.",
+        "support": {
+          "audioText": "Terangkan dengan perkataan sendiri bagaimana menentukan abad bagi sesuatu tahun, dan bagaimana membezakan sumber primer dengan sumber sekunder.",
+          "englishGuide": "Explain in your own words how to work out the century of a year, and how to tell a primary source from a secondary source.",
+          "glossary": [
+            {
+              "term": "menentukan",
+              "en": "to determine"
+            },
+            {
+              "term": "abad",
+              "en": "century"
+            },
+            {
+              "term": "membezakan",
+              "en": "to tell apart"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Ajar semula: terangkan dengan perkataan anda sendiri.",
+          "params": {
+            "scene": "timeline-scroll"
+          }
+        }
+      }
     }
   ]
 }

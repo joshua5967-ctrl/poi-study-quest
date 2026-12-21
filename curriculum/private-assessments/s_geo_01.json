@@ -961,6 +961,1482 @@
           ]
         }
       ]
+    },
+    {
+      "questionId": "wu2",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "Timur"
+      ],
+      "tutorNote": {
+        "rationale": "Warm-up: recalls the four cardinal directions relative to the way you face.",
+        "source": "Geografi Tingkatan 1 Bab 1 & 2: Arah dan Kedudukan"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Barat"
+          ],
+          "hint": "Lukis kompas kecil. Letakkan arah yang anda hadap di atas, kemudian semak kanan, kiri dan belakang. Ingat juga pergerakan matahari dari terbit hingga terbenam."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Selatan",
+            "Timur Laut"
+          ],
+          "hint": "Lukis kompas kecil. Letakkan arah yang anda hadap di atas, kemudian semak kanan, kiri dan belakang. Ingat juga pergerakan matahari dari terbit hingga terbenam."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Lukis kompas kecil. Letakkan arah yang anda hadap di atas, kemudian semak kanan, kiri dan belakang. Ingat juga pergerakan matahari dari terbit hingga terbenam."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Apabila anda menghadap Utara, arah di belakang anda ialah ____.",
+            "options": [
+              "Selatan",
+              "Timur",
+              "Barat",
+              "Barat Daya"
+            ]
+          },
+          "acceptedAnswers": [
+            "Selatan"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Barat"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Timur",
+                "Barat Daya"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Matahari terbenam di sebelah ____ pada waktu petang.",
+            "options": [
+              "Barat",
+              "Timur",
+              "Utara",
+              "Tenggara"
+            ]
+          },
+          "acceptedAnswers": [
+            "Barat"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Timur"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Utara",
+                "Tenggara"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "wu3",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "360 darjah"
+      ],
+      "tutorNote": {
+        "rationale": "Warm-up: angle facts (full, half and quarter turn) needed for compass bearings.",
+        "source": "Geografi Tingkatan 1 Bab 1 & 2: Arah dan Kedudukan"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "part_turn_mixup",
+          "match": [
+            "180 darjah",
+            "90 darjah"
+          ],
+          "hint": "Bayangkan jarum jam berpusing bermula dari angka 12. Ingat nilai darjah bagi pusingan penuh, kemudian bahagikan mengikut bahagian yang ditanya."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "100 darjah"
+          ],
+          "hint": "Bayangkan jarum jam berpusing bermula dari angka 12. Ingat nilai darjah bagi pusingan penuh, kemudian bahagikan mengikut bahagian yang ditanya."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Bayangkan jarum jam berpusing bermula dari angka 12. Ingat nilai darjah bagi pusingan penuh, kemudian bahagikan mengikut bahagian yang ditanya."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Suku pusingan sebuah bulatan bersamaan dengan ____.",
+            "options": [
+              "90 darjah",
+              "180 darjah",
+              "360 darjah",
+              "25 darjah"
+            ]
+          },
+          "acceptedAnswers": [
+            "90 darjah"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "part_turn_mixup",
+              "match": [
+                "180 darjah",
+                "360 darjah"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "25 darjah"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Separuh pusingan sebuah bulatan bersamaan dengan ____.",
+            "options": [
+              "180 darjah",
+              "90 darjah",
+              "360 darjah",
+              "50 darjah"
+            ]
+          },
+          "acceptedAnswers": [
+            "180 darjah"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "part_turn_mixup",
+              "match": [
+                "90 darjah",
+                "360 darjah"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "50 darjah"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Selatan"
+      ],
+      "tutorNote": {
+        "rationale": "Part A teach: direction of one place from another on a map (8-point compass).",
+        "source": "Geografi Tingkatan 1 Bab 1 & 2: Arah dan Kedudukan"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "reversed_direction",
+          "match": [
+            "Utara"
+          ],
+          "hint": "Bayangkan anda berdiri di tempat rujukan, iaitu tempat selepas perkataan \"dari\". Bahagian atas peta ialah arah jarum kompas menunjuk. Kemudian namakan arah tempat yang ditanya."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Timur",
+            "Barat"
+          ],
+          "hint": "Bayangkan anda berdiri di tempat rujukan, iaitu tempat selepas perkataan \"dari\". Bahagian atas peta ialah arah jarum kompas menunjuk. Kemudian namakan arah tempat yang ditanya."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Bayangkan anda berdiri di tempat rujukan, iaitu tempat selepas perkataan \"dari\". Bahagian atas peta ialah arah jarum kompas menunjuk. Kemudian namakan arah tempat yang ditanya."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pada sebuah peta, masjid berada tepat di sebelah kiri pasar. Masjid terletak di arah ____ dari pasar.",
+            "options": [
+              "Barat",
+              "Timur",
+              "Utara",
+              "Selatan"
+            ]
+          },
+          "acceptedAnswers": [
+            "Barat"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "reversed_direction",
+              "match": [
+                "Timur"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Utara",
+                "Selatan"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pada sebuah peta, klinik berada di bahagian bawah kiri sekolah. Klinik terletak di arah ____ dari sekolah.",
+            "options": [
+              "Barat Daya",
+              "Barat Laut",
+              "Tenggara",
+              "Timur Laut"
+            ]
+          },
+          "acceptedAnswers": [
+            "Barat Daya"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "reversed_direction",
+              "match": [
+                "Timur Laut"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Barat Laut",
+                "Tenggara"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Selatan"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: reversing a direction when the reference point changes.",
+        "source": "Geografi Tingkatan 1 Bab 1 & 2: Arah dan Kedudukan"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "same_direction",
+          "match": [
+            "Utara"
+          ],
+          "hint": "Apabila tempat rujukan ditukar, arah juga bertukar kepada arah yang bertentangan di seberang kompas."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Timur",
+            "Barat"
+          ],
+          "hint": "Apabila tempat rujukan ditukar, arah juga bertukar kepada arah yang bertentangan di seberang kompas."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Apabila tempat rujukan ditukar, arah juga bertukar kepada arah yang bertentangan di seberang kompas."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Tasik terletak di arah Timur dari taman. Taman terletak di arah ____ dari tasik.",
+            "options": [
+              "Barat",
+              "Timur",
+              "Utara",
+              "Selatan"
+            ]
+          },
+          "acceptedAnswers": [
+            "Barat"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "same_direction",
+              "match": [
+                "Timur"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Utara",
+                "Selatan"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Stesen bas terletak di arah Timur Laut dari hospital. Hospital terletak di arah ____ dari stesen bas.",
+            "options": [
+              "Barat Daya",
+              "Timur Laut",
+              "Barat Laut",
+              "Tenggara"
+            ]
+          },
+          "acceptedAnswers": [
+            "Barat Daya"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "same_direction",
+              "match": [
+                "Timur Laut"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Barat Laut",
+                "Tenggara"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa3",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Timur",
+        "timur"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: recalls (types) cardinal directions from sun and turning clues.",
+        "source": "Geografi Tingkatan 1 Bab 1 & 2: Arah dan Kedudukan"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "opposite_direction",
+          "match": [
+            "Barat",
+            "barat"
+          ],
+          "hint": "Ingat: matahari terbit dan terbenam di dua arah yang bertentangan. Utara di atas, dan pusingan ke kanan mengikut arah jam."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Utara",
+            "utara",
+            "Selatan",
+            "selatan"
+          ],
+          "hint": "Ingat: matahari terbit dan terbenam di dua arah yang bertentangan. Utara di atas, dan pusingan ke kanan mengikut arah jam."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Ingat: matahari terbit dan terbenam di dua arah yang bertentangan. Utara di atas, dan pusingan ke kanan mengikut arah jam."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa3_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Matahari petang terbenam tepat di hadapan Mei Ling. Mei Ling sedang menghadap arah ____. Taip satu arah sahaja."
+          },
+          "acceptedAnswers": [
+            "Barat",
+            "barat"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "opposite_direction",
+              "match": [
+                "Timur",
+                "timur"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Utara",
+                "utara",
+                "Selatan",
+                "selatan"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa3_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Siva menghadap Utara, kemudian berpusing ke kanan sebanyak suku pusingan. Sekarang Siva menghadap arah ____. Taip satu arah sahaja."
+          },
+          "acceptedAnswers": [
+            "Timur",
+            "timur"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "opposite_direction",
+              "match": [
+                "Barat",
+                "barat"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Selatan",
+                "selatan",
+                "Timur Laut",
+                "timur laut"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa4",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Timur Laut"
+      ],
+      "tutorNote": {
+        "rationale": "Part A (harder): two-step route ending in an intercardinal direction.",
+        "source": "Geografi Tingkatan 1 Bab 1 & 2: Arah dan Kedudukan"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Barat Laut",
+            "Tenggara"
+          ],
+          "hint": "Lakar laluan itu. Dua langkah yang sama jauh membentuk sudut tegak, jadi tempat akhir berada di arah perantaraan antara dua arah yang dilalui."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Barat Daya"
+          ],
+          "hint": "Lakar laluan itu. Dua langkah yang sama jauh membentuk sudut tegak, jadi tempat akhir berada di arah perantaraan antara dua arah yang dilalui."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Lakar laluan itu. Dua langkah yang sama jauh membentuk sudut tegak, jadi tempat akhir berada di arah perantaraan antara dua arah yang dilalui."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Dari rumah, Mei Ling berjalan 300 m ke Selatan, kemudian 300 m ke Barat hingga sampai ke kedai. Kedai terletak di arah ____ dari rumah.",
+            "options": [
+              "Barat Daya",
+              "Tenggara",
+              "Barat Laut",
+              "Timur Laut"
+            ]
+          },
+          "acceptedAnswers": [
+            "Barat Daya"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Tenggara",
+                "Barat Laut"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Timur Laut"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Dari dewan, Siva berjalan 150 m ke Selatan, kemudian 150 m ke Timur hingga sampai ke kantin. Kantin terletak di arah ____ dari dewan.",
+            "options": [
+              "Tenggara",
+              "Barat Daya",
+              "Timur Laut",
+              "Barat Laut"
+            ]
+          },
+          "acceptedAnswers": [
+            "Tenggara"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Barat Daya",
+                "Timur Laut"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Barat Laut"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Timur"
+      ],
+      "tutorNote": {
+        "rationale": "Part B teach: reading a three-digit bearing as a cardinal direction.",
+        "source": "Geografi Tingkatan 1 Bab 1 & 2: Arah dan Kedudukan"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Barat"
+          ],
+          "hint": "Mula dari Utara (000°) dan kira berapa suku pusingan mengikut arah jam. Setiap suku pusingan ialah 90°."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Selatan",
+            "Utara"
+          ],
+          "hint": "Mula dari Utara (000°) dan kira berapa suku pusingan mengikut arah jam. Setiap suku pusingan ialah 90°."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Mula dari Utara (000°) dan kira berapa suku pusingan mengikut arah jam. Setiap suku pusingan ialah 90°."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Bearing sudutan 180° menunjukkan arah ____.",
+            "options": [
+              "Selatan",
+              "Timur",
+              "Barat",
+              "Utara"
+            ]
+          },
+          "acceptedAnswers": [
+            "Selatan"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Timur"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Barat",
+                "Utara"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Bearing sudutan 270° menunjukkan arah ____.",
+            "options": [
+              "Barat",
+              "Timur",
+              "Selatan",
+              "Utara"
+            ]
+          },
+          "acceptedAnswers": [
+            "Barat"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Timur"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Selatan",
+                "Utara"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Timur Laut"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: reading intercardinal bearings.",
+        "source": "Geografi Tingkatan 1 Bab 1 & 2: Arah dan Kedudukan"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Barat Laut",
+            "Tenggara"
+          ],
+          "hint": "Cari dua arah utama yang mengapit bearing itu, kemudian namakan arah perantaraan di tengah-tengahnya."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Barat Daya"
+          ],
+          "hint": "Cari dua arah utama yang mengapit bearing itu, kemudian namakan arah perantaraan di tengah-tengahnya."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Cari dua arah utama yang mengapit bearing itu, kemudian namakan arah perantaraan di tengah-tengahnya."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Bearing sudutan 225° menunjukkan arah ____.",
+            "options": [
+              "Barat Daya",
+              "Tenggara",
+              "Barat Laut",
+              "Timur Laut"
+            ]
+          },
+          "acceptedAnswers": [
+            "Barat Daya"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Tenggara",
+                "Barat Laut"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Timur Laut"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Bearing sudutan 315° menunjukkan arah ____.",
+            "options": [
+              "Barat Laut",
+              "Timur Laut",
+              "Barat Daya",
+              "Tenggara"
+            ]
+          },
+          "acceptedAnswers": [
+            "Barat Laut"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Timur Laut",
+                "Barat Daya"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Tenggara"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb3",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "135",
+        "135°",
+        "135 darjah"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: calculating a new bearing after a clockwise turn.",
+        "source": "Geografi Tingkatan 1 Bab 1 & 2: Arah dan Kedudukan"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "counted_anticlockwise",
+          "match": [
+            "045",
+            "45",
+            "045°"
+          ],
+          "hint": "Mula dari bearing arah yang dihadap. Pusingan mengikut arah jam bermakna nilai bearing bertambah, bukan berkurang."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Mula dari bearing arah yang dihadap, kemudian ubah nilainya mengikut sudut pusingan. Pusingan mengikut arah jam menambah bearing."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb3_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Mei Ling menghadap Selatan (180°), kemudian berpusing 90° lagi mengikut arah jam. Berapakah bearing sudutan arah barunya? Taip nombor tiga digit sahaja."
+          },
+          "acceptedAnswers": [
+            "270",
+            "270°",
+            "270 darjah"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "counted_anticlockwise",
+              "match": [
+                "090",
+                "90",
+                "090°"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb3_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Siva menghadap Timur (090°), kemudian berpusing 30° lagi mengikut arah jam. Berapakah bearing sudutan arah barunya? Taip nombor tiga digit sahaja."
+          },
+          "acceptedAnswers": [
+            "120",
+            "120°",
+            "120 darjah"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "counted_anticlockwise",
+              "match": [
+                "060",
+                "60",
+                "060°"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb4",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Timur dan Selatan"
+      ],
+      "tutorNote": {
+        "rationale": "Part B (harder): placing any bearing value in the correct compass quadrant.",
+        "source": "Geografi Tingkatan 1 Bab 1 & 2: Arah dan Kedudukan"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Selatan dan Barat",
+            "Utara dan Timur"
+          ],
+          "hint": "Ingat bearing empat arah utama mengikut pusingan jam, kemudian cari dua nilai yang mengapit bearing itu."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Barat dan Utara"
+          ],
+          "hint": "Ingat bearing empat arah utama mengikut pusingan jam, kemudian cari dua nilai yang mengapit bearing itu."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Ingat bearing empat arah utama mengikut pusingan jam, kemudian cari dua nilai yang mengapit bearing itu."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Bearing sudutan menara dari padang ialah 250°. Di antara dua arah utama manakah menara itu terletak?",
+            "options": [
+              "Selatan dan Barat",
+              "Timur dan Selatan",
+              "Barat dan Utara",
+              "Utara dan Timur"
+            ]
+          },
+          "acceptedAnswers": [
+            "Selatan dan Barat"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Timur dan Selatan",
+                "Barat dan Utara"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Utara dan Timur"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Bearing sudutan jeti dari rumah api ialah 290°. Di antara dua arah utama manakah jeti itu terletak?",
+            "options": [
+              "Barat dan Utara",
+              "Selatan dan Barat",
+              "Utara dan Timur",
+              "Timur dan Selatan"
+            ]
+          },
+          "acceptedAnswers": [
+            "Barat dan Utara"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Selatan dan Barat",
+                "Utara dan Timur"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Timur dan Selatan"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch3",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "135 darjah"
+      ],
+      "tutorNote": {
+        "rationale": "Stretch: combines reversing a direction (Part A) with converting it to a bearing (Part B).",
+        "source": "Geografi Tingkatan 1 Bab 1 & 2: Arah dan Kedudukan"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "not_reversed",
+          "match": [
+            "315 darjah"
+          ],
+          "hint": "Langkah 1: terbalikkan arah kerana tempat rujukan bertukar. Langkah 2: tukarkan arah baharu kepada bearing, dikira dari Utara mengikut arah jam."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "045 darjah",
+            "225 darjah"
+          ],
+          "hint": "Langkah 1: terbalikkan arah kerana tempat rujukan bertukar. Langkah 2: tukarkan arah baharu kepada bearing, dikira dari Utara mengikut arah jam."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Langkah 1: terbalikkan arah kerana tempat rujukan bertukar. Langkah 2: tukarkan arah baharu kepada bearing, dikira dari Utara mengikut arah jam."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Kedai terletak di arah Timur Laut dari masjid. Berapakah bearing sudutan masjid dari kedai?",
+            "options": [
+              "225 darjah",
+              "045 darjah",
+              "135 darjah",
+              "315 darjah"
+            ]
+          },
+          "acceptedAnswers": [
+            "225 darjah"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "not_reversed",
+              "match": [
+                "045 darjah"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "135 darjah",
+                "315 darjah"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Taman terletak di arah Utara dari perpustakaan. Berapakah bearing sudutan perpustakaan dari taman?",
+            "options": [
+              "180 darjah",
+              "000 darjah",
+              "090 darjah",
+              "270 darjah"
+            ]
+          },
+          "acceptedAnswers": [
+            "180 darjah"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "not_reversed",
+              "match": [
+                "000 darjah"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "090 darjah",
+                "270 darjah"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz2",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "090 darjah"
+      ],
+      "tutorNote": {
+        "rationale": "Transfer: reading direction from a map and converting it to a bearing in an orienteering context.",
+        "source": "Geografi Tingkatan 1 Bab 1 & 2: Arah dan Kedudukan"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "270 darjah"
+          ],
+          "hint": "Pada peta, bahagian atas ialah arah jarum kompas menunjuk (000°). Namakan arah pos itu dahulu, kemudian kira bearing mengikut arah jam."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "180 darjah",
+            "000 darjah"
+          ],
+          "hint": "Pada peta, bahagian atas ialah arah jarum kompas menunjuk (000°). Namakan arah pos itu dahulu, kemudian kira bearing mengikut arah jam."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Pada peta, bahagian atas ialah arah jarum kompas menunjuk. Namakan arah pos itu dahulu, kemudian kira bearing mengikut arah jam."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Dalam orienteering yang sama, Pos C berada tepat di bawah Pos A pada peta. Berapakah bearing sudutan Pos C dari Pos A?",
+            "options": [
+              "180 darjah",
+              "000 darjah",
+              "090 darjah",
+              "270 darjah"
+            ]
+          },
+          "acceptedAnswers": [
+            "180 darjah"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "000 darjah"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "090 darjah",
+                "270 darjah"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pos D berada tepat di sebelah kiri Pos A pada peta orienteering. Berapakah bearing sudutan Pos D dari Pos A?",
+            "options": [
+              "270 darjah",
+              "090 darjah",
+              "180 darjah",
+              "000 darjah"
+            ]
+          },
+          "acceptedAnswers": [
+            "270 darjah"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "090 darjah"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "180 darjah",
+                "000 darjah"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz3",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "kedudukan relatif"
+      ],
+      "tutorNote": {
+        "rationale": "Transfer: distinguishes relative and absolute location in a camping context.",
+        "source": "Geografi Tingkatan 1 Bab 1 & 2: Arah dan Kedudukan"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "relative_absolute_mixup",
+          "match": [
+            "kedudukan mutlak"
+          ],
+          "hint": "Tanya diri: adakah lokasi itu diterangkan dengan nombor darjah latitud dan longitud, atau dengan merujuk kepada tempat lain di sekitarnya?"
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "bearing sudutan",
+            "skala peta"
+          ],
+          "hint": "Tanya diri: adakah pernyataan itu menerangkan lokasi sesuatu tempat? Jika ya, semak sama ada ia menggunakan nombor darjah atau tempat lain sebagai rujukan."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Tanya diri: adakah lokasi itu diterangkan dengan nombor darjah latitud dan longitud, atau dengan merujuk kepada tempat lain di sekitarnya?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pasukan penyelamat diberi lokasi 4° U, 102° T untuk mencari khemah itu. Lokasi ini ialah contoh ____.",
+            "options": [
+              "kedudukan mutlak",
+              "kedudukan relatif",
+              "bearing sudutan",
+              "skala peta"
+            ]
+          },
+          "acceptedAnswers": [
+            "kedudukan mutlak"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "relative_absolute_mixup",
+              "match": [
+                "kedudukan relatif"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "bearing sudutan",
+                "skala peta"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Papan tanda di tapak perkhemahan menulis: \"Bilik air terletak di belakang dewan makan.\" Pernyataan ini ialah contoh ____.",
+            "options": [
+              "kedudukan relatif",
+              "skala peta",
+              "kedudukan mutlak",
+              "bearing sudutan"
+            ]
+          },
+          "acceptedAnswers": [
+            "kedudukan relatif"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "relative_absolute_mixup",
+              "match": [
+                "kedudukan mutlak"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "bearing sudutan",
+                "skala peta"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz4",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "Timur Laut",
+        "timur laut",
+        "TimurLaut",
+        "timurlaut"
+      ],
+      "tutorNote": {
+        "rationale": "Transfer: converts a bearing to a direction and reverses it in a camping context.",
+        "source": "Geografi Tingkatan 1 Bab 1 & 2: Arah dan Kedudukan"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "not_reversed",
+          "match": [
+            "Barat Daya",
+            "barat daya"
+          ],
+          "hint": "Tukarkan bearing kepada nama arah dahulu, kemudian terbalikkan arah itu kerana soalan bertanya dari tempat yang satu lagi."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Tukarkan bearing kepada nama arah dahulu, kemudian terbalikkan arah itu kerana soalan bertanya dari tempat yang satu lagi."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz4_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Bukit berada pada bearing 090° dari khemah. Khemah berada di arah ____ dari bukit. Taip nama arah sahaja."
+          },
+          "acceptedAnswers": [
+            "Barat",
+            "barat"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "not_reversed",
+              "match": [
+                "Timur",
+                "timur"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz4_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Dewan makan berada pada bearing 180° dari khemah. Khemah berada di arah ____ dari dewan makan. Taip nama arah sahaja."
+          },
+          "acceptedAnswers": [
+            "Utara",
+            "utara"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "not_reversed",
+              "match": [
+                "Selatan",
+                "selatan"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "tb1",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "open_reflection"
+      ],
+      "tutorNote": {
+        "rationale": "Teach-back: the child explains both methods of the chapter in their own words.",
+        "source": "Geografi Tingkatan 1 Bab 1 & 2: Arah dan Kedudukan"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Tiada jawapan salah di sini. Tulis langkah-langkah yang anda gunakan hari ini dengan ayat yang mudah."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "tb1_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Bayangkan anda mengajar rakan sekelas. Bagaimanakah anda menerangkan cara mencari arah sesuatu tempat dan cara membaca bearing sudutan?",
+            "clarification": "Tulis 2 hingga 3 ayat. Contohnya: di mana anda berdiri dalam bayangan, dari arah mana anda mula mengukur, dan ke arah mana anda berpusing."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "tb1_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Dengan perkataan sendiri, kongsikan langkah-langkah yang anda gunakan hari ini untuk menamakan arah dan mengira bearing sudutan.",
+            "clarification": "Tulis 2 hingga 3 ayat. Contohnya: di mana anda berdiri dalam bayangan, dari arah mana anda mula mengukur, dan ke arah mana anda berpusing."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
     }
   ]
 }

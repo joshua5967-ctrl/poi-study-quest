@@ -403,6 +403,547 @@
           ]
         }
       }
+    },
+    {
+      "questionId": "wu2",
+      "role": "diagnostic",
+      "preStep": "Masa ada tiga bahagian: perkara yang sudah berlaku, perkara yang sedang berlaku dan perkara yang akan berlaku.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Ali bermain bola sepak semalam. Peristiwa ini berlaku pada masa ____.",
+        "options": [
+          "lalu",
+          "kini",
+          "depan"
+        ],
+        "support": {
+          "audioText": "Ali bermain bola sepak semalam. Peristiwa ini berlaku pada masa ____.",
+          "englishGuide": "Ali played football yesterday. This event happened in the ____ time.",
+          "glossary": [
+            {
+              "term": "semalam",
+              "en": "yesterday"
+            },
+            {
+              "term": "peristiwa",
+              "en": "event"
+            },
+            {
+              "term": "berlaku",
+              "en": "happened"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Memanaskan badan: ingat apa yang anda sudah tahu.",
+          "params": {
+            "scene": "timeline-scroll"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "wu3",
+      "role": "diagnostic",
+      "preStep": "Kita mengukur masa dengan hari, minggu, bulan dan tahun. Kalendar membantu kita mengira masa.",
+      "prompt": {
+        "kind": "text",
+        "text": "Satu tahun ada berapa bulan? Taip nombor sahaja.",
+        "support": {
+          "audioText": "Satu tahun ada berapa bulan? Taip nombor sahaja.",
+          "englishGuide": "How many months are there in one year? Type only the number.",
+          "glossary": [
+            {
+              "term": "tahun",
+              "en": "year"
+            },
+            {
+              "term": "bulan",
+              "en": "month"
+            },
+            {
+              "term": "nombor",
+              "en": "number"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Memanaskan badan: ingat apa yang anda sudah tahu.",
+          "params": {
+            "scene": "timeline-scroll"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa1",
+      "role": "practice",
+      "preStep": "Sumber primer ialah bahan asli dari zaman peristiwa itu dan belum diubah, contohnya batu bersurat dan gambar lama. Sumber sekunder ialah bahan yang ditulis kemudian berdasarkan sumber asal, contohnya buku teks dan ensiklopedia. Contoh: gelang emas purba yang dijumpai di tapak lama ialah sumber primer. Buku baharu yang menerangkan gelang itu ialah sumber sekunder.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Manakah sumber primer?",
+        "options": [
+          "Syiling lama asli",
+          "Buku cerita sejarah",
+          "Majalah sekolah"
+        ],
+        "support": {
+          "audioText": "Manakah sumber primer?",
+          "englishGuide": "Which one is a primary source?",
+          "glossary": [
+            {
+              "term": "sumber primer",
+              "en": "primary source"
+            },
+            {
+              "term": "asli",
+              "en": "original"
+            },
+            {
+              "term": "zaman",
+              "en": "era / period"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian A: guna Peraturan Ringkas langkah demi langkah.",
+          "params": {
+            "scene": "timeline-scroll"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa2",
+      "role": "practice",
+      "preStep": "Ingat: bahan yang ditulis kemudian oleh pengarang berdasarkan kajian ialah sumber sekunder.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Manakah sumber sekunder?",
+        "options": [
+          "Batu bersurat asli",
+          "Ensiklopedia sejarah",
+          "Duit kertas lama"
+        ],
+        "support": {
+          "audioText": "Manakah sumber sekunder?",
+          "englishGuide": "Which one is a secondary source?",
+          "glossary": [
+            {
+              "term": "sumber sekunder",
+              "en": "secondary source"
+            },
+            {
+              "term": "batu bersurat",
+              "en": "inscribed stone"
+            },
+            {
+              "term": "duit kertas",
+              "en": "paper money"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian A: guna Peraturan Ringkas langkah demi langkah.",
+          "params": {
+            "scene": "timeline-scroll"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa3",
+      "role": "practice",
+      "preStep": "Tanya dua soalan: Siapa membuat bahan ini? Bila ia dibuat? Bahan asli dan bahan yang ditulis semula berbeza jenisnya.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Buku teks Sejarah di sekolah ialah ____.",
+        "options": [
+          "Sumber primer",
+          "Sumber sekunder",
+          "Bukan sumber sejarah"
+        ],
+        "support": {
+          "audioText": "Buku teks Sejarah di sekolah ialah ____.",
+          "englishGuide": "The Sejarah textbook at school is a ____.",
+          "glossary": [
+            {
+              "term": "buku teks",
+              "en": "textbook"
+            },
+            {
+              "term": "sekolah",
+              "en": "school"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian A: guna Peraturan Ringkas langkah demi langkah.",
+          "params": {
+            "scene": "timeline-scroll"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa4",
+      "role": "practice",
+      "preStep": "Jika mahu tahu keadaan sebenar pada masa lalu, pilih bahan asli yang dibuat pada zaman itu.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Siva mahu tahu rupa sebuah istana lama yang asal. Bahan manakah sumber primer terbaik?",
+        "options": [
+          "Gambar lama istana itu",
+          "Buku cerita tentang istana",
+          "Video kartun istana"
+        ],
+        "support": {
+          "audioText": "Siva mahu tahu rupa sebuah istana lama yang asal. Bahan manakah sumber primer terbaik?",
+          "englishGuide": "Siva wants to know what an old palace originally looked like. Which material is the best primary source?",
+          "glossary": [
+            {
+              "term": "istana",
+              "en": "palace"
+            },
+            {
+              "term": "rupa",
+              "en": "appearance"
+            },
+            {
+              "term": "terbaik",
+              "en": "best"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian A: guna Peraturan Ringkas langkah demi langkah.",
+          "params": {
+            "scene": "timeline-scroll"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb1",
+      "role": "practice",
+      "preStep": "Garis masa menyusun peristiwa mengikut urutan masa, dari yang paling awal (di kiri) hingga yang terkini (di kanan). Tahun yang lebih kecil berlaku lebih awal. Unit masa: dekad = 10 tahun, abad = 100 tahun. Contoh: tahun 1975, 1982 dan 1969 disusun menjadi 1969, 1975, 1982. Contoh lain: 3 dekad = 30 tahun.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Manakah tahun yang paling awal pada garis masa?",
+        "options": [
+          "2010",
+          "1998",
+          "2005",
+          "2020"
+        ],
+        "support": {
+          "audioText": "Manakah tahun yang paling awal pada garis masa?",
+          "englishGuide": "Which year comes earliest on a timeline?",
+          "glossary": [
+            {
+              "term": "garis masa",
+              "en": "timeline"
+            },
+            {
+              "term": "paling awal",
+              "en": "earliest"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian B: guna idea baharu langkah demi langkah.",
+          "params": {
+            "scene": "timeline-scroll"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb2",
+      "role": "practice",
+      "preStep": "Ingat berapa tahun dalam satu dekad, kemudian darab dengan bilangan dekad.",
+      "prompt": {
+        "kind": "text",
+        "text": "Berapakah bilangan tahun dalam dua dekad? Taip nombor sahaja.",
+        "support": {
+          "audioText": "Berapakah bilangan tahun dalam dua dekad? Taip nombor sahaja.",
+          "englishGuide": "How many years are there in two decades? Type only the number.",
+          "glossary": [
+            {
+              "term": "dekad",
+              "en": "decade"
+            },
+            {
+              "term": "bilangan",
+              "en": "number / count"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian B: guna idea baharu langkah demi langkah.",
+          "params": {
+            "scene": "timeline-scroll"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb3",
+      "role": "practice",
+      "preStep": "Satu abad lebih panjang daripada satu dekad. Ingat nilai satu abad dalam tahun dahulu, kemudian kira.",
+      "prompt": {
+        "kind": "text",
+        "text": "Berapakah bilangan tahun dalam dua abad? Taip nombor sahaja.",
+        "support": {
+          "audioText": "Berapakah bilangan tahun dalam dua abad? Taip nombor sahaja.",
+          "englishGuide": "How many years are there in two centuries? Type only the number.",
+          "glossary": [
+            {
+              "term": "abad",
+              "en": "century"
+            },
+            {
+              "term": "bilangan",
+              "en": "number / count"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian B: guna idea baharu langkah demi langkah.",
+          "params": {
+            "scene": "timeline-scroll"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb4",
+      "role": "practice",
+      "preStep": "Untuk mencari jarak antara dua tahun pada garis masa, tolak tahun yang kecil daripada tahun yang besar.",
+      "prompt": {
+        "kind": "text",
+        "text": "Tanah Melayu merdeka pada tahun 1957. Malaysia dibentuk pada tahun 1963. Berapakah jarak tahun antara dua peristiwa ini? Taip nombor sahaja.",
+        "support": {
+          "audioText": "Tanah Melayu merdeka pada tahun 1957. Malaysia dibentuk pada tahun 1963. Berapakah jarak tahun antara dua peristiwa ini? Taip nombor sahaja.",
+          "englishGuide": "Malaya became independent in 1957. Malaysia was formed in 1963. How many years apart are the two events? Type only the number.",
+          "glossary": [
+            {
+              "term": "merdeka",
+              "en": "independent"
+            },
+            {
+              "term": "dibentuk",
+              "en": "formed"
+            },
+            {
+              "term": "jarak",
+              "en": "gap / distance"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian B: guna idea baharu langkah demi langkah.",
+          "params": {
+            "scene": "timeline-scroll"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch3",
+      "role": "stretch",
+      "preStep": "Langkah 1: tentukan jenis sumber. Langkah 2: tukar dekad atau abad kepada tahun.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Ali menjumpai sepucuk surat asli yang ditulis 3 dekad dahulu. Manakah pernyataan yang betul?",
+        "options": [
+          "Primer, 30 tahun",
+          "Sekunder, 30 tahun",
+          "Primer, 300 tahun"
+        ],
+        "support": {
+          "audioText": "Ali menjumpai sepucuk surat asli yang ditulis 3 dekad dahulu. Manakah pernyataan yang betul?",
+          "englishGuide": "Ali found an original letter written 3 decades ago. Which statement is correct (source type and its age in years)?.",
+          "glossary": [
+            {
+              "term": "surat",
+              "en": "letter"
+            },
+            {
+              "term": "asli",
+              "en": "original"
+            },
+            {
+              "term": "dekad",
+              "en": "decade"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Cabaran: ambil masa dan semak setiap langkah.",
+          "params": {
+            "scene": "timeline-scroll"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz2",
+      "role": "transfer",
+      "preStep": "Dalam projek sejarah keluarga, bahan asli milik keluarga boleh menjadi bukti yang kuat.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Aisyah membuat projek sejarah keluarganya. Bahan manakah sumber primer?",
+        "options": [
+          "Komik sejarah baharu",
+          "Sijil lahir asli datuk",
+          "Buku teks Sejarah"
+        ],
+        "support": {
+          "audioText": "Aisyah membuat projek sejarah keluarganya. Bahan manakah sumber primer?",
+          "englishGuide": "Aisyah is doing a family history project. Which material is a primary source?",
+          "glossary": [
+            {
+              "term": "projek",
+              "en": "project"
+            },
+            {
+              "term": "keluarga",
+              "en": "family"
+            },
+            {
+              "term": "sijil lahir",
+              "en": "birth certificate"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Kuiz bab: tunjukkan apa yang anda pelajari hari ini.",
+          "params": {
+            "scene": "timeline-scroll"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz3",
+      "role": "transfer",
+      "preStep": "Pada garis masa, susun peristiwa dari masa yang paling awal hingga masa yang paling akhir.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Siva membuat garis masa hidupnya. P: masuk Tahun 1 (2023). Q: lahir (2016). R: masuk tadika (2021). Susun dari yang paling awal.",
+        "options": [
+          "Q, R, P",
+          "P, R, Q",
+          "R, Q, P"
+        ],
+        "support": {
+          "audioText": "Siva membuat garis masa hidupnya. P: masuk Tahun 1 (2023). Q: lahir (2016). R: masuk tadika (2021). Susun dari yang paling awal.",
+          "englishGuide": "Siva makes a timeline of Siva's own life. P: starts Year 1 (2023). Q: is born (2016). R: starts kindergarten (2021). Arrange from the earliest.",
+          "glossary": [
+            {
+              "term": "tadika",
+              "en": "kindergarten"
+            },
+            {
+              "term": "susun",
+              "en": "arrange"
+            },
+            {
+              "term": "hidup",
+              "en": "life"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Kuiz bab: tunjukkan apa yang anda pelajari hari ini.",
+          "params": {
+            "scene": "timeline-scroll"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz4",
+      "role": "transfer",
+      "preStep": "Cari beza tahun dahulu, kemudian bahagikan dengan nilai satu dekad atau satu abad.",
+      "prompt": {
+        "kind": "text",
+        "text": "Rumah datuk Siva dibina pada tahun 1974. Pada tahun 2024, berapa dekadkah usia rumah itu? Taip nombor sahaja.",
+        "support": {
+          "audioText": "Rumah datuk Siva dibina pada tahun 1974. Pada tahun 2024, berapa dekadkah usia rumah itu? Taip nombor sahaja.",
+          "englishGuide": "The house of Siva's grandfather was built in 1974. In 2024, how many decades old is the house? Type only the number.",
+          "glossary": [
+            {
+              "term": "dibina",
+              "en": "built"
+            },
+            {
+              "term": "usia",
+              "en": "age"
+            },
+            {
+              "term": "datuk",
+              "en": "grandfather"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Kuiz bab: tunjukkan apa yang anda pelajari hari ini.",
+          "params": {
+            "scene": "timeline-scroll"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "tb1",
+      "role": "transfer",
+      "preStep": "Bayangkan kamu sedang mengajar adik kamu. Gunakan contoh kamu sendiri.",
+      "prompt": {
+        "kind": "reflection",
+        "text": "Terangkan dengan perkataan sendiri bagaimana membezakan sumber primer dengan sumber sekunder, dan bagaimana menyusun peristiwa pada garis masa.",
+        "clarification": "Dalam bahasa mudah: beri satu contoh bahan asli dan satu contoh bahan yang ditulis kemudian. Kemudian terangkan cara kamu menyusun beberapa tahun dari yang paling awal.",
+        "support": {
+          "audioText": "Terangkan dengan perkataan sendiri bagaimana membezakan sumber primer dengan sumber sekunder, dan bagaimana menyusun peristiwa pada garis masa.",
+          "englishGuide": "Explain in your own words how to tell a primary source from a secondary source, and how to arrange events on a timeline.",
+          "glossary": [
+            {
+              "term": "membezakan",
+              "en": "to tell apart"
+            },
+            {
+              "term": "garis masa",
+              "en": "timeline"
+            },
+            {
+              "term": "menyusun",
+              "en": "to arrange"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Ajar semula: terangkan dengan perkataan anda sendiri.",
+          "params": {
+            "scene": "timeline-scroll"
+          }
+        }
+      }
     }
   ]
 }
