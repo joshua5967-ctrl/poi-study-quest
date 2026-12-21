@@ -47,7 +47,7 @@
         "properties": {
           "questionId": {"$ref": "#/definitions/id"},
           "role": {"enum": ["diagnostic", "practice", "stretch", "transfer", "retention"]},
-          "preStep": {"$ref": "#/definitions/text"},
+          "preStep": {"$ref": "#/definitions/tutorText"},
           "prompt": {"$ref": "#/definitions/prompt"}
         }
       }
@@ -86,6 +86,13 @@
     "id": {
       "type": "string",
       "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+    },
+    "tutorText": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1500,
+      "pattern": "^[^<>\\u0000-\\u0009\\u000B-\\u001F]+$",
+      "allOf": [{"pattern": "\\S"}]
     },
     "text": {
       "type": "string",

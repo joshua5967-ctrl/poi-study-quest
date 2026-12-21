@@ -795,7 +795,7 @@ function Lesson({item,answer,change,send,busy,lockedMode,quizLockedServer,teachb
           {showVisual && <div className="mt-3 space-y-3">{l.widgets.map((w,idx)=><Widget key={idx} reduced={!!reduced} w={w}/>)}</div>}
         </div>}
         {item.preStep && item.role!=='diagnostic' && !isRetry && <div className="prestep-callout" lang={l.language}>
-          <strong>💡 Quick Rule:</strong> {item.preStep}
+          {item.preStep.includes('\n\n')?<strong className="prestep-head">📘 Tutor</strong>:<strong>💡 Quick Rule:</strong>} {item.preStep}
         </div>}
         <QuestionVisual visual={p.visual} reduced={!!reduced}/>
         <p className="question">{p.text}</p>

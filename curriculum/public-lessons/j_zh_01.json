@@ -536,7 +536,7 @@
     {
       "questionId": "pa1",
       "role": "practice",
-      "preStep": "学校里每个地方都有用途。认地方的词语时，先想“在那里做什么”，再找词语。很多地方的最后一个字告诉你它是什么：“室”是房间，“馆”是放很多东西的大房子。例子：“电脑室”就是用电脑上课的房间。",
+      "preStep": "想一想 (The idea): 校园里有很多地方。每个地方都有用处。先想“人们在那里做什么”，再找它的名字。(The school has many places. Each place has a use. First think \"what do people do there?\", then find its name.)\n\n为什么重要 (Why it matters): 知道地方的名字，你可以问路，也听得懂要去哪里。(When you know the names of places, you can ask the way and understand where you need to go.)\n\n例子1 (Example 1): 电脑室。第一步：在这里做什么？用电脑上课。第二步：看最后一个字“室”。“室”是一个房间。所以“电脑室”是 computer room。(Step 1: What do we do here? We use computers in class. Step 2: Look at the last character. It means a room. So this word means computer room.)\n\n例子2 (Example 2): 篮球场。第一步：在这里做什么？打篮球。第二步：看最后一个字“场”。“场”是外面很大的空地。所以“篮球场”是 basketball court。(Step 1: What do we do here? We play basketball. Step 2: The last character means a big open space outside. So this word means basketball court.)\n\n小心 (Watch out): 不要只看第一个字。“电脑”是一样东西，“电脑室”是一个地方。看完全部的字再选。(Do not look at the first character only. \"Computer\" is a thing, but \"computer room\" is a place. Read all the characters before you choose.)",
       "prompt": {
         "kind": "choice",
         "text": "哪一个词语的意思是 school field？",
@@ -706,7 +706,7 @@
     {
       "questionId": "pb1",
       "role": "practice",
-      "preStep": "认日常物品的词语，先想“它用来做什么”，再找词语。例子：“剪刀”用来剪纸，看到“剪”字，就想到剪东西的工具。",
+      "preStep": "想一想 (The idea): 每样东西都有用处。认东西的名字时，先想“它用来做什么”，再找它的名字。(Every thing has a use. To learn its name, first think \"what is it used for?\", then find the word.)\n\n为什么重要 (Why it matters): 上课、在家、去商店，我们都要说出东西的名字。(In class, at home and at the shop, we need to say the names of things.)\n\n例子1 (Example 1): 剪刀。第一步：它用来做什么？剪纸。第二步：看第一个字“剪”，意思是 cut。所以“剪刀”是 scissors。(Step 1: What is it used for? Cutting paper. Step 2: The first character means cut. So this word means scissors.)\n\n例子2 (Example 2): 筷子。第一步：它用来做什么？吃饭时夹食物。第二步：很多东西的名字最后有一个“子”字，像“筷子”。所以“筷子”是 chopsticks。(Step 1: What is it used for? Picking up food when we eat. Step 2: Many names of things end with the character zi. So this word means chopsticks.)\n\n小心 (Watch out): 有些名字很像。“毛笔”和“毛巾”都有“毛”字，可是一个用来写字，一个用来擦脸。要看全部的字。(Some names look alike. Brush pen and towel share the first character, but one is for writing and one is for wiping your face. Read every character.)",
       "prompt": {
         "kind": "choice",
         "text": "哪一个词语的意思是 pencil？",

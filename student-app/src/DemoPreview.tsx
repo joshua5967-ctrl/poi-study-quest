@@ -369,7 +369,7 @@ export function DemoPreview(){
         {(stage==='quiz' || stage==='all') && <div lang={current.language}>
           {stage==='all' && <span className="tag mb-3 inline-block">Step {hasTeachback?3:2} · Quiz Question</span>}
           {q.preStep && q.role!=='diagnostic' && !isReflection && stage==='quiz' && <div className="prestep-callout" lang={current.language}>
-            <strong>💡 Quick Rule:</strong> {q.preStep}
+            {q.preStep.includes('\n\n')?<strong className="prestep-head">📘 Tutor</strong>:<strong>💡 Quick Rule:</strong>} {q.preStep}
           </div>}
           <QuestionVisual key={current.lessonId+'-'+q.questionId} visual={q.prompt.visual} reduced={reduced}/>
           <p className="question">{q.prompt.text}</p>

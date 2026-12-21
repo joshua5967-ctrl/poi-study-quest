@@ -200,7 +200,7 @@
     {
       "questionId": "pa1",
       "role": "practice",
-      "preStep": "A need is something you must have to stay healthy and safe, like food or a school uniform. A want is something nice to have, like a new toy. Both are okay — needs come first.",
+      "preStep": "The idea: A need is something you must have to stay healthy, safe and able to learn, like food, clean water, shoes or school books. A want is something nice to have that makes life more fun, like stickers, a new game or a fancy pencil case. Wants are not bad. Needs simply come first.\n\nWhy it matters: Money is limited for every family. When you know your needs from your wants, you can make sure the important things are covered and still enjoy some fun.\n\nExample 1: Aiman is thinking about his water bottle. Step 1: He asks, \"What happens if I do not have it?\" He would get thirsty at school. Step 2: Thirst can make him sick and tired. Step 3: So a water bottle is a need.\n\nExample 2: Mei wants shoes with flashing lights. Step 1: Does she need shoes? Yes, to walk safely to school. Step 2: Does she need the flashing lights? No, they are just fun. Step 3: So shoes are a need, but the fancy version is a want. One item can have a need part and a want part.\n\nExample 3: Kumar sees a cool keychain at the pasar malam. Step 1: Would anything bad happen without it? No. Step 2: It is a want. He can still buy it later, after his needs are covered.\n\nWatch out: Wanting something a LOT does not turn it into a need. Ask the magic question every time: \"Can I stay healthy, safe and keep learning without it?\" If yes, it is a want.",
       "prompt": {
         "kind": "reflection",
         "text": "Name one NEED and one WANT in your life. How do you tell which is which?",
@@ -234,7 +234,7 @@
     {
       "questionId": "pb1",
       "role": "practice",
-      "preStep": "Saving means keeping some money now so you can buy something bigger later. A good trick is to set a goal, then put a little aside every week until you reach it.",
+      "preStep": "The idea: Saving means keeping some of your money now so you can buy something bigger or more special later. The best savers set a clear goal and put a little aside again and again until they reach it.\n\nWhy it matters: Saving teaches patience and makes you feel proud when you finally buy what you worked for. It also means you have money ready when something important comes up.\n\nExample 1: Siti wants a storybook that costs RM24. Step 1: Her goal is clear: the storybook. Step 2: She decides to save RM4 every week from her pocket money. Step 3: She counts: RM4, RM8, RM12, RM16, RM20, RM24. That is 6 weeks. Step 4: She draws 6 boxes on a card and colours one each week.\n\nExample 2: Arjun wants a badminton racket for RM45. Step 1: He saves RM5 every week. Step 2: He works out it will take 9 weeks. Step 3: He keeps his money in a tabung at home, not in his school bag, so he is not tempted at the canteen. Step 4: When he gets angpau or duit raya, he adds a little extra and reaches his goal sooner.\n\nWatch out: Many children stop saving when they see something fun in a shop. Before you spend, look at your goal chart and ask, \"Do I want this more than my goal?\" If you miss a week, do not give up. Just start again next week.",
       "prompt": {
         "kind": "reflection",
         "text": "What is something you would like to save up for, and how could you save a little every week?",

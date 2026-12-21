@@ -244,7 +244,7 @@
     {
       "questionId": "pa1",
       "role": "practice",
-      "preStep": "On a number line, adding a positive integer moves right and adding a negative integer moves left. Subtracting an integer is the same as adding its opposite. Example: 3 - (-8) = 3 + 8 = 11.",
+      "preStep": "The idea: Integers are whole numbers that can be positive, negative or zero. On a number line, adding a positive number moves you right and adding a negative number moves you left. Subtracting a number is the same as adding its opposite.\n\nWhy it matters: Negative numbers appear in temperatures, in basement floors of a building, in bank balances and in heights below sea level. In Form 1 they also show up in algebra, so it pays to be quick and careful with them.\n\nExample A: Work out -20 + 10. First, start at -20 on the number line. Next, adding a positive 10 means move 10 steps to the right. You land on -10. So -20 + 10 = -10.\n\nExample B: Work out 3 - (-11). First, subtracting -11 is the same as adding its opposite, +11. Next, write it as 3 + 11. The answer is 14.\n\nExample C: A lift in a shopping mall in Johor Bahru starts at level 11. It goes down 14 levels to the basement, then goes up 3 levels. First, 11 - 14 = -3, the third basement. Next, -3 + 3 = 0. The lift stops at level 0, the ground floor. Do one move at a time.\n\nWatch out: A minus next to a minus becomes a plus ONLY when you subtract a negative number, like 3 - (-11). In -10 - 11 no negative number is being subtracted, so you just move 11 steps left from -10 and land on -21, not 1. Draw a quick number line if you are not sure.",
       "prompt": {
         "kind": "text",
         "text": "Evaluate: -9 + 4. Type only the final integer.",
@@ -314,7 +314,7 @@
     {
       "questionId": "pb1",
       "role": "practice",
-      "preStep": "An equation is like a balance: whatever you do to one side, do to the other. Undo the operations in reverse order: first undo + or -, then undo × by dividing. Example: 4x + 6 = 30. Subtract 6 from both sides: 4x = 24. Divide both sides by 4: x = 6.",
+      "preStep": "The idea: An equation is like a balance scale. Both sides have the same value. To find x, undo what was done to x, and whatever you do to one side, you must do to the other side too.\n\nWhy it matters: Equations help you find an unknown number, like the price of one item or a missing length. Keeping the balance fair is the key to every algebra question in Form 1.\n\nExample 1: Solve x + 15 = 33. Step 1: 15 was added to x, so undo it by subtracting 15. Step 2: Subtract 15 from BOTH sides, x + 15 - 15 = 33 - 15. Step 3: So x = 18. Check: 18 + 15 = 33. Correct!\n\nExample 2: Solve 3x = 63. Step 1: 3x means 3 times x, so undo it by dividing by 3. Step 2: Divide both sides by 3, so 63 ÷ 3 = 21. Step 3: So x = 21. Check: 3 × 21 = 63.\n\nExample 3: Solve 2x - 3 = 25. Step 1: First undo the minus 3 by adding 3 to both sides, so 2x = 28. Step 2: Then undo the times 2 by dividing both sides by 2, so x = 14. Step 3: Check: 2 × 14 - 3 = 28 - 3 = 25. It balances.\n\nWatch out: Undo in the reverse order: deal with the + or - first, then the × or ÷. Also, never change only one side. If you subtract 15 on the left but not on the right, the scale tips and your answer will be wrong. Always check by putting your answer back into the equation.",
       "prompt": {
         "kind": "text",
         "text": "Solve for x: x + 9 = 16. Type only the value of x.",

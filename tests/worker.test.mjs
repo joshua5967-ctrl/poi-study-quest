@@ -2135,3 +2135,23 @@ test('R16 Chinese teach-back answers are not rejected as too short because Chine
   assert.equal((await ask('ok')).verdict,'coach','English behaviour unchanged')
   assert.notEqual((await ask('I learned to compare fractions because I drew bars and checked each part.')).verdict,'coach')
 })
+test('R16 tutor steps: every Part A / Part B tutor card is a full explanation and gives away no answer of its lesson',async()=>{
+  const {containsForbiddenAnswer,allAcceptedTerms}=await import('../backend/src/ai.ts')
+  // The tutor card (preStep) is shown as-is, so these content rules are its only gate.
+  const isBareNumber=t=>/^[+-]?\d{1,2}$/.test(t.trim())||/^(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|satu|dua|tiga|empat|lima)$/i.test(t.trim())
+  let cards=0
+  for(const {l,p} of pairs){
+    const lessonValues=[...new Set(p.questions.flatMap(k=>allAcceptedTerms(k)))].filter(t=>/\d/.test(t) && !isBareNumber(t))
+    for(const id of ['pa1','pb1']){
+      const card=l.questions.find(q=>q.questionId===id)?.preStep??''
+      const where=`${l.lessonId} ${id}`
+      assert.ok(card.split(/\n\n+/).filter(x=>x.trim()).length>=5,`${where}: tutor card needs idea, why, examples and a common mistake`)
+      assert.ok(card.length<=1500,`${where}: tutor card over 1,500 characters`)
+      const own=allAcceptedTerms(p.questions.find(k=>k.questionId===id)).filter(t=>t!=='open_reflection')
+      assert.equal(own.some(t=>containsForbiddenAnswer(card,[t])),false,`${where}: tutor card names its own answer`)
+      assert.deepEqual(lessonValues.filter(t=>containsForbiddenAnswer(card,[t])),[],`${where}: tutor card uses an answer value of the lesson`)
+      cards++
+    }
+  }
+  assert.equal(cards,36)
+})
