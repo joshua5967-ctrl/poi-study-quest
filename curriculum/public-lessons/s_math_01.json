@@ -53,23 +53,6 @@
       }
     },
     {
-      "questionId": "q2_prac",
-      "role": "practice",
-      "preStep": "Remember 2x means 2 × x. Undo +5 on both sides first, then divide by 2.",
-      "prompt": {
-        "kind": "text",
-        "text": "Solve for x: 2x + 5 = 17. Type only the value of x.",
-        "visual": {
-          "kind": "equation-balance",
-          "caption": "Keep both sides level: remove +5 first, then split into 2 equal groups.",
-          "params": {
-            "leftExpr": "2x + 5",
-            "rightExpr": "17"
-          }
-        }
-      }
-    },
-    {
       "questionId": "q3_trans",
       "role": "transfer",
       "preStep": "Translate the word scenario into a balanced equation first, then isolate the unknown.",
@@ -109,59 +92,6 @@
             "start": 6,
             "delta": 4,
             "mode": "horizontal"
-          }
-        }
-      }
-    },
-    {
-      "questionId": "q5_prac",
-      "role": "practice",
-      "preStep": "Starting below zero and subtracting moves further left into the negatives.",
-      "prompt": {
-        "kind": "text",
-        "text": "Evaluate: -7 - 5. Type only the final integer.",
-        "visual": {
-          "kind": "number-line",
-          "caption": "Start at -7 and move 5 steps further left.",
-          "params": {
-            "start": -7,
-            "delta": -5,
-            "mode": "horizontal"
-          }
-        }
-      }
-    },
-    {
-      "questionId": "q6_prac",
-      "role": "practice",
-      "preStep": "Adding a negative number moves left on the number line, just like subtracting.",
-      "prompt": {
-        "kind": "text",
-        "text": "Evaluate: -3 + (-8). Type only the final integer.",
-        "visual": {
-          "kind": "number-line",
-          "caption": "Start at -3 and add -8 (move 8 steps left).",
-          "params": {
-            "start": -3,
-            "delta": -8,
-            "mode": "horizontal"
-          }
-        }
-      }
-    },
-    {
-      "questionId": "q7_prac",
-      "role": "practice",
-      "preStep": "Add 7 to both sides to undo -7, then divide both sides by 3.",
-      "prompt": {
-        "kind": "text",
-        "text": "Solve for x: 3x - 7 = 14. Type only the value of x.",
-        "visual": {
-          "kind": "equation-balance",
-          "caption": "Undo -7 by adding 7 to both sides, then divide by 3.",
-          "params": {
-            "leftExpr": "3x - 7",
-            "rightExpr": "14"
           }
         }
       }
@@ -373,6 +303,76 @@
           "caption": "Part B: use the new idea step by step.",
           "params": {
             "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q2_prac",
+      "role": "practice",
+      "preStep": "Remember 2x means 2 × x. Undo +5 on both sides first, then divide by 2.",
+      "prompt": {
+        "kind": "text",
+        "text": "Solve for x: 2x + 5 = 17. Type only the value of x.",
+        "visual": {
+          "kind": "equation-balance",
+          "caption": "Keep both sides level: remove +5 first, then split into 2 equal groups.",
+          "params": {
+            "leftExpr": "2x + 5",
+            "rightExpr": "17"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q5_prac",
+      "role": "practice",
+      "preStep": "Starting below zero and subtracting moves further left into the negatives.",
+      "prompt": {
+        "kind": "text",
+        "text": "Evaluate: -7 - 5. Type only the final integer.",
+        "visual": {
+          "kind": "number-line",
+          "caption": "Start at -7 and move 5 steps further left.",
+          "params": {
+            "start": -7,
+            "delta": -5,
+            "mode": "horizontal"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q6_prac",
+      "role": "practice",
+      "preStep": "Adding a negative number moves left on the number line, just like subtracting.",
+      "prompt": {
+        "kind": "text",
+        "text": "Evaluate: -3 + (-8). Type only the final integer.",
+        "visual": {
+          "kind": "number-line",
+          "caption": "Start at -3 and add -8 (move 8 steps left).",
+          "params": {
+            "start": -3,
+            "delta": -8,
+            "mode": "horizontal"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q7_prac",
+      "role": "practice",
+      "preStep": "Add 7 to both sides to undo -7, then divide both sides by 3.",
+      "prompt": {
+        "kind": "text",
+        "text": "Solve for x: 3x - 7 = 14. Type only the value of x.",
+        "visual": {
+          "kind": "equation-balance",
+          "caption": "Undo -7 by adding 7 to both sides, then divide by 3.",
+          "params": {
+            "leftExpr": "3x - 7",
+            "rightExpr": "14"
           }
         }
       }

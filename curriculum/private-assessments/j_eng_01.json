@@ -123,426 +123,6 @@
       ]
     },
     {
-      "questionId": "q2_prac",
-      "tag": "practice",
-      "acceptedAnswers": [
-        "always"
-      ],
-      "tutorNote": {
-        "rationale": "Tests frequency adverb meaning in textbook context.",
-        "source": "Get Smart Plus 4 Student Book Unit 1: Where Are You From?"
-      },
-      "rescueCards": [
-        {
-          "misconceptionId": "close_distractor",
-          "match": [
-            "never"
-          ],
-          "hint": "Frequency words tell how often something happens. Find the clue in the sentence that shows how often, then pick the word that matches that amount."
-        },
-        {
-          "misconceptionId": "concept_mixup",
-          "match": [
-            "rarely",
-            "yesterday"
-          ],
-          "hint": "Frequency words tell how often something happens. Find the clue in the sentence that shows how often, then pick the word that matches that amount."
-        },
-        {
-          "misconceptionId": "default",
-          "match": [],
-          "hint": "Frequency words tell how often something happens. Find the clue in the sentence that shows how often, then pick the word that matches that amount."
-        }
-      ],
-      "retryVariants": [
-        {
-          "variantId": "q2_prac_v1",
-          "prompt": {
-            "kind": "choice",
-            "text": "Aina walks to school five days a week, every week. She ____ walks to school.",
-            "options": [
-              "always",
-              "never",
-              "once",
-              "hardly"
-            ]
-          },
-          "acceptedAnswers": [
-            "always"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "close_distractor",
-              "match": [
-                "never"
-              ]
-            },
-            {
-              "misconceptionId": "concept_mixup",
-              "match": [
-                "once",
-                "hardly"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        },
-        {
-          "variantId": "q2_prac_v2",
-          "prompt": {
-            "kind": "choice",
-            "text": "Adam never skips breakfast; he eats it every morning. He ____ eats breakfast.",
-            "options": [
-              "always",
-              "never",
-              "seldom",
-              "tomorrow"
-            ]
-          },
-          "acceptedAnswers": [
-            "always"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "close_distractor",
-              "match": [
-                "never"
-              ]
-            },
-            {
-              "misconceptionId": "concept_mixup",
-              "match": [
-                "seldom",
-                "tomorrow"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "questionId": "q3_prac",
-      "tag": "practice",
-      "acceptedAnswers": [
-        "She plays badminton after school."
-      ],
-      "tutorNote": {
-        "rationale": "Verifies third-person singular Present Simple agreement.",
-        "source": "Get Smart Plus 4 Student Book Unit 1: Where Are You From?"
-      },
-      "rescueCards": [
-        {
-          "misconceptionId": "close_distractor",
-          "match": [
-            "She play badminton after school."
-          ],
-          "hint": "With \"She\", the Present Simple verb needs an -s ending."
-        },
-        {
-          "misconceptionId": "concept_mixup",
-          "match": [
-            "She playing badminton after school.",
-            "She are play badminton after school."
-          ],
-          "hint": "With \"She\", the Present Simple verb needs an -s ending."
-        },
-        {
-          "misconceptionId": "default",
-          "match": [],
-          "hint": "With \"She\", the Present Simple verb needs an -s ending."
-        }
-      ],
-      "retryVariants": [
-        {
-          "variantId": "q3_prac_v1",
-          "prompt": {
-            "kind": "choice",
-            "text": "Choose the correct Present Simple sentence:",
-            "options": [
-              "He rides his bicycle to the park.",
-              "He ride his bicycle to the park.",
-              "He riding his bicycle to the park.",
-              "He is ride his bicycle to the park."
-            ]
-          },
-          "acceptedAnswers": [
-            "He rides his bicycle to the park."
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "close_distractor",
-              "match": [
-                "He ride his bicycle to the park."
-              ]
-            },
-            {
-              "misconceptionId": "concept_mixup",
-              "match": [
-                "He riding his bicycle to the park.",
-                "He is ride his bicycle to the park."
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        },
-        {
-          "variantId": "q3_prac_v2",
-          "prompt": {
-            "kind": "choice",
-            "text": "Pick the sentence with correct verb agreement:",
-            "options": [
-              "My sister reads a storybook every night.",
-              "My sister read a storybook every night.",
-              "My sister reading a storybook every night.",
-              "My sister are read a storybook every night."
-            ]
-          },
-          "acceptedAnswers": [
-            "My sister reads a storybook every night."
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "close_distractor",
-              "match": [
-                "My sister read a storybook every night."
-              ]
-            },
-            {
-              "misconceptionId": "concept_mixup",
-              "match": [
-                "My sister reading a storybook every night.",
-                "My sister are read a storybook every night."
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "questionId": "q4_prac",
-      "tag": "practice",
-      "acceptedAnswers": [
-        "We usually eat lunch at 12:30 pm."
-      ],
-      "tutorNote": {
-        "rationale": "Checks word order of adverbs of frequency with main verbs.",
-        "source": "Get Smart Plus 4 Student Book Unit 1: Where Are You From?"
-      },
-      "rescueCards": [
-        {
-          "misconceptionId": "close_distractor",
-          "match": [
-            "We eat lunch usually at 12:30 pm."
-          ],
-          "hint": "Place \"usually\" right before the main verb \"eat\"."
-        },
-        {
-          "misconceptionId": "concept_mixup",
-          "match": [
-            "Usually eat we lunch at 12:30 pm.",
-            "We eat usually lunch at 12:30 pm."
-          ],
-          "hint": "Place \"usually\" right before the main verb \"eat\"."
-        },
-        {
-          "misconceptionId": "default",
-          "match": [],
-          "hint": "Place \"usually\" right before the main verb \"eat\"."
-        }
-      ],
-      "retryVariants": [
-        {
-          "variantId": "q4_prac_v1",
-          "prompt": {
-            "kind": "choice",
-            "text": "Choose the sentence with the right word order:",
-            "options": [
-              "They sometimes play chess on Friday.",
-              "They play sometimes chess on Friday.",
-              "Sometimes play they chess on Friday.",
-              "They play chess on sometimes Friday."
-            ]
-          },
-          "acceptedAnswers": [
-            "They sometimes play chess on Friday."
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "close_distractor",
-              "match": [
-                "They play sometimes chess on Friday."
-              ]
-            },
-            {
-              "misconceptionId": "concept_mixup",
-              "match": [
-                "Sometimes play they chess on Friday.",
-                "They play chess on sometimes Friday."
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        },
-        {
-          "variantId": "q4_prac_v2",
-          "prompt": {
-            "kind": "choice",
-            "text": "Which sentence places \"never\" correctly?",
-            "options": [
-              "John never forgets his water bottle.",
-              "John forgets never his water bottle.",
-              "Never forgets John his water bottle.",
-              "John forgets his water bottle never."
-            ]
-          },
-          "acceptedAnswers": [
-            "John never forgets his water bottle."
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "close_distractor",
-              "match": [
-                "John forgets never his water bottle."
-              ]
-            },
-            {
-              "misconceptionId": "concept_mixup",
-              "match": [
-                "Never forgets John his water bottle.",
-                "John forgets his water bottle never."
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "questionId": "q5_prac",
-      "tag": "practice",
-      "acceptedAnswers": [
-        "I am from Johor, Malaysia."
-      ],
-      "tutorNote": {
-        "rationale": "Tests functional Q&A comprehension from Unit 1.",
-        "source": "Get Smart Plus 4 Student Book Unit 1: Where Are You From?"
-      },
-      "rescueCards": [
-        {
-          "misconceptionId": "close_distractor",
-          "match": [
-            "I am ten years old."
-          ],
-          "hint": "\"Where\" asks about a place or country."
-        },
-        {
-          "misconceptionId": "concept_mixup",
-          "match": [
-            "I like ice-skating.",
-            "It is half past eight."
-          ],
-          "hint": "\"Where\" asks about a place or country."
-        },
-        {
-          "misconceptionId": "default",
-          "match": [],
-          "hint": "\"Where\" asks about a place or country."
-        }
-      ],
-      "retryVariants": [
-        {
-          "variantId": "q5_prac_v1",
-          "prompt": {
-            "kind": "choice",
-            "text": "Question: \"Where does your cousin live?\" Pick the best answer:",
-            "options": [
-              "He lives in Penang.",
-              "He has two cats.",
-              "He is very tall.",
-              "He likes mangoes."
-            ]
-          },
-          "acceptedAnswers": [
-            "He lives in Penang."
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "close_distractor",
-              "match": [
-                "He has two cats."
-              ]
-            },
-            {
-              "misconceptionId": "concept_mixup",
-              "match": [
-                "He is very tall.",
-                "He likes mangoes."
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        },
-        {
-          "variantId": "q5_prac_v2",
-          "prompt": {
-            "kind": "choice",
-            "text": "Question: \"Where is Sarah from?\" Pick the matching reply:",
-            "options": [
-              "She is from the UK.",
-              "She wakes up at seven.",
-              "She enjoys painting.",
-              "She is in Year 4."
-            ]
-          },
-          "acceptedAnswers": [
-            "She is from the UK."
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "close_distractor",
-              "match": [
-                "She wakes up at seven."
-              ]
-            },
-            {
-              "misconceptionId": "concept_mixup",
-              "match": [
-                "She enjoys painting.",
-                "She is in Year 4."
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        }
-      ]
-    },
-    {
       "questionId": "q6_str",
       "tag": "stretch",
       "acceptedAnswers": [
@@ -1947,6 +1527,426 @@
             {
               "misconceptionId": "before_be",
               "match": []
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q2_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "always"
+      ],
+      "tutorNote": {
+        "rationale": "Tests frequency adverb meaning in textbook context.",
+        "source": "Get Smart Plus 4 Student Book Unit 1: Where Are You From?"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "never"
+          ],
+          "hint": "Frequency words tell how often something happens. Find the clue in the sentence that shows how often, then pick the word that matches that amount."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "rarely",
+            "yesterday"
+          ],
+          "hint": "Frequency words tell how often something happens. Find the clue in the sentence that shows how often, then pick the word that matches that amount."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Frequency words tell how often something happens. Find the clue in the sentence that shows how often, then pick the word that matches that amount."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q2_prac_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aina walks to school five days a week, every week. She ____ walks to school.",
+            "options": [
+              "always",
+              "never",
+              "once",
+              "hardly"
+            ]
+          },
+          "acceptedAnswers": [
+            "always"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "never"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "once",
+                "hardly"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q2_prac_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Adam never skips breakfast; he eats it every morning. He ____ eats breakfast.",
+            "options": [
+              "always",
+              "never",
+              "seldom",
+              "tomorrow"
+            ]
+          },
+          "acceptedAnswers": [
+            "always"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "never"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "seldom",
+                "tomorrow"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q3_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "She plays badminton after school."
+      ],
+      "tutorNote": {
+        "rationale": "Verifies third-person singular Present Simple agreement.",
+        "source": "Get Smart Plus 4 Student Book Unit 1: Where Are You From?"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "She play badminton after school."
+          ],
+          "hint": "With \"She\", the Present Simple verb needs an -s ending."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "She playing badminton after school.",
+            "She are play badminton after school."
+          ],
+          "hint": "With \"She\", the Present Simple verb needs an -s ending."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "With \"She\", the Present Simple verb needs an -s ending."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q3_prac_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Choose the correct Present Simple sentence:",
+            "options": [
+              "He rides his bicycle to the park.",
+              "He ride his bicycle to the park.",
+              "He riding his bicycle to the park.",
+              "He is ride his bicycle to the park."
+            ]
+          },
+          "acceptedAnswers": [
+            "He rides his bicycle to the park."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "He ride his bicycle to the park."
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "He riding his bicycle to the park.",
+                "He is ride his bicycle to the park."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q3_prac_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pick the sentence with correct verb agreement:",
+            "options": [
+              "My sister reads a storybook every night.",
+              "My sister read a storybook every night.",
+              "My sister reading a storybook every night.",
+              "My sister are read a storybook every night."
+            ]
+          },
+          "acceptedAnswers": [
+            "My sister reads a storybook every night."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "My sister read a storybook every night."
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "My sister reading a storybook every night.",
+                "My sister are read a storybook every night."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q4_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "We usually eat lunch at 12:30 pm."
+      ],
+      "tutorNote": {
+        "rationale": "Checks word order of adverbs of frequency with main verbs.",
+        "source": "Get Smart Plus 4 Student Book Unit 1: Where Are You From?"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "We eat lunch usually at 12:30 pm."
+          ],
+          "hint": "Place \"usually\" right before the main verb \"eat\"."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Usually eat we lunch at 12:30 pm.",
+            "We eat usually lunch at 12:30 pm."
+          ],
+          "hint": "Place \"usually\" right before the main verb \"eat\"."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Place \"usually\" right before the main verb \"eat\"."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q4_prac_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Choose the sentence with the right word order:",
+            "options": [
+              "They sometimes play chess on Friday.",
+              "They play sometimes chess on Friday.",
+              "Sometimes play they chess on Friday.",
+              "They play chess on sometimes Friday."
+            ]
+          },
+          "acceptedAnswers": [
+            "They sometimes play chess on Friday."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "They play sometimes chess on Friday."
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Sometimes play they chess on Friday.",
+                "They play chess on sometimes Friday."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q4_prac_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which sentence places \"never\" correctly?",
+            "options": [
+              "John never forgets his water bottle.",
+              "John forgets never his water bottle.",
+              "Never forgets John his water bottle.",
+              "John forgets his water bottle never."
+            ]
+          },
+          "acceptedAnswers": [
+            "John never forgets his water bottle."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "John forgets never his water bottle."
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Never forgets John his water bottle.",
+                "John forgets his water bottle never."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q5_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "I am from Johor, Malaysia."
+      ],
+      "tutorNote": {
+        "rationale": "Tests functional Q&A comprehension from Unit 1.",
+        "source": "Get Smart Plus 4 Student Book Unit 1: Where Are You From?"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "I am ten years old."
+          ],
+          "hint": "\"Where\" asks about a place or country."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "I like ice-skating.",
+            "It is half past eight."
+          ],
+          "hint": "\"Where\" asks about a place or country."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "\"Where\" asks about a place or country."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q5_prac_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Question: \"Where does your cousin live?\" Pick the best answer:",
+            "options": [
+              "He lives in Penang.",
+              "He has two cats.",
+              "He is very tall.",
+              "He likes mangoes."
+            ]
+          },
+          "acceptedAnswers": [
+            "He lives in Penang."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "He has two cats."
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "He is very tall.",
+                "He likes mangoes."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q5_prac_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Question: \"Where is Sarah from?\" Pick the matching reply:",
+            "options": [
+              "She is from the UK.",
+              "She wakes up at seven.",
+              "She enjoys painting.",
+              "She is in Year 4."
+            ]
+          },
+          "acceptedAnswers": [
+            "She is from the UK."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "She wakes up at seven."
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "She enjoys painting.",
+                "She is in Year 4."
+              ]
             },
             {
               "misconceptionId": "default",

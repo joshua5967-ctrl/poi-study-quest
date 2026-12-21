@@ -123,426 +123,6 @@
       ]
     },
     {
-      "questionId": "q2_prac",
-      "tag": "practice",
-      "acceptedAnswers": [
-        "Sebelum Masihi"
-      ],
-      "tutorNote": {
-        "rationale": "Tests understanding of SM (BCE) vs M (CE).",
-        "source": "Sejarah Tingkatan 1 Bab 1: Mengenali Sejarah"
-      },
-      "rescueCards": [
-        {
-          "misconceptionId": "close_distractor",
-          "match": [
-            "Selepas Merdeka"
-          ],
-          "hint": "SM digunakan bagi tarikh sebelum tahun 1 Masihi."
-        },
-        {
-          "misconceptionId": "concept_mixup",
-          "match": [
-            "Sumber Moden",
-            "Sejarah Malaysia"
-          ],
-          "hint": "SM digunakan bagi tarikh sebelum tahun 1 Masihi."
-        },
-        {
-          "misconceptionId": "default",
-          "match": [],
-          "hint": "SM digunakan bagi tarikh sebelum tahun 1 Masihi."
-        }
-      ],
-      "retryVariants": [
-        {
-          "variantId": "q2_prac_v1",
-          "prompt": {
-            "kind": "choice",
-            "text": "Antara dua tarikh berikut, manakah yang berlaku lebih awal dalam sejarah?",
-            "options": [
-              "500 SM",
-              "100 SM",
-              "100 Masihi",
-              "500 Masihi"
-            ]
-          },
-          "acceptedAnswers": [
-            "500 SM"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "close_distractor",
-              "match": [
-                "100 SM"
-              ]
-            },
-            {
-              "misconceptionId": "concept_mixup",
-              "match": [
-                "100 Masihi",
-                "500 Masihi"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        },
-        {
-          "variantId": "q2_prac_v2",
-          "prompt": {
-            "kind": "choice",
-            "text": "Zaman Masihi (M) bermula selepas ____.",
-            "options": [
-              "kelahiran Nabi Isa AS",
-              "pembinaan jambatan pertama",
-              "penciptaan komputer",
-              "perang dunia kedua"
-            ]
-          },
-          "acceptedAnswers": [
-            "kelahiran Nabi Isa AS"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "close_distractor",
-              "match": [
-                "pembinaan jambatan pertama"
-              ]
-            },
-            {
-              "misconceptionId": "concept_mixup",
-              "match": [
-                "penciptaan komputer",
-                "perang dunia kedua"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "questionId": "q3_prac",
-      "tag": "practice",
-      "acceptedAnswers": [
-        "Bersifat asli dan belum ditafsir atau diolah oleh pihak lain"
-      ],
-      "tutorNote": {
-        "rationale": "Checks defining criteria of primary sources in Form 1.",
-        "source": "Sejarah Tingkatan 1 Bab 1: Mengenali Sejarah"
-      },
-      "rescueCards": [
-        {
-          "misconceptionId": "close_distractor",
-          "match": [
-            "Sudah dicetak semula sebagai buku ulang kaji sekolah"
-          ],
-          "hint": "Sumber primer ialah bukti pertama yang belum diolah."
-        },
-        {
-          "misconceptionId": "concept_mixup",
-          "match": [
-            "Ditulis sebagai ringkasan dalam majalah mingguan",
-            "Hanya wujud dalam bentuk filem animasi moden"
-          ],
-          "hint": "Sumber primer ialah bukti pertama yang belum diolah."
-        },
-        {
-          "misconceptionId": "default",
-          "match": [],
-          "hint": "Sumber primer ialah bukti pertama yang belum diolah."
-        }
-      ],
-      "retryVariants": [
-        {
-          "variantId": "q3_prac_v1",
-          "prompt": {
-            "kind": "choice",
-            "text": "Manakah pasangan contoh sumber primer yang kedua-duanya betul?",
-            "options": [
-              "Batu bersurat dan dokumen rasmi asal",
-              "Buku teks dan majalah sejarah",
-              "Ensiklopedia dan akhbar moden",
-              "Risalah pelancongan dan novel rekaan"
-            ]
-          },
-          "acceptedAnswers": [
-            "Batu bersurat dan dokumen rasmi asal"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "close_distractor",
-              "match": [
-                "Buku teks dan majalah sejarah"
-              ]
-            },
-            {
-              "misconceptionId": "concept_mixup",
-              "match": [
-                "Ensiklopedia dan akhbar moden",
-                "Risalah pelancongan dan novel rekaan"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        },
-        {
-          "variantId": "q3_prac_v2",
-          "prompt": {
-            "kind": "choice",
-            "text": "Manakah pasangan contoh sumber sekunder yang kedua-duanya betul?",
-            "options": [
-              "Buku teks dan ensiklopedia",
-              "Fosil dan artifak tembikar",
-              "Manuskrip asal dan diari tokoh",
-              "Batu bersurat dan fail rasmi asal"
-            ]
-          },
-          "acceptedAnswers": [
-            "Buku teks dan ensiklopedia"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "close_distractor",
-              "match": [
-                "Fosil dan artifak tembikar"
-              ]
-            },
-            {
-              "misconceptionId": "concept_mixup",
-              "match": [
-                "Manuskrip asal dan diari tokoh",
-                "Batu bersurat dan fail rasmi asal"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "questionId": "q4_prac",
-      "tag": "practice",
-      "acceptedAnswers": [
-        "Menentukan tokoh, skop soalan dan tarikh temu bual"
-      ],
-      "tutorNote": {
-        "rationale": "Tests Form 1 oral history research stages.",
-        "source": "Sejarah Tingkatan 1 Bab 1: Mengenali Sejarah"
-      },
-      "rescueCards": [
-        {
-          "misconceptionId": "close_distractor",
-          "match": [
-            "Menerbitkan buku tanpa mendengar rakaman"
-          ],
-          "hint": "Persediaan awal termasuk memilih tokoh dan menyediakan soalan."
-        },
-        {
-          "misconceptionId": "concept_mixup",
-          "match": [
-            "Membuang semua nota temu bual",
-            "Menggali tapak arkeologi di bawah laut"
-          ],
-          "hint": "Persediaan awal termasuk memilih tokoh dan menyediakan soalan."
-        },
-        {
-          "misconceptionId": "default",
-          "match": [],
-          "hint": "Persediaan awal termasuk memilih tokoh dan menyediakan soalan."
-        }
-      ],
-      "retryVariants": [
-        {
-          "variantId": "q4_prac_v1",
-          "prompt": {
-            "kind": "choice",
-            "text": "Apakah maksud arkeologi bawah air?",
-            "options": [
-              "Kajian saintifik terhadap peninggalan sejarah yang terdampar di dasar laut atau sungai",
-              "Kajian cuaca di puncak gunung",
-              "Temu bual bersama nelayan di pasar",
-              "Penulisan novel tentang kapal angkasa"
-            ]
-          },
-          "acceptedAnswers": [
-            "Kajian saintifik terhadap peninggalan sejarah yang terdampar di dasar laut atau sungai"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "close_distractor",
-              "match": [
-                "Kajian cuaca di puncak gunung"
-              ]
-            },
-            {
-              "misconceptionId": "concept_mixup",
-              "match": [
-                "Temu bual bersama nelayan di pasar",
-                "Penulisan novel tentang kapal angkasa"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        },
-        {
-          "variantId": "q4_prac_v2",
-          "prompt": {
-            "kind": "choice",
-            "text": "Mengapakah ahli arkeologi menggunakan kaedah grid semasa menggali tapak purba?",
-            "options": [
-              "Untuk merekod kedudukan tepat setiap artifak yang ditemui",
-              "Supaya tanah digali secara rawak dan cepat",
-              "Untuk menanam pokok di tapak sejarah",
-              "Supaya artifak tidak perlu dilabelkan"
-            ]
-          },
-          "acceptedAnswers": [
-            "Untuk merekod kedudukan tepat setiap artifak yang ditemui"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "close_distractor",
-              "match": [
-                "Supaya tanah digali secara rawak dan cepat"
-              ]
-            },
-            {
-              "misconceptionId": "concept_mixup",
-              "match": [
-                "Untuk menanam pokok di tapak sejarah",
-                "Supaya artifak tidak perlu dilabelkan"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "questionId": "q5_prac",
-      "tag": "practice",
-      "acceptedAnswers": [
-        "Perbezaan pemilihan sumber, sudut pandangan dan tujuan penulisan"
-      ],
-      "tutorNote": {
-        "rationale": "Checks Form 1 concept of Tafsiran dalam Sejarah.",
-        "source": "Sejarah Tingkatan 1 Bab 1: Mengenali Sejarah"
-      },
-      "rescueCards": [
-        {
-          "misconceptionId": "close_distractor",
-          "match": [
-            "Kerana sejarawan dibenarkan mereka cerita tanpa bukti"
-          ],
-          "hint": "Dua pengkaji boleh melihat peristiwa yang sama dari sudut pandangan dan sumber berbeza."
-        },
-        {
-          "misconceptionId": "concept_mixup",
-          "match": [
-            "Kerana tarikh sejarah sentiasa berubah setiap tahun",
-            "Kerana sumber primer tidak boleh dibaca"
-          ],
-          "hint": "Dua pengkaji boleh melihat peristiwa yang sama dari sudut pandangan dan sumber berbeza."
-        },
-        {
-          "misconceptionId": "default",
-          "match": [],
-          "hint": "Dua pengkaji boleh melihat peristiwa yang sama dari sudut pandangan dan sumber berbeza."
-        }
-      ],
-      "retryVariants": [
-        {
-          "variantId": "q5_prac_v1",
-          "prompt": {
-            "kind": "choice",
-            "text": "Bagaimanakah seorang sejarawan memastikan tafsirannya jujur dan berwibawa?",
-            "options": [
-              "Menyokong setiap hujah dengan bukti sumber yang sahih",
-              "Memilih khabar angin yang paling sensasi",
-              "Mengabaikan sumber yang tidak disukai",
-              "Menulis tanpa menyemak fakta"
-            ]
-          },
-          "acceptedAnswers": [
-            "Menyokong setiap hujah dengan bukti sumber yang sahih"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "close_distractor",
-              "match": [
-                "Memilih khabar angin yang paling sensasi"
-              ]
-            },
-            {
-              "misconceptionId": "concept_mixup",
-              "match": [
-                "Mengabaikan sumber yang tidak disukai",
-                "Menulis tanpa menyemak fakta"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        },
-        {
-          "variantId": "q5_prac_v2",
-          "prompt": {
-            "kind": "choice",
-            "text": "Peristiwa penentangan Tok Janggut di Kelantan dilihat oleh penjajah British sebagai pemberontakan, tetapi oleh sejarawan tempatan sebagai ____.",
-            "options": [
-              "perjuangan menentang penjajahan",
-              "aktiviti perdagangan biasa",
-              "lawatan persahabatan",
-              "acara sukan tahunan"
-            ]
-          },
-          "acceptedAnswers": [
-            "perjuangan menentang penjajahan"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "close_distractor",
-              "match": [
-                "aktiviti perdagangan biasa"
-              ]
-            },
-            {
-              "misconceptionId": "concept_mixup",
-              "match": [
-                "lawatan persahabatan",
-                "acara sukan tahunan"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        }
-      ]
-    },
-    {
       "questionId": "q6_str",
       "tag": "stretch",
       "acceptedAnswers": [
@@ -1859,6 +1439,426 @@
               "match": [
                 "Kaedah lisan",
                 "Kaedah arkeologi"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q2_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Sebelum Masihi"
+      ],
+      "tutorNote": {
+        "rationale": "Tests understanding of SM (BCE) vs M (CE).",
+        "source": "Sejarah Tingkatan 1 Bab 1: Mengenali Sejarah"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Selepas Merdeka"
+          ],
+          "hint": "SM digunakan bagi tarikh sebelum tahun 1 Masihi."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Sumber Moden",
+            "Sejarah Malaysia"
+          ],
+          "hint": "SM digunakan bagi tarikh sebelum tahun 1 Masihi."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "SM digunakan bagi tarikh sebelum tahun 1 Masihi."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q2_prac_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Antara dua tarikh berikut, manakah yang berlaku lebih awal dalam sejarah?",
+            "options": [
+              "500 SM",
+              "100 SM",
+              "100 Masihi",
+              "500 Masihi"
+            ]
+          },
+          "acceptedAnswers": [
+            "500 SM"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "100 SM"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "100 Masihi",
+                "500 Masihi"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q2_prac_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Zaman Masihi (M) bermula selepas ____.",
+            "options": [
+              "kelahiran Nabi Isa AS",
+              "pembinaan jambatan pertama",
+              "penciptaan komputer",
+              "perang dunia kedua"
+            ]
+          },
+          "acceptedAnswers": [
+            "kelahiran Nabi Isa AS"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "pembinaan jambatan pertama"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "penciptaan komputer",
+                "perang dunia kedua"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q3_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Bersifat asli dan belum ditafsir atau diolah oleh pihak lain"
+      ],
+      "tutorNote": {
+        "rationale": "Checks defining criteria of primary sources in Form 1.",
+        "source": "Sejarah Tingkatan 1 Bab 1: Mengenali Sejarah"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Sudah dicetak semula sebagai buku ulang kaji sekolah"
+          ],
+          "hint": "Sumber primer ialah bukti pertama yang belum diolah."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Ditulis sebagai ringkasan dalam majalah mingguan",
+            "Hanya wujud dalam bentuk filem animasi moden"
+          ],
+          "hint": "Sumber primer ialah bukti pertama yang belum diolah."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Sumber primer ialah bukti pertama yang belum diolah."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q3_prac_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Manakah pasangan contoh sumber primer yang kedua-duanya betul?",
+            "options": [
+              "Batu bersurat dan dokumen rasmi asal",
+              "Buku teks dan majalah sejarah",
+              "Ensiklopedia dan akhbar moden",
+              "Risalah pelancongan dan novel rekaan"
+            ]
+          },
+          "acceptedAnswers": [
+            "Batu bersurat dan dokumen rasmi asal"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Buku teks dan majalah sejarah"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Ensiklopedia dan akhbar moden",
+                "Risalah pelancongan dan novel rekaan"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q3_prac_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Manakah pasangan contoh sumber sekunder yang kedua-duanya betul?",
+            "options": [
+              "Buku teks dan ensiklopedia",
+              "Fosil dan artifak tembikar",
+              "Manuskrip asal dan diari tokoh",
+              "Batu bersurat dan fail rasmi asal"
+            ]
+          },
+          "acceptedAnswers": [
+            "Buku teks dan ensiklopedia"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Fosil dan artifak tembikar"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Manuskrip asal dan diari tokoh",
+                "Batu bersurat dan fail rasmi asal"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q4_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Menentukan tokoh, skop soalan dan tarikh temu bual"
+      ],
+      "tutorNote": {
+        "rationale": "Tests Form 1 oral history research stages.",
+        "source": "Sejarah Tingkatan 1 Bab 1: Mengenali Sejarah"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Menerbitkan buku tanpa mendengar rakaman"
+          ],
+          "hint": "Persediaan awal termasuk memilih tokoh dan menyediakan soalan."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Membuang semua nota temu bual",
+            "Menggali tapak arkeologi di bawah laut"
+          ],
+          "hint": "Persediaan awal termasuk memilih tokoh dan menyediakan soalan."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Persediaan awal termasuk memilih tokoh dan menyediakan soalan."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q4_prac_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Apakah maksud arkeologi bawah air?",
+            "options": [
+              "Kajian saintifik terhadap peninggalan sejarah yang terdampar di dasar laut atau sungai",
+              "Kajian cuaca di puncak gunung",
+              "Temu bual bersama nelayan di pasar",
+              "Penulisan novel tentang kapal angkasa"
+            ]
+          },
+          "acceptedAnswers": [
+            "Kajian saintifik terhadap peninggalan sejarah yang terdampar di dasar laut atau sungai"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Kajian cuaca di puncak gunung"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Temu bual bersama nelayan di pasar",
+                "Penulisan novel tentang kapal angkasa"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q4_prac_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mengapakah ahli arkeologi menggunakan kaedah grid semasa menggali tapak purba?",
+            "options": [
+              "Untuk merekod kedudukan tepat setiap artifak yang ditemui",
+              "Supaya tanah digali secara rawak dan cepat",
+              "Untuk menanam pokok di tapak sejarah",
+              "Supaya artifak tidak perlu dilabelkan"
+            ]
+          },
+          "acceptedAnswers": [
+            "Untuk merekod kedudukan tepat setiap artifak yang ditemui"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Supaya tanah digali secara rawak dan cepat"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Untuk menanam pokok di tapak sejarah",
+                "Supaya artifak tidak perlu dilabelkan"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q5_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Perbezaan pemilihan sumber, sudut pandangan dan tujuan penulisan"
+      ],
+      "tutorNote": {
+        "rationale": "Checks Form 1 concept of Tafsiran dalam Sejarah.",
+        "source": "Sejarah Tingkatan 1 Bab 1: Mengenali Sejarah"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Kerana sejarawan dibenarkan mereka cerita tanpa bukti"
+          ],
+          "hint": "Dua pengkaji boleh melihat peristiwa yang sama dari sudut pandangan dan sumber berbeza."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Kerana tarikh sejarah sentiasa berubah setiap tahun",
+            "Kerana sumber primer tidak boleh dibaca"
+          ],
+          "hint": "Dua pengkaji boleh melihat peristiwa yang sama dari sudut pandangan dan sumber berbeza."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Dua pengkaji boleh melihat peristiwa yang sama dari sudut pandangan dan sumber berbeza."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q5_prac_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Bagaimanakah seorang sejarawan memastikan tafsirannya jujur dan berwibawa?",
+            "options": [
+              "Menyokong setiap hujah dengan bukti sumber yang sahih",
+              "Memilih khabar angin yang paling sensasi",
+              "Mengabaikan sumber yang tidak disukai",
+              "Menulis tanpa menyemak fakta"
+            ]
+          },
+          "acceptedAnswers": [
+            "Menyokong setiap hujah dengan bukti sumber yang sahih"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Memilih khabar angin yang paling sensasi"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Mengabaikan sumber yang tidak disukai",
+                "Menulis tanpa menyemak fakta"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q5_prac_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Peristiwa penentangan Tok Janggut di Kelantan dilihat oleh penjajah British sebagai pemberontakan, tetapi oleh sejarawan tempatan sebagai ____.",
+            "options": [
+              "perjuangan menentang penjajahan",
+              "aktiviti perdagangan biasa",
+              "lawatan persahabatan",
+              "acara sukan tahunan"
+            ]
+          },
+          "acceptedAnswers": [
+            "perjuangan menentang penjajahan"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "aktiviti perdagangan biasa"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "lawatan persahabatan",
+                "acara sukan tahunan"
               ]
             },
             {

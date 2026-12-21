@@ -2155,3 +2155,35 @@ test('R16 tutor steps: every Part A / Part B tutor card is a full explanation an
   }
   assert.equal(cards,36)
 })
+test('R17 tutor before practice: each part opens with its tutor step, and old practice comes after Part B',async t=>{
+  // Data: in every lesson the practice served first is pa1 (Part A tutor), Part B starts at pb1 after all of Part A,
+  // and the original practice questions come only after Part B.
+  for(const {l} of pairs){
+    const prac=l.questions.filter(q=>q.role==='practice').map(q=>q.questionId)
+    const part=id=>/^pa\d/.test(id)?'A':/^pb\d/.test(id)?'B':'old'
+    assert.equal(prac[0],'pa1',`${l.lessonId}: first practice must be the Part A tutor step`)
+    assert.equal(prac[prac.map(part).indexOf('B')],'pb1',`${l.lessonId}: Part B must open with its tutor step`)
+    const order=prac.map(part).join(',')
+    assert.match(order,/^(A,)+(B,)+(old,?)+$/,`${l.lessonId}: practice order must be Part A, Part B, then old practice (got ${order})`)
+  }
+  // Behaviour: after the warm-up, the student is served pa1 with its long tutor card.
+  const {sql,work,grade}=fixture(t)
+  sql.exec("UPDATE lesson_versions SET retired_at=1 WHERE lesson_id!='j_math_01'")
+  const time=Math.floor(Date.now()/1000)
+  let item=await work(time)
+  while(item.role==='diagnostic'){await grade(item,answer(item),time);item=await work(time)}
+  assert.equal(item.questionId,'pa1')
+  assert.ok(item.preStep.split(/\n\n+/).length>=5,'pa1 carries the full Part A tutor card')
+})
+for(const [qid,cycle,word] of [['wu3',0,'母亲'],['wu3',1,'父亲'],['pa3',2,'洗手间'],['pa3',2,'卫生间']])
+test(`R17 Chinese accepts the standard word ${word} (${qid}, cycle ${cycle})`,async t=>{
+  const {sql,work,grade}=fixture(t)
+  sql.exec("UPDATE lesson_versions SET retired_at=1 WHERE lesson_id!='j_zh_01'")
+  const time=Math.floor(Date.now()/1000)
+  let item=await work(time)
+  for(let i=0;i<40 && item.questionId!==qid;i++){await grade(item,answer(item),time);item=await work(time)}
+  assert.equal(item.questionId,qid)
+  for(let c=0;c<cycle;c++){await grade(item,'unknown',time);item=await work(time)}
+  assert.equal(item.cycle,cycle)
+  assert.equal((await grade(item,word,time)).correct,true)
+})

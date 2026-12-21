@@ -65,158 +65,6 @@
       }
     },
     {
-      "questionId": "q2_prac",
-      "role": "practice",
-      "preStep": "Fikirkan singkatan bagi zaman sebelum kelahiran Nabi Isa AS.",
-      "prompt": {
-        "kind": "choice",
-        "text": "Apakah maksud singkatan \"SM\" dalam garis masa sejarah?",
-        "options": [
-          "Sebelum Masihi",
-          "Selepas Merdeka",
-          "Sumber Moden",
-          "Sejarah Malaysia"
-        ],
-        "visual": {
-          "kind": "context-scene",
-          "caption": "Bezakan singkatan zaman sebelum dan selepas tahun 1 Masihi.",
-          "params": {
-            "scene": "timeline-scroll"
-          }
-        },
-        "support": {
-          "audioText": "Apakah maksud singkatan S M dalam garis masa sejarah?",
-          "englishGuide": "What does the abbreviation \"SM\" stand for in a historical timeline?",
-          "glossary": [
-            {
-              "term": "singkatan",
-              "en": "abbreviation"
-            },
-            {
-              "term": "Masihi",
-              "en": "Common Era (CE)"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "questionId": "q3_prac",
-      "role": "practice",
-      "preStep": "Cari bahan asal yang masih dalam bentuk pertama.",
-      "prompt": {
-        "kind": "choice",
-        "text": "Manakah antara berikut merupakan ciri utama sumber primer?",
-        "options": [
-          "Bersifat asli dan belum ditafsir atau diolah oleh pihak lain",
-          "Sudah dicetak semula sebagai buku ulang kaji sekolah",
-          "Ditulis sebagai ringkasan dalam majalah mingguan",
-          "Hanya wujud dalam bentuk filem animasi moden"
-        ],
-        "visual": {
-          "kind": "context-scene",
-          "caption": "Kenal pasti ciri bahan asal yang ditemui buat kali pertama.",
-          "params": {
-            "scene": "library"
-          }
-        },
-        "support": {
-          "audioText": "Manakah antara berikut merupakan ciri utama sumber primer?",
-          "englishGuide": "Which of the following is the main characteristic of a primary source?",
-          "glossary": [
-            {
-              "term": "ciri utama",
-              "en": "main characteristic"
-            },
-            {
-              "term": "sumber primer",
-              "en": "primary source"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "questionId": "q4_prac",
-      "role": "practice",
-      "preStep": "Ingat urutan: Persediaan → Rakaman temu bual → Memproses rakaman.",
-      "prompt": {
-        "kind": "choice",
-        "text": "Dalam kaedah penyelidikan lisan, apakah langkah pertama sebelum menemu bual orang sumber?",
-        "options": [
-          "Menentukan tokoh, skop soalan dan tarikh temu bual",
-          "Menerbitkan buku tanpa mendengar rakaman",
-          "Membuang semua nota temu bual",
-          "Menggali tapak arkeologi di bawah laut"
-        ],
-        "visual": {
-          "kind": "context-scene",
-          "caption": "Tiga langkah utama dalam kaedah lisan membantu memastikan fakta tepat.",
-          "params": {
-            "scene": "timeline-scroll"
-          }
-        },
-        "support": {
-          "audioText": "Dalam kaedah penyelidikan lisan, apakah langkah pertama sebelum menemu bual orang sumber?",
-          "englishGuide": "In the oral research method, what is the first step before interviewing a source person?",
-          "glossary": [
-            {
-              "term": "orang sumber",
-              "en": "informant / interviewee"
-            },
-            {
-              "term": "skop soalan",
-              "en": "scope of questions"
-            },
-            {
-              "term": "rakaman",
-              "en": "recording"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "questionId": "q5_prac",
-      "role": "practice",
-      "preStep": "Tafsiran bermaksud menerangkan sesuatu peristiwa berdasarkan fakta dan sumber.",
-      "prompt": {
-        "kind": "choice",
-        "text": "Mengapakah tafsiran sejarah tentang sesuatu peristiwa kadang-kadang berbeza antara dua sejarawan?",
-        "options": [
-          "Perbezaan pemilihan sumber, sudut pandangan dan tujuan penulisan",
-          "Kerana sejarawan dibenarkan mereka cerita tanpa bukti",
-          "Kerana tarikh sejarah sentiasa berubah setiap tahun",
-          "Kerana sumber primer tidak boleh dibaca"
-        ],
-        "visual": {
-          "kind": "context-scene",
-          "caption": "Fahami mengapa tafsiran sejarah boleh berbeza antara pengkaji.",
-          "params": {
-            "scene": "library"
-          }
-        },
-        "support": {
-          "audioText": "Mengapakah tafsiran sejarah tentang sesuatu peristiwa kadang-kadang berbeza antara dua sejarawan?",
-          "englishGuide": "Why do historical interpretations of an event sometimes differ between two historians?",
-          "glossary": [
-            {
-              "term": "tafsiran sejarah",
-              "en": "historical interpretation"
-            },
-            {
-              "term": "sejarawan",
-              "en": "historian"
-            },
-            {
-              "term": "sudut pandangan",
-              "en": "point of view / perspective"
-            }
-          ]
-        }
-      }
-    },
-    {
       "questionId": "q6_str",
       "role": "stretch",
       "preStep": "Ingat sumbangan tokoh sejarawan Ibn Khaldun dalam karyanya Muqaddimah.",
@@ -733,6 +581,158 @@
           "params": {
             "scene": "timeline-scroll"
           }
+        }
+      }
+    },
+    {
+      "questionId": "q2_prac",
+      "role": "practice",
+      "preStep": "Fikirkan singkatan bagi zaman sebelum kelahiran Nabi Isa AS.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Apakah maksud singkatan \"SM\" dalam garis masa sejarah?",
+        "options": [
+          "Sebelum Masihi",
+          "Selepas Merdeka",
+          "Sumber Moden",
+          "Sejarah Malaysia"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bezakan singkatan zaman sebelum dan selepas tahun 1 Masihi.",
+          "params": {
+            "scene": "timeline-scroll"
+          }
+        },
+        "support": {
+          "audioText": "Apakah maksud singkatan S M dalam garis masa sejarah?",
+          "englishGuide": "What does the abbreviation \"SM\" stand for in a historical timeline?",
+          "glossary": [
+            {
+              "term": "singkatan",
+              "en": "abbreviation"
+            },
+            {
+              "term": "Masihi",
+              "en": "Common Era (CE)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "q3_prac",
+      "role": "practice",
+      "preStep": "Cari bahan asal yang masih dalam bentuk pertama.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Manakah antara berikut merupakan ciri utama sumber primer?",
+        "options": [
+          "Bersifat asli dan belum ditafsir atau diolah oleh pihak lain",
+          "Sudah dicetak semula sebagai buku ulang kaji sekolah",
+          "Ditulis sebagai ringkasan dalam majalah mingguan",
+          "Hanya wujud dalam bentuk filem animasi moden"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Kenal pasti ciri bahan asal yang ditemui buat kali pertama.",
+          "params": {
+            "scene": "library"
+          }
+        },
+        "support": {
+          "audioText": "Manakah antara berikut merupakan ciri utama sumber primer?",
+          "englishGuide": "Which of the following is the main characteristic of a primary source?",
+          "glossary": [
+            {
+              "term": "ciri utama",
+              "en": "main characteristic"
+            },
+            {
+              "term": "sumber primer",
+              "en": "primary source"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "q4_prac",
+      "role": "practice",
+      "preStep": "Ingat urutan: Persediaan → Rakaman temu bual → Memproses rakaman.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Dalam kaedah penyelidikan lisan, apakah langkah pertama sebelum menemu bual orang sumber?",
+        "options": [
+          "Menentukan tokoh, skop soalan dan tarikh temu bual",
+          "Menerbitkan buku tanpa mendengar rakaman",
+          "Membuang semua nota temu bual",
+          "Menggali tapak arkeologi di bawah laut"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Tiga langkah utama dalam kaedah lisan membantu memastikan fakta tepat.",
+          "params": {
+            "scene": "timeline-scroll"
+          }
+        },
+        "support": {
+          "audioText": "Dalam kaedah penyelidikan lisan, apakah langkah pertama sebelum menemu bual orang sumber?",
+          "englishGuide": "In the oral research method, what is the first step before interviewing a source person?",
+          "glossary": [
+            {
+              "term": "orang sumber",
+              "en": "informant / interviewee"
+            },
+            {
+              "term": "skop soalan",
+              "en": "scope of questions"
+            },
+            {
+              "term": "rakaman",
+              "en": "recording"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "q5_prac",
+      "role": "practice",
+      "preStep": "Tafsiran bermaksud menerangkan sesuatu peristiwa berdasarkan fakta dan sumber.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Mengapakah tafsiran sejarah tentang sesuatu peristiwa kadang-kadang berbeza antara dua sejarawan?",
+        "options": [
+          "Perbezaan pemilihan sumber, sudut pandangan dan tujuan penulisan",
+          "Kerana sejarawan dibenarkan mereka cerita tanpa bukti",
+          "Kerana tarikh sejarah sentiasa berubah setiap tahun",
+          "Kerana sumber primer tidak boleh dibaca"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Fahami mengapa tafsiran sejarah boleh berbeza antara pengkaji.",
+          "params": {
+            "scene": "library"
+          }
+        },
+        "support": {
+          "audioText": "Mengapakah tafsiran sejarah tentang sesuatu peristiwa kadang-kadang berbeza antara dua sejarawan?",
+          "englishGuide": "Why do historical interpretations of an event sometimes differ between two historians?",
+          "glossary": [
+            {
+              "term": "tafsiran sejarah",
+              "en": "historical interpretation"
+            },
+            {
+              "term": "sejarawan",
+              "en": "historian"
+            },
+            {
+              "term": "sudut pandangan",
+              "en": "point of view / perspective"
+            }
+          ]
         }
       }
     },

@@ -45,74 +45,6 @@
       }
     },
     {
-      "questionId": "q2_prac",
-      "role": "practice",
-      "preStep": "Let your imagination run free — funny, wild, or practical ideas are all welcome.",
-      "prompt": {
-        "kind": "reflection",
-        "text": "If you could invent any new snack, drink, or cool gadget to sell at your school canteen, what would it be and why?",
-        "clarification": "In simple words: Pretend you own a stall at school. What fun food, drink, or handy school item do you wish existed? Tell us what it does and why you think kids would like it.",
-        "visual": {
-          "kind": "context-scene",
-          "caption": "Design your dream school canteen creation!",
-          "params": {
-            "scene": "canteen"
-          }
-        }
-      }
-    },
-    {
-      "questionId": "q3_prac",
-      "role": "practice",
-      "preStep": "Think about how you really feel around friends — be totally honest.",
-      "prompt": {
-        "kind": "reflection",
-        "text": "Imagine your close friend is buying a popular toy and asks you to buy the same one, even though you are not sure you really like it. What goes through your mind?",
-        "clarification": "In simple words: Have you ever felt pressured to buy or do something just because your friends are doing it? Tell us what you would feel inside and what you would probably do.",
-        "visual": {
-          "kind": "context-scene",
-          "caption": "Friend pressure vs your own real preference.",
-          "params": {
-            "scene": "wallet-budget"
-          }
-        }
-      }
-    },
-    {
-      "questionId": "q4_prac",
-      "role": "practice",
-      "preStep": "No school marks here — just tell us what genuinely makes time fly for you.",
-      "prompt": {
-        "kind": "reflection",
-        "text": "What is one activity you would happily spend two whole hours doing on a Saturday without anyone asking you to?",
-        "clarification": "In simple words: If Saturday afternoon was 100% free and you could pick any game, sport, craft, video, or hobby, what would you get completely lost in? Why do you enjoy it so much?",
-        "visual": {
-          "kind": "context-scene",
-          "caption": "What activity makes 2 hours feel like 10 minutes for you?",
-          "params": {
-            "scene": "mini-builder"
-          }
-        }
-      }
-    },
-    {
-      "questionId": "q5_prac",
-      "role": "practice",
-      "preStep": "Notice what feels more exciting to you personally — neither side is wrong.",
-      "prompt": {
-        "kind": "reflection",
-        "text": "Would you rather get a small fun reward right now, or wait a whole week for a bigger mystery reward? Explain why.",
-        "clarification": "In simple words: Imagine someone offers you 1 scoop of ice cream right now, OR 3 scoops next Saturday. Which one feels better to you, and what makes waiting easy or hard for you?",
-        "visual": {
-          "kind": "context-scene",
-          "caption": "Small reward now vs bigger reward later — how does your brain feel?",
-          "params": {
-            "scene": "habit-loop"
-          }
-        }
-      }
-    },
-    {
       "questionId": "q6_stretch",
       "role": "stretch",
       "preStep": "Everyone has bought or picked something that felt less fun later — thinking about it helps you know yourself.",
@@ -259,6 +191,74 @@
         "visual": {
           "kind": "context-scene",
           "caption": "What helps you wait for something bigger?",
+          "params": {
+            "scene": "habit-loop"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q2_prac",
+      "role": "practice",
+      "preStep": "Let your imagination run free — funny, wild, or practical ideas are all welcome.",
+      "prompt": {
+        "kind": "reflection",
+        "text": "If you could invent any new snack, drink, or cool gadget to sell at your school canteen, what would it be and why?",
+        "clarification": "In simple words: Pretend you own a stall at school. What fun food, drink, or handy school item do you wish existed? Tell us what it does and why you think kids would like it.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Design your dream school canteen creation!",
+          "params": {
+            "scene": "canteen"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q3_prac",
+      "role": "practice",
+      "preStep": "Think about how you really feel around friends — be totally honest.",
+      "prompt": {
+        "kind": "reflection",
+        "text": "Imagine your close friend is buying a popular toy and asks you to buy the same one, even though you are not sure you really like it. What goes through your mind?",
+        "clarification": "In simple words: Have you ever felt pressured to buy or do something just because your friends are doing it? Tell us what you would feel inside and what you would probably do.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Friend pressure vs your own real preference.",
+          "params": {
+            "scene": "wallet-budget"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q4_prac",
+      "role": "practice",
+      "preStep": "No school marks here — just tell us what genuinely makes time fly for you.",
+      "prompt": {
+        "kind": "reflection",
+        "text": "What is one activity you would happily spend two whole hours doing on a Saturday without anyone asking you to?",
+        "clarification": "In simple words: If Saturday afternoon was 100% free and you could pick any game, sport, craft, video, or hobby, what would you get completely lost in? Why do you enjoy it so much?",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "What activity makes 2 hours feel like 10 minutes for you?",
+          "params": {
+            "scene": "mini-builder"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q5_prac",
+      "role": "practice",
+      "preStep": "Notice what feels more exciting to you personally — neither side is wrong.",
+      "prompt": {
+        "kind": "reflection",
+        "text": "Would you rather get a small fun reward right now, or wait a whole week for a bigger mystery reward? Explain why.",
+        "clarification": "In simple words: Imagine someone offers you 1 scoop of ice cream right now, OR 3 scoops next Saturday. Which one feels better to you, and what makes waiting easy or hard for you?",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Small reward now vs bigger reward later — how does your brain feel?",
           "params": {
             "scene": "habit-loop"
           }

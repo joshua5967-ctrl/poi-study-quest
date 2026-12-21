@@ -123,111 +123,6 @@
       ]
     },
     {
-      "questionId": "q2_prac",
-      "tag": "practice",
-      "acceptedAnswers": [
-        "Water vapour in the air cooled and condensed on the cold glass."
-      ],
-      "tutorNote": {
-        "rationale": "Checks ability to identify a scientific inference explaining an observed phenomenon.",
-        "source": "KSSR Semakan Year 4 Science DLP SP 1.1.4"
-      },
-      "rescueCards": [
-        {
-          "misconceptionId": "observation_as_inference",
-          "match": [
-            "There are tiny clear drops on the glass surface.",
-            "The glass feels cold when I touch it."
-          ],
-          "hint": "Separate the visible clue from its possible cause."
-        },
-        {
-          "misconceptionId": "prediction_as_inference",
-          "match": [
-            "The ice inside will melt completely in ten minutes."
-          ],
-          "hint": "Look for a possible explanation of the clue."
-        },
-        {
-          "misconceptionId": "default",
-          "match": [],
-          "hint": "Separate the visible clue from its possible cause."
-        }
-      ],
-      "retryVariants": [
-        {
-          "variantId": "q2_v1",
-          "prompt": {
-            "kind": "choice",
-            "text": "You see wet footprints leading from the front door. Which statement is an inference?",
-            "options": [
-              "Someone walked in with wet shoes from the rain.",
-              "There are muddy water marks on the floor tiles.",
-              "The footprints will dry in five minutes.",
-              "There are six footprints near the mat."
-            ]
-          },
-          "acceptedAnswers": [
-            "Someone walked in with wet shoes from the rain."
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "observation_as_inference",
-              "match": [
-                "There are muddy water marks on the floor tiles.",
-                "There are six footprints near the mat."
-              ]
-            },
-            {
-              "misconceptionId": "prediction_as_inference",
-              "match": [
-                "The footprints will dry in five minutes."
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        },
-        {
-          "variantId": "q2_v2",
-          "prompt": {
-            "kind": "choice",
-            "text": "A bread slice has green fuzzy spots. Which statement is an inference?",
-            "options": [
-              "Mould grew because the bread was kept in a warm damp place.",
-              "The bread has green patches on its crust.",
-              "The bread smells sour.",
-              "The whole loaf will be covered in green spots in two days."
-            ]
-          },
-          "acceptedAnswers": [
-            "Mould grew because the bread was kept in a warm damp place."
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "observation_as_inference",
-              "match": [
-                "The bread has green patches on its crust.",
-                "The bread smells sour."
-              ]
-            },
-            {
-              "misconceptionId": "prediction_as_inference",
-              "match": [
-                "The whole loaf will be covered in green spots in two days."
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        }
-      ]
-    },
-    {
       "questionId": "q3_trans",
       "tag": "transfer",
       "acceptedAnswers": [
@@ -393,273 +288,6 @@
                 "Observing",
                 "Predicting",
                 "Measuring"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "questionId": "q5_prac",
-      "tag": "practice",
-      "acceptedAnswers": [
-        "A loud rattling sound comes from inside the box."
-      ],
-      "tutorNote": {
-        "rationale": "Reinforces non-visual sensory observation (hearing, taste, smell).",
-        "source": "KSSR Semakan Year 4 Science DLP SP 1.1.1"
-      },
-      "rescueCards": [
-        {
-          "misconceptionId": "guessed_cause_or_future",
-          "match": [
-            "There must be marbles inside the box.",
-            "The box will break if dropped.",
-            "Someone hid coins inside yesterday."
-          ],
-          "hint": "Pick only what your senses detect directly, without guessing hidden objects."
-        },
-        {
-          "misconceptionId": "default",
-          "match": [],
-          "hint": "Pick only what your senses detect directly."
-        }
-      ],
-      "retryVariants": [
-        {
-          "variantId": "q5_v1",
-          "prompt": {
-            "kind": "choice",
-            "text": "Which statement is an observation about a lemon slice?",
-            "options": [
-              "The lemon tastes sour and smells citrusy.",
-              "The lemon was picked from a farm yesterday.",
-              "The lemon will dry up by Friday.",
-              "It has vitamin C because it is yellow."
-            ]
-          },
-          "acceptedAnswers": [
-            "The lemon tastes sour and smells citrusy."
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "guessed_cause_or_future",
-              "match": [
-                "The lemon was picked from a farm yesterday.",
-                "The lemon will dry up by Friday.",
-                "It has vitamin C because it is yellow."
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        },
-        {
-          "variantId": "q5_v2",
-          "prompt": {
-            "kind": "choice",
-            "text": "Which statement is an observation about a boiling kettle?",
-            "options": [
-              "Bubbles are forming and a whistling sound is heard.",
-              "Someone turned the stove on five minutes ago.",
-              "All the water will evaporate in half an hour.",
-              "The kettle is made of expensive steel."
-            ]
-          },
-          "acceptedAnswers": [
-            "Bubbles are forming and a whistling sound is heard."
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "guessed_cause_or_future",
-              "match": [
-                "Someone turned the stove on five minutes ago.",
-                "All the water will evaporate in half an hour.",
-                "The kettle is made of expensive steel."
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "questionId": "q6_prac",
-      "tag": "practice",
-      "acceptedAnswers": [
-        "Heat from the sun caused the water to evaporate."
-      ],
-      "tutorNote": {
-        "rationale": "Applies inference to everyday evaporation and biological observations.",
-        "source": "KSSR Semakan Year 4 Science DLP SP 1.1.4"
-      },
-      "rescueCards": [
-        {
-          "misconceptionId": "picked_obs_or_pred",
-          "match": [
-            "The ground is dry now.",
-            "There is no water left on the tarmac.",
-            "It will rain again tomorrow afternoon."
-          ],
-          "hint": "Look for the statement that gives a scientific reason WHY."
-        },
-        {
-          "misconceptionId": "default",
-          "match": [],
-          "hint": "Look for the statement that gives a scientific reason WHY."
-        }
-      ],
-      "retryVariants": [
-        {
-          "variantId": "q6_v1",
-          "prompt": {
-            "kind": "choice",
-            "text": "Fish in a dirty pond are floating near the surface gasping. Which statement is an inference?",
-            "options": [
-              "There is too little dissolved oxygen in the polluted water.",
-              "The pond water looks dark green.",
-              "Five fish are near the surface.",
-              "More fish will swim away next week."
-            ]
-          },
-          "acceptedAnswers": [
-            "There is too little dissolved oxygen in the polluted water."
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "picked_obs_or_pred",
-              "match": [
-                "The pond water looks dark green.",
-                "Five fish are near the surface.",
-                "More fish will swim away next week."
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        },
-        {
-          "variantId": "q6_v2",
-          "prompt": {
-            "kind": "choice",
-            "text": "A potted plant leans sideways toward a sunny window. Which statement is an inference?",
-            "options": [
-              "The stem grew toward the sunlight to make food.",
-              "The stem is bent toward the window.",
-              "The leaves are dark green.",
-              "The plant will touch the glass next month."
-            ]
-          },
-          "acceptedAnswers": [
-            "The stem grew toward the sunlight to make food."
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "picked_obs_or_pred",
-              "match": [
-                "The stem is bent toward the window.",
-                "The leaves are dark green.",
-                "The plant will touch the glass next month."
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "questionId": "q7_prac",
-      "tag": "practice",
-      "acceptedAnswers": [
-        "About 30 C"
-      ],
-      "tutorNote": {
-        "rationale": "Uses numerical pattern recognition to make a quantitative prediction.",
-        "source": "KSSR Semakan Year 4 Science DLP SP 1.1.5"
-      },
-      "rescueCards": [
-        {
-          "misconceptionId": "wrong_pattern_step",
-          "match": [
-            "About 70 C",
-            "About 55 C",
-            "About 0 C"
-          ],
-          "hint": "Find the steady change between each equal time step and apply it once more."
-        },
-        {
-          "misconceptionId": "default",
-          "match": [],
-          "hint": "Find the steady change between each equal time step and apply it once more."
-        }
-      ],
-      "retryVariants": [
-        {
-          "variantId": "q7_v1",
-          "prompt": {
-            "kind": "choice",
-            "text": "A snail crawls 3 cm in 1 minute and 6 cm in 2 minutes. What is the best prediction for 3 minutes?",
-            "options": [
-              "About 9 cm",
-              "About 2 cm",
-              "About 6 cm",
-              "About 20 cm"
-            ]
-          },
-          "acceptedAnswers": [
-            "About 9 cm"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "wrong_pattern_step",
-              "match": [
-                "About 2 cm",
-                "About 6 cm",
-                "About 20 cm"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        },
-        {
-          "variantId": "q7_v2",
-          "prompt": {
-            "kind": "choice",
-            "text": "A dripping tap fills 100 ml in 2 minutes and 200 ml in 4 minutes. What is the best prediction for 6 minutes?",
-            "options": [
-              "About 300 ml",
-              "About 150 ml",
-              "About 50 ml",
-              "About 600 ml"
-            ]
-          },
-          "acceptedAnswers": [
-            "About 300 ml"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "wrong_pattern_step",
-              "match": [
-                "About 150 ml",
-                "About 50 ml",
-                "About 600 ml"
               ]
             },
             {
@@ -1821,6 +1449,378 @@
               "misconceptionId": "copied_last_value",
               "match": [
                 "12"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q2_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Water vapour in the air cooled and condensed on the cold glass."
+      ],
+      "tutorNote": {
+        "rationale": "Checks ability to identify a scientific inference explaining an observed phenomenon.",
+        "source": "KSSR Semakan Year 4 Science DLP SP 1.1.4"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "observation_as_inference",
+          "match": [
+            "There are tiny clear drops on the glass surface.",
+            "The glass feels cold when I touch it."
+          ],
+          "hint": "Separate the visible clue from its possible cause."
+        },
+        {
+          "misconceptionId": "prediction_as_inference",
+          "match": [
+            "The ice inside will melt completely in ten minutes."
+          ],
+          "hint": "Look for a possible explanation of the clue."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Separate the visible clue from its possible cause."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "You see wet footprints leading from the front door. Which statement is an inference?",
+            "options": [
+              "Someone walked in with wet shoes from the rain.",
+              "There are muddy water marks on the floor tiles.",
+              "The footprints will dry in five minutes.",
+              "There are six footprints near the mat."
+            ]
+          },
+          "acceptedAnswers": [
+            "Someone walked in with wet shoes from the rain."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "observation_as_inference",
+              "match": [
+                "There are muddy water marks on the floor tiles.",
+                "There are six footprints near the mat."
+              ]
+            },
+            {
+              "misconceptionId": "prediction_as_inference",
+              "match": [
+                "The footprints will dry in five minutes."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "A bread slice has green fuzzy spots. Which statement is an inference?",
+            "options": [
+              "Mould grew because the bread was kept in a warm damp place.",
+              "The bread has green patches on its crust.",
+              "The bread smells sour.",
+              "The whole loaf will be covered in green spots in two days."
+            ]
+          },
+          "acceptedAnswers": [
+            "Mould grew because the bread was kept in a warm damp place."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "observation_as_inference",
+              "match": [
+                "The bread has green patches on its crust.",
+                "The bread smells sour."
+              ]
+            },
+            {
+              "misconceptionId": "prediction_as_inference",
+              "match": [
+                "The whole loaf will be covered in green spots in two days."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q5_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "A loud rattling sound comes from inside the box."
+      ],
+      "tutorNote": {
+        "rationale": "Reinforces non-visual sensory observation (hearing, taste, smell).",
+        "source": "KSSR Semakan Year 4 Science DLP SP 1.1.1"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "guessed_cause_or_future",
+          "match": [
+            "There must be marbles inside the box.",
+            "The box will break if dropped.",
+            "Someone hid coins inside yesterday."
+          ],
+          "hint": "Pick only what your senses detect directly, without guessing hidden objects."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Pick only what your senses detect directly."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q5_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which statement is an observation about a lemon slice?",
+            "options": [
+              "The lemon tastes sour and smells citrusy.",
+              "The lemon was picked from a farm yesterday.",
+              "The lemon will dry up by Friday.",
+              "It has vitamin C because it is yellow."
+            ]
+          },
+          "acceptedAnswers": [
+            "The lemon tastes sour and smells citrusy."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "guessed_cause_or_future",
+              "match": [
+                "The lemon was picked from a farm yesterday.",
+                "The lemon will dry up by Friday.",
+                "It has vitamin C because it is yellow."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q5_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which statement is an observation about a boiling kettle?",
+            "options": [
+              "Bubbles are forming and a whistling sound is heard.",
+              "Someone turned the stove on five minutes ago.",
+              "All the water will evaporate in half an hour.",
+              "The kettle is made of expensive steel."
+            ]
+          },
+          "acceptedAnswers": [
+            "Bubbles are forming and a whistling sound is heard."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "guessed_cause_or_future",
+              "match": [
+                "Someone turned the stove on five minutes ago.",
+                "All the water will evaporate in half an hour.",
+                "The kettle is made of expensive steel."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q6_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Heat from the sun caused the water to evaporate."
+      ],
+      "tutorNote": {
+        "rationale": "Applies inference to everyday evaporation and biological observations.",
+        "source": "KSSR Semakan Year 4 Science DLP SP 1.1.4"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "picked_obs_or_pred",
+          "match": [
+            "The ground is dry now.",
+            "There is no water left on the tarmac.",
+            "It will rain again tomorrow afternoon."
+          ],
+          "hint": "Look for the statement that gives a scientific reason WHY."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Look for the statement that gives a scientific reason WHY."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q6_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Fish in a dirty pond are floating near the surface gasping. Which statement is an inference?",
+            "options": [
+              "There is too little dissolved oxygen in the polluted water.",
+              "The pond water looks dark green.",
+              "Five fish are near the surface.",
+              "More fish will swim away next week."
+            ]
+          },
+          "acceptedAnswers": [
+            "There is too little dissolved oxygen in the polluted water."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "picked_obs_or_pred",
+              "match": [
+                "The pond water looks dark green.",
+                "Five fish are near the surface.",
+                "More fish will swim away next week."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q6_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "A potted plant leans sideways toward a sunny window. Which statement is an inference?",
+            "options": [
+              "The stem grew toward the sunlight to make food.",
+              "The stem is bent toward the window.",
+              "The leaves are dark green.",
+              "The plant will touch the glass next month."
+            ]
+          },
+          "acceptedAnswers": [
+            "The stem grew toward the sunlight to make food."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "picked_obs_or_pred",
+              "match": [
+                "The stem is bent toward the window.",
+                "The leaves are dark green.",
+                "The plant will touch the glass next month."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q7_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "About 30 C"
+      ],
+      "tutorNote": {
+        "rationale": "Uses numerical pattern recognition to make a quantitative prediction.",
+        "source": "KSSR Semakan Year 4 Science DLP SP 1.1.5"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_pattern_step",
+          "match": [
+            "About 70 C",
+            "About 55 C",
+            "About 0 C"
+          ],
+          "hint": "Find the steady change between each equal time step and apply it once more."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Find the steady change between each equal time step and apply it once more."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q7_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "A snail crawls 3 cm in 1 minute and 6 cm in 2 minutes. What is the best prediction for 3 minutes?",
+            "options": [
+              "About 9 cm",
+              "About 2 cm",
+              "About 6 cm",
+              "About 20 cm"
+            ]
+          },
+          "acceptedAnswers": [
+            "About 9 cm"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_pattern_step",
+              "match": [
+                "About 2 cm",
+                "About 6 cm",
+                "About 20 cm"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q7_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "A dripping tap fills 100 ml in 2 minutes and 200 ml in 4 minutes. What is the best prediction for 6 minutes?",
+            "options": [
+              "About 300 ml",
+              "About 150 ml",
+              "About 50 ml",
+              "About 600 ml"
+            ]
+          },
+          "acceptedAnswers": [
+            "About 300 ml"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_pattern_step",
+              "match": [
+                "About 150 ml",
+                "About 50 ml",
+                "About 600 ml"
               ]
             },
             {

@@ -135,112 +135,6 @@
       ]
     },
     {
-      "questionId": "q2_prac",
-      "tag": "practice",
-      "acceptedAnswers": [
-        {
-          "simplified": "图书馆",
-          "traditional": "圖書館",
-          "reviewed": true
-        },
-        {
-          "simplified": "tushuguan",
-          "traditional": "tu shu guan",
-          "reviewed": true
-        }
-      ],
-      "tutorNote": {
-        "rationale": "Tests writing/inputting a 3-character school location noun accepting both 图书馆 and 圖書館.",
-        "source": "KSSR Semakan Bahasa Cina Tahun 4 SK Unit 1"
-      },
-      "rescueCards": [
-        {
-          "misconceptionId": "missing_guan_character",
-          "match": [
-            "图书",
-            "圖書",
-            "书馆",
-            "書館"
-          ],
-          "hint": "数一数词语里有几个字，再检查有没有漏字。"
-        },
-        {
-          "misconceptionId": "default",
-          "match": [],
-          "hint": "数一数词语里有几个字，再检查有没有漏字。"
-        }
-      ],
-      "retryVariants": [
-        {
-          "variantId": "q2_v1",
-          "prompt": {
-            "kind": "text",
-            "text": "看书和借书的地方叫什么？请写出三个字的中文词语："
-          },
-          "acceptedAnswers": [
-            {
-              "simplified": "图书馆",
-              "traditional": "圖書館",
-              "reviewed": true
-            },
-            {
-              "simplified": "tushuguan",
-              "traditional": "tu shu guan",
-              "reviewed": true
-            }
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "missing_guan_character",
-              "match": [
-                "图书",
-                "圖書",
-                "书馆",
-                "書館"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        },
-        {
-          "variantId": "q2_v2",
-          "prompt": {
-            "kind": "text",
-            "text": "请写出“schoolbag”的中文词语（简体或繁体都可以）："
-          },
-          "acceptedAnswers": [
-            {
-              "simplified": "书包",
-              "traditional": "書包",
-              "reviewed": true
-            },
-            {
-              "simplified": "shubao",
-              "traditional": "shu bao",
-              "reviewed": true
-            }
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "missing_guan_character",
-              "match": [
-                "书",
-                "書",
-                "包"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        }
-      ]
-    },
-    {
       "questionId": "q3_trans",
       "tag": "transfer",
       "acceptedAnswers": [
@@ -434,312 +328,6 @@
           "misconceptions": [
             {
               "misconceptionId": "homophone_or_incomplete",
-              "match": [
-                "学",
-                "學",
-                "校"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "questionId": "q5_prac",
-      "tag": "practice",
-      "acceptedAnswers": [
-        {
-          "simplified": "老师",
-          "traditional": "老師",
-          "reviewed": true
-        }
-      ],
-      "tutorNote": {
-        "rationale": "Recognizes 老师 (teacher) vs school location nouns.",
-        "source": "KSSR Semakan Bahasa Cina Tahun 4 SK Unit 1"
-      },
-      "rescueCards": [
-        {
-          "misconceptionId": "place_vs_person",
-          "match": [
-            "学校",
-            "图书馆",
-            "食堂"
-          ],
-          "hint": "先读懂题目里的关键词，再逐个说出每个选项的意思，看看哪一个最符合题目。"
-        },
-        {
-          "misconceptionId": "default",
-          "match": [],
-          "hint": "慢慢读每个选项的读音和意思，再和题目对一对，然后再选一次。"
-        }
-      ],
-      "retryVariants": [
-        {
-          "variantId": "q5_v1",
-          "prompt": {
-            "kind": "choice",
-            "text": "在课室里教导我们读书的人是谁？",
-            "options": [
-              "老师",
-              "书包",
-              "黑板",
-              "食堂"
-            ]
-          },
-          "acceptedAnswers": [
-            {
-              "simplified": "老师",
-              "traditional": "老師",
-              "reviewed": true
-            }
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "place_vs_person",
-              "match": [
-                "书包",
-                "黑板",
-                "食堂"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        },
-        {
-          "variantId": "q5_v2",
-          "prompt": {
-            "kind": "choice",
-            "text": "哪一个词语的意思是 friend？",
-            "options": [
-              "朋友",
-              "课室",
-              "图书馆",
-              "学校"
-            ]
-          },
-          "acceptedAnswers": [
-            {
-              "simplified": "朋友",
-              "traditional": "朋友",
-              "reviewed": true
-            }
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "place_vs_person",
-              "match": [
-                "课室",
-                "图书馆",
-                "学校"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "questionId": "q6_prac",
-      "tag": "practice",
-      "acceptedAnswers": [
-        {
-          "simplified": "食堂",
-          "traditional": "食堂",
-          "reviewed": true
-        }
-      ],
-      "tutorNote": {
-        "rationale": "Identifies 食堂 (canteen) from functional description.",
-        "source": "KSSR Semakan Bahasa Cina Tahun 4 SK Unit 1"
-      },
-      "rescueCards": [
-        {
-          "misconceptionId": "wrong_school_place",
-          "match": [
-            "课室",
-            "黑板",
-            "书包"
-          ],
-          "hint": "想一想我们在学校哪里买食物吃。"
-        },
-        {
-          "misconceptionId": "default",
-          "match": [],
-          "hint": "注意句子里提到的活动，再选对应的地点。"
-        }
-      ],
-      "retryVariants": [
-        {
-          "variantId": "q6_v1",
-          "prompt": {
-            "kind": "choice",
-            "text": "下课时，同学们排队买食物的地方是哪里？",
-            "options": [
-              "食堂",
-              "图书馆",
-              "老师",
-              "朋友"
-            ]
-          },
-          "acceptedAnswers": [
-            {
-              "simplified": "食堂",
-              "traditional": "食堂",
-              "reviewed": true
-            }
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "wrong_school_place",
-              "match": [
-                "图书馆",
-                "老师",
-                "朋友"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        },
-        {
-          "variantId": "q6_v2",
-          "prompt": {
-            "kind": "choice",
-            "text": "同学们安静阅读和借故事书的地方是哪里？",
-            "options": [
-              "图书馆",
-              "食堂",
-              "书包",
-              "黑板"
-            ]
-          },
-          "acceptedAnswers": [
-            {
-              "simplified": "图书馆",
-              "traditional": "圖書館",
-              "reviewed": true
-            }
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "wrong_school_place",
-              "match": [
-                "食堂",
-                "书包",
-                "黑板"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "questionId": "q7_prac",
-      "tag": "practice",
-      "acceptedAnswers": [
-        {
-          "simplified": "书包",
-          "traditional": "書包",
-          "reviewed": true
-        },
-        {
-          "simplified": "shubao",
-          "traditional": "shu bao",
-          "reviewed": true
-        }
-      ],
-      "tutorNote": {
-        "rationale": "Tests writing/typing 书包/書包 with reviewed Simplified and Traditional acceptance.",
-        "source": "KSSR Semakan Bahasa Cina Tahun 4 SK Unit 1"
-      },
-      "rescueCards": [
-        {
-          "misconceptionId": "incomplete_word",
-          "match": [
-            "书",
-            "書",
-            "包"
-          ],
-          "hint": "检查是不是写了完整的两个字。"
-        },
-        {
-          "misconceptionId": "default",
-          "match": [],
-          "hint": "先念出词语的两个音节，再写出两个汉字。"
-        }
-      ],
-      "retryVariants": [
-        {
-          "variantId": "q7_v1",
-          "prompt": {
-            "kind": "text",
-            "text": "每天早上我们背着装课本的袋子叫什么？请写出两个字的中文词语："
-          },
-          "acceptedAnswers": [
-            {
-              "simplified": "书包",
-              "traditional": "書包",
-              "reviewed": true
-            },
-            {
-              "simplified": "shubao",
-              "traditional": "shu bao",
-              "reviewed": true
-            }
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "incomplete_word",
-              "match": [
-                "书",
-                "書",
-                "包"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        },
-        {
-          "variantId": "q7_v2",
-          "prompt": {
-            "kind": "text",
-            "text": "请写出“school”的中文词语（简体或繁体都可以）："
-          },
-          "acceptedAnswers": [
-            {
-              "simplified": "学校",
-              "traditional": "學校",
-              "reviewed": true
-            },
-            {
-              "simplified": "xuexiao",
-              "traditional": "xue xiao",
-              "reviewed": true
-            }
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "incomplete_word",
               "match": [
                 "学",
                 "學",
@@ -1070,6 +658,16 @@
           "simplified": "mama",
           "traditional": "ma ma",
           "reviewed": true
+        },
+        {
+          "simplified": "母亲",
+          "traditional": "母親",
+          "reviewed": true
+        },
+        {
+          "simplified": "muqin",
+          "traditional": "mu qin",
+          "reviewed": true
         }
       ],
       "tutorNote": {
@@ -1117,6 +715,16 @@
             {
               "simplified": "baba",
               "traditional": "ba ba",
+              "reviewed": true
+            },
+            {
+              "simplified": "父亲",
+              "traditional": "父親",
+              "reviewed": true
+            },
+            {
+              "simplified": "fuqin",
+              "traditional": "fu qin",
               "reviewed": true
             }
           ],
@@ -1510,6 +1118,26 @@
             {
               "simplified": "cesuo",
               "traditional": "ce suo",
+              "reviewed": true
+            },
+            {
+              "simplified": "洗手间",
+              "traditional": "洗手間",
+              "reviewed": true
+            },
+            {
+              "simplified": "卫生间",
+              "traditional": "衛生間",
+              "reviewed": true
+            },
+            {
+              "simplified": "xishoujian",
+              "traditional": "xi shou jian",
+              "reviewed": true
+            },
+            {
+              "simplified": "weishengjian",
+              "traditional": "wei sheng jian",
               "reviewed": true
             }
           ],
@@ -2053,6 +1681,418 @@
                 "橡皮擦",
                 "黑板",
                 "椅子"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q2_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        {
+          "simplified": "图书馆",
+          "traditional": "圖書館",
+          "reviewed": true
+        },
+        {
+          "simplified": "tushuguan",
+          "traditional": "tu shu guan",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Tests writing/inputting a 3-character school location noun accepting both 图书馆 and 圖書館.",
+        "source": "KSSR Semakan Bahasa Cina Tahun 4 SK Unit 1"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "missing_guan_character",
+          "match": [
+            "图书",
+            "圖書",
+            "书馆",
+            "書館"
+          ],
+          "hint": "数一数词语里有几个字，再检查有没有漏字。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "数一数词语里有几个字，再检查有没有漏字。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q2_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "看书和借书的地方叫什么？请写出三个字的中文词语："
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "图书馆",
+              "traditional": "圖書館",
+              "reviewed": true
+            },
+            {
+              "simplified": "tushuguan",
+              "traditional": "tu shu guan",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "missing_guan_character",
+              "match": [
+                "图书",
+                "圖書",
+                "书馆",
+                "書館"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q2_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "请写出“schoolbag”的中文词语（简体或繁体都可以）："
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "书包",
+              "traditional": "書包",
+              "reviewed": true
+            },
+            {
+              "simplified": "shubao",
+              "traditional": "shu bao",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "missing_guan_character",
+              "match": [
+                "书",
+                "書",
+                "包"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q5_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        {
+          "simplified": "老师",
+          "traditional": "老師",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Recognizes 老师 (teacher) vs school location nouns.",
+        "source": "KSSR Semakan Bahasa Cina Tahun 4 SK Unit 1"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "place_vs_person",
+          "match": [
+            "学校",
+            "图书馆",
+            "食堂"
+          ],
+          "hint": "先读懂题目里的关键词，再逐个说出每个选项的意思，看看哪一个最符合题目。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "慢慢读每个选项的读音和意思，再和题目对一对，然后再选一次。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q5_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "在课室里教导我们读书的人是谁？",
+            "options": [
+              "老师",
+              "书包",
+              "黑板",
+              "食堂"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "老师",
+              "traditional": "老師",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "place_vs_person",
+              "match": [
+                "书包",
+                "黑板",
+                "食堂"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q5_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "哪一个词语的意思是 friend？",
+            "options": [
+              "朋友",
+              "课室",
+              "图书馆",
+              "学校"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "朋友",
+              "traditional": "朋友",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "place_vs_person",
+              "match": [
+                "课室",
+                "图书馆",
+                "学校"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q6_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        {
+          "simplified": "食堂",
+          "traditional": "食堂",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Identifies 食堂 (canteen) from functional description.",
+        "source": "KSSR Semakan Bahasa Cina Tahun 4 SK Unit 1"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_school_place",
+          "match": [
+            "课室",
+            "黑板",
+            "书包"
+          ],
+          "hint": "想一想我们在学校哪里买食物吃。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "注意句子里提到的活动，再选对应的地点。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q6_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "下课时，同学们排队买食物的地方是哪里？",
+            "options": [
+              "食堂",
+              "图书馆",
+              "老师",
+              "朋友"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "食堂",
+              "traditional": "食堂",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_school_place",
+              "match": [
+                "图书馆",
+                "老师",
+                "朋友"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q6_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "同学们安静阅读和借故事书的地方是哪里？",
+            "options": [
+              "图书馆",
+              "食堂",
+              "书包",
+              "黑板"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "图书馆",
+              "traditional": "圖書館",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_school_place",
+              "match": [
+                "食堂",
+                "书包",
+                "黑板"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q7_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        {
+          "simplified": "书包",
+          "traditional": "書包",
+          "reviewed": true
+        },
+        {
+          "simplified": "shubao",
+          "traditional": "shu bao",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Tests writing/typing 书包/書包 with reviewed Simplified and Traditional acceptance.",
+        "source": "KSSR Semakan Bahasa Cina Tahun 4 SK Unit 1"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "incomplete_word",
+          "match": [
+            "书",
+            "書",
+            "包"
+          ],
+          "hint": "检查是不是写了完整的两个字。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "先念出词语的两个音节，再写出两个汉字。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q7_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "每天早上我们背着装课本的袋子叫什么？请写出两个字的中文词语："
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "书包",
+              "traditional": "書包",
+              "reviewed": true
+            },
+            {
+              "simplified": "shubao",
+              "traditional": "shu bao",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "incomplete_word",
+              "match": [
+                "书",
+                "書",
+                "包"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q7_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "请写出“school”的中文词语（简体或繁体都可以）："
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "学校",
+              "traditional": "學校",
+              "reviewed": true
+            },
+            {
+              "simplified": "xuexiao",
+              "traditional": "xue xiao",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "incomplete_word",
+              "match": [
+                "学",
+                "學",
+                "校"
               ]
             },
             {

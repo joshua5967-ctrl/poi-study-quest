@@ -52,94 +52,6 @@
       }
     },
     {
-      "questionId": "q2_prac",
-      "role": "practice",
-      "preStep": "One half is a challenge (rained heavily), the other is a positive surprise (match continued).",
-      "prompt": {
-        "kind": "choice",
-        "text": "____ it rained heavily in the morning, the indoor badminton match started on time.",
-        "options": [
-          "Although",
-          "Because",
-          "So",
-          "Therefore"
-        ],
-        "visual": {
-          "kind": "context-scene",
-          "caption": "Pick the connector that shows contrast between two ideas.",
-          "params": {
-            "scene": "classroom"
-          }
-        }
-      }
-    },
-    {
-      "questionId": "q3_prac",
-      "role": "practice",
-      "preStep": "Check whether the second clause gives the REASON or the RESULT.",
-      "prompt": {
-        "kind": "choice",
-        "text": "We packed extra water bottles ____ the outdoor field trip was under hot sunshine.",
-        "options": [
-          "because",
-          "although",
-          "unless",
-          "but"
-        ],
-        "visual": {
-          "kind": "context-scene",
-          "caption": "Check whether the linking word introduces a reason or a result.",
-          "params": {
-            "scene": "school"
-          }
-        }
-      }
-    },
-    {
-      "questionId": "q4_prac",
-      "role": "practice",
-      "preStep": "Find the true head subject: \"The list of rules\" is singular (\"list\").",
-      "prompt": {
-        "kind": "choice",
-        "text": "The list of lab safety rules ____ posted beside the workshop door.",
-        "options": [
-          "is",
-          "are",
-          "were",
-          "have"
-        ],
-        "visual": {
-          "kind": "context-scene",
-          "caption": "Check subject-verb agreement when a phrase comes between subject and verb.",
-          "params": {
-            "scene": "library"
-          }
-        }
-      }
-    },
-    {
-      "questionId": "q5_prac",
-      "role": "practice",
-      "preStep": "Match the question to the exact day and venue in the notice.",
-      "prompt": {
-        "kind": "choice",
-        "text": "Notice: \"The Coding Club meets every Wednesday at 3:15 pm in Computer Lab 2. Bring your notebook; laptops are provided.\" What must members bring?",
-        "options": [
-          "Their notebook",
-          "Their own desktop monitor",
-          "A badminton racket",
-          "A lab coat"
-        ],
-        "visual": {
-          "kind": "context-scene",
-          "caption": "Read the short notice carefully for the exact detail.",
-          "params": {
-            "scene": "classroom"
-          }
-        }
-      }
-    },
-    {
       "questionId": "q6_str",
       "role": "stretch",
       "preStep": "Read how the word behaves in the sentence instead of guessing blindly.",
@@ -431,6 +343,94 @@
           "caption": "Part B: use the new idea step by step.",
           "params": {
             "scene": "library"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q2_prac",
+      "role": "practice",
+      "preStep": "One half is a challenge (rained heavily), the other is a positive surprise (match continued).",
+      "prompt": {
+        "kind": "choice",
+        "text": "____ it rained heavily in the morning, the indoor badminton match started on time.",
+        "options": [
+          "Although",
+          "Because",
+          "So",
+          "Therefore"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Pick the connector that shows contrast between two ideas.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q3_prac",
+      "role": "practice",
+      "preStep": "Check whether the second clause gives the REASON or the RESULT.",
+      "prompt": {
+        "kind": "choice",
+        "text": "We packed extra water bottles ____ the outdoor field trip was under hot sunshine.",
+        "options": [
+          "because",
+          "although",
+          "unless",
+          "but"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Check whether the linking word introduces a reason or a result.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q4_prac",
+      "role": "practice",
+      "preStep": "Find the true head subject: \"The list of rules\" is singular (\"list\").",
+      "prompt": {
+        "kind": "choice",
+        "text": "The list of lab safety rules ____ posted beside the workshop door.",
+        "options": [
+          "is",
+          "are",
+          "were",
+          "have"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Check subject-verb agreement when a phrase comes between subject and verb.",
+          "params": {
+            "scene": "library"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q5_prac",
+      "role": "practice",
+      "preStep": "Match the question to the exact day and venue in the notice.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Notice: \"The Coding Club meets every Wednesday at 3:15 pm in Computer Lab 2. Bring your notebook; laptops are provided.\" What must members bring?",
+        "options": [
+          "Their notebook",
+          "Their own desktop monitor",
+          "A badminton racket",
+          "A lab coat"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Read the short notice carefully for the exact detail.",
+          "params": {
+            "scene": "classroom"
           }
         }
       }

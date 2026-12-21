@@ -72,222 +72,6 @@
       ]
     },
     {
-      "questionId": "q2_prac",
-      "tag": "practice",
-      "acceptedAnswers": [
-        "open_reflection"
-      ],
-      "tutorNote": {
-        "rationale": "Diagnostic: independent thinking, contrarian reasoning, and personal value hierarchy.",
-        "source": "Weekend Life Quest Form 1 · Character Diagnostic"
-      },
-      "rescueCards": [
-        {
-          "misconceptionId": "default",
-          "match": [],
-          "hint": "There is no right or wrong answer — just share what you honestly think in your own words."
-        }
-      ],
-      "retryVariants": [
-        {
-          "variantId": "q2_prac_v1",
-          "prompt": {
-            "kind": "reflection",
-            "text": "Name one thing people hype up that you would never waste your own money on — why?",
-            "clarification": "In simple words: Is there a trend, brand, game skin, drink, or social media habit that everyone hypes up, but you secretly think is not worth the money or time? Share your honest take!"
-          },
-          "acceptedAnswers": [
-            "open_reflection"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        },
-        {
-          "variantId": "q2_prac_v2",
-          "prompt": {
-            "kind": "reflection",
-            "text": "What is something underrated that you think gives way more value than people realize?",
-            "clarification": "In simple words: Is there a trend, brand, game skin, drink, or social media habit that everyone hypes up, but you secretly think is not worth the money or time? Share your honest take!"
-          },
-          "acceptedAnswers": [
-            "open_reflection"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "questionId": "q3_prac",
-      "tag": "practice",
-      "acceptedAnswers": [
-        "open_reflection"
-      ],
-      "tutorNote": {
-        "rationale": "Diagnostic: natural skepticism, evidence standards, and critical-thinking instincts.",
-        "source": "Weekend Life Quest Form 1 · Character Diagnostic"
-      },
-      "rescueCards": [
-        {
-          "misconceptionId": "default",
-          "match": [],
-          "hint": "There is no right or wrong answer — just share what you honestly think in your own words."
-        }
-      ],
-      "retryVariants": [
-        {
-          "variantId": "q3_prac_v1",
-          "prompt": {
-            "kind": "reflection",
-            "text": "Have you ever seen a viral claim or ad that fooled people? What gave it away to you?",
-            "clarification": "In simple words: Think of ads on YouTube, TikTok, or game stores. What clues make you think \"Hmm, that sounds fake\" vs what actually convinces you something is legit?"
-          },
-          "acceptedAnswers": [
-            "open_reflection"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        },
-        {
-          "variantId": "q3_prac_v2",
-          "prompt": {
-            "kind": "reflection",
-            "text": "Before you buy or try something new, what do you usually check first?",
-            "clarification": "In simple words: Think of ads on YouTube, TikTok, or game stores. What clues make you think \"Hmm, that sounds fake\" vs what actually convinces you something is legit?"
-          },
-          "acceptedAnswers": [
-            "open_reflection"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "questionId": "q4_prac",
-      "tag": "practice",
-      "acceptedAnswers": [
-        "open_reflection"
-      ],
-      "tutorNote": {
-        "rationale": "Diagnostic: trade-off reasoning, opportunity-cost intuition, and decision maturity.",
-        "source": "Weekend Life Quest Form 1 · Character Diagnostic"
-      },
-      "rescueCards": [
-        {
-          "misconceptionId": "default",
-          "match": [],
-          "hint": "There is no right or wrong answer — just share what you honestly think in your own words."
-        }
-      ],
-      "retryVariants": [
-        {
-          "variantId": "q4_prac_v1",
-          "prompt": {
-            "kind": "reflection",
-            "text": "When you have two fun options on a weekend and only time for one, how do you usually pick?",
-            "clarification": "In simple words: Maybe you skipped a game to finish a build, or skipped snacks to save for something bigger. Tell us about a trade-off you actually made and how you felt after."
-          },
-          "acceptedAnswers": [
-            "open_reflection"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        },
-        {
-          "variantId": "q4_prac_v2",
-          "prompt": {
-            "kind": "reflection",
-            "text": "Tell us about a tough choice you made recently — would you make the same choice again?",
-            "clarification": "In simple words: Maybe you skipped a game to finish a build, or skipped snacks to save for something bigger. Tell us about a trade-off you actually made and how you felt after."
-          },
-          "acceptedAnswers": [
-            "open_reflection"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "questionId": "q5_prac",
-      "tag": "practice",
-      "acceptedAnswers": [
-        "open_reflection"
-      ],
-      "tutorNote": {
-        "rationale": "Diagnostic: deep intrinsic interests (used to personalize Form 1 Math, Science, and BM examples).",
-        "source": "Weekend Life Quest Form 1 · Interest Mapping"
-      },
-      "rescueCards": [
-        {
-          "misconceptionId": "default",
-          "match": [],
-          "hint": "There is no right or wrong answer — just share what you honestly think in your own words."
-        }
-      ],
-      "retryVariants": [
-        {
-          "variantId": "q5_prac_v1",
-          "prompt": {
-            "kind": "reflection",
-            "text": "What kind of YouTube videos or articles do you click on purely out of curiosity?",
-            "clarification": "In simple words: If there were no exams and you could spend Saturday learning anything — coding, gaming strategy, sports, finance, cars, space, music, design, or history — what pulls you in?"
-          },
-          "acceptedAnswers": [
-            "open_reflection"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        },
-        {
-          "variantId": "q5_prac_v2",
-          "prompt": {
-            "kind": "reflection",
-            "text": "If you could master one non-school skill this year, what would it be and why?",
-            "clarification": "In simple words: If there were no exams and you could spend Saturday learning anything — coding, gaming strategy, sports, finance, cars, space, music, design, or history — what pulls you in?"
-          },
-          "acceptedAnswers": [
-            "open_reflection"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        }
-      ]
-    },
-    {
       "questionId": "q6_stretch",
       "tag": "stretch",
       "acceptedAnswers": [
@@ -760,6 +544,222 @@
             "kind": "reflection",
             "text": "Who do you go to for advice on big choices, and when do you prefer to decide alone? Why?",
             "clarification": "In simple words: Maybe everyone picked one activity, food or game and you went another way. What did you choose, why, and how did it feel to stand on your own?"
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q2_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "open_reflection"
+      ],
+      "tutorNote": {
+        "rationale": "Diagnostic: independent thinking, contrarian reasoning, and personal value hierarchy.",
+        "source": "Weekend Life Quest Form 1 · Character Diagnostic"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "There is no right or wrong answer — just share what you honestly think in your own words."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q2_prac_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Name one thing people hype up that you would never waste your own money on — why?",
+            "clarification": "In simple words: Is there a trend, brand, game skin, drink, or social media habit that everyone hypes up, but you secretly think is not worth the money or time? Share your honest take!"
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q2_prac_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "What is something underrated that you think gives way more value than people realize?",
+            "clarification": "In simple words: Is there a trend, brand, game skin, drink, or social media habit that everyone hypes up, but you secretly think is not worth the money or time? Share your honest take!"
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q3_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "open_reflection"
+      ],
+      "tutorNote": {
+        "rationale": "Diagnostic: natural skepticism, evidence standards, and critical-thinking instincts.",
+        "source": "Weekend Life Quest Form 1 · Character Diagnostic"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "There is no right or wrong answer — just share what you honestly think in your own words."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q3_prac_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Have you ever seen a viral claim or ad that fooled people? What gave it away to you?",
+            "clarification": "In simple words: Think of ads on YouTube, TikTok, or game stores. What clues make you think \"Hmm, that sounds fake\" vs what actually convinces you something is legit?"
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q3_prac_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Before you buy or try something new, what do you usually check first?",
+            "clarification": "In simple words: Think of ads on YouTube, TikTok, or game stores. What clues make you think \"Hmm, that sounds fake\" vs what actually convinces you something is legit?"
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q4_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "open_reflection"
+      ],
+      "tutorNote": {
+        "rationale": "Diagnostic: trade-off reasoning, opportunity-cost intuition, and decision maturity.",
+        "source": "Weekend Life Quest Form 1 · Character Diagnostic"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "There is no right or wrong answer — just share what you honestly think in your own words."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q4_prac_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "When you have two fun options on a weekend and only time for one, how do you usually pick?",
+            "clarification": "In simple words: Maybe you skipped a game to finish a build, or skipped snacks to save for something bigger. Tell us about a trade-off you actually made and how you felt after."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q4_prac_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Tell us about a tough choice you made recently — would you make the same choice again?",
+            "clarification": "In simple words: Maybe you skipped a game to finish a build, or skipped snacks to save for something bigger. Tell us about a trade-off you actually made and how you felt after."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q5_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "open_reflection"
+      ],
+      "tutorNote": {
+        "rationale": "Diagnostic: deep intrinsic interests (used to personalize Form 1 Math, Science, and BM examples).",
+        "source": "Weekend Life Quest Form 1 · Interest Mapping"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "There is no right or wrong answer — just share what you honestly think in your own words."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q5_prac_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "What kind of YouTube videos or articles do you click on purely out of curiosity?",
+            "clarification": "In simple words: If there were no exams and you could spend Saturday learning anything — coding, gaming strategy, sports, finance, cars, space, music, design, or history — what pulls you in?"
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q5_prac_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "If you could master one non-school skill this year, what would it be and why?",
+            "clarification": "In simple words: If there were no exams and you could spend Saturday learning anything — coding, gaming strategy, sports, finance, cars, space, music, design, or history — what pulls you in?"
           },
           "acceptedAnswers": [
             "open_reflection"

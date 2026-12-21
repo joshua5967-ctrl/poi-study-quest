@@ -114,99 +114,6 @@
       ]
     },
     {
-      "questionId": "q2_prac",
-      "tag": "practice",
-      "acceptedAnswers": [
-        "6"
-      ],
-      "tutorNote": {
-        "rationale": "Checks two-step inverse balancing (subtract 5, then divide by 2).",
-        "source": "KP2027 Tingkatan 1 Mathematics DLP Linear Balance"
-      },
-      "rescueCards": [
-        {
-          "misconceptionId": "added_instead_of_subtracted",
-          "match": [
-            "11",
-            "22"
-          ],
-          "hint": "Undo the constant term on both sides first."
-        },
-        {
-          "misconceptionId": "forgot_final_division",
-          "match": [
-            "12"
-          ],
-          "hint": "After removing the constant, divide both sides by the coefficient of x."
-        },
-        {
-          "misconceptionId": "default",
-          "match": [],
-          "hint": "Undo the constant term on both sides first."
-        }
-      ],
-      "retryVariants": [
-        {
-          "variantId": "q2_v1",
-          "prompt": {
-            "kind": "text",
-            "text": "Solve for x: 3x + 4 = 19. Type only the value of x."
-          },
-          "acceptedAnswers": [
-            "5"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "added_instead_of_subtracted",
-              "match": [
-                "23",
-                "7.67"
-              ]
-            },
-            {
-              "misconceptionId": "forgot_final_division",
-              "match": [
-                "15"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        },
-        {
-          "variantId": "q2_v2",
-          "prompt": {
-            "kind": "text",
-            "text": "Solve for x: 2x - 3 = 11. Type only the value of x."
-          },
-          "acceptedAnswers": [
-            "7"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "added_instead_of_subtracted",
-              "match": [
-                "4",
-                "8"
-              ]
-            },
-            {
-              "misconceptionId": "forgot_final_division",
-              "match": [
-                "14"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        }
-      ]
-    },
-    {
       "questionId": "q3_trans",
       "tag": "transfer",
       "acceptedAnswers": [
@@ -365,234 +272,6 @@
                 "-2",
                 "2",
                 "-12"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "questionId": "q5_prac",
-      "tag": "practice",
-      "acceptedAnswers": [
-        "-12"
-      ],
-      "tutorNote": {
-        "rationale": "Practices subtracting a positive integer from a negative integer.",
-        "source": "KP2027 Tingkatan 1 Mathematics DLP Unit 1"
-      },
-      "rescueCards": [
-        {
-          "misconceptionId": "subtracted_magnitudes",
-          "match": [
-            "-2",
-            "2",
-            "12"
-          ],
-          "hint": "Both movements go left on the number line, so combine their distances and keep the negative sign."
-        },
-        {
-          "misconceptionId": "default",
-          "match": [],
-          "hint": "Start below zero and move further left."
-        }
-      ],
-      "retryVariants": [
-        {
-          "variantId": "q5_v1",
-          "prompt": {
-            "kind": "text",
-            "text": "Evaluate: -9 - 4. Type only the final integer."
-          },
-          "acceptedAnswers": [
-            "-13"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "subtracted_magnitudes",
-              "match": [
-                "-5",
-                "5",
-                "13"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        },
-        {
-          "variantId": "q5_v2",
-          "prompt": {
-            "kind": "text",
-            "text": "Evaluate: -6 - 8. Type only the final integer."
-          },
-          "acceptedAnswers": [
-            "-14"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "subtracted_magnitudes",
-              "match": [
-                "-2",
-                "2",
-                "14"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "questionId": "q6_prac",
-      "tag": "practice",
-      "acceptedAnswers": [
-        "-11"
-      ],
-      "tutorNote": {
-        "rationale": "Practices adding two negative integers.",
-        "source": "KP2027 Tingkatan 1 Mathematics DLP Unit 1"
-      },
-      "rescueCards": [
-        {
-          "misconceptionId": "sign_flip_error",
-          "match": [
-            "11",
-            "-5",
-            "5"
-          ],
-          "hint": "Adding a negative moves left, never right."
-        },
-        {
-          "misconceptionId": "default",
-          "match": [],
-          "hint": "Combine the two negative moves in the same direction."
-        }
-      ],
-      "retryVariants": [
-        {
-          "variantId": "q6_v1",
-          "prompt": {
-            "kind": "text",
-            "text": "Evaluate: -5 + (-9). Type only the final integer."
-          },
-          "acceptedAnswers": [
-            "-14"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "sign_flip_error",
-              "match": [
-                "14",
-                "-4",
-                "4"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        },
-        {
-          "variantId": "q6_v2",
-          "prompt": {
-            "kind": "text",
-            "text": "Evaluate: -4 + (-7). Type only the final integer."
-          },
-          "acceptedAnswers": [
-            "-11"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "sign_flip_error",
-              "match": [
-                "11",
-                "-3",
-                "3"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "questionId": "q7_prac",
-      "tag": "practice",
-      "acceptedAnswers": [
-        "7"
-      ],
-      "tutorNote": {
-        "rationale": "Practices two-step linear equation with subtraction constant.",
-        "source": "KP2027 Tingkatan 1 Mathematics DLP Linear Balance"
-      },
-      "rescueCards": [
-        {
-          "misconceptionId": "wrong_inverse_op",
-          "match": [
-            "21",
-            "2"
-          ],
-          "hint": "Add the constant to both sides first, then divide by the coefficient of x."
-        },
-        {
-          "misconceptionId": "default",
-          "match": [],
-          "hint": "Undo subtraction first, then undo multiplication."
-        }
-      ],
-      "retryVariants": [
-        {
-          "variantId": "q7_v1",
-          "prompt": {
-            "kind": "text",
-            "text": "Solve for x: 4x - 5 = 19. Type only the value of x."
-          },
-          "acceptedAnswers": [
-            "6"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "wrong_inverse_op",
-              "match": [
-                "24",
-                "3.5"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        },
-        {
-          "variantId": "q7_v2",
-          "prompt": {
-            "kind": "text",
-            "text": "Solve for x: 5x - 8 = 17. Type only the value of x."
-          },
-          "acceptedAnswers": [
-            "5"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "wrong_inverse_op",
-              "match": [
-                "25",
-                "1.8"
               ]
             },
             {
@@ -1644,6 +1323,327 @@
               "misconceptionId": "wrong_inverse",
               "match": [
                 "24"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q2_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "6"
+      ],
+      "tutorNote": {
+        "rationale": "Checks two-step inverse balancing (subtract 5, then divide by 2).",
+        "source": "KP2027 Tingkatan 1 Mathematics DLP Linear Balance"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "added_instead_of_subtracted",
+          "match": [
+            "11",
+            "22"
+          ],
+          "hint": "Undo the constant term on both sides first."
+        },
+        {
+          "misconceptionId": "forgot_final_division",
+          "match": [
+            "12"
+          ],
+          "hint": "After removing the constant, divide both sides by the coefficient of x."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Undo the constant term on both sides first."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q2_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Solve for x: 3x + 4 = 19. Type only the value of x."
+          },
+          "acceptedAnswers": [
+            "5"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "added_instead_of_subtracted",
+              "match": [
+                "23",
+                "7.67"
+              ]
+            },
+            {
+              "misconceptionId": "forgot_final_division",
+              "match": [
+                "15"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q2_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Solve for x: 2x - 3 = 11. Type only the value of x."
+          },
+          "acceptedAnswers": [
+            "7"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "added_instead_of_subtracted",
+              "match": [
+                "4",
+                "8"
+              ]
+            },
+            {
+              "misconceptionId": "forgot_final_division",
+              "match": [
+                "14"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q5_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "-12"
+      ],
+      "tutorNote": {
+        "rationale": "Practices subtracting a positive integer from a negative integer.",
+        "source": "KP2027 Tingkatan 1 Mathematics DLP Unit 1"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "subtracted_magnitudes",
+          "match": [
+            "-2",
+            "2",
+            "12"
+          ],
+          "hint": "Both movements go left on the number line, so combine their distances and keep the negative sign."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Start below zero and move further left."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q5_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Evaluate: -9 - 4. Type only the final integer."
+          },
+          "acceptedAnswers": [
+            "-13"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "subtracted_magnitudes",
+              "match": [
+                "-5",
+                "5",
+                "13"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q5_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Evaluate: -6 - 8. Type only the final integer."
+          },
+          "acceptedAnswers": [
+            "-14"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "subtracted_magnitudes",
+              "match": [
+                "-2",
+                "2",
+                "14"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q6_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "-11"
+      ],
+      "tutorNote": {
+        "rationale": "Practices adding two negative integers.",
+        "source": "KP2027 Tingkatan 1 Mathematics DLP Unit 1"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "sign_flip_error",
+          "match": [
+            "11",
+            "-5",
+            "5"
+          ],
+          "hint": "Adding a negative moves left, never right."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Combine the two negative moves in the same direction."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q6_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Evaluate: -5 + (-9). Type only the final integer."
+          },
+          "acceptedAnswers": [
+            "-14"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "sign_flip_error",
+              "match": [
+                "14",
+                "-4",
+                "4"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q6_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Evaluate: -4 + (-7). Type only the final integer."
+          },
+          "acceptedAnswers": [
+            "-11"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "sign_flip_error",
+              "match": [
+                "11",
+                "-3",
+                "3"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q7_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "7"
+      ],
+      "tutorNote": {
+        "rationale": "Practices two-step linear equation with subtraction constant.",
+        "source": "KP2027 Tingkatan 1 Mathematics DLP Linear Balance"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_inverse_op",
+          "match": [
+            "21",
+            "2"
+          ],
+          "hint": "Add the constant to both sides first, then divide by the coefficient of x."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Undo subtraction first, then undo multiplication."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q7_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Solve for x: 4x - 5 = 19. Type only the value of x."
+          },
+          "acceptedAnswers": [
+            "6"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_inverse_op",
+              "match": [
+                "24",
+                "3.5"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q7_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Solve for x: 5x - 8 = 17. Type only the value of x."
+          },
+          "acceptedAnswers": [
+            "5"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_inverse_op",
+              "match": [
+                "25",
+                "1.8"
               ]
             },
             {

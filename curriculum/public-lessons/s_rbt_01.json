@@ -50,94 +50,6 @@
       }
     },
     {
-      "questionId": "q2_prac",
-      "role": "practice",
-      "preStep": "Concrete design can be touched and held; abstract design is a service or system.",
-      "prompt": {
-        "kind": "choice",
-        "text": "Which of the following is an example of CONCRETE product design (Reka Bentuk Konkrit)?",
-        "options": [
-          "An ergonomic study chair",
-          "A bus timetable service",
-          "A school library borrowing rule",
-          "A spoken customer greeting"
-        ],
-        "visual": {
-          "kind": "context-scene",
-          "caption": "Identify concrete vs abstract design.",
-          "params": {
-            "scene": "workshop-blueprint"
-          }
-        }
-      }
-    },
-    {
-      "questionId": "q3_prac",
-      "role": "practice",
-      "preStep": "Match the design element that describes how a surface feels or looks.",
-      "prompt": {
-        "kind": "choice",
-        "text": "A designer adds a rough rubber grip to the handle of a screwdriver so it does not slip. Which Design Element is being used?",
-        "options": [
-          "Texture",
-          "Space",
-          "Harmony",
-          "Repetition"
-        ],
-        "visual": {
-          "kind": "context-scene",
-          "caption": "Review the 7 Design Elements: line, shape, form, texture, size, colour, space.",
-          "params": {
-            "scene": "workshop-blueprint"
-          }
-        }
-      }
-    },
-    {
-      "questionId": "q4_prac",
-      "role": "practice",
-      "preStep": "Match the design principle that makes key details stand out using opposite elements.",
-      "prompt": {
-        "kind": "choice",
-        "text": "Why does a designer use dark navy text on a clean white instruction card?",
-        "options": [
-          "To create clear contrast so the text is easy to read",
-          "To hide the instructions from the user",
-          "To make the card heavier",
-          "To remove all white space"
-        ],
-        "visual": {
-          "kind": "context-scene",
-          "caption": "Review Design Principles: balance, contrast, repetition, unity, simplicity.",
-          "params": {
-            "scene": "workshop-blueprint"
-          }
-        }
-      }
-    },
-    {
-      "questionId": "q5_prac",
-      "role": "practice",
-      "preStep": "Ethical design respects originality, safety, and the environment.",
-      "prompt": {
-        "kind": "choice",
-        "text": "Which action follows good DESIGN ETHICS in RBT?",
-        "options": [
-          "Designing an original product that is safe and eco-friendly",
-          "Copying another company logo and selling it as your own",
-          "Using toxic paint to cut costs secretly",
-          "Hiding sharp edges inside a toy"
-        ],
-        "visual": {
-          "kind": "context-scene",
-          "caption": "Good product design balances ethics and user safety.",
-          "params": {
-            "scene": "mini-builder"
-          }
-        }
-      }
-    },
-    {
       "questionId": "q6_str",
       "role": "stretch",
       "preStep": "Think about which design quality makes a product comfortable and safe for human use.",
@@ -439,6 +351,94 @@
         "visual": {
           "kind": "context-scene",
           "caption": "Part B: compare before and after.",
+          "params": {
+            "scene": "mini-builder"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q2_prac",
+      "role": "practice",
+      "preStep": "Concrete design can be touched and held; abstract design is a service or system.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Which of the following is an example of CONCRETE product design (Reka Bentuk Konkrit)?",
+        "options": [
+          "An ergonomic study chair",
+          "A bus timetable service",
+          "A school library borrowing rule",
+          "A spoken customer greeting"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Identify concrete vs abstract design.",
+          "params": {
+            "scene": "workshop-blueprint"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q3_prac",
+      "role": "practice",
+      "preStep": "Match the design element that describes how a surface feels or looks.",
+      "prompt": {
+        "kind": "choice",
+        "text": "A designer adds a rough rubber grip to the handle of a screwdriver so it does not slip. Which Design Element is being used?",
+        "options": [
+          "Texture",
+          "Space",
+          "Harmony",
+          "Repetition"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Review the 7 Design Elements: line, shape, form, texture, size, colour, space.",
+          "params": {
+            "scene": "workshop-blueprint"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q4_prac",
+      "role": "practice",
+      "preStep": "Match the design principle that makes key details stand out using opposite elements.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Why does a designer use dark navy text on a clean white instruction card?",
+        "options": [
+          "To create clear contrast so the text is easy to read",
+          "To hide the instructions from the user",
+          "To make the card heavier",
+          "To remove all white space"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Review Design Principles: balance, contrast, repetition, unity, simplicity.",
+          "params": {
+            "scene": "workshop-blueprint"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q5_prac",
+      "role": "practice",
+      "preStep": "Ethical design respects originality, safety, and the environment.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Which action follows good DESIGN ETHICS in RBT?",
+        "options": [
+          "Designing an original product that is safe and eco-friendly",
+          "Copying another company logo and selling it as your own",
+          "Using toxic paint to cut costs secretly",
+          "Hiding sharp edges inside a toy"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Good product design balances ethics and user safety.",
           "params": {
             "scene": "mini-builder"
           }

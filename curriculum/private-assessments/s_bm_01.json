@@ -123,95 +123,6 @@
       ]
     },
     {
-      "questionId": "q2_prac",
-      "tag": "practice",
-      "acceptedAnswers": [
-        "Hadiah buku ini diterima daripada cikgu kelas kami."
-      ],
-      "tutorNote": {
-        "rationale": "Tests strict distinction between 'dari' (ATM: Arah, Tempat, Masa) and 'daripada' (orang/punca/perbandingan/asal).",
-        "source": "KP2027 Bahasa Melayu Tingkatan 1 Tatabahasa"
-      },
-      "rescueCards": [
-        {
-          "misconceptionId": "daripada_for_atm_error",
-          "match": [
-            "Bas sekolah itu baru tiba daripada Johor Bahru.",
-            "Kami menunggu di dewan daripada pagi tadi.",
-            "Angin kencang bertiup daripada arah barat."
-          ],
-          "hint": "Perhatikan sama ada frasa itu menyatakan arah, tempat atau masa."
-        },
-        {
-          "misconceptionId": "default",
-          "match": [],
-          "hint": "Perhatikan sama ada frasa itu menyatakan arah, tempat atau masa."
-        }
-      ],
-      "retryVariants": [
-        {
-          "variantId": "q2_v1",
-          "prompt": {
-            "kind": "choice",
-            "text": "Pilih ayat yang menggunakan kata sendi nama 'dari' dengan tepat:",
-            "options": [
-              "Kereta api itu bertolak dari stesen utama.",
-              "Baju ini lebih mahal dari baju biru itu.",
-              "Surat jemputan ini datang dari pengetua.",
-              "Kek itu dibuat dari tepung gandum."
-            ]
-          },
-          "acceptedAnswers": [
-            "Kereta api itu bertolak dari stesen utama."
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "daripada_for_atm_error",
-              "match": [
-                "Baju ini lebih mahal dari baju biru itu.",
-                "Surat jemputan ini datang dari pengetua.",
-                "Kek itu dibuat dari tepung gandum."
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        },
-        {
-          "variantId": "q2_v2",
-          "prompt": {
-            "kind": "choice",
-            "text": "Pilih kata sendi nama yang betul: Markah ujian Amir lebih tinggi ____ markah minggu lepas.",
-            "options": [
-              "daripada",
-              "dari",
-              "di",
-              "pada"
-            ]
-          },
-          "acceptedAnswers": [
-            "daripada"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "daripada_for_atm_error",
-              "match": [
-                "dari",
-                "di",
-                "pada"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        }
-      ]
-    },
-    {
       "questionId": "q3_trans",
       "tag": "transfer",
       "acceptedAnswers": [
@@ -368,267 +279,6 @@
           "misconceptions": [
             {
               "misconceptionId": "dari_for_material_error",
-              "match": [
-                "dari",
-                "Dari",
-                "pada",
-                "di"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "questionId": "q5_prac",
-      "tag": "practice",
-      "acceptedAnswers": [
-        "di"
-      ],
-      "tutorNote": {
-        "rationale": "Practices using di before physical locations.",
-        "source": "KP2027 Bahasa Melayu Tingkatan 1 Tatabahasa"
-      },
-      "rescueCards": [
-        {
-          "misconceptionId": "wrong_location_prep",
-          "match": [
-            "pada",
-            "dari",
-            "daripada"
-          ],
-          "hint": "Perhatikan sama ada kata nama selepas tempat kosong ialah tempat fizikal."
-        },
-        {
-          "misconceptionId": "default",
-          "match": [],
-          "hint": "Kenal pasti fungsi kata nama selepas tempat kosong."
-        }
-      ],
-      "retryVariants": [
-        {
-          "variantId": "q5_v1",
-          "prompt": {
-            "kind": "choice",
-            "text": "Pilih kata sendi nama yang betul: Buku rujukan itu disimpan ____ perpustakaan.",
-            "options": [
-              "di",
-              "pada",
-              "ke",
-              "daripada"
-            ]
-          },
-          "acceptedAnswers": [
-            "di"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "wrong_location_prep",
-              "match": [
-                "pada",
-                "ke",
-                "daripada"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        },
-        {
-          "variantId": "q5_v2",
-          "prompt": {
-            "kind": "choice",
-            "text": "Pilih kata sendi nama yang betul: Pameran sains diadakan ____ dewan besar.",
-            "options": [
-              "di",
-              "pada",
-              "dari",
-              "daripada"
-            ]
-          },
-          "acceptedAnswers": [
-            "di"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "wrong_location_prep",
-              "match": [
-                "pada",
-                "dari",
-                "daripada"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "questionId": "q6_prac",
-      "tag": "practice",
-      "acceptedAnswers": [
-        "dari"
-      ],
-      "tutorNote": {
-        "rationale": "Practices using dari for ATM (Arah, Tempat, Masa).",
-        "source": "KP2027 Bahasa Melayu Tingkatan 1 Tatabahasa"
-      },
-      "rescueCards": [
-        {
-          "misconceptionId": "daripada_for_atm",
-          "match": [
-            "daripada",
-            "pada",
-            "di"
-          ],
-          "hint": "Semak sama ada frasa itu menyatakan arah, tempat atau masa."
-        },
-        {
-          "misconceptionId": "default",
-          "match": [],
-          "hint": "Bezakan penggunaan untuk arah/tempat/masa daripada orang/bahan."
-        }
-      ],
-      "retryVariants": [
-        {
-          "variantId": "q6_v1",
-          "prompt": {
-            "kind": "choice",
-            "text": "Pilih kata sendi nama yang betul: Hujan lebat turun ____ pagi tadi.",
-            "options": [
-              "dari",
-              "daripada",
-              "di",
-              "ke"
-            ]
-          },
-          "acceptedAnswers": [
-            "dari"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "daripada_for_atm",
-              "match": [
-                "daripada",
-                "di",
-                "ke"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        },
-        {
-          "variantId": "q6_v2",
-          "prompt": {
-            "kind": "choice",
-            "text": "Pilih kata sendi nama yang betul: Angin monsun bertiup ____ arah timur laut.",
-            "options": [
-              "dari",
-              "daripada",
-              "pada",
-              "di"
-            ]
-          },
-          "acceptedAnswers": [
-            "dari"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "daripada_for_atm",
-              "match": [
-                "daripada",
-                "pada",
-                "di"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "questionId": "q7_prac",
-      "tag": "practice",
-      "acceptedAnswers": [
-        "daripada",
-        "Daripada"
-      ],
-      "tutorNote": {
-        "rationale": "Practices using daripada for comparisons.",
-        "source": "KP2027 Bahasa Melayu Tingkatan 1 Tatabahasa"
-      },
-      "rescueCards": [
-        {
-          "misconceptionId": "dari_for_comparison",
-          "match": [
-            "dari",
-            "Dari",
-            "pada",
-            "di"
-          ],
-          "hint": "Ayat ini membuat perbandingan antara dua perkara."
-        },
-        {
-          "misconceptionId": "default",
-          "match": [],
-          "hint": "Kenal pasti kata sendi nama yang digunakan untuk perbandingan."
-        }
-      ],
-      "retryVariants": [
-        {
-          "variantId": "q7_v1",
-          "prompt": {
-            "kind": "text",
-            "text": "Lengkapkan ayat dengan satu kata sendi nama yang betul: Markah Ali lebih tinggi ____ markah bulan lalu."
-          },
-          "acceptedAnswers": [
-            "daripada",
-            "Daripada"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "dari_for_comparison",
-              "match": [
-                "dari",
-                "Dari",
-                "pada",
-                "di"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        },
-        {
-          "variantId": "q7_v2",
-          "prompt": {
-            "kind": "text",
-            "text": "Lengkapkan ayat dengan satu kata sendi nama yang betul: Kotak ini lebih berat ____ kotak itu."
-          },
-          "acceptedAnswers": [
-            "daripada",
-            "Daripada"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "dari_for_comparison",
               "match": [
                 "dari",
                 "Dari",
@@ -1769,6 +1419,356 @@
                 "Bulan bersinar di malam hari",
                 "Sungai mengalir tenang",
                 "Daun gugur ditiup bayu"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q2_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Hadiah buku ini diterima daripada cikgu kelas kami."
+      ],
+      "tutorNote": {
+        "rationale": "Tests strict distinction between 'dari' (ATM: Arah, Tempat, Masa) and 'daripada' (orang/punca/perbandingan/asal).",
+        "source": "KP2027 Bahasa Melayu Tingkatan 1 Tatabahasa"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "daripada_for_atm_error",
+          "match": [
+            "Bas sekolah itu baru tiba daripada Johor Bahru.",
+            "Kami menunggu di dewan daripada pagi tadi.",
+            "Angin kencang bertiup daripada arah barat."
+          ],
+          "hint": "Perhatikan sama ada frasa itu menyatakan arah, tempat atau masa."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Perhatikan sama ada frasa itu menyatakan arah, tempat atau masa."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pilih ayat yang menggunakan kata sendi nama 'dari' dengan tepat:",
+            "options": [
+              "Kereta api itu bertolak dari stesen utama.",
+              "Baju ini lebih mahal dari baju biru itu.",
+              "Surat jemputan ini datang dari pengetua.",
+              "Kek itu dibuat dari tepung gandum."
+            ]
+          },
+          "acceptedAnswers": [
+            "Kereta api itu bertolak dari stesen utama."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "daripada_for_atm_error",
+              "match": [
+                "Baju ini lebih mahal dari baju biru itu.",
+                "Surat jemputan ini datang dari pengetua.",
+                "Kek itu dibuat dari tepung gandum."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pilih kata sendi nama yang betul: Markah ujian Amir lebih tinggi ____ markah minggu lepas.",
+            "options": [
+              "daripada",
+              "dari",
+              "di",
+              "pada"
+            ]
+          },
+          "acceptedAnswers": [
+            "daripada"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "daripada_for_atm_error",
+              "match": [
+                "dari",
+                "di",
+                "pada"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q5_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "di"
+      ],
+      "tutorNote": {
+        "rationale": "Practices using di before physical locations.",
+        "source": "KP2027 Bahasa Melayu Tingkatan 1 Tatabahasa"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_location_prep",
+          "match": [
+            "pada",
+            "dari",
+            "daripada"
+          ],
+          "hint": "Perhatikan sama ada kata nama selepas tempat kosong ialah tempat fizikal."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Kenal pasti fungsi kata nama selepas tempat kosong."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q5_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pilih kata sendi nama yang betul: Buku rujukan itu disimpan ____ perpustakaan.",
+            "options": [
+              "di",
+              "pada",
+              "ke",
+              "daripada"
+            ]
+          },
+          "acceptedAnswers": [
+            "di"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_location_prep",
+              "match": [
+                "pada",
+                "ke",
+                "daripada"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q5_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pilih kata sendi nama yang betul: Pameran sains diadakan ____ dewan besar.",
+            "options": [
+              "di",
+              "pada",
+              "dari",
+              "daripada"
+            ]
+          },
+          "acceptedAnswers": [
+            "di"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_location_prep",
+              "match": [
+                "pada",
+                "dari",
+                "daripada"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q6_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "dari"
+      ],
+      "tutorNote": {
+        "rationale": "Practices using dari for ATM (Arah, Tempat, Masa).",
+        "source": "KP2027 Bahasa Melayu Tingkatan 1 Tatabahasa"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "daripada_for_atm",
+          "match": [
+            "daripada",
+            "pada",
+            "di"
+          ],
+          "hint": "Semak sama ada frasa itu menyatakan arah, tempat atau masa."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Bezakan penggunaan untuk arah/tempat/masa daripada orang/bahan."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q6_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pilih kata sendi nama yang betul: Hujan lebat turun ____ pagi tadi.",
+            "options": [
+              "dari",
+              "daripada",
+              "di",
+              "ke"
+            ]
+          },
+          "acceptedAnswers": [
+            "dari"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "daripada_for_atm",
+              "match": [
+                "daripada",
+                "di",
+                "ke"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q6_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pilih kata sendi nama yang betul: Angin monsun bertiup ____ arah timur laut.",
+            "options": [
+              "dari",
+              "daripada",
+              "pada",
+              "di"
+            ]
+          },
+          "acceptedAnswers": [
+            "dari"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "daripada_for_atm",
+              "match": [
+                "daripada",
+                "pada",
+                "di"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q7_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "daripada",
+        "Daripada"
+      ],
+      "tutorNote": {
+        "rationale": "Practices using daripada for comparisons.",
+        "source": "KP2027 Bahasa Melayu Tingkatan 1 Tatabahasa"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "dari_for_comparison",
+          "match": [
+            "dari",
+            "Dari",
+            "pada",
+            "di"
+          ],
+          "hint": "Ayat ini membuat perbandingan antara dua perkara."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Kenal pasti kata sendi nama yang digunakan untuk perbandingan."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q7_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Lengkapkan ayat dengan satu kata sendi nama yang betul: Markah Ali lebih tinggi ____ markah bulan lalu."
+          },
+          "acceptedAnswers": [
+            "daripada",
+            "Daripada"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "dari_for_comparison",
+              "match": [
+                "dari",
+                "Dari",
+                "pada",
+                "di"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q7_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Lengkapkan ayat dengan satu kata sendi nama yang betul: Kotak ini lebih berat ____ kotak itu."
+          },
+          "acceptedAnswers": [
+            "daripada",
+            "Daripada"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "dari_for_comparison",
+              "match": [
+                "dari",
+                "Dari",
+                "pada",
+                "di"
               ]
             },
             {

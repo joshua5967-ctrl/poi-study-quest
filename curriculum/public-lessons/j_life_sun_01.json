@@ -45,74 +45,6 @@
       }
     },
     {
-      "questionId": "q2_prac",
-      "role": "practice",
-      "preStep": "Be honest about what happens inside when people disagree — everyone feels this sometimes.",
-      "prompt": {
-        "kind": "reflection",
-        "text": "Imagine you and a teammate have two totally different ideas for a school project. How do you usually feel, and what do you do?",
-        "clarification": "In simple words: When someone disagrees with your idea, do you usually stay quiet, try to mix both ideas, explain your idea louder, or let them go first? Tell us what you really feel inside.",
-        "visual": {
-          "kind": "context-scene",
-          "caption": "Two different ideas on one team — how do you naturally handle it?",
-          "params": {
-            "scene": "pitch-stage"
-          }
-        }
-      }
-    },
-    {
-      "questionId": "q3_prac",
-      "role": "practice",
-      "preStep": "Everyone gets stuck sometimes — noticing what happens in your head is a superpower.",
-      "prompt": {
-        "kind": "reflection",
-        "text": "Think of something hard you got stuck on recently (a puzzle, sport move, or school question). What happened inside your head when it felt tough?",
-        "clarification": "In simple words: When a question or game level feels super hard, what is the first feeling you get — annoyed, curious, wanting to quit, or wanting to beat it? What helped you?",
-        "visual": {
-          "kind": "context-scene",
-          "caption": "What happens inside your mind when you hit a tough wall?",
-          "params": {
-            "scene": "habit-loop"
-          }
-        }
-      }
-    },
-    {
-      "questionId": "q4_prac",
-      "role": "practice",
-      "preStep": "Imagine a giant craft table with unlimited supplies just for you.",
-      "prompt": {
-        "kind": "reflection",
-        "text": "If you had a whole Sunday afternoon with any Lego, cardboard, craft tools, or tablet apps you wanted, what would you build first?",
-        "clarification": "In simple words: No rules and no marks! If you could build anything — a robot, a treehouse model, a board game, a comic, or a gadget — what would you create and what would it do?",
-        "visual": {
-          "kind": "context-scene",
-          "caption": "Unlimited supplies on Sunday — what is your dream build?",
-          "params": {
-            "scene": "mini-builder"
-          }
-        }
-      }
-    },
-    {
-      "questionId": "q5_prac",
-      "role": "practice",
-      "preStep": "Different people feel proud for different reasons — tell us what lights you up.",
-      "prompt": {
-        "kind": "reflection",
-        "text": "What kind of praise, moment, or achievement makes you feel genuinely proud of yourself?",
-        "clarification": "In simple words: Think of a moment recently when you smiled and thought \"Yes, I did it!\" Was it beating a hard challenge, helping someone, hearing a compliment, or finishing something neatly?",
-        "visual": {
-          "kind": "context-scene",
-          "caption": "What makes you feel truly proud inside?",
-          "params": {
-            "scene": "habit-loop"
-          }
-        }
-      }
-    },
-    {
       "questionId": "q6_stretch",
       "role": "stretch",
       "preStep": "Noticing which habits feel easy vs annoying helps us make routines feel smoother.",
@@ -259,6 +191,74 @@
         "visual": {
           "kind": "context-scene",
           "caption": "What reminder would work best for you?",
+          "params": {
+            "scene": "habit-loop"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q2_prac",
+      "role": "practice",
+      "preStep": "Be honest about what happens inside when people disagree — everyone feels this sometimes.",
+      "prompt": {
+        "kind": "reflection",
+        "text": "Imagine you and a teammate have two totally different ideas for a school project. How do you usually feel, and what do you do?",
+        "clarification": "In simple words: When someone disagrees with your idea, do you usually stay quiet, try to mix both ideas, explain your idea louder, or let them go first? Tell us what you really feel inside.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Two different ideas on one team — how do you naturally handle it?",
+          "params": {
+            "scene": "pitch-stage"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q3_prac",
+      "role": "practice",
+      "preStep": "Everyone gets stuck sometimes — noticing what happens in your head is a superpower.",
+      "prompt": {
+        "kind": "reflection",
+        "text": "Think of something hard you got stuck on recently (a puzzle, sport move, or school question). What happened inside your head when it felt tough?",
+        "clarification": "In simple words: When a question or game level feels super hard, what is the first feeling you get — annoyed, curious, wanting to quit, or wanting to beat it? What helped you?",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "What happens inside your mind when you hit a tough wall?",
+          "params": {
+            "scene": "habit-loop"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q4_prac",
+      "role": "practice",
+      "preStep": "Imagine a giant craft table with unlimited supplies just for you.",
+      "prompt": {
+        "kind": "reflection",
+        "text": "If you had a whole Sunday afternoon with any Lego, cardboard, craft tools, or tablet apps you wanted, what would you build first?",
+        "clarification": "In simple words: No rules and no marks! If you could build anything — a robot, a treehouse model, a board game, a comic, or a gadget — what would you create and what would it do?",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Unlimited supplies on Sunday — what is your dream build?",
+          "params": {
+            "scene": "mini-builder"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q5_prac",
+      "role": "practice",
+      "preStep": "Different people feel proud for different reasons — tell us what lights you up.",
+      "prompt": {
+        "kind": "reflection",
+        "text": "What kind of praise, moment, or achievement makes you feel genuinely proud of yourself?",
+        "clarification": "In simple words: Think of a moment recently when you smiled and thought \"Yes, I did it!\" Was it beating a hard challenge, helping someone, hearing a compliment, or finishing something neatly?",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "What makes you feel truly proud inside?",
           "params": {
             "scene": "habit-loop"
           }

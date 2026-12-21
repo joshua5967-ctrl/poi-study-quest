@@ -50,28 +50,6 @@
       }
     },
     {
-      "questionId": "q2_prac",
-      "role": "practice",
-      "preStep": "An inference explains WHY something happened. (Beginner clue: condense = water vapour cools into tiny water drops.)",
-      "prompt": {
-        "kind": "choice",
-        "text": "You observe water droplets on the outside of a cold glass. Which statement is an inference?",
-        "options": [
-          "Water vapour in the air cooled and condensed on the cold glass.",
-          "There are tiny clear drops on the glass surface.",
-          "The glass feels cold when I touch it.",
-          "The ice inside will melt completely in ten minutes."
-        ],
-        "visual": {
-          "kind": "science-scene",
-          "caption": "Tiny drops appear on the cold glass — which statement explains WHY?",
-          "params": {
-            "scene": "cold-glass"
-          }
-        }
-      }
-    },
-    {
       "questionId": "q3_trans",
       "role": "transfer",
       "preStep": "Look at the time words. Has the event happened yet?",
@@ -105,72 +83,6 @@
           "caption": "Grouping animals into two matching baskets by a shared trait.",
           "params": {
             "scene": "sort-baskets"
-          }
-        }
-      }
-    },
-    {
-      "questionId": "q5_prac",
-      "role": "practice",
-      "preStep": "Observations can use ANY of the five senses — not just sight.",
-      "prompt": {
-        "kind": "choice",
-        "text": "Which statement is an observation when you shake a sealed box?",
-        "options": [
-          "A loud rattling sound comes from inside the box.",
-          "There must be marbles inside the box.",
-          "The box will break if dropped.",
-          "Someone hid coins inside yesterday."
-        ],
-        "visual": {
-          "kind": "science-scene",
-          "caption": "Use your senses directly — what can you hear right now?",
-          "params": {
-            "scene": "sort-baskets"
-          }
-        }
-      }
-    },
-    {
-      "questionId": "q6_prac",
-      "role": "practice",
-      "preStep": "An inference explains the hidden cause behind what you see. (Beginner clue: evaporate = liquid water turns into invisible water vapour in the air.)",
-      "prompt": {
-        "kind": "choice",
-        "text": "A puddle in the school field disappears after a sunny afternoon. Which statement is an inference?",
-        "options": [
-          "Heat from the sun caused the water to evaporate.",
-          "The ground is dry now.",
-          "There is no water left on the tarmac.",
-          "It will rain again tomorrow afternoon."
-        ],
-        "visual": {
-          "kind": "science-scene",
-          "caption": "Which sentence explains WHY the puddle disappeared?",
-          "params": {
-            "scene": "cold-glass"
-          }
-        }
-      }
-    },
-    {
-      "questionId": "q7_prac",
-      "role": "practice",
-      "preStep": "Look at how much the temperature drops every 5 minutes, then continue the pattern.",
-      "prompt": {
-        "kind": "choice",
-        "text": "A beaker of warm water cools from 60 C to 50 C in 5 minutes, and to 40 C after 10 minutes. What is the best prediction for 15 minutes?",
-        "options": [
-          "About 30 C",
-          "About 70 C",
-          "About 55 C",
-          "About 0 C"
-        ],
-        "visual": {
-          "kind": "science-scene",
-          "caption": "Spot the cooling pattern every 5 minutes: 60 C, 50 C, 40 C, then ?",
-          "params": {
-            "scene": "temp-beakers"
           }
         }
       }
@@ -423,6 +335,94 @@
           "caption": "Part B: use the new idea step by step.",
           "params": {
             "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q2_prac",
+      "role": "practice",
+      "preStep": "An inference explains WHY something happened. (Beginner clue: condense = water vapour cools into tiny water drops.)",
+      "prompt": {
+        "kind": "choice",
+        "text": "You observe water droplets on the outside of a cold glass. Which statement is an inference?",
+        "options": [
+          "Water vapour in the air cooled and condensed on the cold glass.",
+          "There are tiny clear drops on the glass surface.",
+          "The glass feels cold when I touch it.",
+          "The ice inside will melt completely in ten minutes."
+        ],
+        "visual": {
+          "kind": "science-scene",
+          "caption": "Tiny drops appear on the cold glass — which statement explains WHY?",
+          "params": {
+            "scene": "cold-glass"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q5_prac",
+      "role": "practice",
+      "preStep": "Observations can use ANY of the five senses — not just sight.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Which statement is an observation when you shake a sealed box?",
+        "options": [
+          "A loud rattling sound comes from inside the box.",
+          "There must be marbles inside the box.",
+          "The box will break if dropped.",
+          "Someone hid coins inside yesterday."
+        ],
+        "visual": {
+          "kind": "science-scene",
+          "caption": "Use your senses directly — what can you hear right now?",
+          "params": {
+            "scene": "sort-baskets"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q6_prac",
+      "role": "practice",
+      "preStep": "An inference explains the hidden cause behind what you see. (Beginner clue: evaporate = liquid water turns into invisible water vapour in the air.)",
+      "prompt": {
+        "kind": "choice",
+        "text": "A puddle in the school field disappears after a sunny afternoon. Which statement is an inference?",
+        "options": [
+          "Heat from the sun caused the water to evaporate.",
+          "The ground is dry now.",
+          "There is no water left on the tarmac.",
+          "It will rain again tomorrow afternoon."
+        ],
+        "visual": {
+          "kind": "science-scene",
+          "caption": "Which sentence explains WHY the puddle disappeared?",
+          "params": {
+            "scene": "cold-glass"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q7_prac",
+      "role": "practice",
+      "preStep": "Look at how much the temperature drops every 5 minutes, then continue the pattern.",
+      "prompt": {
+        "kind": "choice",
+        "text": "A beaker of warm water cools from 60 C to 50 C in 5 minutes, and to 40 C after 10 minutes. What is the best prediction for 15 minutes?",
+        "options": [
+          "About 30 C",
+          "About 70 C",
+          "About 55 C",
+          "About 0 C"
+        ],
+        "visual": {
+          "kind": "science-scene",
+          "caption": "Spot the cooling pattern every 5 minutes: 60 C, 50 C, 40 C, then ?",
+          "params": {
+            "scene": "temp-beakers"
           }
         }
       }

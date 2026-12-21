@@ -72,222 +72,6 @@
       ]
     },
     {
-      "questionId": "q2_prac",
-      "tag": "practice",
-      "acceptedAnswers": [
-        "open_reflection"
-      ],
-      "tutorNote": {
-        "rationale": "Diagnostic: focus triggers, dopamine traps, and honest self-awareness.",
-        "source": "Weekend Life Quest Form 1 · Habit Profile"
-      },
-      "rescueCards": [
-        {
-          "misconceptionId": "default",
-          "match": [],
-          "hint": "There is no right or wrong answer — just share what you honestly think in your own words."
-        }
-      ],
-      "retryVariants": [
-        {
-          "variantId": "q2_prac_v1",
-          "prompt": {
-            "kind": "reflection",
-            "text": "At what time of day is your focus sharpest, and when does your brain feel most scattered?",
-            "clarification": "In simple words: When you sit down to study or build something, what pulls your attention away fastest (phone, games, YouTube, daydreaming, noise)? What makes it hard to ignore?"
-          },
-          "acceptedAnswers": [
-            "open_reflection"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        },
-        {
-          "variantId": "q2_prac_v2",
-          "prompt": {
-            "kind": "reflection",
-            "text": "What is one small change that actually helps you stay locked in when you need to focus?",
-            "clarification": "In simple words: When you sit down to study or build something, what pulls your attention away fastest (phone, games, YouTube, daydreaming, noise)? What makes it hard to ignore?"
-          },
-          "acceptedAnswers": [
-            "open_reflection"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "questionId": "q3_prac",
-      "tag": "practice",
-      "acceptedAnswers": [
-        "open_reflection"
-      ],
-      "tutorNote": {
-        "rationale": "Diagnostic: ego resilience, coachability, and preferred feedback tone.",
-        "source": "Weekend Life Quest Form 1 · Character Diagnostic"
-      },
-      "rescueCards": [
-        {
-          "misconceptionId": "default",
-          "match": [],
-          "hint": "There is no right or wrong answer — just share what you honestly think in your own words."
-        }
-      ],
-      "retryVariants": [
-        {
-          "variantId": "q3_prac_v1",
-          "prompt": {
-            "kind": "reflection",
-            "text": "What makes feedback feel helpful instead of annoying to you?",
-            "clarification": "In simple words: Suppose a teacher, parent, or friend says \"This part needs fixing.\" Do you first feel defensive, embarrassed, annoyed, or curious to improve it? How do you handle it after?"
-          },
-          "acceptedAnswers": [
-            "open_reflection"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        },
-        {
-          "variantId": "q3_prac_v2",
-          "prompt": {
-            "kind": "reflection",
-            "text": "Tell us about a time tough feedback actually helped you level up.",
-            "clarification": "In simple words: Suppose a teacher, parent, or friend says \"This part needs fixing.\" Do you first feel defensive, embarrassed, annoyed, or curious to improve it? How do you handle it after?"
-          },
-          "acceptedAnswers": [
-            "open_reflection"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "questionId": "q4_prac",
-      "tag": "practice",
-      "acceptedAnswers": [
-        "open_reflection"
-      ],
-      "tutorNote": {
-        "rationale": "Diagnostic: builder ambitions and creative domain interests (coding, hardware, media, design).",
-        "source": "Weekend Life Quest Form 1 · Interest Mapping"
-      },
-      "rescueCards": [
-        {
-          "misconceptionId": "default",
-          "match": [],
-          "hint": "There is no right or wrong answer — just share what you honestly think in your own words."
-        }
-      ],
-      "retryVariants": [
-        {
-          "variantId": "q4_prac_v1",
-          "prompt": {
-            "kind": "reflection",
-            "text": "What is one project you have always thought \"I wish I could build that\"?",
-            "clarification": "In simple words: No grades, no limits! Whether it is a mini-game, website, Lego/cardboard engineering build, video edit, comic, or physical gadget — what would you be pumped to make?"
-          },
-          "acceptedAnswers": [
-            "open_reflection"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        },
-        {
-          "variantId": "q4_prac_v2",
-          "prompt": {
-            "kind": "reflection",
-            "text": "Do you enjoy building solo in peace, or brainstorming with a partner? Why?",
-            "clarification": "In simple words: No grades, no limits! Whether it is a mini-game, website, Lego/cardboard engineering build, video edit, comic, or physical gadget — what would you be pumped to make?"
-          },
-          "acceptedAnswers": [
-            "open_reflection"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "questionId": "q5_prac",
-      "tag": "practice",
-      "acceptedAnswers": [
-        "open_reflection"
-      ],
-      "tutorNote": {
-        "rationale": "Diagnostic: optimal tuition structure and motivational framing for Form 1.",
-        "source": "Weekend Life Quest Form 1 · Learning Style"
-      },
-      "rescueCards": [
-        {
-          "misconceptionId": "default",
-          "match": [],
-          "hint": "There is no right or wrong answer — just share what you honestly think in your own words."
-        }
-      ],
-      "retryVariants": [
-        {
-          "variantId": "q5_prac_v1",
-          "prompt": {
-            "kind": "reflection",
-            "text": "What kind of challenge motivates you most — beating your own record, competing with others, or solving a mystery?",
-            "clarification": "In simple words: Some people love ticking off a neat list, some love beating a timer or high score, and some hate feeling boxed in and prefer exploring freely. Which fits you best?"
-          },
-          "acceptedAnswers": [
-            "open_reflection"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        },
-        {
-          "variantId": "q5_prac_v2",
-          "prompt": {
-            "kind": "reflection",
-            "text": "When does a study schedule feel helpful vs suffocating to you?",
-            "clarification": "In simple words: Some people love ticking off a neat list, some love beating a timer or high score, and some hate feeling boxed in and prefer exploring freely. Which fits you best?"
-          },
-          "acceptedAnswers": [
-            "open_reflection"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        }
-      ]
-    },
-    {
       "questionId": "q6_stretch",
       "tag": "stretch",
       "acceptedAnswers": [
@@ -760,6 +544,222 @@
             "kind": "reflection",
             "text": "What is a goal you care about so much that you would work on it even with no one watching? Why?",
             "clarification": "In simple words: Maybe you practised a sport, drew every day or levelled up in a game for weeks. Was it the fun, the progress, a reward, friends, or a goal? Tell us what really kept you going."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q2_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "open_reflection"
+      ],
+      "tutorNote": {
+        "rationale": "Diagnostic: focus triggers, dopamine traps, and honest self-awareness.",
+        "source": "Weekend Life Quest Form 1 · Habit Profile"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "There is no right or wrong answer — just share what you honestly think in your own words."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q2_prac_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "At what time of day is your focus sharpest, and when does your brain feel most scattered?",
+            "clarification": "In simple words: When you sit down to study or build something, what pulls your attention away fastest (phone, games, YouTube, daydreaming, noise)? What makes it hard to ignore?"
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q2_prac_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "What is one small change that actually helps you stay locked in when you need to focus?",
+            "clarification": "In simple words: When you sit down to study or build something, what pulls your attention away fastest (phone, games, YouTube, daydreaming, noise)? What makes it hard to ignore?"
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q3_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "open_reflection"
+      ],
+      "tutorNote": {
+        "rationale": "Diagnostic: ego resilience, coachability, and preferred feedback tone.",
+        "source": "Weekend Life Quest Form 1 · Character Diagnostic"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "There is no right or wrong answer — just share what you honestly think in your own words."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q3_prac_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "What makes feedback feel helpful instead of annoying to you?",
+            "clarification": "In simple words: Suppose a teacher, parent, or friend says \"This part needs fixing.\" Do you first feel defensive, embarrassed, annoyed, or curious to improve it? How do you handle it after?"
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q3_prac_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Tell us about a time tough feedback actually helped you level up.",
+            "clarification": "In simple words: Suppose a teacher, parent, or friend says \"This part needs fixing.\" Do you first feel defensive, embarrassed, annoyed, or curious to improve it? How do you handle it after?"
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q4_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "open_reflection"
+      ],
+      "tutorNote": {
+        "rationale": "Diagnostic: builder ambitions and creative domain interests (coding, hardware, media, design).",
+        "source": "Weekend Life Quest Form 1 · Interest Mapping"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "There is no right or wrong answer — just share what you honestly think in your own words."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q4_prac_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "What is one project you have always thought \"I wish I could build that\"?",
+            "clarification": "In simple words: No grades, no limits! Whether it is a mini-game, website, Lego/cardboard engineering build, video edit, comic, or physical gadget — what would you be pumped to make?"
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q4_prac_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Do you enjoy building solo in peace, or brainstorming with a partner? Why?",
+            "clarification": "In simple words: No grades, no limits! Whether it is a mini-game, website, Lego/cardboard engineering build, video edit, comic, or physical gadget — what would you be pumped to make?"
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q5_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "open_reflection"
+      ],
+      "tutorNote": {
+        "rationale": "Diagnostic: optimal tuition structure and motivational framing for Form 1.",
+        "source": "Weekend Life Quest Form 1 · Learning Style"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "There is no right or wrong answer — just share what you honestly think in your own words."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q5_prac_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "What kind of challenge motivates you most — beating your own record, competing with others, or solving a mystery?",
+            "clarification": "In simple words: Some people love ticking off a neat list, some love beating a timer or high score, and some hate feeling boxed in and prefer exploring freely. Which fits you best?"
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q5_prac_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "When does a study schedule feel helpful vs suffocating to you?",
+            "clarification": "In simple words: Some people love ticking off a neat list, some love beating a timer or high score, and some hate feeling boxed in and prefer exploring freely. Which fits you best?"
           },
           "acceptedAnswers": [
             "open_reflection"

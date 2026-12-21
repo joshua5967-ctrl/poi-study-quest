@@ -45,74 +45,6 @@
       }
     },
     {
-      "questionId": "q2_prac",
-      "role": "practice",
-      "preStep": "Self-awareness beats willpower — name the distraction honestly without judging yourself.",
-      "prompt": {
-        "kind": "reflection",
-        "text": "What is the biggest distraction that pulls your focus away when you want to get something done, and why is it so tempting?",
-        "clarification": "In simple words: When you sit down to study or build something, what pulls your attention away fastest (phone, games, YouTube, daydreaming, noise)? What makes it hard to ignore?",
-        "visual": {
-          "kind": "context-scene",
-          "caption": "Name your #1 focus thief — understanding it is step one to beating it.",
-          "params": {
-            "scene": "habit-loop"
-          }
-        }
-      }
-    },
-    {
-      "questionId": "q3_prac",
-      "role": "practice",
-      "preStep": "Be 100% honest about the first 5 seconds inside your head — everyone has an automatic reaction.",
-      "prompt": {
-        "kind": "reflection",
-        "text": "When someone gives you tough feedback or points out a mistake in your work, what is your honest first reaction inside?",
-        "clarification": "In simple words: Suppose a teacher, parent, or friend says \"This part needs fixing.\" Do you first feel defensive, embarrassed, annoyed, or curious to improve it? How do you handle it after?",
-        "visual": {
-          "kind": "context-scene",
-          "caption": "Your honest first reaction when someone points out a mistake.",
-          "params": {
-            "scene": "pitch-stage"
-          }
-        }
-      }
-    },
-    {
-      "questionId": "q4_prac",
-      "role": "practice",
-      "preStep": "Dream big — what would you create purely because it sounds awesome to you?",
-      "prompt": {
-        "kind": "reflection",
-        "text": "If you had three uninterrupted hours on Sunday to build, code, design, film, or create anything you want, what would you make?",
-        "clarification": "In simple words: No grades, no limits! Whether it is a mini-game, website, Lego/cardboard engineering build, video edit, comic, or physical gadget — what would you be pumped to make?",
-        "visual": {
-          "kind": "context-scene",
-          "caption": "3 free hours on Sunday — what would you be excited to build?",
-          "params": {
-            "scene": "mini-builder"
-          }
-        }
-      }
-    },
-    {
-      "questionId": "q5_prac",
-      "role": "practice",
-      "preStep": "Your honest answer helps us tune how your weekday sessions feel.",
-      "prompt": {
-        "kind": "reflection",
-        "text": "Do you work better with a clear step-by-step checklist, a timed challenge/competition, or freedom to explore your own way? Explain why.",
-        "clarification": "In simple words: Some people love ticking off a neat list, some love beating a timer or high score, and some hate feeling boxed in and prefer exploring freely. Which fits you best?",
-        "visual": {
-          "kind": "context-scene",
-          "caption": "Checklist vs timed challenge vs free exploration — what fits you?",
-          "params": {
-            "scene": "habit-loop"
-          }
-        }
-      }
-    },
-    {
       "questionId": "q6_stretch",
       "role": "stretch",
       "preStep": "Leadership looks different for different personalities — quiet leaders can be just as strong as loud ones.",
@@ -261,6 +193,74 @@
           "caption": "What kept you going without anyone telling you?",
           "params": {
             "scene": "mini-builder"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q2_prac",
+      "role": "practice",
+      "preStep": "Self-awareness beats willpower — name the distraction honestly without judging yourself.",
+      "prompt": {
+        "kind": "reflection",
+        "text": "What is the biggest distraction that pulls your focus away when you want to get something done, and why is it so tempting?",
+        "clarification": "In simple words: When you sit down to study or build something, what pulls your attention away fastest (phone, games, YouTube, daydreaming, noise)? What makes it hard to ignore?",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Name your #1 focus thief — understanding it is step one to beating it.",
+          "params": {
+            "scene": "habit-loop"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q3_prac",
+      "role": "practice",
+      "preStep": "Be 100% honest about the first 5 seconds inside your head — everyone has an automatic reaction.",
+      "prompt": {
+        "kind": "reflection",
+        "text": "When someone gives you tough feedback or points out a mistake in your work, what is your honest first reaction inside?",
+        "clarification": "In simple words: Suppose a teacher, parent, or friend says \"This part needs fixing.\" Do you first feel defensive, embarrassed, annoyed, or curious to improve it? How do you handle it after?",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Your honest first reaction when someone points out a mistake.",
+          "params": {
+            "scene": "pitch-stage"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q4_prac",
+      "role": "practice",
+      "preStep": "Dream big — what would you create purely because it sounds awesome to you?",
+      "prompt": {
+        "kind": "reflection",
+        "text": "If you had three uninterrupted hours on Sunday to build, code, design, film, or create anything you want, what would you make?",
+        "clarification": "In simple words: No grades, no limits! Whether it is a mini-game, website, Lego/cardboard engineering build, video edit, comic, or physical gadget — what would you be pumped to make?",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "3 free hours on Sunday — what would you be excited to build?",
+          "params": {
+            "scene": "mini-builder"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q5_prac",
+      "role": "practice",
+      "preStep": "Your honest answer helps us tune how your weekday sessions feel.",
+      "prompt": {
+        "kind": "reflection",
+        "text": "Do you work better with a clear step-by-step checklist, a timed challenge/competition, or freedom to explore your own way? Explain why.",
+        "clarification": "In simple words: Some people love ticking off a neat list, some love beating a timer or high score, and some hate feeling boxed in and prefer exploring freely. Which fits you best?",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Checklist vs timed challenge vs free exploration — what fits you?",
+          "params": {
+            "scene": "habit-loop"
           }
         }
       }

@@ -72,222 +72,6 @@
       ]
     },
     {
-      "questionId": "q2_prac",
-      "tag": "practice",
-      "acceptedAnswers": [
-        "open_reflection"
-      ],
-      "tutorNote": {
-        "rationale": "Diagnostic: creativity style, everyday passions, and playful vs practical problem-solving.",
-        "source": "Weekend Life Quest Std 4 · Character Diagnostic"
-      },
-      "rescueCards": [
-        {
-          "misconceptionId": "default",
-          "match": [],
-          "hint": "There is no right or wrong answer — just share what you honestly think in your own words."
-        }
-      ],
-      "retryVariants": [
-        {
-          "variantId": "q2_prac_v1",
-          "prompt": {
-            "kind": "reflection",
-            "text": "If you could design one awesome new item for your school bag, what would it be?",
-            "clarification": "In simple words: Pretend you own a stall at school. What fun food, drink, or handy school item do you wish existed? Tell us what it does and why you think kids would like it."
-          },
-          "acceptedAnswers": [
-            "open_reflection"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        },
-        {
-          "variantId": "q2_prac_v2",
-          "prompt": {
-            "kind": "reflection",
-            "text": "If you ran a weekend mini-stall at a school fair, what would you be most excited to sell?",
-            "clarification": "In simple words: Pretend you own a stall at school. What fun food, drink, or handy school item do you wish existed? Tell us what it does and why you think kids would like it."
-          },
-          "acceptedAnswers": [
-            "open_reflection"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "questionId": "q3_prac",
-      "tag": "practice",
-      "acceptedAnswers": [
-        "open_reflection"
-      ],
-      "tutorNote": {
-        "rationale": "Diagnostic: peer-pressure sensitivity, independence, and social harmony vs self-trust.",
-        "source": "Weekend Life Quest Std 4 · Character Diagnostic"
-      },
-      "rescueCards": [
-        {
-          "misconceptionId": "default",
-          "match": [],
-          "hint": "There is no right or wrong answer — just share what you honestly think in your own words."
-        }
-      ],
-      "retryVariants": [
-        {
-          "variantId": "q3_prac_v1",
-          "prompt": {
-            "kind": "reflection",
-            "text": "What happens in your head when everyone in class wants the same trendy item, but you are unsure?",
-            "clarification": "In simple words: Have you ever felt pressured to buy or do something just because your friends are doing it? Tell us what you would feel inside and what you would probably do."
-          },
-          "acceptedAnswers": [
-            "open_reflection"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        },
-        {
-          "variantId": "q3_prac_v2",
-          "prompt": {
-            "kind": "reflection",
-            "text": "If a friend dares you to spend your allowance on something you did not plan, how do you usually react?",
-            "clarification": "In simple words: Have you ever felt pressured to buy or do something just because your friends are doing it? Tell us what you would feel inside and what you would probably do."
-          },
-          "acceptedAnswers": [
-            "open_reflection"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "questionId": "q4_prac",
-      "tag": "practice",
-      "acceptedAnswers": [
-        "open_reflection"
-      ],
-      "tutorNote": {
-        "rationale": "Diagnostic: intrinsic motivation and flow-state hobbies (used to theme future Math/Science/Chinese examples).",
-        "source": "Weekend Life Quest Std 4 · Interest Mapping"
-      },
-      "rescueCards": [
-        {
-          "misconceptionId": "default",
-          "match": [],
-          "hint": "There is no right or wrong answer — just share what you honestly think in your own words."
-        }
-      ],
-      "retryVariants": [
-        {
-          "variantId": "q4_prac_v1",
-          "prompt": {
-            "kind": "reflection",
-            "text": "What hobby, game, or topic makes you forget to check the clock?",
-            "clarification": "In simple words: If Saturday afternoon was 100% free and you could pick any game, sport, craft, video, or hobby, what would you get completely lost in? Why do you enjoy it so much?"
-          },
-          "acceptedAnswers": [
-            "open_reflection"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        },
-        {
-          "variantId": "q4_prac_v2",
-          "prompt": {
-            "kind": "reflection",
-            "text": "If you had a whole free Sunday morning with zero chores, what is the first thing you would do?",
-            "clarification": "In simple words: If Saturday afternoon was 100% free and you could pick any game, sport, craft, video, or hobby, what would you get completely lost in? Why do you enjoy it so much?"
-          },
-          "acceptedAnswers": [
-            "open_reflection"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "questionId": "q5_prac",
-      "tag": "practice",
-      "acceptedAnswers": [
-        "open_reflection"
-      ],
-      "tutorNote": {
-        "rationale": "Diagnostic: patience threshold, curiosity vs certainty, and reward temperament.",
-        "source": "Weekend Life Quest Std 4 · Character Diagnostic"
-      },
-      "rescueCards": [
-        {
-          "misconceptionId": "default",
-          "match": [],
-          "hint": "There is no right or wrong answer — just share what you honestly think in your own words."
-        }
-      ],
-      "retryVariants": [
-        {
-          "variantId": "q5_prac_v1",
-          "prompt": {
-            "kind": "reflection",
-            "text": "Do you prefer opening a small gift immediately or waiting for a bigger surprise later? Why?",
-            "clarification": "In simple words: Imagine someone offers you 1 scoop of ice cream right now, OR 3 scoops next Saturday. Which one feels better to you, and what makes waiting easy or hard for you?"
-          },
-          "acceptedAnswers": [
-            "open_reflection"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        },
-        {
-          "variantId": "q5_prac_v2",
-          "prompt": {
-            "kind": "reflection",
-            "text": "When you have to wait a few days for something exciting, how do you usually feel?",
-            "clarification": "In simple words: Imagine someone offers you 1 scoop of ice cream right now, OR 3 scoops next Saturday. Which one feels better to you, and what makes waiting easy or hard for you?"
-          },
-          "acceptedAnswers": [
-            "open_reflection"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        }
-      ]
-    },
-    {
       "questionId": "q6_stretch",
       "tag": "stretch",
       "acceptedAnswers": [
@@ -760,6 +544,222 @@
             "kind": "reflection",
             "text": "Have you ever stopped saving halfway? What happened, and what could you try next time?",
             "clarification": "In simple words: Sometimes we want to spend money right away. What tempts you? What trick — like a piggy bank, a chart, or a reminder — could help you wait?"
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q2_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "open_reflection"
+      ],
+      "tutorNote": {
+        "rationale": "Diagnostic: creativity style, everyday passions, and playful vs practical problem-solving.",
+        "source": "Weekend Life Quest Std 4 · Character Diagnostic"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "There is no right or wrong answer — just share what you honestly think in your own words."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q2_prac_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "If you could design one awesome new item for your school bag, what would it be?",
+            "clarification": "In simple words: Pretend you own a stall at school. What fun food, drink, or handy school item do you wish existed? Tell us what it does and why you think kids would like it."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q2_prac_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "If you ran a weekend mini-stall at a school fair, what would you be most excited to sell?",
+            "clarification": "In simple words: Pretend you own a stall at school. What fun food, drink, or handy school item do you wish existed? Tell us what it does and why you think kids would like it."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q3_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "open_reflection"
+      ],
+      "tutorNote": {
+        "rationale": "Diagnostic: peer-pressure sensitivity, independence, and social harmony vs self-trust.",
+        "source": "Weekend Life Quest Std 4 · Character Diagnostic"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "There is no right or wrong answer — just share what you honestly think in your own words."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q3_prac_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "What happens in your head when everyone in class wants the same trendy item, but you are unsure?",
+            "clarification": "In simple words: Have you ever felt pressured to buy or do something just because your friends are doing it? Tell us what you would feel inside and what you would probably do."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q3_prac_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "If a friend dares you to spend your allowance on something you did not plan, how do you usually react?",
+            "clarification": "In simple words: Have you ever felt pressured to buy or do something just because your friends are doing it? Tell us what you would feel inside and what you would probably do."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q4_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "open_reflection"
+      ],
+      "tutorNote": {
+        "rationale": "Diagnostic: intrinsic motivation and flow-state hobbies (used to theme future Math/Science/Chinese examples).",
+        "source": "Weekend Life Quest Std 4 · Interest Mapping"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "There is no right or wrong answer — just share what you honestly think in your own words."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q4_prac_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "What hobby, game, or topic makes you forget to check the clock?",
+            "clarification": "In simple words: If Saturday afternoon was 100% free and you could pick any game, sport, craft, video, or hobby, what would you get completely lost in? Why do you enjoy it so much?"
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q4_prac_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "If you had a whole free Sunday morning with zero chores, what is the first thing you would do?",
+            "clarification": "In simple words: If Saturday afternoon was 100% free and you could pick any game, sport, craft, video, or hobby, what would you get completely lost in? Why do you enjoy it so much?"
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q5_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "open_reflection"
+      ],
+      "tutorNote": {
+        "rationale": "Diagnostic: patience threshold, curiosity vs certainty, and reward temperament.",
+        "source": "Weekend Life Quest Std 4 · Character Diagnostic"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "There is no right or wrong answer — just share what you honestly think in your own words."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q5_prac_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Do you prefer opening a small gift immediately or waiting for a bigger surprise later? Why?",
+            "clarification": "In simple words: Imagine someone offers you 1 scoop of ice cream right now, OR 3 scoops next Saturday. Which one feels better to you, and what makes waiting easy or hard for you?"
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q5_prac_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "When you have to wait a few days for something exciting, how do you usually feel?",
+            "clarification": "In simple words: Imagine someone offers you 1 scoop of ice cream right now, OR 3 scoops next Saturday. Which one feels better to you, and what makes waiting easy or hard for you?"
           },
           "acceptedAnswers": [
             "open_reflection"

@@ -51,94 +51,6 @@
       }
     },
     {
-      "questionId": "q2_prac",
-      "role": "practice",
-      "preStep": "Think about what protects your clothes during cutting and gluing.",
-      "prompt": {
-        "kind": "choice",
-        "text": "Which item protects your school uniform from glue, paint, and dust in the workshop?",
-        "options": [
-          "An apron",
-          "A ruler",
-          "A sketchbook",
-          "A pencil sharpener"
-        ],
-        "visual": {
-          "kind": "context-scene",
-          "caption": "Match the safety equipment to its job.",
-          "params": {
-            "scene": "workshop-blueprint"
-          }
-        }
-      }
-    },
-    {
-      "questionId": "q3_prac",
-      "role": "practice",
-      "preStep": "Think about what to do immediately if a tool breaks.",
-      "prompt": {
-        "kind": "choice",
-        "text": "John notices that a pair of workshop scissors has a loose screw. What should he do?",
-        "options": [
-          "Stop using it and report it to the teacher",
-          "Keep cutting faster before it falls apart",
-          "Hide it inside his school bag",
-          "Pass it silently to another friend"
-        ],
-        "visual": {
-          "kind": "context-scene",
-          "caption": "Good workshop habits prevent accidents.",
-          "params": {
-            "scene": "workshop-blueprint"
-          }
-        }
-      }
-    },
-    {
-      "questionId": "q4_prac",
-      "role": "practice",
-      "preStep": "Remember: design means planning a useful product.",
-      "prompt": {
-        "kind": "choice",
-        "text": "What is the main purpose of \"design\" (Reka Bentuk) in RBT?",
-        "options": [
-          "Creating useful products that solve everyday problems",
-          "Copying random scribbles with no purpose",
-          "Throwing away old materials without thinking",
-          "Making objects as heavy as possible"
-        ],
-        "visual": {
-          "kind": "context-scene",
-          "caption": "Good design starts with solving a real everyday problem.",
-          "params": {
-            "scene": "mini-builder"
-          }
-        }
-      }
-    },
-    {
-      "questionId": "q5_prac",
-      "role": "practice",
-      "preStep": "Pick a material that is easy to cut safely and holds its shape.",
-      "prompt": {
-        "kind": "choice",
-        "text": "You want to build a lightweight desk organizer for pencils using recycled items. Which material is easiest and safest for a Year 4 prototype?",
-        "options": [
-          "Clean cardboard boxes and paper tubes",
-          "Sharp broken glass bottles",
-          "Heavy wet cement blocks",
-          "Thin tissue paper that tears easily"
-        ],
-        "visual": {
-          "kind": "context-scene",
-          "caption": "Compare everyday materials for a simple model.",
-          "params": {
-            "scene": "workshop-blueprint"
-          }
-        }
-      }
-    },
-    {
       "questionId": "q6_str",
       "role": "stretch",
       "preStep": "Check stability, neatness, and whether it solves the problem.",
@@ -442,6 +354,94 @@
           "caption": "Part B: testing shows what to improve.",
           "params": {
             "scene": "mini-builder"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q2_prac",
+      "role": "practice",
+      "preStep": "Think about what protects your clothes during cutting and gluing.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Which item protects your school uniform from glue, paint, and dust in the workshop?",
+        "options": [
+          "An apron",
+          "A ruler",
+          "A sketchbook",
+          "A pencil sharpener"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Match the safety equipment to its job.",
+          "params": {
+            "scene": "workshop-blueprint"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q3_prac",
+      "role": "practice",
+      "preStep": "Think about what to do immediately if a tool breaks.",
+      "prompt": {
+        "kind": "choice",
+        "text": "John notices that a pair of workshop scissors has a loose screw. What should he do?",
+        "options": [
+          "Stop using it and report it to the teacher",
+          "Keep cutting faster before it falls apart",
+          "Hide it inside his school bag",
+          "Pass it silently to another friend"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Good workshop habits prevent accidents.",
+          "params": {
+            "scene": "workshop-blueprint"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q4_prac",
+      "role": "practice",
+      "preStep": "Remember: design means planning a useful product.",
+      "prompt": {
+        "kind": "choice",
+        "text": "What is the main purpose of \"design\" (Reka Bentuk) in RBT?",
+        "options": [
+          "Creating useful products that solve everyday problems",
+          "Copying random scribbles with no purpose",
+          "Throwing away old materials without thinking",
+          "Making objects as heavy as possible"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Good design starts with solving a real everyday problem.",
+          "params": {
+            "scene": "mini-builder"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q5_prac",
+      "role": "practice",
+      "preStep": "Pick a material that is easy to cut safely and holds its shape.",
+      "prompt": {
+        "kind": "choice",
+        "text": "You want to build a lightweight desk organizer for pencils using recycled items. Which material is easiest and safest for a Year 4 prototype?",
+        "options": [
+          "Clean cardboard boxes and paper tubes",
+          "Sharp broken glass bottles",
+          "Heavy wet cement blocks",
+          "Thin tissue paper that tears easily"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Compare everyday materials for a simple model.",
+          "params": {
+            "scene": "workshop-blueprint"
           }
         }
       }

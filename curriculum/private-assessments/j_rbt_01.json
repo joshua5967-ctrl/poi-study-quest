@@ -123,426 +123,6 @@
       ]
     },
     {
-      "questionId": "q2_prac",
-      "tag": "practice",
-      "acceptedAnswers": [
-        "An apron"
-      ],
-      "tutorNote": {
-        "rationale": "Tests identification of personal protective gear.",
-        "source": "RBT Tahun 4 Unit 1 & 2: Keselamatan Bengkel dan Pengenalan Reka Bentuk"
-      },
-      "rescueCards": [
-        {
-          "misconceptionId": "close_distractor",
-          "match": [
-            "A ruler"
-          ],
-          "hint": "You wear this over the front of your clothes."
-        },
-        {
-          "misconceptionId": "concept_mixup",
-          "match": [
-            "A sketchbook",
-            "A pencil sharpener"
-          ],
-          "hint": "You wear this over the front of your clothes."
-        },
-        {
-          "misconceptionId": "default",
-          "match": [],
-          "hint": "You wear this over the front of your clothes."
-        }
-      ],
-      "retryVariants": [
-        {
-          "variantId": "q2_prac_v1",
-          "prompt": {
-            "kind": "choice",
-            "text": "Where should you find bandages if a classmate gets a small paper cut?",
-            "options": [
-              "In the first-aid kit",
-              "Inside the paint bucket",
-              "Under the workbench",
-              "In the recycling bin"
-            ]
-          },
-          "acceptedAnswers": [
-            "In the first-aid kit"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "close_distractor",
-              "match": [
-                "Inside the paint bucket"
-              ]
-            },
-            {
-              "misconceptionId": "concept_mixup",
-              "match": [
-                "Under the workbench",
-                "In the recycling bin"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        },
-        {
-          "variantId": "q2_prac_v2",
-          "prompt": {
-            "kind": "choice",
-            "text": "What is a fire extinguisher in the workshop used for?",
-            "options": [
-              "Putting out small fires in an emergency",
-              "Watering classroom plants",
-              "Cooling down glue sticks",
-              "Cleaning the whiteboard"
-            ]
-          },
-          "acceptedAnswers": [
-            "Putting out small fires in an emergency"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "close_distractor",
-              "match": [
-                "Watering classroom plants"
-              ]
-            },
-            {
-              "misconceptionId": "concept_mixup",
-              "match": [
-                "Cooling down glue sticks",
-                "Cleaning the whiteboard"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "questionId": "q3_prac",
-      "tag": "practice",
-      "acceptedAnswers": [
-        "Stop using it and report it to the teacher"
-      ],
-      "tutorNote": {
-        "rationale": "Checks safe reporting of faulty tools.",
-        "source": "RBT Tahun 4 Unit 1 & 2: Keselamatan Bengkel dan Pengenalan Reka Bentuk"
-      },
-      "rescueCards": [
-        {
-          "misconceptionId": "close_distractor",
-          "match": [
-            "Keep cutting faster before it falls apart"
-          ],
-          "hint": "Never use a damaged tool; always tell the teacher."
-        },
-        {
-          "misconceptionId": "concept_mixup",
-          "match": [
-            "Hide it inside his school bag",
-            "Pass it silently to another friend"
-          ],
-          "hint": "Never use a damaged tool; always tell the teacher."
-        },
-        {
-          "misconceptionId": "default",
-          "match": [],
-          "hint": "Never use a damaged tool; always tell the teacher."
-        }
-      ],
-      "retryVariants": [
-        {
-          "variantId": "q3_prac_v1",
-          "prompt": {
-            "kind": "choice",
-            "text": "What should pupils do with tools after finishing an RBT project?",
-            "options": [
-              "Clean them and return them to the labeled storage rack",
-              "Leave them scattered on the floor",
-              "Toss them into the rubbish bin",
-              "Take them home without asking"
-            ]
-          },
-          "acceptedAnswers": [
-            "Clean them and return them to the labeled storage rack"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "close_distractor",
-              "match": [
-                "Leave them scattered on the floor"
-              ]
-            },
-            {
-              "misconceptionId": "concept_mixup",
-              "match": [
-                "Toss them into the rubbish bin",
-                "Take them home without asking"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        },
-        {
-          "variantId": "q3_prac_v2",
-          "prompt": {
-            "kind": "choice",
-            "text": "Why must workshop windows and doors be kept open during lessons?",
-            "options": [
-              "For fresh air ventilation and clear emergency exits",
-              "So paper blows off the desks",
-              "To let rain onto the workbenches",
-              "To make the room darker"
-            ]
-          },
-          "acceptedAnswers": [
-            "For fresh air ventilation and clear emergency exits"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "close_distractor",
-              "match": [
-                "So paper blows off the desks"
-              ]
-            },
-            {
-              "misconceptionId": "concept_mixup",
-              "match": [
-                "To let rain onto the workbenches",
-                "To make the room darker"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "questionId": "q4_prac",
-      "tag": "practice",
-      "acceptedAnswers": [
-        "Creating useful products that solve everyday problems"
-      ],
-      "tutorNote": {
-        "rationale": "Tests understanding of design purpose in Year 4 RBT.",
-        "source": "RBT Tahun 4 Unit 1 & 2: Keselamatan Bengkel dan Pengenalan Reka Bentuk"
-      },
-      "rescueCards": [
-        {
-          "misconceptionId": "close_distractor",
-          "match": [
-            "Copying random scribbles with no purpose"
-          ],
-          "hint": "Think about why chairs, water bottles, and pencil cases are designed the way they are."
-        },
-        {
-          "misconceptionId": "concept_mixup",
-          "match": [
-            "Throwing away old materials without thinking",
-            "Making objects as heavy as possible"
-          ],
-          "hint": "Think about why chairs, water bottles, and pencil cases are designed the way they are."
-        },
-        {
-          "misconceptionId": "default",
-          "match": [],
-          "hint": "Think about why chairs, water bottles, and pencil cases are designed the way they are."
-        }
-      ],
-      "retryVariants": [
-        {
-          "variantId": "q4_prac_v1",
-          "prompt": {
-            "kind": "choice",
-            "text": "Why do designers sketch their idea on paper before cutting cardboard?",
-            "options": [
-              "To plan the size, shape, and parts before using materials",
-              "To waste extra pencils",
-              "Because cardboard cannot be folded",
-              "To avoid measuring anything"
-            ]
-          },
-          "acceptedAnswers": [
-            "To plan the size, shape, and parts before using materials"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "close_distractor",
-              "match": [
-                "To waste extra pencils"
-              ]
-            },
-            {
-              "misconceptionId": "concept_mixup",
-              "match": [
-                "Because cardboard cannot be folded",
-                "To avoid measuring anything"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        },
-        {
-          "variantId": "q4_prac_v2",
-          "prompt": {
-            "kind": "choice",
-            "text": "Which feature makes a school pencil case well designed?",
-            "options": [
-              "It holds pens safely and opens smoothly with a zip",
-              "It has holes so pencils fall out",
-              "It is too heavy to carry in a bag",
-              "It cannot close properly"
-            ]
-          },
-          "acceptedAnswers": [
-            "It holds pens safely and opens smoothly with a zip"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "close_distractor",
-              "match": [
-                "It has holes so pencils fall out"
-              ]
-            },
-            {
-              "misconceptionId": "concept_mixup",
-              "match": [
-                "It is too heavy to carry in a bag",
-                "It cannot close properly"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "questionId": "q5_prac",
-      "tag": "practice",
-      "acceptedAnswers": [
-        "Clean cardboard boxes and paper tubes"
-      ],
-      "tutorNote": {
-        "rationale": "Checks material selection for Year 4 prototyping.",
-        "source": "RBT Tahun 4 Unit 1 & 2: Keselamatan Bengkel dan Pengenalan Reka Bentuk"
-      },
-      "rescueCards": [
-        {
-          "misconceptionId": "close_distractor",
-          "match": [
-            "Sharp broken glass bottles"
-          ],
-          "hint": "Choose a sturdy, safe, and easy-to-cut recycled material."
-        },
-        {
-          "misconceptionId": "concept_mixup",
-          "match": [
-            "Heavy wet cement blocks",
-            "Thin tissue paper that tears easily"
-          ],
-          "hint": "Choose a sturdy, safe, and easy-to-cut recycled material."
-        },
-        {
-          "misconceptionId": "default",
-          "match": [],
-          "hint": "Choose a sturdy, safe, and easy-to-cut recycled material."
-        }
-      ],
-      "retryVariants": [
-        {
-          "variantId": "q5_prac_v1",
-          "prompt": {
-            "kind": "choice",
-            "text": "Which tool is best for measuring a straight 15 cm line on cardboard?",
-            "options": [
-              "A ruler",
-              "A paintbrush",
-              "A sponge",
-              "A hammer"
-            ]
-          },
-          "acceptedAnswers": [
-            "A ruler"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "close_distractor",
-              "match": [
-                "A paintbrush"
-              ]
-            },
-            {
-              "misconceptionId": "concept_mixup",
-              "match": [
-                "A sponge",
-                "A hammer"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        },
-        {
-          "variantId": "q5_prac_v2",
-          "prompt": {
-            "kind": "choice",
-            "text": "Which joining material works cleanly for sticking two pieces of paper together?",
-            "options": [
-              "A glue stick",
-              "Cooking oil",
-              "Plain water",
-              "Sandpaper"
-            ]
-          },
-          "acceptedAnswers": [
-            "A glue stick"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "close_distractor",
-              "match": [
-                "Cooking oil"
-              ]
-            },
-            {
-              "misconceptionId": "concept_mixup",
-              "match": [
-                "Plain water",
-                "Sandpaper"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        }
-      ]
-    },
-    {
       "questionId": "q6_str",
       "tag": "stretch",
       "acceptedAnswers": [
@@ -2002,6 +1582,426 @@
               "match": [
                 "Add more glitter",
                 "Make it longer"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q2_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "An apron"
+      ],
+      "tutorNote": {
+        "rationale": "Tests identification of personal protective gear.",
+        "source": "RBT Tahun 4 Unit 1 & 2: Keselamatan Bengkel dan Pengenalan Reka Bentuk"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "A ruler"
+          ],
+          "hint": "You wear this over the front of your clothes."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "A sketchbook",
+            "A pencil sharpener"
+          ],
+          "hint": "You wear this over the front of your clothes."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "You wear this over the front of your clothes."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q2_prac_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Where should you find bandages if a classmate gets a small paper cut?",
+            "options": [
+              "In the first-aid kit",
+              "Inside the paint bucket",
+              "Under the workbench",
+              "In the recycling bin"
+            ]
+          },
+          "acceptedAnswers": [
+            "In the first-aid kit"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Inside the paint bucket"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Under the workbench",
+                "In the recycling bin"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q2_prac_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "What is a fire extinguisher in the workshop used for?",
+            "options": [
+              "Putting out small fires in an emergency",
+              "Watering classroom plants",
+              "Cooling down glue sticks",
+              "Cleaning the whiteboard"
+            ]
+          },
+          "acceptedAnswers": [
+            "Putting out small fires in an emergency"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Watering classroom plants"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Cooling down glue sticks",
+                "Cleaning the whiteboard"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q3_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Stop using it and report it to the teacher"
+      ],
+      "tutorNote": {
+        "rationale": "Checks safe reporting of faulty tools.",
+        "source": "RBT Tahun 4 Unit 1 & 2: Keselamatan Bengkel dan Pengenalan Reka Bentuk"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Keep cutting faster before it falls apart"
+          ],
+          "hint": "Never use a damaged tool; always tell the teacher."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Hide it inside his school bag",
+            "Pass it silently to another friend"
+          ],
+          "hint": "Never use a damaged tool; always tell the teacher."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Never use a damaged tool; always tell the teacher."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q3_prac_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "What should pupils do with tools after finishing an RBT project?",
+            "options": [
+              "Clean them and return them to the labeled storage rack",
+              "Leave them scattered on the floor",
+              "Toss them into the rubbish bin",
+              "Take them home without asking"
+            ]
+          },
+          "acceptedAnswers": [
+            "Clean them and return them to the labeled storage rack"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Leave them scattered on the floor"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Toss them into the rubbish bin",
+                "Take them home without asking"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q3_prac_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Why must workshop windows and doors be kept open during lessons?",
+            "options": [
+              "For fresh air ventilation and clear emergency exits",
+              "So paper blows off the desks",
+              "To let rain onto the workbenches",
+              "To make the room darker"
+            ]
+          },
+          "acceptedAnswers": [
+            "For fresh air ventilation and clear emergency exits"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "So paper blows off the desks"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "To let rain onto the workbenches",
+                "To make the room darker"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q4_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Creating useful products that solve everyday problems"
+      ],
+      "tutorNote": {
+        "rationale": "Tests understanding of design purpose in Year 4 RBT.",
+        "source": "RBT Tahun 4 Unit 1 & 2: Keselamatan Bengkel dan Pengenalan Reka Bentuk"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Copying random scribbles with no purpose"
+          ],
+          "hint": "Think about why chairs, water bottles, and pencil cases are designed the way they are."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Throwing away old materials without thinking",
+            "Making objects as heavy as possible"
+          ],
+          "hint": "Think about why chairs, water bottles, and pencil cases are designed the way they are."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Think about why chairs, water bottles, and pencil cases are designed the way they are."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q4_prac_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Why do designers sketch their idea on paper before cutting cardboard?",
+            "options": [
+              "To plan the size, shape, and parts before using materials",
+              "To waste extra pencils",
+              "Because cardboard cannot be folded",
+              "To avoid measuring anything"
+            ]
+          },
+          "acceptedAnswers": [
+            "To plan the size, shape, and parts before using materials"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "To waste extra pencils"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Because cardboard cannot be folded",
+                "To avoid measuring anything"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q4_prac_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which feature makes a school pencil case well designed?",
+            "options": [
+              "It holds pens safely and opens smoothly with a zip",
+              "It has holes so pencils fall out",
+              "It is too heavy to carry in a bag",
+              "It cannot close properly"
+            ]
+          },
+          "acceptedAnswers": [
+            "It holds pens safely and opens smoothly with a zip"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "It has holes so pencils fall out"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "It is too heavy to carry in a bag",
+                "It cannot close properly"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q5_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Clean cardboard boxes and paper tubes"
+      ],
+      "tutorNote": {
+        "rationale": "Checks material selection for Year 4 prototyping.",
+        "source": "RBT Tahun 4 Unit 1 & 2: Keselamatan Bengkel dan Pengenalan Reka Bentuk"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Sharp broken glass bottles"
+          ],
+          "hint": "Choose a sturdy, safe, and easy-to-cut recycled material."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Heavy wet cement blocks",
+            "Thin tissue paper that tears easily"
+          ],
+          "hint": "Choose a sturdy, safe, and easy-to-cut recycled material."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Choose a sturdy, safe, and easy-to-cut recycled material."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q5_prac_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which tool is best for measuring a straight 15 cm line on cardboard?",
+            "options": [
+              "A ruler",
+              "A paintbrush",
+              "A sponge",
+              "A hammer"
+            ]
+          },
+          "acceptedAnswers": [
+            "A ruler"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "A paintbrush"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "A sponge",
+                "A hammer"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q5_prac_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which joining material works cleanly for sticking two pieces of paper together?",
+            "options": [
+              "A glue stick",
+              "Cooking oil",
+              "Plain water",
+              "Sandpaper"
+            ]
+          },
+          "acceptedAnswers": [
+            "A glue stick"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Cooking oil"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Plain water",
+                "Sandpaper"
               ]
             },
             {

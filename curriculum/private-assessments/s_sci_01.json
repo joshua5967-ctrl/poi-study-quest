@@ -123,95 +123,6 @@
       ]
     },
     {
-      "questionId": "q2_prac",
-      "tag": "practice",
-      "acceptedAnswers": [
-        "Time taken for the sugar to dissolve"
-      ],
-      "tutorNote": {
-        "rationale": "Checks identification of the responding variable in an experiment.",
-        "source": "KP2027 Science Form 1 Synergy Chapter 1"
-      },
-      "rescueCards": [
-        {
-          "misconceptionId": "confused_rv_with_mv_or_cv",
-          "match": [
-            "Temperature of the water",
-            "Type of sugar used",
-            "Size of the beaker"
-          ],
-          "hint": "What reading do you record after each change?"
-        },
-        {
-          "misconceptionId": "default",
-          "match": [],
-          "hint": "What reading do you record after each change?"
-        }
-      ],
-      "retryVariants": [
-        {
-          "variantId": "q2_v1",
-          "prompt": {
-            "kind": "choice",
-            "text": "A student adds 1, 2, or 3 batteries to a circuit and measures the brightness of a bulb. What is the responding variable?",
-            "options": [
-              "Brightness of the bulb",
-              "Number of batteries",
-              "Type of connecting wire",
-              "Brand of the bulb"
-            ]
-          },
-          "acceptedAnswers": [
-            "Brightness of the bulb"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "confused_rv_with_mv_or_cv",
-              "match": [
-                "Number of batteries",
-                "Type of connecting wire",
-                "Brand of the bulb"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        },
-        {
-          "variantId": "q2_v2",
-          "prompt": {
-            "kind": "choice",
-            "text": "A student hangs 50 g, 100 g, and 150 g weights on a spring and measures its stretch in cm. What is the responding variable?",
-            "options": [
-              "Stretch of the spring in cm",
-              "Mass of the weights",
-              "Material of the spring",
-              "Original length of the spring"
-            ]
-          },
-          "acceptedAnswers": [
-            "Stretch of the spring in cm"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "confused_rv_with_mv_or_cv",
-              "match": [
-                "Mass of the weights",
-                "Material of the spring",
-                "Original length of the spring"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        }
-      ]
-    },
-    {
       "questionId": "q3_trans",
       "tag": "transfer",
       "acceptedAnswers": [
@@ -379,264 +290,6 @@
                 "min",
                 "hour",
                 "h"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "questionId": "q5_prac",
-      "tag": "practice",
-      "acceptedAnswers": [
-        "Mass of sugar and volume of water"
-      ],
-      "tutorNote": {
-        "rationale": "Identifies constant variables required to keep an experiment fair.",
-        "source": "KP2027 Science Form 1 Synergy Chapter 1"
-      },
-      "rescueCards": [
-        {
-          "misconceptionId": "picked_mv_or_rv",
-          "match": [
-            "Time taken for sugar to dissolve",
-            "Temperature of the water",
-            "Final temperature of the room next day"
-          ],
-          "hint": "Do not pick what you deliberately changed or what you measured."
-        },
-        {
-          "misconceptionId": "default",
-          "match": [],
-          "hint": "Pick the factor that stays identical across all trials."
-        }
-      ],
-      "retryVariants": [
-        {
-          "variantId": "q5_v1",
-          "prompt": {
-            "kind": "choice",
-            "text": "When testing how string length affects pendulum swing time, which factor must be kept constant?",
-            "options": [
-              "Mass of the pendulum bob",
-              "Length of the string",
-              "Time for 10 swings",
-              "Number of trials recorded"
-            ]
-          },
-          "acceptedAnswers": [
-            "Mass of the pendulum bob"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "picked_mv_or_rv",
-              "match": [
-                "Length of the string",
-                "Time for 10 swings",
-                "Number of trials recorded"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        },
-        {
-          "variantId": "q5_v2",
-          "prompt": {
-            "kind": "choice",
-            "text": "When testing how surface roughness affects toy car distance, which factor must be kept constant?",
-            "options": [
-              "Height of the ramp",
-              "Type of surface",
-              "Distance rolled by the car",
-              "Speed at the bottom"
-            ]
-          },
-          "acceptedAnswers": [
-            "Height of the ramp"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "picked_mv_or_rv",
-              "match": [
-                "Type of surface",
-                "Distance rolled by the car",
-                "Speed at the bottom"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "questionId": "q6_prac",
-      "tag": "practice",
-      "acceptedAnswers": [
-        "The higher the water temperature, the shorter the time taken for sugar to dissolve."
-      ],
-      "tutorNote": {
-        "rationale": "Formulates a testable hypothesis relating MV and RV.",
-        "source": "KP2027 Science Form 1 Synergy Chapter 1"
-      },
-      "rescueCards": [
-        {
-          "misconceptionId": "picked_opinion_or_fact",
-          "match": [
-            "Hot water looks clearer than cold water.",
-            "Sugar is sweeter than salt.",
-            "Beakers are made of borosilicate glass."
-          ],
-          "hint": "Choose the sentence linking the manipulated variable to the responding variable."
-        },
-        {
-          "misconceptionId": "default",
-          "match": [],
-          "hint": "A hypothesis predicts how changing one variable affects the measured outcome."
-        }
-      ],
-      "retryVariants": [
-        {
-          "variantId": "q6_v1",
-          "prompt": {
-            "kind": "choice",
-            "text": "Which statement is a testable hypothesis for testing batteries in a circuit?",
-            "options": [
-              "The greater the number of batteries, the brighter the bulb glows.",
-              "Batteries are shaped like cylinders.",
-              "Copper wires are reddish-brown.",
-              "Bulbs are used in classrooms."
-            ]
-          },
-          "acceptedAnswers": [
-            "The greater the number of batteries, the brighter the bulb glows."
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "picked_opinion_or_fact",
-              "match": [
-                "Batteries are shaped like cylinders.",
-                "Copper wires are reddish-brown.",
-                "Bulbs are used in classrooms."
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        },
-        {
-          "variantId": "q6_v2",
-          "prompt": {
-            "kind": "choice",
-            "text": "Which statement is a testable hypothesis for hanging weights on a spring?",
-            "options": [
-              "The heavier the mass hung, the longer the extension of the spring.",
-              "Springs are made of coiled steel.",
-              "Weights are stored in wooden boxes.",
-              "Rulers are marked in centimetres."
-            ]
-          },
-          "acceptedAnswers": [
-            "The heavier the mass hung, the longer the extension of the spring."
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "picked_opinion_or_fact",
-              "match": [
-                "Springs are made of coiled steel.",
-                "Weights are stored in wooden boxes.",
-                "Rulers are marked in centimetres."
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "questionId": "q7_prac",
-      "tag": "practice",
-      "acceptedAnswers": [
-        "2500",
-        "2,500"
-      ],
-      "tutorNote": {
-        "rationale": "Converts SI prefix kilo- to base grams (multiply by 1000).",
-        "source": "KP2027 Science Form 1 Synergy Chapter 1"
-      },
-      "rescueCards": [
-        {
-          "misconceptionId": "wrong_power_of_ten",
-          "match": [
-            "250",
-            "25",
-            "0.0025"
-          ],
-          "hint": "Multiply kilograms by 1000 to convert to grams."
-        },
-        {
-          "misconceptionId": "default",
-          "match": [],
-          "hint": "Multiply by 1000 to move from kg to g."
-        }
-      ],
-      "retryVariants": [
-        {
-          "variantId": "q7_v1",
-          "prompt": {
-            "kind": "text",
-            "text": "Convert 1.8 kg into grams (g). Type only the number."
-          },
-          "acceptedAnswers": [
-            "1800",
-            "1,800"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "wrong_power_of_ten",
-              "match": [
-                "180",
-                "18",
-                "0.0018"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        },
-        {
-          "variantId": "q7_v2",
-          "prompt": {
-            "kind": "text",
-            "text": "Convert 3.2 kg into grams (g). Type only the number."
-          },
-          "acceptedAnswers": [
-            "3200",
-            "3,200"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "wrong_power_of_ten",
-              "match": [
-                "320",
-                "32",
-                "0.0032"
               ]
             },
             {
@@ -1819,6 +1472,353 @@
               "match": [
                 "Guess the height faster",
                 "Measure only the tallest plant"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q2_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Time taken for the sugar to dissolve"
+      ],
+      "tutorNote": {
+        "rationale": "Checks identification of the responding variable in an experiment.",
+        "source": "KP2027 Science Form 1 Synergy Chapter 1"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "confused_rv_with_mv_or_cv",
+          "match": [
+            "Temperature of the water",
+            "Type of sugar used",
+            "Size of the beaker"
+          ],
+          "hint": "What reading do you record after each change?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "What reading do you record after each change?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "A student adds 1, 2, or 3 batteries to a circuit and measures the brightness of a bulb. What is the responding variable?",
+            "options": [
+              "Brightness of the bulb",
+              "Number of batteries",
+              "Type of connecting wire",
+              "Brand of the bulb"
+            ]
+          },
+          "acceptedAnswers": [
+            "Brightness of the bulb"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "confused_rv_with_mv_or_cv",
+              "match": [
+                "Number of batteries",
+                "Type of connecting wire",
+                "Brand of the bulb"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "A student hangs 50 g, 100 g, and 150 g weights on a spring and measures its stretch in cm. What is the responding variable?",
+            "options": [
+              "Stretch of the spring in cm",
+              "Mass of the weights",
+              "Material of the spring",
+              "Original length of the spring"
+            ]
+          },
+          "acceptedAnswers": [
+            "Stretch of the spring in cm"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "confused_rv_with_mv_or_cv",
+              "match": [
+                "Mass of the weights",
+                "Material of the spring",
+                "Original length of the spring"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q5_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Mass of sugar and volume of water"
+      ],
+      "tutorNote": {
+        "rationale": "Identifies constant variables required to keep an experiment fair.",
+        "source": "KP2027 Science Form 1 Synergy Chapter 1"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "picked_mv_or_rv",
+          "match": [
+            "Time taken for sugar to dissolve",
+            "Temperature of the water",
+            "Final temperature of the room next day"
+          ],
+          "hint": "Do not pick what you deliberately changed or what you measured."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Pick the factor that stays identical across all trials."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q5_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "When testing how string length affects pendulum swing time, which factor must be kept constant?",
+            "options": [
+              "Mass of the pendulum bob",
+              "Length of the string",
+              "Time for 10 swings",
+              "Number of trials recorded"
+            ]
+          },
+          "acceptedAnswers": [
+            "Mass of the pendulum bob"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "picked_mv_or_rv",
+              "match": [
+                "Length of the string",
+                "Time for 10 swings",
+                "Number of trials recorded"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q5_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "When testing how surface roughness affects toy car distance, which factor must be kept constant?",
+            "options": [
+              "Height of the ramp",
+              "Type of surface",
+              "Distance rolled by the car",
+              "Speed at the bottom"
+            ]
+          },
+          "acceptedAnswers": [
+            "Height of the ramp"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "picked_mv_or_rv",
+              "match": [
+                "Type of surface",
+                "Distance rolled by the car",
+                "Speed at the bottom"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q6_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "The higher the water temperature, the shorter the time taken for sugar to dissolve."
+      ],
+      "tutorNote": {
+        "rationale": "Formulates a testable hypothesis relating MV and RV.",
+        "source": "KP2027 Science Form 1 Synergy Chapter 1"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "picked_opinion_or_fact",
+          "match": [
+            "Hot water looks clearer than cold water.",
+            "Sugar is sweeter than salt.",
+            "Beakers are made of borosilicate glass."
+          ],
+          "hint": "Choose the sentence linking the manipulated variable to the responding variable."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "A hypothesis predicts how changing one variable affects the measured outcome."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q6_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which statement is a testable hypothesis for testing batteries in a circuit?",
+            "options": [
+              "The greater the number of batteries, the brighter the bulb glows.",
+              "Batteries are shaped like cylinders.",
+              "Copper wires are reddish-brown.",
+              "Bulbs are used in classrooms."
+            ]
+          },
+          "acceptedAnswers": [
+            "The greater the number of batteries, the brighter the bulb glows."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "picked_opinion_or_fact",
+              "match": [
+                "Batteries are shaped like cylinders.",
+                "Copper wires are reddish-brown.",
+                "Bulbs are used in classrooms."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q6_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which statement is a testable hypothesis for hanging weights on a spring?",
+            "options": [
+              "The heavier the mass hung, the longer the extension of the spring.",
+              "Springs are made of coiled steel.",
+              "Weights are stored in wooden boxes.",
+              "Rulers are marked in centimetres."
+            ]
+          },
+          "acceptedAnswers": [
+            "The heavier the mass hung, the longer the extension of the spring."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "picked_opinion_or_fact",
+              "match": [
+                "Springs are made of coiled steel.",
+                "Weights are stored in wooden boxes.",
+                "Rulers are marked in centimetres."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q7_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "2500",
+        "2,500"
+      ],
+      "tutorNote": {
+        "rationale": "Converts SI prefix kilo- to base grams (multiply by 1000).",
+        "source": "KP2027 Science Form 1 Synergy Chapter 1"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_power_of_ten",
+          "match": [
+            "250",
+            "25",
+            "0.0025"
+          ],
+          "hint": "Multiply kilograms by 1000 to convert to grams."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Multiply by 1000 to move from kg to g."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q7_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Convert 1.8 kg into grams (g). Type only the number."
+          },
+          "acceptedAnswers": [
+            "1800",
+            "1,800"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_power_of_ten",
+              "match": [
+                "180",
+                "18",
+                "0.0018"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q7_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Convert 3.2 kg into grams (g). Type only the number."
+          },
+          "acceptedAnswers": [
+            "3200",
+            "3,200"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_power_of_ten",
+              "match": [
+                "320",
+                "32",
+                "0.0032"
               ]
             },
             {

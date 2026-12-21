@@ -51,94 +51,6 @@
       }
     },
     {
-      "questionId": "q2_prac",
-      "role": "practice",
-      "preStep": "Match the routine frequency to the best adverb.",
-      "prompt": {
-        "kind": "choice",
-        "text": "John brushes his teeth every morning without missing a day. He ____ brushes his teeth.",
-        "options": [
-          "always",
-          "never",
-          "rarely",
-          "yesterday"
-        ],
-        "visual": {
-          "kind": "context-scene",
-          "caption": "Look at the daily routine clue: every single day.",
-          "params": {
-            "scene": "school"
-          }
-        }
-      }
-    },
-    {
-      "questionId": "q3_prac",
-      "role": "practice",
-      "preStep": "When the subject is one person (he or she), add -s or -es to the verb.",
-      "prompt": {
-        "kind": "choice",
-        "text": "Choose the correct sentence about a daily habit:",
-        "options": [
-          "She plays badminton after school.",
-          "She play badminton after school.",
-          "She playing badminton after school.",
-          "She are play badminton after school."
-        ],
-        "visual": {
-          "kind": "context-scene",
-          "caption": "Check the subject (he/she/it) for Present Simple verbs.",
-          "params": {
-            "scene": "clock-club"
-          }
-        }
-      }
-    },
-    {
-      "questionId": "q4_prac",
-      "role": "practice",
-      "preStep": "Put \"usually\" or \"sometimes\" before an action verb like \"plays\" or \"eats\".",
-      "prompt": {
-        "kind": "choice",
-        "text": "Which sentence puts the frequency word in the right place?",
-        "options": [
-          "We usually eat lunch at 12:30 pm.",
-          "We eat lunch usually at 12:30 pm.",
-          "Usually eat we lunch at 12:30 pm.",
-          "We eat usually lunch at 12:30 pm."
-        ],
-        "visual": {
-          "kind": "context-scene",
-          "caption": "Notice where the adverb of frequency sits in the sentence.",
-          "params": {
-            "scene": "library"
-          }
-        }
-      }
-    },
-    {
-      "questionId": "q5_prac",
-      "role": "practice",
-      "preStep": "Look at the question word \"Where\" to find a place answer.",
-      "prompt": {
-        "kind": "choice",
-        "text": "Question: \"Where are you from?\" Which reply fits best?",
-        "options": [
-          "I am from Johor, Malaysia.",
-          "I am ten years old.",
-          "I like ice-skating.",
-          "It is half past eight."
-        ],
-        "visual": {
-          "kind": "context-scene",
-          "caption": "Read the short question and match the polite reply.",
-          "params": {
-            "scene": "classroom"
-          }
-        }
-      }
-    },
-    {
       "questionId": "q6_str",
       "role": "stretch",
       "preStep": "Find the exact activity mentioned for Saturday morning.",
@@ -427,6 +339,94 @@
         "visual": {
           "kind": "context-scene",
           "caption": "Part B: use the new idea step by step.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q2_prac",
+      "role": "practice",
+      "preStep": "Match the routine frequency to the best adverb.",
+      "prompt": {
+        "kind": "choice",
+        "text": "John brushes his teeth every morning without missing a day. He ____ brushes his teeth.",
+        "options": [
+          "always",
+          "never",
+          "rarely",
+          "yesterday"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Look at the daily routine clue: every single day.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q3_prac",
+      "role": "practice",
+      "preStep": "When the subject is one person (he or she), add -s or -es to the verb.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Choose the correct sentence about a daily habit:",
+        "options": [
+          "She plays badminton after school.",
+          "She play badminton after school.",
+          "She playing badminton after school.",
+          "She are play badminton after school."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Check the subject (he/she/it) for Present Simple verbs.",
+          "params": {
+            "scene": "clock-club"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q4_prac",
+      "role": "practice",
+      "preStep": "Put \"usually\" or \"sometimes\" before an action verb like \"plays\" or \"eats\".",
+      "prompt": {
+        "kind": "choice",
+        "text": "Which sentence puts the frequency word in the right place?",
+        "options": [
+          "We usually eat lunch at 12:30 pm.",
+          "We eat lunch usually at 12:30 pm.",
+          "Usually eat we lunch at 12:30 pm.",
+          "We eat usually lunch at 12:30 pm."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Notice where the adverb of frequency sits in the sentence.",
+          "params": {
+            "scene": "library"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q5_prac",
+      "role": "practice",
+      "preStep": "Look at the question word \"Where\" to find a place answer.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Question: \"Where are you from?\" Which reply fits best?",
+        "options": [
+          "I am from Johor, Malaysia.",
+          "I am ten years old.",
+          "I like ice-skating.",
+          "It is half past eight."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Read the short question and match the polite reply.",
           "params": {
             "scene": "classroom"
           }

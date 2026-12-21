@@ -123,426 +123,6 @@
       ]
     },
     {
-      "questionId": "q2_prac",
-      "tag": "practice",
-      "acceptedAnswers": [
-        "Although"
-      ],
-      "tutorNote": {
-        "rationale": "Tests contrast conjunction (\"Although\") vs cause/result.",
-        "source": "Form 1 English Textbook Unit 1: What Do You Like? (Reading & Grammar)"
-      },
-      "rescueCards": [
-        {
-          "misconceptionId": "close_distractor",
-          "match": [
-            "Because"
-          ],
-          "hint": "Use a contrast connector when the second idea happens despite the first."
-        },
-        {
-          "misconceptionId": "concept_mixup",
-          "match": [
-            "So",
-            "Therefore"
-          ],
-          "hint": "Use a contrast connector when the second idea happens despite the first."
-        },
-        {
-          "misconceptionId": "default",
-          "match": [],
-          "hint": "Use a contrast connector when the second idea happens despite the first."
-        }
-      ],
-      "retryVariants": [
-        {
-          "variantId": "q2_prac_v1",
-          "prompt": {
-            "kind": "choice",
-            "text": "____ the puzzle looked tricky at first, Joseph solved it in three minutes.",
-            "options": [
-              "Although",
-              "Because",
-              "So",
-              "Since"
-            ]
-          },
-          "acceptedAnswers": [
-            "Although"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "close_distractor",
-              "match": [
-                "Because"
-              ]
-            },
-            {
-              "misconceptionId": "concept_mixup",
-              "match": [
-                "So",
-                "Since"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        },
-        {
-          "variantId": "q2_prac_v2",
-          "prompt": {
-            "kind": "choice",
-            "text": "____ the library was busy, we still found a quiet table near the window.",
-            "options": [
-              "Although",
-              "Because",
-              "Therefore",
-              "So"
-            ]
-          },
-          "acceptedAnswers": [
-            "Although"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "close_distractor",
-              "match": [
-                "Because"
-              ]
-            },
-            {
-              "misconceptionId": "concept_mixup",
-              "match": [
-                "Therefore",
-                "So"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "questionId": "q3_prac",
-      "tag": "practice",
-      "acceptedAnswers": [
-        "because"
-      ],
-      "tutorNote": {
-        "rationale": "Checks cause-and-effect connector selection.",
-        "source": "Form 1 English Textbook Unit 1: What Do You Like? (Reading & Grammar)"
-      },
-      "rescueCards": [
-        {
-          "misconceptionId": "close_distractor",
-          "match": [
-            "although"
-          ],
-          "hint": "The hot sunshine is the reason why they packed extra water."
-        },
-        {
-          "misconceptionId": "concept_mixup",
-          "match": [
-            "unless",
-            "but"
-          ],
-          "hint": "The hot sunshine is the reason why they packed extra water."
-        },
-        {
-          "misconceptionId": "default",
-          "match": [],
-          "hint": "The hot sunshine is the reason why they packed extra water."
-        }
-      ],
-      "retryVariants": [
-        {
-          "variantId": "q3_prac_v1",
-          "prompt": {
-            "kind": "choice",
-            "text": "Joseph finished his homework early, ____ he had time to practise basketball.",
-            "options": [
-              "so",
-              "although",
-              "unless",
-              "because"
-            ]
-          },
-          "acceptedAnswers": [
-            "so"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "close_distractor",
-              "match": [
-                "although"
-              ]
-            },
-            {
-              "misconceptionId": "concept_mixup",
-              "match": [
-                "unless",
-                "because"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        },
-        {
-          "variantId": "q3_prac_v2",
-          "prompt": {
-            "kind": "choice",
-            "text": "The science experiment worked accurately ____ the team measured every drop carefully.",
-            "options": [
-              "because",
-              "although",
-              "but",
-              "or"
-            ]
-          },
-          "acceptedAnswers": [
-            "because"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "close_distractor",
-              "match": [
-                "although"
-              ]
-            },
-            {
-              "misconceptionId": "concept_mixup",
-              "match": [
-                "but",
-                "or"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "questionId": "q4_prac",
-      "tag": "practice",
-      "acceptedAnswers": [
-        "is"
-      ],
-      "tutorNote": {
-        "rationale": "Checks Form 1 subject-verb agreement with prepositional phrases.",
-        "source": "Form 1 English Textbook Unit 1: What Do You Like? (Reading & Grammar)"
-      },
-      "rescueCards": [
-        {
-          "misconceptionId": "close_distractor",
-          "match": [
-            "are"
-          ],
-          "hint": "Find the main noun that the verb belongs to (ignore the noun after \"of\"), then decide: one thing, or more than one?"
-        },
-        {
-          "misconceptionId": "concept_mixup",
-          "match": [
-            "were",
-            "have"
-          ],
-          "hint": "Find the main noun that the verb belongs to (ignore the noun after \"of\"), then decide: one thing, or more than one?"
-        },
-        {
-          "misconceptionId": "default",
-          "match": [],
-          "hint": "Find the main noun that the verb belongs to (ignore the noun after \"of\"), then decide: one thing, or more than one?"
-        }
-      ],
-      "retryVariants": [
-        {
-          "variantId": "q4_prac_v1",
-          "prompt": {
-            "kind": "choice",
-            "text": "A box of fresh markers ____ sitting on the teacher desk.",
-            "options": [
-              "is",
-              "are",
-              "were",
-              "be"
-            ]
-          },
-          "acceptedAnswers": [
-            "is"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "close_distractor",
-              "match": [
-                "are"
-              ]
-            },
-            {
-              "misconceptionId": "concept_mixup",
-              "match": [
-                "were",
-                "be"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        },
-        {
-          "variantId": "q4_prac_v2",
-          "prompt": {
-            "kind": "choice",
-            "text": "Each of the Form 1 students ____ a personal library card.",
-            "options": [
-              "has",
-              "have",
-              "are having",
-              "were"
-            ]
-          },
-          "acceptedAnswers": [
-            "has"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "close_distractor",
-              "match": [
-                "have"
-              ]
-            },
-            {
-              "misconceptionId": "concept_mixup",
-              "match": [
-                "are having",
-                "were"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "questionId": "q5_prac",
-      "tag": "practice",
-      "acceptedAnswers": [
-        "Their notebook"
-      ],
-      "tutorNote": {
-        "rationale": "Tests scanning comprehension on everyday school notices.",
-        "source": "Form 1 English Textbook Unit 1: What Do You Like? (Reading & Grammar)"
-      },
-      "rescueCards": [
-        {
-          "misconceptionId": "close_distractor",
-          "match": [
-            "Their own desktop monitor"
-          ],
-          "hint": "Check the sentence starting with \"Bring...\"."
-        },
-        {
-          "misconceptionId": "concept_mixup",
-          "match": [
-            "A badminton racket",
-            "A lab coat"
-          ],
-          "hint": "Check the sentence starting with \"Bring...\"."
-        },
-        {
-          "misconceptionId": "default",
-          "match": [],
-          "hint": "Check the sentence starting with \"Bring...\"."
-        }
-      ],
-      "retryVariants": [
-        {
-          "variantId": "q5_prac_v1",
-          "prompt": {
-            "kind": "choice",
-            "text": "Notice: \"Library books may be borrowed for 14 days and renewed once online before the due date.\" How long is the initial borrowing period?",
-            "options": [
-              "14 days",
-              "7 days",
-              "30 days",
-              "1 day"
-            ]
-          },
-          "acceptedAnswers": [
-            "14 days"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "close_distractor",
-              "match": [
-                "7 days"
-              ]
-            },
-            {
-              "misconceptionId": "concept_mixup",
-              "match": [
-                "30 days",
-                "1 day"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        },
-        {
-          "variantId": "q5_prac_v2",
-          "prompt": {
-            "kind": "choice",
-            "text": "Notice: \"Eco-Club recycling drop-off is open from 7:30 am to 8:00 am beside Gate B.\" Where should students drop off recyclables?",
-            "options": [
-              "Beside Gate B",
-              "Inside the canteen",
-              "At the sports field",
-              "In Computer Lab 2"
-            ]
-          },
-          "acceptedAnswers": [
-            "Beside Gate B"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "close_distractor",
-              "match": [
-                "Inside the canteen"
-              ]
-            },
-            {
-              "misconceptionId": "concept_mixup",
-              "match": [
-                "At the sports field",
-                "In Computer Lab 2"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        }
-      ]
-    },
-    {
       "questionId": "q6_str",
       "tag": "stretch",
       "acceptedAnswers": [
@@ -1984,6 +1564,426 @@
               "match": [
                 "Because Joseph missed the bus, so he walked to school.",
                 "Because Joseph missed the bus, so he walked to school"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q2_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Although"
+      ],
+      "tutorNote": {
+        "rationale": "Tests contrast conjunction (\"Although\") vs cause/result.",
+        "source": "Form 1 English Textbook Unit 1: What Do You Like? (Reading & Grammar)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Because"
+          ],
+          "hint": "Use a contrast connector when the second idea happens despite the first."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "So",
+            "Therefore"
+          ],
+          "hint": "Use a contrast connector when the second idea happens despite the first."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Use a contrast connector when the second idea happens despite the first."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q2_prac_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "____ the puzzle looked tricky at first, Joseph solved it in three minutes.",
+            "options": [
+              "Although",
+              "Because",
+              "So",
+              "Since"
+            ]
+          },
+          "acceptedAnswers": [
+            "Although"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Because"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "So",
+                "Since"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q2_prac_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "____ the library was busy, we still found a quiet table near the window.",
+            "options": [
+              "Although",
+              "Because",
+              "Therefore",
+              "So"
+            ]
+          },
+          "acceptedAnswers": [
+            "Although"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Because"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Therefore",
+                "So"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q3_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "because"
+      ],
+      "tutorNote": {
+        "rationale": "Checks cause-and-effect connector selection.",
+        "source": "Form 1 English Textbook Unit 1: What Do You Like? (Reading & Grammar)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "although"
+          ],
+          "hint": "The hot sunshine is the reason why they packed extra water."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "unless",
+            "but"
+          ],
+          "hint": "The hot sunshine is the reason why they packed extra water."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "The hot sunshine is the reason why they packed extra water."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q3_prac_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Joseph finished his homework early, ____ he had time to practise basketball.",
+            "options": [
+              "so",
+              "although",
+              "unless",
+              "because"
+            ]
+          },
+          "acceptedAnswers": [
+            "so"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "although"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "unless",
+                "because"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q3_prac_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "The science experiment worked accurately ____ the team measured every drop carefully.",
+            "options": [
+              "because",
+              "although",
+              "but",
+              "or"
+            ]
+          },
+          "acceptedAnswers": [
+            "because"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "although"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "but",
+                "or"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q4_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "is"
+      ],
+      "tutorNote": {
+        "rationale": "Checks Form 1 subject-verb agreement with prepositional phrases.",
+        "source": "Form 1 English Textbook Unit 1: What Do You Like? (Reading & Grammar)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "are"
+          ],
+          "hint": "Find the main noun that the verb belongs to (ignore the noun after \"of\"), then decide: one thing, or more than one?"
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "were",
+            "have"
+          ],
+          "hint": "Find the main noun that the verb belongs to (ignore the noun after \"of\"), then decide: one thing, or more than one?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Find the main noun that the verb belongs to (ignore the noun after \"of\"), then decide: one thing, or more than one?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q4_prac_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "A box of fresh markers ____ sitting on the teacher desk.",
+            "options": [
+              "is",
+              "are",
+              "were",
+              "be"
+            ]
+          },
+          "acceptedAnswers": [
+            "is"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "are"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "were",
+                "be"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q4_prac_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Each of the Form 1 students ____ a personal library card.",
+            "options": [
+              "has",
+              "have",
+              "are having",
+              "were"
+            ]
+          },
+          "acceptedAnswers": [
+            "has"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "have"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "are having",
+                "were"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q5_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Their notebook"
+      ],
+      "tutorNote": {
+        "rationale": "Tests scanning comprehension on everyday school notices.",
+        "source": "Form 1 English Textbook Unit 1: What Do You Like? (Reading & Grammar)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Their own desktop monitor"
+          ],
+          "hint": "Check the sentence starting with \"Bring...\"."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "A badminton racket",
+            "A lab coat"
+          ],
+          "hint": "Check the sentence starting with \"Bring...\"."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Check the sentence starting with \"Bring...\"."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q5_prac_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Notice: \"Library books may be borrowed for 14 days and renewed once online before the due date.\" How long is the initial borrowing period?",
+            "options": [
+              "14 days",
+              "7 days",
+              "30 days",
+              "1 day"
+            ]
+          },
+          "acceptedAnswers": [
+            "14 days"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "7 days"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "30 days",
+                "1 day"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q5_prac_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Notice: \"Eco-Club recycling drop-off is open from 7:30 am to 8:00 am beside Gate B.\" Where should students drop off recyclables?",
+            "options": [
+              "Beside Gate B",
+              "Inside the canteen",
+              "At the sports field",
+              "In Computer Lab 2"
+            ]
+          },
+          "acceptedAnswers": [
+            "Beside Gate B"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Inside the canteen"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "At the sports field",
+                "In Computer Lab 2"
               ]
             },
             {

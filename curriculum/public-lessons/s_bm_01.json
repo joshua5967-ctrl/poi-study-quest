@@ -74,58 +74,6 @@
       }
     },
     {
-      "questionId": "q2_prac",
-      "role": "practice",
-      "preStep": "Kenal pasti sama ada frasa menunjukkan arah, tempat, masa, orang atau perbandingan.",
-      "prompt": {
-        "kind": "choice",
-        "text": "Pilih ayat yang menggunakan kata sendi nama 'daripada' dengan tepat:",
-        "options": [
-          "Hadiah buku ini diterima daripada cikgu kelas kami.",
-          "Bas sekolah itu baru tiba daripada Johor Bahru.",
-          "Kami menunggu di dewan daripada pagi tadi.",
-          "Angin kencang bertiup daripada arah barat."
-        ],
-        "support": {
-          "audioText": "Pilih ayat yang menggunakan kata sendi nama daripada dengan tepat.",
-          "englishGuide": "Choose the sentence that uses the preposition 'daripada' accurately:",
-          "glossary": [
-            {
-              "term": "ayat",
-              "en": "sentence"
-            },
-            {
-              "term": "menggunakan",
-              "en": "uses"
-            },
-            {
-              "term": "dengan tepat",
-              "en": "accurately / correctly"
-            },
-            {
-              "term": "hadiah",
-              "en": "gift"
-            },
-            {
-              "term": "dewan",
-              "en": "hall"
-            },
-            {
-              "term": "arah",
-              "en": "direction"
-            }
-          ]
-        },
-        "visual": {
-          "kind": "context-scene",
-          "caption": "Check what kind of noun follows 'daripada' in each sentence.",
-          "params": {
-            "scene": "preposition-strip"
-          }
-        }
-      }
-    },
-    {
       "questionId": "q3_trans",
       "role": "transfer",
       "preStep": "Ringkasan sajak: penyajak berterima kasih kepada hujan yang menyuburkan tanaman, tanah, laut dan jasa pejuang negara.",
@@ -207,124 +155,6 @@
           "caption": "A wooden study desk crafted out of teak wood (kayu jati).",
           "params": {
             "scene": "teak-desk"
-          }
-        }
-      }
-    },
-    {
-      "questionId": "q5_prac",
-      "role": "practice",
-      "preStep": "Perhatikan jenis kata nama selepas tempat kosong sebelum memilih kata sendi nama.",
-      "prompt": {
-        "kind": "choice",
-        "text": "Pilih kata sendi nama yang betul: Murid-murid berkumpul ____ padang sekolah sebelum acara bermula.",
-        "options": [
-          "di",
-          "pada",
-          "dari",
-          "daripada"
-        ],
-        "support": {
-          "audioText": "Pilih kata sendi nama yang betul: Murid-murid berkumpul, tempat kosong, padang sekolah sebelum acara bermula.",
-          "englishGuide": "Choose the correct preposition: The students gather ____ the school field before the event starts.",
-          "glossary": [
-            {
-              "term": "murid-murid",
-              "en": "students"
-            },
-            {
-              "term": "berkumpul",
-              "en": "gather"
-            },
-            {
-              "term": "padang sekolah",
-              "en": "school field"
-            },
-            {
-              "term": "sebelum acara bermula",
-              "en": "before the event starts"
-            }
-          ]
-        },
-        "visual": {
-          "kind": "context-scene",
-          "caption": "Look at the noun right after the blank: padang sekolah (school field).",
-          "params": {
-            "scene": "school"
-          }
-        }
-      }
-    },
-    {
-      "questionId": "q6_prac",
-      "role": "practice",
-      "preStep": "Kenal pasti sama ada frasa selepas tempat kosong menunjukkan arah, tempat, masa atau orang.",
-      "prompt": {
-        "kind": "choice",
-        "text": "Pilih kata sendi nama yang betul: Bas ekspres itu baru bertolak ____ Johor Bahru.",
-        "options": [
-          "dari",
-          "daripada",
-          "pada",
-          "di"
-        ],
-        "support": {
-          "audioText": "Pilih kata sendi nama yang betul: Bas ekspres itu baru bertolak, tempat kosong, Johor Bahru.",
-          "englishGuide": "Choose the correct preposition: The express bus just departed ____ Johor Bahru.",
-          "glossary": [
-            {
-              "term": "bas ekspres",
-              "en": "express bus"
-            },
-            {
-              "term": "baru bertolak",
-              "en": "just departed"
-            },
-            {
-              "term": "Johor Bahru",
-              "en": "Johor Bahru (place name)"
-            }
-          ]
-        },
-        "visual": {
-          "kind": "context-scene",
-          "caption": "Notice what follows the blank: Johor Bahru (a place of departure).",
-          "params": {
-            "scene": "preposition-strip"
-          }
-        }
-      }
-    },
-    {
-      "questionId": "q7_prac",
-      "role": "practice",
-      "preStep": "Perhatikan perkataan perbandingan dalam ayat ini sebelum melengkapkan tempat kosong.",
-      "prompt": {
-        "kind": "text",
-        "text": "Lengkapkan ayat dengan satu kata sendi nama yang betul: Lukisan ini lebih kemas ____ lukisan semalam.",
-        "support": {
-          "audioText": "Lengkapkan ayat dengan satu kata sendi nama yang betul: Lukisan ini lebih kemas, tempat kosong, lukisan semalam.",
-          "englishGuide": "Complete the sentence with one correct preposition: This drawing is neater ____ yesterday's drawing.",
-          "glossary": [
-            {
-              "term": "lukisan",
-              "en": "drawing"
-            },
-            {
-              "term": "lebih kemas",
-              "en": "neater"
-            },
-            {
-              "term": "semalam",
-              "en": "yesterday"
-            }
-          ]
-        },
-        "visual": {
-          "kind": "context-scene",
-          "caption": "Notice the comparison clue: lebih kemas (neater).",
-          "params": {
-            "scene": "preposition-strip"
           }
         }
       }
@@ -807,6 +637,176 @@
           "caption": "Part B: use the new idea step by step.",
           "params": {
             "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q2_prac",
+      "role": "practice",
+      "preStep": "Kenal pasti sama ada frasa menunjukkan arah, tempat, masa, orang atau perbandingan.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Pilih ayat yang menggunakan kata sendi nama 'daripada' dengan tepat:",
+        "options": [
+          "Hadiah buku ini diterima daripada cikgu kelas kami.",
+          "Bas sekolah itu baru tiba daripada Johor Bahru.",
+          "Kami menunggu di dewan daripada pagi tadi.",
+          "Angin kencang bertiup daripada arah barat."
+        ],
+        "support": {
+          "audioText": "Pilih ayat yang menggunakan kata sendi nama daripada dengan tepat.",
+          "englishGuide": "Choose the sentence that uses the preposition 'daripada' accurately:",
+          "glossary": [
+            {
+              "term": "ayat",
+              "en": "sentence"
+            },
+            {
+              "term": "menggunakan",
+              "en": "uses"
+            },
+            {
+              "term": "dengan tepat",
+              "en": "accurately / correctly"
+            },
+            {
+              "term": "hadiah",
+              "en": "gift"
+            },
+            {
+              "term": "dewan",
+              "en": "hall"
+            },
+            {
+              "term": "arah",
+              "en": "direction"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Check what kind of noun follows 'daripada' in each sentence.",
+          "params": {
+            "scene": "preposition-strip"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q5_prac",
+      "role": "practice",
+      "preStep": "Perhatikan jenis kata nama selepas tempat kosong sebelum memilih kata sendi nama.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Pilih kata sendi nama yang betul: Murid-murid berkumpul ____ padang sekolah sebelum acara bermula.",
+        "options": [
+          "di",
+          "pada",
+          "dari",
+          "daripada"
+        ],
+        "support": {
+          "audioText": "Pilih kata sendi nama yang betul: Murid-murid berkumpul, tempat kosong, padang sekolah sebelum acara bermula.",
+          "englishGuide": "Choose the correct preposition: The students gather ____ the school field before the event starts.",
+          "glossary": [
+            {
+              "term": "murid-murid",
+              "en": "students"
+            },
+            {
+              "term": "berkumpul",
+              "en": "gather"
+            },
+            {
+              "term": "padang sekolah",
+              "en": "school field"
+            },
+            {
+              "term": "sebelum acara bermula",
+              "en": "before the event starts"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Look at the noun right after the blank: padang sekolah (school field).",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q6_prac",
+      "role": "practice",
+      "preStep": "Kenal pasti sama ada frasa selepas tempat kosong menunjukkan arah, tempat, masa atau orang.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Pilih kata sendi nama yang betul: Bas ekspres itu baru bertolak ____ Johor Bahru.",
+        "options": [
+          "dari",
+          "daripada",
+          "pada",
+          "di"
+        ],
+        "support": {
+          "audioText": "Pilih kata sendi nama yang betul: Bas ekspres itu baru bertolak, tempat kosong, Johor Bahru.",
+          "englishGuide": "Choose the correct preposition: The express bus just departed ____ Johor Bahru.",
+          "glossary": [
+            {
+              "term": "bas ekspres",
+              "en": "express bus"
+            },
+            {
+              "term": "baru bertolak",
+              "en": "just departed"
+            },
+            {
+              "term": "Johor Bahru",
+              "en": "Johor Bahru (place name)"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Notice what follows the blank: Johor Bahru (a place of departure).",
+          "params": {
+            "scene": "preposition-strip"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q7_prac",
+      "role": "practice",
+      "preStep": "Perhatikan perkataan perbandingan dalam ayat ini sebelum melengkapkan tempat kosong.",
+      "prompt": {
+        "kind": "text",
+        "text": "Lengkapkan ayat dengan satu kata sendi nama yang betul: Lukisan ini lebih kemas ____ lukisan semalam.",
+        "support": {
+          "audioText": "Lengkapkan ayat dengan satu kata sendi nama yang betul: Lukisan ini lebih kemas, tempat kosong, lukisan semalam.",
+          "englishGuide": "Complete the sentence with one correct preposition: This drawing is neater ____ yesterday's drawing.",
+          "glossary": [
+            {
+              "term": "lukisan",
+              "en": "drawing"
+            },
+            {
+              "term": "lebih kemas",
+              "en": "neater"
+            },
+            {
+              "term": "semalam",
+              "en": "yesterday"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Notice the comparison clue: lebih kemas (neater).",
+          "params": {
+            "scene": "preposition-strip"
           }
         }
       }

@@ -51,28 +51,6 @@
       }
     },
     {
-      "questionId": "q2_prac",
-      "role": "practice",
-      "preStep": "The responding variable is the outcome you observe or measure as a result of your change.",
-      "prompt": {
-        "kind": "choice",
-        "text": "In the same sugar-dissolving experiment, which factor is the responding variable?",
-        "options": [
-          "Time taken for the sugar to dissolve",
-          "Temperature of the water",
-          "Type of sugar used",
-          "Size of the beaker"
-        ],
-        "visual": {
-          "kind": "science-scene",
-          "caption": "Watch the result being measured with the stopwatch.",
-          "params": {
-            "scene": "stopwatch-beaker"
-          }
-        }
-      }
-    },
-    {
       "questionId": "q3_trans",
       "role": "transfer",
       "preStep": "A fair test changes only ONE variable at a time so you know for sure what caused the result.",
@@ -104,66 +82,6 @@
         "visual": {
           "kind": "science-scene",
           "caption": "Standard laboratory mass balance — what is the official SI base unit?",
-          "params": {
-            "scene": "mass-balance"
-          }
-        }
-      }
-    },
-    {
-      "questionId": "q5_prac",
-      "role": "practice",
-      "preStep": "Constant variables are every factor kept identical so the test stays fair.",
-      "prompt": {
-        "kind": "choice",
-        "text": "In the sugar-dissolving experiment (testing water at 20 C, 40 C, and 60 C), which factor MUST be kept constant for a fair test?",
-        "options": [
-          "Mass of sugar and volume of water",
-          "Time taken for sugar to dissolve",
-          "Temperature of the water",
-          "Final temperature of the room next day"
-        ],
-        "visual": {
-          "kind": "science-scene",
-          "caption": "Only water temperature should differ — what must stay identical across all 3 beakers?",
-          "params": {
-            "scene": "temp-beakers"
-          }
-        }
-      }
-    },
-    {
-      "questionId": "q6_prac",
-      "role": "practice",
-      "preStep": "A scientific hypothesis states a testable relationship between the manipulated variable and the responding variable.",
-      "prompt": {
-        "kind": "choice",
-        "text": "Which statement is a testable scientific hypothesis for the sugar-dissolving experiment?",
-        "options": [
-          "The higher the water temperature, the shorter the time taken for sugar to dissolve.",
-          "Hot water looks clearer than cold water.",
-          "Sugar is sweeter than salt.",
-          "Beakers are made of borosilicate glass."
-        ],
-        "visual": {
-          "kind": "science-scene",
-          "caption": "A strong hypothesis links what you change to what you measure.",
-          "params": {
-            "scene": "stopwatch-beaker"
-          }
-        }
-      }
-    },
-    {
-      "questionId": "q7_prac",
-      "role": "practice",
-      "preStep": "Recall the metric prefix kilo- means 1000.",
-      "prompt": {
-        "kind": "text",
-        "text": "Convert 2.5 kg into grams (g). Type only the number.",
-        "visual": {
-          "kind": "science-scene",
-          "caption": "Standard lab mass balance — convert kilograms to grams.",
           "params": {
             "scene": "mass-balance"
           }
@@ -424,6 +342,88 @@
           "caption": "One plant with fertiliser, one without. Is that enough to be sure?",
           "params": {
             "scene": "unfair-plants"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q2_prac",
+      "role": "practice",
+      "preStep": "The responding variable is the outcome you observe or measure as a result of your change.",
+      "prompt": {
+        "kind": "choice",
+        "text": "In the same sugar-dissolving experiment, which factor is the responding variable?",
+        "options": [
+          "Time taken for the sugar to dissolve",
+          "Temperature of the water",
+          "Type of sugar used",
+          "Size of the beaker"
+        ],
+        "visual": {
+          "kind": "science-scene",
+          "caption": "Watch the result being measured with the stopwatch.",
+          "params": {
+            "scene": "stopwatch-beaker"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q5_prac",
+      "role": "practice",
+      "preStep": "Constant variables are every factor kept identical so the test stays fair.",
+      "prompt": {
+        "kind": "choice",
+        "text": "In the sugar-dissolving experiment (testing water at 20 C, 40 C, and 60 C), which factor MUST be kept constant for a fair test?",
+        "options": [
+          "Mass of sugar and volume of water",
+          "Time taken for sugar to dissolve",
+          "Temperature of the water",
+          "Final temperature of the room next day"
+        ],
+        "visual": {
+          "kind": "science-scene",
+          "caption": "Only water temperature should differ — what must stay identical across all 3 beakers?",
+          "params": {
+            "scene": "temp-beakers"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q6_prac",
+      "role": "practice",
+      "preStep": "A scientific hypothesis states a testable relationship between the manipulated variable and the responding variable.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Which statement is a testable scientific hypothesis for the sugar-dissolving experiment?",
+        "options": [
+          "The higher the water temperature, the shorter the time taken for sugar to dissolve.",
+          "Hot water looks clearer than cold water.",
+          "Sugar is sweeter than salt.",
+          "Beakers are made of borosilicate glass."
+        ],
+        "visual": {
+          "kind": "science-scene",
+          "caption": "A strong hypothesis links what you change to what you measure.",
+          "params": {
+            "scene": "stopwatch-beaker"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q7_prac",
+      "role": "practice",
+      "preStep": "Recall the metric prefix kilo- means 1000.",
+      "prompt": {
+        "kind": "text",
+        "text": "Convert 2.5 kg into grams (g). Type only the number.",
+        "visual": {
+          "kind": "science-scene",
+          "caption": "Standard lab mass balance — convert kilograms to grams.",
+          "params": {
+            "scene": "mass-balance"
           }
         }
       }

@@ -123,426 +123,6 @@
       ]
     },
     {
-      "questionId": "q2_prac",
-      "tag": "practice",
-      "acceptedAnswers": [
-        "Timur Laut"
-      ],
-      "tutorNote": {
-        "rationale": "Tests intercardinal direction naming in BM.",
-        "source": "Geografi Tingkatan 1 Bab 1 & 2: Arah dan Kedudukan"
-      },
-      "rescueCards": [
-        {
-          "misconceptionId": "close_distractor",
-          "match": [
-            "Tenggara"
-          ],
-          "hint": "Arah perantaraan dinamakan dengan menggabungkan dua arah utama di sebelahnya. Lihat kompas dan cari arah di tengah-tengah dua arah yang diberi."
-        },
-        {
-          "misconceptionId": "concept_mixup",
-          "match": [
-            "Barat Daya",
-            "Barat Laut"
-          ],
-          "hint": "Arah perantaraan dinamakan dengan menggabungkan dua arah utama di sebelahnya. Lihat kompas dan cari arah di tengah-tengah dua arah yang diberi."
-        },
-        {
-          "misconceptionId": "default",
-          "match": [],
-          "hint": "Arah perantaraan dinamakan dengan menggabungkan dua arah utama di sebelahnya. Lihat kompas dan cari arah di tengah-tengah dua arah yang diberi."
-        }
-      ],
-      "retryVariants": [
-        {
-          "variantId": "q2_prac_v1",
-          "prompt": {
-            "kind": "choice",
-            "text": "Apakah arah mata angin perantaraan di antara Selatan dan Timur?",
-            "options": [
-              "Tenggara",
-              "Timur Laut",
-              "Barat Laut",
-              "Barat Daya"
-            ]
-          },
-          "acceptedAnswers": [
-            "Tenggara"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "close_distractor",
-              "match": [
-                "Timur Laut"
-              ]
-            },
-            {
-              "misconceptionId": "concept_mixup",
-              "match": [
-                "Barat Laut",
-                "Barat Daya"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        },
-        {
-          "variantId": "q2_prac_v2",
-          "prompt": {
-            "kind": "choice",
-            "text": "Apakah arah mata angin perantaraan di antara Selatan dan Barat?",
-            "options": [
-              "Barat Daya",
-              "Timur Laut",
-              "Tenggara",
-              "Barat Laut"
-            ]
-          },
-          "acceptedAnswers": [
-            "Barat Daya"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "close_distractor",
-              "match": [
-                "Timur Laut"
-              ]
-            },
-            {
-              "misconceptionId": "concept_mixup",
-              "match": [
-                "Tenggara",
-                "Barat Laut"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "questionId": "q3_prac",
-      "tag": "practice",
-      "acceptedAnswers": [
-        "90 darjah"
-      ],
-      "tutorNote": {
-        "rationale": "Tests bearing degrees for cardinal directions.",
-        "source": "Geografi Tingkatan 1 Bab 1 & 2: Arah dan Kedudukan"
-      },
-      "rescueCards": [
-        {
-          "misconceptionId": "close_distractor",
-          "match": [
-            "180 darjah"
-          ],
-          "hint": "Dari Utara (0 darjah) pusing suku bulatan mengikut jam ke Timur."
-        },
-        {
-          "misconceptionId": "concept_mixup",
-          "match": [
-            "270 darjah",
-            "45 darjah"
-          ],
-          "hint": "Dari Utara (0 darjah) pusing suku bulatan mengikut jam ke Timur."
-        },
-        {
-          "misconceptionId": "default",
-          "match": [],
-          "hint": "Dari Utara (0 darjah) pusing suku bulatan mengikut jam ke Timur."
-        }
-      ],
-      "retryVariants": [
-        {
-          "variantId": "q3_prac_v1",
-          "prompt": {
-            "kind": "choice",
-            "text": "Berapakah nilai bearing sudutan bagi arah Selatan?",
-            "options": [
-              "180 darjah",
-              "90 darjah",
-              "270 darjah",
-              "360 darjah"
-            ]
-          },
-          "acceptedAnswers": [
-            "180 darjah"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "close_distractor",
-              "match": [
-                "90 darjah"
-              ]
-            },
-            {
-              "misconceptionId": "concept_mixup",
-              "match": [
-                "270 darjah",
-                "360 darjah"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        },
-        {
-          "variantId": "q3_prac_v2",
-          "prompt": {
-            "kind": "choice",
-            "text": "Berapakah nilai bearing sudutan bagi arah Barat?",
-            "options": [
-              "270 darjah",
-              "90 darjah",
-              "180 darjah",
-              "45 darjah"
-            ]
-          },
-          "acceptedAnswers": [
-            "270 darjah"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "close_distractor",
-              "match": [
-                "90 darjah"
-              ]
-            },
-            {
-              "misconceptionId": "concept_mixup",
-              "match": [
-                "180 darjah",
-                "45 darjah"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "questionId": "q4_prac",
-      "tag": "practice",
-      "acceptedAnswers": [
-        "Objek besi boleh mengganggu tarikan magnet dan memesongkan jarum kompas"
-      ],
-      "tutorNote": {
-        "rationale": "Checks practical compass handling rule in Form 1 Geography.",
-        "source": "Geografi Tingkatan 1 Bab 1 & 2: Arah dan Kedudukan"
-      },
-      "rescueCards": [
-        {
-          "misconceptionId": "close_distractor",
-          "match": [
-            "Pagar besi menyebabkan kaca kompas mencair"
-          ],
-          "hint": "Jarum kompas ialah magnet halus yang mudah tertarik oleh besi berhampiran."
-        },
-        {
-          "misconceptionId": "concept_mixup",
-          "match": [
-            "Kompas hanya berfungsi di dalam bilik gelap",
-            "Objek besi menukar arah Utara menjadi Timur"
-          ],
-          "hint": "Jarum kompas ialah magnet halus yang mudah tertarik oleh besi berhampiran."
-        },
-        {
-          "misconceptionId": "default",
-          "match": [],
-          "hint": "Jarum kompas ialah magnet halus yang mudah tertarik oleh besi berhampiran."
-        }
-      ],
-      "retryVariants": [
-        {
-          "variantId": "q4_prac_v1",
-          "prompt": {
-            "kind": "choice",
-            "text": "Bagaimanakah cara memegang kompas magnetik yang betul untuk bacaan tepat?",
-            "options": [
-              "Letakkan secara rata di permukaan datar dan jauh daripada objek besi",
-              "Goncangkan dengan kuat di tepi tiang besi",
-              "Condongkan kompas ke bawah semasa membaca",
-              "Pegang rapat pada telefon bimbit bermagnet"
-            ]
-          },
-          "acceptedAnswers": [
-            "Letakkan secara rata di permukaan datar dan jauh daripada objek besi"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "close_distractor",
-              "match": [
-                "Goncangkan dengan kuat di tepi tiang besi"
-              ]
-            },
-            {
-              "misconceptionId": "concept_mixup",
-              "match": [
-                "Condongkan kompas ke bawah semasa membaca",
-                "Pegang rapat pada telefon bimbit bermagnet"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        },
-        {
-          "variantId": "q4_prac_v2",
-          "prompt": {
-            "kind": "choice",
-            "text": "Alat apakah yang digunakan untuk mengukur sudut bearing di atas peta kertas?",
-            "options": [
-              "Jangka sudut (protraktor)",
-              "Termometer",
-              "Neraca spring",
-              "Jam randik"
-            ]
-          },
-          "acceptedAnswers": [
-            "Jangka sudut (protraktor)"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "close_distractor",
-              "match": [
-                "Termometer"
-              ]
-            },
-            {
-              "misconceptionId": "concept_mixup",
-              "match": [
-                "Neraca spring",
-                "Jam randik"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "questionId": "q5_prac",
-      "tag": "practice",
-      "acceptedAnswers": [
-        "kedudukan relatif"
-      ],
-      "tutorNote": {
-        "rationale": "Distinguishes relative position from absolute coordinates.",
-        "source": "Geografi Tingkatan 1 Bab 1 & 2: Arah dan Kedudukan"
-      },
-      "rescueCards": [
-        {
-          "misconceptionId": "close_distractor",
-          "match": [
-            "bearing sudutan"
-          ],
-          "hint": "Ia menggunakan tempat lain (perpustakaan) sebagai titik rujukan."
-        },
-        {
-          "misconceptionId": "concept_mixup",
-          "match": [
-            "garis bujur mutlak",
-            "skala penyata"
-          ],
-          "hint": "Ia menggunakan tempat lain (perpustakaan) sebagai titik rujukan."
-        },
-        {
-          "misconceptionId": "default",
-          "match": [],
-          "hint": "Ia menggunakan tempat lain (perpustakaan) sebagai titik rujukan."
-        }
-      ],
-      "retryVariants": [
-        {
-          "variantId": "q5_prac_v1",
-          "prompt": {
-            "kind": "choice",
-            "text": "Apabila kita menerangkan letak sesuatu tempat berbanding tempat lain, apakah maksud titik rujukan?",
-            "options": [
-              "Objek atau tempat utama yang dijadikan panduan menentukan kedudukan tempat lain",
-              "Garisan yang membahagikan hemisfera utara dan selatan",
-              "Alat untuk menyukat kelajuan angin",
-              "Jarak perjalanan dalam kilometer sahaja"
-            ]
-          },
-          "acceptedAnswers": [
-            "Objek atau tempat utama yang dijadikan panduan menentukan kedudukan tempat lain"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "close_distractor",
-              "match": [
-                "Garisan yang membahagikan hemisfera utara dan selatan"
-              ]
-            },
-            {
-              "misconceptionId": "concept_mixup",
-              "match": [
-                "Alat untuk menyukat kelajuan angin",
-                "Jarak perjalanan dalam kilometer sahaja"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        },
-        {
-          "variantId": "q5_prac_v2",
-          "prompt": {
-            "kind": "choice",
-            "text": "Antara berikut, yang manakah menerangkan letak sesuatu benda berbanding benda lain di dalam kelas?",
-            "options": [
-              "Meja Joseph berada di hadapan papan putih",
-              "Johor Bahru terletak pada latitud 1 darjah Utara",
-              "Bearing rumah ialah 135 darjah",
-              "Suhu bilik ialah 25 darjah Celsius"
-            ]
-          },
-          "acceptedAnswers": [
-            "Meja Joseph berada di hadapan papan putih"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "close_distractor",
-              "match": [
-                "Johor Bahru terletak pada latitud 1 darjah Utara"
-              ]
-            },
-            {
-              "misconceptionId": "concept_mixup",
-              "match": [
-                "Bearing rumah ialah 135 darjah",
-                "Suhu bilik ialah 25 darjah Celsius"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        }
-      ]
-    },
-    {
       "questionId": "q6_str",
       "tag": "stretch",
       "acceptedAnswers": [
@@ -1980,6 +1560,426 @@
               "misconceptionId": "concept_mixup",
               "match": [
                 "Timur dan Selatan"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q2_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Timur Laut"
+      ],
+      "tutorNote": {
+        "rationale": "Tests intercardinal direction naming in BM.",
+        "source": "Geografi Tingkatan 1 Bab 1 & 2: Arah dan Kedudukan"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Tenggara"
+          ],
+          "hint": "Arah perantaraan dinamakan dengan menggabungkan dua arah utama di sebelahnya. Lihat kompas dan cari arah di tengah-tengah dua arah yang diberi."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Barat Daya",
+            "Barat Laut"
+          ],
+          "hint": "Arah perantaraan dinamakan dengan menggabungkan dua arah utama di sebelahnya. Lihat kompas dan cari arah di tengah-tengah dua arah yang diberi."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Arah perantaraan dinamakan dengan menggabungkan dua arah utama di sebelahnya. Lihat kompas dan cari arah di tengah-tengah dua arah yang diberi."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q2_prac_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Apakah arah mata angin perantaraan di antara Selatan dan Timur?",
+            "options": [
+              "Tenggara",
+              "Timur Laut",
+              "Barat Laut",
+              "Barat Daya"
+            ]
+          },
+          "acceptedAnswers": [
+            "Tenggara"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Timur Laut"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Barat Laut",
+                "Barat Daya"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q2_prac_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Apakah arah mata angin perantaraan di antara Selatan dan Barat?",
+            "options": [
+              "Barat Daya",
+              "Timur Laut",
+              "Tenggara",
+              "Barat Laut"
+            ]
+          },
+          "acceptedAnswers": [
+            "Barat Daya"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Timur Laut"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Tenggara",
+                "Barat Laut"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q3_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "90 darjah"
+      ],
+      "tutorNote": {
+        "rationale": "Tests bearing degrees for cardinal directions.",
+        "source": "Geografi Tingkatan 1 Bab 1 & 2: Arah dan Kedudukan"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "180 darjah"
+          ],
+          "hint": "Dari Utara (0 darjah) pusing suku bulatan mengikut jam ke Timur."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "270 darjah",
+            "45 darjah"
+          ],
+          "hint": "Dari Utara (0 darjah) pusing suku bulatan mengikut jam ke Timur."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Dari Utara (0 darjah) pusing suku bulatan mengikut jam ke Timur."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q3_prac_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Berapakah nilai bearing sudutan bagi arah Selatan?",
+            "options": [
+              "180 darjah",
+              "90 darjah",
+              "270 darjah",
+              "360 darjah"
+            ]
+          },
+          "acceptedAnswers": [
+            "180 darjah"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "90 darjah"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "270 darjah",
+                "360 darjah"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q3_prac_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Berapakah nilai bearing sudutan bagi arah Barat?",
+            "options": [
+              "270 darjah",
+              "90 darjah",
+              "180 darjah",
+              "45 darjah"
+            ]
+          },
+          "acceptedAnswers": [
+            "270 darjah"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "90 darjah"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "180 darjah",
+                "45 darjah"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q4_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Objek besi boleh mengganggu tarikan magnet dan memesongkan jarum kompas"
+      ],
+      "tutorNote": {
+        "rationale": "Checks practical compass handling rule in Form 1 Geography.",
+        "source": "Geografi Tingkatan 1 Bab 1 & 2: Arah dan Kedudukan"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Pagar besi menyebabkan kaca kompas mencair"
+          ],
+          "hint": "Jarum kompas ialah magnet halus yang mudah tertarik oleh besi berhampiran."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Kompas hanya berfungsi di dalam bilik gelap",
+            "Objek besi menukar arah Utara menjadi Timur"
+          ],
+          "hint": "Jarum kompas ialah magnet halus yang mudah tertarik oleh besi berhampiran."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Jarum kompas ialah magnet halus yang mudah tertarik oleh besi berhampiran."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q4_prac_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Bagaimanakah cara memegang kompas magnetik yang betul untuk bacaan tepat?",
+            "options": [
+              "Letakkan secara rata di permukaan datar dan jauh daripada objek besi",
+              "Goncangkan dengan kuat di tepi tiang besi",
+              "Condongkan kompas ke bawah semasa membaca",
+              "Pegang rapat pada telefon bimbit bermagnet"
+            ]
+          },
+          "acceptedAnswers": [
+            "Letakkan secara rata di permukaan datar dan jauh daripada objek besi"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Goncangkan dengan kuat di tepi tiang besi"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Condongkan kompas ke bawah semasa membaca",
+                "Pegang rapat pada telefon bimbit bermagnet"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q4_prac_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Alat apakah yang digunakan untuk mengukur sudut bearing di atas peta kertas?",
+            "options": [
+              "Jangka sudut (protraktor)",
+              "Termometer",
+              "Neraca spring",
+              "Jam randik"
+            ]
+          },
+          "acceptedAnswers": [
+            "Jangka sudut (protraktor)"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Termometer"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Neraca spring",
+                "Jam randik"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q5_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "kedudukan relatif"
+      ],
+      "tutorNote": {
+        "rationale": "Distinguishes relative position from absolute coordinates.",
+        "source": "Geografi Tingkatan 1 Bab 1 & 2: Arah dan Kedudukan"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "bearing sudutan"
+          ],
+          "hint": "Ia menggunakan tempat lain (perpustakaan) sebagai titik rujukan."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "garis bujur mutlak",
+            "skala penyata"
+          ],
+          "hint": "Ia menggunakan tempat lain (perpustakaan) sebagai titik rujukan."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Ia menggunakan tempat lain (perpustakaan) sebagai titik rujukan."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q5_prac_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Apabila kita menerangkan letak sesuatu tempat berbanding tempat lain, apakah maksud titik rujukan?",
+            "options": [
+              "Objek atau tempat utama yang dijadikan panduan menentukan kedudukan tempat lain",
+              "Garisan yang membahagikan hemisfera utara dan selatan",
+              "Alat untuk menyukat kelajuan angin",
+              "Jarak perjalanan dalam kilometer sahaja"
+            ]
+          },
+          "acceptedAnswers": [
+            "Objek atau tempat utama yang dijadikan panduan menentukan kedudukan tempat lain"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Garisan yang membahagikan hemisfera utara dan selatan"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Alat untuk menyukat kelajuan angin",
+                "Jarak perjalanan dalam kilometer sahaja"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q5_prac_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Antara berikut, yang manakah menerangkan letak sesuatu benda berbanding benda lain di dalam kelas?",
+            "options": [
+              "Meja Joseph berada di hadapan papan putih",
+              "Johor Bahru terletak pada latitud 1 darjah Utara",
+              "Bearing rumah ialah 135 darjah",
+              "Suhu bilik ialah 25 darjah Celsius"
+            ]
+          },
+          "acceptedAnswers": [
+            "Meja Joseph berada di hadapan papan putih"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Johor Bahru terletak pada latitud 1 darjah Utara"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Bearing rumah ialah 135 darjah",
+                "Suhu bilik ialah 25 darjah Celsius"
               ]
             },
             {

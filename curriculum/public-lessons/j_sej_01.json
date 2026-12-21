@@ -69,182 +69,6 @@
       }
     },
     {
-      "questionId": "q2_prac",
-      "role": "practice",
-      "preStep": "Sumber primer belum diolah atau dicetak semula.",
-      "prompt": {
-        "kind": "choice",
-        "text": "Manakah antara berikut merupakan contoh sumber primer?",
-        "options": [
-          "Artifak tembikar purba yang ditemui ahli arkeologi",
-          "Buku teks Sejarah Tahun 4 di sekolah",
-          "Majalah pendidikan yang dibeli di kedai",
-          "Ensiklopedia sejarah di perpustakaan"
-        ],
-        "visual": {
-          "kind": "context-scene",
-          "caption": "Bezakan bahan asli (sumber primer) daripada buku moden (sumber sekunder).",
-          "params": {
-            "scene": "timeline-scroll"
-          }
-        },
-        "support": {
-          "audioText": "Manakah antara berikut merupakan contoh sumber primer?",
-          "englishGuide": "Which of the following is an example of a primary source?",
-          "glossary": [
-            {
-              "term": "sumber primer",
-              "en": "primary source (original)"
-            },
-            {
-              "term": "artifak",
-              "en": "artifact"
-            },
-            {
-              "term": "tembikar purba",
-              "en": "ancient pottery"
-            },
-            {
-              "term": "diolah",
-              "en": "processed / rewritten"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "questionId": "q3_prac",
-      "role": "practice",
-      "preStep": "Cari bahan yang ditulis berdasarkan kajian sumber asal.",
-      "prompt": {
-        "kind": "choice",
-        "text": "Manakah antara berikut ialah sumber sekunder?",
-        "options": [
-          "Buku teks Sejarah yang digunakan oleh murid",
-          "Fosil tumbuhan purba",
-          "Manuskrip lama tulisan tangan asal",
-          "Syiling emas asli dari kapal karam"
-        ],
-        "visual": {
-          "kind": "context-scene",
-          "caption": "Sumber sekunder ialah penulisan atau bahan yang telah diolah.",
-          "params": {
-            "scene": "library"
-          }
-        },
-        "support": {
-          "audioText": "Manakah antara berikut ialah sumber sekunder?",
-          "englishGuide": "Which of the following is a secondary source?",
-          "glossary": [
-            {
-              "term": "sumber sekunder",
-              "en": "secondary source"
-            },
-            {
-              "term": "buku teks",
-              "en": "textbook"
-            },
-            {
-              "term": "manuskrip",
-              "en": "manuscript"
-            },
-            {
-              "term": "syiling",
-              "en": "coin"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "questionId": "q4_prac",
-      "role": "practice",
-      "preStep": "Padankan aktiviti menemu bual orang sumber dengan kaedahnya.",
-      "prompt": {
-        "kind": "choice",
-        "text": "John menemu bual datuknya tentang kehidupan di kampung pada tahun 1960-an. Apakah kaedah penyelidikan sejarah ini?",
-        "options": [
-          "Kaedah lisan",
-          "Kaedah arkeologi",
-          "Kaedah makmal kimia",
-          "Kaedah satelit"
-        ],
-        "visual": {
-          "kind": "context-scene",
-          "caption": "Ingat tiga kaedah penyelidikan sejarah: lisan, bertulis dan arkeologi.",
-          "params": {
-            "scene": "timeline-scroll"
-          }
-        },
-        "support": {
-          "audioText": "John menemu bual datuknya tentang kehidupan di kampung pada tahun seribu sembilan ratus enam puluhan. Apakah kaedah penyelidikan sejarah ini?",
-          "englishGuide": "John interviews his grandfather about village life in the 1960s. What historical research method is this?",
-          "glossary": [
-            {
-              "term": "menemu bual",
-              "en": "to interview"
-            },
-            {
-              "term": "kaedah penyelidikan",
-              "en": "research method"
-            },
-            {
-              "term": "lisan",
-              "en": "oral / spoken"
-            },
-            {
-              "term": "arkeologi",
-              "en": "archaeology"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "questionId": "q5_prac",
-      "role": "practice",
-      "preStep": "Semak unit masa pada garis masa sejarah (dekad, abad dan alaf).",
-      "prompt": {
-        "kind": "choice",
-        "text": "Berapakah tempoh masa bagi satu dekad?",
-        "options": [
-          "10 tahun",
-          "100 tahun",
-          "1000 tahun",
-          "5 tahun"
-        ],
-        "visual": {
-          "kind": "context-scene",
-          "caption": "Semak unit masa dalam garis masa sejarah.",
-          "params": {
-            "scene": "timeline-scroll"
-          }
-        },
-        "support": {
-          "audioText": "Berapakah tempoh masa bagi satu dekad?",
-          "englishGuide": "How long is one decade (dekad)?",
-          "glossary": [
-            {
-              "term": "tempoh masa",
-              "en": "duration / period of time"
-            },
-            {
-              "term": "dekad",
-              "en": "decade"
-            },
-            {
-              "term": "abad",
-              "en": "century"
-            },
-            {
-              "term": "alaf",
-              "en": "millennium"
-            }
-          ]
-        }
-      }
-    },
-    {
       "questionId": "q6_str",
       "role": "stretch",
       "preStep": "Fikirkan bagaimana peristiwa sejarah disusun dari dahulu hingga kini.",
@@ -756,6 +580,182 @@
           "params": {
             "scene": "timeline-scroll"
           }
+        }
+      }
+    },
+    {
+      "questionId": "q2_prac",
+      "role": "practice",
+      "preStep": "Sumber primer belum diolah atau dicetak semula.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Manakah antara berikut merupakan contoh sumber primer?",
+        "options": [
+          "Artifak tembikar purba yang ditemui ahli arkeologi",
+          "Buku teks Sejarah Tahun 4 di sekolah",
+          "Majalah pendidikan yang dibeli di kedai",
+          "Ensiklopedia sejarah di perpustakaan"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bezakan bahan asli (sumber primer) daripada buku moden (sumber sekunder).",
+          "params": {
+            "scene": "timeline-scroll"
+          }
+        },
+        "support": {
+          "audioText": "Manakah antara berikut merupakan contoh sumber primer?",
+          "englishGuide": "Which of the following is an example of a primary source?",
+          "glossary": [
+            {
+              "term": "sumber primer",
+              "en": "primary source (original)"
+            },
+            {
+              "term": "artifak",
+              "en": "artifact"
+            },
+            {
+              "term": "tembikar purba",
+              "en": "ancient pottery"
+            },
+            {
+              "term": "diolah",
+              "en": "processed / rewritten"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "q3_prac",
+      "role": "practice",
+      "preStep": "Cari bahan yang ditulis berdasarkan kajian sumber asal.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Manakah antara berikut ialah sumber sekunder?",
+        "options": [
+          "Buku teks Sejarah yang digunakan oleh murid",
+          "Fosil tumbuhan purba",
+          "Manuskrip lama tulisan tangan asal",
+          "Syiling emas asli dari kapal karam"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Sumber sekunder ialah penulisan atau bahan yang telah diolah.",
+          "params": {
+            "scene": "library"
+          }
+        },
+        "support": {
+          "audioText": "Manakah antara berikut ialah sumber sekunder?",
+          "englishGuide": "Which of the following is a secondary source?",
+          "glossary": [
+            {
+              "term": "sumber sekunder",
+              "en": "secondary source"
+            },
+            {
+              "term": "buku teks",
+              "en": "textbook"
+            },
+            {
+              "term": "manuskrip",
+              "en": "manuscript"
+            },
+            {
+              "term": "syiling",
+              "en": "coin"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "q4_prac",
+      "role": "practice",
+      "preStep": "Padankan aktiviti menemu bual orang sumber dengan kaedahnya.",
+      "prompt": {
+        "kind": "choice",
+        "text": "John menemu bual datuknya tentang kehidupan di kampung pada tahun 1960-an. Apakah kaedah penyelidikan sejarah ini?",
+        "options": [
+          "Kaedah lisan",
+          "Kaedah arkeologi",
+          "Kaedah makmal kimia",
+          "Kaedah satelit"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Ingat tiga kaedah penyelidikan sejarah: lisan, bertulis dan arkeologi.",
+          "params": {
+            "scene": "timeline-scroll"
+          }
+        },
+        "support": {
+          "audioText": "John menemu bual datuknya tentang kehidupan di kampung pada tahun seribu sembilan ratus enam puluhan. Apakah kaedah penyelidikan sejarah ini?",
+          "englishGuide": "John interviews his grandfather about village life in the 1960s. What historical research method is this?",
+          "glossary": [
+            {
+              "term": "menemu bual",
+              "en": "to interview"
+            },
+            {
+              "term": "kaedah penyelidikan",
+              "en": "research method"
+            },
+            {
+              "term": "lisan",
+              "en": "oral / spoken"
+            },
+            {
+              "term": "arkeologi",
+              "en": "archaeology"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "q5_prac",
+      "role": "practice",
+      "preStep": "Semak unit masa pada garis masa sejarah (dekad, abad dan alaf).",
+      "prompt": {
+        "kind": "choice",
+        "text": "Berapakah tempoh masa bagi satu dekad?",
+        "options": [
+          "10 tahun",
+          "100 tahun",
+          "1000 tahun",
+          "5 tahun"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Semak unit masa dalam garis masa sejarah.",
+          "params": {
+            "scene": "timeline-scroll"
+          }
+        },
+        "support": {
+          "audioText": "Berapakah tempoh masa bagi satu dekad?",
+          "englishGuide": "How long is one decade (dekad)?",
+          "glossary": [
+            {
+              "term": "tempoh masa",
+              "en": "duration / period of time"
+            },
+            {
+              "term": "dekad",
+              "en": "decade"
+            },
+            {
+              "term": "abad",
+              "en": "century"
+            },
+            {
+              "term": "alaf",
+              "en": "millennium"
+            }
+          ]
         }
       }
     },

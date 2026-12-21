@@ -51,94 +51,6 @@
       }
     },
     {
-      "questionId": "q2_prac",
-      "role": "practice",
-      "preStep": "Look for the technique that finds repeating trends or similarities.",
-      "prompt": {
-        "kind": "choice",
-        "text": "A student notices that every even number in binary ends with the digit 0. Which Computational Thinking technique did they use?",
-        "options": [
-          "Pattern Recognition (Pengecaman Corak)",
-          "Abstraction",
-          "Decomposition",
-          "Debugging hardware"
-        ],
-        "visual": {
-          "kind": "context-scene",
-          "caption": "Spot similarities or repeating rules across examples.",
-          "params": {
-            "scene": "mini-builder"
-          }
-        }
-      }
-    },
-    {
-      "questionId": "q3_prac",
-      "role": "practice",
-      "preStep": "A transit map hides tiny side streets so passengers only see stations and lines.",
-      "prompt": {
-        "kind": "choice",
-        "text": "An MRT train map shows only station names and coloured lines, leaving out trees, buildings, and parked cars. Which CT technique is this?",
-        "options": [
-          "Abstraction (Peniskalaan)",
-          "Decomposition",
-          "Binary multiplication",
-          "Audio sampling"
-        ],
-        "visual": {
-          "kind": "context-scene",
-          "caption": "Keep only important details and ignore unnecessary clutter.",
-          "params": {
-            "scene": "compass-map"
-          }
-        }
-      }
-    },
-    {
-      "questionId": "q4_prac",
-      "role": "practice",
-      "preStep": "Remember the two digits used in the binary number system.",
-      "prompt": {
-        "kind": "choice",
-        "text": "Which digits are used in the binary (base 2) number system?",
-        "options": [
-          "Only 0 and 1",
-          "0 through 9",
-          "1 through 10",
-          "A through F only"
-        ],
-        "visual": {
-          "kind": "context-scene",
-          "caption": "Binary (base 2) uses switches that are OFF or ON.",
-          "params": {
-            "scene": "mini-builder"
-          }
-        }
-      }
-    },
-    {
-      "questionId": "q5_prac",
-      "role": "practice",
-      "preStep": "Match each 1 in 0101 to its place value (8, 4, 2, 1) and add them.",
-      "prompt": {
-        "kind": "choice",
-        "text": "What is the decimal (base 10) value of the 4-bit binary number 0101?",
-        "options": [
-          "5",
-          "4",
-          "6",
-          "10"
-        ],
-        "visual": {
-          "kind": "context-scene",
-          "caption": "Use place values 8, 4, 2, 1 to convert binary to decimal.",
-          "params": {
-            "scene": "mini-builder"
-          }
-        }
-      }
-    },
-    {
       "questionId": "q6_str",
       "role": "stretch",
       "preStep": "Ask: which values from 8, 4, 2, 1 add up to 9?",
@@ -416,6 +328,94 @@
         "visual": {
           "kind": "context-scene",
           "caption": "Build the number from the biggest place value down.",
+          "params": {
+            "scene": "mini-builder"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q2_prac",
+      "role": "practice",
+      "preStep": "Look for the technique that finds repeating trends or similarities.",
+      "prompt": {
+        "kind": "choice",
+        "text": "A student notices that every even number in binary ends with the digit 0. Which Computational Thinking technique did they use?",
+        "options": [
+          "Pattern Recognition (Pengecaman Corak)",
+          "Abstraction",
+          "Decomposition",
+          "Debugging hardware"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Spot similarities or repeating rules across examples.",
+          "params": {
+            "scene": "mini-builder"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q3_prac",
+      "role": "practice",
+      "preStep": "A transit map hides tiny side streets so passengers only see stations and lines.",
+      "prompt": {
+        "kind": "choice",
+        "text": "An MRT train map shows only station names and coloured lines, leaving out trees, buildings, and parked cars. Which CT technique is this?",
+        "options": [
+          "Abstraction (Peniskalaan)",
+          "Decomposition",
+          "Binary multiplication",
+          "Audio sampling"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Keep only important details and ignore unnecessary clutter.",
+          "params": {
+            "scene": "compass-map"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q4_prac",
+      "role": "practice",
+      "preStep": "Remember the two digits used in the binary number system.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Which digits are used in the binary (base 2) number system?",
+        "options": [
+          "Only 0 and 1",
+          "0 through 9",
+          "1 through 10",
+          "A through F only"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Binary (base 2) uses switches that are OFF or ON.",
+          "params": {
+            "scene": "mini-builder"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q5_prac",
+      "role": "practice",
+      "preStep": "Match each 1 in 0101 to its place value (8, 4, 2, 1) and add them.",
+      "prompt": {
+        "kind": "choice",
+        "text": "What is the decimal (base 10) value of the 4-bit binary number 0101?",
+        "options": [
+          "5",
+          "4",
+          "6",
+          "10"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Use place values 8, 4, 2, 1 to convert binary to decimal.",
           "params": {
             "scene": "mini-builder"
           }

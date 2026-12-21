@@ -69,158 +69,6 @@
       }
     },
     {
-      "questionId": "q2_prac",
-      "role": "practice",
-      "preStep": "Gabungkan arah Utara dan Timur untuk menamakan arah di tengah-tengahnya.",
-      "prompt": {
-        "kind": "choice",
-        "text": "Apakah nama arah mata angin perantaraan yang terletak di antara Utara dan Timur?",
-        "options": [
-          "Timur Laut",
-          "Tenggara",
-          "Barat Daya",
-          "Barat Laut"
-        ],
-        "visual": {
-          "kind": "context-scene",
-          "caption": "Kenal pasti arah perantaraan di antara dua arah utama.",
-          "params": {
-            "scene": "compass-map"
-          }
-        },
-        "support": {
-          "audioText": "Apakah nama arah mata angin perantaraan yang terletak di antara Utara dan Timur?",
-          "englishGuide": "What is the intercardinal direction located between North and East?",
-          "glossary": [
-            {
-              "term": "arah perantaraan",
-              "en": "intercardinal direction"
-            },
-            {
-              "term": "terletak di antara",
-              "en": "located between"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "questionId": "q3_prac",
-      "role": "practice",
-      "preStep": "Ukur bearing sudutan mengikut pusingan jam bermula dari Utara (0 darjah).",
-      "prompt": {
-        "kind": "choice",
-        "text": "Berapakah nilai bearing sudutan bagi arah Timur?",
-        "options": [
-          "90 darjah",
-          "180 darjah",
-          "270 darjah",
-          "45 darjah"
-        ],
-        "visual": {
-          "kind": "context-scene",
-          "caption": "Bearing sudutan diukur mengikut pusingan jam bermula dari Utara (0 darjah).",
-          "params": {
-            "scene": "compass-map"
-          }
-        },
-        "support": {
-          "audioText": "Berapakah nilai bearing sudutan bagi arah Timur?",
-          "englishGuide": "What is the compass bearing value for East (Timur)?",
-          "glossary": [
-            {
-              "term": "bearing sudutan",
-              "en": "azimuth / compass bearing"
-            },
-            {
-              "term": "pusingan jam",
-              "en": "clockwise"
-            },
-            {
-              "term": "darjah",
-              "en": "degrees"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "questionId": "q4_prac",
-      "role": "practice",
-      "preStep": "Fikirkan objek yang boleh mengganggu tarikan magnet jarum kompas.",
-      "prompt": {
-        "kind": "choice",
-        "text": "Mengapakah kita perlu menjauhkan kompas magnetik daripada pagar besi semasa menentukan arah?",
-        "options": [
-          "Objek besi boleh mengganggu tarikan magnet dan memesongkan jarum kompas",
-          "Pagar besi menyebabkan kaca kompas mencair",
-          "Kompas hanya berfungsi di dalam bilik gelap",
-          "Objek besi menukar arah Utara menjadi Timur"
-        ],
-        "visual": {
-          "kind": "context-scene",
-          "caption": "Kompas magnetik mesti dijauhkan daripada objek besi supaya jarumnya tepat.",
-          "params": {
-            "scene": "compass-map"
-          }
-        },
-        "support": {
-          "audioText": "Mengapakah kita perlu menjauhkan kompas magnetik daripada pagar besi semasa menentukan arah?",
-          "englishGuide": "Why must we keep a magnetic compass away from iron fences when finding direction?",
-          "glossary": [
-            {
-              "term": "kompas magnetik",
-              "en": "magnetic compass"
-            },
-            {
-              "term": "pagar besi",
-              "en": "iron fence"
-            },
-            {
-              "term": "memesongkan",
-              "en": "to deflect / throw off"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "questionId": "q5_prac",
-      "role": "practice",
-      "preStep": "Fikirkan jenis kedudukan yang menggunakan tempat lain sebagai titik rujukan (kiri, kanan, hadapan).",
-      "prompt": {
-        "kind": "choice",
-        "text": "\"Kantin sekolah terletak di sebelah kanan perpustakaan.\" Pernyataan ini merujuk kepada ____.",
-        "options": [
-          "kedudukan relatif",
-          "bearing sudutan",
-          "garis bujur mutlak",
-          "skala penyata"
-        ],
-        "visual": {
-          "kind": "context-scene",
-          "caption": "Bezakan kedudukan relatif dengan kedudukan mutlak.",
-          "params": {
-            "scene": "compass-map"
-          }
-        },
-        "support": {
-          "audioText": "Kantin sekolah terletak di sebelah kanan perpustakaan. Pernyataan ini merujuk kepada, tempat kosong.",
-          "englishGuide": "\"The school canteen is to the right of the library.\" This statement refers to ____.",
-          "glossary": [
-            {
-              "term": "titik rujukan",
-              "en": "reference point"
-            },
-            {
-              "term": "sebelah kanan",
-              "en": "on the right side"
-            }
-          ]
-        }
-      }
-    },
-    {
       "questionId": "q6_str",
       "role": "stretch",
       "preStep": "Ingat garisan latitud 0 darjah yang membahagikan bumi kepada dua hemisfera.",
@@ -749,6 +597,158 @@
           "params": {
             "scene": "compass-map"
           }
+        }
+      }
+    },
+    {
+      "questionId": "q2_prac",
+      "role": "practice",
+      "preStep": "Gabungkan arah Utara dan Timur untuk menamakan arah di tengah-tengahnya.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Apakah nama arah mata angin perantaraan yang terletak di antara Utara dan Timur?",
+        "options": [
+          "Timur Laut",
+          "Tenggara",
+          "Barat Daya",
+          "Barat Laut"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Kenal pasti arah perantaraan di antara dua arah utama.",
+          "params": {
+            "scene": "compass-map"
+          }
+        },
+        "support": {
+          "audioText": "Apakah nama arah mata angin perantaraan yang terletak di antara Utara dan Timur?",
+          "englishGuide": "What is the intercardinal direction located between North and East?",
+          "glossary": [
+            {
+              "term": "arah perantaraan",
+              "en": "intercardinal direction"
+            },
+            {
+              "term": "terletak di antara",
+              "en": "located between"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "q3_prac",
+      "role": "practice",
+      "preStep": "Ukur bearing sudutan mengikut pusingan jam bermula dari Utara (0 darjah).",
+      "prompt": {
+        "kind": "choice",
+        "text": "Berapakah nilai bearing sudutan bagi arah Timur?",
+        "options": [
+          "90 darjah",
+          "180 darjah",
+          "270 darjah",
+          "45 darjah"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bearing sudutan diukur mengikut pusingan jam bermula dari Utara (0 darjah).",
+          "params": {
+            "scene": "compass-map"
+          }
+        },
+        "support": {
+          "audioText": "Berapakah nilai bearing sudutan bagi arah Timur?",
+          "englishGuide": "What is the compass bearing value for East (Timur)?",
+          "glossary": [
+            {
+              "term": "bearing sudutan",
+              "en": "azimuth / compass bearing"
+            },
+            {
+              "term": "pusingan jam",
+              "en": "clockwise"
+            },
+            {
+              "term": "darjah",
+              "en": "degrees"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "q4_prac",
+      "role": "practice",
+      "preStep": "Fikirkan objek yang boleh mengganggu tarikan magnet jarum kompas.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Mengapakah kita perlu menjauhkan kompas magnetik daripada pagar besi semasa menentukan arah?",
+        "options": [
+          "Objek besi boleh mengganggu tarikan magnet dan memesongkan jarum kompas",
+          "Pagar besi menyebabkan kaca kompas mencair",
+          "Kompas hanya berfungsi di dalam bilik gelap",
+          "Objek besi menukar arah Utara menjadi Timur"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Kompas magnetik mesti dijauhkan daripada objek besi supaya jarumnya tepat.",
+          "params": {
+            "scene": "compass-map"
+          }
+        },
+        "support": {
+          "audioText": "Mengapakah kita perlu menjauhkan kompas magnetik daripada pagar besi semasa menentukan arah?",
+          "englishGuide": "Why must we keep a magnetic compass away from iron fences when finding direction?",
+          "glossary": [
+            {
+              "term": "kompas magnetik",
+              "en": "magnetic compass"
+            },
+            {
+              "term": "pagar besi",
+              "en": "iron fence"
+            },
+            {
+              "term": "memesongkan",
+              "en": "to deflect / throw off"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "questionId": "q5_prac",
+      "role": "practice",
+      "preStep": "Fikirkan jenis kedudukan yang menggunakan tempat lain sebagai titik rujukan (kiri, kanan, hadapan).",
+      "prompt": {
+        "kind": "choice",
+        "text": "\"Kantin sekolah terletak di sebelah kanan perpustakaan.\" Pernyataan ini merujuk kepada ____.",
+        "options": [
+          "kedudukan relatif",
+          "bearing sudutan",
+          "garis bujur mutlak",
+          "skala penyata"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bezakan kedudukan relatif dengan kedudukan mutlak.",
+          "params": {
+            "scene": "compass-map"
+          }
+        },
+        "support": {
+          "audioText": "Kantin sekolah terletak di sebelah kanan perpustakaan. Pernyataan ini merujuk kepada, tempat kosong.",
+          "englishGuide": "\"The school canteen is to the right of the library.\" This statement refers to ____.",
+          "glossary": [
+            {
+              "term": "titik rujukan",
+              "en": "reference point"
+            },
+            {
+              "term": "sebelah kanan",
+              "en": "on the right side"
+            }
+          ]
         }
       }
     },

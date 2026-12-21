@@ -123,426 +123,6 @@
       ]
     },
     {
-      "questionId": "q2_prac",
-      "tag": "practice",
-      "acceptedAnswers": [
-        "An ergonomic study chair"
-      ],
-      "tutorNote": {
-        "rationale": "Tests concrete vs abstract design classification.",
-        "source": "RBT Tingkatan 1 Bab 1: Pengenalan Kepada Reka Bentuk dan Teknologi"
-      },
-      "rescueCards": [
-        {
-          "misconceptionId": "close_distractor",
-          "match": [
-            "A bus timetable service"
-          ],
-          "hint": "Look for a physical object you can see and touch."
-        },
-        {
-          "misconceptionId": "concept_mixup",
-          "match": [
-            "A school library borrowing rule",
-            "A spoken customer greeting"
-          ],
-          "hint": "Look for a physical object you can see and touch."
-        },
-        {
-          "misconceptionId": "default",
-          "match": [],
-          "hint": "Look for a physical object you can see and touch."
-        }
-      ],
-      "retryVariants": [
-        {
-          "variantId": "q2_prac_v1",
-          "prompt": {
-            "kind": "choice",
-            "text": "Which of the following is an example of ABSTRACT design (Reka Bentuk Abstrak)?",
-            "options": [
-              "A mobile app user-onboarding flow",
-              "A wooden study desk",
-              "A stainless-steel lunchbox",
-              "A plastic ruler"
-            ]
-          },
-          "acceptedAnswers": [
-            "A mobile app user-onboarding flow"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "close_distractor",
-              "match": [
-                "A wooden study desk"
-              ]
-            },
-            {
-              "misconceptionId": "concept_mixup",
-              "match": [
-                "A stainless-steel lunchbox",
-                "A plastic ruler"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        },
-        {
-          "variantId": "q2_prac_v2",
-          "prompt": {
-            "kind": "choice",
-            "text": "A foldable bicycle helmet belongs to which category of design?",
-            "options": [
-              "Concrete design (physical product)",
-              "Abstract service only",
-              "Pure musical rhythm",
-              "Unbuilt theory"
-            ]
-          },
-          "acceptedAnswers": [
-            "Concrete design (physical product)"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "close_distractor",
-              "match": [
-                "Abstract service only"
-              ]
-            },
-            {
-              "misconceptionId": "concept_mixup",
-              "match": [
-                "Pure musical rhythm",
-                "Unbuilt theory"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "questionId": "q3_prac",
-      "tag": "practice",
-      "acceptedAnswers": [
-        "Texture"
-      ],
-      "tutorNote": {
-        "rationale": "Checks practical application of Design Elements.",
-        "source": "RBT Tingkatan 1 Bab 1: Pengenalan Kepada Reka Bentuk dan Teknologi"
-      },
-      "rescueCards": [
-        {
-          "misconceptionId": "close_distractor",
-          "match": [
-            "Space"
-          ],
-          "hint": "Focus on the surface feel of the rubber grip."
-        },
-        {
-          "misconceptionId": "concept_mixup",
-          "match": [
-            "Harmony",
-            "Repetition"
-          ],
-          "hint": "Focus on the surface feel of the rubber grip."
-        },
-        {
-          "misconceptionId": "default",
-          "match": [],
-          "hint": "Focus on the surface feel of the rubber grip."
-        }
-      ],
-      "retryVariants": [
-        {
-          "variantId": "q3_prac_v1",
-          "prompt": {
-            "kind": "choice",
-            "text": "Using bright yellow and black stripes on a safety barrier relies mainly on which Design Element?",
-            "options": [
-              "Colour",
-              "Weight",
-              "Sound",
-              "Temperature"
-            ]
-          },
-          "acceptedAnswers": [
-            "Colour"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "close_distractor",
-              "match": [
-                "Weight"
-              ]
-            },
-            {
-              "misconceptionId": "concept_mixup",
-              "match": [
-                "Sound",
-                "Temperature"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        },
-        {
-          "variantId": "q3_prac_v2",
-          "prompt": {
-            "kind": "choice",
-            "text": "A 2D flat outline drawn on paper is a \"shape\", whereas a 3D object with volume is called a ____.",
-            "options": [
-              "form",
-              "line",
-              "pause",
-              "shadow"
-            ]
-          },
-          "acceptedAnswers": [
-            "form"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "close_distractor",
-              "match": [
-                "line"
-              ]
-            },
-            {
-              "misconceptionId": "concept_mixup",
-              "match": [
-                "pause",
-                "shadow"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "questionId": "q4_prac",
-      "tag": "practice",
-      "acceptedAnswers": [
-        "To create clear contrast so the text is easy to read"
-      ],
-      "tutorNote": {
-        "rationale": "Checks the Design Principle of Contrast.",
-        "source": "RBT Tingkatan 1 Bab 1: Pengenalan Kepada Reka Bentuk dan Teknologi"
-      },
-      "rescueCards": [
-        {
-          "misconceptionId": "close_distractor",
-          "match": [
-            "To hide the instructions from the user"
-          ],
-          "hint": "Dark on light makes words stand out sharply."
-        },
-        {
-          "misconceptionId": "concept_mixup",
-          "match": [
-            "To make the card heavier",
-            "To remove all white space"
-          ],
-          "hint": "Dark on light makes words stand out sharply."
-        },
-        {
-          "misconceptionId": "default",
-          "match": [],
-          "hint": "Dark on light makes words stand out sharply."
-        }
-      ],
-      "retryVariants": [
-        {
-          "variantId": "q4_prac_v1",
-          "prompt": {
-            "kind": "choice",
-            "text": "When the left and right sides of a bridge look equal in visual weight, which Design Principle is shown?",
-            "options": [
-              "Balance (symmetrical)",
-              "Randomness",
-              "Confusion",
-              "Overcrowding"
-            ]
-          },
-          "acceptedAnswers": [
-            "Balance (symmetrical)"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "close_distractor",
-              "match": [
-                "Randomness"
-              ]
-            },
-            {
-              "misconceptionId": "concept_mixup",
-              "match": [
-                "Confusion",
-                "Overcrowding"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        },
-        {
-          "variantId": "q4_prac_v2",
-          "prompt": {
-            "kind": "choice",
-            "text": "Keeping a product free of unnecessary buttons so users understand it instantly shows the principle of ____.",
-            "options": [
-              "simplicity",
-              "clutter",
-              "distortion",
-              "noise"
-            ]
-          },
-          "acceptedAnswers": [
-            "simplicity"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "close_distractor",
-              "match": [
-                "clutter"
-              ]
-            },
-            {
-              "misconceptionId": "concept_mixup",
-              "match": [
-                "distortion",
-                "noise"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "questionId": "q5_prac",
-      "tag": "practice",
-      "acceptedAnswers": [
-        "Designing an original product that is safe and eco-friendly"
-      ],
-      "tutorNote": {
-        "rationale": "Checks Etika dalam Reka Bentuk (Form 1 RBT).",
-        "source": "RBT Tingkatan 1 Bab 1: Pengenalan Kepada Reka Bentuk dan Teknologi"
-      },
-      "rescueCards": [
-        {
-          "misconceptionId": "close_distractor",
-          "match": [
-            "Copying another company logo and selling it as your own"
-          ],
-          "hint": "Ethical designers protect users, the environment, and original creators."
-        },
-        {
-          "misconceptionId": "concept_mixup",
-          "match": [
-            "Using toxic paint to cut costs secretly",
-            "Hiding sharp edges inside a toy"
-          ],
-          "hint": "Ethical designers protect users, the environment, and original creators."
-        },
-        {
-          "misconceptionId": "default",
-          "match": [],
-          "hint": "Ethical designers protect users, the environment, and original creators."
-        }
-      ],
-      "retryVariants": [
-        {
-          "variantId": "q5_prac_v1",
-          "prompt": {
-            "kind": "choice",
-            "text": "Why should designers avoid copying another creator patented product?",
-            "options": [
-              "It breaks originality ethics and intellectual property rights",
-              "Because patents only apply to food",
-              "Because copying always makes products stronger",
-              "Because sketches are illegal"
-            ]
-          },
-          "acceptedAnswers": [
-            "It breaks originality ethics and intellectual property rights"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "close_distractor",
-              "match": [
-                "Because patents only apply to food"
-              ]
-            },
-            {
-              "misconceptionId": "concept_mixup",
-              "match": [
-                "Because copying always makes products stronger",
-                "Because sketches are illegal"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        },
-        {
-          "variantId": "q5_prac_v2",
-          "prompt": {
-            "kind": "choice",
-            "text": "Choosing biodegradable packaging for a takeaway box supports which ethical value?",
-            "options": [
-              "Environmental sustainability",
-              "Higher pollution",
-              "Unsafe handling",
-              "Product forgery"
-            ]
-          },
-          "acceptedAnswers": [
-            "Environmental sustainability"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "close_distractor",
-              "match": [
-                "Higher pollution"
-              ]
-            },
-            {
-              "misconceptionId": "concept_mixup",
-              "match": [
-                "Unsafe handling",
-                "Product forgery"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        }
-      ]
-    },
-    {
       "questionId": "q6_str",
       "tag": "stretch",
       "acceptedAnswers": [
@@ -2002,6 +1582,426 @@
               "match": [
                 "It copies another brand",
                 "It uses no electricity"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q2_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "An ergonomic study chair"
+      ],
+      "tutorNote": {
+        "rationale": "Tests concrete vs abstract design classification.",
+        "source": "RBT Tingkatan 1 Bab 1: Pengenalan Kepada Reka Bentuk dan Teknologi"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "A bus timetable service"
+          ],
+          "hint": "Look for a physical object you can see and touch."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "A school library borrowing rule",
+            "A spoken customer greeting"
+          ],
+          "hint": "Look for a physical object you can see and touch."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Look for a physical object you can see and touch."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q2_prac_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which of the following is an example of ABSTRACT design (Reka Bentuk Abstrak)?",
+            "options": [
+              "A mobile app user-onboarding flow",
+              "A wooden study desk",
+              "A stainless-steel lunchbox",
+              "A plastic ruler"
+            ]
+          },
+          "acceptedAnswers": [
+            "A mobile app user-onboarding flow"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "A wooden study desk"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "A stainless-steel lunchbox",
+                "A plastic ruler"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q2_prac_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "A foldable bicycle helmet belongs to which category of design?",
+            "options": [
+              "Concrete design (physical product)",
+              "Abstract service only",
+              "Pure musical rhythm",
+              "Unbuilt theory"
+            ]
+          },
+          "acceptedAnswers": [
+            "Concrete design (physical product)"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Abstract service only"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Pure musical rhythm",
+                "Unbuilt theory"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q3_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Texture"
+      ],
+      "tutorNote": {
+        "rationale": "Checks practical application of Design Elements.",
+        "source": "RBT Tingkatan 1 Bab 1: Pengenalan Kepada Reka Bentuk dan Teknologi"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Space"
+          ],
+          "hint": "Focus on the surface feel of the rubber grip."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Harmony",
+            "Repetition"
+          ],
+          "hint": "Focus on the surface feel of the rubber grip."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Focus on the surface feel of the rubber grip."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q3_prac_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Using bright yellow and black stripes on a safety barrier relies mainly on which Design Element?",
+            "options": [
+              "Colour",
+              "Weight",
+              "Sound",
+              "Temperature"
+            ]
+          },
+          "acceptedAnswers": [
+            "Colour"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Weight"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Sound",
+                "Temperature"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q3_prac_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "A 2D flat outline drawn on paper is a \"shape\", whereas a 3D object with volume is called a ____.",
+            "options": [
+              "form",
+              "line",
+              "pause",
+              "shadow"
+            ]
+          },
+          "acceptedAnswers": [
+            "form"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "line"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "pause",
+                "shadow"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q4_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "To create clear contrast so the text is easy to read"
+      ],
+      "tutorNote": {
+        "rationale": "Checks the Design Principle of Contrast.",
+        "source": "RBT Tingkatan 1 Bab 1: Pengenalan Kepada Reka Bentuk dan Teknologi"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "To hide the instructions from the user"
+          ],
+          "hint": "Dark on light makes words stand out sharply."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "To make the card heavier",
+            "To remove all white space"
+          ],
+          "hint": "Dark on light makes words stand out sharply."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Dark on light makes words stand out sharply."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q4_prac_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "When the left and right sides of a bridge look equal in visual weight, which Design Principle is shown?",
+            "options": [
+              "Balance (symmetrical)",
+              "Randomness",
+              "Confusion",
+              "Overcrowding"
+            ]
+          },
+          "acceptedAnswers": [
+            "Balance (symmetrical)"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Randomness"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Confusion",
+                "Overcrowding"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q4_prac_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Keeping a product free of unnecessary buttons so users understand it instantly shows the principle of ____.",
+            "options": [
+              "simplicity",
+              "clutter",
+              "distortion",
+              "noise"
+            ]
+          },
+          "acceptedAnswers": [
+            "simplicity"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "clutter"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "distortion",
+                "noise"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q5_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Designing an original product that is safe and eco-friendly"
+      ],
+      "tutorNote": {
+        "rationale": "Checks Etika dalam Reka Bentuk (Form 1 RBT).",
+        "source": "RBT Tingkatan 1 Bab 1: Pengenalan Kepada Reka Bentuk dan Teknologi"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Copying another company logo and selling it as your own"
+          ],
+          "hint": "Ethical designers protect users, the environment, and original creators."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Using toxic paint to cut costs secretly",
+            "Hiding sharp edges inside a toy"
+          ],
+          "hint": "Ethical designers protect users, the environment, and original creators."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Ethical designers protect users, the environment, and original creators."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q5_prac_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Why should designers avoid copying another creator patented product?",
+            "options": [
+              "It breaks originality ethics and intellectual property rights",
+              "Because patents only apply to food",
+              "Because copying always makes products stronger",
+              "Because sketches are illegal"
+            ]
+          },
+          "acceptedAnswers": [
+            "It breaks originality ethics and intellectual property rights"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Because patents only apply to food"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Because copying always makes products stronger",
+                "Because sketches are illegal"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q5_prac_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Choosing biodegradable packaging for a takeaway box supports which ethical value?",
+            "options": [
+              "Environmental sustainability",
+              "Higher pollution",
+              "Unsafe handling",
+              "Product forgery"
+            ]
+          },
+          "acceptedAnswers": [
+            "Environmental sustainability"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Higher pollution"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Unsafe handling",
+                "Product forgery"
               ]
             },
             {

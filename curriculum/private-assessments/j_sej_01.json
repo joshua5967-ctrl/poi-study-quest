@@ -123,426 +123,6 @@
       ]
     },
     {
-      "questionId": "q2_prac",
-      "tag": "practice",
-      "acceptedAnswers": [
-        "Artifak tembikar purba yang ditemui ahli arkeologi"
-      ],
-      "tutorNote": {
-        "rationale": "Tests identification of primary historical sources.",
-        "source": "Buku Teks Sejarah Tahun 4 Unit 1: Mengenali Sejarah"
-      },
-      "rescueCards": [
-        {
-          "misconceptionId": "close_distractor",
-          "match": [
-            "Buku teks Sejarah Tahun 4 di sekolah"
-          ],
-          "hint": "Pilih bahan asli dari zaman dahulu yang belum diolah."
-        },
-        {
-          "misconceptionId": "concept_mixup",
-          "match": [
-            "Majalah pendidikan yang dibeli di kedai",
-            "Ensiklopedia sejarah di perpustakaan"
-          ],
-          "hint": "Pilih bahan asli dari zaman dahulu yang belum diolah."
-        },
-        {
-          "misconceptionId": "default",
-          "match": [],
-          "hint": "Pilih bahan asli dari zaman dahulu yang belum diolah."
-        }
-      ],
-      "retryVariants": [
-        {
-          "variantId": "q2_prac_v1",
-          "prompt": {
-            "kind": "choice",
-            "text": "Pilih satu contoh sumber primer sejarah:",
-            "options": [
-              "Batu bersurat asli dari zaman silam",
-              "Akhbar harian yang merumus sejarah",
-              "Buku cerita sejarah moden",
-              "Risalah pelancongan muzium"
-            ]
-          },
-          "acceptedAnswers": [
-            "Batu bersurat asli dari zaman silam"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "close_distractor",
-              "match": [
-                "Akhbar harian yang merumus sejarah"
-              ]
-            },
-            {
-              "misconceptionId": "concept_mixup",
-              "match": [
-                "Buku cerita sejarah moden",
-                "Risalah pelancongan muzium"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        },
-        {
-          "variantId": "q2_prac_v2",
-          "prompt": {
-            "kind": "choice",
-            "text": "Bahan manakah dikelaskan sebagai sumber primer?",
-            "options": [
-              "Fosil tulang haiwan purba",
-              "Buku rujukan ulang kaji murid",
-              "Majalah bulanan sekolah",
-              "Kamus bergambar bahasa Melayu"
-            ]
-          },
-          "acceptedAnswers": [
-            "Fosil tulang haiwan purba"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "close_distractor",
-              "match": [
-                "Buku rujukan ulang kaji murid"
-              ]
-            },
-            {
-              "misconceptionId": "concept_mixup",
-              "match": [
-                "Majalah bulanan sekolah",
-                "Kamus bergambar bahasa Melayu"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "questionId": "q3_prac",
-      "tag": "practice",
-      "acceptedAnswers": [
-        "Buku teks Sejarah yang digunakan oleh murid"
-      ],
-      "tutorNote": {
-        "rationale": "Tests identification of secondary historical sources.",
-        "source": "Buku Teks Sejarah Tahun 4 Unit 1: Mengenali Sejarah"
-      },
-      "rescueCards": [
-        {
-          "misconceptionId": "close_distractor",
-          "match": [
-            "Fosil tumbuhan purba"
-          ],
-          "hint": "Buku teks ditulis oleh pengarang berdasarkan kajian sejarah."
-        },
-        {
-          "misconceptionId": "concept_mixup",
-          "match": [
-            "Manuskrip lama tulisan tangan asal",
-            "Syiling emas asli dari kapal karam"
-          ],
-          "hint": "Buku teks ditulis oleh pengarang berdasarkan kajian sejarah."
-        },
-        {
-          "misconceptionId": "default",
-          "match": [],
-          "hint": "Buku teks ditulis oleh pengarang berdasarkan kajian sejarah."
-        }
-      ],
-      "retryVariants": [
-        {
-          "variantId": "q3_prac_v1",
-          "prompt": {
-            "kind": "choice",
-            "text": "Antara berikut, yang manakah sumber sekunder?",
-            "options": [
-              "Majalah sejarah yang menerangkan zaman Kesultanan Melaka",
-              "Batu bersurat asli Terengganu",
-              "Fosil cengkerang purba",
-              "Keris pusaka asli zaman dahulu"
-            ]
-          },
-          "acceptedAnswers": [
-            "Majalah sejarah yang menerangkan zaman Kesultanan Melaka"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "close_distractor",
-              "match": [
-                "Batu bersurat asli Terengganu"
-              ]
-            },
-            {
-              "misconceptionId": "concept_mixup",
-              "match": [
-                "Fosil cengkerang purba",
-                "Keris pusaka asli zaman dahulu"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        },
-        {
-          "variantId": "q3_prac_v2",
-          "prompt": {
-            "kind": "choice",
-            "text": "Pilih contoh sumber sekunder di perpustakaan:",
-            "options": [
-              "Ensiklopedia tamadun awal manusia",
-              "Tembikar asal dari tapak arkeologi",
-              "Diari tulisan tangan seorang tokoh silam",
-              "Cap mohor asli kerajaan lama"
-            ]
-          },
-          "acceptedAnswers": [
-            "Ensiklopedia tamadun awal manusia"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "close_distractor",
-              "match": [
-                "Tembikar asal dari tapak arkeologi"
-              ]
-            },
-            {
-              "misconceptionId": "concept_mixup",
-              "match": [
-                "Diari tulisan tangan seorang tokoh silam",
-                "Cap mohor asli kerajaan lama"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "questionId": "q4_prac",
-      "tag": "practice",
-      "acceptedAnswers": [
-        "Kaedah lisan"
-      ],
-      "tutorNote": {
-        "rationale": "Checks the three Year 4 historical research methods.",
-        "source": "Buku Teks Sejarah Tahun 4 Unit 1: Mengenali Sejarah"
-      },
-      "rescueCards": [
-        {
-          "misconceptionId": "close_distractor",
-          "match": [
-            "Kaedah arkeologi"
-          ],
-          "hint": "Menemu bual dan mendengar cerita daripada tokoh ialah kaedah melalui percakapan."
-        },
-        {
-          "misconceptionId": "concept_mixup",
-          "match": [
-            "Kaedah makmal kimia",
-            "Kaedah satelit"
-          ],
-          "hint": "Menemu bual dan mendengar cerita daripada tokoh ialah kaedah melalui percakapan."
-        },
-        {
-          "misconceptionId": "default",
-          "match": [],
-          "hint": "Menemu bual dan mendengar cerita daripada tokoh ialah kaedah melalui percakapan."
-        }
-      ],
-      "retryVariants": [
-        {
-          "variantId": "q4_prac_v1",
-          "prompt": {
-            "kind": "choice",
-            "text": "Ahli sejarah menggali tanah di tapak purba untuk mencari artifak. Apakah kaedah ini?",
-            "options": [
-              "Kaedah arkeologi",
-              "Kaedah lisan",
-              "Kaedah lakonan",
-              "Kaedah nyanyian"
-            ]
-          },
-          "acceptedAnswers": [
-            "Kaedah arkeologi"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "close_distractor",
-              "match": [
-                "Kaedah lisan"
-              ]
-            },
-            {
-              "misconceptionId": "concept_mixup",
-              "match": [
-                "Kaedah lakonan",
-                "Kaedah nyanyian"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        },
-        {
-          "variantId": "q4_prac_v2",
-          "prompt": {
-            "kind": "choice",
-            "text": "Murid membaca catatan lama pada batu bersurat dan manuskrip. Apakah kaedah ini?",
-            "options": [
-              "Kaedah bertulis",
-              "Kaedah arkeologi",
-              "Kaedah lisan",
-              "Kaedah sukan"
-            ]
-          },
-          "acceptedAnswers": [
-            "Kaedah bertulis"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "close_distractor",
-              "match": [
-                "Kaedah arkeologi"
-              ]
-            },
-            {
-              "misconceptionId": "concept_mixup",
-              "match": [
-                "Kaedah lisan",
-                "Kaedah sukan"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "questionId": "q5_prac",
-      "tag": "practice",
-      "acceptedAnswers": [
-        "10 tahun"
-      ],
-      "tutorNote": {
-        "rationale": "Tests timeline time-unit vocabulary (dekad/abad/alaf).",
-        "source": "Buku Teks Sejarah Tahun 4 Unit 1: Mengenali Sejarah"
-      },
-      "rescueCards": [
-        {
-          "misconceptionId": "close_distractor",
-          "match": [
-            "100 tahun"
-          ],
-          "hint": "Dekad, abad dan alaf ialah tempoh masa yang berbeza panjangnya. Fikirkan berapa tahun yang diwakili oleh setiap istilah."
-        },
-        {
-          "misconceptionId": "concept_mixup",
-          "match": [
-            "1000 tahun",
-            "5 tahun"
-          ],
-          "hint": "Dekad, abad dan alaf ialah tempoh masa yang berbeza panjangnya. Fikirkan berapa tahun yang diwakili oleh setiap istilah."
-        },
-        {
-          "misconceptionId": "default",
-          "match": [],
-          "hint": "Dekad, abad dan alaf ialah tempoh masa yang berbeza panjangnya. Fikirkan berapa tahun yang diwakili oleh setiap istilah."
-        }
-      ],
-      "retryVariants": [
-        {
-          "variantId": "q5_prac_v1",
-          "prompt": {
-            "kind": "choice",
-            "text": "Berapakah tempoh masa bagi satu abad?",
-            "options": [
-              "100 tahun",
-              "10 tahun",
-              "1000 tahun",
-              "50 tahun"
-            ]
-          },
-          "acceptedAnswers": [
-            "100 tahun"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "close_distractor",
-              "match": [
-                "10 tahun"
-              ]
-            },
-            {
-              "misconceptionId": "concept_mixup",
-              "match": [
-                "1000 tahun",
-                "50 tahun"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        },
-        {
-          "variantId": "q5_prac_v2",
-          "prompt": {
-            "kind": "choice",
-            "text": "Satu alaf bersamaan dengan berapa tahun?",
-            "options": [
-              "1000 tahun",
-              "100 tahun",
-              "10 tahun",
-              "500 tahun"
-            ]
-          },
-          "acceptedAnswers": [
-            "1000 tahun"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "close_distractor",
-              "match": [
-                "100 tahun"
-              ]
-            },
-            {
-              "misconceptionId": "concept_mixup",
-              "match": [
-                "10 tahun",
-                "500 tahun"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        }
-      ]
-    },
-    {
       "questionId": "q6_str",
       "tag": "stretch",
       "acceptedAnswers": [
@@ -1865,6 +1445,426 @@
                 "7",
                 "9",
                 "12"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q2_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Artifak tembikar purba yang ditemui ahli arkeologi"
+      ],
+      "tutorNote": {
+        "rationale": "Tests identification of primary historical sources.",
+        "source": "Buku Teks Sejarah Tahun 4 Unit 1: Mengenali Sejarah"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Buku teks Sejarah Tahun 4 di sekolah"
+          ],
+          "hint": "Pilih bahan asli dari zaman dahulu yang belum diolah."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Majalah pendidikan yang dibeli di kedai",
+            "Ensiklopedia sejarah di perpustakaan"
+          ],
+          "hint": "Pilih bahan asli dari zaman dahulu yang belum diolah."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Pilih bahan asli dari zaman dahulu yang belum diolah."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q2_prac_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pilih satu contoh sumber primer sejarah:",
+            "options": [
+              "Batu bersurat asli dari zaman silam",
+              "Akhbar harian yang merumus sejarah",
+              "Buku cerita sejarah moden",
+              "Risalah pelancongan muzium"
+            ]
+          },
+          "acceptedAnswers": [
+            "Batu bersurat asli dari zaman silam"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Akhbar harian yang merumus sejarah"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Buku cerita sejarah moden",
+                "Risalah pelancongan muzium"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q2_prac_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Bahan manakah dikelaskan sebagai sumber primer?",
+            "options": [
+              "Fosil tulang haiwan purba",
+              "Buku rujukan ulang kaji murid",
+              "Majalah bulanan sekolah",
+              "Kamus bergambar bahasa Melayu"
+            ]
+          },
+          "acceptedAnswers": [
+            "Fosil tulang haiwan purba"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Buku rujukan ulang kaji murid"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Majalah bulanan sekolah",
+                "Kamus bergambar bahasa Melayu"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q3_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Buku teks Sejarah yang digunakan oleh murid"
+      ],
+      "tutorNote": {
+        "rationale": "Tests identification of secondary historical sources.",
+        "source": "Buku Teks Sejarah Tahun 4 Unit 1: Mengenali Sejarah"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Fosil tumbuhan purba"
+          ],
+          "hint": "Buku teks ditulis oleh pengarang berdasarkan kajian sejarah."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Manuskrip lama tulisan tangan asal",
+            "Syiling emas asli dari kapal karam"
+          ],
+          "hint": "Buku teks ditulis oleh pengarang berdasarkan kajian sejarah."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Buku teks ditulis oleh pengarang berdasarkan kajian sejarah."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q3_prac_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Antara berikut, yang manakah sumber sekunder?",
+            "options": [
+              "Majalah sejarah yang menerangkan zaman Kesultanan Melaka",
+              "Batu bersurat asli Terengganu",
+              "Fosil cengkerang purba",
+              "Keris pusaka asli zaman dahulu"
+            ]
+          },
+          "acceptedAnswers": [
+            "Majalah sejarah yang menerangkan zaman Kesultanan Melaka"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Batu bersurat asli Terengganu"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Fosil cengkerang purba",
+                "Keris pusaka asli zaman dahulu"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q3_prac_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pilih contoh sumber sekunder di perpustakaan:",
+            "options": [
+              "Ensiklopedia tamadun awal manusia",
+              "Tembikar asal dari tapak arkeologi",
+              "Diari tulisan tangan seorang tokoh silam",
+              "Cap mohor asli kerajaan lama"
+            ]
+          },
+          "acceptedAnswers": [
+            "Ensiklopedia tamadun awal manusia"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Tembikar asal dari tapak arkeologi"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Diari tulisan tangan seorang tokoh silam",
+                "Cap mohor asli kerajaan lama"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q4_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Kaedah lisan"
+      ],
+      "tutorNote": {
+        "rationale": "Checks the three Year 4 historical research methods.",
+        "source": "Buku Teks Sejarah Tahun 4 Unit 1: Mengenali Sejarah"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Kaedah arkeologi"
+          ],
+          "hint": "Menemu bual dan mendengar cerita daripada tokoh ialah kaedah melalui percakapan."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Kaedah makmal kimia",
+            "Kaedah satelit"
+          ],
+          "hint": "Menemu bual dan mendengar cerita daripada tokoh ialah kaedah melalui percakapan."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Menemu bual dan mendengar cerita daripada tokoh ialah kaedah melalui percakapan."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q4_prac_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ahli sejarah menggali tanah di tapak purba untuk mencari artifak. Apakah kaedah ini?",
+            "options": [
+              "Kaedah arkeologi",
+              "Kaedah lisan",
+              "Kaedah lakonan",
+              "Kaedah nyanyian"
+            ]
+          },
+          "acceptedAnswers": [
+            "Kaedah arkeologi"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Kaedah lisan"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Kaedah lakonan",
+                "Kaedah nyanyian"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q4_prac_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Murid membaca catatan lama pada batu bersurat dan manuskrip. Apakah kaedah ini?",
+            "options": [
+              "Kaedah bertulis",
+              "Kaedah arkeologi",
+              "Kaedah lisan",
+              "Kaedah sukan"
+            ]
+          },
+          "acceptedAnswers": [
+            "Kaedah bertulis"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Kaedah arkeologi"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Kaedah lisan",
+                "Kaedah sukan"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q5_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "10 tahun"
+      ],
+      "tutorNote": {
+        "rationale": "Tests timeline time-unit vocabulary (dekad/abad/alaf).",
+        "source": "Buku Teks Sejarah Tahun 4 Unit 1: Mengenali Sejarah"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "100 tahun"
+          ],
+          "hint": "Dekad, abad dan alaf ialah tempoh masa yang berbeza panjangnya. Fikirkan berapa tahun yang diwakili oleh setiap istilah."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "1000 tahun",
+            "5 tahun"
+          ],
+          "hint": "Dekad, abad dan alaf ialah tempoh masa yang berbeza panjangnya. Fikirkan berapa tahun yang diwakili oleh setiap istilah."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Dekad, abad dan alaf ialah tempoh masa yang berbeza panjangnya. Fikirkan berapa tahun yang diwakili oleh setiap istilah."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q5_prac_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Berapakah tempoh masa bagi satu abad?",
+            "options": [
+              "100 tahun",
+              "10 tahun",
+              "1000 tahun",
+              "50 tahun"
+            ]
+          },
+          "acceptedAnswers": [
+            "100 tahun"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "10 tahun"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "1000 tahun",
+                "50 tahun"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q5_prac_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Satu alaf bersamaan dengan berapa tahun?",
+            "options": [
+              "1000 tahun",
+              "100 tahun",
+              "10 tahun",
+              "500 tahun"
+            ]
+          },
+          "acceptedAnswers": [
+            "1000 tahun"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "100 tahun"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "10 tahun",
+                "500 tahun"
               ]
             },
             {

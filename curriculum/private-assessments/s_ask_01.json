@@ -123,426 +123,6 @@
       ]
     },
     {
-      "questionId": "q2_prac",
-      "tag": "practice",
-      "acceptedAnswers": [
-        "Pattern Recognition (Pengecaman Corak)"
-      ],
-      "tutorNote": {
-        "rationale": "Tests Pattern Recognition in Form 1 ASK.",
-        "source": "Asas Sains Komputer Tingkatan 1 Bab 1 & 2: Pemikiran Komputasional dan Perwakilan Data"
-      },
-      "rescueCards": [
-        {
-          "misconceptionId": "close_distractor",
-          "match": [
-            "Abstraction"
-          ],
-          "hint": "Think of the CT technique that spots repeating similarities across examples."
-        },
-        {
-          "misconceptionId": "concept_mixup",
-          "match": [
-            "Decomposition",
-            "Debugging hardware"
-          ],
-          "hint": "Think of the CT technique that spots repeating similarities across examples."
-        },
-        {
-          "misconceptionId": "default",
-          "match": [],
-          "hint": "Think of the CT technique that spots repeating similarities across examples."
-        }
-      ],
-      "retryVariants": [
-        {
-          "variantId": "q2_prac_v1",
-          "prompt": {
-            "kind": "choice",
-            "text": "Seeing that bus arrivals happen every 15 minutes at :00, :15, :30, and :45 uses ____.",
-            "options": [
-              "Pattern Recognition",
-              "Decomposition",
-              "File compression",
-              "Printing"
-            ]
-          },
-          "acceptedAnswers": [
-            "Pattern Recognition"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "close_distractor",
-              "match": [
-                "Decomposition"
-              ]
-            },
-            {
-              "misconceptionId": "concept_mixup",
-              "match": [
-                "File compression",
-                "Printing"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        },
-        {
-          "variantId": "q2_prac_v2",
-          "prompt": {
-            "kind": "choice",
-            "text": "Comparing five recipes and noticing they all start by heating oil in a pan is an example of ____.",
-            "options": [
-              "Pattern Recognition",
-              "Binary addition",
-              "Screen resolution",
-              "Power saving"
-            ]
-          },
-          "acceptedAnswers": [
-            "Pattern Recognition"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "close_distractor",
-              "match": [
-                "Binary addition"
-              ]
-            },
-            {
-              "misconceptionId": "concept_mixup",
-              "match": [
-                "Screen resolution",
-                "Power saving"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "questionId": "q3_prac",
-      "tag": "practice",
-      "acceptedAnswers": [
-        "Abstraction (Peniskalaan)"
-      ],
-      "tutorNote": {
-        "rationale": "Checks Abstraction with a classic everyday example.",
-        "source": "Asas Sains Komputer Tingkatan 1 Bab 1 & 2: Pemikiran Komputasional dan Perwakilan Data"
-      },
-      "rescueCards": [
-        {
-          "misconceptionId": "close_distractor",
-          "match": [
-            "Decomposition"
-          ],
-          "hint": "Think of the CT technique that filters out clutter to focus only on key details."
-        },
-        {
-          "misconceptionId": "concept_mixup",
-          "match": [
-            "Binary multiplication",
-            "Audio sampling"
-          ],
-          "hint": "Think of the CT technique that filters out clutter to focus only on key details."
-        },
-        {
-          "misconceptionId": "default",
-          "match": [],
-          "hint": "Think of the CT technique that filters out clutter to focus only on key details."
-        }
-      ],
-      "retryVariants": [
-        {
-          "variantId": "q3_prac_v1",
-          "prompt": {
-            "kind": "choice",
-            "text": "When solving a speed problem, ignoring the colour of the car and keeping only distance and time is an example of ____.",
-            "options": [
-              "Abstraction",
-              "Pattern Recognition",
-              "Decomposition",
-              "Formatting"
-            ]
-          },
-          "acceptedAnswers": [
-            "Abstraction"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "close_distractor",
-              "match": [
-                "Pattern Recognition"
-              ]
-            },
-            {
-              "misconceptionId": "concept_mixup",
-              "match": [
-                "Decomposition",
-                "Formatting"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        },
-        {
-          "variantId": "q3_prac_v2",
-          "prompt": {
-            "kind": "choice",
-            "text": "A simple weather icon showing a sun or cloud instead of full satellite data uses ____.",
-            "options": [
-              "Abstraction",
-              "Binary coding",
-              "Hardware repair",
-              "Sorting"
-            ]
-          },
-          "acceptedAnswers": [
-            "Abstraction"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "close_distractor",
-              "match": [
-                "Binary coding"
-              ]
-            },
-            {
-              "misconceptionId": "concept_mixup",
-              "match": [
-                "Hardware repair",
-                "Sorting"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "questionId": "q4_prac",
-      "tag": "practice",
-      "acceptedAnswers": [
-        "Only 0 and 1"
-      ],
-      "tutorNote": {
-        "rationale": "Verifies foundational binary system knowledge.",
-        "source": "Asas Sains Komputer Tingkatan 1 Bab 1 & 2: Pemikiran Komputasional dan Perwakilan Data"
-      },
-      "rescueCards": [
-        {
-          "misconceptionId": "close_distractor",
-          "match": [
-            "0 through 9"
-          ],
-          "hint": "\"Bi\" means two — binary uses only two digits."
-        },
-        {
-          "misconceptionId": "concept_mixup",
-          "match": [
-            "1 through 10",
-            "A through F only"
-          ],
-          "hint": "\"Bi\" means two — binary uses only two digits."
-        },
-        {
-          "misconceptionId": "default",
-          "match": [],
-          "hint": "\"Bi\" means two — binary uses only two digits."
-        }
-      ],
-      "retryVariants": [
-        {
-          "variantId": "q4_prac_v1",
-          "prompt": {
-            "kind": "choice",
-            "text": "In binary logic, what do the digits 1 and 0 commonly represent in a computer switch?",
-            "options": [
-              "1 = ON and 0 = OFF",
-              "1 = Red and 0 = Blue",
-              "1 = Slow and 0 = Fast",
-              "1 = Text and 0 = Audio"
-            ]
-          },
-          "acceptedAnswers": [
-            "1 = ON and 0 = OFF"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "close_distractor",
-              "match": [
-                "1 = Red and 0 = Blue"
-              ]
-            },
-            {
-              "misconceptionId": "concept_mixup",
-              "match": [
-                "1 = Slow and 0 = Fast",
-                "1 = Text and 0 = Audio"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        },
-        {
-          "variantId": "q4_prac_v2",
-          "prompt": {
-            "kind": "choice",
-            "text": "How many bits make up 1 byte?",
-            "options": [
-              "8 bits",
-              "2 bits",
-              "4 bits",
-              "100 bits"
-            ]
-          },
-          "acceptedAnswers": [
-            "8 bits"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "close_distractor",
-              "match": [
-                "2 bits"
-              ]
-            },
-            {
-              "misconceptionId": "concept_mixup",
-              "match": [
-                "4 bits",
-                "100 bits"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "questionId": "q5_prac",
-      "tag": "practice",
-      "acceptedAnswers": [
-        "5"
-      ],
-      "tutorNote": {
-        "rationale": "Tests 4-bit binary-to-decimal conversion.",
-        "source": "Asas Sains Komputer Tingkatan 1 Bab 1 & 2: Pemikiran Komputasional dan Perwakilan Data"
-      },
-      "rescueCards": [
-        {
-          "misconceptionId": "close_distractor",
-          "match": [
-            "4"
-          ],
-          "hint": "Place values are 8, 4, 2, 1. So 0101 = 0(8) + 1(4) + 0(2) + 1(1) = 4 + 1."
-        },
-        {
-          "misconceptionId": "concept_mixup",
-          "match": [
-            "6",
-            "10"
-          ],
-          "hint": "Place values are 8, 4, 2, 1. So 0101 = 0(8) + 1(4) + 0(2) + 1(1) = 4 + 1."
-        },
-        {
-          "misconceptionId": "default",
-          "match": [],
-          "hint": "Place values are 8, 4, 2, 1. So 0101 = 0(8) + 1(4) + 0(2) + 1(1) = 4 + 1."
-        }
-      ],
-      "retryVariants": [
-        {
-          "variantId": "q5_prac_v1",
-          "prompt": {
-            "kind": "choice",
-            "text": "What is the decimal value of the binary number 1010?",
-            "options": [
-              "10",
-              "8",
-              "12",
-              "5"
-            ]
-          },
-          "acceptedAnswers": [
-            "10"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "close_distractor",
-              "match": [
-                "8"
-              ]
-            },
-            {
-              "misconceptionId": "concept_mixup",
-              "match": [
-                "12",
-                "5"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        },
-        {
-          "variantId": "q5_prac_v2",
-          "prompt": {
-            "kind": "choice",
-            "text": "What is the decimal value of the binary number 0111?",
-            "options": [
-              "7",
-              "6",
-              "8",
-              "3"
-            ]
-          },
-          "acceptedAnswers": [
-            "7"
-          ],
-          "misconceptions": [
-            {
-              "misconceptionId": "close_distractor",
-              "match": [
-                "6"
-              ]
-            },
-            {
-              "misconceptionId": "concept_mixup",
-              "match": [
-                "8",
-                "3"
-              ]
-            },
-            {
-              "misconceptionId": "default",
-              "match": []
-            }
-          ]
-        }
-      ]
-    },
-    {
       "questionId": "q6_str",
       "tag": "stretch",
       "acceptedAnswers": [
@@ -1965,6 +1545,426 @@
               "match": [
                 "1001",
                 "11010"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q2_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Pattern Recognition (Pengecaman Corak)"
+      ],
+      "tutorNote": {
+        "rationale": "Tests Pattern Recognition in Form 1 ASK.",
+        "source": "Asas Sains Komputer Tingkatan 1 Bab 1 & 2: Pemikiran Komputasional dan Perwakilan Data"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Abstraction"
+          ],
+          "hint": "Think of the CT technique that spots repeating similarities across examples."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Decomposition",
+            "Debugging hardware"
+          ],
+          "hint": "Think of the CT technique that spots repeating similarities across examples."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Think of the CT technique that spots repeating similarities across examples."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q2_prac_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Seeing that bus arrivals happen every 15 minutes at :00, :15, :30, and :45 uses ____.",
+            "options": [
+              "Pattern Recognition",
+              "Decomposition",
+              "File compression",
+              "Printing"
+            ]
+          },
+          "acceptedAnswers": [
+            "Pattern Recognition"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Decomposition"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "File compression",
+                "Printing"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q2_prac_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Comparing five recipes and noticing they all start by heating oil in a pan is an example of ____.",
+            "options": [
+              "Pattern Recognition",
+              "Binary addition",
+              "Screen resolution",
+              "Power saving"
+            ]
+          },
+          "acceptedAnswers": [
+            "Pattern Recognition"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Binary addition"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Screen resolution",
+                "Power saving"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q3_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Abstraction (Peniskalaan)"
+      ],
+      "tutorNote": {
+        "rationale": "Checks Abstraction with a classic everyday example.",
+        "source": "Asas Sains Komputer Tingkatan 1 Bab 1 & 2: Pemikiran Komputasional dan Perwakilan Data"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "Decomposition"
+          ],
+          "hint": "Think of the CT technique that filters out clutter to focus only on key details."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "Binary multiplication",
+            "Audio sampling"
+          ],
+          "hint": "Think of the CT technique that filters out clutter to focus only on key details."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Think of the CT technique that filters out clutter to focus only on key details."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q3_prac_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "When solving a speed problem, ignoring the colour of the car and keeping only distance and time is an example of ____.",
+            "options": [
+              "Abstraction",
+              "Pattern Recognition",
+              "Decomposition",
+              "Formatting"
+            ]
+          },
+          "acceptedAnswers": [
+            "Abstraction"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Pattern Recognition"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Decomposition",
+                "Formatting"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q3_prac_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "A simple weather icon showing a sun or cloud instead of full satellite data uses ____.",
+            "options": [
+              "Abstraction",
+              "Binary coding",
+              "Hardware repair",
+              "Sorting"
+            ]
+          },
+          "acceptedAnswers": [
+            "Abstraction"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "Binary coding"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "Hardware repair",
+                "Sorting"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q4_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Only 0 and 1"
+      ],
+      "tutorNote": {
+        "rationale": "Verifies foundational binary system knowledge.",
+        "source": "Asas Sains Komputer Tingkatan 1 Bab 1 & 2: Pemikiran Komputasional dan Perwakilan Data"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "0 through 9"
+          ],
+          "hint": "\"Bi\" means two — binary uses only two digits."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "1 through 10",
+            "A through F only"
+          ],
+          "hint": "\"Bi\" means two — binary uses only two digits."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "\"Bi\" means two — binary uses only two digits."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q4_prac_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "In binary logic, what do the digits 1 and 0 commonly represent in a computer switch?",
+            "options": [
+              "1 = ON and 0 = OFF",
+              "1 = Red and 0 = Blue",
+              "1 = Slow and 0 = Fast",
+              "1 = Text and 0 = Audio"
+            ]
+          },
+          "acceptedAnswers": [
+            "1 = ON and 0 = OFF"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "1 = Red and 0 = Blue"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "1 = Slow and 0 = Fast",
+                "1 = Text and 0 = Audio"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q4_prac_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "How many bits make up 1 byte?",
+            "options": [
+              "8 bits",
+              "2 bits",
+              "4 bits",
+              "100 bits"
+            ]
+          },
+          "acceptedAnswers": [
+            "8 bits"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "2 bits"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "4 bits",
+                "100 bits"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "q5_prac",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "5"
+      ],
+      "tutorNote": {
+        "rationale": "Tests 4-bit binary-to-decimal conversion.",
+        "source": "Asas Sains Komputer Tingkatan 1 Bab 1 & 2: Pemikiran Komputasional dan Perwakilan Data"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "close_distractor",
+          "match": [
+            "4"
+          ],
+          "hint": "Place values are 8, 4, 2, 1. So 0101 = 0(8) + 1(4) + 0(2) + 1(1) = 4 + 1."
+        },
+        {
+          "misconceptionId": "concept_mixup",
+          "match": [
+            "6",
+            "10"
+          ],
+          "hint": "Place values are 8, 4, 2, 1. So 0101 = 0(8) + 1(4) + 0(2) + 1(1) = 4 + 1."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Place values are 8, 4, 2, 1. So 0101 = 0(8) + 1(4) + 0(2) + 1(1) = 4 + 1."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "q5_prac_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "What is the decimal value of the binary number 1010?",
+            "options": [
+              "10",
+              "8",
+              "12",
+              "5"
+            ]
+          },
+          "acceptedAnswers": [
+            "10"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "8"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "12",
+                "5"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "q5_prac_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "What is the decimal value of the binary number 0111?",
+            "options": [
+              "7",
+              "6",
+              "8",
+              "3"
+            ]
+          },
+          "acceptedAnswers": [
+            "7"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "close_distractor",
+              "match": [
+                "6"
+              ]
+            },
+            {
+              "misconceptionId": "concept_mixup",
+              "match": [
+                "8",
+                "3"
               ]
             },
             {

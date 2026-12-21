@@ -45,74 +45,6 @@
       }
     },
     {
-      "questionId": "q2_prac",
-      "role": "practice",
-      "preStep": "Think independently — you do not have to agree with the crowd.",
-      "prompt": {
-        "kind": "reflection",
-        "text": "What is something most people your age spend money or time on that you personally think is overrated, and why?",
-        "clarification": "In simple words: Is there a trend, brand, game skin, drink, or social media habit that everyone hypes up, but you secretly think is not worth the money or time? Share your honest take!",
-        "visual": {
-          "kind": "context-scene",
-          "caption": "What popular trend do you personally think is overrated?",
-          "params": {
-            "scene": "pitch-stage"
-          }
-        }
-      }
-    },
-    {
-      "questionId": "q3_prac",
-      "role": "practice",
-      "preStep": "Notice how your brain reacts when someone tries to sell you something online.",
-      "prompt": {
-        "kind": "reflection",
-        "text": "When you see a flashy ad or viral video promising quick results, what makes you trust it or immediately doubt it?",
-        "clarification": "In simple words: Think of ads on YouTube, TikTok, or game stores. What clues make you think \"Hmm, that sounds fake\" vs what actually convinces you something is legit?",
-        "visual": {
-          "kind": "context-scene",
-          "caption": "What triggers your built-in BS detector online?",
-          "params": {
-            "scene": "pitch-stage"
-          }
-        }
-      }
-    },
-    {
-      "questionId": "q4_prac",
-      "role": "practice",
-      "preStep": "Real decisions almost always involve giving up one good thing for another.",
-      "prompt": {
-        "kind": "reflection",
-        "text": "Describe a recent choice where you had to give up one thing you wanted (time or money) to get something else. How did you decide?",
-        "clarification": "In simple words: Maybe you skipped a game to finish a build, or skipped snacks to save for something bigger. Tell us about a trade-off you actually made and how you felt after.",
-        "visual": {
-          "kind": "context-scene",
-          "caption": "A real trade-off you made — how did you weigh it?",
-          "params": {
-            "scene": "wallet-budget"
-          }
-        }
-      }
-    },
-    {
-      "questionId": "q5_prac",
-      "role": "practice",
-      "preStep": "This helps us understand what genuinely sparks your curiosity outside school.",
-      "prompt": {
-        "kind": "reflection",
-        "text": "What topic, hobby, or skill outside school could you easily go down a rabbit hole learning about for hours?",
-        "clarification": "In simple words: If there were no exams and you could spend Saturday learning anything — coding, gaming strategy, sports, finance, cars, space, music, design, or history — what pulls you in?",
-        "visual": {
-          "kind": "context-scene",
-          "caption": "What topic pulls you down a 2-hour curiosity rabbit hole?",
-          "params": {
-            "scene": "mini-builder"
-          }
-        }
-      }
-    },
-    {
       "questionId": "q6_stretch",
       "role": "stretch",
       "preStep": "There is no right answer — some people love steady certainty, others love bold bets.",
@@ -261,6 +193,74 @@
           "caption": "Making your own call when the crowd goes another way.",
           "params": {
             "scene": "habit-loop"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q2_prac",
+      "role": "practice",
+      "preStep": "Think independently — you do not have to agree with the crowd.",
+      "prompt": {
+        "kind": "reflection",
+        "text": "What is something most people your age spend money or time on that you personally think is overrated, and why?",
+        "clarification": "In simple words: Is there a trend, brand, game skin, drink, or social media habit that everyone hypes up, but you secretly think is not worth the money or time? Share your honest take!",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "What popular trend do you personally think is overrated?",
+          "params": {
+            "scene": "pitch-stage"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q3_prac",
+      "role": "practice",
+      "preStep": "Notice how your brain reacts when someone tries to sell you something online.",
+      "prompt": {
+        "kind": "reflection",
+        "text": "When you see a flashy ad or viral video promising quick results, what makes you trust it or immediately doubt it?",
+        "clarification": "In simple words: Think of ads on YouTube, TikTok, or game stores. What clues make you think \"Hmm, that sounds fake\" vs what actually convinces you something is legit?",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "What triggers your built-in BS detector online?",
+          "params": {
+            "scene": "pitch-stage"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q4_prac",
+      "role": "practice",
+      "preStep": "Real decisions almost always involve giving up one good thing for another.",
+      "prompt": {
+        "kind": "reflection",
+        "text": "Describe a recent choice where you had to give up one thing you wanted (time or money) to get something else. How did you decide?",
+        "clarification": "In simple words: Maybe you skipped a game to finish a build, or skipped snacks to save for something bigger. Tell us about a trade-off you actually made and how you felt after.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "A real trade-off you made — how did you weigh it?",
+          "params": {
+            "scene": "wallet-budget"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "q5_prac",
+      "role": "practice",
+      "preStep": "This helps us understand what genuinely sparks your curiosity outside school.",
+      "prompt": {
+        "kind": "reflection",
+        "text": "What topic, hobby, or skill outside school could you easily go down a rabbit hole learning about for hours?",
+        "clarification": "In simple words: If there were no exams and you could spend Saturday learning anything — coding, gaming strategy, sports, finance, cars, space, music, design, or history — what pulls you in?",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "What topic pulls you down a 2-hour curiosity rabbit hole?",
+          "params": {
+            "scene": "mini-builder"
           }
         }
       }
