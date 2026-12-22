@@ -19,7 +19,9 @@ async function safeReceipt(env:Env,studentId:string,raw:unknown):Promise<Row>{
       ?await stmt(env.DB,'SELECT l.private_json FROM question_instances i JOIN lesson_versions l USING(lesson_id,version) WHERE i.instance_id=? AND i.student_id=?',receipt.instanceId,studentId).first<Row>()
       :null
     const terms=row?lessonAcceptedTerms(JSON.parse(String(row.private_json))):[]
-    receipt.next={...next,text:row?safeFoundationText(next.text,terms):safeFoundationText('',[])}
+    const after=Object.values(THIRD_MISS_AFTER).includes(next.after)?{after:next.after}:{}
+    const {after:_a,...rest}=next
+    receipt.next={...rest,text:row?safeFoundationText(next.text,terms):safeFoundationText('',[]),...after}
     return receipt
   }
   const ri=next?.kind==='retry'?next.item:null
@@ -35,6 +37,21 @@ async function safeReceipt(env:Env,studentId:string,raw:unknown):Promise<Row>{
   return receipt
 }
 
+// R19: the two fixed closing lines after a third miss (no answer can be in them; they are never re-checked word by word).
+export const THIRD_MISS_AFTER={
+  laterToday:'Let\u2019s keep going with the next question. This one will come back later today for another try.',
+  anotherDay:'We will try this question again on another day. Let\u2019s keep going with the next one.'
+} as const
+/** R19: the explanation after a third miss: the matching rescue tip and the lesson card, each checked against every answer. */
+export function thirdMissText(rules:Row,key:Row,variant:Row|null,value:string):string{
+  const lessonTerms=lessonAcceptedTerms(rules)
+  const match=(variant?.misconceptions??key.rescueCards).find((c:Row)=>c.match.some((x:string)=>norm(x)===value))
+  const card=key.rescueCards.find((c:Row)=>c.misconceptionId===(match?.misconceptionId??'default'))
+  const tip=typeof card?.hint==='string' && card.hint.trim() && !containsForbiddenAnswer(card.hint,lessonTerms)?card.hint.trim():''
+  const raw=rules.prerequisite?.foundationCard
+  const base=typeof raw==='string' && raw.trim() && !containsForbiddenAnswer(raw,lessonTerms)?raw.trim():''
+  return safeFoundationText([tip,base].filter(Boolean).join('\n\n'),lessonTerms)
+}
 export async function submit(env:Env,s:Student,b:Row,t=now()){
   const {DB:db}=env,id=s.student_id
   shape(b,'attemptId instanceId answer')
@@ -236,23 +253,18 @@ export async function submit(env:Env,s:Student,b:Row,t=now()){
     const p=rules.prerequisite
     if(p.lessonId) next={kind:'prerequisite',lessonId:p.lessonId,version:p.version}
     else{
-      // R18: after the last retry the lesson goes on. Explain HOW to reach the answer (this question's own rescue tip
-      // plus the lesson's summary card) without naming any answer of the lesson: the question comes back later today.
-      const lessonTerms=lessonAcceptedTerms(rules)
-      const match=(variant?.misconceptions??key.rescueCards).find((c:Row)=>c.match.some((x:string)=>norm(x)===value))
-      const card=key.rescueCards.find((c:Row)=>c.misconceptionId===(match?.misconceptionId??'default'))
-      const tip=typeof card?.hint==='string' && card.hint.trim() && !containsForbiddenAnswer(card.hint,lessonTerms)?card.hint.trim():''
-      const base=safeFoundationText(p.foundationCard,lessonTerms)
+      // R18/R19: after the last retry the lesson goes on. The explanation (this question's own rescue tip plus the
+      // lesson's summary card) is checked against every answer of the lesson; the fixed closing line is added AFTER
+      // that check as its own field, so a short answer like "s" or "1" can no longer wipe out the explanation.
       let after=''
       if(!review){
         const dayStart=Date.parse(day(t)+'T00:00:00Z')/1000-28800
         const before=await stmt(db,`SELECT COUNT(*) AS n FROM attempts a JOIN question_instances i USING(instance_id)
           WHERE a.student_id=? AND i.skill_id=? AND i.question_id=? AND i.cycle=2 AND i.review_day IS NULL AND a.correct=0 AND a.submitted_at>=?`,
           id,skillId,row.question_id,dayStart).first<Row>()
-        after=Number(before?.n)?'We will try this question again on another day. Let\u2019s keep going with the next one.'
-          :'Let\u2019s keep going with the next question. This one will come back later today for another try.'
+        after=Number(before?.n)?THIRD_MISS_AFTER.anotherDay:THIRD_MISS_AFTER.laterToday
       }
-      next={kind:'foundation',text:safeFoundationText([tip,base,after].filter(Boolean).join('\n\n'),lessonTerms)}
+      next={kind:'foundation',text:thirdMissText(rules,key,variant,value),...(after?{after}:{})}
     }
   }
 

@@ -2211,7 +2211,7 @@ test('R18 third miss: lesson goes on, the question returns once later today, the
   const r1=await miss3(first)
   assert.equal(r1.next.kind,'foundation')
   assert.equal(containsForbiddenAnswer(r1.next.text,terms),false,'the explanation names no answer of the lesson')
-  assert.match(r1.next.text,/come back later today/,'the boy is told the question comes back')
+  assert.match(r1.next.after,/come back later today/,'the boy is told the question comes back')
   const tip=priv.questions.find(q=>q.questionId===missedId).rescueCards.find(c=>c.misconceptionId==='default').hint
   assert.ok(r1.next.text.includes(tip),'the explanation includes this question\'s own method tip')
   // The lesson goes on with other questions; the missed one comes back only after all of them.
@@ -2233,7 +2233,7 @@ test('R18 third miss: lesson goes on, the question returns once later today, the
   // Missed three times again: it waits for another day and the lesson can finish.
   const r2=await miss3(back)
   assert.equal(r2.next.kind,'foundation')
-  assert.match(r2.next.text,/another day/)
+  assert.match(r2.next.after,/another day/)
   assert.equal(containsForbiddenAnswer(r2.next.text,terms),false)
   const end=await daily(env,john(),time)
   assert.equal(end.item,null,'nothing loops: the lesson ends')
@@ -2306,4 +2306,93 @@ test('R18 John\'s Tuesday Bahasa Melayu slot serves the new Standard 4 BM lesson
   assert.equal(res.blocks[0].lessonId,'j_bm_01','the BM slot no longer falls back to another subject')
   assert.equal(res.item.lesson.lessonId,'j_bm_01')
   assert.equal(res.item.lesson.subject,'Bahasa Melayu')
+})
+
+// R19: the explanation after a third miss must survive lessons with very short answers ("s", "1").
+test('R19 third-miss explanation: every question in all lessons gets its safe tip and card, no answer named',async()=>{
+  const {thirdMissText,THIRD_MISS_AFTER}=await import('../backend/src/grading.ts')
+  const {containsForbiddenAnswer,lessonAcceptedTerms}=await import('../backend/src/answer-guard.ts')
+  let checked=0,withText=0
+  for(const {l,p} of pairs){
+    const terms=lessonAcceptedTerms(p)
+    const card=p.prerequisite?.foundationCard
+    const cardSafe=typeof card==='string' && card.trim() && !containsForbiddenAnswer(card,terms)
+    for(const k of p.questions){
+      if(l.questions.find(q=>q.questionId===k.questionId).prompt.kind==='reflection') continue
+      const text=thirdMissText(p,k,k.retryVariants[1],'zzqqx')
+      checked++
+      assert.equal(containsForbiddenAnswer(text,terms),false,`${l.lessonId} ${k.questionId}: names an answer`)
+      const tip=k.rescueCards.find(c=>c.misconceptionId==='default')?.hint
+      const tipSafe=typeof tip==='string' && tip.trim() && !containsForbiddenAnswer(tip,terms)
+      if(tipSafe) assert.ok(text.includes(tip.trim()),`${l.lessonId} ${k.questionId}: its safe tip is missing`)
+      if(cardSafe) assert.ok(text.includes(card.trim()),`${l.lessonId} ${k.questionId}: the lesson card is missing`)
+      if(tipSafe||cardSafe) withText++
+    }
+    // The fixed closing lines are fine in every lesson (they are added after the check, never re-checked by it).
+    for(const line of Object.values(THIRD_MISS_AFTER)) assert.ok(line.length>20)
+  }
+  assert.ok(checked>=340,`checked ${checked}`) // every non-reflection question (Life Quest is all reflection)
+  assert.equal(withText,checked,'every question has a real explanation')
+})
+
+test('R19 third miss in Joseph\'s Science lesson shows the real explanation and the closing line',async t=>{
+  const {sql,env,get,passTb}=fixture(t)
+  sql.exec("UPDATE lesson_versions SET retired_at=1 WHERE lesson_id!='s_sci_01'")
+  const joseph=()=>get("SELECT * FROM students WHERE login_name='joseph'")
+  const time=Math.floor(Date.parse('2026-12-21T02:00:00Z')/1000)
+  const priv=JSON.parse(get("SELECT private_json p FROM lesson_versions WHERE lesson_id='s_sci_01'").p)
+  let it=(await daily(env,joseph(),time)).item,res
+  for(let c=0;c<3;c++){
+    passTb(it,'joseph')
+    if(it.cycle===0 && it.prompt.kind==='choice') await lockMode(env.DB,joseph(),{instanceId:it.instanceId,mode:'mtpc'})
+    res=await submit(env,joseph(),body(it,it.prompt.options?.find(o=>o!==answer(it))??'zzqqx'),time)
+    if(c<2) it=res.next.item
+  }
+  assert.equal(res.next.kind,'foundation')
+  assert.ok(res.next.text.includes(priv.prerequisite.foundationCard.trim()),`explanation lost: ${JSON.stringify(res.next.text)}`)
+  assert.match(res.next.after,/come back later today/)
+  // A replay of the same answer gives the same explanation and closing line.
+  const last=get("SELECT attempt_id a FROM attempts ORDER BY rowid DESC LIMIT 1").a
+  const replay=await submit(env,joseph(),{attemptId:last,instanceId:it.instanceId,answer:it.prompt.options?.find(o=>o!==answer(it))??'zzqqx'},time)
+  assert.equal(replay.next.text,res.next.text)
+  assert.equal(replay.next.after,res.next.after)
+})
+
+// R19: walk a whole Thursday and Friday for each boy, with a few third misses: no subject jumping, the day can finish.
+const walkDay=async(t,login,iso)=>{
+  const {env,get,passTb}=fixture(t)
+  const st=()=>get('SELECT * FROM students WHERE login_name=?',login)
+  const time=Math.floor(Date.parse(iso)/1000)
+  const runs=[],missed=new Set()
+  let served=0,fresh=0,item,mode='fitb'
+  for(;served<400;served++){
+    const d=await daily(env,st(),time)
+    item=d.item
+    if(!item) break
+    if(runs.at(-1)!==item.lesson.lessonId) runs.push(item.lesson.lessonId)
+    passTb(item,login)
+    if(item.cycle===0) mode='fitb'
+    if(item.cycle===0 && item.prompt.kind==='choice') await lockMode(env.DB,st(),{instanceId:item.instanceId,mode:'fitb'}).catch(async()=>{mode='mtpc';await lockMode(env.DB,st(),{instanceId:item.instanceId,mode:'mtpc'})})
+    if(item.cycle===0) fresh++
+    // Miss every 7th new question three times (and miss it again when it returns).
+    const miss=item.prompt.kind!=='reflection' && (missed.has(item.questionId+item.lesson.lessonId) || (item.cycle===0 && fresh%7===0))
+    if(miss) missed.add(item.questionId+item.lesson.lessonId)
+    const ans=miss?(item.prompt.options?.find(o=>o!==answer(item))??(item.lesson.language==='zh'?'错误':'zzqqx')):answer(item)
+    const r=await submit(env,st(),body(item,ans),time).catch(async e=>{throw new Error(`${item.lesson.lessonId} ${item.questionId} c${item.cycle} ${item.prompt.kind} mode=${mode} ans=${ans} -> ${e.status} ${e.text?await e.text():''}`)})
+    if(!miss) assert.equal(r.correct,true,`${item.lesson.lessonId} ${item.questionId}`)
+  }
+  return {served,lessons:new Set(runs).size,runs,ended:!item}
+}
+for(const login of ['john','joseph']) test(`R19 whole Thursday for ${login}: the stand-in subject stays the same and the day ends`,async t=>{
+  const r=await walkDay(t,login,'2026-12-24T02:00:00Z')
+  console.log(`# R19 walk Thursday ${login}: ${r.served} questions served, ${r.lessons} lessons: ${r.runs.join(' > ')}`)
+  assert.equal(r.ended,true,'the day can finish')
+  assert.equal(r.lessons,2,'two blocks, two lessons')
+  assert.equal(r.runs.length,r.lessons,'no jumping back and forth between lessons')
+})
+for(const login of ['john','joseph']) test(`R19 whole Friday booster for ${login}: lessons are not re-ordered by today's answers`,async t=>{
+  const r=await walkDay(t,login,'2026-12-25T02:00:00Z')
+  console.log(`# R19 walk Friday ${login}: ${r.served} questions served, ${r.lessons} lessons: ${r.runs.join(' > ')}`)
+  assert.equal(r.ended,true)
+  assert.equal(r.runs.length,r.lessons,'no jumping back and forth between lessons')
 })

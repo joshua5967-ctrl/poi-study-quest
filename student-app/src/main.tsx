@@ -377,7 +377,7 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
           text:receipt.reflection
             ?lqText
             :receipt.correct?(receipt.xpDelta?'✨ Correct! +'+receipt.xpDelta+' XP'+bonusNote:'✨ Good work on the retry.'):
-            '💡 '+xpLossNote+(receipt.next.item?.hint??receipt.next.text??(receipt.next.kind==='retry'?'Let’s read a quick rescue hint before trying again.':'Let’s revisit an earlier skill.'))
+            '💡 '+xpLossNote+(receipt.next.item?.hint??(receipt.next.text!==undefined?receipt.next.text+(receipt.next.after?'\n\n'+receipt.next.after:''):undefined)??(receipt.next.kind==='retry'?'Let’s read a quick rescue hint before trying again.':'Let’s revisit an earlier skill.'))
         })
       }
       if(pending.length) current=await progress()

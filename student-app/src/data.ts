@@ -87,7 +87,7 @@ export type Receipt=Omit<Attempt,'answer'> & {
   reflectionCoaching?:boolean,spotOn?:boolean,spotOnTip?:string,coachFeedback?:string,
   typoWarning?:boolean,mode?:'fitb'|'mtpc',streak?:number,streakBonusPct?:number,
   softLaunchNoLoss?:boolean,
-  next:{kind:string,text?:string,item?:{hint?:string}}
+  next:{kind:string,text?:string,after?:string,item?:{hint?:string}}
 }
 export function matches(r:Receipt,a:Attempt){
   return r?.acknowledged===true && r.attemptId===a.attemptId && r.instanceId===a.instanceId &&

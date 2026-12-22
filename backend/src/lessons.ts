@@ -165,8 +165,12 @@ export async function daily(env:Env,s:Student,t=now()){
   let scoped=dayTag && modeLessons.some(r=>String(r.lesson_id).includes(dayTag))
     ?modeLessons.filter(r=>String(r.lesson_id).includes(dayTag))
     :modeLessons
+  // R19: lessons are ranked by accuracy BEFORE today, so answering today can't make the app jump to another lesson.
+  const today=day(t)
+  const beforeToday=history.filter(h=>day(h.submitted_at)!==today)
+  const firstToday=(r:Row)=>history.reduce((m,h)=>h.skill_id===r.skill_id && day(h.submitted_at)===today?Math.min(m,Number(h.submitted_at)):m,Infinity)
   const accuracyOf=(skillId:string)=>{
-    const past=history.filter(h=>h.skill_id===skillId)
+    const past=beforeToday.filter(h=>h.skill_id===skillId)
     if(!past.length) return 1
     return past.filter(h=>h.correct).length/past.length
   }
@@ -181,6 +185,10 @@ export async function daily(env:Env,s:Student,t=now()){
         // Slot has no published unit yet (e.g. Week 1 Tue/Thu) -> pick best same-tier fallback unit so student always gets a full 2-block session.
         const wantSecondary=blk.tier==='secondary'
         const pool=modeLessons.filter(r=>!chosenIds.has(String(r.lesson_id)) && isSecondarySubject(JSON.parse(r.public_json).subject)===wantSecondary)
+        // R19: once a stand-in lesson has been started today it stays the stand-in for the rest of the day
+        // (also after a reload or a new login), so the slot can't jump to another subject after each answer.
+        const started=pool.filter(r=>firstToday(r)<Infinity).sort((a,b)=>firstToday(a)-firstToday(b))
+        if(started[0]){chosen.push(started[0]);chosenIds.add(String(started[0].lesson_id));continue}
         pool.sort((a,b)=>{
           const aDue=a.due_at!==null && a.due_at<=t?0:1, bDue=b.due_at!==null && b.due_at<=t?0:1
           if(aDue!==bDue) return aDue-bDue
