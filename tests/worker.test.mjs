@@ -2540,3 +2540,73 @@ test('R20 chapter 2 stays closed on the day chapter 1 is done, and while a misse
   assert.ok(w3.indexOf(`s_sej_01:${missed}`)>=0 && w3.indexOf(`s_sej_01:${missed}`)<w3.findIndex(s=>s.startsWith('s_sej_02:')),'chapter 1 first, then chapter 2')
   console.log(`# R20 Joseph Tuesdays: ${w1.length}, ${w2.length}, ${w3.length} questions`)
 })
+
+// R21: every typed (or typeable) question of Joseph's two new lessons, base and both retries: fair answers pass, wrong ones don't.
+test('R21 typed answers in s_zh_01 and s_sej_02: every fair form is right on the base question and every retry, wrong ones stay wrong',async t=>{
+  const {sql,env,get,passTb}=fixture(t)
+  const jo=get("SELECT * FROM students WHERE login_name='joseph'")
+  const time=Math.floor(Date.parse('2026-12-24T02:00:00Z')/1000)
+  const mark=async(lesson,qid,cycle,value)=>{
+    const {l,p}=pairs.find(x=>x.l.lessonId===lesson)
+    const variant=cycle?p.questions.find(q=>q.questionId===qid).retryVariants[cycle-1].variantId:null
+    const review=l.questions.find(q=>q.questionId===qid).role==='retention'?3:null
+    sql.exec(`UPDATE question_instances SET closed_at=${time} WHERE closed_at IS NULL`)
+    let prev=null
+    const add=(c,v,pr)=>{const id=crypto.randomUUID();sql.prepare('INSERT INTO question_instances VALUES (?,?,?,?,?,?,?,?,?,?,?,?,NULL)').run(id,jo.student_id,lesson,l.version,p.skillId,qid,v,c,pr,review,time,time+86400);return id}
+    if(cycle){prev=add(0,null,null);sql.exec(`UPDATE question_instances SET closed_at=${time} WHERE closed_at IS NULL`)}
+    const id=add(cycle,variant,prev)
+    // typo_used=1: judge the answer itself, not the one-time spelling warning.
+    sql.prepare('INSERT INTO instance_modes(instance_id,student_id,mode,typo_used,locked_at) VALUES(?,?,?,1,?)').run(id,jo.student_id,'fitb',time)
+    const role=l.questions.find(q=>q.questionId===qid).role
+    passTb({cycle,role,instanceId:id,lesson:{lessonId:lesson,subject:l.subject,title:l.title},prompt:{}},'joseph')
+    sql.exec('DELETE FROM review_schedule')
+    if(review){
+      sql.prepare("INSERT OR IGNORE INTO skill_mastery VALUES(?,?,'provisional',?)").run(jo.student_id,p.skillId,time)
+      sql.prepare('INSERT INTO review_schedule VALUES(?,?,?,3,?,NULL)').run(jo.student_id,p.skillId,time-3*86400,time)
+    }
+    return (await submit(env,get("SELECT * FROM students WHERE login_name='joseph'"),{attemptId:crypto.randomUUID(),instanceId:id,answer:value},time)).correct
+  }
+  // Reworded so they are always multiple choice (a whole sentence has too many right spellings to type).
+  const zh=pairs.find(x=>x.l.lessonId==='s_zh_01'), sej=pairs.find(x=>x.l.lessonId==='s_sej_02')
+  for(const id of ['wu2','pa2']) for(const p of [zh.l.questions.find(q=>q.questionId===id).prompt,...zh.p.questions.find(q=>q.questionId===id).retryVariants.map(v=>v.prompt)])
+    assert.equal(isFitbEligible(p),false,`${id} stays multiple choice: ${p.text}`)
+  const right={
+    pb2:[['星期二','xīngqī èr','xingqier','礼拜二','禮拜二','周二','週二','zhōu èr'],['星期四','xing qi si','礼拜四','周四'],['星期三','Xīngqīsān','礼拜三','周三']],
+    ch1:[['十三','13','shí sān','shisan','十三岁','１３'],['十四','14','shí sì'],['十七','17','shí qī']],
+    wu3:[['学校','學校','xué xiào'],['lǎoshī'],['péngyou']],
+    pa3:[['zhōng yī','中一。'],['zhōng èr'],['zhōng sān']],
+    pa5:[['shí sān'],['shí wǔ'],['shí liù']],
+    pb3:[['bā diǎn','八点。','八时'],['sān diǎn','三时'],['shí diǎn','十時']],
+    pb5:[['bā yuè'],['shí\'èr yuè','shieryue'],['wǔ yuè']],
+    ch2:[['七时十五分','七時十五分','qī diǎn shíwǔ fēn','七点十五分。'],['十时零五分','shí diǎn líng wǔ fēn'],['四时四十五分','差一刻五点','sì diǎn sān kè']],
+    qz3:[['ba yue sanshiyi ri','bā yuè sānshíyī hào'],['jiǔ yuè shíliù rì'],['shí\'èr yuè èrshíwǔ rì']],
+    rv1:[['shēng rì'],['zhōumò'],['tóng xué']],
+  }
+  const bad={
+    pb2:[['星期三','周日','xingqisan','二'],['星期六','周五'],['星期二','周四']],
+    ch1:[['十二','12','三十','30','shiyi'],['十六','16'],['十五','15','70']],
+    wu3:[['老师','laoshi'],['学生'],['老师']], pa3:[['中二','zhonger'],['中一'],['中二']],
+    pa5:[['13','三十','sanshi'],['五十'],['六十']], pb3:[['九点','8:00','badi'],['十点'],['三点']],
+    pb5:[['七月','qiyue'],['二月','十月'],['六月']], ch2:[['七点五十分','七十五分'],['十点五十分'],['四点十五分','五点一刻']],
+    qz3:[['三月八日','八月十三日'],['九月六日'],['十二月二十日']], rv1:[['日生'],['周日'],['老师']],
+  }
+  const sejRight={
+    pa5:Array(3).fill(['Pentas Sunda','Pelantar Sunda','sundaland']), qz2:Array(3).fill(['naik','semakin naik','Semakin meningkat','akan naik']),
+    pb4:Array(3).fill(['pencairan','pencairan ais','peleburan']), ch2:Array(3).fill(['pupus','sudah pupus']),
+    wu2:[['Borneo','Pulau Kalimantan'],['Pulau Sumatra'],['Republik Indonesia']], pb2:[['bulu'],['lemak badan'],['baju kulit']], pa2:Array(3).fill(['glasier']),
+  }
+  const sejBad={
+    pa5:Array(3).fill(['Pentas Sahul','Sunda','Nusantara']), qz2:Array(3).fill(['turun','semakin turun','sama']), pb4:Array(3).fill(['pembekuan','penyejatan']),
+    ch2:Array(3).fill(['berhijrah','hidup']), wu2:[['Jawa'],['Jawa'],['Filipina']], pb2:[['lemak'],['bulu'],['api']], pa2:Array(3).fill(['salji','laut']),
+  }
+  const out=[];let n=0
+  for(const [lesson,table,want] of [['s_zh_01',right,true],['s_zh_01',bad,false],['s_sej_02',sejRight,true],['s_sej_02',sejBad,false]])
+    for(const [qid,cycles] of Object.entries(table)) for(let c=0;c<3;c++) for(const v of cycles[c]){n++;if(await mark(lesson,qid,c,v)!==want) out.push(`${lesson} ${qid} try ${c+1}: ${v} should be ${want?'right':'wrong'}`)}
+  assert.deepEqual(out,[])
+  // No typed or typeable question is left out of the tables.
+  for(const {l,p,table} of [{...zh,table:right},{...sej,table:sejRight}]) for(const q of l.questions){
+    const prompts=[q.prompt,...p.questions.find(k=>k.questionId===q.questionId).retryVariants.map(v=>v.prompt)]
+    if(prompts.some(x=>x.kind==='text' || (l.lessonId==='s_zh_01' && isFitbEligible(x)))) assert.ok(table[q.questionId],`${l.lessonId} ${q.questionId} is covered`)
+  }
+  console.log(`# R21 typed answers checked: ${n}`)
+})

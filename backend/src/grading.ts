@@ -7,6 +7,9 @@ import {guard,issue,item,material,shuffleSeed} from './lessons.ts'
 import {isFitbEligible,isSecondarySubject} from './schedule.ts'
 import {norm} from './json.ts'
 
+/** Only typing differences: full-width forms, pinyin tone marks, spaces, apostrophes/hyphens, end punctuation. */
+const foldChinese=(v:string)=>v.normalize('NFKD').replace(/[\u0300-\u036f\s'’\-]+/g,'').replace(/[。.!！]+$/,'').toLowerCase()
+
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/
 // P0-B (R4/R5): receipts stored by older code may hold unchecked retry content or a foundation card that
 // names an answer. Replays rebuild the retry item through item() (the single gate, incl. locked-FITB option
@@ -110,6 +113,11 @@ export async function submit(env:Env,s:Student,b:Row,t=now()){
   const acceptedStrings:string[]=(variant??key).acceptedAnswers.flatMap((a:string|Row)=>
     typeof a==='string'?[a]:a.reviewed===true?[a.simplified,a.traditional]:[])
   let correct:boolean=isReflection?true:acceptedStrings.some(x=>norm(x).toLowerCase()===value.toLowerCase())
+  // R21: a typed Chinese answer is not marked wrong for tone marks, spacing or a full stop (shí sān = shi san = shisan).
+  if(!correct && !isReflection && lockedMode==='fitb' && String(pub.language??'').startsWith('zh')){
+    const typed=foldChinese(value)
+    correct=!!typed && acceptedStrings.some(x=>foldChinese(x)===typed)
+  }
   let spotOn=false, coachFeedback='', spotOnTip=''
 
   // Sat-Sun Life Quest: live Gemini coaching loop before awarding XP (+25 pass / +38 spot-on +50%)

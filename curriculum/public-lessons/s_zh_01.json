@@ -86,7 +86,7 @@
       "preStep": "复习礼貌用语：说话前先想一想，现在是什么时候？你在跟谁说话？",
       "prompt": {
         "kind": "choice",
-        "text": "早上在走廊遇见老师，你应该说什么？",
+        "text": "早上在走廊遇见老师，你应该说哪一句？",
         "options": [
           "老师早",
           "老师再见",
@@ -94,9 +94,9 @@
           "不客气"
         ],
         "support": {
-          "pinyin": "Zǎo shang zài zǒu láng yù jiàn lǎo shī, nǐ yīng gāi shuō shén me?",
-          "audioText": "早上在走廊遇见老师，你应该说什么？",
-          "englishGuide": "In the morning you meet your teacher in the corridor. What should you say?",
+          "pinyin": "Zǎo shang zài zǒu láng yù jiàn lǎo shī, nǐ yīng gāi shuō nǎ yí jù?",
+          "audioText": "早上在走廊遇见老师，你应该说哪一句？",
+          "englishGuide": "In the morning you meet your teacher in the corridor. Which one should you say?",
           "glossary": [
             {
               "term": "早上",
@@ -222,7 +222,7 @@
       "preStep": "记住方法：年龄的句型是“我今年＋数字＋岁”。先把数字换成汉字，再检查次序。",
       "prompt": {
         "kind": "choice",
-        "text": "阿里今年13岁。他应该怎样说自己的年龄？",
+        "text": "阿里今年13岁。他应该说哪一句？",
         "options": [
           "我今年十三岁。",
           "我今年三十岁。",
@@ -230,9 +230,9 @@
           "我十三今年岁。"
         ],
         "support": {
-          "pinyin": "Ā Lǐ jīn nián 13 suì. Tā yīng gāi zěn yàng shuō zì jǐ de nián líng?",
-          "audioText": "阿里今年13岁。他应该怎样说自己的年龄？",
-          "englishGuide": "Ali is 13 years old this year. How should he say his age?",
+          "pinyin": "Ā Lǐ jīn nián 13 suì. Tā yīng gāi shuō nǎ yí jù?",
+          "audioText": "阿里今年13岁。他应该说哪一句？",
+          "englishGuide": "Ali is 13 years old this year. Which sentence should he say?",
           "glossary": [
             {
               "term": "今年",
@@ -240,14 +240,14 @@
               "en": "this year"
             },
             {
-              "term": "怎样",
-              "pinyin": "zěn yàng",
-              "en": "how"
+              "term": "应该",
+              "pinyin": "yīng gāi",
+              "en": "should"
             },
             {
-              "term": "年龄",
-              "pinyin": "nián líng",
-              "en": "age"
+              "term": "哪一句",
+              "pinyin": "nǎ yí jù",
+              "en": "which sentence"
             }
           ]
         },

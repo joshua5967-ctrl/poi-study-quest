@@ -169,7 +169,7 @@
           "variantId": "wu2_v1",
           "prompt": {
             "kind": "choice",
-            "text": "放学了，你要回家，你跟同班的阿里说什么？",
+            "text": "放学了，你要回家，你应该跟同班的阿里说哪一句？",
             "options": [
               "明天见",
               "早上好",
@@ -203,7 +203,7 @@
           "variantId": "wu2_v2",
           "prompt": {
             "kind": "choice",
-            "text": "美玲帮你捡起掉在地上的铅笔，你说什么？",
+            "text": "美玲帮你捡起掉在地上的铅笔，你应该说哪一句？",
             "options": [
               "谢谢你",
               "再见",
@@ -522,7 +522,7 @@
           "variantId": "pa2_v1",
           "prompt": {
             "kind": "choice",
-            "text": "美玲今年12岁。她应该怎样说自己的年龄？",
+            "text": "美玲今年12岁。她应该说哪一句？",
             "options": [
               "我今年十二岁。",
               "我今年二十岁。",
@@ -561,7 +561,7 @@
           "variantId": "pa2_v2",
           "prompt": {
             "kind": "choice",
-            "text": "志明今年14岁。他应该怎样说自己的年龄？",
+            "text": "志明今年14岁。他应该说哪一句？",
             "options": [
               "我今年十四岁。",
               "我今年四十岁。",
@@ -1195,6 +1195,31 @@
           "simplified": "星期二",
           "traditional": "星期二",
           "reviewed": true
+        },
+        {
+          "simplified": "xingqier",
+          "traditional": "xing qi er",
+          "reviewed": true
+        },
+        {
+          "simplified": "礼拜二",
+          "traditional": "禮拜二",
+          "reviewed": true
+        },
+        {
+          "simplified": "libaier",
+          "traditional": "li bai er",
+          "reviewed": true
+        },
+        {
+          "simplified": "周二",
+          "traditional": "週二",
+          "reviewed": true
+        },
+        {
+          "simplified": "zhouer",
+          "traditional": "zhou er",
+          "reviewed": true
         }
       ],
       "tutorNote": {
@@ -1241,6 +1266,31 @@
               "simplified": "星期四",
               "traditional": "星期四",
               "reviewed": true
+            },
+            {
+              "simplified": "xingqisi",
+              "traditional": "xing qi si",
+              "reviewed": true
+            },
+            {
+              "simplified": "礼拜四",
+              "traditional": "禮拜四",
+              "reviewed": true
+            },
+            {
+              "simplified": "libaisi",
+              "traditional": "li bai si",
+              "reviewed": true
+            },
+            {
+              "simplified": "周四",
+              "traditional": "週四",
+              "reviewed": true
+            },
+            {
+              "simplified": "zhousi",
+              "traditional": "zhou si",
+              "reviewed": true
             }
           ],
           "misconceptions": [
@@ -1279,6 +1329,31 @@
             {
               "simplified": "星期三",
               "traditional": "星期三",
+              "reviewed": true
+            },
+            {
+              "simplified": "xingqisan",
+              "traditional": "xing qi san",
+              "reviewed": true
+            },
+            {
+              "simplified": "礼拜三",
+              "traditional": "禮拜三",
+              "reviewed": true
+            },
+            {
+              "simplified": "libaisan",
+              "traditional": "li bai san",
+              "reviewed": true
+            },
+            {
+              "simplified": "周三",
+              "traditional": "週三",
+              "reviewed": true
+            },
+            {
+              "simplified": "zhousan",
+              "traditional": "zhou san",
               "reviewed": true
             }
           ],
@@ -1326,6 +1401,16 @@
         {
           "simplified": "badianzhong",
           "traditional": "ba dian zhong",
+          "reviewed": true
+        },
+        {
+          "simplified": "八时",
+          "traditional": "八時",
+          "reviewed": true
+        },
+        {
+          "simplified": "bashi",
+          "traditional": "ba shi",
           "reviewed": true
         }
       ],
@@ -1383,6 +1468,16 @@
               "simplified": "sandianzhong",
               "traditional": "san dian zhong",
               "reviewed": true
+            },
+            {
+              "simplified": "三时",
+              "traditional": "三時",
+              "reviewed": true
+            },
+            {
+              "simplified": "sanshi",
+              "traditional": "san shi",
+              "reviewed": true
             }
           ],
           "misconceptions": [
@@ -1431,6 +1526,16 @@
             {
               "simplified": "shidianzhong",
               "traditional": "shi dian zhong",
+              "reviewed": true
+            },
+            {
+              "simplified": "十时",
+              "traditional": "十時",
+              "reviewed": true
+            },
+            {
+              "simplified": "shishi",
+              "traditional": "shi shi",
               "reviewed": true
             }
           ],
@@ -1819,6 +1924,26 @@
           "simplified": "十三",
           "traditional": "十三",
           "reviewed": true
+        },
+        {
+          "simplified": "shisan",
+          "traditional": "shi san",
+          "reviewed": true
+        },
+        {
+          "simplified": "13",
+          "traditional": "13",
+          "reviewed": true
+        },
+        {
+          "simplified": "十三岁",
+          "traditional": "十三歲",
+          "reviewed": true
+        },
+        {
+          "simplified": "13岁",
+          "traditional": "13歲",
+          "reviewed": true
         }
       ],
       "tutorNote": {
@@ -1864,6 +1989,26 @@
               "simplified": "十四",
               "traditional": "十四",
               "reviewed": true
+            },
+            {
+              "simplified": "shisi",
+              "traditional": "shi si",
+              "reviewed": true
+            },
+            {
+              "simplified": "14",
+              "traditional": "14",
+              "reviewed": true
+            },
+            {
+              "simplified": "十四岁",
+              "traditional": "十四歲",
+              "reviewed": true
+            },
+            {
+              "simplified": "14岁",
+              "traditional": "14歲",
+              "reviewed": true
             }
           ],
           "misconceptions": [
@@ -1901,6 +2046,26 @@
             {
               "simplified": "十七",
               "traditional": "十七",
+              "reviewed": true
+            },
+            {
+              "simplified": "shiqi",
+              "traditional": "shi qi",
+              "reviewed": true
+            },
+            {
+              "simplified": "17",
+              "traditional": "17",
+              "reviewed": true
+            },
+            {
+              "simplified": "十七岁",
+              "traditional": "十七歲",
+              "reviewed": true
+            },
+            {
+              "simplified": "17岁",
+              "traditional": "17歲",
               "reviewed": true
             }
           ],
@@ -1957,6 +2122,16 @@
         {
           "simplified": "qidianyike",
           "traditional": "qi dian yi ke",
+          "reviewed": true
+        },
+        {
+          "simplified": "七时十五分",
+          "traditional": "七時十五分",
+          "reviewed": true
+        },
+        {
+          "simplified": "qishishiwufen",
+          "traditional": "qi shi shi wu fen",
           "reviewed": true
         }
       ],
@@ -2024,6 +2199,31 @@
               "simplified": "shidianlingwu",
               "traditional": "shi dian ling wu",
               "reviewed": true
+            },
+            {
+              "simplified": "十时零五分",
+              "traditional": "十時零五分",
+              "reviewed": true
+            },
+            {
+              "simplified": "shishilingwufen",
+              "traditional": "shi shi ling wu fen",
+              "reviewed": true
+            },
+            {
+              "simplified": "十时五分",
+              "traditional": "十時五分",
+              "reviewed": true
+            },
+            {
+              "simplified": "shishiwufen",
+              "traditional": "shi shi wu fen",
+              "reviewed": true
+            },
+            {
+              "simplified": "十点〇五分",
+              "traditional": "十點〇五分",
+              "reviewed": true
             }
           ],
           "misconceptions": [
@@ -2082,6 +2282,26 @@
             {
               "simplified": "sidiansanke",
               "traditional": "si dian san ke",
+              "reviewed": true
+            },
+            {
+              "simplified": "四时四十五分",
+              "traditional": "四時四十五分",
+              "reviewed": true
+            },
+            {
+              "simplified": "sishisishiwufen",
+              "traditional": "si shi si shi wu fen",
+              "reviewed": true
+            },
+            {
+              "simplified": "差一刻五点",
+              "traditional": "差一刻五點",
+              "reviewed": true
+            },
+            {
+              "simplified": "五点差一刻",
+              "traditional": "五點差一刻",
               "reviewed": true
             }
           ],

@@ -107,7 +107,8 @@
       "acceptedAnswers": [
         "Borneo",
         "Pulau Borneo",
-        "Kalimantan"
+        "Kalimantan",
+        "Pulau Kalimantan"
       ],
       "tutorNote": {
         "rationale": "Warm-up: map knowledge of Malaysia and its neighbours, needed to picture the Sunda Shelf.",
@@ -139,7 +140,8 @@
           "acceptedAnswers": [
             "Sumatera",
             "Sumatra",
-            "Pulau Sumatera"
+            "Pulau Sumatera",
+            "Pulau Sumatra"
           ],
           "misconceptions": [
             {
@@ -163,7 +165,8 @@
             "text": "Negara kepulauan terbesar di dunia, yang menjadi jiran Malaysia di sebelah selatan, ialah ____. Taip satu perkataan."
           },
           "acceptedAnswers": [
-            "Indonesia"
+            "Indonesia",
+            "Republik Indonesia"
           ],
           "misconceptions": [
             {
@@ -673,7 +676,8 @@
         "Sundaland",
         "Dataran Sunda",
         "Benua Sunda",
-        "Paparan Sunda"
+        "Paparan Sunda",
+        "Pelantar Sunda"
       ],
       "tutorNote": {
         "rationale": "Part A: names the exposed landmass of Southeast Asia (Sunda Shelf).",
@@ -715,7 +719,8 @@
             "Sundaland",
             "Dataran Sunda",
             "Benua Sunda",
-            "Paparan Sunda"
+            "Paparan Sunda",
+            "Pelantar Sunda"
           ],
           "misconceptions": [
             {
@@ -750,7 +755,8 @@
             "Sundaland",
             "Dataran Sunda",
             "Benua Sunda",
-            "Paparan Sunda"
+            "Paparan Sunda",
+            "Pelantar Sunda"
           ],
           "misconceptions": [
             {
@@ -980,7 +986,8 @@
           },
           "acceptedAnswers": [
             "lemak",
-            "lapisan lemak"
+            "lapisan lemak",
+            "lemak badan"
           ],
           "misconceptions": [
             {
@@ -1005,7 +1012,8 @@
           "acceptedAnswers": [
             "pakaian",
             "baju",
-            "pakaian kulit"
+            "pakaian kulit",
+            "baju kulit"
           ],
           "misconceptions": [
             {
@@ -1132,7 +1140,11 @@
         "cair",
         "peleburan",
         "melebur",
-        "lebur"
+        "lebur",
+        "proses pencairan",
+        "proses peleburan",
+        "pencairan ais",
+        "peleburan ais"
       ],
       "tutorNote": {
         "rationale": "Part B: end of the Ice Age; glaciers melt as the Earth warms.",
@@ -1176,7 +1188,11 @@
             "cair",
             "peleburan",
             "melebur",
-            "lebur"
+            "lebur",
+            "proses pencairan",
+            "proses peleburan",
+            "pencairan ais",
+            "peleburan ais"
           ],
           "misconceptions": [
             {
@@ -1213,7 +1229,11 @@
             "cair",
             "peleburan",
             "melebur",
-            "lebur"
+            "lebur",
+            "proses pencairan",
+            "proses peleburan",
+            "pencairan ais",
+            "peleburan ais"
           ],
           "misconceptions": [
             {
@@ -1531,7 +1551,8 @@
       "acceptedAnswers": [
         "pupus",
         "telah pupus",
-        "kepupusan"
+        "kepupusan",
+        "sudah pupus"
       ],
       "tutorNote": {
         "rationale": "Stretch: links the end of the Ice Age (warming, habitat loss) to extinction of cold-adapted animals.",
@@ -1567,12 +1588,13 @@
           "variantId": "ch2_v1",
           "prompt": {
             "kind": "text",
-            "text": "Badak berbulu tebal pernah hidup di kawasan sejuk pada Zaman Air Batu. Hari ini, haiwan ini hanya diketahui melalui tulang dan lukisan gua purba. Apakah keadaan spesies ini sekarang? Taip satu perkataan."
+            "text": "Badak berbulu tebal pernah hidup di kawasan sejuk pada Zaman Air Batu. Hari ini, haiwan ini hanya dikenali melalui tulang, lukisan gua purba dan bangkai yang terawet di dalam tanah beku. Tiada seekor pun yang masih hidup. Apakah keadaan spesies ini sekarang? Taip satu perkataan."
           },
           "acceptedAnswers": [
             "pupus",
             "telah pupus",
-            "kepupusan"
+            "kepupusan",
+            "sudah pupus"
           ],
           "misconceptions": [
             {
@@ -1606,7 +1628,8 @@
           "acceptedAnswers": [
             "pupus",
             "telah pupus",
-            "kepupusan"
+            "kepupusan",
+            "sudah pupus"
           ],
           "misconceptions": [
             {
@@ -1827,7 +1850,13 @@
         "tinggi",
         "bertambah",
         "semakin tinggi",
-        "menaik"
+        "menaik",
+        "semakin naik",
+        "akan naik",
+        "semakin meningkat",
+        "semakin bertambah",
+        "bertambah tinggi",
+        "lebih tinggi"
       ],
       "tutorNote": {
         "rationale": "Transfer: applies the end-of-Ice-Age chain (land ice melts, sea level rises) to a present-day case.",
@@ -1873,7 +1902,13 @@
             "tinggi",
             "bertambah",
             "semakin tinggi",
-            "menaik"
+            "menaik",
+            "semakin naik",
+            "akan naik",
+            "semakin meningkat",
+            "semakin bertambah",
+            "bertambah tinggi",
+            "lebih tinggi"
           ],
           "misconceptions": [
             {
@@ -1912,7 +1947,13 @@
             "tinggi",
             "bertambah",
             "semakin tinggi",
-            "menaik"
+            "menaik",
+            "semakin naik",
+            "akan naik",
+            "semakin meningkat",
+            "semakin bertambah",
+            "bertambah tinggi",
+            "lebih tinggi"
           ],
           "misconceptions": [
             {
