@@ -1,0 +1,2370 @@
+{
+  "lessonId": "j_bm_01",
+  "version": 1,
+  "language": "ms",
+  "skillId": "kssr_y4_bm_kata_nama_penjodoh",
+  "prerequisite": {
+    "foundationCard": "Kata nama am ialah nama umum yang ditulis dengan huruf kecil, manakala kata nama khas ialah nama khusus yang bermula dengan huruf besar. Penjodoh bilangan dipilih mengikut jenis kata nama: manusia, haiwan atau benda, dan bagi benda, ikut bentuk serta saiznya. Tanya dahulu \"ini sejenis apa?\" sebelum menulis."
+  },
+  "mastery": {
+    "maxRescueCycles": 2,
+    "reviewDays": [
+      3,
+      7,
+      14
+    ],
+    "requireTransfer": true,
+    "xpPerIndependentCorrect": 25
+  },
+  "questions": [
+    {
+      "questionId": "wu1",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "arnab"
+      ],
+      "tutorNote": {
+        "rationale": "Warm-up: recognises a noun among a verb and adjectives.",
+        "source": "Buku Teks Bahasa Melayu Tahun 4 (KSSR Semakan) — unit belum disahkan"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "verb_pick",
+          "match": [
+            "berlari",
+            "makan"
+          ],
+          "hint": "Perkataan itu menunjukkan perbuatan. Cari perkataan yang menamakan sesuatu."
+        },
+        {
+          "misconceptionId": "adj_pick",
+          "match": [
+            "cantik"
+          ],
+          "hint": "Perkataan itu menerangkan sifat. Cari perkataan yang menamakan sesuatu."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Kata nama ialah nama. Cari perkataan yang boleh kamu tunjuk atau sebut sebagai nama, bukan perbuatan atau sifat."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Manakah perkataan yang menamakan suatu tempat?",
+            "options": [
+              "melompat",
+              "pasar",
+              "besar",
+              "tidur"
+            ]
+          },
+          "acceptedAnswers": [
+            "pasar"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "verb_pick",
+              "match": [
+                "melompat",
+                "tidur"
+              ]
+            },
+            {
+              "misconceptionId": "adj_pick",
+              "match": [
+                "besar"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Manakah perkataan yang menamakan suatu benda?",
+            "options": [
+              "menyanyi",
+              "tinggi",
+              "kerusi",
+              "cepat"
+            ]
+          },
+          "acceptedAnswers": [
+            "kerusi"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "verb_pick",
+              "match": [
+                "menyanyi"
+              ]
+            },
+            {
+              "misconceptionId": "adj_pick",
+              "match": [
+                "tinggi",
+                "cepat"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "wu2",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "sekolah",
+        "kelas",
+        "bilik darjah",
+        "bilik kelas"
+      ],
+      "tutorNote": {
+        "rationale": "Warm-up: produces a common noun from clues.",
+        "source": "Buku Teks Bahasa Melayu Tahun 4 (KSSR Semakan) — unit belum disahkan"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "not_noun",
+          "match": [
+            "belajar",
+            "mengajar",
+            "membaca"
+          ],
+          "hint": "Itu perbuatan, bukan nama. Taip nama sesuatu yang sesuai dengan petunjuk."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Fikirkan nama benda, tempat atau haiwan yang sesuai dengan semua petunjuk. Taip namanya sahaja."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu2_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Teka-teki: Saya haiwan yang suka makan lobak merah. Telinga saya panjang dan saya suka melompat. Apakah saya? Taip satu kata nama sahaja."
+          },
+          "acceptedAnswers": [
+            "arnab"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "not_noun",
+              "match": [
+                "melompat",
+                "makan"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu2_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Teka-teki: Saya benda bulat yang kamu sepak semasa bersukan di padang. Apakah saya? Taip satu kata nama sahaja."
+          },
+          "acceptedAnswers": [
+            "bola"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "not_noun",
+              "match": [
+                "sepak",
+                "menyepak",
+                "bersukan"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "wu3",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "Kakak menyapu sampah di laman."
+      ],
+      "tutorNote": {
+        "rationale": "Warm-up: sentence starts with a capital letter and ends with a full stop.",
+        "source": "Buku Teks Bahasa Melayu Tahun 4 (KSSR Semakan) — unit belum disahkan"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "no_capital",
+          "match": [
+            "kakak menyiram pokok bunga.",
+            "ayah membaca surat khabar"
+          ],
+          "hint": "Lihat huruf pertama ayat itu. Ayat mesti bermula dengan huruf besar."
+        },
+        {
+          "misconceptionId": "no_full_stop",
+          "match": [
+            "Abang membasuh kereta ayah"
+          ],
+          "hint": "Lihat hujung ayat itu. Ayat mesti diakhiri dengan tanda noktah."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Semak dua perkara: huruf pertama ayat dan tanda di hujung ayat."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pilih ayat yang ditulis dengan betul.",
+            "options": [
+              "mei ling membeli kuih di kedai.",
+              "Mei Ling membeli nasi di kedai",
+              "Mei Ling membeli roti di kedai.",
+              "mei ling membeli air di kedai"
+            ]
+          },
+          "acceptedAnswers": [
+            "Mei Ling membeli roti di kedai."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "no_capital",
+              "match": [
+                "mei ling membeli kuih di kedai.",
+                "mei ling membeli air di kedai"
+              ]
+            },
+            {
+              "misconceptionId": "no_full_stop",
+              "match": [
+                "Mei Ling membeli nasi di kedai"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Manakah ayat yang lengkap dan ditulis dengan betul?",
+            "options": [
+              "Siva bermain guli di padang",
+              "siva bermain gasing di padang.",
+              "siva bermain bola di padang",
+              "Siva bermain layang-layang di padang."
+            ]
+          },
+          "acceptedAnswers": [
+            "Siva bermain layang-layang di padang."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "no_capital",
+              "match": [
+                "siva bermain gasing di padang.",
+                "siva bermain bola di padang"
+              ]
+            },
+            {
+              "misconceptionId": "no_full_stop",
+              "match": [
+                "Siva bermain guli di padang"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Pulau Pinang"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: picks the proper noun (kata nama khas) from common nouns.",
+        "source": "Buku Teks Bahasa Melayu Tahun 4 (KSSR Semakan) — unit belum disahkan"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "picked_common",
+          "match": [
+            "sungai",
+            "pasar",
+            "jambatan"
+          ],
+          "hint": "Perkataan itu nama umum yang boleh dipakai untuk banyak benda. Cari nama khusus bagi satu tempat atau satu hari tertentu."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Kata nama khas ialah nama khusus bagi satu orang, tempat, hari atau bulan tertentu. Tanya bagi setiap pilihan: nama umum atau nama khusus?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Antara perkataan ini, manakah kata nama khas?",
+            "options": [
+              "bandar",
+              "jalan",
+              "Kuala Lumpur",
+              "bangunan"
+            ]
+          },
+          "acceptedAnswers": [
+            "Kuala Lumpur"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "picked_common",
+              "match": [
+                "bandar",
+                "jalan",
+                "bangunan"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah menyenaraikan beberapa perkataan. Manakah kata nama khas?",
+            "options": [
+              "hari",
+              "minggu",
+              "pagi",
+              "Isnin"
+            ]
+          },
+          "acceptedAnswers": [
+            "Isnin"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "picked_common",
+              "match": [
+                "hari",
+                "minggu",
+                "pagi"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "doktor"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: picks the common noun (kata nama am) from proper nouns.",
+        "source": "Buku Teks Bahasa Melayu Tahun 4 (KSSR Semakan) — unit belum disahkan"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "picked_proper",
+          "match": [
+            "Melaka",
+            "Siti",
+            "Januari"
+          ],
+          "hint": "Itu nama khusus bagi satu orang, tempat, hari atau bulan. Cari nama umum pula."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Cari nama umum yang boleh dipakai untuk banyak benda atau orang, bukan nama khusus."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Antara perkataan ini, manakah kata nama am?",
+            "options": [
+              "Langkawi",
+              "Ahad",
+              "kedai",
+              "Pak Ali"
+            ]
+          },
+          "acceptedAnswers": [
+            "kedai"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "picked_proper",
+              "match": [
+                "Langkawi",
+                "Ahad",
+                "Pak Ali"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva menulis senarai di kantin. Manakah kata nama am?",
+            "options": [
+              "Selasa",
+              "Ipoh",
+              "Mei Ling",
+              "pinggan"
+            ]
+          },
+          "acceptedAnswers": [
+            "pinggan"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "picked_proper",
+              "match": [
+                "Selasa",
+                "Ipoh",
+                "Mei Ling"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa3",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "pulau"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: gives the common noun (category) for a proper noun.",
+        "source": "Buku Teks Bahasa Melayu Tahun 4 (KSSR Semakan) — unit belum disahkan"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "repeated_name",
+          "match": [
+            "langkawi"
+          ],
+          "hint": "Itu nama khas yang sudah ada dalam soalan. Taip nama umumnya pula."
+        },
+        {
+          "misconceptionId": "wrong_kind",
+          "match": [
+            "tempat",
+            "laut",
+            "tasik"
+          ],
+          "hint": "Jawapan itu tidak tepat. Baca semula ciri-ciri dalam soalan dan cari nama umum yang paling sesuai."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Baca ciri-ciri dalam soalan. Tanya: nama khas ini sejenis apa? Taip nama umumnya sahaja."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa3_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Ipoh ialah nama khas bagi satu tempat yang ramai penduduk, banyak bangunan dan jalan raya. Ipoh ialah sejenis tempat apa? Taip satu kata nama am sahaja."
+          },
+          "acceptedAnswers": [
+            "bandar",
+            "bandaraya",
+            "bandar raya",
+            "kota"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "repeated_name",
+              "match": [
+                "ipoh"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_kind",
+              "match": [
+                "tempat",
+                "kampung",
+                "negeri"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa3_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Kinta ialah nama khas bagi satu aliran air yang panjang dan mengalir ke laut. Kinta ialah sejenis apa? Taip satu kata nama am sahaja."
+          },
+          "acceptedAnswers": [
+            "sungai"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "repeated_name",
+              "match": [
+                "kinta"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_kind",
+              "match": [
+                "air",
+                "laut",
+                "tasik"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa4",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Kami bercuti di Pulau Tioman."
+      ],
+      "tutorNote": {
+        "rationale": "Part A: chooses the sentence with correct capital letters for proper and common nouns.",
+        "source": "Buku Teks Bahasa Melayu Tahun 4 (KSSR Semakan) — unit belum disahkan"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "missed_proper",
+          "match": [
+            "Ayah memandu ke kuantan.",
+            "Adik tinggal di Taman melati."
+          ],
+          "hint": "Ada nama khusus dalam ayat itu yang ditulis dengan huruf kecil. Semak nama tempat, hari dan bulan."
+        },
+        {
+          "misconceptionId": "capital_common",
+          "match": [
+            "Ibu membeli Sayur di pasar."
+          ],
+          "hint": "Ayat itu memberi huruf besar kepada nama umum. Nama umum ditulis dengan huruf kecil di tengah ayat."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Semak setiap ayat: nama khas mesti bermula dengan huruf besar, nama am pula ditulis dengan huruf kecil kecuali di awal ayat."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pilih ayat yang betul penggunaan huruf besarnya.",
+            "options": [
+              "Kami ke sekolah pada hari khamis.",
+              "Siva suka bermain Gasing.",
+              "Mei Ling lahir pada bulan Mac.",
+              "Ali menaiki bas ke johor bahru."
+            ]
+          },
+          "acceptedAnswers": [
+            "Mei Ling lahir pada bulan Mac."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "missed_proper",
+              "match": [
+                "Kami ke sekolah pada hari khamis.",
+                "Ali menaiki bas ke johor bahru."
+              ]
+            },
+            {
+              "misconceptionId": "capital_common",
+              "match": [
+                "Siva suka bermain Gasing."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Manakah ayat yang ditulis dengan huruf besar yang betul?",
+            "options": [
+              "Kami melawat Muzium negara.",
+              "Ayah membeli Kereta baharu.",
+              "Pada hari sabtu, kami berkelah.",
+              "Keluarga Aisyah menyambut Hari Raya Aidilfitri."
+            ]
+          },
+          "acceptedAnswers": [
+            "Keluarga Aisyah menyambut Hari Raya Aidilfitri."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "missed_proper",
+              "match": [
+                "Kami melawat Muzium negara.",
+                "Pada hari sabtu, kami berkelah."
+              ]
+            },
+            {
+              "misconceptionId": "capital_common",
+              "match": [
+                "Ayah membeli Kereta baharu."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa5",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "4",
+        "empat"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: counts the proper nouns in a sentence (one-word names only).",
+        "source": "Buku Teks Bahasa Melayu Tahun 4 (KSSR Semakan) — unit belum disahkan"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "overcount",
+          "match": [
+            "5",
+            "lima",
+            "6",
+            "enam"
+          ],
+          "hint": "Kamu mungkin mengira perkataan yang bukan nama khusus, seperti nama umum atau perkataan di awal ayat. Kira nama khusus sahaja."
+        },
+        {
+          "misconceptionId": "undercount",
+          "match": [
+            "3",
+            "tiga",
+            "2",
+            "dua"
+          ],
+          "hint": "Ada nama khusus yang tertinggal. Ingat nama orang, nama bandar atau negeri, nama haiwan peliharaan, nama hari dan nama bulan."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Baca perkataan satu demi satu. Tandakan setiap nama khusus, kemudian kira tanda itu."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa5_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Baca ayat ini: \"Pada bulan Mei, Aisyah melawat Ipoh bersama ibunya.\" Berapakah kata nama khas dalam ayat itu? Taip nombor sahaja."
+          },
+          "acceptedAnswers": [
+            "3",
+            "tiga"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "overcount",
+              "match": [
+                "4",
+                "empat",
+                "5",
+                "lima"
+              ]
+            },
+            {
+              "misconceptionId": "undercount",
+              "match": [
+                "2",
+                "dua",
+                "1",
+                "satu"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa5_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Baca ayat ini: \"Siva memberi makan kucingnya, Comel, di rumah.\" Berapakah kata nama khas dalam ayat itu? Taip nombor sahaja."
+          },
+          "acceptedAnswers": [
+            "2",
+            "dua"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "overcount",
+              "match": [
+                "3",
+                "tiga",
+                "4",
+                "empat"
+              ]
+            },
+            {
+              "misconceptionId": "undercount",
+              "match": [
+                "1",
+                "satu",
+                "0",
+                "kosong"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa6",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Siva tinggal di Seremban."
+      ],
+      "tutorNote": {
+        "rationale": "Part A: finds the sentence with a given number of proper nouns.",
+        "source": "Buku Teks Bahasa Melayu Tahun 4 (KSSR Semakan) — unit belum disahkan"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "miscount",
+          "match": [
+            "Kucing itu tidur di atas sofa.",
+            "Aisyah suka makan rambutan.",
+            "Ayah membaiki basikal di rumah."
+          ],
+          "hint": "Kira semula. Huruf besar di awal ayat tidak semestinya nama khas, dan nama umum tidak dikira."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Bagi setiap ayat, tandakan nama khusus bagi orang, tempat, hari atau bulan, kemudian kira. Bandingkan jumlahnya dengan yang diminta soalan."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa6_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Manakah ayat yang tidak mempunyai sebarang kata nama khas?",
+            "options": [
+              "Kami bercuti di Pulau Redang.",
+              "Murid-murid menyanyi di dewan.",
+              "Mei Ling membaca di perpustakaan.",
+              "Pada bulan Jun, cuaca panas."
+            ]
+          },
+          "acceptedAnswers": [
+            "Murid-murid menyanyi di dewan."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "miscount",
+              "match": [
+                "Kami bercuti di Pulau Redang.",
+                "Mei Ling membaca di perpustakaan.",
+                "Pada bulan Jun, cuaca panas."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa6_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Manakah ayat yang mempunyai tiga kata nama khas?",
+            "options": [
+              "Aisyah pergi ke kedai.",
+              "Pada hari Isnin, Mei Ling demam.",
+              "Adik bermain di taman.",
+              "Ali dan Siva bercuti di Ipoh."
+            ]
+          },
+          "acceptedAnswers": [
+            "Ali dan Siva bercuti di Ipoh."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "miscount",
+              "match": [
+                "Aisyah pergi ke kedai.",
+                "Pada hari Isnin, Mei Ling demam.",
+                "Adik bermain di taman."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Ibu membeli sebiji tembikai."
+      ],
+      "tutorNote": {
+        "rationale": "Part B: chooses the sentence with the correct penjodoh bilangan (human / animal / thing by shape).",
+        "source": "Buku Teks Bahasa Melayu Tahun 4 (KSSR Semakan) — unit belum disahkan"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "living_mixup",
+          "match": [
+            "Ibu membeli seekor tembikai.",
+            "Ibu membeli seorang tembikai."
+          ],
+          "hint": "Penjodoh untuk manusia dan haiwan tidak boleh ditukar ganti, dan tidak sesuai untuk benda. Tanya dahulu: ini manusia, haiwan atau benda?"
+        },
+        {
+          "misconceptionId": "shape_mixup",
+          "match": [
+            "Ibu membeli sehelai tembikai."
+          ],
+          "hint": "Penjodoh untuk benda bergantung pada bentuk dan saiznya. Tanya: ini manusia, haiwan atau benda? Jika benda, apakah bentuknya?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Lihat kata nama selepas penjodoh. Tanya: manusia, haiwan atau benda? Jika benda, fikirkan bentuknya, kemudian pilih ayat yang sepadan."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pilih ayat yang betul penjodoh bilangannya.",
+            "options": [
+              "Ali memelihara sebuah arnab.",
+              "Ali memelihara sebatang arnab.",
+              "Ali memelihara seorang arnab.",
+              "Ali memelihara seekor arnab."
+            ]
+          },
+          "acceptedAnswers": [
+            "Ali memelihara seekor arnab."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "living_mixup",
+              "match": [
+                "Ali memelihara seorang arnab."
+              ]
+            },
+            {
+              "misconceptionId": "shape_mixup",
+              "match": [
+                "Ali memelihara sebuah arnab.",
+                "Ali memelihara sebatang arnab."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Manakah ayat yang betul penggunaan penjodoh bilangannya?",
+            "options": [
+              "Seorang doktor merawat adik.",
+              "Seekor doktor merawat adik.",
+              "Sebuah doktor merawat adik.",
+              "Sebiji doktor merawat adik."
+            ]
+          },
+          "acceptedAnswers": [
+            "Seorang doktor merawat adik."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "living_mixup",
+              "match": [
+                "Seekor doktor merawat adik."
+              ]
+            },
+            {
+              "misconceptionId": "shape_mixup",
+              "match": [
+                "Sebuah doktor merawat adik.",
+                "Sebiji doktor merawat adik."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "sebatang"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: fills a blank with the penjodoh bilangan for a long / thin / big object.",
+        "source": "Buku Teks Bahasa Melayu Tahun 4 (KSSR Semakan) — unit belum disahkan"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "shape_mixup",
+          "match": [
+            "sehelai",
+            "sebuah"
+          ],
+          "hint": "Penjodoh itu untuk benda yang bentuknya lain. Fikirkan sama ada benda ini panjang, nipis, besar atau bulat."
+        },
+        {
+          "misconceptionId": "living_for_thing",
+          "match": [
+            "seekor"
+          ],
+          "hint": "Penjodoh itu untuk manusia atau haiwan. Benda ini bukan makhluk hidup."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Lihat kata nama selepas tempat kosong. Tanya: apakah bentuk atau jenisnya? Panjang, nipis, besar atau bulat?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pilih penjodoh bilangan yang betul: Kakak memakai ____ baju kurung baharu.",
+            "options": [
+              "sebiji",
+              "sebatang",
+              "sehelai",
+              "seorang"
+            ]
+          },
+          "acceptedAnswers": [
+            "sehelai"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "shape_mixup",
+              "match": [
+                "sebiji",
+                "sebatang"
+              ]
+            },
+            {
+              "misconceptionId": "living_for_thing",
+              "match": [
+                "seorang"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pilih penjodoh bilangan yang betul: Ayah membeli ____ kereta terpakai.",
+            "options": [
+              "sebuah",
+              "sebiji",
+              "sehelai",
+              "seekor"
+            ]
+          },
+          "acceptedAnswers": [
+            "sebuah"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "shape_mixup",
+              "match": [
+                "sebiji",
+                "sehelai"
+              ]
+            },
+            {
+              "misconceptionId": "living_for_thing",
+              "match": [
+                "seekor"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb3",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "sebiji"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: types the penjodoh bilangan for a fruit, an animal and a person.",
+        "source": "Buku Teks Bahasa Melayu Tahun 4 (KSSR Semakan) — unit belum disahkan"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "no_se",
+          "match": [
+            "biji"
+          ],
+          "hint": "Bilangannya satu. Tambah awalan se- di hadapan perkataan yang kamu taip."
+        },
+        {
+          "misconceptionId": "wrong_group",
+          "match": [
+            "sebuah",
+            "sehelai",
+            "sebatang",
+            "seekor",
+            "seorang"
+          ],
+          "hint": "Penjodoh itu untuk jenis kata nama yang lain. Tanya: manusia, haiwan atau benda? Jika benda, apakah bentuknya?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Kenal pasti kata nama selepas tempat kosong, tentukan jenisnya, kemudian taip penjodohnya bersama awalan se-."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb3_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Taip penjodoh bilangan yang betul (bermula dengan se-): Datuk memelihara ____ kambing di kampung."
+          },
+          "acceptedAnswers": [
+            "seekor"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "no_se",
+              "match": [
+                "ekor"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_group",
+              "match": [
+                "seorang",
+                "sebuah",
+                "sebiji"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb3_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Taip penjodoh bilangan yang betul (bermula dengan se-): Pak cik itu ialah ____ petani yang rajin."
+          },
+          "acceptedAnswers": [
+            "seorang"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "no_se",
+              "match": [
+                "orang"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_group",
+              "match": [
+                "seekor",
+                "sebuah"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb4",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "sekuntum"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: special penjodoh bilangan (flower, letter, umbrella).",
+        "source": "Buku Teks Bahasa Melayu Tahun 4 (KSSR Semakan) — unit belum disahkan"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "general_pick",
+          "match": [
+            "sehelai",
+            "sebiji"
+          ],
+          "hint": "Penjodoh itu biasa untuk benda lain. Benda ini ada penjodoh khasnya sendiri."
+        },
+        {
+          "misconceptionId": "living_pick",
+          "match": [
+            "seekor"
+          ],
+          "hint": "Penjodoh itu untuk haiwan. Benda ini bukan haiwan."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Benda ini ada penjodoh khasnya sendiri. Sebut setiap pilihan bersama kata nama itu dan fikirkan frasa yang biasa kamu baca dalam buku."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pilih penjodoh bilangan yang betul: Abang menghantar ____ surat kepada nenek.",
+            "options": [
+              "sebiji",
+              "seekor",
+              "sepucuk",
+              "sebatang"
+            ]
+          },
+          "acceptedAnswers": [
+            "sepucuk"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "general_pick",
+              "match": [
+                "sebiji",
+                "sebatang"
+              ]
+            },
+            {
+              "misconceptionId": "living_pick",
+              "match": [
+                "seekor"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pilih penjodoh bilangan yang betul: Ibu membawa ____ payung kerana cuaca hujan.",
+            "options": [
+              "sekaki",
+              "sebiji",
+              "seekor",
+              "sehelai"
+            ]
+          },
+          "acceptedAnswers": [
+            "sekaki"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "general_pick",
+              "match": [
+                "sebiji",
+                "sehelai"
+              ]
+            },
+            {
+              "misconceptionId": "living_pick",
+              "match": [
+                "seekor"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb5",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "sebuah"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: types the penjodoh bilangan for a book, a leaf and a tree.",
+        "source": "Buku Teks Bahasa Melayu Tahun 4 (KSSR Semakan) — unit belum disahkan"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "no_se",
+          "match": [
+            "buah"
+          ],
+          "hint": "Bilangannya satu. Tambah awalan se- di hadapan perkataan yang kamu taip."
+        },
+        {
+          "misconceptionId": "wrong_group",
+          "match": [
+            "sebiji",
+            "sehelai",
+            "sebatang"
+          ],
+          "hint": "Penjodoh itu untuk benda yang bentuknya lain. Fikirkan sama ada benda ini besar, panjang, nipis atau bulat."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Lihat kata nama selepas tempat kosong. Fikirkan bentuknya, kemudian taip penjodohnya bersama awalan se-."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb5_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Taip penjodoh bilangan yang betul (bermula dengan se-): Adik mengutip ____ daun kering di laman."
+          },
+          "acceptedAnswers": [
+            "sehelai"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "no_se",
+              "match": [
+                "helai"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_group",
+              "match": [
+                "sebiji",
+                "sebuah",
+                "sebatang"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb5_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Taip penjodoh bilangan yang betul (bermula dengan se-): Di tepi jalan itu ada ____ pokok kelapa yang tinggi."
+          },
+          "acceptedAnswers": [
+            "sebatang",
+            "sepohon"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "no_se",
+              "match": [
+                "batang",
+                "pohon"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_group",
+              "match": [
+                "sebuah",
+                "sebiji",
+                "seekor"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb6",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Pak Ali membeli seekor ayam dan sebiji kelapa."
+      ],
+      "tutorNote": {
+        "rationale": "Part B: checks two penjodoh bilangan in one sentence.",
+        "source": "Buku Teks Bahasa Melayu Tahun 4 (KSSR Semakan) — unit belum disahkan"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "one_wrong",
+          "match": [
+            "Pak Ali membeli sebuah ayam dan sebiji kelapa.",
+            "Pak Ali membeli seekor ayam dan sehelai kelapa."
+          ],
+          "hint": "Satu penjodoh dalam ayat itu betul, tetapi satu lagi salah. Semak kedua-duanya."
+        },
+        {
+          "misconceptionId": "both_wrong",
+          "match": [
+            "Pak Ali membeli seorang ayam dan sebuah kelapa."
+          ],
+          "hint": "Kedua-dua penjodoh dalam ayat itu tidak sepadan dengan kata namanya. Mulakan semula dengan bertanya: manusia, haiwan atau benda?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Semak setiap penjodoh bilangan dalam ayat satu demi satu. Satu kesilapan pun menjadikan ayat itu salah."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb6_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pilih ayat yang semua penjodoh bilangannya betul.",
+            "options": [
+              "Cikgu memberi sebiji kertas dan sebatang pensel.",
+              "Cikgu memberi sehelai kertas dan sebatang pensel.",
+              "Cikgu memberi sehelai kertas dan seekor pensel.",
+              "Cikgu memberi sebuah kertas dan sebiji pensel."
+            ]
+          },
+          "acceptedAnswers": [
+            "Cikgu memberi sehelai kertas dan sebatang pensel."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "one_wrong",
+              "match": [
+                "Cikgu memberi sebiji kertas dan sebatang pensel.",
+                "Cikgu memberi sehelai kertas dan seekor pensel."
+              ]
+            },
+            {
+              "misconceptionId": "both_wrong",
+              "match": [
+                "Cikgu memberi sebuah kertas dan sebiji pensel."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb6_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Manakah ayat yang betul semua penjodoh bilangannya?",
+            "options": [
+              "Seekor nelayan menangkap seorang ikan besar.",
+              "Seorang nelayan menangkap sebuah ikan besar.",
+              "Sebuah nelayan menangkap seekor ikan besar.",
+              "Seorang nelayan menangkap seekor ikan besar."
+            ]
+          },
+          "acceptedAnswers": [
+            "Seorang nelayan menangkap seekor ikan besar."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "one_wrong",
+              "match": [
+                "Seorang nelayan menangkap sebuah ikan besar.",
+                "Sebuah nelayan menangkap seekor ikan besar."
+              ]
+            },
+            {
+              "misconceptionId": "both_wrong",
+              "match": [
+                "Seekor nelayan menangkap seorang ikan besar."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch1",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "Aisyah membeli sebuah beg di Melaka."
+      ],
+      "tutorNote": {
+        "rationale": "Stretch: sentence correct in BOTH capital letters and penjodoh bilangan.",
+        "source": "Buku Teks Bahasa Melayu Tahun 4 (KSSR Semakan) — unit belum disahkan"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "penjodoh_error",
+          "match": [
+            "Aisyah membeli sebiji beg di Melaka."
+          ],
+          "hint": "Huruf besar ayat itu betul, tetapi penjodohnya tidak sepadan dengan kata nama."
+        },
+        {
+          "misconceptionId": "capital_error",
+          "match": [
+            "aisyah membeli sebuah kotak di melaka.",
+            "Aisyah membeli sehelai Tikar di melaka."
+          ],
+          "hint": "Ada nama khas yang ditulis dengan huruf kecil, atau nama umum yang diberi huruf besar."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Semak dua perkara: adakah setiap nama khas bermula dengan huruf besar, dan adakah penjodoh bilangan sesuai dengan kata namanya?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pilih ayat yang betul huruf besar dan penjodoh bilangannya.",
+            "options": [
+              "Pada hari Ahad, Ali menangkap sebuah ikan.",
+              "Pada hari ahad, Ali menangkap seekor ketam.",
+              "pada hari Ahad, ali menangkap seekor udang.",
+              "Pada hari Ahad, Ali menangkap seekor ikan."
+            ]
+          },
+          "acceptedAnswers": [
+            "Pada hari Ahad, Ali menangkap seekor ikan."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "penjodoh_error",
+              "match": [
+                "Pada hari Ahad, Ali menangkap sebuah ikan."
+              ]
+            },
+            {
+              "misconceptionId": "capital_error",
+              "match": [
+                "Pada hari ahad, Ali menangkap seekor ketam.",
+                "pada hari Ahad, ali menangkap seekor udang."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Manakah ayat yang betul dari segi huruf besar dan penjodoh bilangan?",
+            "options": [
+              "Mei Ling menanam seekor pokok di Taman Ceria.",
+              "Mei Ling menanam sebatang pokok di Taman Ceria.",
+              "Mei Ling menyiram sebatang pokok di taman ceria.",
+              "Mei Ling menanam sebiji pokok di Taman ceria."
+            ]
+          },
+          "acceptedAnswers": [
+            "Mei Ling menanam sebatang pokok di Taman Ceria."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "penjodoh_error",
+              "match": [
+                "Mei Ling menanam seekor pokok di Taman Ceria.",
+                "Mei Ling menanam sebiji pokok di Taman ceria."
+              ]
+            },
+            {
+              "misconceptionId": "capital_error",
+              "match": [
+                "Mei Ling menyiram sebatang pokok di taman ceria."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch2",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "seutas"
+      ],
+      "tutorNote": {
+        "rationale": "Stretch: types a special penjodoh bilangan (watch, knife, necklace).",
+        "source": "Buku Teks Bahasa Melayu Tahun 4 (KSSR Semakan) — unit belum disahkan"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "no_se",
+          "match": [
+            "utas"
+          ],
+          "hint": "Bilangannya satu. Tambah awalan se- di hadapan perkataan yang kamu taip."
+        },
+        {
+          "misconceptionId": "wrong_group",
+          "match": [
+            "sebuah",
+            "sebiji",
+            "sebatang",
+            "sehelai"
+          ],
+          "hint": "Penjodoh itu biasa untuk benda lain. Benda ini ada penjodoh khasnya sendiri."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Benda ini ada penjodoh khasnya sendiri. Fikirkan bentuk benda itu dan frasa yang pernah kamu baca dalam buku cerita, kemudian taip penjodoh itu bersama awalan se-."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch2_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Taip penjodoh bilangan yang betul (bermula dengan se-): Ayah memotong kek dengan ____ pisau."
+          },
+          "acceptedAnswers": [
+            "sebilah"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "no_se",
+              "match": [
+                "bilah"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_group",
+              "match": [
+                "sebatang",
+                "sebuah",
+                "sebiji"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch2_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Taip penjodoh bilangan yang betul (bermula dengan se-): Nenek memakai ____ rantai emas ke majlis kenduri."
+          },
+          "acceptedAnswers": [
+            "seutas"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "no_se",
+              "match": [
+                "utas"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_group",
+              "match": [
+                "sebatang",
+                "sehelai",
+                "sebiji"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch3",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "Sabtu, sebiji"
+      ],
+      "tutorNote": {
+        "rationale": "Stretch: fills two blanks at once (a proper noun with a capital letter and a penjodoh bilangan).",
+        "source": "Buku Teks Bahasa Melayu Tahun 4 (KSSR Semakan) — unit belum disahkan"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "capital_error",
+          "match": [
+            "sabtu, sehelai",
+            "selasa, sebiji"
+          ],
+          "hint": "Nama hari, bulan dan tempat ialah nama khas. Semak huruf pertamanya."
+        },
+        {
+          "misconceptionId": "penjodoh_error",
+          "match": [
+            "Isnin, seekor"
+          ],
+          "hint": "Huruf besarnya betul, tetapi penjodoh itu tidak sepadan dengan kata namanya."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Semak kedua-dua perkataan: nama hari, bulan atau tempat mesti bermula dengan huruf besar, dan penjodoh bilangan mesti sepadan dengan kata namanya."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pilih jawapan yang betul untuk tempat kosong: Pada bulan ____, Mei Ling menerima ____ surat daripada sepupunya.",
+            "options": [
+              "Julai, sepucuk",
+              "julai, sebuah",
+              "Ogos, sebiji",
+              "jun, sepucuk"
+            ]
+          },
+          "acceptedAnswers": [
+            "Julai, sepucuk"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "capital_error",
+              "match": [
+                "julai, sebuah",
+                "jun, sepucuk"
+              ]
+            },
+            {
+              "misconceptionId": "penjodoh_error",
+              "match": [
+                "Ogos, sebiji"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pilih jawapan yang betul untuk tempat kosong: Ali membeli ____ payung baharu di ____.",
+            "options": [
+              "sebiji, Kuantan",
+              "sekaki, ipoh",
+              "sekaki, Kuantan",
+              "seekor, kuantan"
+            ]
+          },
+          "acceptedAnswers": [
+            "sekaki, Kuantan"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "capital_error",
+              "match": [
+                "sekaki, ipoh",
+                "seekor, kuantan"
+              ]
+            },
+            {
+              "misconceptionId": "penjodoh_error",
+              "match": [
+                "sebiji, Kuantan"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz1",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "Majlis itu diadakan pada hari Sabtu di Taman Melur."
+      ],
+      "tutorNote": {
+        "rationale": "Transfer: party invitation card; chooses the fully correct sentence.",
+        "source": "Buku Teks Bahasa Melayu Tahun 4 (KSSR Semakan) — unit belum disahkan"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "capital_error",
+          "match": [
+            "Rumah saya di jalan mawar, berhampiran masjid.",
+            "Datanglah bersama Adik-beradik kamu."
+          ],
+          "hint": "Ayat itu ada kesalahan huruf besar. Semak nama khas dan nama umum di dalamnya."
+        },
+        {
+          "misconceptionId": "penjodoh_error",
+          "match": [
+            "Ibu akan membuat sebatang kek coklat."
+          ],
+          "hint": "Huruf besarnya betul, tetapi penjodoh itu tidak sepadan dengan kata namanya."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Baca setiap ayat dan semak dua perkara: huruf besar bagi nama khas, dan penjodoh bilangan bagi kata nama."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva menulis catatan lawatan ke zoo. Manakah ayat yang betul?",
+            "options": [
+              "Kami melihat sebuah zirafah di Zoo Negara.",
+              "Lawatan itu diadakan pada bulan april.",
+              "Kami melihat seekor harimau di Zoo Negara.",
+              "Kami menaiki Bas sekolah ke sana."
+            ]
+          },
+          "acceptedAnswers": [
+            "Kami melihat seekor harimau di Zoo Negara."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "capital_error",
+              "match": [
+                "Lawatan itu diadakan pada bulan april.",
+                "Kami menaiki Bas sekolah ke sana."
+              ]
+            },
+            {
+              "misconceptionId": "penjodoh_error",
+              "match": [
+                "Kami melihat sebuah zirafah di Zoo Negara."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling menulis surat kepada sepupunya. Manakah ayat yang betul?",
+            "options": [
+              "Saya ada seorang kucing yang comel.",
+              "Abang saya bersekolah di seremban.",
+              "Kami bercuti pada bulan disember.",
+              "Saya tinggal di sebuah rumah teres di Ipoh."
+            ]
+          },
+          "acceptedAnswers": [
+            "Saya tinggal di sebuah rumah teres di Ipoh."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "capital_error",
+              "match": [
+                "Abang saya bersekolah di seremban.",
+                "Kami bercuti pada bulan disember."
+              ]
+            },
+            {
+              "misconceptionId": "penjodoh_error",
+              "match": [
+                "Saya ada seorang kucing yang comel."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz2",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "sebiji"
+      ],
+      "tutorNote": {
+        "rationale": "Transfer: types the penjodoh bilangan in canteen, school-event and market contexts.",
+        "source": "Buku Teks Bahasa Melayu Tahun 4 (KSSR Semakan) — unit belum disahkan"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "no_se",
+          "match": [
+            "biji"
+          ],
+          "hint": "Bilangannya satu. Tambah awalan se- di hadapan perkataan yang kamu taip."
+        },
+        {
+          "misconceptionId": "wrong_group",
+          "match": [
+            "sebuah",
+            "seekor",
+            "sehelai"
+          ],
+          "hint": "Penjodoh itu untuk jenis kata nama yang lain. Tanya: manusia, haiwan atau benda? Jika benda, apakah bentuknya?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Lihat kata nama selepas tempat kosong. Tentukan jenis dan bentuknya, kemudian taip penjodohnya bersama awalan se-."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz2_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Taip penjodoh bilangan yang betul (bermula dengan se-): Pengawas memberi setiap murid ____ bendera kecil untuk sambutan Hari Kebangsaan."
+          },
+          "acceptedAnswers": [
+            "sehelai",
+            "sebidang"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "no_se",
+              "match": [
+                "helai",
+                "bidang"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_group",
+              "match": [
+                "sebuah",
+                "sebiji",
+                "sebatang"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz2_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Taip penjodoh bilangan yang betul (bermula dengan se-): Di pasar, Pak Abu menjual ____ ikan keli kepada ibu."
+          },
+          "acceptedAnswers": [
+            "seekor"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "no_se",
+              "match": [
+                "ekor"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_group",
+              "match": [
+                "seorang",
+                "sebuah",
+                "sebiji"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz3",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "kinabalu"
+      ],
+      "tutorNote": {
+        "rationale": "Transfer: decides which word must be capitalised mid-sentence (mountain name, day, pet name).",
+        "source": "Buku Teks Bahasa Melayu Tahun 4 (KSSR Semakan) — unit belum disahkan"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "picked_common",
+          "match": [
+            "pantai",
+            "hutan",
+            "laut"
+          ],
+          "hint": "Perkataan itu nama umum, jadi ia kekal dengan huruf kecil di tengah ayat. Cari nama khusus."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Tanya bagi setiap perkataan: adakah ini nama khusus bagi satu tempat, hari, bulan, orang atau haiwan tertentu? Jika ya, ia perlu huruf besar."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah menulis jadual kelas tambahan. Antara perkataan ini, manakah yang mesti dimulakan dengan huruf besar di tengah ayat?",
+            "options": [
+              "petang",
+              "kelas",
+              "minggu",
+              "khamis"
+            ]
+          },
+          "acceptedAnswers": [
+            "khamis"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "picked_common",
+              "match": [
+                "petang",
+                "kelas",
+                "minggu"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali menulis catatan tentang haiwan peliharaannya. Antara perkataan ini, manakah yang mesti bermula dengan huruf besar di tengah ayat?",
+            "options": [
+              "tompok",
+              "kucing",
+              "misai",
+              "bulu"
+            ]
+          },
+          "acceptedAnswers": [
+            "tompok"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "picked_common",
+              "match": [
+                "kucing",
+                "misai",
+                "bulu"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz4",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "sebuah khemah, sehelai selimut"
+      ],
+      "tutorNote": {
+        "rationale": "Transfer: checks a two-item list (camping, art class, farm).",
+        "source": "Buku Teks Bahasa Melayu Tahun 4 (KSSR Semakan) — unit belum disahkan"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "one_wrong",
+          "match": [
+            "sebiji khemah, sehelai selimut",
+            "sebuah khemah, sebatang selimut"
+          ],
+          "hint": "Satu pasangan dalam senarai itu betul, tetapi satu lagi salah. Semak kedua-duanya."
+        },
+        {
+          "misconceptionId": "both_wrong",
+          "match": [
+            "seekor khemah, sebuah selimut"
+          ],
+          "hint": "Kedua-dua pasangan dalam senarai itu salah. Tanya bagi setiap benda: manusia, haiwan atau benda, dan apakah bentuknya?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Semak setiap pasangan dalam senarai satu demi satu: adakah penjodoh itu sepadan dengan jenis dan bentuk bendanya?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling menyediakan barang untuk kelas lukisan. Manakah senarai yang semua penjodoh bilangannya betul?",
+            "options": [
+              "sebatang berus, sehelai kertas",
+              "sebiji berus, sehelai kertas",
+              "sebatang berus, seekor kertas",
+              "sebuah berus, sebiji kertas"
+            ]
+          },
+          "acceptedAnswers": [
+            "sebatang berus, sehelai kertas"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "one_wrong",
+              "match": [
+                "sebiji berus, sehelai kertas",
+                "sebatang berus, seekor kertas"
+              ]
+            },
+            {
+              "misconceptionId": "both_wrong",
+              "match": [
+                "sebuah berus, sebiji kertas"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva membantu ayah di dusun. Manakah senarai yang semua penjodoh bilangannya betul?",
+            "options": [
+              "seorang lembu, sebiji durian",
+              "seekor lembu, sehelai durian",
+              "sebuah lembu, sebatang durian",
+              "seekor lembu, sebiji durian"
+            ]
+          },
+          "acceptedAnswers": [
+            "seekor lembu, sebiji durian"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "one_wrong",
+              "match": [
+                "seorang lembu, sebiji durian",
+                "seekor lembu, sehelai durian"
+              ]
+            },
+            {
+              "misconceptionId": "both_wrong",
+              "match": [
+                "sebuah lembu, sebatang durian"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "tb1",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "open_reflection"
+      ],
+      "tutorNote": {
+        "rationale": "Teach-back: child explains common vs proper nouns and how to choose a penjodoh bilangan, in own words.",
+        "source": "Buku Teks Bahasa Melayu Tahun 4 (KSSR Semakan) — unit belum disahkan"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Tiada jawapan salah. Terangkan dengan ayat kamu sendiri dan beri satu contoh untuk setiap bahagian."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "tb1_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Bayangkan kamu guru kelas. Terangkan cara mengenal kata nama khas dan cara memilih penjodoh bilangan.",
+            "clarification": "Dalam bahasa mudah: beri satu contoh nama umum dan satu contoh nama khusus. Kemudian terangkan cara kamu memilih penjodoh bilangan untuk satu benda."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "tb1_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Ceritakan kepada rakan bagaimana kamu tahu sesuatu perkataan perlu huruf besar, dan bagaimana kamu memilih penjodoh bilangan untuk sesuatu benda.",
+            "clarification": "Dalam bahasa mudah: beri satu contoh nama umum dan satu contoh nama khusus. Kemudian terangkan cara kamu memilih penjodoh bilangan untuk satu benda."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "rv1",
+      "tag": "retention",
+      "acceptedAnswers": [
+        "Saya hadiahkan sekuntum mawar kepada Cikgu Mala."
+      ],
+      "tutorNote": {
+        "rationale": "Retention: chooses the fully correct sentence in a writing task (greeting card, school news, visit notes).",
+        "source": "Buku Teks Bahasa Melayu Tahun 4 (KSSR Semakan) — unit belum disahkan"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "capital_error",
+          "match": [
+            "Saya hadiahkan sebuah kad kepada cikgu mala.",
+            "Kelas kami akan menyanyi pada hari jumaat."
+          ],
+          "hint": "Ayat itu ada kesalahan huruf besar. Semak nama hari, bulan, tempat dan orang di dalamnya."
+        },
+        {
+          "misconceptionId": "penjodoh_error",
+          "match": [
+            "Saya tulis kad ini dengan seekor pen biru."
+          ],
+          "hint": "Huruf besarnya betul, tetapi penjodoh itu tidak sepadan dengan kata namanya."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Baca setiap ayat dan semak dua perkara: huruf besar bagi nama khas, dan penjodoh bilangan bagi kata nama."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "rv1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva menulis berita untuk majalah sekolah. Manakah ayat yang betul?",
+            "options": [
+              "Seekor bas membawa pasukan kami ke Seremban.",
+              "Sebuah bas membawa pasukan kami ke Kuantan.",
+              "Pasukan kami bertanding pada hari selasa.",
+              "Jurulatih kami ialah sebuah guru yang tegas."
+            ]
+          },
+          "acceptedAnswers": [
+            "Sebuah bas membawa pasukan kami ke Kuantan."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "capital_error",
+              "match": [
+                "Pasukan kami bertanding pada hari selasa."
+              ]
+            },
+            {
+              "misconceptionId": "penjodoh_error",
+              "match": [
+                "Seekor bas membawa pasukan kami ke Seremban.",
+                "Jurulatih kami ialah sebuah guru yang tegas."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "rv1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling menulis catatan tentang kampung datuknya. Manakah ayat yang betul?",
+            "options": [
+              "Datuk menanam seekor pokok mangga.",
+              "Kami tiba di kampung itu pada bulan ogos.",
+              "Nenek memberi saya sebatang telur ayam.",
+              "Datuk memelihara seekor lembu di Kampung Bukit Tinggi."
+            ]
+          },
+          "acceptedAnswers": [
+            "Datuk memelihara seekor lembu di Kampung Bukit Tinggi."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "capital_error",
+              "match": [
+                "Kami tiba di kampung itu pada bulan ogos."
+              ]
+            },
+            {
+              "misconceptionId": "penjodoh_error",
+              "match": [
+                "Datuk menanam seekor pokok mangga.",
+                "Nenek memberi saya sebatang telur ayam."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

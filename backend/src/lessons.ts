@@ -79,15 +79,20 @@ export function item(row:Row,hint:string|null,seedHex:string,lockedMode?:string|
     questionId:base.questionId,role:base.role,preStep:isRetry?'':base.preStep,
     prompt:promptOut,hint:safeHint,cycle:row.cycle}
 }
-function planUnit(l:Row,past:Row[],skipped:Set<string>=new Set()){
+function planUnit(l:Row,past:Row[],skipped:Set<string>=new Set(),t=now()){
   const parsed=JSON.parse(l.public_json)
   const questions:Row[]=parsed.questions
   const diagPrac=['diagnostic','practice'].flatMap(role=>questions.filter(q=>q.role===role))
   const stretchQs=questions.filter(q=>q.role==='stretch')
   const transferQs=questions.filter(q=>q.role==='transfer')
   const retention=questions.filter(q=>q.role==='retention')
+  // R18: a transfer question answered on its own still counts after a later slip on the SAME day (or a later day):
+  // asking it again minutes later only tests memory. A slip on a later day (e.g. a failed review) still needs one fresh
+  // transfer answer, which restores the provisional state and restarts the 3/7/14 reviews (mastery rules unchanged).
+  const lastSlip=past.find(h=>!(h.correct && !h.cycle))
+  const slipDay=lastSlip?day(lastSlip.submitted_at):''
   const passed=(q:Row)=>skipped.has(`${l.lesson_id}:${q.questionId}`) || past.some(h=>h.question_id===q.questionId && h.correct && !h.review_day &&
-    (q.role!=='transfer'||(!h.cycle && !['guided','needs_review'].includes(l.state))))
+    (q.role!=='transfer'||(!h.cycle && (!['guided','needs_review'].includes(l.state) || day(h.submitted_at)>=slipDay))))
   const diagPracDone=diagPrac.filter(passed).length
   const firstTryOk=diagPrac.filter(q=>
     past.some(h=>h.question_id===q.questionId && h.correct && h.cycle===0 && !h.review_day) &&
@@ -95,16 +100,25 @@ function planUnit(l:Row,past:Row[],skipped:Set<string>=new Set()){
   ).length
   const stretchUnlocked=stretchQs.length>0 && diagPrac.length>0 && diagPracDone===diagPrac.length && (firstTryOk/diagPrac.length)>=0.75
   const sequence=[...diagPrac,...(stretchUnlocked?stretchQs:[]),...transferQs]
-  return {parsed,sequence,retention,passed,stretchUnlocked}
+  // R18: a question missed three times today (last retry wrong) no longer ends the lesson. It moves behind every other
+  // question, comes back once later today as a fresh question, and if it is missed three times again it waits for
+  // another day, so the lesson can still finish. Order: untouched today -> tried today -> missed once (its one return).
+  const today=day(t)
+  const todays=past.filter(h=>!h.review_day && day(h.submitted_at)===today)
+  const tripleMisses=(q:Row)=>todays.filter(h=>h.question_id===q.questionId && !h.correct && h.cycle===2).length
+  const open=sequence.filter(q=>!passed(q) && tripleMisses(q)<2)
+  const laterDay=sequence.filter(q=>!passed(q) && tripleMisses(q)>=2)
+  const next=open.find(q=>!todays.some(h=>h.question_id===q.questionId)) ?? open.find(q=>!tripleMisses(q)) ?? open[0] ?? null
+  return {parsed,sequence,retention,passed,stretchUnlocked,next,laterDay}
 }
 function buildBlocks(lessons:Row[],history:Row[],t:number,skipped:Set<string>=new Set()){
   const seen=new Set<string>()
-  const blocks:{lessonId:string,subject:string,title:string,done:number,total:number,completed:boolean,stretchUnlocked:boolean}[]=[]
+  const blocks:{lessonId:string,subject:string,title:string,done:number,total:number,completed:boolean,stretchUnlocked:boolean,later:number,doneForToday:boolean}[]=[]
   for(const l of lessons){
     if(seen.has(l.skill_id)) continue
     seen.add(l.skill_id)
     const past=history.filter(h=>h.skill_id===l.skill_id)
-    const {parsed,sequence,passed,stretchUnlocked}=planUnit(l,past,skipped)
+    const {parsed,sequence,passed,stretchUnlocked,next,laterDay}=planUnit(l,past,skipped,t)
     const isDue=l.due_at!==null && l.due_at<=t
     // R16: a finished unit that later gained new questions (a longer chapter) is not "done" until those are passed too.
     const isScheduledLater=!isDue && (l.day_offset!==null || l.state==='mastered') && sequence.every(passed)
@@ -117,7 +131,10 @@ function buildBlocks(lessons:Row[],history:Row[],t:number,skipped:Set<string>=ne
       done,
       total,
       completed:isScheduledLater || (!isDue && done>=total),
-      stretchUnlocked
+      stretchUnlocked,
+      // R18: honest counts — questions saved for another day are not counted as done.
+      later:isDue||isScheduledLater?0:laterDay.length,
+      doneForToday:isScheduledLater || (!isDue && !next)
     })
   }
   return blocks
@@ -244,11 +261,9 @@ export async function daily(env:Env,s:Student,t=now()){
     seen.add(l.skill_id)
     const isDue=l.due_at!==null && l.due_at<=t
     const past=history.filter(h=>h.skill_id===l.skill_id)
-    const {sequence,retention,passed}=planUnit(l,past,skipped)
+    const {sequence,retention,passed,next:nextQ}=planUnit(l,past,skipped,t)
     // R16: a unit waiting for its next review still serves questions added after it was finished (new chapter parts).
     if(!isDue && (l.day_offset || l.state==='mastered') && sequence.every(passed)) continue
-    const last=past[0]
-    if(!isDue && last && !last.correct && last.cycle===2 && day(last.submitted_at)===day(t) && forced!==l) continue
     if(isDue){
       const dueIdx=[3,7,14].indexOf(l.day_offset)
       const q=retention[(dueIdx>=0?dueIdx:0)%retention.length]
@@ -259,8 +274,8 @@ export async function daily(env:Env,s:Student,t=now()){
       const meta=await enrichMeta(next.row)
       return {day:day(t),item:item(next.row,null,await shuffleSeed(secret,next.row.instance_id)),blocks,schedule,...meta}
     }
-    if(sequence.every(passed)) continue
-    const q=sequence.find(q=>!passed(q))??sequence.at(-1)!
+    if(sequence.every(passed) || !nextQ) continue
+    const q=nextQ
     // R16: only a due review is a review; a new chapter question of a unit waiting for review is ordinary work.
     const next=issue(db,id,l,q,t,null)
     await db.batch([...actions,next.insert])

@@ -259,6 +259,38 @@ export const LESSON_EXAMPLES:Record<string,LessonExampleSet>={
       }
     ]
   },
+  j_bm_01:{
+    shortTopic:'Kata Nama & Penjodoh Bilangan',
+    cards:[
+      {
+        angle:'Nama Umum vs Nama Khusus',
+        readCue:'Ask: is this a name for many things, or the name of one special thing?',
+        readExample:'"gunung" = nama umum (am) · "Gunung Ledang" = nama khusus (khas)',
+        pictureCue:'Picture a signboard with a place name on it.',
+        pictureExample:'🪧 A name on a signboard belongs to one special place → it starts with a capital letter.',
+        tellCue:'Say it in one simple sentence.',
+        tellExample:'"A proper noun names one special person, place, day or month, so it starts with a capital letter."'
+      },
+      {
+        angle:'Manusia, Haiwan atau Benda?',
+        readCue:'Before choosing the counting word, ask what kind of noun it is.',
+        readExample:'"jururawat" → manusia · "itik" → haiwan · "kapal" → benda',
+        pictureCue:'Picture sorting word cards into boxes: people, animals, things.',
+        pictureExample:'📦 People, animals and things each have their own counting word.',
+        tellCue:'Say it in one simple sentence.',
+        tellExample:'"I first check if the noun is a person, an animal or a thing, then pick the counting word."'
+      },
+      {
+        angle:'Bentuk Benda',
+        readCue:'For things, look at the shape: long, thin, big or round.',
+        readExample:'"pembaris" → panjang · "tuala" → nipis · "kapal" → besar',
+        pictureCue:'Picture holding a ruler and a towel side by side.',
+        pictureExample:'📏 A long ruler and a thin towel need different counting words.',
+        tellCue:'Say it in one simple sentence.',
+        tellExample:'"For things, the shape and size tell me which counting word to use."'
+      }
+    ]
+  },
   s_bm_01:{
     shortTopic:'Kata Sendi Nama (Prepositions)',
     cards:[

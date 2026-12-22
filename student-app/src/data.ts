@@ -9,7 +9,7 @@ export type QuestionVisual=
   |{kind:'science-scene',caption?:string,params:{scene:'droopy-plant'|'cold-glass'|'growth-chart'|'sort-baskets'|'temp-beakers'|'stopwatch-beaker'|'unfair-plants'|'mass-balance'}}
   |{kind:'context-scene',caption?:string,params:{scene:'school'|'library'|'canteen'|'classroom'|'clock-club'|'preposition-strip'|'komsas-poem'|'teak-desk'|'wallet-budget'|'pitch-stage'|'habit-loop'|'mini-builder'|'compass-map'|'timeline-scroll'|'workshop-blueprint'}}
 export type BlockProgress={
-  lessonId:string,subject:string,title:string,done:number,total:number,completed:boolean,stretchUnlocked:boolean
+  lessonId:string,subject:string,title:string,done:number,total:number,completed:boolean,stretchUnlocked:boolean,later?:number,doneForToday?:boolean
 }
 export type ScheduleBlock={
   tier:'prime'|'secondary'|'life-quest',subject:string,matchSubjects:string[],minutes:number,style:string

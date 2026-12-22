@@ -126,7 +126,7 @@ test('internal sync requires service scope, no browser origin or cookie',async t
   assert.equal((await call({Authorization:'Bearer incorrect'})).status,401)
   assert.deepEqual(await (await call()).json(),{claimed:0,sent:0,deferred:0})
 })
-test('all 1200 rendered prompts use only the selected fields and options',async()=>{
+test('all 1272 rendered prompts use only the selected fields and options',async()=>{
   let count=0
   const secret=crypto.randomUUID()
   for(const {l,p} of pairs) for(const base of l.questions) {
@@ -151,7 +151,7 @@ test('all 1200 rendered prompts use only the selected fields and options',async(
       count++
     }
   }
-  assert.equal(count,1200)
+  assert.equal(count,1272) // R18: +24 questions × 3 versions (j_bm_01)
 })
 test('expiry, stale account tab, and replay after a lost receipt',async t=>{
   const {api,login,sql,env,passTb}=fixture(t)
@@ -365,7 +365,7 @@ test('F-06: SYNC_TOKEN requires >= 32 chars and runtime grading enforces reviewe
   const res=await grade(q,answer(q,false),time)
   assert.equal(res.correct,false)
 })
-test('Phase 2A: all 400 pilot prompts include visuals and BM/Chinese prompts include leak-free support',async()=>{
+test('Phase 2A: all 424 pilot prompts include visuals and BM/Chinese prompts include leak-free support',async()=>{
   const secret=crypto.randomUUID()
   let visuals=0, langSupport=0
   for(const {l,p} of pairs) for(const base of l.questions) {
@@ -382,8 +382,8 @@ test('Phase 2A: all 400 pilot prompts include visuals and BM/Chinese prompts inc
       langSupport++
     }
   }
-  assert.equal(visuals,400)
-  assert.equal(langSupport,120)
+  assert.equal(visuals,424)
+  assert.equal(langSupport,144)
 })
 test('Phase 2B: adaptive stretch unlocks at >=75% first-try accuracy, skips below 75%, and returns blocks',async t=>{
   // Phase 2B: adaptive stretch unlocks at >=75% first-try accuracy, skips below 75%, and returns blocks
@@ -450,7 +450,7 @@ test('Phase 2B: adaptive stretch unlocks at >=75% first-try accuracy, skips belo
     assert.equal((await work(day2)).role,'transfer')
   }
 })
-test('Demo preview endpoint is disabled by default, requires parent auth when enabled, returns 400 shuffled public questions, and leaks zero private fields',async t=>{
+test('Demo preview endpoint is disabled by default, requires parent auth when enabled, returns 424 shuffled public questions, and leaks zero private fields',async t=>{
   const {api,env}=fixture(t)
   env.PARENT_PASSCODE='112233'
   await api('demo/lessons',undefined,404)
@@ -464,9 +464,9 @@ test('Demo preview endpoint is disabled by default, requires parent auth when en
   const demoResp=await worker.fetch(new Request(origin+'/api/demo/lessons',{headers:{Cookie:pCookie}}),env)
   assert.equal(demoResp.status,200)
   const res=await demoResp.json()
-  assert.equal(res.lessons.length,18)
+  assert.equal(res.lessons.length,19)
   const totalQs=res.lessons.reduce((sum,l)=>sum+l.questions.length,0)
-  assert.equal(totalQs,400)
+  assert.equal(totalQs,424)
   let choiceCount=0, movedCount=0
   for(const l of res.lessons){
     // R16: grouped by role; a chapter has 3 warm-ups, 12 practice, 3 challenges, 5 quiz/teach-back, 1 review (Life Quest 2/8/3/2/1)
@@ -590,7 +590,7 @@ test('Upgrade 3E: Private Textbook Library requires auth, scopes by yearLevel, l
   assert.equal(johnLib.yearLevel,'Standard 4')
   assert.match(johnLib.vaultUrl,/drive\.google\.com\/drive\/folders\//)
   assert.ok(johnLib.entries.every(e=>e.yearLevel==='Standard 4'))
-  for(const lid of ['j_math_01','j_sci_01','j_zh_01','j_eng_01','j_sej_01','j_rbt_01']){
+  for(const lid of ['j_math_01','j_sci_01','j_zh_01','j_eng_01','j_sej_01','j_bm_01','j_rbt_01']){
     assert.ok(johnLib.entries.some(e=>e.lessonIds.includes(lid)),`Missing library chapter for ${lid}`)
   }
   // Joseph gets Tingkatan 1 chapters + Joseph Drive vault only
@@ -2153,7 +2153,7 @@ test('R16 tutor steps: every Part A / Part B tutor card is a full explanation an
       cards++
     }
   }
-  assert.equal(cards,36)
+  assert.equal(cards,38)
 })
 test('R17 tutor before practice: each part opens with its tutor step, and old practice comes after Part B',async t=>{
   // Data: in every lesson the practice served first is pa1 (Part A tutor), Part B starts at pb1 after all of Part A,
@@ -2164,7 +2164,7 @@ test('R17 tutor before practice: each part opens with its tutor step, and old pr
     assert.equal(prac[0],'pa1',`${l.lessonId}: first practice must be the Part A tutor step`)
     assert.equal(prac[prac.map(part).indexOf('B')],'pb1',`${l.lessonId}: Part B must open with its tutor step`)
     const order=prac.map(part).join(',')
-    assert.match(order,/^(A,)+(B,)+(old,?)+$/,`${l.lessonId}: practice order must be Part A, Part B, then old practice (got ${order})`)
+    assert.match(order,/^(A,)+(B,?)+(old,?)*$/,`${l.lessonId}: practice order must be Part A, Part B, then any old practice (R18: a new lesson has none) (got ${order})`)
   }
   // Behaviour: after the warm-up, the student is served pa1 with its long tutor card.
   const {sql,work,grade}=fixture(t)
@@ -2186,4 +2186,124 @@ test(`R17 Chinese accepts the standard word ${word} (${qid}, cycle ${cycle})`,as
   for(let c=0;c<cycle;c++){await grade(item,'unknown',time);item=await work(time)}
   assert.equal(item.cycle,cycle)
   assert.equal((await grade(item,word,time)).correct,true)
+})
+
+// R18: a third miss on one question no longer ends the lesson for the day.
+test('R18 third miss: lesson goes on, the question returns once later today, then waits for another day',async t=>{
+  const {containsForbiddenAnswer,lessonAcceptedTerms}=await import('../backend/src/answer-guard.ts')
+  const {sql,env,get,work,grade}=fixture(t)
+  sql.exec("UPDATE lesson_versions SET retired_at=1 WHERE lesson_id!='j_math_01'")
+  const priv=JSON.parse(get("SELECT private_json p FROM lesson_versions WHERE lesson_id='j_math_01'").p)
+  const terms=lessonAcceptedTerms(priv)
+  const john=()=>get("SELECT * FROM students WHERE login_name='john'")
+  const time=Math.floor(Date.parse('2026-12-21T02:00:00Z')/1000)
+  const miss3=async first=>{
+    let it=first,res
+    for(let c=0;c<3;c++){
+      assert.equal(it.cycle,c)
+      res=await grade(it,'zzqqx',time)
+      if(c<2){assert.equal(res.next.kind,'retry');it=res.next.item}
+    }
+    return res
+  }
+  const first=await work(time)
+  const missedId=first.questionId
+  const r1=await miss3(first)
+  assert.equal(r1.next.kind,'foundation')
+  assert.equal(containsForbiddenAnswer(r1.next.text,terms),false,'the explanation names no answer of the lesson')
+  assert.match(r1.next.text,/come back later today/,'the boy is told the question comes back')
+  const tip=priv.questions.find(q=>q.questionId===missedId).rescueCards.find(c=>c.misconceptionId==='default').hint
+  assert.ok(r1.next.text.includes(tip),'the explanation includes this question\'s own method tip')
+  // The lesson goes on with other questions; the missed one comes back only after all of them.
+  const served=[]
+  for(let i=0;i<60;i++){
+    const it=await work(time)
+    assert.ok(it,'the lesson must not end while other questions are left')
+    assert.equal(it.lesson.lessonId,'j_math_01')
+    served.push(it.questionId)
+    if(it.questionId===missedId) break
+    const res=await grade(it,answer(it),time)
+    assert.equal(res.correct,true)
+  }
+  assert.equal(served.at(-1),missedId,'the missed question returns')
+  assert.equal(served.filter(id=>id===missedId).length,1)
+  assert.ok(served.length>=20,'it returns after the rest of the chapter, not straight away')
+  const back=await work(time)
+  assert.equal(back.cycle,0,'it returns as a fresh question')
+  // Missed three times again: it waits for another day and the lesson can finish.
+  const r2=await miss3(back)
+  assert.equal(r2.next.kind,'foundation')
+  assert.match(r2.next.text,/another day/)
+  assert.equal(containsForbiddenAnswer(r2.next.text,terms),false)
+  const end=await daily(env,john(),time)
+  assert.equal(end.item,null,'nothing loops: the lesson ends')
+  const blk=end.blocks.find(b=>b.lessonId==='j_math_01')
+  assert.equal(blk.later,1)
+  assert.equal(blk.done,blk.total-1,'progress stays honest: the saved question is not counted as done')
+  assert.equal(blk.completed,false)
+  assert.equal(blk.doneForToday,true)
+  // Next day it is served again.
+  const tomorrow=await work(time+86400)
+  assert.equal(tomorrow.questionId,missedId)
+  assert.equal(tomorrow.cycle,0)
+})
+
+test('R18 third-miss explanation never names an answer of any question in the lesson',async t=>{
+  const {containsForbiddenAnswer,lessonAcceptedTerms}=await import('../backend/src/answer-guard.ts')
+  const {sql,get,work,grade}=fixture(t)
+  sql.exec("UPDATE lesson_versions SET retired_at=1 WHERE lesson_id!='j_math_01'")
+  const time=Math.floor(Date.parse('2026-12-21T02:00:00Z')/1000)
+  const first=await work(time)
+  const priv=JSON.parse(get("SELECT private_json p FROM lesson_versions WHERE lesson_id='j_math_01'").p)
+  const other=priv.questions.find(q=>q.questionId!==first.questionId && typeof q.acceptedAnswers[0]==='string' && q.acceptedAnswers[0]!=='open_reflection')
+  // Inject a tip that gives away ANOTHER question's answer (a question still to be served).
+  const leaky=`Think about it: the answer to the other one is ${other.acceptedAnswers[0]}.`
+  for(const c of priv.questions.find(q=>q.questionId===first.questionId).rescueCards) c.hint=leaky
+  sql.prepare("UPDATE lesson_versions SET private_json=? WHERE lesson_id='j_math_01'").run(JSON.stringify(priv))
+  let it=first,res
+  for(let c=0;c<3;c++){res=await grade(it,'zzqqx',time);if(c<2) it=res.next.item}
+  assert.equal(res.next.kind,'foundation')
+  assert.equal(res.next.text.includes(leaky),false)
+  assert.equal(containsForbiddenAnswer(res.next.text,lessonAcceptedTerms(priv)),false)
+})
+
+test('R18 transfer questions already answered today are not served again after a later slip',async t=>{
+  const {sql,get,work,grade}=fixture(t)
+  sql.exec("UPDATE lesson_versions SET retired_at=1 WHERE lesson_id!='j_math_01'")
+  const time=Math.floor(Date.parse('2026-12-21T02:00:00Z')/1000)
+  const transferOk=new Set()
+  let slipped=false
+  const served=[]
+  for(let i=0;i<60;i++){
+    const it=await work(time)
+    if(!it) break
+    served.push(it.questionId)
+    if(it.role==='transfer' && it.cycle===0) assert.equal(transferOk.has(it.questionId),false,`${it.questionId} was already answered on its own today`)
+    if(it.role==='transfer' && transferOk.size===1 && !slipped && it.prompt.kind!=='reflection'){
+      // Slip on the second transfer question, then get it right with help.
+      slipped=true
+      const r=await grade(it,'zzqqx',time)
+      assert.equal(r.next.kind,'retry')
+      const ok=await grade(r.next.item,answer(r.next.item),time)
+      assert.equal(ok.correct,true)
+      assert.equal(get("SELECT state FROM skill_mastery").state,'guided')
+      continue
+    }
+    const r=await grade(it,answer(it),time)
+    assert.equal(r.correct,true)
+    if(it.role==='transfer' && it.cycle===0) transferOk.add(it.questionId)
+  }
+  assert.ok(slipped,'the slip happened')
+  assert.equal(await work(time),null,'the lesson ends')
+  assert.ok(served.length<=30,`no pointless repeats (served ${served.length})`)
+})
+
+test('R18 John\'s Tuesday Bahasa Melayu slot serves the new Standard 4 BM lesson',async t=>{
+  const {env,get}=fixture(t)
+  const tue=Math.floor(Date.parse('2026-12-22T02:00:00Z')/1000)
+  const res=await daily(env,get("SELECT * FROM students WHERE login_name='john'"),tue)
+  assert.equal(res.schedule.today.blocks[0].subject,'Bahasa Melayu')
+  assert.equal(res.blocks[0].lessonId,'j_bm_01','the BM slot no longer falls back to another subject')
+  assert.equal(res.item.lesson.lessonId,'j_bm_01')
+  assert.equal(res.item.lesson.subject,'Bahasa Melayu')
 })

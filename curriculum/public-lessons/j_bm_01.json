@@ -1,0 +1,917 @@
+{
+  "lessonId": "j_bm_01",
+  "version": 1,
+  "curriculum": "KSSR Semakan",
+  "edition": "KSSR Semakan Bahasa Melayu Tahun 4",
+  "yearLevel": "Standard 4",
+  "subject": "Bahasa Melayu",
+  "language": "ms",
+  "spCode": "KSSR Semakan BM Tahun 4 Tatabahasa: kata nama am, kata nama khas dan penjodoh bilangan (nombor SP belum disahkan)",
+  "textbookRef": "Buku Teks Bahasa Melayu Tahun 4 (KSSR Semakan) — unit belum disahkan",
+  "title": "Bahasa Melayu Tahun 4 Tatabahasa: Kata Nama Am, Kata Nama Khas dan Penjodoh Bilangan",
+  "ui": {
+    "textSize": "large",
+    "motion": "system"
+  },
+  "widgets": [
+    {
+      "id": "sentence-character-card",
+      "params": {
+        "language": "ms",
+        "segments": [
+          "Kata nama am: nama umum, huruf kecil",
+          "Kata nama khas: nama khusus, huruf besar",
+          "Penjodoh bilangan: ikut jenis kata nama",
+          "Manusia · haiwan · benda (ikut bentuk dan saiz)"
+        ]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "wu1",
+      "role": "diagnostic",
+      "preStep": "Kata nama ialah perkataan yang menamakan orang, haiwan, benda atau tempat. Perbuatan dan sifat bukan kata nama.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Manakah perkataan yang menamakan sejenis haiwan?",
+        "options": [
+          "arnab",
+          "berlari",
+          "cantik",
+          "makan"
+        ],
+        "support": {
+          "audioText": "Manakah perkataan yang menamakan sejenis haiwan?",
+          "englishGuide": "Which word names a kind of animal?",
+          "glossary": [
+            {
+              "term": "perkataan",
+              "en": "word"
+            },
+            {
+              "term": "menamakan",
+              "en": "to name"
+            },
+            {
+              "term": "haiwan",
+              "en": "animal"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Memanaskan badan: ingat apa yang kamu sudah tahu.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "wu2",
+      "role": "diagnostic",
+      "preStep": "Teka-teki memberi beberapa petunjuk. Jawapannya ialah nama sesuatu, iaitu satu kata nama.",
+      "prompt": {
+        "kind": "text",
+        "text": "Teka-teki: Saya tempat murid belajar setiap pagi. Di dalam saya ada guru, meja dan papan putih. Apakah saya? Taip satu kata nama sahaja.",
+        "support": {
+          "audioText": "Teka-teki: Saya tempat murid belajar setiap pagi. Di dalam saya ada guru, meja dan papan putih. Apakah saya? Taip satu kata nama sahaja.",
+          "englishGuide": "Riddle: I am the place where pupils learn every morning. Inside me there are teachers, tables and a whiteboard. What am I? Type one noun only.",
+          "glossary": [
+            {
+              "term": "teka-teki",
+              "en": "riddle"
+            },
+            {
+              "term": "papan putih",
+              "en": "whiteboard"
+            },
+            {
+              "term": "murid",
+              "en": "pupil"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Memanaskan badan: ingat apa yang kamu sudah tahu.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "wu3",
+      "role": "diagnostic",
+      "preStep": "Setiap ayat bermula dengan huruf besar dan berakhir dengan tanda noktah.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Manakah ayat yang ditulis dengan betul?",
+        "options": [
+          "kakak menyiram pokok bunga.",
+          "Kakak menyapu sampah di laman.",
+          "Abang membasuh kereta ayah",
+          "ayah membaca surat khabar"
+        ],
+        "support": {
+          "audioText": "Manakah ayat yang ditulis dengan betul?",
+          "englishGuide": "Which sentence is written correctly?",
+          "glossary": [
+            {
+              "term": "ayat",
+              "en": "sentence"
+            },
+            {
+              "term": "ditulis",
+              "en": "written"
+            },
+            {
+              "term": "betul",
+              "en": "correct"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Memanaskan badan: ingat apa yang kamu sudah tahu.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa1",
+      "role": "practice",
+      "preStep": "Idea: Kata nama am ialah nama umum bagi orang, haiwan, benda atau tempat, seperti guru, kuda dan taman. Kata nama khas ialah nama khusus bagi satu orang, haiwan peliharaan, tempat, hari, bulan atau perayaan tertentu, seperti Mei Ling, Kuantan dan Ogos. Kata nama khas bermula dengan huruf besar, walaupun ia berada di tengah ayat.\n\nKenapa penting: Huruf besar memberitahu pembaca bahawa perkataan itu nama khusus. Guru menyemaknya dalam karangan dan surat kamu.\n\nContoh 1: Lihat ayat \"Kuda itu makan rumput di Kampung Melur.\" Langkah 1: Cari perkataan yang menamakan sesuatu: kuda, rumput dan Kampung Melur. Langkah 2: Tanya, adakah ia nama umum atau nama khusus? Kuda dan rumput ialah nama umum, jadi kata nama am dengan huruf kecil. Kampung Melur ialah nama satu tempat tertentu, jadi kata nama khas dengan huruf besar.\n\nContoh 2: Setiap nama khas ada nama umumnya. Langkah 1: Ambil nama khas Gunung Ledang. Langkah 2: Tanya, ini sejenis apa? Ia sejenis gunung. Jadi \"gunung\" ialah kata nama am, manakala \"Gunung Ledang\" ialah kata nama khas.\n\nContoh 3: Lihat ayat \"Pada bulan Mac, Ah Kow menunggang kuda di padang.\" Langkah 1: Mac ialah nama bulan, jadi huruf besar. Langkah 2: Ah Kow ialah nama orang, jadi huruf besar. Langkah 3: Bulan, kuda dan padang ialah nama umum, jadi huruf kecil.\n\nAwas: Jangan beri huruf besar kepada nama umum hanya kerana benda itu penting, contohnya \"Kereta\" di tengah ayat. Jangan juga lupa huruf besar bagi nama hari dan bulan, seperti Rabu dan Mac.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Manakah kata nama khas?",
+        "options": [
+          "sungai",
+          "Pulau Pinang",
+          "pasar",
+          "jambatan"
+        ],
+        "support": {
+          "audioText": "Manakah kata nama khas?",
+          "englishGuide": "Which one is a proper noun?",
+          "glossary": [
+            {
+              "term": "kata nama khas",
+              "en": "proper noun"
+            },
+            {
+              "term": "manakah",
+              "en": "which"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian A: kenal pasti nama umum dan nama khusus.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa2",
+      "role": "practice",
+      "preStep": "Ingat: kata nama am ialah nama umum yang dikongsi oleh banyak benda atau orang, jadi ia ditulis dengan huruf kecil.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Manakah kata nama am?",
+        "options": [
+          "Melaka",
+          "doktor",
+          "Siti",
+          "Januari"
+        ],
+        "support": {
+          "audioText": "Manakah kata nama am?",
+          "englishGuide": "Which one is a common noun?",
+          "glossary": [
+            {
+              "term": "kata nama am",
+              "en": "common noun"
+            },
+            {
+              "term": "umum",
+              "en": "general"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian A: kenal pasti nama umum dan nama khusus.",
+          "params": {
+            "scene": "canteen"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa3",
+      "role": "practice",
+      "preStep": "Setiap nama khas ada nama umumnya. Tanya: nama khas ini sejenis apa? Jawapannya ialah kata nama am.",
+      "prompt": {
+        "kind": "text",
+        "text": "Langkawi ialah nama khas bagi satu tempat yang dikelilingi laut. Langkawi ialah sejenis tempat apa? Taip satu kata nama am sahaja.",
+        "support": {
+          "audioText": "Langkawi ialah nama khas bagi satu tempat yang dikelilingi laut. Langkawi ialah sejenis tempat apa? Taip satu kata nama am sahaja.",
+          "englishGuide": "Langkawi is the proper name of a place surrounded by the sea. What kind of place is Langkawi? Type one common noun only.",
+          "glossary": [
+            {
+              "term": "dikelilingi",
+              "en": "surrounded by"
+            },
+            {
+              "term": "laut",
+              "en": "sea"
+            },
+            {
+              "term": "sejenis",
+              "en": "a kind of"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian A: kenal pasti nama umum dan nama khusus.",
+          "params": {
+            "scene": "library"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa4",
+      "role": "practice",
+      "preStep": "Semak setiap perkataan: nama khusus bermula dengan huruf besar, nama umum dengan huruf kecil (kecuali di awal ayat).",
+      "prompt": {
+        "kind": "choice",
+        "text": "Manakah ayat yang menggunakan huruf besar dengan betul?",
+        "options": [
+          "Ayah memandu ke kuantan.",
+          "Kami bercuti di Pulau Tioman.",
+          "Ibu membeli Sayur di pasar.",
+          "Adik tinggal di Taman melati."
+        ],
+        "support": {
+          "audioText": "Manakah ayat yang menggunakan huruf besar dengan betul?",
+          "englishGuide": "Which sentence uses capital letters correctly?",
+          "glossary": [
+            {
+              "term": "huruf besar",
+              "en": "capital letter"
+            },
+            {
+              "term": "menggunakan",
+              "en": "to use"
+            },
+            {
+              "term": "bercuti",
+              "en": "to go on holiday"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian A: kenal pasti nama umum dan nama khusus.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa5",
+      "role": "practice",
+      "preStep": "Nama khas tetap bermula dengan huruf besar walaupun di tengah ayat. Tetapi perkataan pertama ayat juga berhuruf besar, jadi semak sama ada ia benar-benar nama khusus.",
+      "prompt": {
+        "kind": "text",
+        "text": "Baca ayat ini: \"Ali dan Siva pergi ke Melaka pada hari Ahad.\" Berapakah kata nama khas dalam ayat itu? Taip nombor sahaja.",
+        "support": {
+          "audioText": "Baca ayat ini: \"Ali dan Siva pergi ke Melaka pada hari Ahad.\" Berapakah kata nama khas dalam ayat itu? Taip nombor sahaja.",
+          "englishGuide": "Read this sentence: \"Ali and Siva went to Melaka on Sunday.\" How many proper nouns are in the sentence? Type only the number.",
+          "glossary": [
+            {
+              "term": "berapakah",
+              "en": "how many"
+            },
+            {
+              "term": "nombor",
+              "en": "number"
+            },
+            {
+              "term": "pergi",
+              "en": "to go"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian A: kenal pasti nama umum dan nama khusus.",
+          "params": {
+            "scene": "library"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa6",
+      "role": "practice",
+      "preStep": "Bagi setiap ayat, tandakan nama khusus bagi orang, tempat, hari atau bulan. Kemudian kira dan bandingkan dengan soalan.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Manakah ayat yang mempunyai dua kata nama khas?",
+        "options": [
+          "Kucing itu tidur di atas sofa.",
+          "Aisyah suka makan rambutan.",
+          "Siva tinggal di Seremban.",
+          "Ayah membaiki basikal di rumah."
+        ],
+        "support": {
+          "audioText": "Manakah ayat yang mempunyai dua kata nama khas?",
+          "englishGuide": "Which sentence has two proper nouns?",
+          "glossary": [
+            {
+              "term": "mempunyai",
+              "en": "to have"
+            },
+            {
+              "term": "ayat",
+              "en": "sentence"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian A: kenal pasti nama umum dan nama khusus.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb1",
+      "role": "practice",
+      "preStep": "Idea: Penjodoh bilangan ialah perkataan yang kita letakkan di antara bilangan dengan kata nama. Apabila bilangannya satu, kita guna awalan se-, contohnya se- + orang. Kita pilih penjodoh mengikut jenis kata nama: manusia, haiwan atau benda. Bagi benda, kita lihat pula bentuk dan saiznya.\n\nKenapa penting: Dalam bahasa Melayu, kita tidak menyebut \"satu itik\" sahaja. Penjodoh yang betul menjadikan ayat kamu tepat dan sedap didengar, sama ada dalam karangan atau semasa berbual.\n\nContoh 1: Langkah 1: Tanya, adakah ia manusia, haiwan atau benda? Langkah 2: Manusia menggunakan seorang, contohnya seorang jururawat. Haiwan menggunakan seekor, contohnya seekor itik.\n\nContoh 2: Benda menggunakan penjodoh mengikut bentuknya. Langkah 1: Benda besar, bangunan dan kenderaan menggunakan sebuah, contohnya sebuah kapal. Langkah 2: Benda panjang menggunakan sebatang, contohnya sebatang pembaris. Langkah 3: Benda nipis menggunakan sehelai, contohnya sehelai tuala. Langkah 4: Benda kecil yang bulat menggunakan sebiji, contohnya sebiji epal.\n\nContoh 3: Ada benda yang mempunyai penjodoh khasnya sendiri, contohnya seutas tali, sebilah parang dan sebentuk cincin. Ingat pasangan seperti ini dengan banyak membaca buku cerita dan mendengar orang bercakap.\n\nAwas: Jangan gunakan penjodoh haiwan untuk manusia, atau penjodoh manusia untuk haiwan. Ingat juga, awalan se- bermaksud satu. Jadi jangan tulis penjodoh tanpa se- apabila bilangannya satu.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Manakah ayat yang menggunakan penjodoh bilangan dengan betul?",
+        "options": [
+          "Ibu membeli seekor tembikai.",
+          "Ibu membeli sebiji tembikai.",
+          "Ibu membeli seorang tembikai.",
+          "Ibu membeli sehelai tembikai."
+        ],
+        "support": {
+          "audioText": "Manakah ayat yang menggunakan penjodoh bilangan dengan betul?",
+          "englishGuide": "Which sentence uses the classifier word (penjodoh bilangan) correctly?",
+          "glossary": [
+            {
+              "term": "penjodoh bilangan",
+              "en": "classifier / counting word"
+            },
+            {
+              "term": "membeli",
+              "en": "to buy"
+            },
+            {
+              "term": "tembikai",
+              "en": "watermelon"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian B: padankan penjodoh bilangan dengan jenis benda.",
+          "params": {
+            "scene": "canteen"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb2",
+      "role": "practice",
+      "preStep": "Ingat langkah tadi: kenal pasti kata nama itu, fikirkan jenis dan bentuknya, kemudian pilih penjodoh yang sepadan.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Pilih penjodoh bilangan yang betul: Siva membeli ____ pensel di koperasi.",
+        "options": [
+          "sehelai",
+          "sebatang",
+          "sebuah",
+          "seekor"
+        ],
+        "support": {
+          "audioText": "Pilih penjodoh bilangan yang betul: Siva membeli ____ pensel di koperasi.",
+          "englishGuide": "Choose the correct classifier: Siva buys ____ pencil at the co-op shop.",
+          "glossary": [
+            {
+              "term": "pensel",
+              "en": "pencil"
+            },
+            {
+              "term": "koperasi",
+              "en": "school co-op shop"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian B: padankan penjodoh bilangan dengan jenis benda.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb3",
+      "role": "practice",
+      "preStep": "Taip penjodoh bilangan lengkap dengan awalan se-. Tanya dahulu: manusia, haiwan atau benda?",
+      "prompt": {
+        "kind": "text",
+        "text": "Taip penjodoh bilangan yang betul (bermula dengan se-): Di kantin, Mei Ling makan ____ oren.",
+        "support": {
+          "audioText": "Taip penjodoh bilangan yang betul (bermula dengan se-): Di kantin, Mei Ling makan ____ oren.",
+          "englishGuide": "Type the correct classifier (starting with se-): At the canteen, Mei Ling eats ____ orange.",
+          "glossary": [
+            {
+              "term": "kantin",
+              "en": "canteen"
+            },
+            {
+              "term": "oren",
+              "en": "orange"
+            },
+            {
+              "term": "awalan",
+              "en": "prefix"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian B: padankan penjodoh bilangan dengan jenis benda.",
+          "params": {
+            "scene": "canteen"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb4",
+      "role": "practice",
+      "preStep": "Sesetengah benda ada penjodoh khasnya sendiri. Fikirkan frasa yang biasa kamu baca dalam buku cerita.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Pilih penjodoh bilangan yang betul: Aisyah memetik ____ bunga raya di laman.",
+        "options": [
+          "sehelai",
+          "sekuntum",
+          "sebiji",
+          "seekor"
+        ],
+        "support": {
+          "audioText": "Pilih penjodoh bilangan yang betul: Aisyah memetik ____ bunga raya di laman.",
+          "englishGuide": "Choose the correct classifier: Aisyah picks ____ hibiscus flower in the garden.",
+          "glossary": [
+            {
+              "term": "memetik",
+              "en": "to pick"
+            },
+            {
+              "term": "bunga raya",
+              "en": "hibiscus"
+            },
+            {
+              "term": "laman",
+              "en": "garden / yard"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian B: padankan penjodoh bilangan dengan jenis benda.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb5",
+      "role": "practice",
+      "preStep": "Ikut langkah yang sama: tentukan jenis dan bentuk kata nama itu, kemudian taip penjodoh bersama awalan se-.",
+      "prompt": {
+        "kind": "text",
+        "text": "Taip penjodoh bilangan yang betul (bermula dengan se-): Siva membaca ____ buku cerita di perpustakaan.",
+        "support": {
+          "audioText": "Taip penjodoh bilangan yang betul (bermula dengan se-): Siva membaca ____ buku cerita di perpustakaan.",
+          "englishGuide": "Type the correct classifier (starting with se-): Siva reads ____ storybook in the library.",
+          "glossary": [
+            {
+              "term": "buku cerita",
+              "en": "storybook"
+            },
+            {
+              "term": "perpustakaan",
+              "en": "library"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian B: padankan penjodoh bilangan dengan jenis benda.",
+          "params": {
+            "scene": "library"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb6",
+      "role": "practice",
+      "preStep": "Ayat ini ada dua penjodoh bilangan. Semak kedua-duanya satu demi satu.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Manakah ayat yang semua penjodoh bilangannya betul?",
+        "options": [
+          "Pak Ali membeli sebuah ayam dan sebiji kelapa.",
+          "Pak Ali membeli seekor ayam dan sehelai kelapa.",
+          "Pak Ali membeli seekor ayam dan sebiji kelapa.",
+          "Pak Ali membeli seorang ayam dan sebuah kelapa."
+        ],
+        "support": {
+          "audioText": "Manakah ayat yang semua penjodoh bilangannya betul?",
+          "englishGuide": "In which sentence are all the classifiers correct?",
+          "glossary": [
+            {
+              "term": "semua",
+              "en": "all"
+            },
+            {
+              "term": "kelapa",
+              "en": "coconut"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian B: padankan penjodoh bilangan dengan jenis benda.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch1",
+      "role": "stretch",
+      "preStep": "Semak dua perkara dalam setiap ayat: huruf besar bagi nama khas, dan penjodoh bilangan bagi kata nama.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Manakah ayat yang betul huruf besar dan penjodoh bilangannya?",
+        "options": [
+          "Aisyah membeli sebiji beg di Melaka.",
+          "aisyah membeli sebuah kotak di melaka.",
+          "Aisyah membeli sebuah beg di Melaka.",
+          "Aisyah membeli sehelai Tikar di melaka."
+        ],
+        "support": {
+          "audioText": "Manakah ayat yang betul huruf besar dan penjodoh bilangannya?",
+          "englishGuide": "Which sentence is correct in both capital letters and classifiers?",
+          "glossary": [
+            {
+              "term": "huruf besar",
+              "en": "capital letter"
+            },
+            {
+              "term": "beg",
+              "en": "bag"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Cabaran: semak huruf besar dan penjodoh bilangan sekali gus.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch2",
+      "role": "stretch",
+      "preStep": "Benda ini ada penjodoh khasnya sendiri. Ingat frasa yang pernah kamu baca, dan jangan lupa awalan se-.",
+      "prompt": {
+        "kind": "text",
+        "text": "Taip penjodoh bilangan yang betul (bermula dengan se-): Datuk memberi Ali ____ jam tangan sempena hari jadinya.",
+        "support": {
+          "audioText": "Taip penjodoh bilangan yang betul (bermula dengan se-): Datuk memberi Ali ____ jam tangan sempena hari jadinya.",
+          "englishGuide": "Type the correct classifier (starting with se-): Grandpa gives Ali ____ wristwatch for his birthday.",
+          "glossary": [
+            {
+              "term": "jam tangan",
+              "en": "wristwatch"
+            },
+            {
+              "term": "sempena",
+              "en": "in conjunction with"
+            },
+            {
+              "term": "hari jadi",
+              "en": "birthday"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Cabaran: semak huruf besar dan penjodoh bilangan sekali gus.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch3",
+      "role": "stretch",
+      "preStep": "Ada dua tempat kosong. Isi yang pertama dan yang kedua dengan teliti: satu tentang huruf besar, satu tentang penjodoh bilangan.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Pilih jawapan yang betul untuk tempat kosong: Pada hari ____, ayah membeli ____ tembikai.",
+        "options": [
+          "sabtu, sehelai",
+          "Isnin, seekor",
+          "Sabtu, sebiji",
+          "selasa, sebiji"
+        ],
+        "support": {
+          "audioText": "Pilih jawapan yang betul untuk tempat kosong: Pada hari ____, ayah membeli ____ tembikai.",
+          "englishGuide": "Choose the correct answer for the blanks: On ____ (day), Father buys ____ watermelon.",
+          "glossary": [
+            {
+              "term": "tempat kosong",
+              "en": "blank"
+            },
+            {
+              "term": "tembikai",
+              "en": "watermelon"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Cabaran: semak huruf besar dan penjodoh bilangan sekali gus.",
+          "params": {
+            "scene": "canteen"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz1",
+      "role": "transfer",
+      "preStep": "Dalam kad atau surat, semak setiap ayat: huruf besar bagi nama khas dan penjodoh yang sepadan.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Aisyah menulis kad jemputan majlis hari jadinya. Manakah ayat yang betul?",
+        "options": [
+          "Rumah saya di jalan mawar, berhampiran masjid.",
+          "Majlis itu diadakan pada hari Sabtu di Taman Melur.",
+          "Datanglah bersama Adik-beradik kamu.",
+          "Ibu akan membuat sebatang kek coklat."
+        ],
+        "support": {
+          "audioText": "Aisyah menulis kad jemputan majlis hari jadinya. Manakah ayat yang betul?",
+          "englishGuide": "Aisyah is writing an invitation card for her birthday party. Which sentence is correct?",
+          "glossary": [
+            {
+              "term": "kad jemputan",
+              "en": "invitation card"
+            },
+            {
+              "term": "majlis",
+              "en": "party / event"
+            },
+            {
+              "term": "hari jadi",
+              "en": "birthday"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Kuiz: gunakan ilmu ini dalam situasi harian.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz2",
+      "role": "transfer",
+      "preStep": "Dalam kehidupan harian pun kita guna penjodoh bilangan. Tentukan jenis dan bentuk benda, kemudian taip penjodoh bersama se-.",
+      "prompt": {
+        "kind": "text",
+        "text": "Taip penjodoh bilangan yang betul (bermula dengan se-): Di kantin, Ali membeli ____ karipap dan segelas air sirap.",
+        "support": {
+          "audioText": "Taip penjodoh bilangan yang betul (bermula dengan se-): Di kantin, Ali membeli ____ karipap dan segelas air sirap.",
+          "englishGuide": "Type the correct classifier (starting with se-): At the canteen, Ali buys ____ curry puff and a glass of rose syrup drink.",
+          "glossary": [
+            {
+              "term": "karipap",
+              "en": "curry puff"
+            },
+            {
+              "term": "segelas",
+              "en": "a glass of"
+            },
+            {
+              "term": "air sirap",
+              "en": "rose syrup drink"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Kuiz: gunakan ilmu ini dalam situasi harian.",
+          "params": {
+            "scene": "canteen"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz3",
+      "role": "transfer",
+      "preStep": "Perkataan di sini ditulis dengan huruf kecil. Fikirkan perkataan mana yang sebenarnya nama khusus.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Siva menulis karangan tentang percutiannya ke Sabah. Antara perkataan ini, manakah yang mesti ditulis dengan huruf besar walaupun berada di tengah ayat?",
+        "options": [
+          "pantai",
+          "kinabalu",
+          "hutan",
+          "laut"
+        ],
+        "support": {
+          "audioText": "Siva menulis karangan tentang percutiannya ke Sabah. Antara perkataan ini, manakah yang mesti ditulis dengan huruf besar walaupun berada di tengah ayat?",
+          "englishGuide": "Siva is writing an essay about his holiday in Sabah. Which of these words must be written with a capital letter even in the middle of a sentence?",
+          "glossary": [
+            {
+              "term": "karangan",
+              "en": "essay"
+            },
+            {
+              "term": "percutian",
+              "en": "holiday"
+            },
+            {
+              "term": "tengah ayat",
+              "en": "middle of a sentence"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Kuiz: gunakan ilmu ini dalam situasi harian.",
+          "params": {
+            "scene": "library"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz4",
+      "role": "transfer",
+      "preStep": "Senarai barang juga memerlukan penjodoh bilangan yang betul. Semak setiap pasangan dalam senarai.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Ali menulis senarai barang untuk perkhemahan pengakap. Manakah senarai yang semua penjodoh bilangannya betul?",
+        "options": [
+          "sebiji khemah, sehelai selimut",
+          "sebuah khemah, sebatang selimut",
+          "sebuah khemah, sehelai selimut",
+          "seekor khemah, sebuah selimut"
+        ],
+        "support": {
+          "audioText": "Ali menulis senarai barang untuk perkhemahan pengakap. Manakah senarai yang semua penjodoh bilangannya betul?",
+          "englishGuide": "Ali is writing a list of things for the scout camp. In which list are all the classifiers correct?",
+          "glossary": [
+            {
+              "term": "perkhemahan",
+              "en": "camping"
+            },
+            {
+              "term": "pengakap",
+              "en": "scouts"
+            },
+            {
+              "term": "khemah",
+              "en": "tent"
+            },
+            {
+              "term": "selimut",
+              "en": "blanket"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Kuiz: gunakan ilmu ini dalam situasi harian.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "tb1",
+      "role": "transfer",
+      "preStep": "Bayangkan kamu sedang mengajar adik kamu. Gunakan contoh kamu sendiri.",
+      "prompt": {
+        "kind": "reflection",
+        "text": "Terangkan dengan perkataan sendiri bagaimana kamu membezakan kata nama am dengan kata nama khas, dan bagaimana kamu memilih penjodoh bilangan yang betul.",
+        "clarification": "Dalam bahasa mudah: beri satu contoh nama umum dan satu contoh nama khusus. Kemudian terangkan cara kamu memilih penjodoh bilangan untuk satu benda.",
+        "support": {
+          "audioText": "Terangkan dengan perkataan sendiri bagaimana kamu membezakan kata nama am dengan kata nama khas, dan bagaimana kamu memilih penjodoh bilangan yang betul.",
+          "englishGuide": "Explain in your own words how you tell a common noun from a proper noun, and how you choose the correct classifier (penjodoh bilangan).",
+          "glossary": [
+            {
+              "term": "membezakan",
+              "en": "to tell apart"
+            },
+            {
+              "term": "penjodoh bilangan",
+              "en": "classifier / counting word"
+            },
+            {
+              "term": "perkataan sendiri",
+              "en": "your own words"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Ajar semula: terangkan dengan perkataan kamu sendiri.",
+          "params": {
+            "scene": "library"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "rv1",
+      "role": "retention",
+      "preStep": "Ulang kaji: semak huruf besar bagi nama khas dan penjodoh bilangan bagi setiap kata nama.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Aisyah menulis kad ucapan untuk gurunya. Manakah ayat yang betul?",
+        "options": [
+          "Saya hadiahkan sebuah kad kepada cikgu mala.",
+          "Saya tulis kad ini dengan seekor pen biru.",
+          "Saya hadiahkan sekuntum mawar kepada Cikgu Mala.",
+          "Kelas kami akan menyanyi pada hari jumaat."
+        ],
+        "support": {
+          "audioText": "Aisyah menulis kad ucapan untuk gurunya. Manakah ayat yang betul?",
+          "englishGuide": "Aisyah is writing a greeting card for her teacher. Which sentence is correct?",
+          "glossary": [
+            {
+              "term": "kad ucapan",
+              "en": "greeting card"
+            },
+            {
+              "term": "hadiahkan",
+              "en": "to give as a gift"
+            },
+            {
+              "term": "mawar",
+              "en": "rose"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Ulang kaji: semak huruf besar dan penjodoh bilangan.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    }
+  ]
+}

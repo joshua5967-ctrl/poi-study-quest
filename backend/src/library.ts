@@ -161,6 +161,34 @@ const ENTRIES: TextbookEntry[] = [
     keywords: ['sejarah', 'sumber primer', 'sumber sekunder', 'arkeologi', 'lisan', 'bertulis', 'dekad', 'abad', 'alaf', 'kronologi', 'sebab', 'akibat']
   },
   {
+    id: 'lib_j_bm_01',
+    yearLevel: 'Standard 4',
+    subject: 'Bahasa Melayu',
+    curriculum: 'KSSR Semakan',
+    textbookRef: 'Buku Teks Bahasa Melayu Tahun 4 (KSSR Semakan) — unit belum disahkan',
+    chapter: 'Tatabahasa: Kata Nama Am, Kata Nama Khas dan Penjodoh Bilangan',
+    pages: 'belum disahkan',
+    lessonIds: ['j_bm_01'],
+    summary: 'Bezakan kata nama am (nama umum, huruf kecil) dengan kata nama khas (nama khusus, huruf besar), dan pilih penjodoh bilangan mengikut jenis serta bentuk kata nama.',
+    keyPoints: [
+      'Kata nama am ialah nama umum untuk banyak benda, orang atau tempat; ditulis dengan huruf kecil di tengah ayat.',
+      'Kata nama khas ialah nama khusus bagi satu orang, tempat, hari, bulan atau haiwan peliharaan; mesti bermula dengan huruf besar.',
+      'Penjodoh bilangan dipilih ikut jenis: manusia, haiwan atau benda.',
+      'Bagi benda, lihat bentuk dan saiznya: panjang, nipis, besar atau bulat. Ada benda yang mempunyai penjodoh khasnya sendiri.'
+    ],
+    examples: [
+      'gunung (kata nama am) → Gunung Ledang (kata nama khas)',
+      'jururawat → manusia · itik → haiwan · pembaris → benda panjang · tuala → benda nipis'
+    ],
+    glossary: [
+      { term: 'kata nama am', en: 'common noun' },
+      { term: 'kata nama khas', en: 'proper noun' },
+      { term: 'penjodoh bilangan', en: 'classifier / counting word' },
+      { term: 'huruf besar', en: 'capital letter' }
+    ],
+    keywords: ['bahasa melayu', 'tatabahasa', 'kata nama', 'kata nama am', 'kata nama khas', 'huruf besar', 'penjodoh bilangan']
+  },
+  {
     id: 'lib_j_rbt_01',
     yearLevel: 'Standard 4',
     subject: 'RBT',

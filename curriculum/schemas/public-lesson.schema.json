@@ -58,7 +58,7 @@
       "properties": {
         "curriculum": {"const": "KSSR Semakan"},
         "yearLevel": {"const": "Standard 4"},
-        "subject": {"enum": ["Mathematics", "Science", "Chinese", "Life Quest", "English", "Sejarah", "RBT"]}
+        "subject": {"enum": ["Mathematics", "Science", "Chinese", "Bahasa Melayu", "Life Quest", "English", "Sejarah", "RBT"]}
       }
     },
     {

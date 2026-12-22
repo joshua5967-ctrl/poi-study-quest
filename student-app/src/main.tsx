@@ -209,7 +209,8 @@ function DailyPlanBar({blocks,schedule,activeLessonId}:{blocks:BlockProgress[],s
             <span className="plan-count">{b.completed?'✓ Done':`${b.done}/${b.total}`}</span>
           </div>
           <div className="plan-meta">
-            <span>{b.completed?'Completed':isActive?'In progress':'Up next'}</span>
+            <span>{b.completed?'Completed':b.doneForToday?'Done for today':isActive?'In progress':'Up next'}</span>
+            {!b.completed && !!b.later && <span className="later-chip">🔁 {b.later} for another day</span>}
             {b.stretchUnlocked && <span className="stretch-chip">⭐ Level-Up</span>}
           </div>
         </div>
@@ -418,7 +419,7 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
           const prev=lastLesson.current
           if(prev && prev.lessonId!==data.item.lesson.lessonId){
             const prevBlock=nextBlocks.find(b=>b.lessonId===prev.lessonId)
-            if(prevBlock?.completed) setBrainBreak({completedSubject:prev.subject,nextSubject:data.item.lesson.subject})
+            if(prevBlock?.completed || prevBlock?.doneForToday) setBrainBreak({completedSubject:prev.subject,nextSubject:data.item.lesson.subject})
           }
           lastLesson.current={lessonId:data.item.lesson.lessonId,subject:data.item.lesson.subject}
         }

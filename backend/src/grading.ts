@@ -1,7 +1,7 @@
-import {equal,fail,now,shape,sign,stmt} from './core.ts'
+import {day,equal,fail,now,shape,sign,stmt} from './core.ts'
 import type {Env,Row,Student} from './core.ts'
 import {allAcceptedTerms,checkFitbEquivalence,coachLifeQuest,coachWrongAnswer,safeRetryHint} from './ai.ts'
-import {lessonAcceptedTerms,safeFoundationText} from './answer-guard.ts'
+import {containsForbiddenAnswer,lessonAcceptedTerms,safeFoundationText} from './answer-guard.ts'
 import {getGameState,isSoftLaunchNoLossWeek,levenshtein1,streakBonusPct,streakMultiplier} from './game.ts'
 import {guard,issue,item,material,shuffleSeed} from './lessons.ts'
 import {isFitbEligible,isSecondarySubject} from './schedule.ts'
@@ -234,7 +234,26 @@ export async function submit(env:Env,s:Student,b:Row,t=now()){
     next={kind:'retry',item:retryItem}
   } else if(!correct){
     const p=rules.prerequisite
-    next=p.lessonId?{kind:'prerequisite',lessonId:p.lessonId,version:p.version}:{kind:'foundation',text:safeFoundationText(p.foundationCard,lessonAcceptedTerms(rules))}
+    if(p.lessonId) next={kind:'prerequisite',lessonId:p.lessonId,version:p.version}
+    else{
+      // R18: after the last retry the lesson goes on. Explain HOW to reach the answer (this question's own rescue tip
+      // plus the lesson's summary card) without naming any answer of the lesson: the question comes back later today.
+      const lessonTerms=lessonAcceptedTerms(rules)
+      const match=(variant?.misconceptions??key.rescueCards).find((c:Row)=>c.match.some((x:string)=>norm(x)===value))
+      const card=key.rescueCards.find((c:Row)=>c.misconceptionId===(match?.misconceptionId??'default'))
+      const tip=typeof card?.hint==='string' && card.hint.trim() && !containsForbiddenAnswer(card.hint,lessonTerms)?card.hint.trim():''
+      const base=safeFoundationText(p.foundationCard,lessonTerms)
+      let after=''
+      if(!review){
+        const dayStart=Date.parse(day(t)+'T00:00:00Z')/1000-28800
+        const before=await stmt(db,`SELECT COUNT(*) AS n FROM attempts a JOIN question_instances i USING(instance_id)
+          WHERE a.student_id=? AND i.skill_id=? AND i.question_id=? AND i.cycle=2 AND i.review_day IS NULL AND a.correct=0 AND a.submitted_at>=?`,
+          id,skillId,row.question_id,dayStart).first<Row>()
+        after=Number(before?.n)?'We will try this question again on another day. Let\u2019s keep going with the next one.'
+          :'Let\u2019s keep going with the next question. This one will come back later today for another try.'
+      }
+      next={kind:'foundation',text:safeFoundationText([tip,base,after].filter(Boolean).join('\n\n'),lessonTerms)}
+    }
   }
 
   const receipt={

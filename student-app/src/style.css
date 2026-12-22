@@ -85,6 +85,7 @@ article p,.question,.widget strong{font-size:1.35rem;line-height:1.6;font-weight
 .plan-count{font-weight:800;color:#165747;font-variant-numeric:tabular-nums}
 .plan-meta{font-size:.85rem;color:#4f6f62}
 .stretch-chip{padding:2px 8px;border-radius:999px;background:#fff2cc;border:1px solid #d98a2b;color:#7a4a09;font-weight:800;font-size:.78rem}
+.later-chip{padding:2px 8px;border-radius:999px;background:#eef3ff;border:1px solid #6b83c9;color:#2d3f73;font-weight:700;font-size:.78rem}
 .stretch-banner{margin-top:14px;padding:10px 16px;border-radius:14px;background:linear-gradient(90deg,#fff2cc,#fde6a8);border:2px solid #d98a2b;color:#5a370a;font-weight:800;font-size:1rem}
 .brain-break{text-align:center;background:linear-gradient(180deg,#fffefa,#eef7f1)}
 .break-clock{font-size:clamp(2.4rem,6vw,3.4rem);font-weight:900;color:#165747;font-variant-numeric:tabular-nums;margin:16px 0}
