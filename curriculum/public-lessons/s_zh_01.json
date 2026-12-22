@@ -1,0 +1,1063 @@
+{
+  "lessonId": "s_zh_01",
+  "version": 1,
+  "curriculum": "KP2027",
+  "edition": "KP2027 Bahasa Cina Tingkatan 1 (bahasa kedua)",
+  "yearLevel": "Tingkatan 1",
+  "subject": "Chinese",
+  "language": "zh",
+  "spCode": "KP2027 BC T1 (SP belum disahkan)",
+  "textbookRef": "Bahasa Cina Tingkatan 1 (bahasa kedua) — buku teks/unit belum disahkan",
+  "title": "自我介绍与时间日期 (Introducing Myself, Days, Time and Dates)",
+  "ui": {
+    "textSize": "normal",
+    "motion": "system"
+  },
+  "widgets": [
+    {
+      "id": "sentence-character-card",
+      "params": {
+        "language": "zh",
+        "segments": [
+          "我",
+          "叫",
+          "岁",
+          "读",
+          "爱",
+          "好",
+          "星",
+          "期",
+          "点",
+          "分",
+          "月",
+          "日"
+        ]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "wu1",
+      "role": "diagnostic",
+      "preStep": "复习数字：“十”写在前面，表示十几，比如“十一”；“十”写在后面，表示几十，比如“三十”。",
+      "prompt": {
+        "kind": "choice",
+        "text": "“十二”是哪一个数字？",
+        "options": [
+          "12",
+          "21",
+          "2",
+          "10"
+        ],
+        "support": {
+          "pinyin": "“Shí èr” shì nǎ yī gè shù zì?",
+          "audioText": "“十二”是哪一个数字？",
+          "englishGuide": "Which number is the Chinese word “shí èr”?",
+          "glossary": [
+            {
+              "term": "数字",
+              "pinyin": "shù zì",
+              "en": "number / digit"
+            },
+            {
+              "term": "哪一个",
+              "pinyin": "nǎ yī gè",
+              "en": "which one"
+            },
+            {
+              "term": "是",
+              "pinyin": "shì",
+              "en": "is"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Memanaskan badan: ingat apa yang anda sudah tahu.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "wu2",
+      "role": "diagnostic",
+      "preStep": "复习礼貌用语：说话前先想一想，现在是什么时候？你在跟谁说话？",
+      "prompt": {
+        "kind": "choice",
+        "text": "早上在走廊遇见老师，你应该说什么？",
+        "options": [
+          "老师早",
+          "老师再见",
+          "对不起",
+          "不客气"
+        ],
+        "support": {
+          "pinyin": "Zǎo shang zài zǒu láng yù jiàn lǎo shī, nǐ yīng gāi shuō shén me?",
+          "audioText": "早上在走廊遇见老师，你应该说什么？",
+          "englishGuide": "In the morning you meet your teacher in the corridor. What should you say?",
+          "glossary": [
+            {
+              "term": "早上",
+              "pinyin": "zǎo shang",
+              "en": "morning"
+            },
+            {
+              "term": "走廊",
+              "pinyin": "zǒu láng",
+              "en": "corridor"
+            },
+            {
+              "term": "遇见",
+              "pinyin": "yù jiàn",
+              "en": "meet"
+            },
+            {
+              "term": "应该",
+              "pinyin": "yīng gāi",
+              "en": "should"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Memanaskan badan: ingat apa yang anda sudah tahu.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "wu3",
+      "role": "diagnostic",
+      "preStep": "复习校园词语：先想这个英文词的意思，再写出两个汉字。",
+      "prompt": {
+        "kind": "text",
+        "text": "请写出“school”的中文词语（只写两个汉字，简体、繁体或拼音都可以）：",
+        "support": {
+          "pinyin": "Qǐng xiě chū “school” de Zhōng wén cí yǔ (zhǐ xiě liǎng gè hàn zì, jiǎn tǐ, fán tǐ huò pīn yīn dōu kě yǐ):",
+          "audioText": "请写出“school”的中文词语（只写两个汉字，简体、繁体或拼音都可以）：",
+          "englishGuide": "Write the Chinese word for “school” (two characters only; Simplified, Traditional or Pinyin are all accepted).",
+          "glossary": [
+            {
+              "term": "请写出",
+              "pinyin": "qǐng xiě chū",
+              "en": "please write"
+            },
+            {
+              "term": "只写",
+              "pinyin": "zhǐ xiě",
+              "en": "write only"
+            },
+            {
+              "term": "汉字",
+              "pinyin": "hàn zì",
+              "en": "Chinese character"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Memanaskan badan: ingat apa yang anda sudah tahu.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa1",
+      "role": "practice",
+      "preStep": "想一想 (The idea): 自我介绍就是用几句短短的话，告诉别人你是谁。常用的四个句型是：“我叫……”“我今年……岁”“我读……”“我的爱好是……”。每一句都从“我”开始。(Introducing yourself means telling people who you are in a few short sentences. Four useful patterns are: My name is…, I am … years old, I am in (year)…, My hobby is…. Every sentence starts with “I”.)\n\n为什么重要 (Why it matters): 新学年、新班级或参加学会时，大家都要介绍自己。句子说得对，别人很快就认识你。(In a new school year, a new class or a new club, everyone introduces themselves. Correct sentences help people get to know you quickly.)\n\n例子1 (Example 1): 家豪要介绍自己。第一步，说名字：“我叫家豪。”名字直接放在“叫”的后面。第二步，说年龄：“我今年十一岁。”数字放在“岁”的前面。第三步，说年级：“我读六年级。”(Step 1: the name goes straight after jiào. Step 2: the number goes before suì. Step 3: say which year you are in.)\n\n例子2 (Example 2): 小慧要说爱好。第一步，想一想有空的时候爱做什么，比如踢足球、下棋、打篮球。第二步，放进句型：“我的爱好是下棋。”第三步，可以多说一句：“我每天都下棋。”(Step 1: think of what you like doing in your free time. Step 2: put it into the pattern. Step 3: you can add one more sentence.)\n\n例子3 (Example 3): 问别人的时候，把自己的答案换成问题词：数字换成“几”，事情换成“什么”。比如“我读六年级。”变成问题，就是“你读几年级？”(To ask someone, swap your own answer for a question word: a number becomes jǐ, a thing becomes shénme.)\n\n小心 (Watch out): 不要说“我是叫……”，“是”和“叫”不要一起用。年龄后面要用“岁”，不要用“年”。(Do not say wǒ shì jiào…: do not use shì and jiào together. After an age, use suì, not nián.)",
+      "prompt": {
+        "kind": "choice",
+        "text": "美玲想告诉新同学她的名字。哪一句是对的？",
+        "options": [
+          "我叫美玲。",
+          "我美玲叫。",
+          "我是叫美玲。",
+          "叫美玲我。"
+        ],
+        "support": {
+          "pinyin": "Měi Líng xiǎng gào su xīn tóng xué tā de míng zi. Nǎ yī jù shì duì de?",
+          "audioText": "美玲想告诉新同学她的名字。哪一句是对的？",
+          "englishGuide": "Mei Ling wants to tell a new classmate her name. Which sentence is correct?",
+          "glossary": [
+            {
+              "term": "告诉",
+              "pinyin": "gào su",
+              "en": "tell"
+            },
+            {
+              "term": "新同学",
+              "pinyin": "xīn tóng xué",
+              "en": "new classmate"
+            },
+            {
+              "term": "名字",
+              "pinyin": "míng zi",
+              "en": "name"
+            },
+            {
+              "term": "哪一句",
+              "pinyin": "nǎ yī jù",
+              "en": "which sentence"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian A: guna Peraturan Ringkas langkah demi langkah.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa2",
+      "role": "practice",
+      "preStep": "记住方法：年龄的句型是“我今年＋数字＋岁”。先把数字换成汉字，再检查次序。",
+      "prompt": {
+        "kind": "choice",
+        "text": "阿里今年13岁。他应该怎样说自己的年龄？",
+        "options": [
+          "我今年十三岁。",
+          "我今年三十岁。",
+          "我今年十三年。",
+          "我十三今年岁。"
+        ],
+        "support": {
+          "pinyin": "Ā Lǐ jīn nián 13 suì. Tā yīng gāi zěn yàng shuō zì jǐ de nián líng?",
+          "audioText": "阿里今年13岁。他应该怎样说自己的年龄？",
+          "englishGuide": "Ali is 13 years old this year. How should he say his age?",
+          "glossary": [
+            {
+              "term": "今年",
+              "pinyin": "jīn nián",
+              "en": "this year"
+            },
+            {
+              "term": "怎样",
+              "pinyin": "zěn yàng",
+              "en": "how"
+            },
+            {
+              "term": "年龄",
+              "pinyin": "nián líng",
+              "en": "age"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian A: guna Peraturan Ringkas langkah demi langkah.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa3",
+      "role": "practice",
+      "preStep": "记住方法：在马来西亚，中学的 Form 叫“中”，小学的 Standard 叫“年级”。Form 后面的数字，用汉字写在后面。",
+      "prompt": {
+        "kind": "text",
+        "text": "请写出“Form 1”的中文（只写两个汉字，简体、繁体或拼音都可以）：",
+        "support": {
+          "pinyin": "Qǐng xiě chū “Form 1” de Zhōng wén (zhǐ xiě liǎng gè hàn zì, jiǎn tǐ, fán tǐ huò pīn yīn dōu kě yǐ):",
+          "audioText": "请写出“Form 1”的中文（只写两个汉字，简体、繁体或拼音都可以）：",
+          "englishGuide": "Write “Form 1” in Chinese (two characters only; Simplified, Traditional or Pinyin are all accepted).",
+          "glossary": [
+            {
+              "term": "请写出",
+              "pinyin": "qǐng xiě chū",
+              "en": "please write"
+            },
+            {
+              "term": "只写",
+              "pinyin": "zhǐ xiě",
+              "en": "write only"
+            },
+            {
+              "term": "汉字",
+              "pinyin": "hàn zì",
+              "en": "Chinese character"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian A: guna Peraturan Ringkas langkah demi langkah.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa4",
+      "role": "practice",
+      "preStep": "记住方法：说爱好要用“我的爱好是……”。先想英文说的是什么活动，再从部首找线索。",
+      "prompt": {
+        "kind": "choice",
+        "text": "哪一个词语的意思是 swimming？",
+        "options": [
+          "游泳",
+          "跑步",
+          "唱歌",
+          "画画"
+        ],
+        "support": {
+          "pinyin": "Nǎ yī gè cí yǔ de yì si shì swimming?",
+          "audioText": "哪一个词语的意思是 swimming？",
+          "englishGuide": "Which Chinese word means “swimming”?",
+          "glossary": [
+            {
+              "term": "哪一个",
+              "pinyin": "nǎ yī gè",
+              "en": "which one"
+            },
+            {
+              "term": "词语",
+              "pinyin": "cí yǔ",
+              "en": "word / phrase"
+            },
+            {
+              "term": "的意思是",
+              "pinyin": "de yì si shì",
+              "en": "means"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian A: guna Peraturan Ringkas langkah demi langkah.",
+          "params": {
+            "scene": "library"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa5",
+      "role": "practice",
+      "preStep": "记住方法：十几的数字，“十”写在前面，个位数写在后面，比如 11 写成“十一”。",
+      "prompt": {
+        "kind": "text",
+        "text": "阿里今年13岁。请用汉字写出他的年龄数字（只写两个汉字，不要写“岁”）：",
+        "support": {
+          "pinyin": "Ā Lǐ jīn nián 13 suì. Qǐng yòng hàn zì xiě chū tā de nián líng shù zì (zhǐ xiě liǎng gè hàn zì, bú yào xiě “suì”):",
+          "audioText": "阿里今年13岁。请用汉字写出他的年龄数字（只写两个汉字，不要写“岁”）：",
+          "englishGuide": "Ali is 13 this year. Write his age number in Chinese characters (two characters only; do not write suì).",
+          "glossary": [
+            {
+              "term": "用汉字",
+              "pinyin": "yòng hàn zì",
+              "en": "using Chinese characters"
+            },
+            {
+              "term": "年龄",
+              "pinyin": "nián líng",
+              "en": "age"
+            },
+            {
+              "term": "不要",
+              "pinyin": "bú yào",
+              "en": "do not"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian A: guna Peraturan Ringkas langkah demi langkah.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa6",
+      "role": "practice",
+      "preStep": "记住方法：问问题时，把自己的答案换成问题词：名字和事情用“什么”，数字用“几”。",
+      "prompt": {
+        "kind": "choice",
+        "text": "你想知道新同学的名字。你应该问哪一句？",
+        "options": [
+          "你叫什么名字？",
+          "你今年几岁？",
+          "你读几年级？",
+          "你住在哪里？"
+        ],
+        "support": {
+          "pinyin": "Nǐ xiǎng zhī dào xīn tóng xué de míng zi. Nǐ yīng gāi wèn nǎ yī jù?",
+          "audioText": "你想知道新同学的名字。你应该问哪一句？",
+          "englishGuide": "You want to know your new classmate’s name. Which question should you ask?",
+          "glossary": [
+            {
+              "term": "想知道",
+              "pinyin": "xiǎng zhī dào",
+              "en": "want to know"
+            },
+            {
+              "term": "新同学",
+              "pinyin": "xīn tóng xué",
+              "en": "new classmate"
+            },
+            {
+              "term": "应该问",
+              "pinyin": "yīng gāi wèn",
+              "en": "should ask"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian A: guna Peraturan Ringkas langkah demi langkah.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb1",
+      "role": "practice",
+      "preStep": "想一想 (The idea): 星期很好记：“星期”后面加上数字。Monday 是星期一，Friday 是星期五，Saturday 是星期六。只有 Sunday 不一样，叫星期日或星期天。说时间用“点”和“分”，三十分钟也可以说“半”。日期的次序是先说月，再说日。(Days are easy: add a number after xīngqī. Only Sunday is different. For clock time use diǎn and fēn; thirty minutes can be bàn. For dates, the month comes before the day.)\n\n为什么重要 (Why it matters): 看课程表、读通告、和家人约好出门，都要说清楚星期、时间和日期，不然别人会搞错时间。(Timetables, notices and plans with your family all need clear days, times and dates, or people will get the time wrong.)\n\n例子1 (Example 1): 今天是星期六。第一步，明天往后数一天，是星期日。第二步，昨天往前数一天，是星期五。记住：“明”向后，“昨”向前。“明年”和“去年”也一样，一个向后，一个向前。(Step 1: for tomorrow, count one day forward. Step 2: for yesterday, count one day back. Next year and last year work the same way.)\n\n例子2 (Example 2): 读时钟。第一步，看小时：7:00 写成“七点”。第二步，看分钟：5:30 写成“五点半”或“五点三十分”，9:10 写成“九点十分”。第三步，加上时段：下午两点、晚上九点。(Step 1: read the hour. Step 2: read the minutes. Step 3: add the part of the day, e.g. afternoon or night.)\n\n例子3 (Example 3): 写日期。第一步，先写月：July 写成“七月”。第二步，再写日：7 July 写成“七月七日”，也可以说“七月七号”。(Step 1: write the month first. Step 2: then write the day; rì can also be hào.)\n\n小心 (Watch out): 两点钟要说“两点”，不说“二点”。写日期时，不要把日子放在月份前面。(Say liǎng diǎn for two o’clock, not èr diǎn. When writing a date, never put the day before the month.)",
+      "prompt": {
+        "kind": "choice",
+        "text": "哪一个词语的意思是 Wednesday？",
+        "options": [
+          "星期三",
+          "星期四",
+          "星期二",
+          "星期六"
+        ],
+        "support": {
+          "pinyin": "Nǎ yī gè cí yǔ de yì si shì Wednesday?",
+          "audioText": "哪一个词语的意思是 Wednesday？",
+          "englishGuide": "Which Chinese word means “Wednesday”?",
+          "glossary": [
+            {
+              "term": "哪一个",
+              "pinyin": "nǎ yī gè",
+              "en": "which one"
+            },
+            {
+              "term": "词语",
+              "pinyin": "cí yǔ",
+              "en": "word / phrase"
+            },
+            {
+              "term": "的意思是",
+              "pinyin": "de yì si shì",
+              "en": "means"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian B: guna Peraturan Ringkas langkah demi langkah.",
+          "params": {
+            "scene": "clock-club"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb2",
+      "role": "practice",
+      "preStep": "记住方法：明天往后数一天，昨天往前数一天。数的时候，心里把星期一到星期日排成一行。",
+      "prompt": {
+        "kind": "choice",
+        "text": "今天是星期一。明天是星期几？",
+        "options": [
+          "星期二",
+          "星期日",
+          "星期三",
+          "星期一"
+        ],
+        "support": {
+          "pinyin": "Jīn tiān shì xīng qī yī. Míng tiān shì xīng qī jǐ?",
+          "audioText": "今天是星期一。明天是星期几？",
+          "englishGuide": "Today is Monday. What day is tomorrow?",
+          "glossary": [
+            {
+              "term": "今天",
+              "pinyin": "jīn tiān",
+              "en": "today"
+            },
+            {
+              "term": "明天",
+              "pinyin": "míng tiān",
+              "en": "tomorrow"
+            },
+            {
+              "term": "星期几",
+              "pinyin": "xīng qī jǐ",
+              "en": "which day of the week"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian B: guna Peraturan Ringkas langkah demi langkah.",
+          "params": {
+            "scene": "clock-club"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb3",
+      "role": "practice",
+      "preStep": "记住方法：整点的时间就是“数字＋点”，数字要用汉字写。",
+      "prompt": {
+        "kind": "text",
+        "text": "时钟显示 8:00。请用汉字写出这个时间（只写两个汉字，简体、繁体或拼音都可以）：",
+        "support": {
+          "pinyin": "Shí zhōng xiǎn shì 8:00. Qǐng yòng hàn zì xiě chū zhè ge shí jiān (zhǐ xiě liǎng gè hàn zì, jiǎn tǐ, fán tǐ huò pīn yīn dōu kě yǐ):",
+          "audioText": "时钟显示 8:00。请用汉字写出这个时间（只写两个汉字，简体、繁体或拼音都可以）：",
+          "englishGuide": "The clock shows 8:00. Write this time in Chinese characters (two characters only; Simplified, Traditional or Pinyin are all accepted).",
+          "glossary": [
+            {
+              "term": "时钟",
+              "pinyin": "shí zhōng",
+              "en": "clock"
+            },
+            {
+              "term": "显示",
+              "pinyin": "xiǎn shì",
+              "en": "shows"
+            },
+            {
+              "term": "时间",
+              "pinyin": "shí jiān",
+              "en": "time"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian B: guna Peraturan Ringkas langkah demi langkah.",
+          "params": {
+            "scene": "clock-club"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb4",
+      "role": "practice",
+      "preStep": "记住方法：分针指着 6 的时候，就是三十分钟，可以用“半”。“半”放在“点”的后面。",
+      "prompt": {
+        "kind": "choice",
+        "text": "时钟显示 6:30。哪一个说法是对的？",
+        "options": [
+          "六点半",
+          "半点六",
+          "六点三",
+          "三点半"
+        ],
+        "support": {
+          "pinyin": "Shí zhōng xiǎn shì 6:30. Nǎ yī gè shuō fǎ shì duì de?",
+          "audioText": "时钟显示 6:30。哪一个说法是对的？",
+          "englishGuide": "The clock shows 6:30. Which way of saying it is correct?",
+          "glossary": [
+            {
+              "term": "时钟",
+              "pinyin": "shí zhōng",
+              "en": "clock"
+            },
+            {
+              "term": "显示",
+              "pinyin": "xiǎn shì",
+              "en": "shows"
+            },
+            {
+              "term": "说法",
+              "pinyin": "shuō fǎ",
+              "en": "way of saying"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian B: guna Peraturan Ringkas langkah demi langkah.",
+          "params": {
+            "scene": "clock-club"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb5",
+      "role": "practice",
+      "preStep": "记住方法：月份就是“数字＋月”，数字用汉字写，比如 January 是“一月”。",
+      "prompt": {
+        "kind": "text",
+        "text": "请用汉字写出 August 这个月份（只写两个汉字，简体、繁体或拼音都可以）：",
+        "support": {
+          "pinyin": "Qǐng yòng hàn zì xiě chū August zhè ge yuè fèn (zhǐ xiě liǎng gè hàn zì, jiǎn tǐ, fán tǐ huò pīn yīn dōu kě yǐ):",
+          "audioText": "请用汉字写出 August 这个月份（只写两个汉字，简体、繁体或拼音都可以）：",
+          "englishGuide": "Write the month August in Chinese characters (two characters only; Simplified, Traditional or Pinyin are all accepted).",
+          "glossary": [
+            {
+              "term": "用汉字",
+              "pinyin": "yòng hàn zì",
+              "en": "using Chinese characters"
+            },
+            {
+              "term": "月份",
+              "pinyin": "yuè fèn",
+              "en": "month"
+            },
+            {
+              "term": "只写",
+              "pinyin": "zhǐ xiě",
+              "en": "write only"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian B: guna Peraturan Ringkas langkah demi langkah.",
+          "params": {
+            "scene": "clock-club"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb6",
+      "role": "practice",
+      "preStep": "记住方法：中文的日期先说月，再说日，像从大到小排好。",
+      "prompt": {
+        "kind": "choice",
+        "text": "“25 October”的中文写法是哪一个？",
+        "options": [
+          "十月二十五日",
+          "二十五日十月",
+          "二十五月十日",
+          "十月二十日"
+        ],
+        "support": {
+          "pinyin": "“25 October” de Zhōng wén xiě fǎ shì nǎ yī gè?",
+          "audioText": "“25 October”的中文写法是哪一个？",
+          "englishGuide": "Which is the Chinese way of writing “25 October”?",
+          "glossary": [
+            {
+              "term": "中文",
+              "pinyin": "Zhōng wén",
+              "en": "Chinese"
+            },
+            {
+              "term": "写法",
+              "pinyin": "xiě fǎ",
+              "en": "way of writing"
+            },
+            {
+              "term": "哪一个",
+              "pinyin": "nǎ yī gè",
+              "en": "which one"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian B: guna Peraturan Ringkas langkah demi langkah.",
+          "params": {
+            "scene": "clock-club"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch1",
+      "role": "stretch",
+      "preStep": "挑战：“明年”是下一年，年龄要加一；“去年”是上一年，年龄要减一。",
+      "prompt": {
+        "kind": "choice",
+        "text": "家豪说：“我今年十二岁，明年我就____岁了。”空格应该填什么？",
+        "options": [
+          "十三",
+          "十一",
+          "十二",
+          "三十"
+        ],
+        "support": {
+          "pinyin": "Jiā Háo shuō: “Wǒ jīn nián shí èr suì, míng nián wǒ jiù ____ suì le.” Kòng gé yīng gāi tián shén me?",
+          "audioText": "家豪说：“我今年十二岁，明年我就____岁了。”空格应该填什么？",
+          "englishGuide": "Jia Hao says: “I am 12 this year; next year I will be ____.” What goes in the blank?",
+          "glossary": [
+            {
+              "term": "明年",
+              "pinyin": "míng nián",
+              "en": "next year"
+            },
+            {
+              "term": "空格",
+              "pinyin": "kòng gé",
+              "en": "blank"
+            },
+            {
+              "term": "应该填",
+              "pinyin": "yīng gāi tián",
+              "en": "should fill in"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Cabaran: ambil masa dan semak setiap langkah.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch2",
+      "role": "stretch",
+      "preStep": "挑战：有分钟的时间，写成“几点几分”：小时在前，分钟在后。",
+      "prompt": {
+        "kind": "text",
+        "text": "时钟显示 7:15。请用汉字写出这个时间，例如 9:20 写成“九点二十分”：",
+        "support": {
+          "pinyin": "Shí zhōng xiǎn shì 7:15. Qǐng yòng hàn zì xiě chū zhè ge shí jiān, lì rú 9:20 xiě chéng “jiǔ diǎn èr shí fēn”:",
+          "audioText": "时钟显示 7:15。请用汉字写出这个时间，例如 9:20 写成“九点二十分”：",
+          "englishGuide": "The clock shows 7:15. Write this time in Chinese characters; for example, 9:20 is written “jiǔ diǎn èr shí fēn”.",
+          "glossary": [
+            {
+              "term": "时钟",
+              "pinyin": "shí zhōng",
+              "en": "clock"
+            },
+            {
+              "term": "例如",
+              "pinyin": "lì rú",
+              "en": "for example"
+            },
+            {
+              "term": "写成",
+              "pinyin": "xiě chéng",
+              "en": "is written as"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Cabaran: ambil masa dan semak setiap langkah.",
+          "params": {
+            "scene": "clock-club"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch3",
+      "role": "stretch",
+      "preStep": "挑战：日子往后或往前数一天，星期也要跟着数一天，两部分都要一起改。",
+      "prompt": {
+        "kind": "choice",
+        "text": "今天是三月十日，星期二。明天是哪一天？",
+        "options": [
+          "三月十一日，星期三",
+          "三月九日，星期一",
+          "三月十一日，星期一",
+          "四月十日，星期三"
+        ],
+        "support": {
+          "pinyin": "Jīn tiān shì sān yuè shí rì, xīng qī èr. Míng tiān shì nǎ yī tiān?",
+          "audioText": "今天是三月十日，星期二。明天是哪一天？",
+          "englishGuide": "Today is 10 March, a Tuesday. What is tomorrow’s date and day?",
+          "glossary": [
+            {
+              "term": "今天",
+              "pinyin": "jīn tiān",
+              "en": "today"
+            },
+            {
+              "term": "明天",
+              "pinyin": "míng tiān",
+              "en": "tomorrow"
+            },
+            {
+              "term": "哪一天",
+              "pinyin": "nǎ yī tiān",
+              "en": "which day"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Cabaran: ambil masa dan semak setiap langkah.",
+          "params": {
+            "scene": "clock-club"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz1",
+      "role": "transfer",
+      "preStep": "生活应用：参加比赛或学会时，常常要说出自己读几年级。记得用“我读……”的句型。",
+      "prompt": {
+        "kind": "choice",
+        "text": "你参加全校华语演讲比赛。报名时，老师问你读几年级。你读 Form 1，哪一句回答最好？",
+        "options": [
+          "我读中一。",
+          "我读一年级。",
+          "我中一读。",
+          "我是中一年。"
+        ],
+        "support": {
+          "pinyin": "Nǐ cān jiā quán xiào Huá yǔ yǎn jiǎng bǐ sài. Bào míng shí, lǎo shī wèn nǐ dú jǐ nián jí. Nǐ dú Form 1, nǎ yī jù huí dá zuì hǎo?",
+          "audioText": "你参加全校华语演讲比赛。报名时，老师问你读几年级。你读 Form 1，哪一句回答最好？",
+          "englishGuide": "You join the school Mandarin speech contest. When you sign up, the teacher asks which year you are in. You are in Form 1. Which answer is best?",
+          "glossary": [
+            {
+              "term": "演讲比赛",
+              "pinyin": "yǎn jiǎng bǐ sài",
+              "en": "speech contest"
+            },
+            {
+              "term": "报名",
+              "pinyin": "bào míng",
+              "en": "sign up"
+            },
+            {
+              "term": "年级",
+              "pinyin": "nián jí",
+              "en": "school year"
+            },
+            {
+              "term": "回答",
+              "pinyin": "huí dá",
+              "en": "answer"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Kuiz: guna apa yang anda pelajari dalam situasi baharu.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz2",
+      "role": "transfer",
+      "preStep": "生活应用：约时间时，先说清楚是上午、下午还是晚上，再说几点。",
+      "prompt": {
+        "kind": "choice",
+        "text": "阿里发信息问你：“明天几点去打羽毛球？”你想约 4:30 pm。哪一句回答最好？",
+        "options": [
+          "下午四点半。",
+          "上午四点半。",
+          "下午半四点。",
+          "晚上四点三十。"
+        ],
+        "support": {
+          "pinyin": "Ā Lǐ fā xìn xī wèn nǐ: “Míng tiān jǐ diǎn qù dǎ yǔ máo qiú?” Nǐ xiǎng yuē 4:30 pm. Nǎ yī jù huí dá zuì hǎo?",
+          "audioText": "阿里发信息问你：“明天几点去打羽毛球？”你想约 4:30 pm。哪一句回答最好？",
+          "englishGuide": "Ali sends you a message: “What time shall we play badminton tomorrow?” You want to meet at 4:30 pm. Which reply is best?",
+          "glossary": [
+            {
+              "term": "发信息",
+              "pinyin": "fā xìn xī",
+              "en": "send a message"
+            },
+            {
+              "term": "打羽毛球",
+              "pinyin": "dǎ yǔ máo qiú",
+              "en": "play badminton"
+            },
+            {
+              "term": "约",
+              "pinyin": "yuē",
+              "en": "arrange to meet"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Kuiz: guna apa yang anda pelajari dalam situasi baharu.",
+          "params": {
+            "scene": "clock-club"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz3",
+      "role": "transfer",
+      "preStep": "生活应用：写日期时先写月，再写日，数字都用汉字。“日”也可以写成“号”。",
+      "prompt": {
+        "kind": "text",
+        "text": "马来西亚国庆日是 8月31日。请用汉字写出这个日期（例如 1月2日 写成“一月二日”）：",
+        "support": {
+          "pinyin": "Mǎ lái xī yà Guó qìng rì shì 8 yuè 31 rì. Qǐng yòng hàn zì xiě chū zhè ge rì qī (lì rú 1 yuè 2 rì xiě chéng “yī yuè èr rì”):",
+          "audioText": "马来西亚国庆日是 8月31日。请用汉字写出这个日期（例如 1月2日 写成“一月二日”）：",
+          "englishGuide": "Malaysia’s National Day is on 31 August. Write this date in Chinese characters (for example, 2 January is written “yī yuè èr rì”).",
+          "glossary": [
+            {
+              "term": "国庆日",
+              "pinyin": "Guó qìng rì",
+              "en": "National Day"
+            },
+            {
+              "term": "日期",
+              "pinyin": "rì qī",
+              "en": "date"
+            },
+            {
+              "term": "例如",
+              "pinyin": "lì rú",
+              "en": "for example"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Kuiz: guna apa yang anda pelajari dalam situasi baharu.",
+          "params": {
+            "scene": "clock-club"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz4",
+      "role": "transfer",
+      "preStep": "生活应用：自我介绍要把名字、年龄和年级放进对的句型里，次序要通顺。",
+      "prompt": {
+        "kind": "choice",
+        "text": "华文学会的新会员表格写着：阿里｜13岁｜Form 1。哪一句介绍是对的？",
+        "options": [
+          "我叫阿里，今年十三岁，读中一。",
+          "我叫阿里，今年中一岁，读十三。",
+          "我是阿里叫，十三岁今年，读中一。",
+          "我叫阿里，今年三十岁，读中一。"
+        ],
+        "support": {
+          "pinyin": "Huá wén xué huì de xīn huì yuán biǎo gé xiě zhe: Ā Lǐ | 13 suì | Form 1. Nǎ yī jù jiè shào shì duì de?",
+          "audioText": "华文学会的新会员表格写着：阿里｜13岁｜Form 1。哪一句介绍是对的？",
+          "englishGuide": "The Chinese Language Society’s new-member form says: Ali | 13 years old | Form 1. Which self-introduction is correct?",
+          "glossary": [
+            {
+              "term": "华文学会",
+              "pinyin": "Huá wén xué huì",
+              "en": "Chinese Language Society"
+            },
+            {
+              "term": "新会员",
+              "pinyin": "xīn huì yuán",
+              "en": "new member"
+            },
+            {
+              "term": "表格",
+              "pinyin": "biǎo gé",
+              "en": "form"
+            },
+            {
+              "term": "介绍",
+              "pinyin": "jiè shào",
+              "en": "introduction"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Kuiz: guna apa yang anda pelajari dalam situasi baharu.",
+          "params": {
+            "scene": "library"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "tb1",
+      "role": "transfer",
+      "preStep": "回想今天学的两部分：怎样介绍自己，怎样说星期、时间和日期。",
+      "prompt": {
+        "kind": "reflection",
+        "text": "用你自己的话说一说：怎样用中文介绍自己，又怎样说出星期、时间和日期？",
+        "clarification": "说一说你用了哪些句型介绍自己，以及说时间和日期时要注意什么次序。用中文、英文或马来文说都可以。",
+        "support": {
+          "pinyin": "Yòng nǐ zì jǐ de huà shuō yī shuō: zěn yàng yòng Zhōng wén jiè shào zì jǐ, yòu zěn yàng shuō chū xīng qī, shí jiān hé rì qī?",
+          "audioText": "用你自己的话说一说：怎样用中文介绍自己，又怎样说出星期、时间和日期？",
+          "englishGuide": "Explain in your own words how to introduce yourself in Chinese, and how to say days, times and dates.",
+          "glossary": [
+            {
+              "term": "用你自己的话",
+              "pinyin": "yòng nǐ zì jǐ de huà",
+              "en": "in your own words"
+            },
+            {
+              "term": "介绍自己",
+              "pinyin": "jiè shào zì jǐ",
+              "en": "introduce yourself"
+            },
+            {
+              "term": "日期",
+              "pinyin": "rì qī",
+              "en": "date"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Ajar semula: terangkan dengan perkataan anda sendiri.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "rv1",
+      "role": "retention",
+      "preStep": "复习：想一想自我介绍和说日期时常用的词语，再写出两个汉字。",
+      "prompt": {
+        "kind": "text",
+        "text": "请写出“birthday”的中文词语（只写两个汉字，简体、繁体或拼音都可以）：",
+        "support": {
+          "pinyin": "Qǐng xiě chū “birthday” de Zhōng wén cí yǔ (zhǐ xiě liǎng gè hàn zì, jiǎn tǐ, fán tǐ huò pīn yīn dōu kě yǐ):",
+          "audioText": "请写出“birthday”的中文词语（只写两个汉字，简体、繁体或拼音都可以）：",
+          "englishGuide": "Write the Chinese word for “birthday” (two characters only; Simplified, Traditional or Pinyin are all accepted).",
+          "glossary": [
+            {
+              "term": "请写出",
+              "pinyin": "qǐng xiě chū",
+              "en": "please write"
+            },
+            {
+              "term": "只写",
+              "pinyin": "zhǐ xiě",
+              "en": "write only"
+            },
+            {
+              "term": "汉字",
+              "pinyin": "hàn zì",
+              "en": "Chinese character"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Ulang kaji: ingat semula Bahagian A dan Bahagian B.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    }
+  ]
+}

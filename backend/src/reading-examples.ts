@@ -291,6 +291,38 @@ export const LESSON_EXAMPLES:Record<string,LessonExampleSet>={
       }
     ]
   },
+  s_zh_01:{
+    shortTopic:'自我介绍与时间 (Me, Days & Time)',
+    cards:[
+      {
+        angle:'Name and Age',
+        readCue:'Say your name first, then your age.',
+        readExample:'我叫小华。我今年十一岁。(My name is Xiao Hua. I am eleven.)',
+        pictureCue:'Picture standing up on the first day of class.',
+        pictureExample:'🙋 Name first, then age — 叫 for the name, 岁 after the age number.',
+        tellCue:'Say it in one simple sentence.',
+        tellExample:'"I introduce myself with my name, my age, my school year and my hobby, in that order."'
+      },
+      {
+        angle:'Days of the Week',
+        readCue:'Put a number after 星期 to name the day.',
+        readExample:'星期六 = Saturday · 星期日 / 星期天 = Sunday',
+        pictureCue:'Picture a calendar with seven boxes in a row.',
+        pictureExample:'📅 Monday starts with 1; just count along the row.',
+        tellCue:'Say it in one simple sentence.',
+        tellExample:'"Days of the week are 星期 plus a number, except Sunday."'
+      },
+      {
+        angle:'Time and Date Order',
+        readCue:'Big unit first: month before day, hour before minute.',
+        readExample:'二月七日 = 7 February · 两点十分 = 2:10',
+        pictureCue:'Picture a clock next to a calendar page.',
+        pictureExample:'🕑 Hour (点) then minutes (分); month (月) then day (日).',
+        tellCue:'Say it in one simple sentence.',
+        tellExample:'"In Chinese the bigger unit comes first, so the month comes before the day."'
+      }
+    ]
+  },
   s_bm_01:{
     shortTopic:'Kata Sendi Nama (Prepositions)',
     cards:[
@@ -512,6 +544,38 @@ export const LESSON_EXAMPLES:Record<string,LessonExampleSet>={
         pictureExample:'📆 Grouping years into decades and centuries makes long timelines easy to read.',
         tellCue:'Explain the rule in one sentence.',
         tellExample:'"Historians group years into decades and centuries to organise the past clearly."'
+      }
+    ]
+  },
+  s_sej_02:{
+    shortTopic:'Zaman Air Batu (The Ice Age)',
+    cards:[
+      {
+        angle:'Cause and Effect Chain',
+        readCue:'Read one step at a time and ask what it changes next.',
+        readExample:'Colder world → more ice on land → less water in the oceans → more dry ground',
+        pictureCue:'Picture a row of dominoes falling one by one.',
+        pictureExample:'🧊 Each domino knocks over the next one, from temperature to the shape of the land.',
+        tellCue:'Explain the rule in one sentence.',
+        tellExample:'"One change in temperature starts a chain that ends with a different map."'
+      },
+      {
+        angle:'Land Bridge',
+        readCue:'A land bridge is dry ground between two places that are apart today.',
+        readExample:'Selat Bering: once dry ground between Siberia and Alaska (jambatan darat)',
+        pictureCue:'Picture a path appearing when the tide goes out.',
+        pictureExample:'🗺️ Places we now reach by boat could once be reached on foot.',
+        tellCue:'Explain the rule in one sentence.',
+        tellExample:'"A land bridge let animals and early people travel between places that are apart today."'
+      },
+      {
+        angle:'Adaptation',
+        readCue:'Find the problem first, then how people solved it.',
+        readExample:'Problem: freezing wind → Solution: live in a cave and make fire (adaptasi)',
+        pictureCue:'Picture a family sitting around a fire inside a cave.',
+        pictureExample:'🔥 The cave blocks the wind and the fire keeps everyone warm.',
+        tellCue:'Explain the rule in one sentence.',
+        tellExample:'"Adaptation means changing the way we live to suit the place we live in."'
       }
     ]
   }

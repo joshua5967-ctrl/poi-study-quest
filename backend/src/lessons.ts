@@ -91,8 +91,14 @@ function planUnit(l:Row,past:Row[],skipped:Set<string>=new Set(),t=now()){
   // transfer answer, which restores the provisional state and restarts the 3/7/14 reviews (mastery rules unchanged).
   const lastSlip=past.find(h=>!(h.correct && !h.cycle))
   const slipDay=lastSlip?day(lastSlip.submitted_at):''
+  const isTransfer=(id:unknown)=>transferQs.some(q=>q.questionId===id)
+  // R20: a quiz (transfer) question got right only with help also counts as done once the unit has a fresh
+  // on-its-own transfer answer since the latest slip, so it can't come back again and again. If every transfer
+  // needed help, one fresh on-its-own answer is still required (provisional state and 3/7/14 reviews unchanged).
+  const guidedNow=['guided','needs_review'].includes(l.state)
+  const freshTransfer=past.some(h=>isTransfer(h.question_id) && h.correct && !h.cycle && !h.review_day && day(h.submitted_at)>=slipDay)
   const passed=(q:Row)=>skipped.has(`${l.lesson_id}:${q.questionId}`) || past.some(h=>h.question_id===q.questionId && h.correct && !h.review_day &&
-    (q.role!=='transfer'||(!h.cycle && (!['guided','needs_review'].includes(l.state) || day(h.submitted_at)>=slipDay))))
+    (q.role!=='transfer' || (!h.cycle && (!guidedNow || day(h.submitted_at)>=slipDay)) || (!!h.cycle && freshTransfer)))
   const diagPracDone=diagPrac.filter(passed).length
   const firstTryOk=diagPrac.filter(q=>
     past.some(h=>h.question_id===q.questionId && h.correct && h.cycle===0 && !h.review_day) &&
@@ -106,9 +112,12 @@ function planUnit(l:Row,past:Row[],skipped:Set<string>=new Set(),t=now()){
   const today=day(t)
   const todays=past.filter(h=>!h.review_day && day(h.submitted_at)===today)
   const tripleMisses=(q:Row)=>todays.filter(h=>h.question_id===q.questionId && !h.correct && h.cycle===2).length
-  const open=sequence.filter(q=>!passed(q) && tripleMisses(q)<2)
-  const laterDay=sequence.filter(q=>!passed(q) && tripleMisses(q)>=2)
-  const next=open.find(q=>!todays.some(h=>h.question_id===q.questionId)) ?? open.find(q=>!tripleMisses(q)) ?? open[0] ?? null
+  // R20: each question is served fresh at most twice a day (its first go and one return); still not done after that,
+  // it waits for another day. This also covers the R18 rule (missed three times twice).
+  const tries=(q:Row)=>todays.filter(h=>h.question_id===q.questionId && h.cycle===0).length
+  const open=sequence.filter(q=>!passed(q) && tries(q)<2)
+  const laterDay=sequence.filter(q=>!passed(q) && tries(q)>=2)
+  const next=open.find(q=>!tries(q)) ?? open.find(q=>!tripleMisses(q)) ?? open[0] ?? null
   return {parsed,sequence,retention,passed,stretchUnlocked,next,laterDay}
 }
 function buildBlocks(lessons:Row[],history:Row[],t:number,skipped:Set<string>=new Set()){
@@ -159,9 +168,20 @@ export async function daily(env:Env,s:Student,t=now()){
   const schedule=todaySchedule(s.year_level,t)
   const isLife=(r:Row)=>JSON.parse(r.public_json).subject==='Life Quest'
   const dayTag=schedule.today.dow===6?'_life_sat_':schedule.today.dow===0?'_life_sun_':''
-  const modeLessons=schedule.today.mode==='life-quest'
+  const allMode=schedule.today.mode==='life-quest'
     ?(lessons.some(isLife)?lessons.filter(isLife):lessons)
     :(lessons.some(r=>!isLife(r))?lessons.filter(r=>!isLife(r)):lessons)
+  // R20: chapters of one subject open in order. A chapter that was never started stays closed until every earlier
+  // chapter is finished, and also for the rest of a day on which half or more of an earlier chapter was done.
+  const pastOf=(r:Row)=>history.filter(h=>h.skill_id===r.skill_id)
+  const chapterLeft=(r:Row)=>{const u=planUnit(r,pastOf(r),skipped,t);return u.sequence.filter(q=>!u.passed(q))}
+  const holdsNext=(r:Row)=>{
+    if(chapterLeft(r).length) return true
+    const doneToday=new Set(pastOf(r).filter(h=>day(h.submitted_at)===day(t) && !h.review_day).map(h=>h.question_id))
+    return doneToday.size*2>=planUnit(r,[],skipped,t).sequence.length
+  }
+  const modeLessons=allMode.filter(r=>isLife(r) || pastOf(r).length>0 || !allMode.some(e=>e.skill_id!==r.skill_id &&
+    String(e.lesson_id)<String(r.lesson_id) && JSON.parse(e.public_json).subject===JSON.parse(r.public_json).subject && holdsNext(e)))
   let scoped=dayTag && modeLessons.some(r=>String(r.lesson_id).includes(dayTag))
     ?modeLessons.filter(r=>String(r.lesson_id).includes(dayTag))
     :modeLessons
@@ -178,7 +198,10 @@ export async function daily(env:Env,s:Student,t=now()){
     const chosen:Row[]=[]
     const chosenIds=new Set<string>()
     for(const blk of schedule.today.blocks){
-      const direct=modeLessons.filter(r=>blk.matchSubjects.includes(JSON.parse(r.public_json).subject) && !chosenIds.has(String(r.lesson_id)))
+      const matching=modeLessons.filter(r=>blk.matchSubjects.includes(JSON.parse(r.public_json).subject) && !chosenIds.has(String(r.lesson_id)))
+      // R20: with several chapters, a finished one with no review due and no answers today is left out of today's plan.
+      const current=matching.filter(r=>(r.due_at!==null && r.due_at<=t) || firstToday(r)<Infinity || chapterLeft(r).length>0)
+      const direct=current.length?current:matching
       if(direct.length){
         for(const d of direct){chosen.push(d);chosenIds.add(String(d.lesson_id))}
       }else{
@@ -188,8 +211,8 @@ export async function daily(env:Env,s:Student,t=now()){
         // R19: once a stand-in lesson has been started today it stays the stand-in for the rest of the day
         // (also after a reload or a new login), so the slot can't jump to another subject after each answer.
         const started=pool.filter(r=>firstToday(r)<Infinity).sort((a,b)=>firstToday(a)-firstToday(b))
-        if(started[0]){chosen.push(started[0]);chosenIds.add(String(started[0].lesson_id));continue}
-        pool.sort((a,b)=>{
+        const rest=pool.filter(r=>!started.includes(r))
+        rest.sort((a,b)=>{
           const aDue=a.due_at!==null && a.due_at<=t?0:1, bDue=b.due_at!==null && b.due_at<=t?0:1
           if(aDue!==bDue) return aDue-bDue
           const aDone=(a.day_offset!==null || a.state==='mastered')?1:0
@@ -199,7 +222,19 @@ export async function daily(env:Env,s:Student,t=now()){
           if(Math.abs(accDiff)>0.001) return accDiff
           return String(a.lesson_id).localeCompare(String(b.lesson_id))
         })
-        if(pool[0]){chosen.push(pool[0]);chosenIds.add(String(pool[0].lesson_id))}
+        // R20: a stand-in that only has a review due gives a slot of one question, so the next stand-in with real
+        // work is added after it. A stand-in started today for real work stays the only one (R19: no jumping).
+        const hasWork=(r:Row)=>!!planUnit(r,pastOf(r),skipped,t).next
+        const reviewOnlyToday=(r:Row)=>history.every(h=>h.skill_id!==r.skill_id || day(h.submitted_at)!==today || !!h.review_day)
+        const isDueNow=(r:Row)=>r.due_at!==null && r.due_at<=t
+        let picked=0
+        for(const r of [...started,...rest]){
+          const wasStarted=started.includes(r)
+          if(!wasStarted && !isDueNow(r) && !hasWork(r)) continue
+          chosen.push(r);chosenIds.add(String(r.lesson_id));picked++
+          if(wasStarted?!reviewOnlyToday(r):hasWork(r)) break
+          if(picked>=3) break
+        }
       }
     }
     if(chosen.length) scoped=chosen

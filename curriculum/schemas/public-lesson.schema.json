@@ -65,7 +65,7 @@
       "properties": {
         "curriculum": {"const": "KP2027"},
         "yearLevel": {"const": "Tingkatan 1"},
-        "subject": {"enum": ["Mathematics", "Science", "Bahasa Melayu", "Life Quest", "English", "Sejarah", "Geografi", "RBT", "ASK"]}
+        "subject": {"enum": ["Mathematics", "Science", "Chinese", "Bahasa Melayu", "Life Quest", "English", "Sejarah", "Geografi", "RBT", "ASK"]}
       }
     }
   ],

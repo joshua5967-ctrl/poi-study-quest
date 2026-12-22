@@ -126,7 +126,7 @@ test('internal sync requires service scope, no browser origin or cookie',async t
   assert.equal((await call({Authorization:'Bearer incorrect'})).status,401)
   assert.deepEqual(await (await call()).json(),{claimed:0,sent:0,deferred:0})
 })
-test('all 1272 rendered prompts use only the selected fields and options',async()=>{
+test('all 1416 rendered prompts use only the selected fields and options',async()=>{
   let count=0
   const secret=crypto.randomUUID()
   for(const {l,p} of pairs) for(const base of l.questions) {
@@ -151,7 +151,7 @@ test('all 1272 rendered prompts use only the selected fields and options',async(
       count++
     }
   }
-  assert.equal(count,1272) // R18: +24 questions × 3 versions (j_bm_01)
+  assert.equal(count,1416) // R20: +48 questions × 3 versions (s_zh_01, s_sej_02)
 })
 test('expiry, stale account tab, and replay after a lost receipt',async t=>{
   const {api,login,sql,env,passTb}=fixture(t)
@@ -365,7 +365,7 @@ test('F-06: SYNC_TOKEN requires >= 32 chars and runtime grading enforces reviewe
   const res=await grade(q,answer(q,false),time)
   assert.equal(res.correct,false)
 })
-test('Phase 2A: all 424 pilot prompts include visuals and BM/Chinese prompts include leak-free support',async()=>{
+test('Phase 2A: all 472 pilot prompts include visuals and BM/Chinese prompts include leak-free support',async()=>{
   const secret=crypto.randomUUID()
   let visuals=0, langSupport=0
   for(const {l,p} of pairs) for(const base of l.questions) {
@@ -382,8 +382,8 @@ test('Phase 2A: all 424 pilot prompts include visuals and BM/Chinese prompts inc
       langSupport++
     }
   }
-  assert.equal(visuals,424)
-  assert.equal(langSupport,144)
+  assert.equal(visuals,472)
+  assert.equal(langSupport,192)
 })
 test('Phase 2B: adaptive stretch unlocks at >=75% first-try accuracy, skips below 75%, and returns blocks',async t=>{
   // Phase 2B: adaptive stretch unlocks at >=75% first-try accuracy, skips below 75%, and returns blocks
@@ -450,7 +450,7 @@ test('Phase 2B: adaptive stretch unlocks at >=75% first-try accuracy, skips belo
     assert.equal((await work(day2)).role,'transfer')
   }
 })
-test('Demo preview endpoint is disabled by default, requires parent auth when enabled, returns 424 shuffled public questions, and leaks zero private fields',async t=>{
+test('Demo preview endpoint is disabled by default, requires parent auth when enabled, returns 472 shuffled public questions, and leaks zero private fields',async t=>{
   const {api,env}=fixture(t)
   env.PARENT_PASSCODE='112233'
   await api('demo/lessons',undefined,404)
@@ -464,9 +464,9 @@ test('Demo preview endpoint is disabled by default, requires parent auth when en
   const demoResp=await worker.fetch(new Request(origin+'/api/demo/lessons',{headers:{Cookie:pCookie}}),env)
   assert.equal(demoResp.status,200)
   const res=await demoResp.json()
-  assert.equal(res.lessons.length,19)
+  assert.equal(res.lessons.length,21)
   const totalQs=res.lessons.reduce((sum,l)=>sum+l.questions.length,0)
-  assert.equal(totalQs,424)
+  assert.equal(totalQs,472)
   let choiceCount=0, movedCount=0
   for(const l of res.lessons){
     // R16: grouped by role; a chapter has 3 warm-ups, 12 practice, 3 challenges, 5 quiz/teach-back, 1 review (Life Quest 2/8/3/2/1)
@@ -599,7 +599,7 @@ test('Upgrade 3E: Private Textbook Library requires auth, scopes by yearLevel, l
   assert.equal(josephLib.yearLevel,'Tingkatan 1')
   assert.notEqual(josephLib.vaultUrl,johnLib.vaultUrl)
   assert.ok(josephLib.entries.every(e=>e.yearLevel==='Tingkatan 1'))
-  for(const lid of ['s_math_01','s_sci_01','s_bm_01','s_geo_01','s_sej_01','s_rbt_01','s_ask_01','s_eng_01']){
+  for(const lid of ['s_math_01','s_sci_01','s_bm_01','s_zh_01','s_geo_01','s_sej_01','s_sej_02','s_rbt_01','s_ask_01','s_eng_01']){
     assert.ok(josephLib.entries.some(e=>e.lessonIds.includes(lid)),`Missing library chapter for ${lid}`)
   }
   // Demo endpoint requires parent auth and never leaks private Drive vault URLs
@@ -2153,7 +2153,7 @@ test('R16 tutor steps: every Part A / Part B tutor card is a full explanation an
       cards++
     }
   }
-  assert.equal(cards,38)
+  assert.equal(cards,42)
 })
 test('R17 tutor before practice: each part opens with its tutor step, and old practice comes after Part B',async t=>{
   // Data: in every lesson the practice served first is pa1 (Part A tutor), Part B starts at pb1 after all of Part A,
@@ -2395,4 +2395,148 @@ for(const login of ['john','joseph']) test(`R19 whole Friday booster for ${login
   console.log(`# R19 walk Friday ${login}: ${r.served} questions served, ${r.lessons} lessons: ${r.runs.join(' > ')}`)
   assert.equal(r.ended,true)
   assert.equal(r.runs.length,r.lessons,'no jumping back and forth between lessons')
+})
+
+// R20: a quiz (transfer) question that is only ever got right with help must not come back without limit.
+const r20Play=async(t,{helpOn})=>{
+  const {sql,get,work,grade}=fixture(t)
+  sql.exec("UPDATE lesson_versions SET retired_at=1 WHERE lesson_id!='j_math_01'")
+  const time=Math.floor(Date.parse('2026-12-21T02:00:00Z')/1000)
+  const served={}
+  let it
+  for(let i=0;i<120;i++){
+    it=await work(time)
+    if(!it) break
+    if(it.cycle===0) served[it.questionId]=(served[it.questionId]||0)+1
+    if(it.role==='transfer' && it.cycle===0 && it.prompt.kind!=='reflection' && helpOn(it.questionId)){
+      const r=await grade(it,it.prompt.options?.find(o=>o!==answer(it))??'zzqqx',time).catch(async e=>{throw new Error(`${it.questionId} ${it.prompt.kind} ${e.status} ${await e.text()}`)})          // miss on its own
+      const ok=await grade(r.next.item,answer(r.next.item),time)   // right with help
+      assert.equal(ok.correct,true)
+      continue
+    }
+    assert.equal((await grade(it,answer(it),time)).correct,true)
+  }
+  return {served,ended:!it,state:get('SELECT state FROM skill_mastery').state,work,time,get}
+}
+test('R20 a quiz question got right with help counts once another quiz question is answered on its own',async t=>{
+  let first=null
+  const r=await r20Play(t,{helpOn:id=>{first??=id;return id===first}})
+  assert.equal(r.ended,true,'the lesson ends')
+  assert.equal(r.served[first],1,`${first} is not served again after it was got right with help`)
+  assert.ok(Object.values(r.served).every(n=>n===1),'no question is served twice')
+})
+test('R20 if every quiz question needs help, each comes back at most once today and the lesson ends',async t=>{
+  const r=await r20Play(t,{helpOn:()=>true})
+  assert.equal(r.ended,true,'the lesson ends (no endless repeats)')
+  assert.ok(Object.values(r.served).every(n=>n<=2),`served at most twice: ${JSON.stringify(r.served)}`)
+  // The own-words teach-back (a transfer question answered on its own) is the fresh check, as before.
+  assert.equal(r.state,'provisional')
+})
+
+// R20: a stand-in lesson with only a review due must not leave the slot with one question.
+test('R20 a review-only stand-in is followed by a stand-in with real work, and the day still ends',async t=>{
+  const {sql,env,get,passTb}=fixture(t)
+  const john=()=>get("SELECT * FROM students WHERE login_name='john'")
+  const play=async(time,limit=200)=>{
+    const lessons=[];let n=0,item
+    for(;n<limit;n++){
+      item=(await daily(env,john(),time)).item
+      if(!item) break
+      if(lessons.at(-1)!==item.lesson.lessonId) lessons.push(item.lesson.lessonId)
+      passTb(item)
+      if(item.cycle===0 && item.prompt.kind==='choice') await lockMode(env.DB,john(),{instanceId:item.instanceId,mode:'fitb'}).catch(()=>lockMode(env.DB,john(),{instanceId:item.instanceId,mode:'mtpc'}))
+      assert.equal((await submit(env,john(),body(item,answer(item)),time)).correct,true)
+    }
+    return {n,lessons,ended:!item}
+  }
+  // Monday: John finishes his English chapter, so its first review falls due on Thursday.
+  sql.exec("UPDATE lesson_versions SET retired_at=1 WHERE lesson_id!='j_eng_01'")
+  const mon=Math.floor(Date.parse('2026-12-21T02:00:00Z')/1000)
+  await play(mon)
+  sql.exec("UPDATE lesson_versions SET retired_at=NULL")
+  const thu=Math.floor(Date.parse('2026-12-24T03:00:00Z')/1000)
+  const day4=await play(thu,400)
+  console.log(`# R20 Thursday with a review-only stand-in: ${day4.n} questions, lessons ${day4.lessons.join(' > ')}`)
+  assert.equal(day4.ended,true,'the day ends')
+  assert.ok(day4.lessons.includes('j_zh_01'),'the Chinese slot runs')
+  assert.ok(day4.lessons.includes('j_eng_01'),'the due review is done')
+  const standIns=day4.lessons.filter(id=>!['j_zh_01','j_eng_01'].includes(id))
+  assert.equal(standIns.length,1,`one stand-in with real work fills the slot after the review (got ${day4.lessons.join(',')})`)
+  assert.equal(new Set(day4.lessons).size,day4.lessons.length,'no jumping back')
+})
+
+// R20: Joseph's new lessons in his real week.
+test('R20 Joseph\'s Thursday serves his new Chinese lesson, no stand-in, and ends',async t=>{
+  const r=await walkDay(t,'joseph','2026-12-24T02:00:00Z')
+  console.log(`# R20 walk Thursday joseph: ${r.served} questions served, ${r.lessons} lessons: ${r.runs.join(' > ')}`)
+  assert.equal(r.ended,true)
+  assert.deepEqual(r.runs,['s_zh_01','s_eng_01'])
+})
+test('R20 Joseph finishes Sejarah chapter 1 before chapter 2 opens, and his earlier answers stay counted',async t=>{
+  const {env,get,passTb}=fixture(t)
+  const jo=()=>get("SELECT * FROM students WHERE login_name='joseph'")
+  const go=async(time,stopAt)=>{
+    const seen=[];let item
+    for(let n=0;n<400;n++){
+      item=(await daily(env,jo(),time)).item
+      if(!item || (stopAt && stopAt(item))) break
+      seen.push(`${item.lesson.lessonId}:${item.questionId}:${item.cycle}`)
+      passTb(item,'joseph')
+      if(item.cycle===0 && item.prompt.kind==='choice') await lockMode(env.DB,jo(),{instanceId:item.instanceId,mode:'fitb'}).catch(()=>lockMode(env.DB,jo(),{instanceId:item.instanceId,mode:'mtpc'}))
+      assert.equal((await submit(env,jo(),body(item,answer(item)),time)).correct,true)
+    }
+    return {seen,ended:!item}
+  }
+  // Today (Tuesday): he stops with 3 questions of chapter 1 left.
+  const tue1=Math.floor(Date.parse('2026-12-22T02:00:00Z')/1000)
+  const total=JSON.parse(get("SELECT public_json j FROM lesson_versions WHERE lesson_id='s_sej_01'").j).questions.filter(q=>q.role!=='retention').length
+  let sej=0
+  const d1=await go(tue1,it=>it.lesson.lessonId==='s_sej_01' && ++sej>total-3)
+  const done1=new Set(d1.seen.filter(s=>s.startsWith('s_sej_01:')).map(s=>s.split(':')[1]))
+  assert.equal(d1.seen.some(s=>s.startsWith('s_sej_02:')),false,'chapter 2 does not open while chapter 1 is unfinished')
+  // Next Tuesday: the 3 left of chapter 1 come first, then chapter 2. Nothing he answered is asked again.
+  const tue2=tue1+7*86400
+  const d2=await go(tue2)
+  assert.equal(d2.ended,true)
+  const sejOrder=d2.seen.filter(s=>s.startsWith('s_sej_')).map(s=>s.split(':')[0])
+  const firstCh2=sejOrder.indexOf('s_sej_02')
+  assert.ok(firstCh2>0,'chapter 2 opens')
+  assert.equal(sejOrder.slice(firstCh2).includes('s_sej_01'),false,'chapter 1 is finished before chapter 2 starts')
+  const again=d2.seen.filter(s=>s.startsWith('s_sej_01:') && done1.has(s.split(':')[1]))
+  assert.deepEqual(again,[],'questions answered last week are not asked again')
+  console.log(`# R20 walk next Tuesday joseph: ${d2.seen.length} questions, order ${[...new Set(d2.seen.map(s=>s.split(':')[0]))].join(' > ')}`)
+})
+test('R20 chapter 2 stays closed on the day chapter 1 is done, and while a missed chapter 1 question waits for another day',async t=>{
+  const {env,get,passTb}=fixture(t)
+  const jo=()=>get("SELECT * FROM students WHERE login_name='joseph'")
+  let missed=null
+  const go=async(time,miss)=>{
+    const served=[];let item
+    for(let n=0;n<400;n++){
+      const d=await daily(env,jo(),time); item=d.item
+      assert.ok(d.blocks.length<=(miss?2:3),`lessons in the plan: ${d.blocks.map(b=>b.lessonId)}`)
+      if(!item) break
+      served.push(`${item.lesson.lessonId}:${item.questionId}`)
+      passTb(item,'joseph')
+      if(item.cycle===0 && item.prompt.kind==='choice') await lockMode(env.DB,jo(),{instanceId:item.instanceId,mode:'fitb'}).catch(()=>lockMode(env.DB,jo(),{instanceId:item.instanceId,mode:'mtpc'}))
+      if(miss && item.lesson.lessonId==='s_sej_01' && item.questionId.startsWith('pa')) missed??=item.questionId
+      const bad=miss && item.lesson.lessonId==='s_sej_01' && item.questionId===missed
+      const value=bad?(item.prompt.options?.find(o=>o!==answer(item))??'zzqqx'):answer(item)
+      assert.equal((await submit(env,jo(),body(item,value),time)).correct,!bad)
+    }
+    assert.ok(!item,'the day ends')
+    return served
+  }
+  const tue=Math.floor(Date.parse('2026-12-22T02:00:00Z')/1000)
+  const w1=await go(tue,true)
+  assert.ok(missed)
+  assert.equal(w1.some(s=>s.startsWith('s_sej_02:')),false,'one Sejarah chapter a day')
+  // Next Tuesday he misses the same question again: chapter 1 is still unfinished, so chapter 2 stays closed.
+  const w2=await go(tue+7*86400,true)
+  assert.ok(w2.includes(`s_sej_01:${missed}`),'the missed question comes back')
+  assert.equal(w2.some(s=>s.startsWith('s_sej_02:')),false,'chapter 2 waits for chapter 1')
+  // The Tuesday after, he gets it right: chapter 1 is finished with little work, so chapter 2 opens the same day.
+  const w3=await go(tue+14*86400,false)
+  assert.ok(w3.indexOf(`s_sej_01:${missed}`)>=0 && w3.indexOf(`s_sej_01:${missed}`)<w3.findIndex(s=>s.startsWith('s_sej_02:')),'chapter 1 first, then chapter 2')
+  console.log(`# R20 Joseph Tuesdays: ${w1.length}, ${w2.length}, ${w3.length} questions`)
 })

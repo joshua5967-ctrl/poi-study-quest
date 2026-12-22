@@ -1,0 +1,2919 @@
+{
+  "lessonId": "s_zh_01",
+  "version": 1,
+  "language": "zh",
+  "skillId": "kp2027_t1_bc_self_intro_time",
+  "prerequisite": {
+    "foundationCard": "自我介绍用这几个句型：我叫……、我今年……岁、我读……、我的爱好是……。说星期时在“星期”后面加数字；说时间用“点”和“分”；写日期先写月，再写日。"
+  },
+  "mastery": {
+    "maxRescueCycles": 2,
+    "reviewDays": [
+      3,
+      7,
+      14
+    ],
+    "requireTransfer": true,
+    "xpPerIndependentCorrect": 25
+  },
+  "questions": [
+    {
+      "questionId": "wu1",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        {
+          "simplified": "12",
+          "traditional": "12",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Warm-up: reads two-part Chinese numbers, needed for age, clock time and dates.",
+        "source": "Bahasa Cina Tingkatan 1 (bahasa kedua) — buku teks/unit belum disahkan; KP2027 BC T1 (SP belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "digits_reversed",
+          "match": [
+            "21"
+          ],
+          "hint": "先看“十”在前面还是后面：在前面是十几，在后面是几十。"
+        },
+        {
+          "misconceptionId": "missed_part",
+          "match": [
+            "2",
+            "10"
+          ],
+          "hint": "两个汉字都要读：一个表示十，一个表示个位，不要只看一个字。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "先看“十”在前面还是后面：在前面是十几，在后面是几十。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "“二十”是哪一个数字？",
+            "options": [
+              "20",
+              "12",
+              "2",
+              "10"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "20",
+              "traditional": "20",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "digits_reversed",
+              "match": [
+                "12"
+              ]
+            },
+            {
+              "misconceptionId": "missed_part",
+              "match": [
+                "2",
+                "10"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "“十八”是哪一个数字？",
+            "options": [
+              "18",
+              "81",
+              "8",
+              "10"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "18",
+              "traditional": "18",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "digits_reversed",
+              "match": [
+                "81"
+              ]
+            },
+            {
+              "misconceptionId": "missed_part",
+              "match": [
+                "8",
+                "10"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "wu2",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        {
+          "simplified": "老师早",
+          "traditional": "老師早",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Warm-up: polite greetings used when meeting people, the start of any self-introduction.",
+        "source": "Bahasa Cina Tingkatan 1 (bahasa kedua) — buku teks/unit belum disahkan; KP2027 BC T1 (SP belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_situation",
+          "match": [
+            "老师再见",
+            "对不起",
+            "不客气"
+          ],
+          "hint": "先想一想现在是什么时候、在做什么，再选最合适的礼貌用语。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "先想一想现在是什么时候、在做什么，再选最合适的礼貌用语。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "放学了，你要回家，你跟同班的阿里说什么？",
+            "options": [
+              "明天见",
+              "早上好",
+              "对不起",
+              "不客气"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "明天见",
+              "traditional": "明天見",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_situation",
+              "match": [
+                "早上好",
+                "对不起",
+                "不客气"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "美玲帮你捡起掉在地上的铅笔，你说什么？",
+            "options": [
+              "谢谢你",
+              "再见",
+              "对不起",
+              "早上好"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "谢谢你",
+              "traditional": "謝謝你",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_situation",
+              "match": [
+                "再见",
+                "对不起",
+                "早上好"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "wu3",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        {
+          "simplified": "学校",
+          "traditional": "學校",
+          "reviewed": true
+        },
+        {
+          "simplified": "xuexiao",
+          "traditional": "xue xiao",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Warm-up: recalls basic school words used when introducing yourself.",
+        "source": "Bahasa Cina Tingkatan 1 (bahasa kedua) — buku teks/unit belum disahkan; KP2027 BC T1 (SP belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "single_character_only",
+          "match": [
+            "学",
+            "校",
+            "xue"
+          ],
+          "hint": "这个词语有两个汉字，想一想它的英文意思，写完检查有没有漏字。"
+        },
+        {
+          "misconceptionId": "wrong_word",
+          "match": [
+            "老师",
+            "朋友",
+            "课室"
+          ],
+          "hint": "先把英文词的意思想清楚，再写出意思相同的中文词语。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "这个词语有两个汉字，想一想它的英文意思，写完检查有没有漏字。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu3_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "请写出“teacher”的中文词语（只写两个汉字，简体、繁体或拼音都可以）："
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "老师",
+              "traditional": "老師",
+              "reviewed": true
+            },
+            {
+              "simplified": "laoshi",
+              "traditional": "lao shi",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "single_character_only",
+              "match": [
+                "老",
+                "师",
+                "lao"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_word",
+              "match": [
+                "学校",
+                "朋友",
+                "学生"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu3_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "请写出“friend”的中文词语（只写两个汉字，简体、繁体或拼音都可以）："
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "朋友",
+              "traditional": "朋友",
+              "reviewed": true
+            },
+            {
+              "simplified": "pengyou",
+              "traditional": "peng you",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "single_character_only",
+              "match": [
+                "朋",
+                "友",
+                "peng"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_word",
+              "match": [
+                "老师",
+                "学校",
+                "同学"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        {
+          "simplified": "我叫美玲。",
+          "traditional": "我叫美玲。",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Part A (self-introduction): the name pattern, with the verb straight before the name.",
+        "source": "Bahasa Cina Tingkatan 1 (bahasa kedua) — buku teks/unit belum disahkan; KP2027 BC T1 (SP belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "word_order",
+          "match": [
+            "我美玲叫。",
+            "叫美玲我。"
+          ],
+          "hint": "记住句型的次序：先说“我”，再说动词，最后才说名字。"
+        },
+        {
+          "misconceptionId": "extra_shi",
+          "match": [
+            "我是叫美玲。"
+          ],
+          "hint": "说名字的句型里，动词前面不需要再加别的字。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "记住句型的次序：先说“我”，再说动词，最后才说名字。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "志明第一天参加华文学会，他想说出自己的名字。哪一句是对的？",
+            "options": [
+              "我叫志明。",
+              "我志明叫。",
+              "我是叫志明。",
+              "叫志明我。"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "我叫志明。",
+              "traditional": "我叫志明。",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "word_order",
+              "match": [
+                "我志明叫。",
+                "叫志明我。"
+              ]
+            },
+            {
+              "misconceptionId": "extra_shi",
+              "match": [
+                "我是叫志明。"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "阿里在班上介绍自己，他先说名字。哪一句是对的？",
+            "options": [
+              "我叫阿里。",
+              "我阿里叫。",
+              "我是叫阿里。",
+              "叫阿里我。"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "我叫阿里。",
+              "traditional": "我叫阿里。",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "word_order",
+              "match": [
+                "我阿里叫。",
+                "叫阿里我。"
+              ]
+            },
+            {
+              "misconceptionId": "extra_shi",
+              "match": [
+                "我是叫阿里。"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        {
+          "simplified": "我今年十三岁。",
+          "traditional": "我今年十三歲。",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Part A: the age pattern, with the number written correctly in characters.",
+        "source": "Bahasa Cina Tingkatan 1 (bahasa kedua) — buku teks/unit belum disahkan; KP2027 BC T1 (SP belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "number_reversed",
+          "match": [
+            "我今年三十岁。"
+          ],
+          "hint": "先把数字读成汉字，注意“十”的位置；再检查“今年”和“岁”有没有放对。"
+        },
+        {
+          "misconceptionId": "wrong_pattern",
+          "match": [
+            "我今年十三年。",
+            "我十三今年岁。"
+          ],
+          "hint": "句型的次序是：我、今年、数字、岁。年龄的量词不是“年”。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "先把数字读成汉字，注意“十”的位置；再检查“今年”和“岁”有没有放对。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "美玲今年12岁。她应该怎样说自己的年龄？",
+            "options": [
+              "我今年十二岁。",
+              "我今年二十岁。",
+              "我今年十二年。",
+              "我十二今年岁。"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "我今年十二岁。",
+              "traditional": "我今年十二歲。",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "number_reversed",
+              "match": [
+                "我今年二十岁。"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_pattern",
+              "match": [
+                "我今年十二年。",
+                "我十二今年岁。"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "志明今年14岁。他应该怎样说自己的年龄？",
+            "options": [
+              "我今年十四岁。",
+              "我今年四十岁。",
+              "我今年十四年。",
+              "我十四今年岁。"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "我今年十四岁。",
+              "traditional": "我今年十四歲。",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "number_reversed",
+              "match": [
+                "我今年四十岁。"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_pattern",
+              "match": [
+                "我今年十四年。",
+                "我十四今年岁。"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa3",
+      "tag": "practice",
+      "acceptedAnswers": [
+        {
+          "simplified": "中一",
+          "traditional": "中一",
+          "reviewed": true
+        },
+        {
+          "simplified": "zhongyi",
+          "traditional": "zhong yi",
+          "reviewed": true
+        },
+        {
+          "simplified": "初一",
+          "traditional": "初一",
+          "reviewed": true
+        },
+        {
+          "simplified": "chuyi",
+          "traditional": "chu yi",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Part A: names the secondary-school year for “我读……”. 初一 is also accepted (used in Chinese independent schools).",
+        "source": "Bahasa Cina Tingkatan 1 (bahasa kedua) — buku teks/unit belum disahkan; KP2027 BC T1 (SP belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_number",
+          "match": [
+            "中二",
+            "中三"
+          ],
+          "hint": "Form 是中学的年级。先写表示中学的字，再把 Form 后面的数字写成汉字。"
+        },
+        {
+          "misconceptionId": "used_year",
+          "match": [
+            "一年级",
+            "一年級"
+          ],
+          "hint": "“年级”是小学用的；Form 要用中学的说法。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Form 是中学的年级。先写表示中学的字，再把 Form 后面的数字写成汉字。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa3_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "请写出“Form 2”的中文（只写两个汉字，简体、繁体或拼音都可以）："
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "中二",
+              "traditional": "中二",
+              "reviewed": true
+            },
+            {
+              "simplified": "zhonger",
+              "traditional": "zhong er",
+              "reviewed": true
+            },
+            {
+              "simplified": "初二",
+              "traditional": "初二",
+              "reviewed": true
+            },
+            {
+              "simplified": "chuer",
+              "traditional": "chu er",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_number",
+              "match": [
+                "中一",
+                "中三"
+              ]
+            },
+            {
+              "misconceptionId": "used_year",
+              "match": [
+                "二年级",
+                "二年級"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa3_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "请写出“Form 3”的中文（只写两个汉字，简体、繁体或拼音都可以）："
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "中三",
+              "traditional": "中三",
+              "reviewed": true
+            },
+            {
+              "simplified": "zhongsan",
+              "traditional": "zhong san",
+              "reviewed": true
+            },
+            {
+              "simplified": "初三",
+              "traditional": "初三",
+              "reviewed": true
+            },
+            {
+              "simplified": "chusan",
+              "traditional": "chu san",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_number",
+              "match": [
+                "中一",
+                "中二"
+              ]
+            },
+            {
+              "misconceptionId": "used_year",
+              "match": [
+                "三年级",
+                "三年級"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa4",
+      "tag": "practice",
+      "acceptedAnswers": [
+        {
+          "simplified": "游泳",
+          "traditional": "游泳",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Part A: hobby words for “我的爱好是……”, using radicals as meaning clues.",
+        "source": "Bahasa Cina Tingkatan 1 (bahasa kedua) — buku teks/unit belum disahkan; KP2027 BC T1 (SP belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_hobby",
+          "match": [
+            "跑步",
+            "唱歌",
+            "画画"
+          ],
+          "hint": "看部首找线索：氵和水有关，口和嘴巴有关，目和眼睛有关，足和脚有关。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "看部首找线索：氵和水有关，口和嘴巴有关，目和眼睛有关，足和脚有关。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "哪一个词语的意思是 reading books？",
+            "options": [
+              "看书",
+              "写字",
+              "画画",
+              "跑步"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "看书",
+              "traditional": "看書",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_hobby",
+              "match": [
+                "写字",
+                "画画",
+                "跑步"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "哪一个词语的意思是 singing？",
+            "options": [
+              "唱歌",
+              "跳舞",
+              "看书",
+              "游泳"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "唱歌",
+              "traditional": "唱歌",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_hobby",
+              "match": [
+                "跳舞",
+                "看书",
+                "游泳"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa5",
+      "tag": "practice",
+      "acceptedAnswers": [
+        {
+          "simplified": "十三",
+          "traditional": "十三",
+          "reviewed": true
+        },
+        {
+          "simplified": "shisan",
+          "traditional": "shi san",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Part A: writes an age number in characters (production, not just recognition).",
+        "source": "Bahasa Cina Tingkatan 1 (bahasa kedua) — buku teks/unit belum disahkan; KP2027 BC T1 (SP belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "reversed",
+          "match": [
+            "三十"
+          ],
+          "hint": "先写“十”，再写个位数；写完读一读，看看和题目的数字一样吗。"
+        },
+        {
+          "misconceptionId": "used_digit",
+          "match": [
+            "13"
+          ],
+          "hint": "题目要你用汉字写，不要写阿拉伯数字。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "先写“十”，再写个位数；写完读一读，看看和题目的数字一样吗。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa5_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "美玲今年15岁。请用汉字写出她的年龄数字（只写两个汉字，不要写“岁”）："
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "十五",
+              "traditional": "十五",
+              "reviewed": true
+            },
+            {
+              "simplified": "shiwu",
+              "traditional": "shi wu",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "reversed",
+              "match": [
+                "五十"
+              ]
+            },
+            {
+              "misconceptionId": "used_digit",
+              "match": [
+                "15"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa5_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "家豪今年16岁。请用汉字写出他的年龄数字（只写两个汉字，不要写“岁”）："
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "十六",
+              "traditional": "十六",
+              "reviewed": true
+            },
+            {
+              "simplified": "shiliu",
+              "traditional": "shi liu",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "reversed",
+              "match": [
+                "六十"
+              ]
+            },
+            {
+              "misconceptionId": "used_digit",
+              "match": [
+                "16"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa6",
+      "tag": "practice",
+      "acceptedAnswers": [
+        {
+          "simplified": "你叫什么名字？",
+          "traditional": "你叫什麼名字？",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Part A (harder): turns the self-introduction patterns into questions to ask someone else.",
+        "source": "Bahasa Cina Tingkatan 1 (bahasa kedua) — buku teks/unit belum disahkan; KP2027 BC T1 (SP belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_question",
+          "match": [
+            "你今年几岁？",
+            "你读几年级？",
+            "你住在哪里？"
+          ],
+          "hint": "先想你想知道的是哪一种资料（名字、年龄还是爱好），再找问那一种资料的问题。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "先想你想知道的是哪一种资料（名字、年龄还是爱好），再找问那一种资料的问题。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa6_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "你想知道新同学多大了。你应该问哪一句？",
+            "options": [
+              "你今年几岁？",
+              "你叫什么名字？",
+              "你的爱好是什么？",
+              "你住在哪里？"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "你今年几岁？",
+              "traditional": "你今年幾歲？",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_question",
+              "match": [
+                "你叫什么名字？",
+                "你的爱好是什么？",
+                "你住在哪里？"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa6_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "你想知道新同学有空时爱做什么。你应该问哪一句？",
+            "options": [
+              "你的爱好是什么？",
+              "你今年几岁？",
+              "你叫什么名字？",
+              "你读几年级？"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "你的爱好是什么？",
+              "traditional": "你的愛好是什麼？",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_question",
+              "match": [
+                "你今年几岁？",
+                "你叫什么名字？",
+                "你读几年级？"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        {
+          "simplified": "星期三",
+          "traditional": "星期三",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Part B (days, dates and time): names a weekday by counting from Monday.",
+        "source": "Bahasa Cina Tingkatan 1 (bahasa kedua) — buku teks/unit belum disahkan; KP2027 BC T1 (SP belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "started_from_sunday",
+          "match": [
+            "星期四"
+          ],
+          "hint": "从 Monday 开始数：Monday 是第一天，“星期”后面的数字就是从 Monday 数到那一天的数目。"
+        },
+        {
+          "misconceptionId": "other_day",
+          "match": [
+            "星期二",
+            "星期六"
+          ],
+          "hint": "用手指从 Monday 开始一天一天数，数到题目说的那一天再停。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "从 Monday 开始数：Monday 是第一天，“星期”后面的数字就是从 Monday 数到那一天的数目。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "哪一个词语的意思是 Thursday？",
+            "options": [
+              "星期四",
+              "星期五",
+              "星期三",
+              "星期日"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "星期四",
+              "traditional": "星期四",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "started_from_sunday",
+              "match": [
+                "星期五"
+              ]
+            },
+            {
+              "misconceptionId": "other_day",
+              "match": [
+                "星期三",
+                "星期日"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "哪一个词语的意思是 Tuesday？",
+            "options": [
+              "星期二",
+              "星期三",
+              "星期一",
+              "星期五"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "星期二",
+              "traditional": "星期二",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "started_from_sunday",
+              "match": [
+                "星期三"
+              ]
+            },
+            {
+              "misconceptionId": "other_day",
+              "match": [
+                "星期一",
+                "星期五"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        {
+          "simplified": "星期二",
+          "traditional": "星期二",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Part B: uses 今天/明天/昨天 to move one day forward or back.",
+        "source": "Bahasa Cina Tingkatan 1 (bahasa kedua) — buku teks/unit belum disahkan; KP2027 BC T1 (SP belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_direction",
+          "match": [
+            "星期日"
+          ],
+          "hint": "先看是“明天”还是“昨天”：明天往后数，昨天往前数。"
+        },
+        {
+          "misconceptionId": "wrong_count",
+          "match": [
+            "星期三",
+            "星期一"
+          ],
+          "hint": "每次只数一天，不要多数也不要少数。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "先看是“明天”还是“昨天”：明天往后数，昨天往前数。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "今天是星期五。昨天是星期几？",
+            "options": [
+              "星期四",
+              "星期六",
+              "星期三",
+              "星期五"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "星期四",
+              "traditional": "星期四",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_direction",
+              "match": [
+                "星期六"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_count",
+              "match": [
+                "星期三",
+                "星期五"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "昨天是星期一。明天是星期几？",
+            "options": [
+              "星期三",
+              "星期日",
+              "星期二",
+              "星期四"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "星期三",
+              "traditional": "星期三",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_direction",
+              "match": [
+                "星期日"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_count",
+              "match": [
+                "星期二",
+                "星期四"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb3",
+      "tag": "practice",
+      "acceptedAnswers": [
+        {
+          "simplified": "八点",
+          "traditional": "八點",
+          "reviewed": true
+        },
+        {
+          "simplified": "badian",
+          "traditional": "ba dian",
+          "reviewed": true
+        },
+        {
+          "simplified": "八点钟",
+          "traditional": "八點鐘",
+          "reviewed": true
+        },
+        {
+          "simplified": "badianzhong",
+          "traditional": "ba dian zhong",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Part B: writes an o’clock time with 点.",
+        "source": "Bahasa Cina Tingkatan 1 (bahasa kedua) — buku teks/unit belum disahkan; KP2027 BC T1 (SP belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "missing_dian",
+          "match": [
+            "八",
+            "ba"
+          ],
+          "hint": "整点时间有两个部分：先写小时的数字（用汉字），再写表示 o’clock 的字。"
+        },
+        {
+          "misconceptionId": "used_digit",
+          "match": [
+            "8点",
+            "8點"
+          ],
+          "hint": "题目要你用汉字写，数字也要写成汉字。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "整点时间有两个部分：先写小时的数字（用汉字），再写表示 o’clock 的字。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb3_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "时钟显示 3:00。请用汉字写出这个时间（只写两个汉字，简体、繁体或拼音都可以）："
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "三点",
+              "traditional": "三點",
+              "reviewed": true
+            },
+            {
+              "simplified": "sandian",
+              "traditional": "san dian",
+              "reviewed": true
+            },
+            {
+              "simplified": "三点钟",
+              "traditional": "三點鐘",
+              "reviewed": true
+            },
+            {
+              "simplified": "sandianzhong",
+              "traditional": "san dian zhong",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "missing_dian",
+              "match": [
+                "三",
+                "san"
+              ]
+            },
+            {
+              "misconceptionId": "used_digit",
+              "match": [
+                "3点",
+                "3點"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb3_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "时钟显示 10:00。请用汉字写出这个时间（只写两个汉字，简体、繁体或拼音都可以）："
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "十点",
+              "traditional": "十點",
+              "reviewed": true
+            },
+            {
+              "simplified": "shidian",
+              "traditional": "shi dian",
+              "reviewed": true
+            },
+            {
+              "simplified": "十点钟",
+              "traditional": "十點鐘",
+              "reviewed": true
+            },
+            {
+              "simplified": "shidianzhong",
+              "traditional": "shi dian zhong",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "missing_dian",
+              "match": [
+                "十",
+                "shi"
+              ]
+            },
+            {
+              "misconceptionId": "used_digit",
+              "match": [
+                "10点",
+                "10點"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb4",
+      "tag": "practice",
+      "acceptedAnswers": [
+        {
+          "simplified": "六点半",
+          "traditional": "六點半",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Part B: half past, with 半 after 点.",
+        "source": "Bahasa Cina Tingkatan 1 (bahasa kedua) — buku teks/unit belum disahkan; KP2027 BC T1 (SP belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "ban_wrong_place",
+          "match": [
+            "半点六"
+          ],
+          "hint": "先读小时，再看分钟是不是三十；三十分钟可以用一个字代替，这个字放在最后。"
+        },
+        {
+          "misconceptionId": "misread_minutes",
+          "match": [
+            "六点三",
+            "三点半"
+          ],
+          "hint": "冒号前面是小时，冒号后面是分钟，不要把分钟当成小时。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "先读小时，再看分钟是不是三十；三十分钟可以用一个字代替，这个字放在最后。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "时钟显示 9:30。哪一个说法是对的？",
+            "options": [
+              "九点半",
+              "半点九",
+              "九点三",
+              "三点半"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "九点半",
+              "traditional": "九點半",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "ban_wrong_place",
+              "match": [
+                "半点九"
+              ]
+            },
+            {
+              "misconceptionId": "misread_minutes",
+              "match": [
+                "九点三",
+                "三点半"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "时钟显示 11:30。哪一个说法是对的？",
+            "options": [
+              "十一点半",
+              "半点十一",
+              "十一点三",
+              "三点半"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "十一点半",
+              "traditional": "十一點半",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "ban_wrong_place",
+              "match": [
+                "半点十一"
+              ]
+            },
+            {
+              "misconceptionId": "misread_minutes",
+              "match": [
+                "十一点三",
+                "三点半"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb5",
+      "tag": "practice",
+      "acceptedAnswers": [
+        {
+          "simplified": "八月",
+          "traditional": "八月",
+          "reviewed": true
+        },
+        {
+          "simplified": "bayue",
+          "traditional": "ba yue",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Part B: month names as number + 月.",
+        "source": "Bahasa Cina Tingkatan 1 (bahasa kedua) — buku teks/unit belum disahkan; KP2027 BC T1 (SP belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "missing_yue",
+          "match": [
+            "八",
+            "ba"
+          ],
+          "hint": "先数一数这是一年里的第几个月，再把数字写成汉字，后面加上表示 month 的字。"
+        },
+        {
+          "misconceptionId": "used_digit",
+          "match": [
+            "8月"
+          ],
+          "hint": "题目要你用汉字写，数字也要写成汉字。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "先数一数这是一年里的第几个月，再把数字写成汉字，后面加上表示 month 的字。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb5_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "请用汉字写出 December 这个月份（只写三个汉字，简体、繁体或拼音都可以）："
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "十二月",
+              "traditional": "十二月",
+              "reviewed": true
+            },
+            {
+              "simplified": "shieryue",
+              "traditional": "shi er yue",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "missing_yue",
+              "match": [
+                "十二",
+                "shier"
+              ]
+            },
+            {
+              "misconceptionId": "used_digit",
+              "match": [
+                "12月"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb5_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "请用汉字写出 May 这个月份（只写两个汉字，简体、繁体或拼音都可以）："
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "五月",
+              "traditional": "五月",
+              "reviewed": true
+            },
+            {
+              "simplified": "wuyue",
+              "traditional": "wu yue",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "missing_yue",
+              "match": [
+                "五",
+                "wu"
+              ]
+            },
+            {
+              "misconceptionId": "used_digit",
+              "match": [
+                "5月"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb6",
+      "tag": "practice",
+      "acceptedAnswers": [
+        {
+          "simplified": "十月二十五日",
+          "traditional": "十月二十五日",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Part B (harder): full dates in Chinese order, month before day.",
+        "source": "Bahasa Cina Tingkatan 1 (bahasa kedua) — buku teks/unit belum disahkan; KP2027 BC T1 (SP belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "day_first",
+          "match": [
+            "二十五日十月",
+            "二十五月十日"
+          ],
+          "hint": "先找出月份写在前面，再写日子；检查每个数字都写完整了。"
+        },
+        {
+          "misconceptionId": "wrong_number",
+          "match": [
+            "十月二十日"
+          ],
+          "hint": "把英文日期里的每个数字都读一次，看看汉字有没有写对。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "先找出月份写在前面，再写日子；检查每个数字都写完整了。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb6_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "“1 June”的中文写法是哪一个？",
+            "options": [
+              "六月一日",
+              "一日六月",
+              "一月六日",
+              "六月十一日"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "六月一日",
+              "traditional": "六月一日",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "day_first",
+              "match": [
+                "一日六月",
+                "一月六日"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_number",
+              "match": [
+                "六月十一日"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb6_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "“14 March”的中文写法是哪一个？",
+            "options": [
+              "三月十四日",
+              "十四日三月",
+              "十四月三日",
+              "三月四日"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "三月十四日",
+              "traditional": "三月十四日",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "day_first",
+              "match": [
+                "十四日三月",
+                "十四月三日"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_number",
+              "match": [
+                "三月四日"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch1",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        {
+          "simplified": "十三",
+          "traditional": "十三",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Stretch (A + B): combines the age pattern with the time words 明年/去年.",
+        "source": "Bahasa Cina Tingkatan 1 (bahasa kedua) — buku teks/unit belum disahkan; KP2027 BC T1 (SP belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_direction",
+          "match": [
+            "十一"
+          ],
+          "hint": "先看是“明年”还是“去年”，再决定加一还是减一。"
+        },
+        {
+          "misconceptionId": "no_change",
+          "match": [
+            "十二"
+          ],
+          "hint": "年龄会跟着年份改变，不是今年的岁数。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "先看是“明年”还是“去年”，再决定加一还是减一。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "美玲说：“我今年十五岁，去年我____岁。”空格应该填什么？",
+            "options": [
+              "十四",
+              "十六",
+              "十五",
+              "四十"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "十四",
+              "traditional": "十四",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_direction",
+              "match": [
+                "十六"
+              ]
+            },
+            {
+              "misconceptionId": "no_change",
+              "match": [
+                "十五"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "志明说：“我今年十六岁，明年我就____岁了。”空格应该填什么？",
+            "options": [
+              "十七",
+              "十五",
+              "十六",
+              "七十"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "十七",
+              "traditional": "十七",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_direction",
+              "match": [
+                "十五"
+              ]
+            },
+            {
+              "misconceptionId": "no_change",
+              "match": [
+                "十六"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch2",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        {
+          "simplified": "七点十五分",
+          "traditional": "七點十五分",
+          "reviewed": true
+        },
+        {
+          "simplified": "qidianshiwufen",
+          "traditional": "qi dian shi wu fen",
+          "reviewed": true
+        },
+        {
+          "simplified": "七点十五",
+          "traditional": "七點十五",
+          "reviewed": true
+        },
+        {
+          "simplified": "qidianshiwu",
+          "traditional": "qi dian shi wu",
+          "reviewed": true
+        },
+        {
+          "simplified": "七点一刻",
+          "traditional": "七點一刻",
+          "reviewed": true
+        },
+        {
+          "simplified": "qidianyike",
+          "traditional": "qi dian yi ke",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Stretch: clock time with minutes (hour + 点 + minutes + 分); 一刻 is also accepted.",
+        "source": "Bahasa Cina Tingkatan 1 (bahasa kedua) — buku teks/unit belum disahkan; KP2027 BC T1 (SP belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "no_dian",
+          "match": [
+            "七十五分",
+            "七十五"
+          ],
+          "hint": "先写小时和“点”，再写分钟的数字和“分”。"
+        },
+        {
+          "misconceptionId": "minutes_first",
+          "match": [
+            "十五分七点",
+            "十五分七點"
+          ],
+          "hint": "小时要放在前面，分钟放在后面。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "先写小时和“点”，再写分钟的数字和“分”。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch2_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "时钟显示 10:05。请用汉字写出这个时间，例如 9:20 写成“九点二十分”："
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "十点零五分",
+              "traditional": "十點零五分",
+              "reviewed": true
+            },
+            {
+              "simplified": "shidianlingwufen",
+              "traditional": "shi dian ling wu fen",
+              "reviewed": true
+            },
+            {
+              "simplified": "十点五分",
+              "traditional": "十點五分",
+              "reviewed": true
+            },
+            {
+              "simplified": "shidianwufen",
+              "traditional": "shi dian wu fen",
+              "reviewed": true
+            },
+            {
+              "simplified": "十点零五",
+              "traditional": "十點零五",
+              "reviewed": true
+            },
+            {
+              "simplified": "shidianlingwu",
+              "traditional": "shi dian ling wu",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "no_dian",
+              "match": [
+                "十零五分",
+                "十五分"
+              ]
+            },
+            {
+              "misconceptionId": "minutes_first",
+              "match": [
+                "五分十点",
+                "零五分十点"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch2_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "时钟显示 4:45。请用汉字写出这个时间，例如 9:20 写成“九点二十分”："
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "四点四十五分",
+              "traditional": "四點四十五分",
+              "reviewed": true
+            },
+            {
+              "simplified": "sidiansishiwufen",
+              "traditional": "si dian si shi wu fen",
+              "reviewed": true
+            },
+            {
+              "simplified": "四点四十五",
+              "traditional": "四點四十五",
+              "reviewed": true
+            },
+            {
+              "simplified": "sidiansishiwu",
+              "traditional": "si dian si shi wu",
+              "reviewed": true
+            },
+            {
+              "simplified": "四点三刻",
+              "traditional": "四點三刻",
+              "reviewed": true
+            },
+            {
+              "simplified": "sidiansanke",
+              "traditional": "si dian san ke",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "no_dian",
+              "match": [
+                "四四十五分",
+                "四十五分"
+              ]
+            },
+            {
+              "misconceptionId": "minutes_first",
+              "match": [
+                "四十五分四点",
+                "四十五分四點"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch3",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        {
+          "simplified": "三月十一日，星期三",
+          "traditional": "三月十一日，星期三",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Stretch: moves a full date and weekday together, one day forward or back.",
+        "source": "Bahasa Cina Tingkatan 1 (bahasa kedua) — buku teks/unit belum disahkan; KP2027 BC T1 (SP belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_direction",
+          "match": [
+            "三月九日，星期一"
+          ],
+          "hint": "先看是“明天”还是“昨天”，决定往后还是往前数。"
+        },
+        {
+          "misconceptionId": "changed_one_part",
+          "match": [
+            "三月十一日，星期一",
+            "四月十日，星期三"
+          ],
+          "hint": "日子和星期都要一起往前或往后数一天，月份不变，两部分都要检查。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "先看是“明天”还是“昨天”，决定往后还是往前数。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "今天是五月二十日，星期五。昨天是哪一天？",
+            "options": [
+              "五月十九日，星期四",
+              "五月二十一日，星期六",
+              "五月十九日，星期五",
+              "四月二十日，星期四"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "五月十九日，星期四",
+              "traditional": "五月十九日，星期四",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_direction",
+              "match": [
+                "五月二十一日，星期六"
+              ]
+            },
+            {
+              "misconceptionId": "changed_one_part",
+              "match": [
+                "五月十九日，星期五",
+                "四月二十日，星期四"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "今天是七月一日，星期日。明天是哪一天？",
+            "options": [
+              "七月二日，星期一",
+              "六月三十日，星期六",
+              "七月二日，星期六",
+              "八月一日，星期一"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "七月二日，星期一",
+              "traditional": "七月二日，星期一",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_direction",
+              "match": [
+                "六月三十日，星期六"
+              ]
+            },
+            {
+              "misconceptionId": "changed_one_part",
+              "match": [
+                "七月二日，星期六",
+                "八月一日，星期一"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz1",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        {
+          "simplified": "我读中一。",
+          "traditional": "我讀中一。",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Transfer: uses the school-year pattern in a real sign-up situation.",
+        "source": "Bahasa Cina Tingkatan 1 (bahasa kedua) — buku teks/unit belum disahkan; KP2027 BC T1 (SP belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_level",
+          "match": [
+            "我读一年级。"
+          ],
+          "hint": "Form 是中学的年级，Standard 是小学的年级。先选对的说法，再检查“我读”的次序。"
+        },
+        {
+          "misconceptionId": "word_order",
+          "match": [
+            "我中一读。",
+            "我是中一年。"
+          ],
+          "hint": "句子的次序是：我、读、年级。不要把动词放在最后。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Form 是中学的年级，Standard 是小学的年级。先选对的说法，再检查“我读”的次序。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "你的姐姐读 Form 2。亲戚问她读几年级，哪一句回答最好？",
+            "options": [
+              "我读中二。",
+              "我读二年级。",
+              "我中二读。",
+              "我是中二年。"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "我读中二。",
+              "traditional": "我讀中二。",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_level",
+              "match": [
+                "我读二年级。"
+              ]
+            },
+            {
+              "misconceptionId": "word_order",
+              "match": [
+                "我中二读。",
+                "我是中二年。"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "你的弟弟读 Standard 5。邻居问他读几年级，哪一句回答最好？",
+            "options": [
+              "我读五年级。",
+              "我读中五。",
+              "我五年级读。",
+              "我是五年级读。"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "我读五年级。",
+              "traditional": "我讀五年級。",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_level",
+              "match": [
+                "我读中五。"
+              ]
+            },
+            {
+              "misconceptionId": "word_order",
+              "match": [
+                "我五年级读。",
+                "我是五年级读。"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz2",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        {
+          "simplified": "下午四点半。",
+          "traditional": "下午四點半。",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Transfer: clock time plus part of the day in a real arrangement.",
+        "source": "Bahasa Cina Tingkatan 1 (bahasa kedua) — buku teks/unit belum disahkan; KP2027 BC T1 (SP belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_part_of_day",
+          "match": [
+            "上午四点半。",
+            "晚上四点三十。"
+          ],
+          "hint": "先看 am 还是 pm，选出对的时段（早上、上午、下午、晚上），再看时间。"
+        },
+        {
+          "misconceptionId": "wrong_form",
+          "match": [
+            "下午半四点。"
+          ],
+          "hint": "检查次序：时段、小时、点，最后才是分钟或“半”。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "先看 am 还是 pm，选出对的时段（早上、上午、下午、晚上），再看时间。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "美玲问你：“星期六几点去图书馆？”你想约 8:00 am。哪一句回答最好？",
+            "options": [
+              "早上八点。",
+              "晚上八点。",
+              "早上八分。",
+              "八早上点。"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "早上八点。",
+              "traditional": "早上八點。",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_part_of_day",
+              "match": [
+                "晚上八点。"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_form",
+              "match": [
+                "早上八分。",
+                "八早上点。"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "志明问你：“我们几点去夜市？”你想约 7:30 pm。哪一句回答最好？",
+            "options": [
+              "晚上七点半。",
+              "早上七点半。",
+              "晚上半七点。",
+              "晚上七点十三。"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "晚上七点半。",
+              "traditional": "晚上七點半。",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_part_of_day",
+              "match": [
+                "早上七点半。"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_form",
+              "match": [
+                "晚上半七点。",
+                "晚上七点十三。"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz3",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        {
+          "simplified": "八月三十一日",
+          "traditional": "八月三十一日",
+          "reviewed": true
+        },
+        {
+          "simplified": "八月三十一号",
+          "traditional": "八月三十一號",
+          "reviewed": true
+        },
+        {
+          "simplified": "bayuesanshiyiri",
+          "traditional": "ba yue san shi yi ri",
+          "reviewed": true
+        },
+        {
+          "simplified": "bayuesanshiyihao",
+          "traditional": "ba yue san shi yi hao",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Transfer: writes a Malaysian festival date in full Chinese order.",
+        "source": "Bahasa Cina Tingkatan 1 (bahasa kedua) — buku teks/unit belum disahkan; KP2027 BC T1 (SP belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "day_first",
+          "match": [
+            "三十一日八月",
+            "三十一号八月"
+          ],
+          "hint": "先写月，再写日；每个数字都要换成汉字。"
+        },
+        {
+          "misconceptionId": "used_digit",
+          "match": [
+            "8月31日"
+          ],
+          "hint": "题目要你用汉字写，数字也要写成汉字。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "先写月，再写日；每个数字都要换成汉字。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz3_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "马来西亚日是 9月16日。请用汉字写出这个日期（例如 1月2日 写成“一月二日”）："
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "九月十六日",
+              "traditional": "九月十六日",
+              "reviewed": true
+            },
+            {
+              "simplified": "九月十六号",
+              "traditional": "九月十六號",
+              "reviewed": true
+            },
+            {
+              "simplified": "jiuyueshiliuri",
+              "traditional": "jiu yue shi liu ri",
+              "reviewed": true
+            },
+            {
+              "simplified": "jiuyueshiliuhao",
+              "traditional": "jiu yue shi liu hao",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "day_first",
+              "match": [
+                "十六日九月",
+                "十六号九月"
+              ]
+            },
+            {
+              "misconceptionId": "used_digit",
+              "match": [
+                "9月16日"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz3_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "圣诞节是 12月25日。请用汉字写出这个日期（例如 1月2日 写成“一月二日”）："
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "十二月二十五日",
+              "traditional": "十二月二十五日",
+              "reviewed": true
+            },
+            {
+              "simplified": "十二月二十五号",
+              "traditional": "十二月二十五號",
+              "reviewed": true
+            },
+            {
+              "simplified": "shieryueershiwuri",
+              "traditional": "shi er yue er shi wu ri",
+              "reviewed": true
+            },
+            {
+              "simplified": "shieryueershiwuhao",
+              "traditional": "shi er yue er shi wu hao",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "day_first",
+              "match": [
+                "二十五日十二月",
+                "二十五号十二月"
+              ]
+            },
+            {
+              "misconceptionId": "used_digit",
+              "match": [
+                "12月25日"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz4",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        {
+          "simplified": "我叫阿里，今年十三岁，读中一。",
+          "traditional": "我叫阿里，今年十三歲，讀中一。",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Transfer: builds a full self-introduction from form data.",
+        "source": "Bahasa Cina Tingkatan 1 (bahasa kedua) — buku teks/unit belum disahkan; KP2027 BC T1 (SP belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "mixed_up_info",
+          "match": [
+            "我叫阿里，今年中一岁，读十三。",
+            "我叫阿里，今年三十岁，读中一。"
+          ],
+          "hint": "把表格里的资料一样一样对照：名字放在“叫”后面，数字放在“岁”前面，年级放在“读”后面。"
+        },
+        {
+          "misconceptionId": "word_order",
+          "match": [
+            "我是阿里叫，十三岁今年，读中一。"
+          ],
+          "hint": "每一小句都从动词开始，不要把动词放到名字后面。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "把表格里的资料一样一样对照：名字放在“叫”后面，数字放在“岁”前面，年级放在“读”后面。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "华文学会的新会员表格写着：美玲｜12岁｜Form 1。哪一句介绍是对的？",
+            "options": [
+              "我叫美玲，今年十二岁，读中一。",
+              "我叫美玲，今年中一岁，读十二。",
+              "我是美玲叫，十二岁今年，读中一。",
+              "我叫美玲，今年二十岁，读中一。"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "我叫美玲，今年十二岁，读中一。",
+              "traditional": "我叫美玲，今年十二歲，讀中一。",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "mixed_up_info",
+              "match": [
+                "我叫美玲，今年中一岁，读十二。",
+                "我叫美玲，今年二十岁，读中一。"
+              ]
+            },
+            {
+              "misconceptionId": "word_order",
+              "match": [
+                "我是美玲叫，十二岁今年，读中一。"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "华文学会的新会员表格写着：志明｜14岁｜Form 2。哪一句介绍是对的？",
+            "options": [
+              "我叫志明，今年十四岁，读中二。",
+              "我叫志明，今年中二岁，读十四。",
+              "我是志明叫，十四岁今年，读中二。",
+              "我叫志明，今年四十岁，读中二。"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "我叫志明，今年十四岁，读中二。",
+              "traditional": "我叫志明，今年十四歲，讀中二。",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "mixed_up_info",
+              "match": [
+                "我叫志明，今年中二岁，读十四。",
+                "我叫志明，今年四十岁，读中二。"
+              ]
+            },
+            {
+              "misconceptionId": "word_order",
+              "match": [
+                "我是志明叫，十四岁今年，读中二。"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "tb1",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        {
+          "simplified": "open_reflection",
+          "traditional": "open_reflection",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Teach-back: the child explains the self-introduction patterns and the order rules for time and dates.",
+        "source": "Bahasa Cina Tingkatan 1 (bahasa kedua) — buku teks/unit belum disahkan; KP2027 BC T1 (SP belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "你今天学了很多，真棒！简单说说你用的句型和次序就可以了。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "tb1_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "用你自己的话告诉同学：自我介绍时要说哪几样资料？用什么句型？",
+            "clarification": "说一说你用了哪些句型介绍自己，以及说时间和日期时要注意什么次序。用中文、英文或马来文说都可以。"
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "open_reflection",
+              "traditional": "open_reflection",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "tb1_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "用你自己的话说一说：怎样用中文说出时间和日期？次序是怎样的？",
+            "clarification": "说一说你用了哪些句型介绍自己，以及说时间和日期时要注意什么次序。用中文、英文或马来文说都可以。"
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "open_reflection",
+              "traditional": "open_reflection",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "rv1",
+      "tag": "retention",
+      "acceptedAnswers": [
+        {
+          "simplified": "生日",
+          "traditional": "生日",
+          "reviewed": true
+        },
+        {
+          "simplified": "shengri",
+          "traditional": "sheng ri",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Review (A + B): a word used both in self-introductions and with dates.",
+        "source": "Bahasa Cina Tingkatan 1 (bahasa kedua) — buku teks/unit belum disahkan; KP2027 BC T1 (SP belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "single_character_only",
+          "match": [
+            "生",
+            "日"
+          ],
+          "hint": "先想这个英文词的意思，再想它和自我介绍或日期的哪一部分有关；要写两个汉字。"
+        },
+        {
+          "misconceptionId": "wrong_word",
+          "match": [
+            "日期",
+            "星期"
+          ],
+          "hint": "这个词语不是星期，也不是一般的日子，再想一想英文词的意思。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "先想这个英文词的意思，再想它和自我介绍或日期的哪一部分有关；要写两个汉字。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "rv1_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "请写出“weekend”的中文词语（只写两个汉字，简体、繁体或拼音都可以）："
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "周末",
+              "traditional": "週末",
+              "reviewed": true
+            },
+            {
+              "simplified": "zhoumo",
+              "traditional": "zhou mo",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "single_character_only",
+              "match": [
+                "周",
+                "末"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_word",
+              "match": [
+                "星期",
+                "明天"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "rv1_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "请写出“classmate”的中文词语（只写两个汉字，简体、繁体或拼音都可以）："
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "同学",
+              "traditional": "同學",
+              "reviewed": true
+            },
+            {
+              "simplified": "tongxue",
+              "traditional": "tong xue",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "single_character_only",
+              "match": [
+                "同",
+                "学"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_word",
+              "match": [
+                "朋友",
+                "老师"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

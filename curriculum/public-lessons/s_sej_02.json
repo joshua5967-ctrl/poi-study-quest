@@ -1,0 +1,934 @@
+{
+  "lessonId": "s_sej_02",
+  "version": 1,
+  "curriculum": "KP2027",
+  "edition": "KP2027 Sejarah Tingkatan 1",
+  "yearLevel": "Tingkatan 1",
+  "subject": "Sejarah",
+  "language": "ms",
+  "spCode": "KP2027 SEJ 2.x (belum disahkan)",
+  "textbookRef": "Sejarah Tingkatan 1 Bab 2: Zaman Air Batu (susunan KSSM; KP2027 belum disahkan)",
+  "title": "Sejarah Tingkatan 1 Bab 2: Zaman Air Batu dan Kesannya",
+  "ui": {
+    "textSize": "normal",
+    "motion": "system"
+  },
+  "widgets": [
+    {
+      "id": "sentence-character-card",
+      "params": {
+        "language": "ms",
+        "segments": [
+          "Bumi yang sejuk",
+          "Ais di daratan",
+          "Laluan darat purba",
+          "Hidup dan berhijrah"
+        ]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "wu1",
+      "role": "diagnostic",
+      "preStep": "Ingat pelajaran Sains: air boleh berubah keadaan apabila suhunya berubah. Bab ini banyak bercakap tentang ais.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Air di dalam bekas akan bertukar menjadi ais apabila ____.",
+        "options": [
+          "suhunya sangat sejuk",
+          "suhunya sangat panas",
+          "ia dikacau dengan laju"
+        ],
+        "support": {
+          "audioText": "Air di dalam bekas akan bertukar menjadi ais apabila ____.",
+          "englishGuide": "Water in a container will turn into ice when ____.",
+          "glossary": [
+            {
+              "term": "bertukar",
+              "en": "to change"
+            },
+            {
+              "term": "bekas",
+              "en": "container"
+            },
+            {
+              "term": "ais",
+              "en": "ice"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Memanaskan badan: ingat apa yang anda sudah tahu.",
+          "params": {
+            "scene": "timeline-scroll"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "wu2",
+      "role": "diagnostic",
+      "preStep": "Bayangkan peta Malaysia: Semenanjung di sebelah barat, Sabah dan Sarawak di sebelah timur, dan laut di antaranya.",
+      "prompt": {
+        "kind": "text",
+        "text": "Sabah dan Sarawak terletak di sebuah pulau besar yang juga dikongsi oleh Brunei dan sebuah negara jiran. Apakah nama pulau itu? Taip satu perkataan.",
+        "support": {
+          "audioText": "Sabah dan Sarawak terletak di sebuah pulau besar yang juga dikongsi oleh Brunei dan sebuah negara jiran. Apakah nama pulau itu? Taip satu perkataan.",
+          "englishGuide": "Sabah and Sarawak are on a large island that is also shared by Brunei and a neighbouring country. What is the name of the island? Type one word.",
+          "glossary": [
+            {
+              "term": "terletak",
+              "en": "located"
+            },
+            {
+              "term": "dikongsi",
+              "en": "shared"
+            },
+            {
+              "term": "negara jiran",
+              "en": "neighbouring country"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Memanaskan badan: ingat apa yang anda sudah tahu.",
+          "params": {
+            "scene": "compass-map"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "wu3",
+      "role": "diagnostic",
+      "preStep": "Ingat Bab 1: maklumat tentang zaman yang sangat lama banyak diperoleh daripada tinggalan purba yang digali dari tanah.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Siapakah yang mengkaji tinggalan purba seperti tulang dan alat batu melalui kerja cari gali?",
+        "options": [
+          "Ahli arkeologi",
+          "Ahli astronomi",
+          "Ahli ekonomi"
+        ],
+        "support": {
+          "audioText": "Siapakah yang mengkaji tinggalan purba seperti tulang dan alat batu melalui kerja cari gali?",
+          "englishGuide": "Who studies ancient remains such as bones and stone tools through excavation work?",
+          "glossary": [
+            {
+              "term": "tinggalan purba",
+              "en": "ancient remains"
+            },
+            {
+              "term": "cari gali",
+              "en": "excavation"
+            },
+            {
+              "term": "alat batu",
+              "en": "stone tool"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Memanaskan badan: ingat apa yang anda sudah tahu.",
+          "params": {
+            "scene": "library"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa1",
+      "role": "practice",
+      "preStep": "Idea: Zaman Air Batu ialah tempoh yang sangat panjang apabila suhu bumi jauh lebih sejuk berbanding hari ini. Lapisan ais tebal yang bergerak perlahan di atas daratan, dipanggil glasier, meliputi kawasan luas, terutamanya di hemisfera utara dan di pergunungan. Air yang terkunci sebagai ais di daratan tidak kembali ke laut, jadi paras laut turun. Sebahagian dasar laut di sekitar Semenanjung Tanah Melayu pun terdedah menjadi daratan luas yang dipanggil Pentas Sunda.\n\nKenapa penting: Peta rantau kita pada zaman itu sangat berbeza. Kaitan antara suhu, ais dan paras laut menerangkan bagaimana haiwan dan manusia awal dapat bergerak jauh.\n\nContoh 1: Selat Bering kini memisahkan Siberia dengan Alaska. Langkah 1: Semasa Zaman Air Batu, suhu dunia sangat sejuk. Langkah 2: Banyak air terkunci sebagai ais di daratan. Langkah 3: Paras laut turun, maka dasar selat itu menjadi kering. Kesimpulan: Siberia dan Alaska pernah disambungkan oleh jambatan darat.\n\nContoh 2: Adakah \"hutan panas meliputi seluruh bumi\" satu ciri Zaman Air Batu? Langkah 1: Tanya, adakah ia berkaitan dengan cuaca sejuk dan ais? Langkah 2: Tidak, ia menggambarkan dunia yang panas. Jadi ia bukan ciri zaman itu. Sebaliknya, \"salji turun di kawasan yang kini tiada salji\" memang sesuai.\n\nAwas: Glasier bukan ais yang terapung di laut. Air terkumpul sebagai ais di DARAT. Jangan keliru antara sebab dan akibat: ais tidak dapat terbentuk sebelum cuaca menjadi sejuk.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Antara berikut, manakah keadaan bumi pada Zaman Air Batu?",
+        "options": [
+          "Suhu bumi amat sejuk",
+          "Suhu bumi amat panas",
+          "Tiada ais di kutub",
+          "Laut sentiasa hangat"
+        ],
+        "support": {
+          "audioText": "Antara berikut, manakah keadaan bumi pada Zaman Air Batu?",
+          "englishGuide": "Which of the following describes the Earth during the Ice Age?",
+          "glossary": [
+            {
+              "term": "keadaan",
+              "en": "condition"
+            },
+            {
+              "term": "Zaman Air Batu",
+              "en": "Ice Age"
+            },
+            {
+              "term": "kutub",
+              "en": "pole (North or South)"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian A: ciri-ciri Zaman Air Batu.",
+          "params": {
+            "scene": "timeline-scroll"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa2",
+      "role": "practice",
+      "preStep": "Ingat istilah dalam Peraturan Ringkas: ais tebal yang bergerak perlahan di atas daratan mempunyai nama khas.",
+      "prompt": {
+        "kind": "text",
+        "text": "Di Alaska hari ini, kita masih boleh melihat jisim ais yang sangat besar bergerak perlahan menuruni lembah gunung. Apakah nama jisim ais seperti ini? Taip satu perkataan.",
+        "support": {
+          "audioText": "Di Alaska hari ini, kita masih boleh melihat jisim ais yang sangat besar bergerak perlahan menuruni lembah gunung. Apakah nama jisim ais seperti ini? Taip satu perkataan.",
+          "englishGuide": "In Alaska today, we can still see huge masses of ice moving slowly down mountain valleys. What is such an ice mass called? Type one word.",
+          "glossary": [
+            {
+              "term": "jisim ais",
+              "en": "ice mass"
+            },
+            {
+              "term": "lembah",
+              "en": "valley"
+            },
+            {
+              "term": "perlahan",
+              "en": "slowly"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian A: ciri-ciri Zaman Air Batu.",
+          "params": {
+            "scene": "timeline-scroll"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa3",
+      "role": "practice",
+      "preStep": "Gunakan peta dalam fikiran: cari kawasan yang hari ini dipisahkan daripada Semenanjung oleh laut yang tidak begitu luas.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Pada Zaman Air Batu, Pentas Sunda menghubungkan Semenanjung Tanah Melayu dengan ____.",
+        "options": [
+          "Sumatera, Jawa dan Borneo",
+          "Australia dan New Zealand",
+          "India dan Sri Lanka",
+          "Jepun dan Korea"
+        ],
+        "support": {
+          "audioText": "Pada Zaman Air Batu, Pentas Sunda menghubungkan Semenanjung Tanah Melayu dengan ____.",
+          "englishGuide": "During the Ice Age, the Sunda Shelf connected the Malay Peninsula with ____.",
+          "glossary": [
+            {
+              "term": "menghubungkan",
+              "en": "to connect"
+            },
+            {
+              "term": "Semenanjung",
+              "en": "peninsula"
+            },
+            {
+              "term": "Pentas Sunda",
+              "en": "Sunda Shelf"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian A: lihat peta rantau kita pada zaman itu.",
+          "params": {
+            "scene": "compass-map"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa4",
+      "role": "practice",
+      "preStep": "Fikir sebab dan akibat: mulakan dengan perubahan suhu, kemudian ikut apa yang berlaku kepada air.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Susun peristiwa ini mengikut urutan sebab dan akibat. P: Paras laut turun. Q: Suhu bumi menjadi sangat sejuk. R: Banyak air membeku menjadi glasier di daratan. S: Pentas Sunda terdedah menjadi daratan.",
+        "options": [
+          "Q, R, P, S",
+          "P, Q, R, S",
+          "R, Q, S, P",
+          "S, P, R, Q"
+        ],
+        "support": {
+          "audioText": "Susun peristiwa ini mengikut urutan sebab dan akibat. P: Paras laut turun. Q: Suhu bumi menjadi sangat sejuk. R: Banyak air membeku menjadi glasier di daratan. S: Pentas Sunda terdedah menjadi daratan.",
+          "englishGuide": "Arrange these events in cause-and-effect order. P: Sea level drops. Q: The Earth becomes very cold. R: Much water freezes into glaciers on land. S: The Sunda Shelf is exposed as land.",
+          "glossary": [
+            {
+              "term": "urutan",
+              "en": "order / sequence"
+            },
+            {
+              "term": "sebab dan akibat",
+              "en": "cause and effect"
+            },
+            {
+              "term": "terdedah",
+              "en": "exposed"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian A: ciri-ciri Zaman Air Batu.",
+          "params": {
+            "scene": "timeline-scroll"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa5",
+      "role": "practice",
+      "preStep": "Ingat nama khas bagi daratan luas di sekitar Semenanjung Tanah Melayu pada zaman itu.",
+      "prompt": {
+        "kind": "text",
+        "text": "Pada Zaman Air Batu, Semenanjung Tanah Melayu, Sumatera, Jawa dan Borneo bercantum menjadi satu daratan yang luas. Apakah nama daratan ini? Taip dua perkataan.",
+        "support": {
+          "audioText": "Pada Zaman Air Batu, Semenanjung Tanah Melayu, Sumatera, Jawa dan Borneo bercantum menjadi satu daratan yang luas. Apakah nama daratan ini? Taip dua perkataan.",
+          "englishGuide": "During the Ice Age, the Malay Peninsula, Sumatra, Java and Borneo joined into one wide land. What is the name of this land? Type two words.",
+          "glossary": [
+            {
+              "term": "bercantum",
+              "en": "joined together"
+            },
+            {
+              "term": "daratan",
+              "en": "land / landmass"
+            },
+            {
+              "term": "luas",
+              "en": "wide"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian A: lihat peta rantau kita pada zaman itu.",
+          "params": {
+            "scene": "compass-map"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa6",
+      "role": "practice",
+      "preStep": "Fikir seperti air surut di pantai: bahagian manakah yang kelihatan dahulu apabila paras air semakin rendah?",
+      "prompt": {
+        "kind": "choice",
+        "text": "Mengapakah dasar laut di kawasan Pentas Sunda boleh menjadi daratan, tetapi lautan dalam di sekitarnya kekal sebagai laut?",
+        "options": [
+          "Dasar lautnya cetek",
+          "Kawasan itu tiada hujan",
+          "Ais menolak tanah ke atas"
+        ],
+        "support": {
+          "audioText": "Mengapakah dasar laut di kawasan Pentas Sunda boleh menjadi daratan, tetapi lautan dalam di sekitarnya kekal sebagai laut?",
+          "englishGuide": "Why could the sea floor in the Sunda Shelf area become land, while the deep ocean around it stayed as sea?",
+          "glossary": [
+            {
+              "term": "dasar laut",
+              "en": "sea floor"
+            },
+            {
+              "term": "lautan dalam",
+              "en": "deep ocean"
+            },
+            {
+              "term": "kekal",
+              "en": "to remain"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian A: lihat peta rantau kita pada zaman itu.",
+          "params": {
+            "scene": "compass-map"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb1",
+      "role": "practice",
+      "preStep": "Idea: Zaman Air Batu mengubah cara hidup haiwan dan manusia awal. Semasa Pentas Sunda terdedah, mereka boleh bergerak antara kawasan yang kini dipisahkan oleh laut. Makhluk hidup juga beradaptasi, iaitu menyesuaikan diri dengan cuaca sejuk. Apabila zaman itu berakhir, bumi semakin panas, glasier menyusut dan airnya mengalir ke laut. Kenaikan paras laut menyebabkan daratan yang rendah ditenggelami air.\n\nKenapa penting: Ia menerangkan rupa peta Asia Tenggara hari ini dan mengapa haiwan yang sama ditemui di tempat yang berjauhan.\n\nContoh 1: Mengapakah manusia awal tinggal di gua dan menggunakan api? Langkah 1: Kenal pasti masalahnya: angin dan cuaca yang amat sejuk. Langkah 2: Cari cara mengatasinya: gua melindungi mereka daripada angin, dan api memanaskan badan serta memasak makanan. Jadi kedua-duanya contoh adaptasi.\n\nContoh 2: Australia dan New Guinea kini dipisahkan oleh laut. Langkah 1: Semasa Zaman Air Batu, kedua-duanya bersambung sebagai satu daratan yang dipanggil Pentas Sahul. Langkah 2: Apabila zaman itu berakhir, glasier menyusut dan paras laut kembali seperti hari ini. Langkah 3: Daratan rendah di antara kedua-duanya ditenggelami laut. Kesimpulan: haiwan darat tidak lagi dapat berjalan antara kedua-dua kawasan itu.\n\nAwas: Jangan keliru antara SEMASA dan SELEPAS Zaman Air Batu. Semasa zaman itu daratan lebih luas; selepasnya banyak laluan darat hilang. Tanya dahulu: bumi sedang menjadi lebih sejuk atau lebih panas? Kemudian ikut rantaian sebab dan akibat.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Bagaimanakah haiwan seperti gajah dan harimau dapat berhijrah dari tanah besar Asia ke Pulau Jawa pada Zaman Air Batu?",
+        "options": [
+          "Berjalan merentasi Pentas Sunda",
+          "Berenang merentasi lautan dalam",
+          "Dibawa oleh kapal pedagang"
+        ],
+        "support": {
+          "audioText": "Bagaimanakah haiwan seperti gajah dan harimau dapat berhijrah dari tanah besar Asia ke Pulau Jawa pada Zaman Air Batu?",
+          "englishGuide": "How could animals such as elephants and tigers migrate from mainland Asia to Java during the Ice Age?",
+          "glossary": [
+            {
+              "term": "berhijrah",
+              "en": "to migrate"
+            },
+            {
+              "term": "tanah besar",
+              "en": "mainland"
+            },
+            {
+              "term": "harimau",
+              "en": "tiger"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian B: bandingkan peta dahulu dan sekarang.",
+          "params": {
+            "scene": "compass-map"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb2",
+      "role": "practice",
+      "preStep": "Fikir bagaimana tubuh badan atau barang buatan membantu makhluk hidup kekal panas dalam cuaca yang amat sejuk.",
+      "prompt": {
+        "kind": "text",
+        "text": "Mamot ialah haiwan besar Zaman Air Batu. Badannya diselimuti lapisan tebal yang menghalang kesejukan, sama seperti kot tebal. Apakah lapisan di luar kulit mamot ini? Taip satu perkataan.",
+        "support": {
+          "audioText": "Mamot ialah haiwan besar Zaman Air Batu. Badannya diselimuti lapisan tebal yang menghalang kesejukan, sama seperti kot tebal. Apakah lapisan di luar kulit mamot ini? Taip satu perkataan.",
+          "englishGuide": "The mammoth was a large Ice Age animal. Its body was covered by a thick layer that kept out the cold, like a thick coat. What is this layer outside the mammoth's skin? Type one word.",
+          "glossary": [
+            {
+              "term": "mamot",
+              "en": "mammoth"
+            },
+            {
+              "term": "diselimuti",
+              "en": "covered / wrapped"
+            },
+            {
+              "term": "kesejukan",
+              "en": "coldness"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian B: kesan dan kehidupan pada zaman itu.",
+          "params": {
+            "scene": "timeline-scroll"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb3",
+      "role": "practice",
+      "preStep": "Ingat: manusia pada zaman itu belum bercucuk tanam. Makanan mereka bergantung pada apa yang ada di sekeliling.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Mengapakah manusia awal pada Zaman Air Batu kerap berpindah-randah?",
+        "options": [
+          "Mengikut haiwan buruan",
+          "Membuka sawah padi baharu",
+          "Berniaga di bandar lain"
+        ],
+        "support": {
+          "audioText": "Mengapakah manusia awal pada Zaman Air Batu kerap berpindah-randah?",
+          "englishGuide": "Why did early humans in the Ice Age often move from place to place?",
+          "glossary": [
+            {
+              "term": "berpindah-randah",
+              "en": "to move from place to place (nomadic)"
+            },
+            {
+              "term": "manusia awal",
+              "en": "early humans"
+            },
+            {
+              "term": "kerap",
+              "en": "often"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian B: kesan dan kehidupan pada zaman itu.",
+          "params": {
+            "scene": "timeline-scroll"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb4",
+      "role": "practice",
+      "preStep": "Ingat pelajaran Sains: setiap perubahan keadaan jirim ada nama khas, contohnya air menjadi wap dipanggil penyejatan.",
+      "prompt": {
+        "kind": "text",
+        "text": "Apabila Zaman Air Batu berakhir, suhu bumi semakin panas dan glasier bertukar menjadi air. Apakah nama proses ais bertukar menjadi air? Taip satu perkataan.",
+        "support": {
+          "audioText": "Apabila Zaman Air Batu berakhir, suhu bumi semakin panas dan glasier bertukar menjadi air. Apakah nama proses ais bertukar menjadi air? Taip satu perkataan.",
+          "englishGuide": "When the Ice Age ended, the Earth became warmer and glaciers turned into water. What is the name of the process of ice turning into water? Type one word.",
+          "glossary": [
+            {
+              "term": "berakhir",
+              "en": "ended"
+            },
+            {
+              "term": "proses",
+              "en": "process"
+            },
+            {
+              "term": "bertukar",
+              "en": "to change"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian B: kesan dan kehidupan pada zaman itu.",
+          "params": {
+            "scene": "timeline-scroll"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb5",
+      "role": "practice",
+      "preStep": "Ikut rantaian: bumi menjadi panas, glasier menyusut, airnya mengalir ke laut. Kemudian fikir kesannya kepada daratan yang rendah.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Selepas Zaman Air Batu berakhir, apakah yang berlaku kepada sebahagian besar Pentas Sunda?",
+        "options": [
+          "Ditenggelami air laut",
+          "Menjadi gurun pasir",
+          "Dilitupi glasier",
+          "Menjadi gunung berapi"
+        ],
+        "support": {
+          "audioText": "Selepas Zaman Air Batu berakhir, apakah yang berlaku kepada sebahagian besar Pentas Sunda?",
+          "englishGuide": "After the Ice Age ended, what happened to most of the Sunda Shelf?",
+          "glossary": [
+            {
+              "term": "selepas",
+              "en": "after"
+            },
+            {
+              "term": "sebahagian besar",
+              "en": "most / a large part"
+            },
+            {
+              "term": "berakhir",
+              "en": "ended"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian B: bandingkan peta dahulu dan sekarang.",
+          "params": {
+            "scene": "compass-map"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb6",
+      "role": "practice",
+      "preStep": "Bandingkan keadaan daratan semasa dan selepas Zaman Air Batu, kemudian fikir kesannya kepada pergerakan.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Selepas Zaman Air Batu, mengapakah haiwan darat di Borneo tidak lagi dapat berjalan ke Semenanjung Tanah Melayu?",
+        "options": [
+          "Daratan penghubung tenggelam",
+          "Cuaca menjadi terlalu sejuk",
+          "Gunung tinggi menghalang laluan"
+        ],
+        "support": {
+          "audioText": "Selepas Zaman Air Batu, mengapakah haiwan darat di Borneo tidak lagi dapat berjalan ke Semenanjung Tanah Melayu?",
+          "englishGuide": "After the Ice Age, why could land animals in Borneo no longer walk to the Malay Peninsula?",
+          "glossary": [
+            {
+              "term": "haiwan darat",
+              "en": "land animals"
+            },
+            {
+              "term": "laluan",
+              "en": "route / path"
+            },
+            {
+              "term": "tidak lagi",
+              "en": "no longer"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian B: bandingkan peta dahulu dan sekarang.",
+          "params": {
+            "scene": "compass-map"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch1",
+      "role": "stretch",
+      "preStep": "Gunakan bukti seperti pengkaji sejarah: tanya apakah keadaan kawasan itu pada masa benda itu ditinggalkan.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Bayangkan seorang penyelam menemui alat batu purba di dasar laut cetek antara Semenanjung dan Sumatera. Apakah penjelasan yang paling munasabah?",
+        "options": [
+          "Kawasan itu pernah menjadi daratan",
+          "Laut itu dahulu jauh lebih dalam",
+          "Alat itu dibuat oleh hidupan laut"
+        ],
+        "support": {
+          "audioText": "Bayangkan seorang penyelam menemui alat batu purba di dasar laut cetek antara Semenanjung dan Sumatera. Apakah penjelasan yang paling munasabah?",
+          "englishGuide": "Imagine a diver finds an ancient stone tool on the shallow sea floor between the Peninsula and Sumatra. What is the most reasonable explanation?",
+          "glossary": [
+            {
+              "term": "penyelam",
+              "en": "diver"
+            },
+            {
+              "term": "munasabah",
+              "en": "reasonable"
+            },
+            {
+              "term": "penjelasan",
+              "en": "explanation"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Cabaran: ambil masa dan semak setiap langkah.",
+          "params": {
+            "scene": "timeline-scroll"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch2",
+      "role": "stretch",
+      "preStep": "Cabaran: baca keseluruhan cerita, kemudian cari perkataan yang tepat bagi spesies yang sudah tiada lagi di dunia.",
+      "prompt": {
+        "kind": "text",
+        "text": "Mamot hidup di padang rumput yang sejuk. Selepas Zaman Air Batu, bumi menjadi panas dan padang rumput itu semakin mengecil. Kini tiada seekor mamot pun yang masih hidup di mana-mana di dunia. Apakah perkataan bagi keadaan spesies seperti ini? Taip satu perkataan.",
+        "support": {
+          "audioText": "Mamot hidup di padang rumput yang sejuk. Selepas Zaman Air Batu, bumi menjadi panas dan padang rumput itu semakin mengecil. Kini tiada seekor mamot pun yang masih hidup di mana-mana di dunia. Apakah perkataan bagi keadaan spesies seperti ini? Taip satu perkataan.",
+          "englishGuide": "Mammoths lived on cold grasslands. After the Ice Age, the Earth became warm and those grasslands shrank. Today no mammoth is alive anywhere in the world. What is the word for the state of a species like this? Type one word.",
+          "glossary": [
+            {
+              "term": "padang rumput",
+              "en": "grassland"
+            },
+            {
+              "term": "spesies",
+              "en": "species"
+            },
+            {
+              "term": "mengecil",
+              "en": "to shrink"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Cabaran: ambil masa dan semak setiap langkah.",
+          "params": {
+            "scene": "timeline-scroll"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch3",
+      "role": "stretch",
+      "preStep": "Cabaran: bandingkan keadaan SEMASA Zaman Air Batu dengan keadaan SELEPAS zaman itu berakhir.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Pilih pernyataan yang betul tentang Pentas Sunda semasa dan selepas Zaman Air Batu.",
+        "options": [
+          "Terdedah semasa, tenggelam selepas",
+          "Tenggelam semasa, terdedah selepas",
+          "Sentiasa tenggelam",
+          "Sentiasa terdedah"
+        ],
+        "support": {
+          "audioText": "Pilih pernyataan yang betul tentang Pentas Sunda semasa dan selepas Zaman Air Batu.",
+          "englishGuide": "Choose the correct statement about the Sunda Shelf during and after the Ice Age.",
+          "glossary": [
+            {
+              "term": "pernyataan",
+              "en": "statement"
+            },
+            {
+              "term": "semasa",
+              "en": "during"
+            },
+            {
+              "term": "selepas",
+              "en": "after"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Cabaran: ambil masa dan semak setiap langkah.",
+          "params": {
+            "scene": "timeline-scroll"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz1",
+      "role": "transfer",
+      "preStep": "Gunakan apa yang anda tahu tentang Pentas Sunda untuk menerangkan peta hari ini.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Aisyah melihat peta dasar laut dan mendapati laut di antara Semenanjung Malaysia dan Sarawak sangat cetek. Apakah kaitannya dengan Zaman Air Batu?",
+        "options": [
+          "Dahulu ia sebahagian Pentas Sunda",
+          "Ia terbentuk oleh gunung berapi",
+          "Ia tidak pernah berubah"
+        ],
+        "support": {
+          "audioText": "Aisyah melihat peta dasar laut dan mendapati laut di antara Semenanjung Malaysia dan Sarawak sangat cetek. Apakah kaitannya dengan Zaman Air Batu?",
+          "englishGuide": "Aisyah looks at a map of the sea floor and finds that the sea between Peninsular Malaysia and Sarawak is very shallow. How is this linked to the Ice Age?",
+          "glossary": [
+            {
+              "term": "peta dasar laut",
+              "en": "sea-floor map"
+            },
+            {
+              "term": "cetek",
+              "en": "shallow"
+            },
+            {
+              "term": "kaitan",
+              "en": "link / connection"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Kuiz: gunakan apa yang anda pelajari dalam situasi baharu.",
+          "params": {
+            "scene": "compass-map"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz2",
+      "role": "transfer",
+      "preStep": "Gunakan rantaian yang sama seperti pada akhir Zaman Air Batu: ais di daratan berubah menjadi air yang mengalir ke laut.",
+      "prompt": {
+        "kind": "text",
+        "text": "Ali menonton dokumentari tentang lapisan ais di Greenland yang semakin berkurangan hari ini. Jika banyak ais di daratan itu mengalir ke laut sebagai air, apakah yang akan berlaku kepada paras laut dunia? Taip satu perkataan.",
+        "support": {
+          "audioText": "Ali menonton dokumentari tentang lapisan ais di Greenland yang semakin berkurangan hari ini. Jika banyak ais di daratan itu mengalir ke laut sebagai air, apakah yang akan berlaku kepada paras laut dunia? Taip satu perkataan.",
+          "englishGuide": "Ali watches a documentary about the ice sheet in Greenland that is shrinking today. If much of that land ice flows into the sea as water, what will happen to the world's sea level? Type one word.",
+          "glossary": [
+            {
+              "term": "dokumentari",
+              "en": "documentary"
+            },
+            {
+              "term": "paras laut",
+              "en": "sea level"
+            },
+            {
+              "term": "berkurangan",
+              "en": "decreasing"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Kuiz: gunakan apa yang anda pelajari dalam situasi baharu.",
+          "params": {
+            "scene": "timeline-scroll"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz3",
+      "role": "transfer",
+      "preStep": "Ingat cara haiwan dan manusia Zaman Air Batu kekal panas, kemudian bandingkan dengan contoh hari ini.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Di sebuah muzium, Siva melihat replika mamot dengan bulu yang sangat tebal. Apakah yang dapat disimpulkan tentang tempat hidup mamot?",
+        "options": [
+          "Kawasan yang sangat sejuk",
+          "Hutan hujan tropika yang panas",
+          "Dasar laut yang dalam"
+        ],
+        "support": {
+          "audioText": "Di sebuah muzium, Siva melihat replika mamot dengan bulu yang sangat tebal. Apakah yang dapat disimpulkan tentang tempat hidup mamot?",
+          "englishGuide": "At a museum, Siva sees a model of a mammoth with very thick fur. What can be concluded about where mammoths lived?",
+          "glossary": [
+            {
+              "term": "replika",
+              "en": "replica / model"
+            },
+            {
+              "term": "disimpulkan",
+              "en": "concluded"
+            },
+            {
+              "term": "tebal",
+              "en": "thick"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Kuiz: gunakan apa yang anda pelajari dalam situasi baharu.",
+          "params": {
+            "scene": "library"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz4",
+      "role": "transfer",
+      "preStep": "Bandingkan jambatan atau tambak hari ini dengan laluan darat purba.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Hari ini kita boleh memandu dari Johor ke Singapura melalui tambak. Pada Zaman Air Batu, apakah yang berfungsi seperti tambak yang menghubungkan Semenanjung dengan Borneo?",
+        "options": [
+          "Pentas Sunda yang terdedah",
+          "Glasier yang terapung",
+          "Jambatan kayu buatan manusia"
+        ],
+        "support": {
+          "audioText": "Hari ini kita boleh memandu dari Johor ke Singapura melalui tambak. Pada Zaman Air Batu, apakah yang berfungsi seperti tambak yang menghubungkan Semenanjung dengan Borneo?",
+          "englishGuide": "Today we can drive from Johor to Singapore across a causeway. During the Ice Age, what worked like a causeway linking the Peninsula with Borneo?",
+          "glossary": [
+            {
+              "term": "tambak",
+              "en": "causeway"
+            },
+            {
+              "term": "memandu",
+              "en": "to drive"
+            },
+            {
+              "term": "berfungsi",
+              "en": "to work / function"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Kuiz: gunakan apa yang anda pelajari dalam situasi baharu.",
+          "params": {
+            "scene": "compass-map"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "tb1",
+      "role": "transfer",
+      "preStep": "Bayangkan anda menerangkan kepada rakan sekelas. Gunakan rantaian sebab dan akibat serta contoh anda sendiri.",
+      "prompt": {
+        "kind": "reflection",
+        "text": "Terangkan dengan perkataan sendiri bagaimana Zaman Air Batu mengubah rupa daratan di sekitar Malaysia, dan bagaimana haiwan serta manusia awal menyesuaikan diri.",
+        "clarification": "Dalam bahasa mudah: terangkan apa yang berlaku kepada suhu, ais dan paras laut, dan apa kesannya kepada daratan. Kemudian beri satu contoh cara haiwan atau manusia awal hidup atau berpindah pada zaman itu.",
+        "support": {
+          "audioText": "Terangkan dengan perkataan sendiri bagaimana Zaman Air Batu mengubah rupa daratan di sekitar Malaysia, dan bagaimana haiwan serta manusia awal menyesuaikan diri.",
+          "englishGuide": "Explain in your own words how the Ice Age changed the land around Malaysia, and how animals and early humans adapted.",
+          "glossary": [
+            {
+              "term": "menyesuaikan diri",
+              "en": "to adapt"
+            },
+            {
+              "term": "rupa daratan",
+              "en": "shape of the land"
+            },
+            {
+              "term": "perkataan sendiri",
+              "en": "own words"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Ajar semula: terangkan dengan perkataan anda sendiri.",
+          "params": {
+            "scene": "timeline-scroll"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "rv1",
+      "role": "retention",
+      "preStep": "Ulang kaji: ikut rantaian sebab dan akibat antara suhu, ais dan paras laut.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Manakah rantaian yang betul bagi keadaan semasa Zaman Air Batu?",
+        "options": [
+          "Suhu turun, ais bertambah, laut menyusut",
+          "Suhu naik, ais bertambah, laut naik",
+          "Suhu turun, ais berkurang, laut naik"
+        ],
+        "support": {
+          "audioText": "Manakah rantaian yang betul bagi keadaan semasa Zaman Air Batu?",
+          "englishGuide": "Which chain is correct for conditions during the Ice Age?",
+          "glossary": [
+            {
+              "term": "rantaian",
+              "en": "chain"
+            },
+            {
+              "term": "keadaan",
+              "en": "conditions"
+            },
+            {
+              "term": "semasa",
+              "en": "during"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Ulang kaji: Bab 2 Zaman Air Batu.",
+          "params": {
+            "scene": "timeline-scroll"
+          }
+        }
+      }
+    }
+  ]
+}

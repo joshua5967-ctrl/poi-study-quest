@@ -316,6 +316,35 @@ const ENTRIES: TextbookEntry[] = [
     keywords: ['geografi', 'arah', 'utara', 'selatan', 'timur', 'barat', 'tenggara', 'bearing', 'kompas', 'latitud', 'longitud', 'khatulistiwa', 'koordinat']
   },
   {
+    id: 'lib_s_zh_01',
+    yearLevel: 'Tingkatan 1',
+    subject: 'Chinese',
+    curriculum: 'KP2027',
+    textbookRef: 'Bahasa Cina Tingkatan 1 (bahasa kedua) — buku teks/unit belum disahkan',
+    chapter: 'Self-introduction, days, clock time and dates',
+    pages: 'belum disahkan',
+    lessonIds: ['s_zh_01'],
+    summary: 'Introduce yourself in Chinese (name, age, school year, hobby) and say days of the week, clock time and dates in the right order.',
+    keyPoints: [
+      'Self-introduction patterns: 我叫… (my name is…), 我今年…岁 (I am … years old), 我读… (I study in…), 我的爱好是… (my hobby is…).',
+      'Days: 星期 + a number (Monday to Saturday); Sunday is 星期日 or 星期天. 今天 today, 明天 tomorrow, 昨天 yesterday.',
+      'Clock time: number + 点 (o\u2019clock) + number + 分 (minutes); half past uses 半 after 点.',
+      'Dates: month first, then day (…月…日), never the other way round.'
+    ],
+    examples: [
+      '我叫小华，今年十一岁。(Wǒ jiào Xiǎo Huá, jīn nián shí yī suì. — My name is Xiao Hua, I am eleven.)',
+      '星期六两点十分，我们在二月七日见面。(On Saturday at 2:10 we meet on 7 February.)'
+    ],
+    glossary: [
+      { term: '自我介绍 (zì wǒ jiè shào)', en: 'self-introduction' },
+      { term: '爱好 (ài hào)', en: 'hobby' },
+      { term: '星期 (xīng qī)', en: 'week / day of the week' },
+      { term: '时间 (shí jiān)', en: 'time' },
+      { term: '日期 (rì qī)', en: 'date' }
+    ],
+    keywords: ['chinese', 'bahasa cina', 'self introduction', 'age', 'hobby', 'days', 'time', 'date', 'month']
+  },
+  {
     id: 'lib_s_sej_01',
     yearLevel: 'Tingkatan 1',
     subject: 'Sejarah',
@@ -342,6 +371,34 @@ const ENTRIES: TextbookEntry[] = [
       { term: 'tafsiran sejarah', en: 'historical interpretation' }
     ],
     keywords: ['sejarah', 'syajaratun', 'herodotus', 'ibn khaldun', 'sm', 'masihi', 'primer', 'sekunder', 'arkeologi', 'tafsiran', 'grid']
+  },
+  {
+    id: 'lib_s_sej_02',
+    yearLevel: 'Tingkatan 1',
+    subject: 'Sejarah',
+    curriculum: 'KP2027',
+    textbookRef: 'Sejarah Tingkatan 1 Bab 2: Zaman Air Batu (susunan KSSM; KP2027 belum disahkan)',
+    chapter: 'Bab 2: Zaman Air Batu dan Kesannya',
+    pages: 'belum disahkan',
+    lessonIds: ['s_sej_02'],
+    summary: 'Fahami bagaimana suhu bumi yang jauh lebih rendah pada zaman purba mengubah rupa daratan, pergerakan haiwan dan cara hidup manusia awal di rantau kita.',
+    keyPoints: [
+      'Rantaian sebab dan akibat: suhu berubah, kemudian jumlah ais di daratan berubah, kemudian aras lautan berubah, akhirnya rupa daratan berubah.',
+      'Jambatan darat ialah laluan kering yang muncul semasa zaman itu, contohnya di Selat Bering antara Siberia dengan Alaska.',
+      'Adaptasi bermaksud menyesuaikan diri dengan persekitaran, contohnya berlindung di dalam gua dan menggunakan api.',
+      'Bezakan keadaan SEMASA zaman itu dengan keadaan SELEPAS zaman itu berakhir.'
+    ],
+    examples: [
+      'Selat Bering: kering semasa zaman itu, kini laut antara Siberia dengan Alaska.',
+      'Gua dan api: dua cara manusia awal menghadapi cuaca pada zaman itu.'
+    ],
+    glossary: [
+      { term: 'Zaman Air Batu', en: 'Ice Age' },
+      { term: 'jambatan darat', en: 'land bridge' },
+      { term: 'adaptasi', en: 'adaptation' },
+      { term: 'hijrah', en: 'migration' }
+    ],
+    keywords: ['sejarah', 'zaman air batu', 'ice age', 'jambatan darat', 'adaptasi', 'hijrah', 'manusia awal']
   },
   {
     id: 'lib_s_rbt_01',

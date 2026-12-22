@@ -1,0 +1,2251 @@
+{
+  "lessonId": "s_sej_02",
+  "version": 1,
+  "language": "ms",
+  "skillId": "kp2027_t1_sej_bab2_zaman_air_batu",
+  "prerequisite": {
+    "foundationCard": "Bab 1 mengajar bahawa sejarah dikaji melalui sumber dan bukti. Bab ini melihat zaman purba apabila bumi jauh lebih sejuk berbanding hari ini, dan bagaimana perubahan itu mengubah rupa daratan serta cara hidup haiwan dan manusia awal."
+  },
+  "mastery": {
+    "maxRescueCycles": 2,
+    "reviewDays": [
+      3,
+      7,
+      14
+    ],
+    "requireTransfer": true,
+    "xpPerIndependentCorrect": 25
+  },
+  "questions": [
+    {
+      "questionId": "wu1",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "suhunya sangat sejuk"
+      ],
+      "tutorNote": {
+        "rationale": "Warm-up: links ice with cold temperature (science background the chapter needs).",
+        "source": "Sejarah Tingkatan 1 Bab 2: Zaman Air Batu (susunan KSSM; KP2027 belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_temp",
+          "match": [
+            "suhunya sangat panas",
+            "ia dikacau dengan laju"
+          ],
+          "hint": "Pilihan itu tidak berkaitan dengan tempat atau keadaan yang dingin. Ingat bagaimana ais dibuat di rumah."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Ingat: ais terbentuk dan kekal di tempat yang sangat dingin. Kaitkan setiap pilihan dengan suhu."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Proses air bertukar menjadi ais dipanggil ____.",
+            "options": [
+              "pembekuan",
+              "penyejatan",
+              "pemeluwapan"
+            ]
+          },
+          "acceptedAnswers": [
+            "pembekuan"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_temp",
+              "match": [
+                "penyejatan",
+                "pemeluwapan"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Di manakah kita paling mungkin menemui salji dan ais sepanjang tahun?",
+            "options": [
+              "Kawasan kutub",
+              "Pantai tropika",
+              "Hutan hujan khatulistiwa"
+            ]
+          },
+          "acceptedAnswers": [
+            "Kawasan kutub"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_temp",
+              "match": [
+                "Pantai tropika",
+                "Hutan hujan khatulistiwa"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "wu2",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "Borneo",
+        "Pulau Borneo",
+        "Kalimantan"
+      ],
+      "tutorNote": {
+        "rationale": "Warm-up: map knowledge of Malaysia and its neighbours, needed to picture the Sunda Shelf.",
+        "source": "Sejarah Tingkatan 1 Bab 2: Zaman Air Batu (susunan KSSM; KP2027 belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_place",
+          "match": [
+            "Sumatera",
+            "Jawa",
+            "Sulawesi"
+          ],
+          "hint": "Semak semula kedudukan tempat itu pada peta: di sebelah mana Semenanjung ia terletak?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Bayangkan peta rantau kita dan cari tempat yang diterangkan dalam soalan."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu2_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Pulau besar yang terletak di seberang Selat Melaka, bertentangan dengan pantai barat Semenanjung Malaysia, ialah Pulau ____. Taip satu perkataan."
+          },
+          "acceptedAnswers": [
+            "Sumatera",
+            "Sumatra",
+            "Pulau Sumatera"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_place",
+              "match": [
+                "Borneo",
+                "Jawa",
+                "Sulawesi"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu2_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Negara kepulauan terbesar di dunia, yang menjadi jiran Malaysia di sebelah selatan, ialah ____. Taip satu perkataan."
+          },
+          "acceptedAnswers": [
+            "Indonesia"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_place",
+              "match": [
+                "Filipina",
+                "Singapura",
+                "Brunei"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "wu3",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "Ahli arkeologi"
+      ],
+      "tutorNote": {
+        "rationale": "Warm-up: recalls from Chapter 1 how we know about very old times (digging up remains).",
+        "source": "Sejarah Tingkatan 1 Bab 2: Zaman Air Batu (susunan KSSM; KP2027 belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_field",
+          "match": [
+            "Ahli astronomi",
+            "Ahli ekonomi"
+          ],
+          "hint": "Pilihan itu tidak berkaitan dengan benda purba yang ditemui di dalam tanah. Fikir semula."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Fikirkan kerja menggali tanah untuk mencari bukti tentang kehidupan zaman purba."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Tulang atau kesan hidupan purba yang terawet lama di dalam batu dipanggil ____.",
+            "options": [
+              "fosil",
+              "manuskrip",
+              "prasasti"
+            ]
+          },
+          "acceptedAnswers": [
+            "fosil"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_field",
+              "match": [
+                "manuskrip",
+                "prasasti"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Sekumpulan pengkaji menggali lantai sebuah gua untuk mencari alat batu dan tulang purba. Mereka sedang menjalankan kajian ____.",
+            "options": [
+              "arkeologi",
+              "astronomi",
+              "perakaunan"
+            ]
+          },
+          "acceptedAnswers": [
+            "arkeologi"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_field",
+              "match": [
+                "astronomi",
+                "perakaunan"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Suhu bumi amat sejuk"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: identifies the main feature of the Ice Age (very low temperature, wide ice cover).",
+        "source": "Sejarah Tingkatan 1 Bab 2: Zaman Air Batu (susunan KSSM; KP2027 belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "hot_world",
+          "match": [
+            "Suhu bumi amat panas",
+            "Laut sentiasa hangat"
+          ],
+          "hint": "Pilihan itu menggambarkan bumi yang panas. Ingat dari mana nama zaman ini datang."
+        },
+        {
+          "misconceptionId": "misread_name",
+          "match": [
+            "Tiada ais di kutub"
+          ],
+          "hint": "Pilihan itu tidak menerangkan ais yang banyak pada zaman ini. Baca semula setiap pilihan dengan teliti."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Kaitkan nama zaman ini dengan cuaca dan ais. Pilih keadaan yang sesuai dengan nama itu."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pilih satu ciri Zaman Air Batu.",
+            "options": [
+              "Cuaca dunia sangat dingin",
+              "Cuaca dunia sangat panas",
+              "Kutub bebas daripada ais"
+            ]
+          },
+          "acceptedAnswers": [
+            "Cuaca dunia sangat dingin"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "hot_world",
+              "match": [
+                "Cuaca dunia sangat panas"
+              ]
+            },
+            {
+              "misconceptionId": "misread_name",
+              "match": [
+                "Kutub bebas daripada ais"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mengapakah zaman ini dinamakan Zaman Air Batu?",
+            "options": [
+              "Daratan luas dilitupi ais",
+              "Batu jatuh dari langit",
+              "Semua air laut mendidih"
+            ]
+          },
+          "acceptedAnswers": [
+            "Daratan luas dilitupi ais"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "hot_world",
+              "match": [
+                "Semua air laut mendidih"
+              ]
+            },
+            {
+              "misconceptionId": "misread_name",
+              "match": [
+                "Batu jatuh dari langit"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "glasier",
+        "glacier",
+        "glasir"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: names the thick moving land ice that spread during the Ice Age.",
+        "source": "Sejarah Tingkatan 1 Bab 2: Zaman Air Batu (susunan KSSM; KP2027 belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "too_general",
+          "match": [
+            "salji",
+            "ais",
+            "air batu"
+          ],
+          "hint": "Jawapan itu terlalu umum. Soalan meminta nama khas bagi ais tebal yang bergerak perlahan di atas daratan."
+        },
+        {
+          "misconceptionId": "floating_ice",
+          "match": [
+            "aisberg",
+            "bongkah ais",
+            "iceberg"
+          ],
+          "hint": "Itu ialah ais yang terapung di laut. Soalan bertanya tentang ais yang berada di atas daratan."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Ingat istilah bagi ais tebal di daratan yang bergerak sangat perlahan seperti sungai."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa2_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Pada Zaman Air Batu, sebahagian besar Eropah Utara dilitupi lapisan ais yang sangat tebal dan bergerak perlahan di atas daratan. Apakah nama lapisan ais ini? Taip satu perkataan."
+          },
+          "acceptedAnswers": [
+            "glasier",
+            "glacier",
+            "glasir"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "too_general",
+              "match": [
+                "salji",
+                "ais",
+                "air batu"
+              ]
+            },
+            {
+              "misconceptionId": "floating_ice",
+              "match": [
+                "aisberg",
+                "bongkah ais",
+                "iceberg"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa2_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Salji yang bertimbun di puncak gunung selama ratusan tahun menjadi mampat lalu membentuk sungai ais yang mengalir perlahan. Apakah nama sungai ais ini? Taip satu perkataan."
+          },
+          "acceptedAnswers": [
+            "glasier",
+            "glacier",
+            "glasir"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "too_general",
+              "match": [
+                "salji",
+                "ais",
+                "air batu"
+              ]
+            },
+            {
+              "misconceptionId": "floating_ice",
+              "match": [
+                "aisberg",
+                "bongkah ais",
+                "iceberg"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa3",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Sumatera, Jawa dan Borneo"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: locates the Sunda Shelf and the lands it joined.",
+        "source": "Sejarah Tingkatan 1 Bab 2: Zaman Air Batu (susunan KSSM; KP2027 belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "too_far",
+          "match": [
+            "Australia dan New Zealand",
+            "India dan Sri Lanka",
+            "Jepun dan Korea"
+          ],
+          "hint": "Kawasan itu terlalu jauh atau dipisahkan oleh laut yang dalam. Cari kawasan yang paling dekat dengan Semenanjung."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Pentas Sunda berada di sekitar Semenanjung. Lihat peta dan cari kawasan yang berjiran rapat dengannya."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pada Zaman Air Batu, seseorang boleh berjalan kaki dari Semenanjung Tanah Melayu ke ____ tanpa menyeberangi laut.",
+            "options": [
+              "Pulau Sumatera",
+              "Benua Australia",
+              "New Zealand"
+            ]
+          },
+          "acceptedAnswers": [
+            "Pulau Sumatera"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "too_far",
+              "match": [
+                "Benua Australia",
+                "New Zealand"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Kawasan laut manakah hari ini yang dahulu merupakan sebahagian daratan Pentas Sunda?",
+            "options": [
+              "Selat Melaka",
+              "Lautan Hindi",
+              "Lautan Pasifik"
+            ]
+          },
+          "acceptedAnswers": [
+            "Selat Melaka"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "too_far",
+              "match": [
+                "Lautan Hindi",
+                "Lautan Pasifik"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa4",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Q, R, P, S"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: orders the cause-and-effect chain from cold to exposed land.",
+        "source": "Sejarah Tingkatan 1 Bab 2: Zaman Air Batu (susunan KSSM; KP2027 belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "effect_first",
+          "match": [
+            "P, Q, R, S",
+            "S, P, R, Q"
+          ],
+          "hint": "Urutan itu meletakkan akibat sebelum sebabnya. Tanya: apa yang mesti berlaku dahulu supaya langkah seterusnya boleh berlaku?"
+        },
+        {
+          "misconceptionId": "ice_before_cold",
+          "match": [
+            "R, Q, S, P"
+          ],
+          "hint": "Ais tidak boleh terbentuk sebelum cuaca menjadi sejuk. Semak langkah pertama dalam urutan itu."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Mulakan dengan perubahan cuaca, kemudian fikir apa yang berlaku kepada air, laut dan akhirnya daratan."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Susun peristiwa ini mengikut urutan sebab dan akibat. K: Manusia dan haiwan boleh berjalan ke pulau jiran. L: Suhu bumi turun dengan banyak. M: Paras laut turun. N: Glasier di daratan menjadi semakin besar.",
+            "options": [
+              "L, N, M, K",
+              "K, M, N, L",
+              "N, L, K, M",
+              "M, L, N, K"
+            ]
+          },
+          "acceptedAnswers": [
+            "L, N, M, K"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "effect_first",
+              "match": [
+                "K, M, N, L",
+                "M, L, N, K"
+              ]
+            },
+            {
+              "misconceptionId": "ice_before_cold",
+              "match": [
+                "N, L, K, M"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Susun peristiwa ini mengikut urutan sebab dan akibat. W: Laluan darat terbentuk antara pulau. X: Air terkumpul sebagai ais di daratan. Y: Cuaca dunia menjadi dingin. Z: Lautan kehilangan banyak air.",
+            "options": [
+              "Y, X, Z, W",
+              "W, Z, X, Y",
+              "X, Y, W, Z",
+              "Z, W, Y, X"
+            ]
+          },
+          "acceptedAnswers": [
+            "Y, X, Z, W"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "effect_first",
+              "match": [
+                "W, Z, X, Y",
+                "Z, W, Y, X"
+              ]
+            },
+            {
+              "misconceptionId": "ice_before_cold",
+              "match": [
+                "X, Y, W, Z"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa5",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Pentas Sunda",
+        "Sundaland",
+        "Dataran Sunda",
+        "Benua Sunda",
+        "Paparan Sunda"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: names the exposed landmass of Southeast Asia (Sunda Shelf).",
+        "source": "Sejarah Tingkatan 1 Bab 2: Zaman Air Batu (susunan KSSM; KP2027 belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "other_shelf",
+          "match": [
+            "Pentas Sahul",
+            "Sahul"
+          ],
+          "hint": "Itu nama daratan purba lain yang lebih jauh ke timur. Fikir kawasan di sekitar Semenanjung."
+        },
+        {
+          "misconceptionId": "modern_name",
+          "match": [
+            "Asia Tenggara",
+            "Nusantara",
+            "Tanah Melayu"
+          ],
+          "hint": "Itu nama kawasan pada hari ini. Soalan meminta nama khas daratan purba yang kini berada di bawah laut."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Ingat istilah dua perkataan bagi daratan luas yang terdedah di sekitar Semenanjung semasa paras laut rendah."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa5_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Daratan purba yang dahulu menghubungkan Semenanjung Tanah Melayu dengan Pulau Borneo kini berada di dasar laut. Apakah nama daratan ini? Taip dua perkataan."
+          },
+          "acceptedAnswers": [
+            "Pentas Sunda",
+            "Sundaland",
+            "Dataran Sunda",
+            "Benua Sunda",
+            "Paparan Sunda"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "other_shelf",
+              "match": [
+                "Pentas Sahul",
+                "Sahul"
+              ]
+            },
+            {
+              "misconceptionId": "modern_name",
+              "match": [
+                "Asia Tenggara",
+                "Nusantara",
+                "Tanah Melayu"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa5_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Peta Zaman Air Batu menunjukkan satu daratan luas di bahagian barat rantau kita yang kini ditenggelami laut cetek. Apakah nama daratan itu? Taip dua perkataan."
+          },
+          "acceptedAnswers": [
+            "Pentas Sunda",
+            "Sundaland",
+            "Dataran Sunda",
+            "Benua Sunda",
+            "Paparan Sunda"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "other_shelf",
+              "match": [
+                "Pentas Sahul",
+                "Sahul"
+              ]
+            },
+            {
+              "misconceptionId": "modern_name",
+              "match": [
+                "Asia Tenggara",
+                "Nusantara",
+                "Tanah Melayu"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa6",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Dasar lautnya cetek"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: explains why only shallow sea floor was exposed when sea level fell.",
+        "source": "Sejarah Tingkatan 1 Bab 2: Zaman Air Batu (susunan KSSM; KP2027 belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_cause",
+          "match": [
+            "Kawasan itu tiada hujan",
+            "Ais menolak tanah ke atas"
+          ],
+          "hint": "Pilihan itu tidak sesuai. Fikirkan perubahan paras laut dan kedalaman laut di kawasan itu."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Fikirkan perubahan paras air laut dan bandingkan kedalaman dasar laut di kawasan-kawasan itu."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa6_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Semenanjung Tanah Melayu dan Borneo kini dipisahkan oleh laut. Mengapakah kedua-duanya pernah bersambung pada Zaman Air Batu?",
+            "options": [
+              "Paras laut lebih rendah",
+              "Borneo terapung ke barat",
+              "Laut dikeringkan manusia"
+            ]
+          },
+          "acceptedAnswers": [
+            "Paras laut lebih rendah"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_cause",
+              "match": [
+                "Borneo terapung ke barat",
+                "Laut dikeringkan manusia"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa6_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Apabila paras laut turun, kawasan manakah yang PALING mungkin menjadi daratan dahulu?",
+            "options": [
+              "Laut cetek dekat pantai",
+              "Lautan yang sangat dalam",
+              "Palung di dasar lautan"
+            ]
+          },
+          "acceptedAnswers": [
+            "Laut cetek dekat pantai"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_cause",
+              "match": [
+                "Lautan yang sangat dalam",
+                "Palung di dasar lautan"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Berjalan merentasi Pentas Sunda"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: explains animal and human migration over the exposed Sunda Shelf.",
+        "source": "Sejarah Tingkatan 1 Bab 2: Zaman Air Batu (susunan KSSM; KP2027 belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "no_land_route",
+          "match": [
+            "Berenang merentasi lautan dalam",
+            "Dibawa oleh kapal pedagang"
+          ],
+          "hint": "Pada zaman itu tiada kapal atau kenderaan, dan laut yang luas sukar diseberangi. Fikirkan keadaan daratan pada masa itu."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Ingat apa yang berlaku kepada dasar laut di sekitar Semenanjung semasa Zaman Air Batu, dan bagaimana ia membantu pergerakan."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Bagaimanakah manusia awal dapat sampai ke Borneo dari tanah besar pada Zaman Air Batu?",
+            "options": [
+              "Berjalan di atas daratan",
+              "Menaiki kapal terbang",
+              "Menaiki kapal api"
+            ]
+          },
+          "acceptedAnswers": [
+            "Berjalan di atas daratan"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "no_land_route",
+              "match": [
+                "Menaiki kapal terbang",
+                "Menaiki kapal api"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mengapakah banyak jenis haiwan di Sumatera sama dengan haiwan di Semenanjung Tanah Melayu?",
+            "options": [
+              "Dahulu daratannya bersambung",
+              "Dibawa oleh pedagang",
+              "Kebetulan semata-mata"
+            ]
+          },
+          "acceptedAnswers": [
+            "Dahulu daratannya bersambung"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "no_land_route",
+              "match": [
+                "Dibawa oleh pedagang",
+                "Kebetulan semata-mata"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "bulu",
+        "bulu tebal",
+        "rambut"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: adaptation to cold (thick fur, fat layer, clothing from animal skins).",
+        "source": "Sejarah Tingkatan 1 Bab 2: Zaman Air Batu (susunan KSSM; KP2027 belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_layer",
+          "match": [
+            "lemak",
+            "kulit"
+          ],
+          "hint": "Jawapan itu ialah cara lain untuk kekal panas. Baca semula soalan: di mana letaknya benda yang ditanya?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Fikir apa yang membantu tubuh kekal panas, dan baca dengan teliti di mana letaknya benda yang ditanya."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb2_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Beruang kutub dan mamot menyimpan haba badan dengan lapisan tebal di bawah kulit. Lapisan ini juga menjadi simpanan tenaga. Apakah lapisan itu? Taip satu perkataan."
+          },
+          "acceptedAnswers": [
+            "lemak",
+            "lapisan lemak"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_layer",
+              "match": [
+                "bulu",
+                "kulit"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb2_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Manusia awal menjahit kulit haiwan buruan untuk menutup badan mereka supaya tidak kesejukan. Apakah yang mereka hasilkan? Taip satu perkataan."
+          },
+          "acceptedAnswers": [
+            "pakaian",
+            "baju",
+            "pakaian kulit"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_layer",
+              "match": [
+                "bulu",
+                "lemak"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb3",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Mengikut haiwan buruan"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: early humans were hunter-gatherers who moved with their food sources.",
+        "source": "Sejarah Tingkatan 1 Bab 2: Zaman Air Batu (susunan KSSM; KP2027 belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "farming",
+          "match": [
+            "Membuka sawah padi baharu"
+          ],
+          "hint": "Pada zaman itu manusia belum bercucuk tanam. Fikir cara mereka mendapat makanan."
+        },
+        {
+          "misconceptionId": "modern_life",
+          "match": [
+            "Berniaga di bandar lain"
+          ],
+          "hint": "Pilihan itu menggambarkan kehidupan moden. Pada zaman itu belum ada bandar, pasar atau sekolah."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Fikir cara manusia awal mendapat makanan sebelum wujudnya pertanian, dan apa yang mereka perlukan untuk terus hidup."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Bagaimanakah manusia pada Zaman Air Batu mendapatkan makanan?",
+            "options": [
+              "Memburu dan mengumpul",
+              "Menanam padi di sawah",
+              "Membeli di pasar"
+            ]
+          },
+          "acceptedAnswers": [
+            "Memburu dan mengumpul"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "farming",
+              "match": [
+                "Menanam padi di sawah"
+              ]
+            },
+            {
+              "misconceptionId": "modern_life",
+              "match": [
+                "Membeli di pasar"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Sekumpulan manusia awal meninggalkan gua mereka dan bergerak ke lembah lain. Apakah sebab yang paling munasabah?",
+            "options": [
+              "Haiwan buruan sudah berpindah",
+              "Tanaman mereka sudah dituai",
+              "Sekolah baharu sudah dibuka"
+            ]
+          },
+          "acceptedAnswers": [
+            "Haiwan buruan sudah berpindah"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "farming",
+              "match": [
+                "Tanaman mereka sudah dituai"
+              ]
+            },
+            {
+              "misconceptionId": "modern_life",
+              "match": [
+                "Sekolah baharu sudah dibuka"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb4",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "pencairan",
+        "mencair",
+        "cair",
+        "peleburan",
+        "melebur",
+        "lebur"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: end of the Ice Age; glaciers melt as the Earth warms.",
+        "source": "Sejarah Tingkatan 1 Bab 2: Zaman Air Batu (susunan KSSM; KP2027 belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "opposite",
+          "match": [
+            "pembekuan",
+            "membeku",
+            "beku"
+          ],
+          "hint": "Itu proses yang berlawanan, iaitu air menjadi ais. Soalan bertanya tentang arah yang sebaliknya."
+        },
+        {
+          "misconceptionId": "evaporation",
+          "match": [
+            "penyejatan",
+            "menyejat",
+            "wap"
+          ],
+          "hint": "Penyejatan ialah air menjadi wap. Soalan bertanya tentang ais yang berubah."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Fikir tentang ketulan ais dalam gelas minuman pada hari yang panas. Apakah nama perubahan yang berlaku kepadanya?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb4_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Bongkah ais yang besar di kutub semakin mengecil kerana cuaca bertambah panas, dan airnya mengalir ke laut. Apakah nama proses ini? Taip satu perkataan."
+          },
+          "acceptedAnswers": [
+            "pencairan",
+            "mencair",
+            "cair",
+            "peleburan",
+            "melebur",
+            "lebur"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "opposite",
+              "match": [
+                "pembekuan",
+                "membeku",
+                "beku"
+              ]
+            },
+            {
+              "misconceptionId": "evaporation",
+              "match": [
+                "penyejatan",
+                "menyejat",
+                "wap"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb4_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Ketulan ais di dalam gelas minuman berubah menjadi air apabila diletakkan di bawah cahaya matahari. Apakah nama proses ini? Taip satu perkataan."
+          },
+          "acceptedAnswers": [
+            "pencairan",
+            "mencair",
+            "cair",
+            "peleburan",
+            "melebur",
+            "lebur"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "opposite",
+              "match": [
+                "pembekuan",
+                "membeku",
+                "beku"
+              ]
+            },
+            {
+              "misconceptionId": "evaporation",
+              "match": [
+                "penyejatan",
+                "menyejat",
+                "wap"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb5",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Ditenggelami air laut"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: rising sea level after the Ice Age drowned the Sunda Shelf and separated the islands.",
+        "source": "Sejarah Tingkatan 1 Bab 2: Zaman Air Batu (susunan KSSM; KP2027 belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_effect",
+          "match": [
+            "Menjadi gurun pasir",
+            "Dilitupi glasier",
+            "Menjadi gunung berapi"
+          ],
+          "hint": "Pilihan itu tidak berkaitan dengan kenaikan paras laut. Fikir apa yang dilakukan oleh air dari glasier kepada daratan yang rendah."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Ikut rantaian sebab dan akibat selepas bumi menjadi panas, langkah demi langkah, sehingga sampai kepada daratan."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb5_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Selepas Zaman Air Batu, Semenanjung Tanah Melayu terpisah daripada Sumatera oleh ____.",
+            "options": [
+              "Selat Melaka",
+              "Selat Tebrau",
+              "Laut Arab"
+            ]
+          },
+          "acceptedAnswers": [
+            "Selat Melaka"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_effect",
+              "match": [
+                "Selat Tebrau",
+                "Laut Arab"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb5_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mengapakah Borneo kini menjadi sebuah pulau dan tidak lagi bersambung dengan Semenanjung?",
+            "options": [
+              "Laut menenggelamkan daratan",
+              "Gempa bumi memotongnya",
+              "Manusia menggali terusan"
+            ]
+          },
+          "acceptedAnswers": [
+            "Laut menenggelamkan daratan"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_effect",
+              "match": [
+                "Gempa bumi memotongnya",
+                "Manusia menggali terusan"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb6",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Daratan penghubung tenggelam"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: rising seas cut land routes, so people later needed boats to move between islands.",
+        "source": "Sejarah Tingkatan 1 Bab 2: Zaman Air Batu (susunan KSSM; KP2027 belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "cold_again",
+          "match": [
+            "Cuaca menjadi terlalu sejuk"
+          ],
+          "hint": "Selepas zaman itu bumi menjadi lebih panas, bukan lebih sejuk."
+        },
+        {
+          "misconceptionId": "unrelated",
+          "match": [
+            "Gunung tinggi menghalang laluan"
+          ],
+          "hint": "Pilihan itu tidak berkaitan dengan perubahan paras laut. Bandingkan peta semasa dan selepas zaman itu."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Bandingkan rupa daratan semasa dan selepas Zaman Air Batu. Apakah yang berubah antara pulau-pulau?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb6_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Selepas paras laut naik, bagaimanakah manusia awal dapat berpindah dari satu pulau ke pulau lain?",
+            "options": [
+              "Menggunakan perahu atau rakit",
+              "Berjalan di atas ais laut",
+              "Menunggang kuda di jalan raya"
+            ]
+          },
+          "acceptedAnswers": [
+            "Menggunakan perahu atau rakit"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "cold_again",
+              "match": [
+                "Berjalan di atas ais laut"
+              ]
+            },
+            {
+              "misconceptionId": "unrelated",
+              "match": [
+                "Menunggang kuda di jalan raya"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb6_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mengapakah penduduk pulau-pulau di rantau kita perlu pandai belayar selepas Zaman Air Batu?",
+            "options": [
+              "Pulau-pulau dipisahkan laut",
+              "Laut menjadi beku",
+              "Gunung berapi menghalang jalan"
+            ]
+          },
+          "acceptedAnswers": [
+            "Pulau-pulau dipisahkan laut"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "cold_again",
+              "match": [
+                "Laut menjadi beku"
+              ]
+            },
+            {
+              "misconceptionId": "unrelated",
+              "match": [
+                "Gunung berapi menghalang jalan"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch1",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "Kawasan itu pernah menjadi daratan"
+      ],
+      "tutorNote": {
+        "rationale": "Stretch: uses evidence (Chapter 1 skill) to infer the Sunda Shelf was once dry land.",
+        "source": "Sejarah Tingkatan 1 Bab 2: Zaman Air Batu (susunan KSSM; KP2027 belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "weak_reason",
+          "match": [
+            "Laut itu dahulu jauh lebih dalam"
+          ],
+          "hint": "Pilihan itu tidak menerangkan bukti dengan baik. Tanya: apakah keadaan kawasan itu ketika bukti itu ditinggalkan?"
+        },
+        {
+          "misconceptionId": "not_possible",
+          "match": [
+            "Alat itu dibuat oleh hidupan laut"
+          ],
+          "hint": "Pilihan itu tidak munasabah. Fikir siapa yang boleh menghasilkan atau meninggalkan bukti itu."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Ingat perubahan paras laut semasa dan selepas Zaman Air Batu, kemudian fikir bagaimana bukti itu boleh berada di dasar laut."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Bayangkan tulang gajah purba ditemui di dasar laut antara Jawa dan Borneo. Apakah yang dapat disimpulkan?",
+            "options": [
+              "Gajah pernah berjalan di situ",
+              "Laut di situ tidak pernah berubah",
+              "Gajah itu hidup di dalam laut"
+            ]
+          },
+          "acceptedAnswers": [
+            "Gajah pernah berjalan di situ"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "weak_reason",
+              "match": [
+                "Laut di situ tidak pernah berubah"
+              ]
+            },
+            {
+              "misconceptionId": "not_possible",
+              "match": [
+                "Gajah itu hidup di dalam laut"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Seorang pengkaji berpendapat bahawa manusia awal pernah tinggal di kawasan yang kini menjadi dasar Laut China Selatan. Bukti manakah yang paling kuat menyokong pendapat ini?",
+            "options": [
+              "Artifak purba di dasar laut cetek",
+              "Peta moden rantau kita",
+              "Cerita rakyat tentang naga laut"
+            ]
+          },
+          "acceptedAnswers": [
+            "Artifak purba di dasar laut cetek"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "weak_reason",
+              "match": [
+                "Peta moden rantau kita"
+              ]
+            },
+            {
+              "misconceptionId": "not_possible",
+              "match": [
+                "Cerita rakyat tentang naga laut"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch2",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "pupus",
+        "telah pupus",
+        "kepupusan"
+      ],
+      "tutorNote": {
+        "rationale": "Stretch: links the end of the Ice Age (warming, habitat loss) to extinction of cold-adapted animals.",
+        "source": "Sejarah Tingkatan 1 Bab 2: Zaman Air Batu (susunan KSSM; KP2027 belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "moved",
+          "match": [
+            "berhijrah",
+            "hijrah",
+            "berpindah"
+          ],
+          "hint": "Jika spesies itu hanya berpindah, ia masih wujud di tempat lain. Baca semula: adakah ia masih ada di mana-mana?"
+        },
+        {
+          "misconceptionId": "adapted",
+          "match": [
+            "beradaptasi",
+            "adaptasi",
+            "menyesuaikan diri"
+          ],
+          "hint": "Spesies yang berjaya menyesuaikan diri masih hidup. Soalan menerangkan spesies yang sudah tiada."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Cari perkataan yang bermaksud sesuatu spesies sudah tiada lagi buat selama-lamanya."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch2_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Badak berbulu tebal pernah hidup di kawasan sejuk pada Zaman Air Batu. Hari ini, haiwan ini hanya diketahui melalui tulang dan lukisan gua purba. Apakah keadaan spesies ini sekarang? Taip satu perkataan."
+          },
+          "acceptedAnswers": [
+            "pupus",
+            "telah pupus",
+            "kepupusan"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "moved",
+              "match": [
+                "berhijrah",
+                "hijrah",
+                "berpindah"
+              ]
+            },
+            {
+              "misconceptionId": "adapted",
+              "match": [
+                "beradaptasi",
+                "adaptasi",
+                "menyesuaikan diri"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch2_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Sejenis rusa gergasi yang bertanduk sangat besar hidup di Eropah pada Zaman Air Batu, tetapi tiada lagi di dunia hari ini. Apakah perkataan bagi keadaan spesies ini? Taip satu perkataan."
+          },
+          "acceptedAnswers": [
+            "pupus",
+            "telah pupus",
+            "kepupusan"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "moved",
+              "match": [
+                "berhijrah",
+                "hijrah",
+                "berpindah"
+              ]
+            },
+            {
+              "misconceptionId": "adapted",
+              "match": [
+                "beradaptasi",
+                "adaptasi",
+                "menyesuaikan diri"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch3",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "Terdedah semasa, tenggelam selepas"
+      ],
+      "tutorNote": {
+        "rationale": "Stretch: contrasts conditions during and after the Ice Age (Parts A and B).",
+        "source": "Sejarah Tingkatan 1 Bab 2: Zaman Air Batu (susunan KSSM; KP2027 belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "swapped",
+          "match": [
+            "Tenggelam semasa, terdedah selepas"
+          ],
+          "hint": "Susunan itu terbalik. Ingat: semasa zaman itu ais paling banyak di daratan."
+        },
+        {
+          "misconceptionId": "no_change",
+          "match": [
+            "Sentiasa tenggelam",
+            "Sentiasa terdedah"
+          ],
+          "hint": "Pilihan itu tidak menunjukkan perubahan, sedangkan keadaan berubah apabila zaman itu berakhir."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Fikir dahulu tentang ais dan paras laut semasa zaman itu, kemudian apa yang berubah apabila bumi menjadi panas."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pilih pernyataan yang betul tentang glasier semasa dan selepas Zaman Air Batu.",
+            "options": [
+              "Luas semasa, menyusut selepas",
+              "Kecil semasa, meluas selepas",
+              "Saiznya tidak pernah berubah"
+            ]
+          },
+          "acceptedAnswers": [
+            "Luas semasa, menyusut selepas"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "swapped",
+              "match": [
+                "Kecil semasa, meluas selepas"
+              ]
+            },
+            {
+              "misconceptionId": "no_change",
+              "match": [
+                "Saiznya tidak pernah berubah"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pilih pernyataan yang betul tentang paras laut semasa dan selepas Zaman Air Batu.",
+            "options": [
+              "Rendah semasa, tinggi selepas",
+              "Tinggi semasa, rendah selepas",
+              "Sama sahaja sepanjang masa"
+            ]
+          },
+          "acceptedAnswers": [
+            "Rendah semasa, tinggi selepas"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "swapped",
+              "match": [
+                "Tinggi semasa, rendah selepas"
+              ]
+            },
+            {
+              "misconceptionId": "no_change",
+              "match": [
+                "Sama sahaja sepanjang masa"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz1",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "Dahulu ia sebahagian Pentas Sunda"
+      ],
+      "tutorNote": {
+        "rationale": "Transfer: reads a modern sea-floor map using the idea of the Sunda Shelf.",
+        "source": "Sejarah Tingkatan 1 Bab 2: Zaman Air Batu (susunan KSSM; KP2027 belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_link",
+          "match": [
+            "Ia terbentuk oleh gunung berapi",
+            "Ia tidak pernah berubah"
+          ],
+          "hint": "Pilihan itu tidak berkaitan dengan perubahan paras laut. Fikir keadaan kawasan itu semasa Zaman Air Batu."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Ingat apa yang berlaku kepada laut cetek di rantau ini semasa paras laut rendah."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva membaca bahawa Selat Melaka agak cetek berbanding Lautan Hindi. Apakah kaitannya dengan Zaman Air Batu?",
+            "options": [
+              "Ia pernah menjadi daratan",
+              "Ia dahulu lautan dalam",
+              "Ia digali oleh manusia"
+            ]
+          },
+          "acceptedAnswers": [
+            "Ia pernah menjadi daratan"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_link",
+              "match": [
+                "Ia dahulu lautan dalam",
+                "Ia digali oleh manusia"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali mendapati beberapa jenis ikan air tawar yang sama hidup di sungai di Sumatera dan di Borneo, walaupun kedua-dua pulau dipisahkan oleh laut. Apakah penjelasan yang berkaitan dengan Zaman Air Batu?",
+            "options": [
+              "Sungainya pernah bersambung",
+              "Ikan itu berenang di laut",
+              "Ikan itu dibawa angin"
+            ]
+          },
+          "acceptedAnswers": [
+            "Sungainya pernah bersambung"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_link",
+              "match": [
+                "Ikan itu berenang di laut",
+                "Ikan itu dibawa angin"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz2",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "naik",
+        "meningkat",
+        "tinggi",
+        "bertambah",
+        "semakin tinggi",
+        "menaik"
+      ],
+      "tutorNote": {
+        "rationale": "Transfer: applies the end-of-Ice-Age chain (land ice melts, sea level rises) to a present-day case.",
+        "source": "Sejarah Tingkatan 1 Bab 2: Zaman Air Batu (susunan KSSM; KP2027 belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "went_down",
+          "match": [
+            "turun",
+            "menurun",
+            "surut",
+            "rendah",
+            "berkurang"
+          ],
+          "hint": "Fikir semula: adakah air dimasukkan ke dalam laut atau diambil daripadanya?"
+        },
+        {
+          "misconceptionId": "no_change",
+          "match": [
+            "sama",
+            "tidak berubah",
+            "kekal"
+          ],
+          "hint": "Air yang masuk ke laut pasti memberi kesan. Fikir kesan itu kepada paras air."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Ingat apa yang berlaku kepada laut apabila glasier di daratan berubah menjadi air pada akhir Zaman Air Batu."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz2_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Mei Ling membaca bahawa pantai di sebuah pulau kecil semakin hampir dengan rumah penduduk kerana glasier di dunia semakin mencair. Apakah yang berlaku kepada paras laut di situ? Taip satu perkataan."
+          },
+          "acceptedAnswers": [
+            "naik",
+            "meningkat",
+            "tinggi",
+            "bertambah",
+            "semakin tinggi",
+            "menaik"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "went_down",
+              "match": [
+                "turun",
+                "menurun",
+                "surut",
+                "rendah",
+                "berkurang"
+              ]
+            },
+            {
+              "misconceptionId": "no_change",
+              "match": [
+                "sama",
+                "tidak berubah",
+                "kekal"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz2_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Siva meletakkan seketul ais besar di atas batu di dalam sebuah besen berisi air. Apabila ais itu cair dan mengalir ke dalam besen, apakah yang berlaku kepada paras air dalam besen? Taip satu perkataan."
+          },
+          "acceptedAnswers": [
+            "naik",
+            "meningkat",
+            "tinggi",
+            "bertambah",
+            "semakin tinggi",
+            "menaik"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "went_down",
+              "match": [
+                "turun",
+                "menurun",
+                "surut",
+                "rendah",
+                "berkurang"
+              ]
+            },
+            {
+              "misconceptionId": "no_change",
+              "match": [
+                "sama",
+                "tidak berubah",
+                "kekal"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz3",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "Kawasan yang sangat sejuk"
+      ],
+      "tutorNote": {
+        "rationale": "Transfer: reasons from an adaptation (thick fur) to the environment, and links Ice Age adaptations to today.",
+        "source": "Sejarah Tingkatan 1 Bab 2: Zaman Air Batu (susunan KSSM; KP2027 belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_purpose",
+          "match": [
+            "Hutan hujan tropika yang panas",
+            "Dasar laut yang dalam"
+          ],
+          "hint": "Pilihan itu tidak sesuai dengan cara makhluk itu menjaga suhu badan. Fikir semula tujuan lapisan yang tebal."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Fikir apakah gunanya lapisan tebal pada badan, dan dalam keadaan bagaimana ia diperlukan."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pendaki gunung yang tinggi memakai jaket tebal dan sarung tangan. Cara ini sama dengan manusia Zaman Air Batu yang memakai kulit haiwan. Apakah tujuannya?",
+            "options": [
+              "Melindungi badan daripada sejuk",
+              "Menyejukkan badan",
+              "Supaya dapat berlari laju"
+            ]
+          },
+          "acceptedAnswers": [
+            "Melindungi badan daripada sejuk"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_purpose",
+              "match": [
+                "Menyejukkan badan",
+                "Supaya dapat berlari laju"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Arnab di kawasan kutub mempunyai bulu putih yang tebal. Apakah fungsi bulu tebal itu?",
+            "options": [
+              "Mengekalkan haba badan",
+              "Menyejukkan badan",
+              "Membantunya berenang"
+            ]
+          },
+          "acceptedAnswers": [
+            "Mengekalkan haba badan"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_purpose",
+              "match": [
+                "Menyejukkan badan",
+                "Membantunya berenang"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz4",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "Pentas Sunda yang terdedah"
+      ],
+      "tutorNote": {
+        "rationale": "Transfer: compares a modern causeway with the Ice Age land bridge, and its later loss.",
+        "source": "Sejarah Tingkatan 1 Bab 2: Zaman Air Batu (susunan KSSM; KP2027 belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "not_then",
+          "match": [
+            "Glasier yang terapung",
+            "Jambatan kayu buatan manusia"
+          ],
+          "hint": "Pilihan itu tidak wujud atau tidak mungkin pada masa itu di rantau ini. Fikir apa yang muncul dan hilang apabila paras laut berubah."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Fikir apa yang menghubungkan dua kawasan semasa paras laut rendah, dan apa yang berlaku kepadanya kemudian."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Sekumpulan ahli kaji purba mahu mencari tapak kediaman manusia dari Zaman Air Batu di rantau ini. Selain di darat, di manakah lagi mereka patut mencari?",
+            "options": [
+              "Dasar laut yang cetek",
+              "Tengah lautan yang dalam",
+              "Puncak awan di langit"
+            ]
+          },
+          "acceptedAnswers": [
+            "Dasar laut yang cetek"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "not_then",
+              "match": [
+                "Tengah lautan yang dalam",
+                "Puncak awan di langit"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Seekor rusa boleh berjalan dari Semenanjung ke Jawa pada Zaman Air Batu, tetapi tidak hari ini. Apakah sebabnya?",
+            "options": [
+              "Laluan darat sudah tenggelam",
+              "Jawa kini terlalu sejuk",
+              "Rusa tidak lagi makan rumput"
+            ]
+          },
+          "acceptedAnswers": [
+            "Laluan darat sudah tenggelam"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "not_then",
+              "match": [
+                "Jawa kini terlalu sejuk",
+                "Rusa tidak lagi makan rumput"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "tb1",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "open_reflection"
+      ],
+      "tutorNote": {
+        "rationale": "Teach-back: student explains the chapter (Ice Age features, Sunda Shelf, migration and adaptation, end of the Ice Age) in own words.",
+        "source": "Sejarah Tingkatan 1 Bab 2: Zaman Air Batu (susunan KSSM; KP2027 belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Tiada jawapan salah. Terangkan langkah demi langkah dengan ayat anda sendiri dan beri sekurang-kurangnya satu contoh."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "tb1_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Bayangkan anda guru Sejarah. Terangkan kepada kelas bagaimana Zaman Air Batu mengubah peta rantau kita, dari mula hingga zaman itu berakhir.",
+            "clarification": "Dalam bahasa mudah: terangkan apa yang berlaku kepada suhu, ais dan paras laut, dan apa kesannya kepada daratan. Kemudian beri satu contoh cara haiwan atau manusia awal hidup atau berpindah pada zaman itu."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "tb1_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Ceritakan kepada adik anda mengapa haiwan dan manusia awal dapat berjalan ke pulau-pulau jiran pada Zaman Air Batu, dan mengapa hari ini mereka tidak dapat berbuat begitu.",
+            "clarification": "Dalam bahasa mudah: terangkan apa yang berlaku kepada suhu, ais dan paras laut, dan apa kesannya kepada daratan. Kemudian beri satu contoh cara haiwan atau manusia awal hidup atau berpindah pada zaman itu."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "rv1",
+      "tag": "retention",
+      "acceptedAnswers": [
+        "Suhu turun, ais bertambah, laut menyusut"
+      ],
+      "tutorNote": {
+        "rationale": "Retention: recalls the whole temperature, ice and sea-level chain from Parts A and B.",
+        "source": "Sejarah Tingkatan 1 Bab 2: Zaman Air Batu (susunan KSSM; KP2027 belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "broken_chain",
+          "match": [
+            "Suhu naik, ais bertambah, laut naik",
+            "Suhu turun, ais berkurang, laut naik"
+          ],
+          "hint": "Satu langkah dalam rantaian itu tidak sepadan dengan langkah sebelumnya. Semak setiap langkah: suhu, kemudian ais, kemudian laut."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Ingat: suhu mempengaruhi ais, ais mempengaruhi paras laut, dan paras laut mempengaruhi daratan."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "rv1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Apabila suhu bumi meningkat semula selepas Zaman Air Batu, apakah rantaian kesannya?",
+            "options": [
+              "Ais cair, laut naik, pulau terpisah",
+              "Ais bertambah, laut surut, pulau bersambung",
+              "Ais cair, laut surut, pulau bersambung"
+            ]
+          },
+          "acceptedAnswers": [
+            "Ais cair, laut naik, pulau terpisah"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "broken_chain",
+              "match": [
+                "Ais bertambah, laut surut, pulau bersambung",
+                "Ais cair, laut surut, pulau bersambung"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "rv1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Manusia awal dapat berjalan dari tanah besar ke Borneo pada Zaman Air Batu kerana ____.",
+            "options": [
+              "Ais bertambah dan laut menyusut",
+              "Ais cair dan laut naik",
+              "Gempa bumi menaikkan tanah"
+            ]
+          },
+          "acceptedAnswers": [
+            "Ais bertambah dan laut menyusut"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "broken_chain",
+              "match": [
+                "Ais cair dan laut naik",
+                "Gempa bumi menaikkan tanah"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
