@@ -1,0 +1,923 @@
+{
+  "lessonId": "s_bm_02",
+  "version": 1,
+  "curriculum": "KP2027",
+  "edition": "KP2027 BDBT Bahasa Melayu",
+  "yearLevel": "Tingkatan 1",
+  "subject": "Bahasa Melayu",
+  "language": "ms",
+  "spCode": "KP2027 BM Tingkatan 1 Tatabahasa (SP belum disahkan)",
+  "textbookRef": "Bahasa Melayu Tingkatan 1 (KP2027): Tatabahasa – kata hubung dan kata adjektif (unit belum disahkan)",
+  "title": "Kata Hubung dan Kata Adjektif",
+  "ui": {
+    "textSize": "normal",
+    "motion": "system"
+  },
+  "widgets": [
+    {
+      "id": "sentence-character-card",
+      "params": {
+        "language": "ms",
+        "segments": [
+          "Kata hubung: menyambungkan perkataan dan ayat",
+          "Cari hubungan antara dua bahagian dahulu",
+          "Kata adjektif: menerangkan kata nama",
+          "Satu kata adjektif, satu penanda darjah"
+        ]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "wu1",
+      "role": "diagnostic",
+      "preStep": "Kata kerja menunjukkan perbuatan. Kata nama menamakan orang, tempat dan benda.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Manakah perkataan yang merupakan kata kerja?",
+        "options": [
+          "pensel",
+          "berlari",
+          "doktor"
+        ],
+        "support": {
+          "audioText": "Manakah perkataan yang merupakan kata kerja?",
+          "englishGuide": "Which word is a verb (an action word)?",
+          "glossary": [
+            {
+              "term": "kata kerja",
+              "en": "verb"
+            },
+            {
+              "term": "perkataan",
+              "en": "word"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Memanaskan badan: ingat apa yang anda sudah tahu.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "wu2",
+      "role": "diagnostic",
+      "preStep": "Perkataan berlawan ialah pasangan yang maksudnya bertentangan, contohnya \"tua\" dan \"muda\".",
+      "prompt": {
+        "kind": "text",
+        "text": "Apakah perkataan yang berlawan maksud dengan \"mahal\"? Taip satu perkataan.",
+        "support": {
+          "audioText": "Apakah perkataan yang berlawan maksud dengan \"mahal\"? Taip satu perkataan.",
+          "englishGuide": "Type the word that means the opposite of \"mahal\" (expensive). Type one word.",
+          "glossary": [
+            {
+              "term": "berlawan maksud",
+              "en": "opposite in meaning"
+            },
+            {
+              "term": "mahal",
+              "en": "expensive"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Memanaskan badan: ingat apa yang anda sudah tahu.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "wu3",
+      "role": "diagnostic",
+      "preStep": "Ayat lengkap memberitahu dua perkara: siapa pelakunya, dan apa perbuatannya.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Manakah ayat yang lengkap?",
+        "options": [
+          "Murid itu membaca.",
+          "Di dalam kelas tadi.",
+          "Murid kelas itu."
+        ],
+        "support": {
+          "audioText": "Manakah ayat yang lengkap?",
+          "englishGuide": "Which one is a complete sentence?",
+          "glossary": [
+            {
+              "term": "ayat lengkap",
+              "en": "complete sentence"
+            },
+            {
+              "term": "kelas",
+              "en": "class"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Memanaskan badan: ingat apa yang anda sudah tahu.",
+          "params": {
+            "scene": "library"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa1",
+      "role": "practice",
+      "preStep": "Idea: Kata hubung menyambungkan perkataan atau ayat. Kata hubung gabungan menyambungkan bahagian yang setara: dan (tambahan), atau (pilihan), tetapi (berlawanan), sambil (dua perbuatan serentak). Kata hubung pancangan menambah keterangan: kerana (sebab), supaya (tujuan), jika (syarat), apabila (masa), walaupun (percanggahan).\n\nKenapa penting: Kata hubung yang tepat membuat karangan anda lancar. Kata hubung yang salah boleh menukar maksud ayat.\n\nContoh 1: \"Kakak tidur awal ___ kakak mengantuk.\" Langkah 1: Baca kedua-dua bahagian. Langkah 2: Cari hubungannya. Mengantuk ialah sebab. Langkah 3: Pilih kata hubung sebab. Ayatnya: Kakak tidur awal kerana kakak mengantuk.\n\nContoh 2: \"Ayah membaja pokok ___ pokok itu subur.\" Langkah 1: Pokok yang subur ialah hasil yang ayah mahu. Langkah 2: Hasil yang dimahukan ialah tujuan. Langkah 3: Ayatnya: Ayah membaja pokok supaya pokok itu subur.\n\nContoh 3: \"Kedai itu kecil ___ barangnya banyak.\" Kecil dan banyak ialah dua hal yang berlawanan. Ayatnya: Kedai itu kecil tetapi barangnya banyak.\n\nAwas: Jangan guna \"walaupun\" dan \"tetapi\" untuk percanggahan yang sama. Salah: \"Walaupun hari hujan, tetapi dia datang.\" Betul: \"Walaupun hari hujan, dia datang.\"",
+      "prompt": {
+        "kind": "choice",
+        "text": "Siva makan roti. Siva juga minum susu. Manakah ayat yang menggabungkan dua ayat itu dengan betul?",
+        "options": [
+          "Siva makan roti atau minum susu.",
+          "Siva makan roti kerana minum susu.",
+          "Siva makan roti dan minum susu."
+        ],
+        "support": {
+          "audioText": "Siva makan roti. Siva juga minum susu. Manakah ayat yang menggabungkan dua ayat itu dengan betul?",
+          "englishGuide": "Siva eats bread. Siva also drinks milk. Which sentence joins the two sentences correctly?",
+          "glossary": [
+            {
+              "term": "menggabungkan",
+              "en": "to join"
+            },
+            {
+              "term": "juga",
+              "en": "also"
+            },
+            {
+              "term": "dengan betul",
+              "en": "correctly"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian A: sambungkan ayat mengikut maksudnya.",
+          "params": {
+            "scene": "canteen"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa2",
+      "role": "practice",
+      "preStep": "\"Sambil\" menyambungkan dua perbuatan yang dibuat pada masa yang sama. Lihat jenis perkataan yang boleh datang selepasnya.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Manakah sambungan yang sesuai: \"Kakak menyapu lantai sambil ____.\"?",
+        "options": [
+          "penyapu baharu",
+          "mendengar lagu",
+          "pagi tadi"
+        ],
+        "support": {
+          "audioText": "Manakah sambungan yang sesuai: \"Kakak menyapu lantai sambil ____.\"?",
+          "englishGuide": "Which continuation fits: \"Kakak menyapu lantai sambil ____.\"? (\"Sister sweeps the floor while ____.\")",
+          "glossary": [
+            {
+              "term": "sambungan",
+              "en": "continuation"
+            },
+            {
+              "term": "menyapu lantai",
+              "en": "to sweep the floor"
+            },
+            {
+              "term": "sambil",
+              "en": "while (doing two things)"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian A: sambungkan ayat mengikut maksudnya.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa3",
+      "role": "practice",
+      "preStep": "Tanya diri: adakah kedua-dua benda itu diambil, dan adakah kedua-duanya berlawanan? Kemudian pilih kata hubung gabungan yang sesuai.",
+      "prompt": {
+        "kind": "text",
+        "text": "Taip satu kata hubung yang menunjukkan pilihan: \"Anda boleh pilih satu sahaja: nasi ____ mi.\"",
+        "support": {
+          "audioText": "Taip satu kata hubung yang menunjukkan pilihan: \"Anda boleh pilih satu sahaja: nasi ____ mi.\"",
+          "englishGuide": "Type one conjunction that shows a choice: \"You may choose only one: rice ____ noodles.\"",
+          "glossary": [
+            {
+              "term": "kata hubung",
+              "en": "conjunction"
+            },
+            {
+              "term": "pilihan",
+              "en": "choice"
+            },
+            {
+              "term": "satu sahaja",
+              "en": "only one"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian A: sambungkan ayat mengikut maksudnya.",
+          "params": {
+            "scene": "canteen"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa4",
+      "role": "practice",
+      "preStep": "Sebab ialah perkara yang mendorong sesuatu perbuatan. Tujuan ialah hasil yang diharapkan daripada perbuatan itu.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Adik membawa payung. Sebabnya: hujan turun. Manakah ayat yang sama maksudnya?",
+        "options": [
+          "Adik membawa payung supaya hujan turun.",
+          "Adik membawa payung kerana hujan turun.",
+          "Adik membawa payung walaupun hujan turun."
+        ],
+        "support": {
+          "audioText": "Adik membawa payung. Sebabnya: hujan turun. Manakah ayat yang sama maksudnya?",
+          "englishGuide": "My little brother brings an umbrella. The reason: it is raining. Which sentence has the same meaning?",
+          "glossary": [
+            {
+              "term": "payung",
+              "en": "umbrella"
+            },
+            {
+              "term": "sebabnya",
+              "en": "the reason"
+            },
+            {
+              "term": "sama maksudnya",
+              "en": "same meaning"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian A: sambungkan ayat mengikut maksudnya.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa5",
+      "role": "practice",
+      "preStep": "Syarat ialah perkara yang belum pasti berlaku. Perkara lain bergantung pada syarat itu.",
+      "prompt": {
+        "kind": "text",
+        "text": "Taip satu kata hubung yang menyatakan syarat: \"Esok mungkin hujan. ____ hujan turun, perlawanan akan dibatalkan.\"",
+        "support": {
+          "audioText": "Taip satu kata hubung yang menyatakan syarat: \"Esok mungkin hujan. ____ hujan turun, perlawanan akan dibatalkan.\"",
+          "englishGuide": "Type one conjunction that states a condition: \"It may rain tomorrow. ____ it rains, the match will be cancelled.\"",
+          "glossary": [
+            {
+              "term": "syarat",
+              "en": "condition"
+            },
+            {
+              "term": "mungkin",
+              "en": "maybe"
+            },
+            {
+              "term": "dibatalkan",
+              "en": "cancelled"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian A: sambungkan ayat mengikut maksudnya.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa6",
+      "role": "practice",
+      "preStep": "Untuk satu percanggahan, satu kata hubung sudah cukup. Kira kata hubung dalam setiap ayat.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Ali letih. Ali tetap berlatih. Manakah ayat gabungan yang betul?",
+        "options": [
+          "Walaupun letih, Ali tetap berlatih.",
+          "Walaupun letih, tetapi Ali tetap berlatih.",
+          "Supaya letih, Ali tetap berlatih."
+        ],
+        "support": {
+          "audioText": "Ali letih. Ali tetap berlatih. Manakah ayat gabungan yang betul?",
+          "englishGuide": "Ali is tired. Ali still trains. Which combined sentence is correct?",
+          "glossary": [
+            {
+              "term": "letih",
+              "en": "tired"
+            },
+            {
+              "term": "tetap",
+              "en": "still"
+            },
+            {
+              "term": "ayat gabungan",
+              "en": "combined sentence"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian A: sambungkan ayat mengikut maksudnya.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb1",
+      "role": "practice",
+      "preStep": "Idea: Kata adjektif menerangkan kata nama. Kata ini memberitahu keadaan atau rupa orang, tempat atau benda. Antara jenisnya: sifat (sopan), warna (kelabu), ukuran (rendah), bentuk (lonjong), perasaan (bimbang) dan pancaindera (wangi).\n\nKenapa penting: Kata adjektif membuat pembaca dapat membayangkan cerita anda dengan jelas.\n\nContoh 1: Cari kata adjektif dalam \"Kakak menjahit langsir kelabu.\" Langkah 1: \"Menjahit\" ialah perbuatan. Langkah 2: \"Kakak\" dan \"langsir\" ialah nama orang dan benda. Langkah 3: \"Kelabu\" menerangkan langsir, jadi inilah kata adjektif. Uji dengan \"sangat\": \"sangat sopan\" boleh, tetapi \"sangat langsir\" tidak boleh.\n\nContoh 2: Bandingkan kenderaan. Dua benda: guna \"lebih ... daripada\". Van lebih besar daripada kereta. Tiga benda atau lebih: guna \"paling\" atau imbuhan \"ter-\". Lori paling besar. Lori kenderaan terbesar.\n\nContoh 3: Kuatkan maksud \"sejuk\". Kata \"terlalu\" mesti di hadapan: terlalu sejuk. Kata \"sekali\" mesti di belakang: sejuk sekali. Kata \"sangat\" biasanya di hadapan: sangat sejuk.\n\nAwas: Jangan guna dua penanda darjah untuk satu kata adjektif. Salah: \"sangat sejuk sekali\" dan \"paling terbesar\". Betul: \"sangat sejuk\" dan \"terbesar\". Pilih satu sahaja.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Manakah perkataan yang merupakan kata adjektif?",
+        "options": [
+          "pasar",
+          "membaca",
+          "rajin"
+        ],
+        "support": {
+          "audioText": "Manakah perkataan yang merupakan kata adjektif?",
+          "englishGuide": "Which word is an adjective (a describing word)?",
+          "glossary": [
+            {
+              "term": "kata adjektif",
+              "en": "adjective"
+            },
+            {
+              "term": "perkataan",
+              "en": "word"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian B: kata yang menerangkan orang, tempat dan benda.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb2",
+      "role": "practice",
+      "preStep": "Untuk mencari jenis kata adjektif, tanya: adakah kata itu tentang isi hati, rupa, saiz atau perangai?",
+      "prompt": {
+        "kind": "choice",
+        "text": "Manakah kumpulan yang mengandungi kata adjektif perasaan sahaja?",
+        "options": [
+          "ungu, hijau, kuning",
+          "gembira, sedih, rindu",
+          "jujur, sombong, cermat"
+        ],
+        "support": {
+          "audioText": "Manakah kumpulan yang mengandungi kata adjektif perasaan sahaja?",
+          "englishGuide": "Which group contains only adjectives of feeling?",
+          "glossary": [
+            {
+              "term": "kumpulan",
+              "en": "group"
+            },
+            {
+              "term": "perasaan",
+              "en": "feeling"
+            },
+            {
+              "term": "sahaja",
+              "en": "only"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian B: kata yang menerangkan orang, tempat dan benda.",
+          "params": {
+            "scene": "library"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb3",
+      "role": "practice",
+      "preStep": "Kata adjektif pancaindera menerangkan apa yang kita lihat, dengar, hidu, sentuh dan rasa. Soalan ini tentang rasa di lidah.",
+      "prompt": {
+        "kind": "text",
+        "text": "Taip satu kata adjektif rasa: \"Teh ini ada terlalu banyak gula. Rasanya terlalu ____.\"",
+        "support": {
+          "audioText": "Taip satu kata adjektif rasa: \"Teh ini ada terlalu banyak gula. Rasanya terlalu ____.\"",
+          "englishGuide": "Type one adjective of taste: \"This tea has too much sugar. It tastes too ____.\"",
+          "glossary": [
+            {
+              "term": "terlalu banyak",
+              "en": "too much"
+            },
+            {
+              "term": "rasanya",
+              "en": "its taste"
+            },
+            {
+              "term": "kata adjektif rasa",
+              "en": "taste adjective"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian B: kata yang menerangkan orang, tempat dan benda.",
+          "params": {
+            "scene": "canteen"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb4",
+      "role": "practice",
+      "preStep": "Kira dahulu bilangan yang dibandingkan. Kemudian semak nombor untuk mengetahui yang mana melebihi yang satu lagi.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Ketinggian Ali 150 cm. Ketinggian Siva 160 cm. Manakah ayat yang betul?",
+        "options": [
+          "Ali lebih tinggi daripada Siva.",
+          "Siva lebih tinggi daripada Ali.",
+          "Siva paling tinggi daripada Ali."
+        ],
+        "support": {
+          "audioText": "Ketinggian Ali 150 cm. Ketinggian Siva 160 cm. Manakah ayat yang betul?",
+          "englishGuide": "Ali's height is 150 cm. Siva's height is 160 cm. Which sentence is correct?",
+          "glossary": [
+            {
+              "term": "ketinggian",
+              "en": "height"
+            },
+            {
+              "term": "betul",
+              "en": "correct"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian B: kata yang menerangkan orang, tempat dan benda.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb5",
+      "role": "practice",
+      "preStep": "Imbuhan \"ter-\" dicantumkan terus pada kata adjektif. Tiada ruang kosong dan tiada tanda sempang.",
+      "prompt": {
+        "kind": "text",
+        "text": "\"Bukit Jati paling tinggi di daerah ini.\" Guna imbuhan \"ter-\" untuk menggantikan \"paling tinggi\". Taip satu perkataan.",
+        "support": {
+          "audioText": "\"Bukit Jati paling tinggi di daerah ini.\" Guna imbuhan \"ter-\" untuk menggantikan \"paling tinggi\". Taip satu perkataan.",
+          "englishGuide": "Use the prefix \"ter-\" to replace the two words \"paling tinggi\". Type one word.",
+          "glossary": [
+            {
+              "term": "imbuhan",
+              "en": "affix"
+            },
+            {
+              "term": "menggantikan",
+              "en": "to replace"
+            },
+            {
+              "term": "bukit",
+              "en": "hill"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian B: kata yang menerangkan orang, tempat dan benda.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb6",
+      "role": "practice",
+      "preStep": "Cari semua penanda darjah dalam setiap ayat. Semak bilangannya dan juga kedudukannya.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Manakah ayat tentang sup yang betul tatabahasanya?",
+        "options": [
+          "Sup itu sangat panas.",
+          "Sup itu sangat panas sekali.",
+          "Sup itu sekali panas."
+        ],
+        "support": {
+          "audioText": "Manakah ayat tentang sup yang betul tatabahasanya?",
+          "englishGuide": "Which sentence about the soup is grammatically correct?",
+          "glossary": [
+            {
+              "term": "sup",
+              "en": "soup"
+            },
+            {
+              "term": "tatabahasa",
+              "en": "grammar"
+            },
+            {
+              "term": "panas",
+              "en": "hot"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian B: kata yang menerangkan orang, tempat dan benda.",
+          "params": {
+            "scene": "canteen"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch1",
+      "role": "stretch",
+      "preStep": "Semak dua perkara: maksud kata hubung, kemudian bilangan penanda darjah.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Manakah ayat tentang baju yang tiada kesalahan?",
+        "options": [
+          "Baju itu cantik supaya terlalu ketat.",
+          "Baju itu cantik tetapi terlalu ketat sekali.",
+          "Baju itu cantik tetapi terlalu ketat.",
+          "Baju itu cantik supaya terlalu ketat sekali."
+        ],
+        "support": {
+          "audioText": "Manakah ayat tentang baju yang tiada kesalahan?",
+          "englishGuide": "Which sentence about the shirt has no mistakes?",
+          "glossary": [
+            {
+              "term": "ketat",
+              "en": "tight"
+            },
+            {
+              "term": "tiada kesalahan",
+              "en": "no mistakes"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Cabaran: ambil masa dan semak setiap langkah.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch2",
+      "role": "stretch",
+      "preStep": "Gantikan perkataan dalam kurungan. Baca seluruh ayat: bahagian kedua ialah hasil yang diharapkan.",
+      "prompt": {
+        "kind": "text",
+        "text": "Kata hubung dalam kurungan salah: \"Mei Ling menyimpan wang (tetapi) dia dapat membeli basikal baharu.\" Taip satu kata hubung yang menyatakan tujuan.",
+        "support": {
+          "audioText": "Kata hubung dalam kurungan salah: \"Mei Ling menyimpan wang (tetapi) dia dapat membeli basikal baharu.\" Taip satu kata hubung yang menyatakan tujuan.",
+          "englishGuide": "The conjunction in brackets is wrong. Type one conjunction that states a purpose: \"Mei Ling saves money (but) she can buy a new bicycle.\"",
+          "glossary": [
+            {
+              "term": "kurungan",
+              "en": "brackets"
+            },
+            {
+              "term": "tujuan",
+              "en": "purpose"
+            },
+            {
+              "term": "menyimpan wang",
+              "en": "to save money"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Cabaran: ambil masa dan semak setiap langkah.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch3",
+      "role": "stretch",
+      "preStep": "Kata hubung menyambungkan dua bahagian ayat. Kata adjektif menerangkan kata nama. Cari satu demi satu.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Baca: \"Beg itu lusuh tetapi Ali masih menggunakannya.\" Manakah pasangan yang mengikut urutan ini: kata hubung, kata adjektif?",
+        "options": [
+          "lusuh, tetapi",
+          "tetapi, lusuh",
+          "tetapi, menggunakannya",
+          "beg, lusuh"
+        ],
+        "support": {
+          "audioText": "Baca: \"Beg itu lusuh tetapi Ali masih menggunakannya.\" Manakah pasangan yang mengikut urutan ini: kata hubung, kata adjektif?",
+          "englishGuide": "Read: \"Beg itu lusuh tetapi Ali masih menggunakannya.\" Which pair follows this order: conjunction, then adjective?",
+          "glossary": [
+            {
+              "term": "pasangan",
+              "en": "pair"
+            },
+            {
+              "term": "urutan",
+              "en": "order"
+            },
+            {
+              "term": "lusuh",
+              "en": "worn out"
+            },
+            {
+              "term": "menggunakannya",
+              "en": "uses it"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Cabaran: ambil masa dan semak setiap langkah.",
+          "params": {
+            "scene": "library"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz1",
+      "role": "transfer",
+      "preStep": "Peraturan sering memberitahu bila sesuatu perlu dibuat. Cari hubungan masa antara dua bahagian.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Siva menulis peraturan perpustakaan. Manakah ayat yang menggunakan kata hubung yang betul?",
+        "options": [
+          "Pulangkan buku supaya anda selesai membacanya.",
+          "Pulangkan buku apabila anda selesai membacanya.",
+          "Pulangkan buku tetapi anda selesai membacanya."
+        ],
+        "support": {
+          "audioText": "Siva menulis peraturan perpustakaan. Manakah ayat yang menggunakan kata hubung yang betul?",
+          "englishGuide": "Siva writes a library rule. Which sentence uses the correct conjunction?",
+          "glossary": [
+            {
+              "term": "peraturan",
+              "en": "rule"
+            },
+            {
+              "term": "perpustakaan",
+              "en": "library"
+            },
+            {
+              "term": "kata hubung",
+              "en": "conjunction"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Kuiz bab: tunjukkan apa yang anda pelajari hari ini.",
+          "params": {
+            "scene": "library"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz2",
+      "role": "transfer",
+      "preStep": "Kira bilangan yang dibandingkan dahulu. Kemudian pilih penanda darjah yang sesuai dengan bilangan itu.",
+      "prompt": {
+        "kind": "text",
+        "text": "Ikan A 1 kg, ikan B 2 kg dan ikan C 5 kg. Lengkapkan dengan satu perkataan: \"Antara semua ikan itu, ikan C yang ____ berat.\"",
+        "support": {
+          "audioText": "Ikan A 1 kg, ikan B 2 kg dan ikan C 5 kg. Lengkapkan dengan satu perkataan: \"Antara semua ikan itu, ikan C yang ____ berat.\"",
+          "englishGuide": "Fish A weighs 1 kg, fish B weighs 2 kg and fish C weighs 5 kg. Type one word: \"Among all these fish, fish C is the ____ berat (heavy).\"",
+          "glossary": [
+            {
+              "term": "antara semua",
+              "en": "among all"
+            },
+            {
+              "term": "ikan",
+              "en": "fish"
+            },
+            {
+              "term": "berat",
+              "en": "heavy"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Kuiz bab: tunjukkan apa yang anda pelajari hari ini.",
+          "params": {
+            "scene": "canteen"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz3",
+      "role": "transfer",
+      "preStep": "Baca dua jenis maklumat yang diminta. Ayat yang betul mesti ada kedua-duanya.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Siva kehilangan beg. Cikgu bertanya tentang warna dan saiznya. Manakah ayat yang memberi kedua-dua maklumat?",
+        "options": [
+          "Beg saya hijau dan besar.",
+          "Beg saya hijau dan cantik.",
+          "Beg saya kotor dan besar."
+        ],
+        "support": {
+          "audioText": "Siva kehilangan beg. Cikgu bertanya tentang warna dan saiznya. Manakah ayat yang memberi kedua-dua maklumat?",
+          "englishGuide": "Siva lost a bag. The teacher asks about its colour and size. Which sentence gives both pieces of information?",
+          "glossary": [
+            {
+              "term": "kehilangan",
+              "en": "to lose something"
+            },
+            {
+              "term": "warna",
+              "en": "colour"
+            },
+            {
+              "term": "saiz",
+              "en": "size"
+            },
+            {
+              "term": "maklumat",
+              "en": "information"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Kuiz bab: tunjukkan apa yang anda pelajari hari ini.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz4",
+      "role": "transfer",
+      "preStep": "Baca setiap ayat seperti seorang penyunting. Cari kata yang tidak perlu dan buangnya dalam fikiran anda.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Ali menulis ulasan restoran. Manakah ayat yang tiada kesalahan tatabahasa?",
+        "options": [
+          "Nasi itu sangat sedap sekali walaupun harganya murah.",
+          "Walaupun harganya murah, tetapi nasi itu sedap.",
+          "Nasi itu sangat sedap walaupun harganya murah."
+        ],
+        "support": {
+          "audioText": "Ali menulis ulasan restoran. Manakah ayat yang tiada kesalahan tatabahasa?",
+          "englishGuide": "Ali writes a restaurant review. Which sentence has no grammar mistake?",
+          "glossary": [
+            {
+              "term": "ulasan",
+              "en": "review"
+            },
+            {
+              "term": "restoran",
+              "en": "restaurant"
+            },
+            {
+              "term": "kesalahan tatabahasa",
+              "en": "grammar mistake"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Kuiz bab: tunjukkan apa yang anda pelajari hari ini.",
+          "params": {
+            "scene": "canteen"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "tb1",
+      "role": "transfer",
+      "preStep": "Bayangkan anda sedang mengajar seorang rakan. Gunakan contoh anda sendiri.",
+      "prompt": {
+        "kind": "reflection",
+        "text": "Terangkan dengan perkataan sendiri cara memilih kata hubung yang sesuai dan cara menggunakan kata adjektif untuk membandingkan benda.",
+        "clarification": "Dalam bahasa mudah: tulis satu ayat yang ada kata hubung dan terangkan sebab anda memilihnya. Kemudian beri satu kata adjektif dan tunjukkan cara membandingkan dua atau tiga benda dengannya.",
+        "support": {
+          "audioText": "Terangkan dengan perkataan sendiri cara memilih kata hubung yang sesuai dan cara menggunakan kata adjektif untuk membandingkan benda.",
+          "englishGuide": "Explain in your own words how to choose a suitable conjunction and how to use adjectives to compare things.",
+          "glossary": [
+            {
+              "term": "kata hubung",
+              "en": "conjunction"
+            },
+            {
+              "term": "kata adjektif",
+              "en": "adjective"
+            },
+            {
+              "term": "membandingkan",
+              "en": "to compare"
+            },
+            {
+              "term": "perkataan sendiri",
+              "en": "own words"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Ajar semula: terangkan dengan perkataan anda sendiri.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "rv1",
+      "role": "retention",
+      "preStep": "Ulang kaji: cari hubungan antara dua maklumat. Kemudian kira penanda darjah dalam ayat.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Rumah Siva jauh. Siva sampai awal. Manakah ayat yang menggabungkan maklumat itu dengan betul?",
+        "options": [
+          "Rumah Siva sangat jauh sekali tetapi dia sampai awal.",
+          "Rumah Siva sangat jauh tetapi dia sampai awal.",
+          "Rumah Siva sangat jauh supaya dia sampai awal."
+        ],
+        "support": {
+          "audioText": "Rumah Siva jauh. Siva sampai awal. Manakah ayat yang menggabungkan maklumat itu dengan betul?",
+          "englishGuide": "Siva's house is far. Siva arrives early. Which sentence joins the two pieces of information correctly?",
+          "glossary": [
+            {
+              "term": "maklumat",
+              "en": "information"
+            },
+            {
+              "term": "menggabungkan",
+              "en": "to join"
+            },
+            {
+              "term": "jauh",
+              "en": "far"
+            },
+            {
+              "term": "awal",
+              "en": "early"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Ulang kaji: kata hubung dan kata adjektif.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -394,7 +394,7 @@
     {
       "questionId": "q4_prac",
       "role": "practice",
-      "preStep": "Find the true head subject: \"The list of rules\" is singular (\"list\").",
+      "preStep": "Look at the word before \"of\". Is it one thing, or more than one?",
       "prompt": {
         "kind": "choice",
         "text": "The list of lab safety rules ____ posted beside the workshop door.",

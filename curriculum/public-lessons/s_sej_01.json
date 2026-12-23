@@ -587,7 +587,7 @@
     {
       "questionId": "q2_prac",
       "role": "practice",
-      "preStep": "Fikirkan singkatan bagi zaman sebelum kelahiran Nabi Isa AS.",
+      "preStep": "Lukis garis masa. SM dan M ialah dua bahagian masa. Bahagian manakah yang datang dahulu?",
       "prompt": {
         "kind": "choice",
         "text": "Apakah maksud singkatan \"SM\" dalam garis masa sejarah?",

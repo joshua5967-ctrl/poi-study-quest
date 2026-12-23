@@ -105,9 +105,9 @@ export const LESSON_EXAMPLES:Record<string,LessonExampleSet>={
       {
         angle:'Pizza Slices',
         readCue:'Check if two fractions cover the same amount.',
-        readExample:'2/5 = 4/10 (same size portion, just smaller slices)',
+        readExample:'1/6 = 2/12 (same size portion, just smaller slices)',
         pictureCue:'Picture two same-size pizzas.',
-        pictureExample:'🍕 Pizza A has 2 slices out of 5. Pizza B is cut into 10 slices — 4 slices cover the exact same amount!',
+        pictureExample:'🍕 Pizza A has 1 slice out of 6. Pizza B is cut into 12 slices — 2 slices cover the exact same amount!',
         tellCue:'Say it in one simple sentence.',
         tellExample:'"Cutting equal slices into smaller pieces keeps the total amount the same."'
       },
@@ -123,9 +123,9 @@ export const LESSON_EXAMPLES:Record<string,LessonExampleSet>={
       {
         angle:'Water Bottle',
         readCue:'Compare the shaded height of the whole bar.',
-        readExample:'2/3 = 4/6 (both reach the same water line)',
+        readExample:'3/7 = 6/14 (both reach the same water line)',
         pictureCue:'Picture two twin bottles filled to the same mark.',
-        pictureExample:'💧 Bottle 1 has 3 marks (filled to 2). Bottle 2 has 6 marks (filled to 4). Same water!',
+        pictureExample:'💧 Bottle 1 has 7 marks (filled to 3). Bottle 2 has 14 marks (filled to 6). Same water!',
         tellCue:'Say it in one simple sentence.',
         tellExample:'"Two fractions are equal if they fill up the exact same part of the whole."'
       }
@@ -265,7 +265,7 @@ export const LESSON_EXAMPLES:Record<string,LessonExampleSet>={
       {
         angle:'Real Past vs Story',
         readCue:'Check if an event really happened in the past.',
-        readExample:'Malaysia Merdeka on 31 Aug 1957 = Real history (Fakta)',
+        readExample:'Tunku Abdul Rahman was our first Prime Minister = Real history (Fakta)',
         pictureCue:'Picture a real old photo in a museum.',
         pictureExample:'📷 Old photos and real dates prove it truly happened — not a fairy tale!',
         tellCue:'Say it in one simple sentence.',
@@ -539,11 +539,43 @@ export const LESSON_EXAMPLES:Record<string,LessonExampleSet>={
       {
         angle:'Asal (Origin)',
         readCue:'Match starting point of place or time with "dari".',
-        readExample:'"dari Johor" — bermula dari satu tempat.',
-        pictureCue:'Picture a bus leaving Johor station.',
-        pictureExample:'🚌 Keluar dari tempat asal → guna "dari" (bukan "daripada").',
+        readExample:'"dari Ipoh" — datang dari satu tempat.',
+        pictureCue:'Picture a van leaving Ipoh.',
+        pictureExample:'🚐 Keluar dari tempat asal → guna "dari" (bukan "daripada").',
         tellCue:'Explain the rule in one sentence.',
         tellExample:'"The word right after the blank tells us which kata sendi nama fits."'
+      }
+    ]
+  },
+  s_bm_02:{
+    shortTopic:'Kata Hubung & Kata Adjektif',
+    cards:[
+      {
+        angle:'Maksud Dahulu',
+        readCue:'Read both parts first. Ask how they are linked.',
+        readExample:'"Adik menangis kerana jarinya luka." → Jari yang luka ialah sebab.',
+        pictureCue:'Picture a bridge between two islands.',
+        pictureExample:'🌉 Kata hubung ialah jambatan antara dua bahagian ayat.',
+        tellCue:'Explain the rule in one sentence.',
+        tellExample:'"I find the link in meaning first, then I choose the joining word."'
+      },
+      {
+        angle:'Uji "Sangat"',
+        readCue:'Put "sangat" in front of a word to test it.',
+        readExample:'"sangat kemas" → boleh · "sangat almari" → tidak boleh',
+        pictureCue:'Picture a label stuck on an object.',
+        pictureExample:'🏷️ Kata adjektif ialah label pada benda, contohnya "bilik kemas".',
+        tellCue:'Explain the rule in one sentence.',
+        tellExample:'"If the word still sounds right after sangat, it describes something."'
+      },
+      {
+        angle:'Satu Sudah Cukup',
+        readCue:'Count the degree words. One adjective needs only one.',
+        readExample:'"sangat laju" betul · "laju sekali" betul · dua penanda serentak salah',
+        pictureCue:'Picture one head wearing two hats.',
+        pictureExample:'🎩 Satu kepala, satu topi. Satu kata adjektif, satu penanda darjah.',
+        tellCue:'Explain the rule in one sentence.',
+        tellExample:'"I keep one degree word and take the other one away."'
       }
     ]
   },
@@ -571,9 +603,9 @@ export const LESSON_EXAMPLES:Record<string,LessonExampleSet>={
       {
         angle:'Two Days Ago',
         readCue:'Watch for the word "ago" as a past-tense signal.',
-        readExample:'"Two days ago" → She wrote a short email.',
+        readExample:'"Two days ago" → She cooked fried rice.',
         pictureCue:'Picture a clock rewinding back two days.',
-        pictureExample:'⏪ "Ago" always points to the past → use "wrote".',
+        pictureExample:'⏪ "Ago" always points to the past → use "cooked".',
         tellCue:'Explain the rule in one sentence.',
         tellExample:'"Words like ago or last week signal that the verb needs past tense."'
       }
@@ -711,11 +743,11 @@ export const LESSON_EXAMPLES:Record<string,LessonExampleSet>={
     shortTopic:'Invention vs Innovation',
     cards:[
       {
-        angle:'Phone Evolution',
+        angle:'Radio Evolution',
         readCue:'Invention = brand new first. Innovation = upgrading an old one.',
-        readExample:'First telephone = Invention · Adding a camera to a phone = Innovation',
-        pictureCue:'Picture an old wired phone next to a modern smartphone.',
-        pictureExample:'📞 → 📱 The phone already existed; making it smarter is innovation!',
+        readExample:'First radio = Invention · Adding a clock to a radio = Innovation',
+        pictureCue:'Picture an old wooden radio next to a clock radio.',
+        pictureExample:'📻 → ⏰📻 The radio already existed; adding a clock is innovation!',
         tellCue:'Explain the rule in one sentence.',
         tellExample:'"An invention creates something brand new, while innovation improves an existing product."'
       },

@@ -46,12 +46,12 @@ const ENTRIES: TextbookEntry[] = [
     summary: 'Understand proper fractions, improper fractions, mixed numbers, and how to find equivalent fractions or add/subtract fractions with related denominators.',
     keyPoints: [
       'Numerator (top) = shaded/chosen parts; Denominator (bottom) = total equal parts in 1 whole.',
-      'Equivalent fractions: multiply or divide BOTH numerator and denominator by the same non-zero number (e.g. 1/2 = 2/4 = 3/6).',
+      'Equivalent fractions: multiply or divide BOTH numerator and denominator by the same non-zero number (e.g. 1/8 = 2/16 = 3/24).',
       'To add or subtract fractions with different denominators, first convert them to the SAME denominator.',
       'Improper fraction → Mixed number: divide numerator by denominator (quotient = whole number, remainder = new numerator).'
     ],
     examples: [
-      '1/2 + 1/4 = 2/4 + 1/4 = 3/4',
+      '1/7 + 3/14 = 2/14 + 3/14 = 5/14',
       '7/4 = 1 whole and 3/4 left over → 1 3/4'
     ],
     keywords: ['fraction', 'numerator', 'denominator', 'equivalent', 'mixed number', 'improper', 'add', 'subtract', 'pecahan']
@@ -102,7 +102,7 @@ const ENTRIES: TextbookEntry[] = [
       'Always change ONLY ONE manipulated variable at a time so the test stays fair.'
     ],
     examples: [
-      'Observation: The plant leaves turned yellow. Inference: The plant did not get enough sunlight or water.',
+      'Observation: The bread has green spots. Inference: The bread was kept for too long.',
       'Testing sunlight on plant growth → Manipulated: amount of sunlight; Constant: type of plant, pot size, amount of water; Responding: height of plant.'
     ],
     keywords: ['science', 'observation', 'inference', 'variable', 'manipulated', 'responding', 'constant', 'fair test', 'predict', 'classify']
@@ -149,7 +149,7 @@ const ENTRIES: TextbookEntry[] = [
     keyPoints: [
       'School places & items: 学校 (xué xiào = school), 课室 / 教室 (kè shì / jiào shì = classroom), 图书馆 (tú shū guǎn = library), 食堂 (shí táng = canteen), 书包 (shū bāo = schoolbag).',
       'People at school: 老师 (lǎo shī = teacher), 朋友 (péng you = friend).',
-      'Basic sentence pattern: Subject + 在 (zài, at) + Place + Action (e.g. 我在图书馆看书 = I read books at the library).',
+      'Basic sentence pattern: Subject + 在 (zài, at) + Place + Action (e.g. 我在公园跑步 = I run in the park).',
       'Stroke order rules: top to bottom, left to right, horizontal before vertical, outside before inside, close the box last.'
     ],
     examples: [
@@ -208,13 +208,13 @@ const ENTRIES: TextbookEntry[] = [
     summary: 'Talk about where people are from, match countries to nationalities, describe daily habits with adverbs of frequency, and contrast Present Simple vs Present Continuous.',
     keyPoints: [
       'Country → Nationality: Malaysia → Malaysian, Japan → Japanese, Brazil → Brazilian, Korea → Korean, UK → British, US → American, Mexico → Mexican.',
-      'Adverbs of frequency: always (100%) → usually → sometimes → never (0%). Place them BEFORE the main action verb (e.g. "We usually eat lunch at 12:30").',
-      'Present Simple (habits): add -s/-es for he/she/it (e.g. "She plays badminton").',
-      'Present Continuous (happening right now): am/is/are + verb-ing (e.g. "Look! They are making a poster").'
+      'Adverbs of frequency: always (100%) → usually → sometimes → never (0%). Place them BEFORE the main action verb (e.g. "We usually feed our fish at noon").',
+      'Present Simple (habits): add -s/-es for he/she/it (e.g. "She swims on Mondays").',
+      'Present Continuous (happening right now): am/is/are + verb-ing (e.g. "Look! They are painting a wall").'
     ],
     examples: [
       'Where are you from? → I am from Malaysia. I am Malaysian.',
-      'He always brushes his teeth every morning.'
+      'The shop near my house always closes at ten.'
     ],
     keywords: ['english', 'get smart', 'country', 'nationality', 'always', 'usually', 'sometimes', 'never', 'present simple', 'present continuous']
   },
@@ -258,15 +258,15 @@ const ENTRIES: TextbookEntry[] = [
     lessonIds: ['j_sej_01'],
     summary: 'Fahami maksud sejarah, bezakan sumber primer dan sumber sekunder, kenal pasti tiga kaedah penyelidikan sejarah, unit masa, kronologi, serta sebab dan akibat.',
     keyPoints: [
-      'Sejarah ialah peristiwa yang benar-benar berlaku pada masa lalu dan mempunyai bukti.',
+      'Sejarah ialah kisah sebenar dari zaman dahulu, bukan cerita rekaan. Kita mengetahuinya melalui bahan bukti.',
       'Sumber Primer (asli, belum diolah): fosil, artifak, batu bersurat, manuskrip, diari asal.',
       'Sumber Sekunder (sudah diolah/ditulis semula): buku teks, majalah, ensiklopedia, akhbar.',
       '3 Kaedah Penyelidikan: Lisan (temu bual), Bertulis (baca rekod/batu bersurat), Arkeologi (gali tapak purba).',
       'Unit Masa: 1 dekad = 10 tahun | 1 abad = 100 tahun | 1 alaf = 1000 tahun. Kronologi = urutan masa.'
     ],
     examples: [
-      'Menemu bual datuk tentang kampung tahun 1960-an → Kaedah Lisan.',
-      'Susunan kronologi betul: 1957 → 1963 → 2027.'
+      'Merakam cerita seorang nelayan tua tentang pantai dahulu → Kaedah Lisan.',
+      'Susunan kronologi betul: 1786 → 1874 → 1896.'
     ],
     glossary: [
       { term: 'sumber primer', en: 'primary source (original)' },
@@ -350,8 +350,8 @@ const ENTRIES: TextbookEntry[] = [
       'Structural strength tip: wider bases and triangular supports prevent tipping; folded pleats stiffen cardboard.'
     ],
     examples: [
-      'Cardboard (RM2) + glue stick (RM3) = RM5 total material cost.',
-      'Tablet stand tipping back → widen base + add back support triangle.'
+      'Ribbon (RM1) + foam board (RM7) = RM8 total material cost.',
+      'Kite string snaps in the wind → change to a thicker string, then test the kite again.'
     ],
     keywords: ['rbt', 'workshop', 'safety', 'apron', 'first aid', 'design', 'sketch', 'prototype', 'cardboard', 'budget']
   },
@@ -420,14 +420,14 @@ const ENTRIES: TextbookEntry[] = [
     summary: 'Design fair scientific investigations by controlling variables, writing testable hypotheses, using a control setup, repeating trials for reliability, and converting SI units.',
     keyPoints: [
       'Manipulated Variable = the ONE factor you deliberately change. Responding Variable = the outcome you measure. Constant Variables = every factor kept identical for a fair test.',
-      'Testable Hypothesis: links the manipulated variable to the responding variable (e.g. "The higher the water temperature, the shorter the time taken for sugar to dissolve").',
-      'Control Setup: an unchanged comparison group (e.g. no fertilizer) kept under identical conditions to prove the tested factor caused the difference.',
+      'Testable Hypothesis: links the manipulated variable to the responding variable (e.g. "The longer the exercise, the faster the heartbeat").',
+      'Control Setup: an unchanged comparison group (e.g. a cup without a lid) kept under identical conditions to prove the tested factor caused the difference.',
       'Repeating trials (e.g. 3× stopwatch readings) and taking the average reduces random human reaction-time errors.',
-      'SI Units: Mass = kilogram (kg), Length = metre (m), Time = second (s), Temperature = Kelvin (K). Prefix kilo- = 1000 (1 kg = 1000 g; 2.5 kg = 2500 g).'
+      'SI Units: Mass = kilogram (kg), Length = metre (m), Time = second (s), Temperature = Kelvin (K). Prefix kilo- = 1000 (1 kg = 1000 g; 4.7 kg = 4700 g).'
     ],
     examples: [
-      'Sugar dissolving test: Manipulated = water temperature; Responding = dissolving time; Constant = mass of sugar & volume of water.',
-      '2.5 kg × 1000 = 2500 g.'
+      'Paper plane test: Manipulated = wing size; Responding = distance flown; Constant = type of paper & launch angle.',
+      '4.7 kg × 1000 = 4700 g.'
     ],
     keywords: ['science', 'variables', 'manipulated', 'responding', 'constant', 'hypothesis', 'control', 'fair test', 'si units', 'kilogram', 'grams']
   },
@@ -472,15 +472,15 @@ const ENTRIES: TextbookEntry[] = [
     summary: 'Gunakan kata sendi nama dengan tepat mengikut konteks (tempat, masa, arah, orang/asal) dan kenal pasti nilai murni serta pengajaran dalam karya KOMSAS.',
     keyPoints: [
       'di → tempat sahaja (di sekolah, di Johor). JANGAN guna "di" untuk masa!',
-      'pada → masa, benda abstrak, atau manusia/haiwan (pada pukul 3.00 petang, pada hari Isnin).',
-      'dari → arah, tempat, atau masa (dari utara, dari rumah, dari pagi).',
-      'daripada → punca/orang, asal kejadian bahan, atau perbandingan (daripada cikgu, daripada kayu, lebih tinggi daripada).',
+      'pada → masa, benda abstrak, atau manusia/haiwan (pada bulan Mac, pada tahun 2027).',
+      'dari → arah, tempat, atau masa (dari selatan, dari rumah, dari petang).',
+      'daripada → punca/orang, asal kejadian bahan, atau perbandingan (daripada abang, daripada getah, lebih laju daripada).',
       'Ringkasan Sajak "Kuingin Berterima Kasih" (Ihsan Noorzali): Penyajak ingin berterima kasih kepada hujan yang menyuburkan tanaman, tanah yang memberi rezeki, ikan di laut, dan pejuang negara yang sanggup berkorban demi keamanan tanah air.',
       'Nilai KOMSAS: kesyukuran, menghargai jasa, kasih sayang, ketabahan, hormat-menghormati.'
     ],
     examples: [
-      'Mesyuarat bermula PADA pukul 3.00 petang DI dewan sekolah.',
-      'Hadiah diterima DARIPADA guru; meja diperbuat DARIPADA kayu jati.'
+      'Kami bercuti PADA bulan Mac DI Pulau Tioman.',
+      'Pesanan itu datang DARIPADA abang; tayar dibuat DARIPADA getah.'
     ],
     glossary: [
       { term: 'kata sendi nama', en: 'preposition' },
@@ -488,6 +488,36 @@ const ENTRIES: TextbookEntry[] = [
       { term: 'pengajaran', en: 'lesson / takeaway' }
     ],
     keywords: ['bm', 'bahasa melayu', 'kata sendi nama', 'di', 'pada', 'dari', 'daripada', 'komsas', 'nilai murni']
+  },
+  {
+    id: 'lib_s_bm_02',
+    yearLevel: 'Tingkatan 1',
+    subject: 'Bahasa Melayu',
+    curriculum: 'KP2027',
+    textbookRef: 'Bahasa Melayu Tingkatan 1 (KP2027): Tatabahasa – kata hubung dan kata adjektif (unit belum disahkan)',
+    chapter: 'Tatabahasa: Kata Hubung dan Kata Adjektif',
+    pages: 'belum disahkan',
+    lessonIds: ['s_bm_02'],
+    summary: 'Memilih kata hubung mengikut maksud ayat, mengenal jenis kata adjektif, dan membandingkan benda dengan penanda darjah yang tepat.',
+    keyPoints: [
+      'Kata hubung dipilih mengikut maksud: tambahan, pilihan, berlawanan, sebab, tujuan, syarat, masa, percanggahan.',
+      'Satu percanggahan memerlukan satu kata hubung sahaja.',
+      'Kata adjektif menerangkan kata nama. Uji dengan "sangat" di hadapannya.',
+      'Satu kata adjektif memerlukan satu penanda darjah sahaja.'
+    ],
+    examples: [
+      'Doktor itu tersenyum dan melambai. (tambahan)',
+      'Kerusi merah itu lebih rendah daripada kerusi putih. (dua benda dibandingkan)'
+    ],
+    glossary: [
+      { term: 'kata hubung', en: 'conjunction (joining word)' },
+      { term: 'kata adjektif', en: 'adjective (describing word)' },
+      { term: 'penanda darjah', en: 'degree word, such as "very"' },
+      { term: 'syarat', en: 'condition' },
+      { term: 'tujuan', en: 'purpose' },
+      { term: 'percanggahan', en: 'contrast' }
+    ],
+    keywords: ['bahasa melayu', 'tatabahasa', 'kata hubung', 'kata adjektif', 'penanda darjah', 'perbandingan']
   },
   {
     id: 'lib_s_geo_01',
@@ -618,17 +648,17 @@ const ENTRIES: TextbookEntry[] = [
     keyPoints: [
       'Asal perkataan: Arab "syajaratun" (pokok/salasilah); Yunani "historia" (penyelidikan); Herodotus = Bapa Sejarah.',
       'Ibn Khaldun: sejarah membicarakan masyarakat manusia dan perubahan peradaban. E.H. Carr: interaksi sejarawan dengan fakta.',
-      'Masa: Sebelum Masihi (SM) sebelum kelahiran Nabi Isa AS (500 SM berlaku lebih awal daripada 100 SM); Masihi (M) selepas itu.',
+      'Masa: tahun SM datang sebelum tahun 1 M dan dikira menurun (750 SM berlaku lebih awal daripada 320 SM). Tahun M dikira menaik, bermula daripada satu kelahiran yang penting.',
       '3 Kaedah: Bertulis, Lisan (Persediaan → Rakaman → Memproses), Arkeologi (termasuk arkeologi bawah air & kaedah grid).',
       'Tafsiran sejarah berbeza disebabkan pemilihan sumber, sudut pandangan, dan tujuan penulisan — fakta mesti disemak silang.'
     ],
     examples: [
-      'Batu bersurat & dokumen rasmi asal = Sumber Primer; Buku teks & ensiklopedia = Sumber Sekunder.',
-      '500 SM → 100 SM → 100 M → 2027 M.'
+      'Peta asal & keris lama = Sumber Primer; Kamus sejarah & risalah muzium = Sumber Sekunder.',
+      '750 SM → 320 SM → 45 M → 1400 M.'
     ],
     glossary: [
       { term: 'syajaratun', en: 'tree / lineage (Arabic root of sejarah)' },
-      { term: 'Sebelum Masihi (SM)', en: 'Before Common Era (BCE)' },
+      { term: 'SM', en: 'BCE: the years before year 1 M' },
       { term: 'tafsiran sejarah', en: 'historical interpretation' }
     ],
     keywords: ['sejarah', 'syajaratun', 'herodotus', 'ibn khaldun', 'sm', 'masihi', 'primer', 'sekunder', 'arkeologi', 'tafsiran', 'grid']
@@ -673,15 +703,15 @@ const ENTRIES: TextbookEntry[] = [
     summary: 'Bezakan invensi dan inovasi, gunakan 7 elemen dan prinsip reka bentuk, fahami ergonomik, etika reka bentuk, dan teknik binaan objek asas.',
     keyPoints: [
       'Invention (Invensi) = brand-new product never seen before. Innovation (Inovasi) = upgrading/improving an existing product.',
-      'Concrete design = physical product you can touch (chair, helmet). Abstract design = service, system, or app flow.',
+      'Concrete design = something you can hold or touch (spoon, bag). Abstract design = something you cannot touch, such as a service or a system.',
       '7 Design Elements: Line, Shape (2D), Form (3D), Texture, Size, Colour, Space.',
-      'Design Principles: Balance, Repetition, Contrast (e.g. dark text on light card), Unity, Harmony, Simplicity.',
-      'Basic Construction Techniques: Pembenaman (embedding), Pembuangan (subtraction/carving), Penyatuan (union/joining), Peleraian (separation).',
+      'Design Principles: Balance, Repetition, Contrast (e.g. a white star on a black cap), Unity, Harmony, Simplicity.',
+      'Basic Construction Techniques: Pembenaman (embedding), Pembuangan (subtraction: taking material away), Penyatuan (union/joining), Peleraian (separation).',
       'Ergonomics = designing for human comfort & safety. Ethics = originality, safety, eco-sustainability.'
     ],
     examples: [
-      'Adding a solar charger to a backpack → Innovation.',
-      'Carving a phone slot out of wood → Subtraction (Pembuangan).'
+      'Adding a small light to a pen → Innovation.',
+      'Cutting a round hole in a board so it can hang on a hook → Subtraction (Pembuangan).'
     ],
     keywords: ['rbt', 'invention', 'innovation', 'elements', 'principles', 'contrast', 'balance', 'texture', 'ergonomics', 'ethics', 'pembuangan', 'penyatuan']
   },
@@ -699,11 +729,11 @@ const ENTRIES: TextbookEntry[] = [
       '4 CT Techniques: Decomposition (break big problem into parts), Pattern Recognition (spot repeats), Abstraction (keep key details, drop clutter), Generalisation (reusable rule/model).',
       'Algorithm = clear, ordered step-by-step instructions. Debugging = finding and fixing errors.',
       'Binary (Base 2) uses only 0 (OFF) and 1 (ON). 1 byte = 8 bits.',
-      '4-bit place values from left to right: 8 — 4 — 2 — 1. Max 4-bit value = 1111 = 15.'
+      '4-bit place values from left to right: 8 — 4 — 2 — 1. A bit that is 1 adds its place value; a bit that is 0 adds nothing. A fifth bit on the left is worth double the 8.'
     ],
     examples: [
-      'Binary 0101 → 0(8) + 1(4) + 0(2) + 1(1) = 5.',
-      'Decimal 9 → 8 + 1 → Binary 1001.'
+      'Binary 10100 → the bits for 16 and 4 are ON → 16 + 4 = 20.',
+      'Decimal 17 → 16 + 1 → Binary 10001.'
     ],
     keywords: ['ask', 'computational thinking', 'decomposition', 'pattern', 'abstraction', 'generalisation', 'algorithm', 'debug', 'binary', 'bit', 'byte', 'decimal']
   },
@@ -718,15 +748,15 @@ const ENTRIES: TextbookEntry[] = [
     lessonIds: ['s_eng_01'],
     summary: 'Keep tenses consistent, match head subjects with verbs, choose accurate connectors for reason/contrast/result, and use context clues when reading.',
     keyPoints: [
-      'Past Simple: use for finished past time markers ("yesterday", "last Saturday", "last month") — e.g. bring → brought, win → won.',
+      'Past Simple: use for finished past time markers ("yesterday", "last Saturday", "last month") — e.g. run → ran, grow → grew.',
       'Connectors: because (reason), so (result), although (contrast between two opposing ideas).',
-      'Subject-Verb Agreement: find the true head subject before "of" ("The list of rules IS posted"; "Each of the students HAS a card").',
-      'Quantifiers: "many" for countable nouns (pages, books); "much" for uncountable nouns (time, water).',
+      'Subject-Verb Agreement: find the true head subject before "of" ("The colour of the walls LOOKS pale"; "Each of the players WEARS a cap").',
+      'Quantifiers: "many" for countable nouns (chairs, coins); "much" for uncountable nouns (rice, sugar).',
       'Reading tip: use nearby examples or definitions in the sentence as context clues for unfamiliar vocabulary.'
     ],
     examples: [
-      'Although it rained heavily, the match started on time. (Contrast)',
-      'We packed extra water because it was sunny. (Reason)'
+      'Although the soup was very hot, she finished it quickly. (Contrast)',
+      'He wore a thick jacket because the room was cold. (Reason)'
     ],
     keywords: ['english', 'tense', 'past simple', 'although', 'because', 'so', 'agreement', 'many', 'much', 'summary', 'context clues']
   }

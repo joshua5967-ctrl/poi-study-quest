@@ -126,7 +126,7 @@ test('internal sync requires service scope, no browser origin or cookie',async t
   assert.equal((await call({Authorization:'Bearer incorrect'})).status,401)
   assert.deepEqual(await (await call()).json(),{claimed:0,sent:0,deferred:0})
 })
-test('all 2064 rendered prompts use only the selected fields and options',async()=>{
+test('all 2136 rendered prompts use only the selected fields and options',async()=>{
   let count=0
   const secret=crypto.randomUUID()
   for(const {l,p} of pairs) for(const base of l.questions) {
@@ -151,7 +151,7 @@ test('all 2064 rendered prompts use only the selected fields and options',async(
       count++
     }
   }
-  assert.equal(count,2064) // R23: +96 questions × 3 versions (four more chapter 2 lessons)
+  assert.equal(count,2136) // R24: +24 questions × 3 versions (s_bm_02)
 })
 test('expiry, stale account tab, and replay after a lost receipt',async t=>{
   const {api,login,sql,env,passTb}=fixture(t)
@@ -365,7 +365,7 @@ test('F-06: SYNC_TOKEN requires >= 32 chars and runtime grading enforces reviewe
   const res=await grade(q,answer(q,false),time)
   assert.equal(res.correct,false)
 })
-test('Phase 2A: all 688 pilot prompts include visuals and BM/Chinese prompts include leak-free support',async()=>{
+test('Phase 2A: all 712 pilot prompts include visuals and BM/Chinese prompts include leak-free support',async()=>{
   const secret=crypto.randomUUID()
   let visuals=0, langSupport=0
   for(const {l,p} of pairs) for(const base of l.questions) {
@@ -382,8 +382,8 @@ test('Phase 2A: all 688 pilot prompts include visuals and BM/Chinese prompts inc
       langSupport++
     }
   }
-  assert.equal(visuals,688)
-  assert.equal(langSupport,288)
+  assert.equal(visuals,712)
+  assert.equal(langSupport,312)
 })
 test('Phase 2B: adaptive stretch unlocks at >=75% first-try accuracy, skips below 75%, and returns blocks',async t=>{
   // Phase 2B: adaptive stretch unlocks at >=75% first-try accuracy, skips below 75%, and returns blocks
@@ -450,7 +450,7 @@ test('Phase 2B: adaptive stretch unlocks at >=75% first-try accuracy, skips belo
     assert.equal((await work(day2)).role,'transfer')
   }
 })
-test('Demo preview endpoint is disabled by default, requires parent auth when enabled, returns 688 shuffled public questions, and leaks zero private fields',async t=>{
+test('Demo preview endpoint is disabled by default, requires parent auth when enabled, returns 712 shuffled public questions, and leaks zero private fields',async t=>{
   const {api,env}=fixture(t)
   env.PARENT_PASSCODE='112233'
   await api('demo/lessons',undefined,404)
@@ -464,9 +464,9 @@ test('Demo preview endpoint is disabled by default, requires parent auth when en
   const demoResp=await worker.fetch(new Request(origin+'/api/demo/lessons',{headers:{Cookie:pCookie}}),env)
   assert.equal(demoResp.status,200)
   const res=await demoResp.json()
-  assert.equal(res.lessons.length,30)
+  assert.equal(res.lessons.length,31)
   const totalQs=res.lessons.reduce((sum,l)=>sum+l.questions.length,0)
-  assert.equal(totalQs,688)
+  assert.equal(totalQs,712)
   let choiceCount=0, movedCount=0
   for(const l of res.lessons){
     // R16: grouped by role; a chapter has 3 warm-ups, 12 practice, 3 challenges, 5 quiz/teach-back, 1 review (Life Quest 2/8/3/2/1)
@@ -2153,7 +2153,7 @@ test('R16 tutor steps: every Part A / Part B tutor card is a full explanation an
       cards++
     }
   }
-  assert.equal(cards,60)
+  assert.equal(cards,62)
 })
 test('R17 tutor before practice: each part opens with its tutor step, and old practice comes after Part B',async t=>{
   // Data: in every lesson the practice served first is pa1 (Part A tutor), Part B starts at pb1 after all of Part A,
@@ -2514,7 +2514,8 @@ test('R20 chapter 2 stays closed on the day chapter 1 is done, and while a misse
     const served=[];let item
     for(let n=0;n<400;n++){
       const d=await daily(env,jo(),time); item=d.item
-      assert.ok(d.blocks.length<=(miss?2:3),`lessons in the plan: ${d.blocks.map(b=>b.lessonId)}`)
+      // R24: Bahasa Melayu has a chapter 2 as well, so only the Sejarah chapters are counted here.
+      assert.ok(d.blocks.filter(b=>b.lessonId.startsWith('s_sej_')).length<=(miss?1:2),`lessons in the plan: ${d.blocks.map(b=>b.lessonId)}`)
       if(!item) break
       served.push(`${item.lesson.lessonId}:${item.questionId}`)
       passTb(item,'joseph')
@@ -2615,9 +2616,11 @@ test('R21 typed answers in s_zh_01 and s_sej_02: every fair form is right on the
 const R22=['j_bm_02','j_sci_02','s_sci_02','j_zh_02','s_zh_02']
 // R23: Monday's four chapter 2 lessons go through the same checks.
 const R23=['j_math_02','j_eng_02','s_math_02','s_geo_02']
+// R24: Joseph's Bahasa Melayu chapter 2, for Tuesday.
+const R24=['s_bm_02']
 test('R22/R23 no choice question of the chapter 2 lessons, base or retry, can be turned into a typed one',()=>{
   // English and Geografi are secondary subjects: the app never turns their choice questions into typed ones.
-  for(const id of [...R22,...R23].filter(id=>!isSecondarySubject(pairs.find(x=>x.l.lessonId===id).l.subject))){
+  for(const id of [...R22,...R23,...R24].filter(id=>!isSecondarySubject(pairs.find(x=>x.l.lessonId===id).l.subject))){
     const {l,p}=pairs.find(x=>x.l.lessonId===id)
     for(const q of l.questions) for(const pr of [q.prompt,...p.questions.find(k=>k.questionId===q.questionId).retryVariants.map(v=>v.prompt)])
       assert.equal(isFitbEligible(pr),false,`${id} ${q.questionId}: ${pr.text}`)
@@ -2727,6 +2730,15 @@ const R22_TYPED={
 }
 // R23: Monday's lessons. Right forms include units, number words, spaced and one-character fractions, and direction letters.
 Object.assign(R22_TYPED,{
+  s_bm_02:{
+    wu2:[[['murah','Murah'],['tidak mahal','mahal']],[['kering','Kering'],['basah','lembap']],[['ringan','enteng'],['berat','tidak berat']]],
+    pa3:[[['atau','Atau','ataupun'],['dan','tetapi']],[['atau','ataupun'],['dan']],[['atau'],['dan','tetapi']]],
+    pa5:[[['jika','Jika','kalau','sekiranya','andai kata','kiranya'],['apabila','kerana','walaupun']],[['Jika','jikalau','seandainya'],['apabila','supaya']],[['jika','Kalau','andainya','andaikata'],['apabila','kerana']]],
+    pb3:[[['manis','Manis'],['masin','sedap']],[['masin','asin'],['manis','pahit']],[['pedas','Pedas'],['masin','sedap']]],
+    pb5:[[['tertinggi','Tertinggi'],['paling tertinggi','ter tinggi','tinggi']],[['tercepat'],['paling cepat','cepat']],[['terpanjang'],['paling terpanjang','panjang']]],
+    ch2:[[['supaya','agar','Supaya'],['kerana','untuk','tetapi']],[['supaya','agar'],['kerana','sehingga']],[['supaya','Agar'],['kerana','walaupun']]],
+    qz2:[[['paling','Paling'],['lebih','sangat']],[['paling'],['lebih','amat']],[['paling'],['lebih','sangat']]]
+  },
   j_math_02:{
     wu2:[[['4','four','4 oranges'],['5','39','7']],[['5','Five','5 stamps'],['3']],[['6','six marbles'],['3','9']]],
     pa2:[[['6','six'],['3','5']],[['10','ten'],['5','9']],[['12','twelve'],['4','11']]],
@@ -2767,7 +2779,7 @@ Object.assign(R22_TYPED,{
     qz2:[[['71','71°','71°T'],['53','9','62']],[['116','116 darjah'],['132','8']],[['53','53°B'],['43','48']]],
   },
 })
-for(const id of [...R22,...R23]) test(`R22 typed answers in ${id}: fair forms are right on the base question and every retry, wrong ones stay wrong`,async t=>{
+for(const id of [...R22,...R23,...R24]) test(`R22 typed answers in ${id}: fair forms are right on the base question and every retry, wrong ones stay wrong`,async t=>{
   const {sql,env,get,passTb}=fixture(t)
   const who=id.startsWith('j_')?'john':'joseph', me=()=>get('SELECT * FROM students WHERE login_name=?',who)
   const time=Math.floor(Date.parse('2026-12-31T02:00:00Z')/1000), sid=me().student_id
@@ -2844,7 +2856,7 @@ test('R23 every choice has one right option by value, a hint of its own for each
     return m?Number(m[1]??0)+Number(m[2])/Number(m[3]):/^-?\d+(\.\d+)?$/.test(o.trim())?Number(o):o.trim().toLowerCase()
   }
   let n=0
-  for(const id of R23){
+  for(const id of [...R23,...R24]){
     const {l,p}=pairs.find(x=>x.l.lessonId===id), texts=[]
     for(const q of l.questions){
       const k=p.questions.find(x=>x.questionId===q.questionId)
@@ -2916,4 +2928,91 @@ test('R23 j_eng_02 pb2: the verb in brackets is never also an adjective, so only
     assert.ok(!adjectives.includes(verb),v.prompt.text)
     for(const a of v.acceptedAnswers) assert.match(a,new RegExp(`^(don['’]t|doesn['’]t|do not|does not) ${verb}\\b`),a)
   }
+})
+// R24: no library page, reading card or Quick Rule may give an answer away, in any lesson.
+// How it matches is in give-away.mjs; the words a lesson may show, with reasons, are in taught-words.mjs.
+test('R24 no library line, reading card or Quick Rule gives a question away, in every lesson',async()=>{
+  const {giveAways}=await import('./give-away.mjs'), {TAUGHT}=await import('./taught-words.mjs'), out=[]
+  for(const {l,p} of pairs) for(const g of giveAways(l,p,Object.keys(TAUGHT[l.lessonId]??{}))) out.push(`${l.lessonId} ${g.at} (${g.how}) "${g.answer}" in "${g.line}"`)
+  assert.deepEqual(out,[])
+})
+test('R24 the give-away check catches each line the review found',async()=>{
+  const {giveAways}=await import('./give-away.mjs'), {TAUGHT}=await import('./taught-words.mjs')
+  const FOUND=[
+    ['j_sej_01','q4_prac#0','Menemu bual datuk tentang kampung tahun 1960-an → Kaedah Lisan.'],
+    ['j_sej_01','q6_str#2','Susunan kronologi betul: 1957 → 1963 → 2027.'],
+    ['j_sej_01','q1_diag#0','Sejarah ialah peristiwa yang benar-benar berlaku pada masa lalu dan mempunyai bukti.'],
+    ['j_rbt_01','q7_str#0','Cardboard (RM2) + glue stick (RM3) = RM5 total material cost.'],
+    ['j_eng_01','q7_str#0','am/is/are + verb-ing (e.g. "Look! They are making a poster").'],
+    ['j_eng_01','q2_prac#0','He always brushes his teeth every morning.'],
+    ['j_math_01','q1_diag#0 q1_diag#1','by the same non-zero number (e.g. 1/2 = 2/4 = 3/6).'],
+    ['j_math_01','pa4#1','🍕 Pizza A has 2 slices out of 5. Pizza B is cut into 10 slices — 4 slices cover the exact same amount!'],
+    ['j_math_01','q4_ret#1','2/3 = 4/6 (both reach the same water line)'],
+    ['j_math_01','q2_prac#2','2/5 = 4/10 (same size portion, just smaller slices)'],
+    ['s_eng_01','q2_prac#0','Although it rained heavily, the match started on time. (Contrast)'],
+    ['s_eng_01','q3_prac#0','We packed extra water because it was sunny. (Reason)'],
+    ['s_eng_01','q4_prac#0 q4_prac#2','("The list of rules IS posted"; "Each of the students HAS a card").'],
+    ['s_eng_01','q4_prac#0','Find the true head subject: "The list of rules" is singular ("list").'],
+    ['s_eng_01','q1_diag#0 q1_diag#2','e.g. bring → brought, win → won.'],
+    ['s_eng_01','q9_ret#0 q9_ret#1','"many" for countable nouns (pages, books); "much" for uncountable nouns (time, water).'],
+    ['s_rbt_01','q1_diag#0','Adding a solar charger to a backpack → Innovation.'],
+    ['s_rbt_01','q7_str#0','Carving a phone slot out of wood → Subtraction (Pembuangan).'],
+    ['s_rbt_01','q2_prac#2','Concrete design = physical product you can touch (chair, helmet).'],
+    ['s_bm_01','q4_ret#0','Hadiah diterima DARIPADA guru; meja diperbuat DARIPADA kayu jati.'],
+    ['s_bm_01','q2_prac#2 q7_prac#1','atau perbandingan (daripada cikgu, daripada kayu, lebih tinggi daripada).'],
+    ['s_bm_01','q1_diag#0 q1_diag#1','pada → masa (pada pukul 3.00 petang, pada hari Isnin).'],
+    ['s_ask_01','q6_str#0','Decimal 9 → 8 + 1 → Binary 1001.'],
+    ['s_ask_01','q9_ret#0','Max 4-bit value = 1111 = 15.'],
+    ['s_ask_01','pb2#1 q5_prac#0','Binary 0101 → 0(8) + 1(4) + 0(2) + 1(1) = 5.'],
+    ['s_sci_01','q6_prac#0','(e.g. "The higher the water temperature, the shorter the time taken for sugar to dissolve").'],
+    ['s_sci_01','q7_prac#0','2.5 kg × 1000 = 2500 g.'],
+    ['s_sej_01','q2_prac#0 q2_prac#1 q2_prac#2','Sebelum Masihi (SM) sebelum kelahiran Nabi Isa AS (500 SM berlaku lebih awal daripada 100 SM)'],
+    ['s_sej_01','q2_prac#2','Fikirkan singkatan bagi zaman sebelum kelahiran Nabi Isa AS.'],
+    // Found while fixing those.
+    ['j_sci_01','q1_diag#0','Observation: The plant leaves turned yellow.'],
+    ['j_rbt_01','q6_str#0','Tablet stand tipping back → widen base + add back support triangle.'],
+    ['s_eng_01','wu2#2','⏪ "Ago" always points to the past → use "wrote".'],
+    ['s_rbt_01','pb1#2','First telephone = Invention · Adding a camera to a phone = Innovation'],
+    ['s_bm_01','q6_prac#0','"dari Johor" — bermula dari satu tempat.'],
+    ['s_sci_01','q5_prac#0','Constant = mass of sugar & volume of water.'],
+    ['s_sej_01','q3_prac#1 q3_prac#2','Batu bersurat & dokumen rasmi asal = Sumber Primer; Buku teks & ensiklopedia = Sumber Sekunder.']]
+  for(const [id,at,line] of FOUND){
+    const {l,p}=pairs.find(x=>x.l.lessonId===id), got=giveAways(l,p,Object.keys(TAUGHT[id]??{}),[line]).map(g=>g.at)
+    for(const a of at.split(' ')) assert.ok(got.includes(a),`${id} ${a}: ${line}`)
+  }
+})
+test('R24 every allowed word has a reason and is really needed',async()=>{
+  const {giveAways}=await import('./give-away.mjs'), {TAUGHT}=await import('./taught-words.mjs'), spare=[]
+  for(const [id,words] of Object.entries(TAUGHT)){
+    const {l,p}=pairs.find(x=>x.l.lessonId===id)
+    for(const [w,why] of Object.entries(words)){
+      assert.ok(why.length>15,`${id} ${w}`)
+      if(!giveAways(l,p,Object.keys(words).filter(x=>x!==w)).length) spare.push(`${id} ${w}`)
+    }
+  }
+  assert.deepEqual(spare,[])
+})
+// R24: Joseph's Tuesday 29 December.
+for(const finished of [true,false]) test(`R24 Tuesday 29 December for Joseph, Bahasa Melayu chapter 1 ${finished?'finished: chapter 2 is served in full':'unfinished: the rest of chapter 1 is served and chapter 2 waits'}`,async t=>{
+  const {env,get,passTb}=fixture(t)
+  const st=()=>get("SELECT * FROM students WHERE login_name='joseph'"), at=Math.floor(Date.parse('2026-12-29T02:00:00Z')/1000)
+  const walk=async(time,limit=Infinity)=>{
+    const seen=[]
+    while(seen.length<limit){
+      assert.ok(seen.length<200,'the day ends')
+      const item=(await daily(env,st(),time)).item
+      if(!item) break
+      seen.push({lesson:item.lesson.lessonId,q:item.questionId,role:item.role})
+      passTb(item,'joseph')
+      if(item.prompt.kind==='choice') await lockMode(env.DB,st(),{instanceId:item.instanceId,mode:'mtpc'}).catch(()=>lockMode(env.DB,st(),{instanceId:item.instanceId,mode:'fitb'}))
+      assert.equal((await submit(env,st(),body(item,answer(item)),time)).correct,true,`${item.lesson.lessonId} ${item.questionId}`)
+    }
+    return seen
+  }
+  const first=await walk(at-7*86400,finished?Infinity:8)
+  assert.equal(first[0].lesson,'s_bm_01')
+  const tue=await walk(at), of=id=>tue.filter(x=>x.lesson===id&&x.role!=='retention')
+  assert.equal(of('s_bm_02').length,finished?23:0)
+  assert.equal(new Set(of('s_bm_02').map(x=>x.q)).size,of('s_bm_02').length)
+  assert.equal(of('s_bm_01').length,finished?0:first.length===8?new Set(pairs.find(x=>x.l.lessonId==='s_bm_01').l.questions.map(q=>q.questionId)).size-1-8:0,'chapter 1 is not repeated')
 })

@@ -1,0 +1,2439 @@
+{
+  "lessonId": "s_bm_02",
+  "version": 1,
+  "language": "ms",
+  "skillId": "kp2027_t1_bm_kata_hubung_adjektif",
+  "prerequisite": {
+    "foundationCard": "Kata hubung menyambungkan dua bahagian ayat mengikut maksudnya. Kata adjektif menerangkan orang, tempat dan benda. Baca seluruh ayat dahulu, kemudian fikirkan maksud yang mahu disampaikan."
+  },
+  "mastery": {
+    "maxRescueCycles": 2,
+    "reviewDays": [
+      3,
+      7,
+      14
+    ],
+    "requireTransfer": true,
+    "xpPerIndependentCorrect": 30
+  },
+  "questions": [
+    {
+      "questionId": "wu1",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "berlari"
+      ],
+      "tutorNote": {
+        "rationale": "Warm-up: tell an action word from a naming word.",
+        "source": "Bahasa Melayu Tingkatan 1 (KP2027): Tatabahasa – kata hubung dan kata adjektif (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "naming_word",
+          "match": [
+            "pensel",
+            "doktor"
+          ],
+          "hint": "Perkataan itu ialah kata nama. Cari perkataan yang boleh dilakukan oleh seseorang."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Tanya diri: perkataan manakah yang boleh dibuat dengan tangan dan badan?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah menyenaraikan tiga perkataan. Manakah perkataan yang menunjukkan perbuatan?",
+            "options": [
+              "menulis",
+              "hospital",
+              "payung"
+            ]
+          },
+          "acceptedAnswers": [
+            "menulis"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "naming_word",
+              "match": [
+                "hospital",
+                "payung"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali bermain teka kata dan mencari satu kata kerja. Manakah perkataan yang patut dipilihnya?",
+            "options": [
+              "nenek",
+              "bunga",
+              "menyiram"
+            ]
+          },
+          "acceptedAnswers": [
+            "menyiram"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "naming_word",
+              "match": [
+                "nenek",
+                "bunga"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "wu2",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "murah"
+      ],
+      "tutorNote": {
+        "rationale": "Warm-up: opposites of common describing words.",
+        "source": "Bahasa Melayu Tingkatan 1 (KP2027): Tatabahasa – kata hubung dan kata adjektif (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "added_tidak",
+          "match": [
+            "tidak mahal",
+            "tak mahal",
+            "kurang mahal"
+          ],
+          "hint": "Jangan tambah kata lain di hadapan perkataan itu. Cari satu perkataan lain yang menjadi pasangannya."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Bayangkan dua benda yang berbeza. Satu sesuai dengan perkataan dalam soalan. Bagaimanakah pula benda yang satu lagi?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu2_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Baju di ampaian masih basah. Apakah perkataan yang berlawan maksud dengan \"basah\"? Taip satu perkataan."
+          },
+          "acceptedAnswers": [
+            "kering"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "added_tidak",
+              "match": [
+                "tidak basah",
+                "tak basah",
+                "kurang basah"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu2_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Siva mengangkat kotak yang berat. Apakah perkataan yang berlawan maksud dengan \"berat\"? Taip satu perkataan."
+          },
+          "acceptedAnswers": [
+            "ringan",
+            "enteng"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "added_tidak",
+              "match": [
+                "tidak berat",
+                "tak berat",
+                "kurang berat"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "wu3",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "Murid itu membaca."
+      ],
+      "tutorNote": {
+        "rationale": "Warm-up: a complete sentence needs a subject and a predicate.",
+        "source": "Bahasa Melayu Tingkatan 1 (KP2027): Tatabahasa – kata hubung dan kata adjektif (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "no_subject",
+          "match": [
+            "Di dalam kelas tadi."
+          ],
+          "hint": "Pilihan itu tidak menamakan pelaku. Siapakah yang melakukan sesuatu?"
+        },
+        {
+          "misconceptionId": "no_action",
+          "match": [
+            "Murid kelas itu."
+          ],
+          "hint": "Pilihan itu hanya menamakan sesuatu. Apakah perbuatannya?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Uji setiap pilihan dengan dua soalan: siapa, dan buat apa?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Manakah ayat yang memberitahu siapa dan perbuatannya?",
+            "options": [
+              "Di tepi garaj lama.",
+              "Motosikal merah abang.",
+              "Abang mencuci motosikal."
+            ]
+          },
+          "acceptedAnswers": [
+            "Abang mencuci motosikal."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "no_subject",
+              "match": [
+                "Di tepi garaj lama."
+              ]
+            },
+            {
+              "misconceptionId": "no_action",
+              "match": [
+                "Motosikal merah abang."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva menulis tiga baris dalam diarinya. Manakah baris yang sudah menjadi ayat lengkap?",
+            "options": [
+              "Pada hujung minggu.",
+              "Kami memancing.",
+              "Keluarga besar kami."
+            ]
+          },
+          "acceptedAnswers": [
+            "Kami memancing."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "no_subject",
+              "match": [
+                "Pada hujung minggu."
+              ]
+            },
+            {
+              "misconceptionId": "no_action",
+              "match": [
+                "Keluarga besar kami."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Siva makan roti dan minum susu."
+      ],
+      "tutorNote": {
+        "rationale": "Part A: join two equal parts without changing the meaning.",
+        "source": "Bahasa Melayu Tingkatan 1 (KP2027): Tatabahasa – kata hubung dan kata adjektif (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "changes_meaning",
+          "match": [
+            "Siva makan roti atau minum susu."
+          ],
+          "hint": "Kata hubung itu menukar maksud asal. Baca maklumat asal semula: adakah kedua-duanya benar, atau hanya satu boleh dipilih, atau kedua-duanya berlawanan?"
+        },
+        {
+          "misconceptionId": "not_a_reason",
+          "match": [
+            "Siva makan roti kerana minum susu."
+          ],
+          "hint": "Kata hubung itu menunjukkan sebab. Semak: adakah satu bahagian benar-benar menyebabkan bahagian yang satu lagi?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Baca maklumat asal dahulu. Kemudian cari ayat yang masih membawa maksud yang sama."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali suka sate. Ali tidak suka durian. Manakah ayat yang menggabungkan kedua-dua maklumat itu dengan betul?",
+            "options": [
+              "Ali suka sate atau tidak suka durian.",
+              "Ali suka sate tetapi tidak suka durian.",
+              "Ali suka sate kerana tidak suka durian."
+            ]
+          },
+          "acceptedAnswers": [
+            "Ali suka sate tetapi tidak suka durian."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "changes_meaning",
+              "match": [
+                "Ali suka sate atau tidak suka durian."
+              ]
+            },
+            {
+              "misconceptionId": "not_a_reason",
+              "match": [
+                "Ali suka sate kerana tidak suka durian."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ada teh. Ada kopi. Aisyah boleh memilih satu sahaja. Manakah ayat yang sama maksudnya?",
+            "options": [
+              "Aisyah boleh minum teh atau kopi.",
+              "Aisyah boleh minum teh dan kopi.",
+              "Aisyah boleh minum teh kerana kopi."
+            ]
+          },
+          "acceptedAnswers": [
+            "Aisyah boleh minum teh atau kopi."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "changes_meaning",
+              "match": [
+                "Aisyah boleh minum teh dan kopi."
+              ]
+            },
+            {
+              "misconceptionId": "not_a_reason",
+              "match": [
+                "Aisyah boleh minum teh kerana kopi."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "mendengar lagu"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: the linker for two actions at the same time needs an action on both sides.",
+        "source": "Bahasa Melayu Tingkatan 1 (KP2027): Tatabahasa – kata hubung dan kata adjektif (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "naming_word",
+          "match": [
+            "penyapu baharu"
+          ],
+          "hint": "Pilihan itu ialah kata nama. Kata hubung ini memerlukan satu lagi perbuatan."
+        },
+        {
+          "misconceptionId": "time_word",
+          "match": [
+            "pagi tadi"
+          ],
+          "hint": "Pilihan itu memberitahu masa. Kata hubung ini memerlukan satu lagi perbuatan."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Cari perbuatan pertama dalam ayat. Kemudian cari perbuatan kedua yang boleh dibuat serentak."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Manakah sambungan yang sesuai: \"Datuk minum kopi sambil ____.\"?",
+            "options": [
+              "secawan teh",
+              "petang semalam",
+              "berbual"
+            ]
+          },
+          "acceptedAnswers": [
+            "berbual"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "naming_word",
+              "match": [
+                "secawan teh"
+              ]
+            },
+            {
+              "misconceptionId": "time_word",
+              "match": [
+                "petang semalam"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Manakah sambungan yang sesuai: \"Penonton bersorak sambil ____.\"?",
+            "options": [
+              "bertepuk tangan",
+              "stadium besar itu",
+              "malam tadi"
+            ]
+          },
+          "acceptedAnswers": [
+            "bertepuk tangan"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "naming_word",
+              "match": [
+                "stadium besar itu"
+              ]
+            },
+            {
+              "misconceptionId": "time_word",
+              "match": [
+                "malam tadi"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa3",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "atau",
+        "ataupun"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: the linker for a choice.",
+        "source": "Bahasa Melayu Tingkatan 1 (KP2027): Tatabahasa – kata hubung dan kata adjektif (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "adds_both",
+          "match": [
+            "dan",
+            "serta",
+            "dengan"
+          ],
+          "hint": "Kata hubung itu mengambil kedua-duanya sekali. Ayat ini membenarkan satu sahaja."
+        },
+        {
+          "misconceptionId": "other_link",
+          "match": [
+            "tetapi",
+            "kerana",
+            "sambil",
+            "jika"
+          ],
+          "hint": "Kata hubung itu bukan untuk pilihan. Baca semula: orang itu perlu memilih satu daripada dua."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Dalam ayat ini, hanya satu daripada dua perkara itu boleh dipilih. Ingat kata hubung gabungan untuk maksud itu."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa3_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Taip satu kata hubung yang menunjukkan pilihan: \"Hadiahnya satu sahaja. Awak mahu buku ____ bola?\""
+          },
+          "acceptedAnswers": [
+            "atau",
+            "ataupun"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "adds_both",
+              "match": [
+                "dan",
+                "serta",
+                "dengan"
+              ]
+            },
+            {
+              "misconceptionId": "other_link",
+              "match": [
+                "tetapi",
+                "kerana",
+                "sambil",
+                "jika"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa3_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Taip satu kata hubung yang menunjukkan pilihan: \"Tandakan satu jawapan sahaja, betul ____ salah.\""
+          },
+          "acceptedAnswers": [
+            "atau",
+            "ataupun"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "adds_both",
+              "match": [
+                "dan",
+                "serta",
+                "dengan"
+              ]
+            },
+            {
+              "misconceptionId": "other_link",
+              "match": [
+                "tetapi",
+                "kerana",
+                "sambil",
+                "jika"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa4",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Adik membawa payung kerana hujan turun."
+      ],
+      "tutorNote": {
+        "rationale": "Part A: tell a reason from a purpose.",
+        "source": "Bahasa Melayu Tingkatan 1 (KP2027): Tatabahasa – kata hubung dan kata adjektif (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "reason_purpose_swap",
+          "match": [
+            "Adik membawa payung supaya hujan turun."
+          ],
+          "hint": "Anda menukar sebab dengan tujuan. Semak perkataan sebelum tanda titik bertindih dalam soalan."
+        },
+        {
+          "misconceptionId": "contrast_link",
+          "match": [
+            "Adik membawa payung walaupun hujan turun."
+          ],
+          "hint": "Kata hubung itu untuk dua hal yang bercanggah. Dalam maklumat ini tiada percanggahan."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Baca petunjuk dalam soalan: \"sebabnya\" atau \"tujuannya\"? Kemudian padankan kata hubung dengan petunjuk itu."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva menutup tingkap. Tujuannya: nyamuk tidak masuk. Manakah ayat yang sama maksudnya?",
+            "options": [
+              "Siva menutup tingkap supaya nyamuk tidak masuk.",
+              "Siva menutup tingkap kerana nyamuk tidak masuk.",
+              "Siva menutup tingkap walaupun nyamuk tidak masuk."
+            ]
+          },
+          "acceptedAnswers": [
+            "Siva menutup tingkap supaya nyamuk tidak masuk."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "reason_purpose_swap",
+              "match": [
+                "Siva menutup tingkap kerana nyamuk tidak masuk."
+              ]
+            },
+            {
+              "misconceptionId": "contrast_link",
+              "match": [
+                "Siva menutup tingkap walaupun nyamuk tidak masuk."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling tidak hadir ke sekolah. Sebabnya: dia demam. Manakah ayat yang sama maksudnya?",
+            "options": [
+              "Mei Ling tidak hadir supaya dia demam.",
+              "Mei Ling tidak hadir walaupun dia demam.",
+              "Mei Ling tidak hadir kerana dia demam."
+            ]
+          },
+          "acceptedAnswers": [
+            "Mei Ling tidak hadir kerana dia demam."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "reason_purpose_swap",
+              "match": [
+                "Mei Ling tidak hadir supaya dia demam."
+              ]
+            },
+            {
+              "misconceptionId": "contrast_link",
+              "match": [
+                "Mei Ling tidak hadir walaupun dia demam."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa5",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "jika",
+        "jikalau",
+        "kalau",
+        "sekiranya",
+        "seandainya",
+        "andai",
+        "andainya",
+        "andaikata",
+        "andai kata",
+        "kiranya"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: the linker for a condition; any standard synonym is accepted.",
+        "source": "Bahasa Melayu Tingkatan 1 (KP2027): Tatabahasa – kata hubung dan kata adjektif (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "time_link",
+          "match": [
+            "apabila",
+            "bila",
+            "semasa",
+            "ketika"
+          ],
+          "hint": "Kata hubung itu untuk masa, seolah-olah perkara itu pasti berlaku. Perkataan \"mungkin\" menunjukkan perkara itu belum pasti."
+        },
+        {
+          "misconceptionId": "other_link",
+          "match": [
+            "kerana",
+            "supaya",
+            "walaupun",
+            "tetapi"
+          ],
+          "hint": "Kata hubung itu untuk sebab, tujuan dan percanggahan. Ayat ini memerlukan kata hubung syarat."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Perkara pertama belum pasti berlaku. Cari kata hubung untuk \"perkara ini berlaku dahulu, barulah perkara itu dibuat\"."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa5_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Taip satu kata hubung yang menyatakan syarat: \"Kedai itu mungkin tutup. ____ kedai itu tutup, kita balik sahaja.\""
+          },
+          "acceptedAnswers": [
+            "jika",
+            "jikalau",
+            "kalau",
+            "sekiranya",
+            "seandainya",
+            "andai",
+            "andainya",
+            "andaikata",
+            "andai kata",
+            "kiranya"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "time_link",
+              "match": [
+                "apabila",
+                "bila",
+                "semasa",
+                "ketika"
+              ]
+            },
+            {
+              "misconceptionId": "other_link",
+              "match": [
+                "kerana",
+                "supaya",
+                "walaupun",
+                "tetapi"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa5_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Taip satu kata hubung yang menyatakan syarat: \"Ali mungkin sakit. ____ dia sakit, Siva akan bermain di tempatnya.\""
+          },
+          "acceptedAnswers": [
+            "jika",
+            "jikalau",
+            "kalau",
+            "sekiranya",
+            "seandainya",
+            "andai",
+            "andainya",
+            "andaikata",
+            "andai kata",
+            "kiranya"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "time_link",
+              "match": [
+                "apabila",
+                "bila",
+                "semasa",
+                "ketika"
+              ]
+            },
+            {
+              "misconceptionId": "other_link",
+              "match": [
+                "kerana",
+                "supaya",
+                "walaupun",
+                "tetapi"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa6",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Walaupun letih, Ali tetap berlatih."
+      ],
+      "tutorNote": {
+        "rationale": "Part A: show a contrast with a single linker.",
+        "source": "Bahasa Melayu Tingkatan 1 (KP2027): Tatabahasa – kata hubung dan kata adjektif (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "double_link",
+          "match": [
+            "Walaupun letih, tetapi Ali tetap berlatih."
+          ],
+          "hint": "Ayat itu ada dua kata hubung untuk satu percanggahan. Buang satu daripadanya."
+        },
+        {
+          "misconceptionId": "wrong_job",
+          "match": [
+            "Supaya letih, Ali tetap berlatih."
+          ],
+          "hint": "Kata hubung itu untuk tujuan. Dua maklumat dalam soalan pula bercanggah."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Dua maklumat itu bercanggah. Cari ayat yang menunjukkan percanggahan dengan satu kata hubung sahaja."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa6_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Jalan itu gelap. Siva tidak takut. Manakah ayat gabungan yang betul?",
+            "options": [
+              "Walaupun jalan itu gelap, tetapi Siva tidak takut.",
+              "Supaya jalan itu gelap, Siva tidak takut.",
+              "Walaupun jalan itu gelap, Siva tidak takut."
+            ]
+          },
+          "acceptedAnswers": [
+            "Walaupun jalan itu gelap, Siva tidak takut."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "double_link",
+              "match": [
+                "Walaupun jalan itu gelap, tetapi Siva tidak takut."
+              ]
+            },
+            {
+              "misconceptionId": "wrong_job",
+              "match": [
+                "Supaya jalan itu gelap, Siva tidak takut."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa6_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Kami kalah. Kami tetap gembira. Manakah ayat gabungan yang betul?",
+            "options": [
+              "Walaupun kalah, tetapi kami tetap gembira.",
+              "Walaupun kalah, kami tetap gembira.",
+              "Supaya kalah, kami tetap gembira."
+            ]
+          },
+          "acceptedAnswers": [
+            "Walaupun kalah, kami tetap gembira."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "double_link",
+              "match": [
+                "Walaupun kalah, tetapi kami tetap gembira."
+              ]
+            },
+            {
+              "misconceptionId": "wrong_job",
+              "match": [
+                "Supaya kalah, kami tetap gembira."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "rajin"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: tell a describing word from a noun and a verb.",
+        "source": "Bahasa Melayu Tingkatan 1 (KP2027): Tatabahasa – kata hubung dan kata adjektif (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "naming_word",
+          "match": [
+            "pasar"
+          ],
+          "hint": "Perkataan itu menamakan tempat atau benda. Cari perkataan yang menerangkannya."
+        },
+        {
+          "misconceptionId": "action_word",
+          "match": [
+            "membaca"
+          ],
+          "hint": "Perkataan itu menunjukkan perbuatan atau gerakan. Cari perkataan yang menerangkan keadaan."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Letakkan \"sangat\" di hadapan setiap perkataan. Pilihan manakah yang masih kedengaran betul?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva mahu menerangkan keadaan lantai. Manakah kata adjektif yang boleh digunakannya?",
+            "options": [
+              "simen",
+              "licin",
+              "mengelap"
+            ]
+          },
+          "acceptedAnswers": [
+            "licin"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "naming_word",
+              "match": [
+                "simen"
+              ]
+            },
+            {
+              "misconceptionId": "action_word",
+              "match": [
+                "mengelap"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah mahu menerangkan topinya kepada rakan. Manakah kata adjektif yang boleh digunakannya?",
+            "options": [
+              "baharu",
+              "kepala",
+              "membeli"
+            ]
+          },
+          "acceptedAnswers": [
+            "baharu"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "naming_word",
+              "match": [
+                "kepala"
+              ]
+            },
+            {
+              "misconceptionId": "action_word",
+              "match": [
+                "membeli"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "gembira, sedih, rindu"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: sort adjectives by kind.",
+        "source": "Bahasa Melayu Tingkatan 1 (KP2027): Tatabahasa – kata hubung dan kata adjektif (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "colour_group",
+          "match": [
+            "ungu, hijau, kuning"
+          ],
+          "hint": "Semua perkataan dalam kumpulan itu ialah warna. Soalan ini meminta jenis yang lain."
+        },
+        {
+          "misconceptionId": "character_group",
+          "match": [
+            "jujur, sombong, cermat"
+          ],
+          "hint": "Kumpulan itu menerangkan perangai seseorang. Soalan ini meminta jenis yang lain."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Baca jenis yang diminta. Kemudian uji setiap perkataan dalam kumpulan, satu demi satu."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Manakah kumpulan yang mengandungi kata adjektif bentuk sahaja?",
+            "options": [
+              "putih, merah, biru",
+              "malas, sabar, jujur",
+              "bulat, bujur, leper"
+            ]
+          },
+          "acceptedAnswers": [
+            "bulat, bujur, leper"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "colour_group",
+              "match": [
+                "putih, merah, biru"
+              ]
+            },
+            {
+              "misconceptionId": "character_group",
+              "match": [
+                "malas, sabar, jujur"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Manakah kumpulan yang mengandungi kata adjektif ukuran sahaja?",
+            "options": [
+              "tebal, nipis, lebar",
+              "hitam, jingga, hijau",
+              "cermat, malas, sombong"
+            ]
+          },
+          "acceptedAnswers": [
+            "tebal, nipis, lebar"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "colour_group",
+              "match": [
+                "hitam, jingga, hijau"
+              ]
+            },
+            {
+              "misconceptionId": "character_group",
+              "match": [
+                "cermat, malas, sombong"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb3",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "manis"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: use a taste adjective that fits the clue.",
+        "source": "Bahasa Melayu Tingkatan 1 (KP2027): Tatabahasa – kata hubung dan kata adjektif (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "other_taste",
+          "match": [
+            "masam",
+            "masin",
+            "pahit",
+            "pedas",
+            "tawar"
+          ],
+          "hint": "Itu rasa bagi bahan yang lain. Semak bahan yang terlalu banyak dalam ayat."
+        },
+        {
+          "misconceptionId": "opinion_word",
+          "match": [
+            "sedap",
+            "tidak sedap",
+            "teruk"
+          ],
+          "hint": "Kata itu tidak menamakan rasa yang tepat. Fikirkan rasa bahan itu di lidah anda."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Cari bahan yang terlalu banyak dalam ayat. Bayangkan sedikit bahan itu di lidah anda."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb3_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Taip satu kata adjektif rasa: \"Sup ini ada terlalu banyak garam. Rasanya terlalu ____.\""
+          },
+          "acceptedAnswers": [
+            "masin",
+            "asin"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "other_taste",
+              "match": [
+                "masam",
+                "manis",
+                "pahit",
+                "pedas",
+                "tawar"
+              ]
+            },
+            {
+              "misconceptionId": "opinion_word",
+              "match": [
+                "sedap",
+                "tidak sedap",
+                "teruk"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb3_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Taip satu kata adjektif rasa: \"Sambal ini ada terlalu banyak cili. Rasanya terlalu ____.\""
+          },
+          "acceptedAnswers": [
+            "pedas"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "other_taste",
+              "match": [
+                "masam",
+                "masin",
+                "pahit",
+                "manis",
+                "tawar"
+              ]
+            },
+            {
+              "misconceptionId": "opinion_word",
+              "match": [
+                "sedap",
+                "tidak sedap",
+                "teruk"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb4",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Siva lebih tinggi daripada Ali."
+      ],
+      "tutorNote": {
+        "rationale": "Part B: compare exactly two things.",
+        "source": "Bahasa Melayu Tingkatan 1 (KP2027): Tatabahasa – kata hubung dan kata adjektif (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_way_round",
+          "match": [
+            "Ali lebih tinggi daripada Siva."
+          ],
+          "hint": "Bentuk ayat itu baik, tetapi faktanya terbalik. Bandingkan dua nombor dalam soalan semula."
+        },
+        {
+          "misconceptionId": "wrong_degree",
+          "match": [
+            "Siva paling tinggi daripada Ali."
+          ],
+          "hint": "Penanda darjah itu untuk tiga benda atau lebih. Di sini hanya ada dua."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Semak dua perkara: adakah faktanya betul, dan adakah penanda darjahnya sesuai untuk dua benda?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Panjang pen 14 cm. Panjang pemadam 4 cm. Manakah ayat yang betul?",
+            "options": [
+              "Pemadam lebih pendek daripada pen.",
+              "Pen lebih pendek daripada pemadam.",
+              "Pemadam paling pendek daripada pen."
+            ]
+          },
+          "acceptedAnswers": [
+            "Pemadam lebih pendek daripada pen."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_way_round",
+              "match": [
+                "Pen lebih pendek daripada pemadam."
+              ]
+            },
+            {
+              "misconceptionId": "wrong_degree",
+              "match": [
+                "Pemadam paling pendek daripada pen."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Harga baju RM35. Harga topi RM20. Manakah ayat yang betul?",
+            "options": [
+              "Topi lebih mahal daripada baju.",
+              "Baju paling mahal daripada topi.",
+              "Baju lebih mahal daripada topi."
+            ]
+          },
+          "acceptedAnswers": [
+            "Baju lebih mahal daripada topi."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_way_round",
+              "match": [
+                "Topi lebih mahal daripada baju."
+              ]
+            },
+            {
+              "misconceptionId": "wrong_degree",
+              "match": [
+                "Baju paling mahal daripada topi."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb5",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "tertinggi"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: build the highest degree with a prefix.",
+        "source": "Bahasa Melayu Tingkatan 1 (KP2027): Tatabahasa – kata hubung dan kata adjektif (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "double_degree",
+          "match": [
+            "paling tertinggi"
+          ],
+          "hint": "Anda mengekalkan dua penanda darjah. Imbuhan itu sudah cukup, jadi buang kata yang satu lagi."
+        },
+        {
+          "misconceptionId": "no_prefix",
+          "match": [
+            "tinggi",
+            "paling tinggi",
+            "lebih tinggi"
+          ],
+          "hint": "Imbuhan yang diminta belum digunakan. Cantumkan \"ter-\" pada kata adjektif."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Cari kata adjektif dalam tanda petik. Buang kata di hadapannya, kemudian cantumkan imbuhan yang diminta."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb5_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "\"Aisyah paling cepat dalam lumba lari itu.\" Guna imbuhan \"ter-\" untuk menggantikan \"paling cepat\". Taip satu perkataan."
+          },
+          "acceptedAnswers": [
+            "tercepat"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "double_degree",
+              "match": [
+                "paling tercepat"
+              ]
+            },
+            {
+              "misconceptionId": "no_prefix",
+              "match": [
+                "cepat",
+                "paling cepat",
+                "lebih cepat"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb5_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "\"Tali biru paling panjang di dalam kotak itu.\" Guna imbuhan \"ter-\" untuk menggantikan \"paling panjang\". Taip satu perkataan."
+          },
+          "acceptedAnswers": [
+            "terpanjang"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "double_degree",
+              "match": [
+                "paling terpanjang"
+              ]
+            },
+            {
+              "misconceptionId": "no_prefix",
+              "match": [
+                "panjang",
+                "paling panjang",
+                "lebih panjang"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb6",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Sup itu sangat panas."
+      ],
+      "tutorNote": {
+        "rationale": "Part B: one degree marker, in the right place.",
+        "source": "Bahasa Melayu Tingkatan 1 (KP2027): Tatabahasa – kata hubung dan kata adjektif (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "double_degree",
+          "match": [
+            "Sup itu sangat panas sekali."
+          ],
+          "hint": "Ayat itu ada dua penanda darjah untuk satu kata adjektif. Satu sudah cukup."
+        },
+        {
+          "misconceptionId": "wrong_place",
+          "match": [
+            "Sup itu sekali panas."
+          ],
+          "hint": "Penanda darjah itu berada di tempat yang salah. Ada yang mesti di hadapan kata adjektif, ada yang mesti di belakang."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Garis kata adjektif dahulu. Kemudian kira penanda darjah di hadapan dan di belakangnya."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb6_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Manakah ayat tentang Mei Ling yang betul tatabahasanya?",
+            "options": [
+              "Mei Ling ahli paling termuda di kelab itu.",
+              "Mei Ling ahli muda paling di kelab itu.",
+              "Mei Ling ahli paling muda di kelab itu."
+            ]
+          },
+          "acceptedAnswers": [
+            "Mei Ling ahli paling muda di kelab itu."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "double_degree",
+              "match": [
+                "Mei Ling ahli paling termuda di kelab itu."
+              ]
+            },
+            {
+              "misconceptionId": "wrong_place",
+              "match": [
+                "Mei Ling ahli muda paling di kelab itu."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb6_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Manakah ayat tentang angin yang betul tatabahasanya?",
+            "options": [
+              "Angin malam itu amat kuat sekali.",
+              "Angin malam itu kuat sekali.",
+              "Angin malam itu kuat terlalu."
+            ]
+          },
+          "acceptedAnswers": [
+            "Angin malam itu kuat sekali."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "double_degree",
+              "match": [
+                "Angin malam itu amat kuat sekali."
+              ]
+            },
+            {
+              "misconceptionId": "wrong_place",
+              "match": [
+                "Angin malam itu kuat terlalu."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch1",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "Baju itu cantik tetapi terlalu ketat."
+      ],
+      "tutorNote": {
+        "rationale": "Challenge: check the linker and the degree marker together.",
+        "source": "Bahasa Melayu Tingkatan 1 (KP2027): Tatabahasa – kata hubung dan kata adjektif (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_link",
+          "match": [
+            "Baju itu cantik supaya terlalu ketat."
+          ],
+          "hint": "Penanda darjahnya baik, tetapi kata hubungnya tidak sesuai dengan maksud ayat. Semak hubungan antara dua bahagian."
+        },
+        {
+          "misconceptionId": "double_degree",
+          "match": [
+            "Baju itu cantik tetapi terlalu ketat sekali."
+          ],
+          "hint": "Kata hubungnya sesuai, tetapi ada dua penanda darjah untuk satu kata adjektif."
+        },
+        {
+          "misconceptionId": "both_wrong",
+          "match": [
+            "Baju itu cantik supaya terlalu ketat sekali."
+          ],
+          "hint": "Ada dua kesalahan dalam ayat itu. Semak kata hubung dan juga bilangan penanda darjah."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Buat dua semakan. Pertama, hubungan antara dua bahagian ayat. Kedua, bilangan penanda darjah."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Manakah ayat tentang Siva yang tiada kesalahan?",
+            "options": [
+              "Siva bangga atau dia pelari terpantas.",
+              "Siva bangga kerana dia pelari paling terpantas.",
+              "Siva bangga kerana dia pelari terpantas.",
+              "Siva bangga atau dia pelari paling terpantas."
+            ]
+          },
+          "acceptedAnswers": [
+            "Siva bangga kerana dia pelari terpantas."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_link",
+              "match": [
+                "Siva bangga atau dia pelari terpantas."
+              ]
+            },
+            {
+              "misconceptionId": "double_degree",
+              "match": [
+                "Siva bangga kerana dia pelari paling terpantas."
+              ]
+            },
+            {
+              "misconceptionId": "both_wrong",
+              "match": [
+                "Siva bangga atau dia pelari paling terpantas."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Manakah ayat tentang bilik yang tiada kesalahan?",
+            "options": [
+              "Walaupun bilik itu sangat sempit, kami selesa.",
+              "Supaya bilik itu sangat sempit, kami selesa.",
+              "Walaupun bilik itu sangat sempit sekali, kami selesa.",
+              "Supaya bilik itu sangat sempit sekali, kami selesa."
+            ]
+          },
+          "acceptedAnswers": [
+            "Walaupun bilik itu sangat sempit, kami selesa."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_link",
+              "match": [
+                "Supaya bilik itu sangat sempit, kami selesa."
+              ]
+            },
+            {
+              "misconceptionId": "double_degree",
+              "match": [
+                "Walaupun bilik itu sangat sempit sekali, kami selesa."
+              ]
+            },
+            {
+              "misconceptionId": "both_wrong",
+              "match": [
+                "Supaya bilik itu sangat sempit sekali, kami selesa."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch2",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "supaya",
+        "agar"
+      ],
+      "tutorNote": {
+        "rationale": "Challenge: repair a wrong linker by reading for purpose, in a sentence that also has an adjective.",
+        "source": "Bahasa Melayu Tingkatan 1 (KP2027): Tatabahasa – kata hubung dan kata adjektif (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "reason_link",
+          "match": [
+            "kerana",
+            "sebab",
+            "oleh sebab"
+          ],
+          "hint": "Kata itu untuk sebab. Bahagian kedua ayat ini belum berlaku; bahagian itu ialah hasil yang diharapkan."
+        },
+        {
+          "misconceptionId": "other_link",
+          "match": [
+            "jika",
+            "walaupun",
+            "tetapi",
+            "apabila",
+            "dan",
+            "atau",
+            "untuk",
+            "sehingga",
+            "hingga"
+          ],
+          "hint": "Kata itu tidak sesuai untuk menyambungkan tujuan dalam ayat ini. Ingat kata hubung untuk hasil yang diharapkan."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Tanya: apakah hasil yang orang itu mahu? Taip kata hubung yang memperkenalkan hasil itu."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch2_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Kata hubung dalam kurungan salah: \"Cikgu bercakap kuat (atau) murid di belakang dapat mendengar.\" Taip satu kata hubung yang menyatakan tujuan."
+          },
+          "acceptedAnswers": [
+            "supaya",
+            "agar"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "reason_link",
+              "match": [
+                "kerana",
+                "sebab",
+                "oleh sebab"
+              ]
+            },
+            {
+              "misconceptionId": "other_link",
+              "match": [
+                "jika",
+                "walaupun",
+                "tetapi",
+                "apabila",
+                "dan",
+                "atau",
+                "untuk",
+                "sehingga",
+                "hingga"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch2_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Kata hubung dalam kurungan salah: \"Ibu menutup lauk (tetapi) lalat kotor tidak hinggap.\" Taip satu kata hubung yang menyatakan tujuan."
+          },
+          "acceptedAnswers": [
+            "supaya",
+            "agar"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "reason_link",
+              "match": [
+                "kerana",
+                "sebab",
+                "oleh sebab"
+              ]
+            },
+            {
+              "misconceptionId": "other_link",
+              "match": [
+                "jika",
+                "walaupun",
+                "tetapi",
+                "apabila",
+                "dan",
+                "atau",
+                "untuk",
+                "sehingga",
+                "hingga"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch3",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "tetapi, lusuh"
+      ],
+      "tutorNote": {
+        "rationale": "Challenge: find a linker and an adjective in the same sentence.",
+        "source": "Bahasa Melayu Tingkatan 1 (KP2027): Tatabahasa – kata hubung dan kata adjektif (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "swapped_order",
+          "match": [
+            "lusuh, tetapi"
+          ],
+          "hint": "Dua perkataan itu betul, tetapi urutannya terbalik. Baca urutan yang diminta sekali lagi."
+        },
+        {
+          "misconceptionId": "action_word",
+          "match": [
+            "tetapi, menggunakannya"
+          ],
+          "hint": "Perkataan kedua dalam pasangan itu menunjukkan perbuatan, bukan keadaan."
+        },
+        {
+          "misconceptionId": "naming_word",
+          "match": [
+            "beg, lusuh"
+          ],
+          "hint": "Perkataan pertama dalam pasangan itu menamakan benda. Benda tidak menyambungkan ayat."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Cari perkataan yang menyambungkan dua bahagian ayat dahulu. Kemudian cari perkataan yang menerangkan benda."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Baca: \"Kami berteduh kerana hujan lebat.\" Manakah pasangan yang mengikut urutan ini: kata hubung, kata adjektif?",
+            "options": [
+              "lebat, kerana",
+              "kerana, berteduh",
+              "kerana, lebat",
+              "hujan, lebat"
+            ]
+          },
+          "acceptedAnswers": [
+            "kerana, lebat"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "swapped_order",
+              "match": [
+                "lebat, kerana"
+              ]
+            },
+            {
+              "misconceptionId": "action_word",
+              "match": [
+                "kerana, berteduh"
+              ]
+            },
+            {
+              "misconceptionId": "naming_word",
+              "match": [
+                "hujan, lebat"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Baca: \"Cucilah kasut itu jika kasut itu kotor.\" Manakah pasangan yang mengikut urutan ini: kata hubung, kata adjektif?",
+            "options": [
+              "kotor, jika",
+              "jika, kotor",
+              "jika, cucilah",
+              "kasut, kotor"
+            ]
+          },
+          "acceptedAnswers": [
+            "jika, kotor"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "swapped_order",
+              "match": [
+                "kotor, jika"
+              ]
+            },
+            {
+              "misconceptionId": "action_word",
+              "match": [
+                "jika, cucilah"
+              ]
+            },
+            {
+              "misconceptionId": "naming_word",
+              "match": [
+                "kasut, kotor"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz1",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "Pulangkan buku apabila anda selesai membacanya."
+      ],
+      "tutorNote": {
+        "rationale": "Quiz: use a time linker in rules and notices.",
+        "source": "Bahasa Melayu Tingkatan 1 (KP2027): Tatabahasa – kata hubung dan kata adjektif (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "purpose_link",
+          "match": [
+            "Pulangkan buku supaya anda selesai membacanya."
+          ],
+          "hint": "Kata hubung itu untuk tujuan. Bahagian kedua bukan hasil yang diharapkan; bahagian itu memberitahu masa."
+        },
+        {
+          "misconceptionId": "contrast_link",
+          "match": [
+            "Pulangkan buku tetapi anda selesai membacanya."
+          ],
+          "hint": "Kata hubung itu untuk dua hal yang berlawanan. Dua bahagian ayat ini tidak berlawanan."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Tanya: bilakah arahan itu perlu dibuat? Pilih kata hubung yang menjawab soalan \"bila\"."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah membuat poster keselamatan jalan raya. Manakah ayat yang menggunakan kata hubung yang betul?",
+            "options": [
+              "Berhenti apabila lampu merah menyala.",
+              "Berhenti supaya lampu merah menyala.",
+              "Berhenti tetapi lampu merah menyala."
+            ]
+          },
+          "acceptedAnswers": [
+            "Berhenti apabila lampu merah menyala."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "purpose_link",
+              "match": [
+                "Berhenti supaya lampu merah menyala."
+              ]
+            },
+            {
+              "misconceptionId": "contrast_link",
+              "match": [
+                "Berhenti tetapi lampu merah menyala."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pengawas menampal notis di kantin. Manakah ayat yang menggunakan kata hubung yang betul?",
+            "options": [
+              "Beratur supaya loceng rehat berbunyi.",
+              "Beratur tetapi loceng rehat berbunyi.",
+              "Beratur apabila loceng rehat berbunyi."
+            ]
+          },
+          "acceptedAnswers": [
+            "Beratur apabila loceng rehat berbunyi."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "purpose_link",
+              "match": [
+                "Beratur supaya loceng rehat berbunyi."
+              ]
+            },
+            {
+              "misconceptionId": "contrast_link",
+              "match": [
+                "Beratur tetapi loceng rehat berbunyi."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz2",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "paling"
+      ],
+      "tutorNote": {
+        "rationale": "Quiz: choose the degree marker for three or more things.",
+        "source": "Bahasa Melayu Tingkatan 1 (KP2027): Tatabahasa – kata hubung dan kata adjektif (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "two_only",
+          "match": [
+            "lebih",
+            "lagi"
+          ],
+          "hint": "Kata itu untuk membandingkan dua benda sahaja. Di sini ada tiga."
+        },
+        {
+          "misconceptionId": "strong_only",
+          "match": [
+            "sangat",
+            "amat",
+            "terlalu",
+            "sungguh",
+            "sekali"
+          ],
+          "hint": "Kata itu hanya menguatkan maksud. Ayat ini membandingkan satu benda dengan semua yang lain."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Ayat ini membandingkan tiga benda. Ingat penanda darjah untuk yang mengatasi semua yang lain."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz2_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Bas A tiba pukul 7.00, bas B pukul 7.30 dan bas C pukul 9.00. Lengkapkan dengan satu perkataan: \"Antara semua bas itu, bas C yang ____ lewat.\""
+          },
+          "acceptedAnswers": [
+            "paling"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "two_only",
+              "match": [
+                "lebih",
+                "lagi"
+              ]
+            },
+            {
+              "misconceptionId": "strong_only",
+              "match": [
+                "sangat",
+                "amat",
+                "terlalu",
+                "sungguh",
+                "sekali"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz2_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Ali berumur 13 tahun, Siva 10 tahun dan Mei Ling 6 tahun. Lengkapkan dengan satu perkataan: \"Antara mereka bertiga, Mei Ling yang ____ muda.\""
+          },
+          "acceptedAnswers": [
+            "paling"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "two_only",
+              "match": [
+                "lebih",
+                "lagi"
+              ]
+            },
+            {
+              "misconceptionId": "strong_only",
+              "match": [
+                "sangat",
+                "amat",
+                "terlalu",
+                "sungguh",
+                "sekali"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz3",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "Beg saya hijau dan besar."
+      ],
+      "tutorNote": {
+        "rationale": "Quiz: choose two kinds of adjectives joined in one sentence.",
+        "source": "Bahasa Melayu Tingkatan 1 (KP2027): Tatabahasa – kata hubung dan kata adjektif (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "one_kind_missing",
+          "match": [
+            "Beg saya hijau dan cantik.",
+            "Beg saya kotor dan besar."
+          ],
+          "hint": "Hanya satu daripada dua maklumat yang diminta ada dalam ayat itu. Semak jenis setiap kata adjektif."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Tandakan jenis setiap kata adjektif dalam ayat. Kemudian padankan dengan dua jenis yang diminta."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah mahu menjual jam. Pembeli bertanya tentang bentuk dan warnanya. Manakah ayat yang memberi kedua-dua maklumat?",
+            "options": [
+              "Jam saya bulat dan mahal.",
+              "Jam saya kecil dan hitam.",
+              "Jam saya bulat dan hitam."
+            ]
+          },
+          "acceptedAnswers": [
+            "Jam saya bulat dan hitam."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "one_kind_missing",
+              "match": [
+                "Jam saya bulat dan mahal.",
+                "Jam saya kecil dan hitam."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling menulis ulasan kek. Rakannya bertanya tentang rasa dan warnanya. Manakah ayat yang memberi kedua-dua maklumat?",
+            "options": [
+              "Kek itu masam dan bulat.",
+              "Kek itu masam dan kuning.",
+              "Kek itu tebal dan kuning."
+            ]
+          },
+          "acceptedAnswers": [
+            "Kek itu masam dan kuning."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "one_kind_missing",
+              "match": [
+                "Kek itu masam dan bulat.",
+                "Kek itu tebal dan kuning."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz4",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "Nasi itu sangat sedap walaupun harganya murah."
+      ],
+      "tutorNote": {
+        "rationale": "Quiz: spot doubled degree markers and doubled linkers.",
+        "source": "Bahasa Melayu Tingkatan 1 (KP2027): Tatabahasa – kata hubung dan kata adjektif (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "double_degree",
+          "match": [
+            "Nasi itu sangat sedap sekali walaupun harganya murah."
+          ],
+          "hint": "Ayat itu ada dua penanda darjah untuk satu kata adjektif. Satu sudah cukup."
+        },
+        {
+          "misconceptionId": "double_link",
+          "match": [
+            "Walaupun harganya murah, tetapi nasi itu sedap."
+          ],
+          "hint": "Ayat itu ada dua kata hubung untuk satu percanggahan. Satu sudah cukup."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Kira penanda darjah dan kata hubung dalam setiap ayat. Adakah kata yang berlebihan?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling menulis ulasan filem. Manakah ayat yang tiada kesalahan tatabahasa?",
+            "options": [
+              "Filem itu amat menarik sekali tetapi agak panjang.",
+              "Filem itu menarik sekali tetapi agak panjang.",
+              "Walaupun filem itu panjang, tetapi ceritanya menarik."
+            ]
+          },
+          "acceptedAnswers": [
+            "Filem itu menarik sekali tetapi agak panjang."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "double_degree",
+              "match": [
+                "Filem itu amat menarik sekali tetapi agak panjang."
+              ]
+            },
+            {
+              "misconceptionId": "double_link",
+              "match": [
+                "Walaupun filem itu panjang, tetapi ceritanya menarik."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva menulis ulasan taman rekreasi. Manakah ayat yang tiada kesalahan tatabahasa?",
+            "options": [
+              "Ini taman terbersih walaupun ramai pengunjungnya.",
+              "Ini taman paling terbersih walaupun ramai pengunjungnya.",
+              "Walaupun ramai pengunjungnya, tetapi taman ini bersih."
+            ]
+          },
+          "acceptedAnswers": [
+            "Ini taman terbersih walaupun ramai pengunjungnya."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "double_degree",
+              "match": [
+                "Ini taman paling terbersih walaupun ramai pengunjungnya."
+              ]
+            },
+            {
+              "misconceptionId": "double_link",
+              "match": [
+                "Walaupun ramai pengunjungnya, tetapi taman ini bersih."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "tb1",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "open_reflection"
+      ],
+      "tutorNote": {
+        "rationale": "Teach-back: student explains how to choose a linker and how to use adjectives, in own words.",
+        "source": "Bahasa Melayu Tingkatan 1 (KP2027): Tatabahasa – kata hubung dan kata adjektif (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Tiada jawapan salah. Terangkan langkah demi langkah dengan ayat anda sendiri dan beri satu contoh untuk setiap bahagian."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "tb1_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Bayangkan anda guru Bahasa Melayu. Bagaimanakah anda mengajar murid menyambungkan dua ayat dan menggunakan kata adjektif tanpa kesalahan?",
+            "clarification": "Dalam bahasa mudah: tulis satu ayat yang ada kata hubung dan terangkan sebab anda memilihnya. Kemudian beri satu kata adjektif dan tunjukkan cara membandingkan dua atau tiga benda dengannya."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "tb1_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Seorang rakan tidak hadir ke kelas hari ini. Ceritakan kepadanya langkah memilih kata hubung dan kesalahan kata adjektif yang perlu dielakkan.",
+            "clarification": "Dalam bahasa mudah: tulis satu ayat yang ada kata hubung dan terangkan sebab anda memilihnya. Kemudian beri satu kata adjektif dan tunjukkan cara membandingkan dua atau tiga benda dengannya."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "rv1",
+      "tag": "retention",
+      "acceptedAnswers": [
+        "Rumah Siva sangat jauh tetapi dia sampai awal."
+      ],
+      "tutorNote": {
+        "rationale": "Review: check the linker and the degree marker in one sentence.",
+        "source": "Bahasa Melayu Tingkatan 1 (KP2027): Tatabahasa – kata hubung dan kata adjektif (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "double_degree",
+          "match": [
+            "Rumah Siva sangat jauh sekali tetapi dia sampai awal."
+          ],
+          "hint": "Kata hubungnya sesuai, tetapi ada dua penanda darjah untuk satu kata adjektif."
+        },
+        {
+          "misconceptionId": "wrong_link",
+          "match": [
+            "Rumah Siva sangat jauh supaya dia sampai awal."
+          ],
+          "hint": "Penanda darjahnya baik, tetapi kata hubungnya tidak sesuai dengan maksud ayat. Semak hubungan antara dua bahagian."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Buat dua semakan. Pertama, hubungan antara dua bahagian ayat. Kedua, bilangan penanda darjah."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "rv1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah penat. Sebabnya: begnya berat. Manakah ayat yang menggabungkan maklumat itu dengan betul?",
+            "options": [
+              "Aisyah penat kerana begnya terlalu berat sekali.",
+              "Aisyah penat walaupun begnya berat sekali.",
+              "Aisyah penat kerana begnya berat sekali."
+            ]
+          },
+          "acceptedAnswers": [
+            "Aisyah penat kerana begnya berat sekali."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "double_degree",
+              "match": [
+                "Aisyah penat kerana begnya terlalu berat sekali."
+              ]
+            },
+            {
+              "misconceptionId": "wrong_link",
+              "match": [
+                "Aisyah penat walaupun begnya berat sekali."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "rv1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali pemain yang paling kecil. Ali berani. Manakah ayat yang menggabungkan maklumat itu dengan betul?",
+            "options": [
+              "Ali pemain terkecil tetapi dia berani.",
+              "Ali pemain paling terkecil tetapi dia berani.",
+              "Ali pemain terkecil supaya dia berani."
+            ]
+          },
+          "acceptedAnswers": [
+            "Ali pemain terkecil tetapi dia berani."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "double_degree",
+              "match": [
+                "Ali pemain paling terkecil tetapi dia berani."
+              ]
+            },
+            {
+              "misconceptionId": "wrong_link",
+              "match": [
+                "Ali pemain terkecil supaya dia berani."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
