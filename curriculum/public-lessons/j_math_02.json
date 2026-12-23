@@ -1,0 +1,510 @@
+{
+  "lessonId": "j_math_02",
+  "version": 1,
+  "curriculum": "KSSR Semakan",
+  "edition": "KSSR Semakan 2017 DLP",
+  "yearLevel": "Standard 4",
+  "subject": "Mathematics",
+  "language": "en",
+  "spCode": "KSSR Semakan Mathematics Year 4 2.1 (not confirmed)",
+  "textbookRef": "Mathematics Year 4 SK (DLP) Unit 2: Fractions, Decimals and Percentages (page not confirmed)",
+  "title": "Comparing Fractions, Improper Fractions and Mixed Numbers",
+  "ui": {
+    "textSize": "large",
+    "motion": "system"
+  },
+  "widgets": [
+    {
+      "id": "fraction-bars",
+      "params": {
+        "parts": 8,
+        "shaded": 5
+      }
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "wu1",
+      "role": "diagnostic",
+      "preStep": "The top number of a fraction is the numerator. The bottom number is the denominator.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Which group of fractions all have the same denominator?",
+        "options": [
+          "4/9, 4/7, 4/5",
+          "2/11, 6/11, 9/11",
+          "3/13, 5/13, 5/6"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Warm-up: remember what you already know.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "wu2",
+      "role": "diagnostic",
+      "preStep": "When things do not share out exactly, some are left over. The left-over number is the remainder.",
+      "prompt": {
+        "kind": "text",
+        "text": "Aisyah packs 39 oranges into bags. Each full bag holds 7 oranges. How many oranges are left over? Type only the number.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Warm-up: remember what you already know.",
+          "params": {
+            "scene": "canteen"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "wu3",
+      "role": "diagnostic",
+      "preStep": "A multiple is a number you say when you count in a times table. Some numbers belong to two times tables.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Look at the 3 times table and the 4 times table. Which one of these numbers is in both?",
+        "options": [
+          "16",
+          "24",
+          "15",
+          "10"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Warm-up: remember what you already know.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa1",
+      "role": "practice",
+      "preStep": "The idea: To compare fractions fairly, the parts must be the same size. This means the denominators (the bottom numbers) must be the same. If they are different, change the fractions first. Then compare the numerators (the top numbers).\n\nWhy it matters: You and a friend may share cakes that are cut in different ways. This method tells you who really gets more.\n\nExample 1: Compare 1/10 and 3/20. First, look at the denominators. 10 × 2 = 20, so only the first fraction must change. Next, multiply its top by 2 as well: 1/10 = 2/20. Now both fractions are in twentieths. 3/20 has more parts than 2/20, so 3/20 is the bigger fraction.\n\nExample 2: Compare 1/2 and 5/9. First, look for a number in both times tables. 2 does not go into 9, but 18 is in the 2 times table and in the 9 times table. Next, change both fractions. Multiply the top and bottom of 1/2 by 9 to get 9/18. Multiply the top and bottom of 5/9 by 2 to get 10/18. Now compare: 10/18 is more than 9/18, so 5/9 is bigger. To put more fractions in order, do the same thing to all of them.\n\nWatch out: Do not change only the bottom number. 1/2 is NOT the same as 1/18. Whatever you multiply the bottom by, multiply the top by it too.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Ali wants to compare 2/3 and 4/9. Which step gives both fractions the same denominator?",
+        "options": [
+          "Change the ninths into thirds.",
+          "Add the two top numbers.",
+          "Change the thirds into ninths.",
+          "Swap the top and bottom numbers."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: use the Quick Rule one step at a time.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa2",
+      "role": "practice",
+      "preStep": "Tip: ask what the old bottom number was multiplied by. Do the same to the top number.",
+      "prompt": {
+        "kind": "text",
+        "text": "To compare 3/8 and 5/16, change 3/8 into sixteenths: 3/8 = ?/16. Type only the missing top number.",
+        "visual": {
+          "kind": "fraction-compare",
+          "caption": "Both bars are the same length. Imagine cutting the top bar into the smaller pieces.",
+          "params": {
+            "aLabel": "3/8",
+            "aParts": 8,
+            "aShaded": 3,
+            "bLabel": "5/16",
+            "bParts": 16,
+            "bShaded": 5
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa3",
+      "role": "practice",
+      "preStep": "Tip: rename the fraction that has the smaller denominator. Then compare the top numbers.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Siva eats 3/4 of a roti canai. Aisyah eats 7/8 of a same-size roti canai. Which statement is correct?",
+        "options": [
+          "Siva eats more than Aisyah.",
+          "Aisyah eats more than Siva.",
+          "They eat the same amount.",
+          "The amounts cannot be compared."
+        ],
+        "visual": {
+          "kind": "fraction-compare",
+          "caption": "The two rotis are the same size. Compare the shaded lengths.",
+          "params": {
+            "aLabel": "Siva (3/4)",
+            "aParts": 4,
+            "aShaded": 3,
+            "bLabel": "Aisyah (7/8)",
+            "bParts": 8,
+            "bShaded": 7
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa4",
+      "role": "practice",
+      "preStep": "Tip: count in the times table of the bigger denominator. Stop at the first number that is also in the other times table.",
+      "prompt": {
+        "kind": "text",
+        "text": "Aisyah wants to compare 2/3 and 1/4. What is the smallest denominator that works for both fractions? Type only the number.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: use the Quick Rule one step at a time.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa5",
+      "role": "practice",
+      "preStep": "Tip: this time both fractions must change. Each one has its own multiplier, for the top and the bottom.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Ali compares 3/4 and 1/6. Which statement shows the correct working?",
+        "options": [
+          "3/12 is bigger than 1/12.",
+          "9/12 is bigger than 1/12.",
+          "9/12 is bigger than 2/12.",
+          "3/12 is bigger than 2/12."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: use the Quick Rule one step at a time.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa6",
+      "role": "practice",
+      "preStep": "Tip: find a denominator that works for every fraction in the list. Rename them all, then put the top numbers in order.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Which order goes from the smallest fraction to the biggest fraction?",
+        "options": [
+          "1/4, 2/3, 5/12",
+          "1/4, 5/12, 2/3",
+          "2/3, 5/12, 1/4",
+          "2/3, 1/4, 5/12"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: use the Quick Rule one step at a time.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb1",
+      "role": "practice",
+      "preStep": "The idea: Some amounts are more than a whole. We can write them in two ways. An improper fraction has a top number that is the same as or bigger than its bottom number, like 15/7. A mixed number has a whole number and a proper fraction together, like 2 1/7.\n\nWhy it matters: You may have 2 full bottles of water and part of another bottle. A mixed number is easy to say. An improper fraction is easy to count and compare.\n\nExample 1: Change 2 1/10 into an improper fraction. First, 1 whole has 10 tenths, so 2 wholes have 2 × 10 = 20 tenths. Next, add the 1 extra tenth: 20 + 1 = 21. The size of the parts does not change, so the bottom number stays 10. The answer is 21/10.\n\nExample 2: Change 15/7 into a mixed number. First, ask how many full groups of 7 are in 15. 15 ÷ 7 = 2 remainder 1. The 2 is the whole number. The remainder 1 goes on top, and the bottom number stays 7. The answer is 2 1/7. To compare a mixed number with an improper fraction, change them to the same form first.\n\nWatch out: Do not just add the whole number to the top number. For 2 1/10, that would give a top number that is much too small. Multiply the whole number by the bottom number first, then add the top.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Which group has only improper fractions?",
+        "options": [
+          "4/9, 6/7, 8/11",
+          "9/4, 6/7, 11/8",
+          "1 1/4, 1 1/6, 1 3/8",
+          "9/4, 7/6, 11/8"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: use the new idea step by step.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb2",
+      "role": "practice",
+      "preStep": "Tip: first count the parts in all the full shapes. Then add the extra parts.",
+      "prompt": {
+        "kind": "text",
+        "text": "In a picture, 3 whole circles are shaded. Each circle is cut into 4 equal parts. In another circle of the same kind, only 1 part is shaded. How many quarters are shaded altogether? Type only the number.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: use the new idea step by step.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb3",
+      "role": "practice",
+      "preStep": "Tip: put the parts into full groups. Full groups make the whole number. Parts left over go on top of the fraction.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Every paper strip has 5 equal parts. Aisyah shades 17 parts, filling each strip before she starts the next. Which answer is the mixed number for the shaded strips?",
+        "options": [
+          "2 3/5",
+          "3 1/5",
+          "3 2/5",
+          "5 2/3"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: use the new idea step by step.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb4",
+      "role": "practice",
+      "preStep": "Tip: multiply the whole number by the bottom number. Then add the top number. The bottom number stays the same.",
+      "prompt": {
+        "kind": "text",
+        "text": "Write 2 3/4 as an improper fraction (example format: 13/9).",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: use the new idea step by step.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb5",
+      "role": "practice",
+      "preStep": "Tip: divide the top number by the bottom number. The remainder becomes the new top number.",
+      "prompt": {
+        "kind": "text",
+        "text": "Write 15/4 as a mixed number (example format: 7 2/9).",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: use the new idea step by step.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb6",
+      "role": "practice",
+      "preStep": "Tip: write both numbers in the same form first. Then compare them.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Siva has a rope that is 2 1/4 m long. Ali has a rope that is 7/4 m long. Which statement is correct?",
+        "options": [
+          "The ropes have the same length.",
+          "Siva has the longer rope.",
+          "Ali has the longer rope.",
+          "The ropes cannot be compared."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: use the new idea step by step.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch1",
+      "role": "stretch",
+      "preStep": "Tip: change every mixed number into an improper fraction. Then give them all the same denominator.",
+      "prompt": {
+        "kind": "choice",
+        "text": "A red ribbon is 7/4 m long, a blue ribbon is 1 1/2 m and a green ribbon is 15/8 m. Which order goes from the shortest to the longest?",
+        "options": [
+          "Blue, red, green",
+          "Green, red, blue",
+          "Red, blue, green",
+          "Blue, green, red"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Challenge: put both parts of the chapter together.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch2",
+      "role": "stretch",
+      "preStep": "Tip: write the mixed number as an improper fraction. Then rename it so the parts are the size you need.",
+      "prompt": {
+        "kind": "text",
+        "text": "Mum has 3 1/2 same-size apple pies. She cuts all of them into pieces, and each piece is a quarter of a pie. How many pieces does she get? Type only the number.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Challenge: put both parts of the chapter together.",
+          "params": {
+            "scene": "canteen"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch3",
+      "role": "stretch",
+      "preStep": "Tip: do not trust the speaker yet. Put both amounts in the same form with the same denominator, then decide.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Mei Ling walks 7/3 km and Siva walks 2 1/2 km. Mei Ling says, \"I walked farther, because 7 is a big number.\" Which statement is correct?",
+        "options": [
+          "She is right. She walked farther.",
+          "She is wrong. Siva walked farther.",
+          "She is wrong. The distances are equal."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Challenge: put both parts of the chapter together.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz1",
+      "role": "transfer",
+      "preStep": "Quick Rule: look for a denominator that is in both times tables. Rename both fractions before you compare.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Two gardens are the same size. Ali has watered 2/3 of his garden. Aisyah has watered 4/5 of hers. Which statement is correct?",
+        "options": [
+          "Ali has watered more.",
+          "They have watered the same amount.",
+          "Aisyah has watered more.",
+          "The amounts cannot be compared."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Chapter quiz: show what you learned today.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz2",
+      "role": "transfer",
+      "preStep": "Quick Rule: change each improper fraction into a mixed number. Look at its whole number first.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Aisyah needs MORE than 3 metres of string for a kite. Which one of these lengths, in metres, is enough?",
+        "options": [
+          "11/4",
+          "2 5/6",
+          "13/4",
+          "8/3"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Chapter quiz: show what you learned today.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz3",
+      "role": "transfer",
+      "preStep": "Quick Rule: think of the mixed number as an improper fraction. What does its top number count?",
+      "prompt": {
+        "kind": "text",
+        "text": "A cake needs 2 5/6 cups of flour. Mei Ling has only a small scoop that holds 1/6 cup. How many full scoops does she need? Type only the number.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Chapter quiz: show what you learned today.",
+          "params": {
+            "scene": "canteen"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz4",
+      "role": "transfer",
+      "preStep": "Quick Rule: use the same form for all the amounts, then the same denominator. The top numbers will tell you.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Siva practised badminton for 5/3 hours on Monday, 1 5/6 hours on Tuesday and 3/2 hours on Wednesday. Which statement is correct?",
+        "options": [
+          "He practised longest on Monday.",
+          "He practised longest on Wednesday.",
+          "He practised longest on Tuesday.",
+          "He practised the same time each day."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Chapter quiz: show what you learned today.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "tb1",
+      "role": "transfer",
+      "preStep": "Think about the steps you used today. What did you do first, and why did it help?",
+      "prompt": {
+        "kind": "reflection",
+        "text": "Explain in your own words how to compare two fractions when their denominators are different.",
+        "clarification": "Use two fractions of your own. Say what you change first, what you do to the top numbers, and how you know which fraction is bigger.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Teach-back: explain it in your own words.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "rv1",
+      "role": "retention",
+      "preStep": "Remember: change numbers to the same form and the same denominator before you compare them.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Which statement about these numbers is correct?",
+        "options": [
+          "6 2/5 is equal to 8/5.",
+          "6 2/5 is bigger than 6 3/10.",
+          "6 2/5 is smaller than 6.",
+          "6 2/5 is an improper fraction."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Review: what do you still remember?",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    }
+  ]
+}

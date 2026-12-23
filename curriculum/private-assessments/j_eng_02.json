@@ -1,0 +1,3110 @@
+{
+  "lessonId": "j_eng_02",
+  "version": 1,
+  "language": "en",
+  "skillId": "kssr_y4_eng_unit2_my_week_time_questions",
+  "prerequisite": {
+    "foundationCard": "To talk about your week, first check if you are naming a day, a clock time or a part of the day, because each one has its own small word. For questions and duties, check who the sentence is about: one person, or more than one. Then read the whole sentence again, slowly."
+  },
+  "mastery": {
+    "maxRescueCycles": 2,
+    "reviewDays": [
+      3,
+      7,
+      14
+    ],
+    "requireTransfer": true,
+    "xpPerIndependentCorrect": 25
+  },
+  "questions": [
+    {
+      "questionId": "wu1",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "It is six o'clock."
+      ],
+      "tutorNote": {
+        "rationale": "Checks that the child can read a full hour on a clock face.",
+        "source": "Get Smart Plus 4 Student's Book Unit 2: My Week (not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_hand",
+          "match": [
+            "It is twelve o'clock."
+          ],
+          "hint": "You read the long hand as the hour. Look at the short hand for the hour."
+        },
+        {
+          "misconceptionId": "extra_minutes",
+          "match": [
+            "It is half past six.",
+            "It is a quarter past six."
+          ],
+          "hint": "Look at the long hand again. When it points straight up, no extra minutes have passed."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Read the short hand first, then the long hand."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Look at Siva's watch. The short hand is on 8 and the long hand is on 12. Which sentence tells the time?",
+            "options": [
+              "It is half past eight.",
+              "It is twelve o'clock.",
+              "It is a quarter to eight.",
+              "It is eight o'clock."
+            ]
+          },
+          "acceptedAnswers": [
+            "It is eight o'clock."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_hand",
+              "match": [
+                "It is twelve o'clock."
+              ]
+            },
+            {
+              "misconceptionId": "extra_minutes",
+              "match": [
+                "It is half past eight.",
+                "It is a quarter to eight."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah draws a clock. She draws the short hand to 2 and the long hand to 12. Which sentence tells the time on her clock?",
+            "options": [
+              "It is two o'clock.",
+              "It is a quarter past two.",
+              "It is twelve o'clock.",
+              "It is half past two."
+            ]
+          },
+          "acceptedAnswers": [
+            "It is two o'clock."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_hand",
+              "match": [
+                "It is twelve o'clock."
+              ]
+            },
+            {
+              "misconceptionId": "extra_minutes",
+              "match": [
+                "It is half past two.",
+                "It is a quarter past two."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "wu2",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "Wednesday",
+        "Wed",
+        "Wednesday.",
+        "Wed.",
+        "on Wednesday",
+        "it is Wednesday",
+        "it's Wednesday",
+        "it’s Wednesday",
+        "tomorrow is Wednesday"
+      ],
+      "tutorNote": {
+        "rationale": "Checks the order of the days of the week.",
+        "source": "Get Smart Plus 4 Student's Book Unit 2: My Week (not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_way",
+          "match": [
+            "Monday"
+          ],
+          "hint": "You went back one day. \"Tomorrow\" is the day that comes next."
+        },
+        {
+          "misconceptionId": "skipped",
+          "match": [
+            "Thursday"
+          ],
+          "hint": "You jumped too far. Say the days in order and stop at the very next one."
+        },
+        {
+          "misconceptionId": "same_day",
+          "match": [
+            "Tuesday"
+          ],
+          "hint": "That is today. We want the day that comes next."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Say the days of the week in order, slowly. Stop just after the day in the question."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu2_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "It is Saturday and Ali is at the beach. What day is tomorrow? Type one word."
+          },
+          "acceptedAnswers": [
+            "Sunday",
+            "Sun",
+            "Sunday.",
+            "Sun.",
+            "on Sunday",
+            "it is Sunday",
+            "it's Sunday",
+            "it’s Sunday",
+            "tomorrow is Sunday"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_way",
+              "match": [
+                "Friday"
+              ]
+            },
+            {
+              "misconceptionId": "skipped",
+              "match": [
+                "Monday"
+              ]
+            },
+            {
+              "misconceptionId": "same_day",
+              "match": [
+                "Saturday"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu2_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Mei Ling has a spelling test today, Thursday. What day is tomorrow? Type one word."
+          },
+          "acceptedAnswers": [
+            "Friday",
+            "Fri",
+            "Friday.",
+            "Fri.",
+            "on Friday",
+            "it is Friday",
+            "it's Friday",
+            "it’s Friday",
+            "tomorrow is Friday"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_way",
+              "match": [
+                "Wednesday"
+              ]
+            },
+            {
+              "misconceptionId": "skipped",
+              "match": [
+                "Saturday"
+              ]
+            },
+            {
+              "misconceptionId": "same_day",
+              "match": [
+                "Thursday"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "wu3",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "They play chess."
+      ],
+      "tutorNote": {
+        "rationale": "Checks subject pronouns, which decide the verb form later.",
+        "source": "Get Smart Plus 4 Student's Book Unit 2: My Week (not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "one_or_many",
+          "match": [
+            "He plays chess.",
+            "She plays chess."
+          ],
+          "hint": "Count the people in the sentence. Is it one person, or more than one?"
+        },
+        {
+          "misconceptionId": "wrong_person",
+          "match": [
+            "We play chess."
+          ],
+          "hint": "Check who is in the sentence. Is it a man, a woman or a thing? Is the speaker part of the group?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Point to each person in the sentence, then pick the pronoun that covers them all."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "My grandfather cooks soup. Which sentence says the same thing with a pronoun?",
+            "options": [
+              "He cooks soup.",
+              "They cook soup.",
+              "It cooks soup.",
+              "She cooks soup."
+            ]
+          },
+          "acceptedAnswers": [
+            "He cooks soup."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "one_or_many",
+              "match": [
+                "They cook soup."
+              ]
+            },
+            {
+              "misconceptionId": "wrong_person",
+              "match": [
+                "It cooks soup.",
+                "She cooks soup."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali and I ride bicycles. Which sentence says the same thing with a pronoun?",
+            "options": [
+              "They ride bicycles.",
+              "He rides bicycles.",
+              "You ride bicycles.",
+              "We ride bicycles."
+            ]
+          },
+          "acceptedAnswers": [
+            "We ride bicycles."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "one_or_many",
+              "match": [
+                "He rides bicycles."
+              ]
+            },
+            {
+              "misconceptionId": "wrong_person",
+              "match": [
+                "They ride bicycles.",
+                "You ride bicycles."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Siva has art class on Tuesday."
+      ],
+      "tutorNote": {
+        "rationale": "Chooses the preposition that goes before a day of the week.",
+        "source": "Get Smart Plus 4 Student's Book Unit 2: My Week (not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "used_at",
+          "match": [
+            "Siva has art class at Tuesday."
+          ],
+          "hint": "That small word goes with clock times. Is there a clock time in the sentence?"
+        },
+        {
+          "misconceptionId": "used_in",
+          "match": [
+            "Siva has art class in Tuesday."
+          ],
+          "hint": "That small word goes with parts of the day, like the morning. Is there one in the sentence?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Look at the word after the small word. Is it a clock time, a day or a part of the day?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah tells her neighbour about the school fair. Which sentence is correct?",
+            "options": [
+              "The fair is in Saturday.",
+              "The fair is at Saturday.",
+              "The fair is on Saturday."
+            ]
+          },
+          "acceptedAnswers": [
+            "The fair is on Saturday."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "used_at",
+              "match": [
+                "The fair is at Saturday."
+              ]
+            },
+            {
+              "misconceptionId": "used_in",
+              "match": [
+                "The fair is in Saturday."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali looks at the calendar to find his birthday. Which sentence is correct?",
+            "options": [
+              "This year it is on Monday.",
+              "This year it is in Monday.",
+              "This year it is at Monday."
+            ]
+          },
+          "acceptedAnswers": [
+            "This year it is on Monday."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "used_at",
+              "match": [
+                "This year it is at Monday."
+              ]
+            },
+            {
+              "misconceptionId": "used_in",
+              "match": [
+                "This year it is in Monday."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "half past seven",
+        "half-past seven",
+        "seven thirty",
+        "seven-thirty",
+        "thirty minutes past seven",
+        "thirty past seven",
+        "it is half past seven",
+        "it's half past seven",
+        "it’s half past seven",
+        "it is seven thirty",
+        "it's seven thirty",
+        "it’s seven thirty",
+        "at half past seven",
+        "half past seven.",
+        "seven thirty.",
+        "half past seven in the morning",
+        "seven thirty am",
+        "seven thirty a.m."
+      ],
+      "tutorNote": {
+        "rationale": "Says a time with 30 minutes in words.",
+        "source": "Get Smart Plus 4 Student's Book Unit 2: My Week (not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "used_digits",
+          "match": [
+            "7:30",
+            "7.30",
+            "7 30",
+            "half past 7"
+          ],
+          "hint": "You have read the clock well. Now write it with letters only, no numbers."
+        },
+        {
+          "misconceptionId": "wrong_part",
+          "match": [
+            "quarter past seven",
+            "a quarter past seven",
+            "quarter to seven",
+            "a quarter to seven"
+          ],
+          "hint": "Look at the minutes again. What part of an hour is 30 minutes?"
+        },
+        {
+          "misconceptionId": "wrong_hour",
+          "match": [
+            "half past eight",
+            "half to eight"
+          ],
+          "hint": "Say the hour that has already begun, not the one that is coming."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Name the part of the hour that has gone by, then the hour that has begun."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa2_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Tea is ready when the kitchen clock shows 4:30. How do we say this time in words? Type it with letters only, not numbers."
+          },
+          "acceptedAnswers": [
+            "half past four",
+            "half-past four",
+            "four thirty",
+            "four-thirty",
+            "thirty minutes past four",
+            "thirty past four",
+            "it is half past four",
+            "it's half past four",
+            "it’s half past four",
+            "it is four thirty",
+            "it's four thirty",
+            "it’s four thirty",
+            "at half past four",
+            "half past four.",
+            "four thirty.",
+            "half past four in the afternoon",
+            "four thirty pm",
+            "four thirty p.m."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "used_digits",
+              "match": [
+                "4:30",
+                "4.30",
+                "4 30",
+                "half past 4"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_part",
+              "match": [
+                "quarter past four",
+                "a quarter past four",
+                "quarter to four",
+                "a quarter to four"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_hour",
+              "match": [
+                "half past five",
+                "half to five"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa2_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "The clock in the hall shows 10:30. Write this time in words. Type letters only, not numbers."
+          },
+          "acceptedAnswers": [
+            "half past ten",
+            "half-past ten",
+            "ten thirty",
+            "ten-thirty",
+            "thirty minutes past ten",
+            "thirty past ten",
+            "it is half past ten",
+            "it's half past ten",
+            "it’s half past ten",
+            "it is ten thirty",
+            "it's ten thirty",
+            "it’s ten thirty",
+            "at half past ten",
+            "half past ten.",
+            "ten thirty.",
+            "half past ten in the morning",
+            "ten thirty am",
+            "ten thirty a.m."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "used_digits",
+              "match": [
+                "10:30",
+                "10.30",
+                "10 30",
+                "half past 10"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_part",
+              "match": [
+                "quarter past ten",
+                "a quarter past ten",
+                "quarter to ten",
+                "a quarter to ten"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_hour",
+              "match": [
+                "half past eleven",
+                "half to eleven"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa3",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "It starts at a quarter past six."
+      ],
+      "tutorNote": {
+        "rationale": "Matches a time with 15 minutes to its words.",
+        "source": "Get Smart Plus 4 Student's Book Unit 2: My Week (not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "past_to",
+          "match": [
+            "It starts at a quarter to six."
+          ],
+          "hint": "Have the minutes gone after the hour, or are they left before it? Check that small word."
+        },
+        {
+          "misconceptionId": "wrong_minutes",
+          "match": [
+            "It starts at half past six."
+          ],
+          "hint": "That is for 30 minutes. How many minutes does the time show?"
+        },
+        {
+          "misconceptionId": "wrong_hour",
+          "match": [
+            "It starts at a quarter past seven."
+          ],
+          "hint": "The minutes are fine, but look at the hour again."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Read the hour first. Then ask how many minutes have gone by since then."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah eats lunch at 1:15. Which sentence says this time in words?",
+            "options": [
+              "She eats at a quarter past one.",
+              "She eats at a quarter past two.",
+              "She eats at a quarter to one.",
+              "She eats at half past one."
+            ]
+          },
+          "acceptedAnswers": [
+            "She eats at a quarter past one."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "past_to",
+              "match": [
+                "She eats at a quarter to one."
+              ]
+            },
+            {
+              "misconceptionId": "wrong_minutes",
+              "match": [
+                "She eats at half past one."
+              ]
+            },
+            {
+              "misconceptionId": "wrong_hour",
+              "match": [
+                "She eats at a quarter past two."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "The netball game begins at 5:15. Which sentence says this time in words?",
+            "options": [
+              "It begins at half past five.",
+              "It begins at a quarter past four.",
+              "It begins at a quarter to five.",
+              "It begins at a quarter past five."
+            ]
+          },
+          "acceptedAnswers": [
+            "It begins at a quarter past five."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "past_to",
+              "match": [
+                "It begins at a quarter to five."
+              ]
+            },
+            {
+              "misconceptionId": "wrong_minutes",
+              "match": [
+                "It begins at half past five."
+              ]
+            },
+            {
+              "misconceptionId": "wrong_hour",
+              "match": [
+                "It begins at a quarter past four."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa4",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "nine",
+        "9",
+        "nine.",
+        "9.",
+        "quarter to nine",
+        "a quarter to nine",
+        "it is a quarter to nine",
+        "it is a quarter to nine.",
+        "it's a quarter to nine",
+        "it’s a quarter to nine"
+      ],
+      "tutorNote": {
+        "rationale": "Uses the coming hour after \"a quarter to\".",
+        "source": "Get Smart Plus 4 Student's Book Unit 2: My Week (not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "hour_now",
+          "match": [
+            "eight",
+            "8"
+          ],
+          "hint": "That hour has already begun. The word \"to\" points to the hour that is coming."
+        },
+        {
+          "misconceptionId": "wrote_minutes",
+          "match": [
+            "forty-five",
+            "forty five",
+            "45",
+            "fifteen",
+            "15"
+          ],
+          "hint": "That tells the minutes. The gap needs an hour."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Count on 15 minutes from the time in the question. Which hour do you reach?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa4_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Mei Ling's watch shows 10:45. Finish the sentence: \"It is a quarter to ____.\" Type one word."
+          },
+          "acceptedAnswers": [
+            "eleven",
+            "11",
+            "eleven.",
+            "11.",
+            "quarter to eleven",
+            "a quarter to eleven",
+            "it is a quarter to eleven",
+            "it is a quarter to eleven.",
+            "it's a quarter to eleven",
+            "it’s a quarter to eleven"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "hour_now",
+              "match": [
+                "ten",
+                "10"
+              ]
+            },
+            {
+              "misconceptionId": "wrote_minutes",
+              "match": [
+                "forty-five",
+                "forty five",
+                "45",
+                "fifteen",
+                "15"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa4_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "The bus comes when the clock shows 4:45. Finish the sentence: \"It is a quarter to ____.\" Type one word."
+          },
+          "acceptedAnswers": [
+            "five",
+            "5",
+            "five.",
+            "5.",
+            "quarter to five",
+            "a quarter to five",
+            "it is a quarter to five",
+            "it is a quarter to five.",
+            "it's a quarter to five",
+            "it’s a quarter to five"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "hour_now",
+              "match": [
+                "four",
+                "4"
+              ]
+            },
+            {
+              "misconceptionId": "wrote_minutes",
+              "match": [
+                "forty-five",
+                "forty five",
+                "45",
+                "fifteen",
+                "15"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa5",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "They shop on Sunday morning."
+      ],
+      "tutorNote": {
+        "rationale": "Uses the day rule when a day and a part of the day come together.",
+        "source": "Get Smart Plus 4 Student's Book Unit 2: My Week (not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "used_in",
+          "match": [
+            "They shop in Sunday morning."
+          ],
+          "hint": "You looked at the part of the day. There is a day name before it, and the day decides."
+        },
+        {
+          "misconceptionId": "used_at",
+          "match": [
+            "They shop at Sunday morning."
+          ],
+          "hint": "That small word goes before a clock time. There is no clock time here."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Find the day name. Which small word goes before a day?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa5_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali tells his friend about badminton. Which sentence is correct?",
+            "options": [
+              "I play on Monday evening.",
+              "I play in Monday evening.",
+              "I play at Monday evening."
+            ]
+          },
+          "acceptedAnswers": [
+            "I play on Monday evening."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "used_in",
+              "match": [
+                "I play in Monday evening."
+              ]
+            },
+            {
+              "misconceptionId": "used_at",
+              "match": [
+                "I play at Monday evening."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa5_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah and her aunt watch films together. Which sentence is correct?",
+            "options": [
+              "We watch one at Friday night.",
+              "We watch one on Friday night.",
+              "We watch one in Friday night."
+            ]
+          },
+          "acceptedAnswers": [
+            "We watch one on Friday night."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "used_in",
+              "match": [
+                "We watch one in Friday night."
+              ]
+            },
+            {
+              "misconceptionId": "used_at",
+              "match": [
+                "We watch one at Friday night."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa6",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "It opens at six o'clock in the morning."
+      ],
+      "tutorNote": {
+        "rationale": "Uses one preposition for a clock time and another for a part of the day.",
+        "source": "Get Smart Plus 4 Student's Book Unit 2: My Week (not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "clock_word",
+          "match": [
+            "It opens in six o'clock in the morning.",
+            "It opens on six o'clock in the morning."
+          ],
+          "hint": "Check the small word just before the clock time."
+        },
+        {
+          "misconceptionId": "part_word",
+          "match": [
+            "It opens at six o'clock on the morning."
+          ],
+          "hint": "The clock time is fine. Check the small word before the part of the day."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Cover half of the sentence. Check one small word at a time."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa6_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah writes about lunch at home. Which sentence is correct?",
+            "options": [
+              "We eat at one o'clock at the afternoon.",
+              "We eat on one o'clock in the afternoon.",
+              "We eat in one o'clock in the afternoon.",
+              "We eat at one o'clock in the afternoon."
+            ]
+          },
+          "acceptedAnswers": [
+            "We eat at one o'clock in the afternoon."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "clock_word",
+              "match": [
+                "We eat on one o'clock in the afternoon.",
+                "We eat in one o'clock in the afternoon."
+              ]
+            },
+            {
+              "misconceptionId": "part_word",
+              "match": [
+                "We eat at one o'clock at the afternoon."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa6_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali tells his cousin about a puppet show. Which sentence is correct?",
+            "options": [
+              "It ends at seven o'clock in the evening.",
+              "It ends on seven o'clock in the evening.",
+              "It ends at seven o'clock on the evening.",
+              "It ends in seven o'clock in the evening."
+            ]
+          },
+          "acceptedAnswers": [
+            "It ends at seven o'clock in the evening."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "clock_word",
+              "match": [
+                "It ends on seven o'clock in the evening.",
+                "It ends in seven o'clock in the evening."
+              ]
+            },
+            {
+              "misconceptionId": "part_word",
+              "match": [
+                "It ends at seven o'clock on the evening."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Does Siva play chess after lunch?"
+      ],
+      "tutorNote": {
+        "rationale": "Builds a present simple question with the right helper and a plain verb.",
+        "source": "Get Smart Plus 4 Student's Book Unit 2: My Week (not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_helper",
+          "match": [
+            "Do Siva play chess after lunch?"
+          ],
+          "hint": "Look at who the question is about. Is it one person, or more than one? Then check the helper."
+        },
+        {
+          "misconceptionId": "extra_s",
+          "match": [
+            "Does Siva plays chess after lunch?"
+          ],
+          "hint": "The helper has done its job. Look at the ending of the verb after the name."
+        },
+        {
+          "misconceptionId": "used_be",
+          "match": [
+            "Is Siva play chess after lunch?"
+          ],
+          "hint": "That helper does not go with a plain action verb. Which helper asks about habits?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Check two things: the helper at the front, then the plain verb."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali asks about Aisyah's sister. Which sentence is a correct question?",
+            "options": [
+              "Do your sister walk to school?",
+              "Does your sister walk to school?",
+              "Is your sister walk to school?",
+              "Does your sister walks to school?"
+            ]
+          },
+          "acceptedAnswers": [
+            "Does your sister walk to school?"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_helper",
+              "match": [
+                "Do your sister walk to school?"
+              ]
+            },
+            {
+              "misconceptionId": "extra_s",
+              "match": [
+                "Does your sister walks to school?"
+              ]
+            },
+            {
+              "misconceptionId": "used_be",
+              "match": [
+                "Is your sister walk to school?"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah asks about Ali's cousins. Which sentence is a correct question?",
+            "options": [
+              "Do your cousins swim every week?",
+              "Do your cousins swims every week?",
+              "Does your cousins swim every week?",
+              "Are your cousins swim every week?"
+            ]
+          },
+          "acceptedAnswers": [
+            "Do your cousins swim every week?"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_helper",
+              "match": [
+                "Does your cousins swim every week?"
+              ]
+            },
+            {
+              "misconceptionId": "extra_s",
+              "match": [
+                "Do your cousins swims every week?"
+              ]
+            },
+            {
+              "misconceptionId": "used_be",
+              "match": [
+                "Are your cousins swim every week?"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "don't play",
+        "don’t play",
+        "do not play",
+        "don't play.",
+        "don’t play.",
+        "do not play.",
+        "don't play chess",
+        "don’t play chess",
+        "do not play chess"
+      ],
+      "tutorNote": {
+        "rationale": "Makes a present simple negative; long and short forms are both right.",
+        "source": "Get Smart Plus 4 Student's Book Unit 2: My Week (not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_helper",
+          "match": [
+            "doesn't play",
+            "doesn’t play",
+            "does not play"
+          ],
+          "hint": "Is the sentence about one, or more than one? Check that the helper fits."
+        },
+        {
+          "misconceptionId": "extra_s",
+          "match": [
+            "don't plays",
+            "don’t plays",
+            "do not plays",
+            "doesn't plays",
+            "doesn’t plays"
+          ],
+          "hint": "Look at the main verb after the helper. It should be plain, with no ending."
+        },
+        {
+          "misconceptionId": "no_helper",
+          "match": [
+            "not play",
+            "no play",
+            "aren't playing",
+            "aren’t playing",
+            "are not playing",
+            "are not play"
+          ],
+          "hint": "A \"no\" sentence about habits needs a helper before the main verb. It is not am, is or are."
+        },
+        {
+          "misconceptionId": "apostrophe",
+          "match": [
+            "dont play"
+          ],
+          "hint": "Very close! A short form needs a small mark to show the missing letter."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "You need a helper, a \"no\" word and a plain verb. A short form is fine too."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb2_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Finish the sentence about a habit: \"My mother ____ coffee.\" (not drink) Use the present simple. Type two or three words."
+          },
+          "acceptedAnswers": [
+            "doesn't drink",
+            "doesn’t drink",
+            "does not drink",
+            "doesn't drink.",
+            "doesn’t drink.",
+            "does not drink.",
+            "doesn't drink coffee",
+            "doesn’t drink coffee",
+            "does not drink coffee"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_helper",
+              "match": [
+                "don't drink",
+                "don’t drink",
+                "do not drink"
+              ]
+            },
+            {
+              "misconceptionId": "extra_s",
+              "match": [
+                "doesn't drinks",
+                "doesn’t drinks",
+                "does not drinks",
+                "don't drinks",
+                "don’t drinks"
+              ]
+            },
+            {
+              "misconceptionId": "no_helper",
+              "match": [
+                "not drink",
+                "not drinks",
+                "no drink",
+                "isn't drinking",
+                "isn’t drinking",
+                "is not drinking",
+                "is not drink"
+              ]
+            },
+            {
+              "misconceptionId": "apostrophe",
+              "match": [
+                "doesnt drink"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb2_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Finish the sentence about a shop: \"This shop ____ early.\" (not open) Use the present simple. Type two or three words."
+          },
+          "acceptedAnswers": [
+            "doesn't open",
+            "doesn’t open",
+            "does not open",
+            "doesn't open.",
+            "doesn’t open.",
+            "does not open.",
+            "doesn't open early",
+            "doesn’t open early",
+            "does not open early"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_helper",
+              "match": [
+                "don't open",
+                "don’t open",
+                "do not open"
+              ]
+            },
+            {
+              "misconceptionId": "extra_s",
+              "match": [
+                "doesn't opens",
+                "doesn’t opens",
+                "does not opens",
+                "don't opens",
+                "don’t opens"
+              ]
+            },
+            {
+              "misconceptionId": "no_helper",
+              "match": [
+                "not open",
+                "not opens",
+                "no open",
+                "isn't opening",
+                "isn’t opening",
+                "is not opening",
+                "is not open",
+                "isn't open",
+                "isn’t open"
+              ]
+            },
+            {
+              "misconceptionId": "apostrophe",
+              "match": [
+                "doesnt open"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb3",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "doesn't",
+        "doesn’t",
+        "does not",
+        "doesn't.",
+        "doesn’t.",
+        "does not.",
+        "no, he doesn't",
+        "no, he doesn’t",
+        "no, he does not",
+        "no, he doesn't.",
+        "no, he doesn’t.",
+        "no, he does not.",
+        "doesn't go",
+        "doesn’t go"
+      ],
+      "tutorNote": {
+        "rationale": "Completes a short \"no\" answer with the matching helper.",
+        "source": "Get Smart Plus 4 Student's Book Unit 2: My Week (not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_helper",
+          "match": [
+            "don't",
+            "don’t",
+            "do not"
+          ],
+          "hint": "Look at the first word of the question. Your answer uses the same helper."
+        },
+        {
+          "misconceptionId": "not_negative",
+          "match": [
+            "does",
+            "not",
+            "no"
+          ],
+          "hint": "The answer begins with \"No\", so the helper needs its \"no\" form."
+        },
+        {
+          "misconceptionId": "used_be",
+          "match": [
+            "isn't",
+            "isn’t",
+            "is not"
+          ],
+          "hint": "Look at how the question begins. Did it start with is or are, or with another helper?"
+        },
+        {
+          "misconceptionId": "apostrophe",
+          "match": [
+            "doesnt"
+          ],
+          "hint": "Very close! A short form needs a small mark to show the missing letter."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Take the first word of the question and turn it into a \"no\" word."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb3_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Read the question: \"Do your cousins live near you?\" Finish the short answer: \"No, they ____.\" Type one or two words."
+          },
+          "acceptedAnswers": [
+            "don't",
+            "don’t",
+            "do not",
+            "don't.",
+            "don’t.",
+            "do not.",
+            "no, they don't",
+            "no, they don’t",
+            "no, they do not",
+            "no, they don't.",
+            "no, they don’t.",
+            "no, they do not.",
+            "don't live",
+            "don’t live"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_helper",
+              "match": [
+                "doesn't",
+                "doesn’t",
+                "does not"
+              ]
+            },
+            {
+              "misconceptionId": "not_negative",
+              "match": [
+                "do",
+                "not",
+                "no"
+              ]
+            },
+            {
+              "misconceptionId": "used_be",
+              "match": [
+                "aren't",
+                "aren’t",
+                "are not"
+              ]
+            },
+            {
+              "misconceptionId": "apostrophe",
+              "match": [
+                "dont"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb3_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Read the question: \"Does this bus stop at the zoo?\" Finish the short answer: \"No, it ____.\" Type one or two words."
+          },
+          "acceptedAnswers": [
+            "doesn't",
+            "doesn’t",
+            "does not",
+            "doesn't.",
+            "doesn’t.",
+            "does not.",
+            "no, it doesn't",
+            "no, it doesn’t",
+            "no, it does not",
+            "no, it doesn't.",
+            "no, it doesn’t.",
+            "no, it does not.",
+            "doesn't stop",
+            "doesn’t stop"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_helper",
+              "match": [
+                "don't",
+                "don’t",
+                "do not"
+              ]
+            },
+            {
+              "misconceptionId": "not_negative",
+              "match": [
+                "does",
+                "not",
+                "no"
+              ]
+            },
+            {
+              "misconceptionId": "used_be",
+              "match": [
+                "isn't",
+                "isn’t",
+                "is not"
+              ]
+            },
+            {
+              "misconceptionId": "apostrophe",
+              "match": [
+                "doesnt"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb4",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "What time does the library open?"
+      ],
+      "tutorNote": {
+        "rationale": "Orders a question that asks for a time.",
+        "source": "Get Smart Plus 4 Student's Book Unit 2: My Week (not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "no_helper",
+          "match": [
+            "What time the library opens?"
+          ],
+          "hint": "A helper is missing between the time words and the person or thing."
+        },
+        {
+          "misconceptionId": "extra_s",
+          "match": [
+            "What time does the library opens?"
+          ],
+          "hint": "Look at the last verb. The helper already did the work, so the verb stays plain."
+        },
+        {
+          "misconceptionId": "wrong_helper",
+          "match": [
+            "What time do the library open?"
+          ],
+          "hint": "Is it one, or more than one? Check that the helper fits."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Touch each part in order: time words, helper, who or what, plain verb."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling wants to phone Aisyah after dinner. Which sentence is a correct question?",
+            "options": [
+              "What time does Aisyah eats dinner?",
+              "What time do Aisyah eat dinner?",
+              "What time Aisyah eats dinner?",
+              "What time does Aisyah eat dinner?"
+            ]
+          },
+          "acceptedAnswers": [
+            "What time does Aisyah eat dinner?"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "no_helper",
+              "match": [
+                "What time Aisyah eats dinner?"
+              ]
+            },
+            {
+              "misconceptionId": "extra_s",
+              "match": [
+                "What time does Aisyah eats dinner?"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_helper",
+              "match": [
+                "What time do Aisyah eat dinner?"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali's father wants to fetch the boys from football. Which sentence is a correct question?",
+            "options": [
+              "What time do the boys finish?",
+              "What time does the boys finish?",
+              "What time do the boys finishes?",
+              "What time the boys finish?"
+            ]
+          },
+          "acceptedAnswers": [
+            "What time do the boys finish?"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "no_helper",
+              "match": [
+                "What time the boys finish?"
+              ]
+            },
+            {
+              "misconceptionId": "extra_s",
+              "match": [
+                "What time do the boys finishes?"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_helper",
+              "match": [
+                "What time does the boys finish?"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb5",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "has to",
+        "has to.",
+        "has to sweep"
+      ],
+      "tutorNote": {
+        "rationale": "Changes a duty sentence from \"I\" to one other person.",
+        "source": "Get Smart Plus 4 Student's Book Unit 2: My Week (not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "not_changed",
+          "match": [
+            "have to"
+          ],
+          "hint": "That form goes with \"I\". Now you are talking about one other person."
+        },
+        {
+          "misconceptionId": "one_word",
+          "match": [
+            "has",
+            "have",
+            "to"
+          ],
+          "hint": "You need two words. The second word joins to the next verb."
+        },
+        {
+          "misconceptionId": "wrong_time",
+          "match": [
+            "had to",
+            "having to",
+            "is having to",
+            "will have to"
+          ],
+          "hint": "The job happens every week, so stay in the present."
+        },
+        {
+          "misconceptionId": "other_word",
+          "match": [
+            "must",
+            "needs to",
+            "need to",
+            "should"
+          ],
+          "hint": "The meaning is close, but use a form of \"have\", as the question says."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Think how the word \"have\" changes when you talk about one other person."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb5_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Aisyah says, \"I have to feed the hens every day.\" Now tell a friend about Aisyah: \"Aisyah ____ feed the hens every day.\" Use a form of \"have\". Type two words."
+          },
+          "acceptedAnswers": [
+            "has to",
+            "has to.",
+            "has to feed"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "not_changed",
+              "match": [
+                "have to"
+              ]
+            },
+            {
+              "misconceptionId": "one_word",
+              "match": [
+                "has",
+                "have",
+                "to"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_time",
+              "match": [
+                "had to",
+                "having to",
+                "is having to",
+                "will have to"
+              ]
+            },
+            {
+              "misconceptionId": "other_word",
+              "match": [
+                "must",
+                "needs to",
+                "need to",
+                "should"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb5_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Mr Lim says, \"I have to lock the gate every night.\" Now tell a friend about Mr Lim: \"Mr Lim ____ lock the gate every night.\" Use a form of \"have\". Type two words."
+          },
+          "acceptedAnswers": [
+            "has to",
+            "has to.",
+            "has to lock"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "not_changed",
+              "match": [
+                "have to"
+              ]
+            },
+            {
+              "misconceptionId": "one_word",
+              "match": [
+                "has",
+                "have",
+                "to"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_time",
+              "match": [
+                "had to",
+                "having to",
+                "is having to",
+                "will have to"
+              ]
+            },
+            {
+              "misconceptionId": "other_word",
+              "match": [
+                "must",
+                "needs to",
+                "need to",
+                "should"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb6",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Does Siva have to wash the car?"
+      ],
+      "tutorNote": {
+        "rationale": "Uses the plain form of \"have\" after a helper when talking about duties.",
+        "source": "Get Smart Plus 4 Student's Book Unit 2: My Week (not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_helper",
+          "match": [
+            "Do Siva have to wash the car?"
+          ],
+          "hint": "Is the sentence about one person, or more than one? Check that the helper fits."
+        },
+        {
+          "misconceptionId": "after_helper",
+          "match": [
+            "Does Siva has to wash the car?"
+          ],
+          "hint": "The helper is right. Now look at the word after it. Is it in its plain form?"
+        },
+        {
+          "misconceptionId": "used_be",
+          "match": [
+            "Is Siva have to wash the car?"
+          ],
+          "hint": "Talking about duties needs a different helper, not am, is or are."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Check the helper, then check that a plain verb comes after it."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb6_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah has a day off from her jobs at home. Which sentence is correct?",
+            "options": [
+              "She doesn't have to cook today.",
+              "She isn't have to cook today.",
+              "She doesn't has to cook today.",
+              "She don't have to cook today."
+            ]
+          },
+          "acceptedAnswers": [
+            "She doesn't have to cook today."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_helper",
+              "match": [
+                "She don't have to cook today."
+              ]
+            },
+            {
+              "misconceptionId": "after_helper",
+              "match": [
+                "She doesn't has to cook today."
+              ]
+            },
+            {
+              "misconceptionId": "used_be",
+              "match": [
+                "She isn't have to cook today."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb6_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali asks about the twins' jobs at home. Which sentence is a correct question?",
+            "options": [
+              "Are the twins have to make the beds?",
+              "Do the twins have to make the beds?",
+              "Does the twins have to make the beds?",
+              "Do the twins has to make the beds?"
+            ]
+          },
+          "acceptedAnswers": [
+            "Do the twins have to make the beds?"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_helper",
+              "match": [
+                "Does the twins have to make the beds?"
+              ]
+            },
+            {
+              "misconceptionId": "after_helper",
+              "match": [
+                "Do the twins has to make the beds?"
+              ]
+            },
+            {
+              "misconceptionId": "used_be",
+              "match": [
+                "Are the twins have to make the beds?"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch1",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "He doesn't have lessons on Tuesday afternoon."
+      ],
+      "tutorNote": {
+        "rationale": "Combines a negative sentence with the right preposition of time.",
+        "source": "Get Smart Plus 4 Student's Book Unit 2: My Week (not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_helper",
+          "match": [
+            "He don't have lessons on Tuesday afternoon."
+          ],
+          "hint": "Look at who or what the sentence is about. Does the helper fit?"
+        },
+        {
+          "misconceptionId": "verb_form",
+          "match": [
+            "He doesn't has lessons on Tuesday afternoon."
+          ],
+          "hint": "The helper is fine, but look at the ending of the verb after it."
+        },
+        {
+          "misconceptionId": "small_word",
+          "match": [
+            "He doesn't have lessons in Tuesday afternoon."
+          ],
+          "hint": "The verbs are fine. Check the small word before the day or the clock time."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Test one thing at a time: helper, verb, small word."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali writes about his cousins' week. Which sentence is completely correct?",
+            "options": [
+              "They don't swim at Saturday morning.",
+              "They don't swim on Saturday morning.",
+              "They don't swims on Saturday morning.",
+              "They doesn't swim on Saturday morning."
+            ]
+          },
+          "acceptedAnswers": [
+            "They don't swim on Saturday morning."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_helper",
+              "match": [
+                "They doesn't swim on Saturday morning."
+              ]
+            },
+            {
+              "misconceptionId": "verb_form",
+              "match": [
+                "They don't swims on Saturday morning."
+              ]
+            },
+            {
+              "misconceptionId": "small_word",
+              "match": [
+                "They don't swim at Saturday morning."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah writes about the bakery near her house. Which sentence is completely correct?",
+            "options": [
+              "It doesn't open at half past six.",
+              "It doesn't open on half past six.",
+              "It don't open at half past six.",
+              "It doesn't opens at half past six."
+            ]
+          },
+          "acceptedAnswers": [
+            "It doesn't open at half past six."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_helper",
+              "match": [
+                "It don't open at half past six."
+              ]
+            },
+            {
+              "misconceptionId": "verb_form",
+              "match": [
+                "It doesn't opens at half past six."
+              ]
+            },
+            {
+              "misconceptionId": "small_word",
+              "match": [
+                "It doesn't open on half past six."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch2",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "What time does Ali get up?",
+        "What time does Ali get up",
+        "What time does Ali get up.",
+        "What time does he get up?",
+        "What time does he get up"
+      ],
+      "tutorNote": {
+        "rationale": "Writes a full question that asks for a time, from its answer.",
+        "source": "Get Smart Plus 4 Student's Book Unit 2: My Week (not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "no_helper",
+          "match": [
+            "What time Ali gets up?",
+            "What time Ali gets up",
+            "What time Ali get up?",
+            "What time Ali get up"
+          ],
+          "hint": "You need a helper between the time words and the person or thing."
+        },
+        {
+          "misconceptionId": "extra_s",
+          "match": [
+            "What time does Ali gets up?",
+            "What time does Ali gets up"
+          ],
+          "hint": "The helper is there, so the main verb goes back to its plain form."
+        },
+        {
+          "misconceptionId": "wrong_helper",
+          "match": [
+            "What time do Ali get up?",
+            "What time do Ali get up",
+            "What time is Ali get up?",
+            "What time is Ali get up"
+          ],
+          "hint": "Check the helper. It must fit one person or thing, and it must go with an action verb."
+        },
+        {
+          "misconceptionId": "other_start",
+          "match": [
+            "When does Ali get up?",
+            "When does Ali get up",
+            "Does Ali get up?",
+            "Does Ali get up"
+          ],
+          "hint": "Start with the two words that the question gives you."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Use this order: time words, helper, who or what, plain verb."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch2_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Read the answer: \"Aisyah goes to bed at 9:30.\" Now write the question for it. Start with \"What time\". Type the whole question."
+          },
+          "acceptedAnswers": [
+            "What time does Aisyah go to bed?",
+            "What time does Aisyah go to bed",
+            "What time does Aisyah go to bed.",
+            "What time does she go to bed?",
+            "What time does she go to bed"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "no_helper",
+              "match": [
+                "What time Aisyah goes to bed?",
+                "What time Aisyah goes to bed",
+                "What time Aisyah go to bed?",
+                "What time Aisyah go to bed"
+              ]
+            },
+            {
+              "misconceptionId": "extra_s",
+              "match": [
+                "What time does Aisyah goes to bed?",
+                "What time does Aisyah goes to bed"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_helper",
+              "match": [
+                "What time do Aisyah go to bed?",
+                "What time do Aisyah go to bed",
+                "What time is Aisyah go to bed?",
+                "What time is Aisyah go to bed"
+              ]
+            },
+            {
+              "misconceptionId": "other_start",
+              "match": [
+                "When does Aisyah go to bed?",
+                "When does Aisyah go to bed",
+                "Does Aisyah go to bed?",
+                "Does Aisyah go to bed"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch2_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Read the answer: \"The film starts at 8:15.\" Now write the question for it. Start with \"What time\". Type the whole question."
+          },
+          "acceptedAnswers": [
+            "What time does the film start?",
+            "What time does the film start",
+            "What time does the film start.",
+            "What time does it start?",
+            "What time does it start"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "no_helper",
+              "match": [
+                "What time the film starts?",
+                "What time the film starts",
+                "What time the film start?",
+                "What time the film start"
+              ]
+            },
+            {
+              "misconceptionId": "extra_s",
+              "match": [
+                "What time does the film starts?",
+                "What time does the film starts"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_helper",
+              "match": [
+                "What time do the film start?",
+                "What time do the film start",
+                "What time is the film start?",
+                "What time is the film start"
+              ]
+            },
+            {
+              "misconceptionId": "other_start",
+              "match": [
+                "When does the film start?",
+                "When does the film start",
+                "Does the film start?",
+                "Does the film start"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch3",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "He doesn't do homework at a quarter to five."
+      ],
+      "tutorNote": {
+        "rationale": "Checks a sentence against a plan for truth, helper and preposition.",
+        "source": "Get Smart Plus 4 Student's Book Unit 2: My Week (not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "not_true",
+          "match": [
+            "He plays football at a quarter past four."
+          ],
+          "hint": "The grammar is fine, but the time does not match the plan. Read the plan again."
+        },
+        {
+          "misconceptionId": "wrong_helper",
+          "match": [
+            "He don't do homework at a quarter to five."
+          ],
+          "hint": "Look at the helper. Does it fit one person?"
+        },
+        {
+          "misconceptionId": "small_word",
+          "match": [
+            "He does homework on half past five."
+          ],
+          "hint": "Look at the small word before the clock time."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Turn each time in the plan into words. Then check the grammar of each sentence."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah's plan: piano at 10:15, lunch at 12:30. Which sentence is true and correct?",
+            "options": [
+              "She don't have lunch at a quarter past ten.",
+              "She has piano on a quarter past ten.",
+              "She has lunch at half past ten.",
+              "She doesn't have lunch at a quarter past ten."
+            ]
+          },
+          "acceptedAnswers": [
+            "She doesn't have lunch at a quarter past ten."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "not_true",
+              "match": [
+                "She has lunch at half past ten."
+              ]
+            },
+            {
+              "misconceptionId": "wrong_helper",
+              "match": [
+                "She don't have lunch at a quarter past ten."
+              ]
+            },
+            {
+              "misconceptionId": "small_word",
+              "match": [
+                "She has piano on a quarter past ten."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling's plan: art club at 2:45, dinner at 7:15. Which sentence is true and correct?",
+            "options": [
+              "She doesn't eat dinner at a quarter to three.",
+              "She goes to art club at a quarter to two.",
+              "She eats dinner on a quarter past seven.",
+              "She don't eat dinner at a quarter to three."
+            ]
+          },
+          "acceptedAnswers": [
+            "She doesn't eat dinner at a quarter to three."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "not_true",
+              "match": [
+                "She goes to art club at a quarter to two."
+              ]
+            },
+            {
+              "misconceptionId": "wrong_helper",
+              "match": [
+                "She don't eat dinner at a quarter to three."
+              ]
+            },
+            {
+              "misconceptionId": "small_word",
+              "match": [
+                "She eats dinner on a quarter past seven."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz1",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "It doesn't open on Saturday."
+      ],
+      "tutorNote": {
+        "rationale": "Reads a real sign for days and times.",
+        "source": "Get Smart Plus 4 Student's Book Unit 2: My Week (not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_day",
+          "match": [
+            "It doesn't open on Monday.",
+            "It opens on Sunday."
+          ],
+          "hint": "Look at the days on the sign again. Which days are open and which are closed?"
+        },
+        {
+          "misconceptionId": "wrong_clock",
+          "match": [
+            "It opens at a quarter past eight."
+          ],
+          "hint": "Look at the opening time on the sign again. How many minutes after the hour is it?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Test each sentence against the sign, one at a time."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "A swimming pool sign says: \"Open Tuesday to Sunday, 9:45 to 6:00. Closed Monday.\" Which statement is true?",
+            "options": [
+              "It opens at a quarter to ten.",
+              "It opens at a quarter past nine.",
+              "It opens on Monday.",
+              "It doesn't open on Tuesday."
+            ]
+          },
+          "acceptedAnswers": [
+            "It opens at a quarter to ten."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_day",
+              "match": [
+                "It opens on Monday.",
+                "It doesn't open on Tuesday."
+              ]
+            },
+            {
+              "misconceptionId": "wrong_clock",
+              "match": [
+                "It opens at a quarter past nine."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "A bookshop sign says: \"Open Wednesday to Monday, 10:15 to 7:00. Closed Tuesday.\" Which statement is true?",
+            "options": [
+              "It doesn't open on Wednesday.",
+              "It opens at a quarter past ten.",
+              "It opens at half past ten.",
+              "It opens on Tuesday."
+            ]
+          },
+          "acceptedAnswers": [
+            "It opens at a quarter past ten."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_day",
+              "match": [
+                "It doesn't open on Wednesday.",
+                "It opens on Tuesday."
+              ]
+            },
+            {
+              "misconceptionId": "wrong_clock",
+              "match": [
+                "It opens at half past ten."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz2",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "quarter past eight",
+        "a quarter past eight",
+        "eight fifteen",
+        "eight-fifteen",
+        "fifteen minutes past eight",
+        "fifteen past eight",
+        "quarter after eight",
+        "a quarter after eight",
+        "it is a quarter past eight",
+        "it's a quarter past eight",
+        "it’s a quarter past eight",
+        "it is quarter past eight",
+        "it's quarter past eight",
+        "it’s quarter past eight",
+        "quarter past eight.",
+        "a quarter past eight.",
+        "eight fifteen am",
+        "eight fifteen a.m.",
+        "a quarter past eight in the morning"
+      ],
+      "tutorNote": {
+        "rationale": "Says a time with 15 minutes in words, from a real timetable.",
+        "source": "Get Smart Plus 4 Student's Book Unit 2: My Week (not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "used_digits",
+          "match": [
+            "8:15",
+            "8.15",
+            "8 15",
+            "quarter past 8"
+          ],
+          "hint": "You have read the time well. Now write it with letters only, no numbers."
+        },
+        {
+          "misconceptionId": "past_to",
+          "match": [
+            "quarter to eight",
+            "a quarter to eight"
+          ],
+          "hint": "Have the 15 minutes gone after the hour, or are they left before it?"
+        },
+        {
+          "misconceptionId": "wrong_part",
+          "match": [
+            "half past eight",
+            "eight thirty"
+          ],
+          "hint": "That is for 30 minutes. What part of an hour is 15 minutes?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Think of the clock as a pizza cut into four equal slices. 15 minutes is one slice."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz2_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "A train ticket says that the train leaves at 3:15. Tell your friend this time in words. Type letters only, not numbers."
+          },
+          "acceptedAnswers": [
+            "quarter past three",
+            "a quarter past three",
+            "three fifteen",
+            "three-fifteen",
+            "fifteen minutes past three",
+            "fifteen past three",
+            "quarter after three",
+            "a quarter after three",
+            "it is a quarter past three",
+            "it's a quarter past three",
+            "it’s a quarter past three",
+            "it is quarter past three",
+            "it's quarter past three",
+            "it’s quarter past three",
+            "quarter past three.",
+            "a quarter past three.",
+            "three fifteen pm",
+            "three fifteen p.m.",
+            "a quarter past three in the afternoon"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "used_digits",
+              "match": [
+                "3:15",
+                "3.15",
+                "3 15",
+                "quarter past 3"
+              ]
+            },
+            {
+              "misconceptionId": "past_to",
+              "match": [
+                "quarter to three",
+                "a quarter to three"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_part",
+              "match": [
+                "half past three",
+                "three thirty"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz2_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "A cinema ticket says that the film begins at 2:15. Tell your sister this time in words. Type letters only, not numbers."
+          },
+          "acceptedAnswers": [
+            "quarter past two",
+            "a quarter past two",
+            "two fifteen",
+            "two-fifteen",
+            "fifteen minutes past two",
+            "fifteen past two",
+            "quarter after two",
+            "a quarter after two",
+            "it is a quarter past two",
+            "it's a quarter past two",
+            "it’s a quarter past two",
+            "it is quarter past two",
+            "it's quarter past two",
+            "it’s quarter past two",
+            "quarter past two.",
+            "a quarter past two.",
+            "two fifteen pm",
+            "two fifteen p.m.",
+            "a quarter past two in the afternoon"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "used_digits",
+              "match": [
+                "2:15",
+                "2.15",
+                "2 15",
+                "quarter past 2"
+              ]
+            },
+            {
+              "misconceptionId": "past_to",
+              "match": [
+                "quarter to two",
+                "a quarter to two"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_part",
+              "match": [
+                "half past two",
+                "two thirty"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz3",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "Siva has to sweep the floor on Thursday."
+      ],
+      "tutorNote": {
+        "rationale": "Turns a duty list into a correct sentence.",
+        "source": "Get Smart Plus 4 Student's Book Unit 2: My Week (not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_have",
+          "match": [
+            "Siva have to sweep the floor on Thursday."
+          ],
+          "hint": "Look at who has the duty. Is it one person, or more than one? Check the form of \"have\"."
+        },
+        {
+          "misconceptionId": "verb_form",
+          "match": [
+            "Siva has to sweeps the floor on Thursday."
+          ],
+          "hint": "Look at the verb that names the job. It should be plain."
+        },
+        {
+          "misconceptionId": "small_word",
+          "match": [
+            "Siva has to sweep the floor at Thursday."
+          ],
+          "hint": "The duty words are fine. Check the small word before the day."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Check three things: the form of \"have\", the job verb, and the small word before the day."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "The class duty list says: \"Ali and Aisyah: feed the fish, Friday.\" Which sentence is correct?",
+            "options": [
+              "They have to feed the fish in Friday.",
+              "They have to feed the fish on Friday.",
+              "They has to feed the fish on Friday.",
+              "They have to feeds the fish on Friday."
+            ]
+          },
+          "acceptedAnswers": [
+            "They have to feed the fish on Friday."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_have",
+              "match": [
+                "They has to feed the fish on Friday."
+              ]
+            },
+            {
+              "misconceptionId": "verb_form",
+              "match": [
+                "They have to feeds the fish on Friday."
+              ]
+            },
+            {
+              "misconceptionId": "small_word",
+              "match": [
+                "They have to feed the fish in Friday."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "The class duty list says: \"Mei Ling: clean the board, Monday.\" Which sentence is correct?",
+            "options": [
+              "Mei Ling has to clean the board on Monday.",
+              "Mei Ling have to clean the board on Monday.",
+              "Mei Ling has to clean the board at Monday.",
+              "Mei Ling has to cleans the board on Monday."
+            ]
+          },
+          "acceptedAnswers": [
+            "Mei Ling has to clean the board on Monday."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_have",
+              "match": [
+                "Mei Ling have to clean the board on Monday."
+              ]
+            },
+            {
+              "misconceptionId": "verb_form",
+              "match": [
+                "Mei Ling has to cleans the board on Monday."
+              ]
+            },
+            {
+              "misconceptionId": "small_word",
+              "match": [
+                "Mei Ling has to clean the board at Monday."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz4",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "No, I don't. Come at four o'clock."
+      ],
+      "tutorNote": {
+        "rationale": "Chooses a reply that fits the facts and has correct grammar.",
+        "source": "Get Smart Plus 4 Student's Book Unit 2: My Week (not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_yes",
+          "match": [
+            "Yes, I do. I have tuition then."
+          ],
+          "hint": "Read the facts again. Is the true answer a yes or a no?"
+        },
+        {
+          "misconceptionId": "wrong_helper",
+          "match": [
+            "No, I doesn't. Come at four o'clock."
+          ],
+          "hint": "Check the short answer. Does the helper fit the person?"
+        },
+        {
+          "misconceptionId": "small_word",
+          "match": [
+            "No, I don't. Come on four o'clock."
+          ],
+          "hint": "The short answer is fine. Check the small word before the time in the second sentence."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Read the facts, then the short answer, then the second sentence."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling's sister learns piano only on Sunday. A friend asks, \"Does your sister have piano on Monday?\" Which answer is true and correct?",
+            "options": [
+              "Yes, she does. It is on Monday evening.",
+              "No, she doesn't. It is in Sunday evening.",
+              "No, she doesn't. It is on Sunday evening.",
+              "No, she don't. It is on Sunday evening."
+            ]
+          },
+          "acceptedAnswers": [
+            "No, she doesn't. It is on Sunday evening."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_yes",
+              "match": [
+                "Yes, she does. It is on Monday evening."
+              ]
+            },
+            {
+              "misconceptionId": "wrong_helper",
+              "match": [
+                "No, she don't. It is on Sunday evening."
+              ]
+            },
+            {
+              "misconceptionId": "small_word",
+              "match": [
+                "No, she doesn't. It is in Sunday evening."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah's cousins visit her only in the morning. A friend asks, \"Do your cousins visit you at night?\" Which answer is true and correct?",
+            "options": [
+              "No, they don't. They come at the morning.",
+              "No, they don't. They come in the morning.",
+              "No, they doesn't. They come in the morning.",
+              "Yes, they do. They come every night."
+            ]
+          },
+          "acceptedAnswers": [
+            "No, they don't. They come in the morning."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_yes",
+              "match": [
+                "Yes, they do. They come every night."
+              ]
+            },
+            {
+              "misconceptionId": "wrong_helper",
+              "match": [
+                "No, they doesn't. They come in the morning."
+              ]
+            },
+            {
+              "misconceptionId": "small_word",
+              "match": [
+                "No, they don't. They come at the morning."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "tb1",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "open_reflection"
+      ],
+      "tutorNote": {
+        "rationale": "Teach-back: the child explains the chapter in their own words.",
+        "source": "Get Smart Plus 4 Student's Book Unit 2: My Week (not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Great effort! Pretend you are helping a younger pupil. Use one example from your own week."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "tb1_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Explain in your own words how to look at a clock and say the time in English.",
+            "clarification": "Tell what you check first. Say when you use \"past\" and when you use \"to\". Give one example of your own."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "tb1_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Explain in your own words how to ask a friend about their habits, and how to say what you skip.",
+            "clarification": "Tell how the question starts, what happens to the main verb, and how you make a \"no\" sentence. Give your own examples."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "rv1",
+      "tag": "retention",
+      "acceptedAnswers": [
+        "Does Siva have to study on Friday night?"
+      ],
+      "tutorNote": {
+        "rationale": "Review of questions about duties together with prepositions of time.",
+        "source": "Get Smart Plus 4 Student's Book Unit 2: My Week (not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_helper",
+          "match": [
+            "Do Siva have to study on Friday night?"
+          ],
+          "hint": "Is the question about one person, or more than one? Check the first word."
+        },
+        {
+          "misconceptionId": "after_helper",
+          "match": [
+            "Does Siva has to study on Friday night?"
+          ],
+          "hint": "Look at the word after the name. After a helper, it stays plain."
+        },
+        {
+          "misconceptionId": "small_word",
+          "match": [
+            "Does Siva have to study in Friday night?"
+          ],
+          "hint": "The verbs are fine. Check the small word before the day or the clock time."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Check one part at a time, from the first word to the last."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "rv1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "A new coach asks about the netball team. Which sentence is a correct question?",
+            "options": [
+              "Do the girls have to train at half past five?",
+              "Do the girls have to train on half past five?",
+              "Do the girls has to train at half past five?",
+              "Does the girls have to train at half past five?"
+            ]
+          },
+          "acceptedAnswers": [
+            "Do the girls have to train at half past five?"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_helper",
+              "match": [
+                "Does the girls have to train at half past five?"
+              ]
+            },
+            {
+              "misconceptionId": "after_helper",
+              "match": [
+                "Do the girls has to train at half past five?"
+              ]
+            },
+            {
+              "misconceptionId": "small_word",
+              "match": [
+                "Do the girls have to train on half past five?"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "rv1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah plans a picnic with Mei Ling. Which sentence is a correct question?",
+            "options": [
+              "Do Mei Ling have to help on Sunday morning?",
+              "Does Mei Ling have to help at Sunday morning?",
+              "Does Mei Ling has to help on Sunday morning?",
+              "Does Mei Ling have to help on Sunday morning?"
+            ]
+          },
+          "acceptedAnswers": [
+            "Does Mei Ling have to help on Sunday morning?"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_helper",
+              "match": [
+                "Do Mei Ling have to help on Sunday morning?"
+              ]
+            },
+            {
+              "misconceptionId": "after_helper",
+              "match": [
+                "Does Mei Ling has to help on Sunday morning?"
+              ]
+            },
+            {
+              "misconceptionId": "small_word",
+              "match": [
+                "Does Mei Ling have to help at Sunday morning?"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

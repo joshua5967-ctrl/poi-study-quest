@@ -1,0 +1,505 @@
+{
+  "lessonId": "j_eng_02",
+  "version": 1,
+  "curriculum": "KSSR Semakan",
+  "edition": "KSSR Semakan CEFR Get Smart Plus 4",
+  "yearLevel": "Standard 4",
+  "subject": "English",
+  "language": "en",
+  "spCode": "KSSR Semakan BI Year 4 (SP not confirmed)",
+  "textbookRef": "Get Smart Plus 4 Student's Book Unit 2: My Week (not confirmed)",
+  "title": "Get Smart Plus 4 Unit 2: My Week",
+  "ui": {
+    "textSize": "large",
+    "motion": "system"
+  },
+  "widgets": [
+    {
+      "id": "sentence-character-card",
+      "params": {
+        "language": "en",
+        "segments": [
+          "on + day",
+          "at + clock time",
+          "Do / Does …?",
+          "have to / has to"
+        ]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "wu1",
+      "role": "diagnostic",
+      "preStep": "On a clock, the short hand shows the hour. The long hand shows the minutes. When the long hand points straight up, a new hour has just begun.",
+      "prompt": {
+        "kind": "choice",
+        "text": "On the class clock, the short hand points to 6 and the long hand points to 12. Which sentence tells the time?",
+        "options": [
+          "It is twelve o'clock.",
+          "It is six o'clock.",
+          "It is half past six.",
+          "It is a quarter past six."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Warm-up: remember what you already know.",
+          "params": {
+            "scene": "clock-club"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "wu2",
+      "role": "diagnostic",
+      "preStep": "There are seven days in a week, and they always come in the same order. Day names start with a capital letter.",
+      "prompt": {
+        "kind": "text",
+        "text": "Today is Tuesday. What day is tomorrow? Type one word.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Warm-up: remember what you already know.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "wu3",
+      "role": "diagnostic",
+      "preStep": "A pronoun takes the place of a name. Ask yourself: is it one person or more than one? Is the speaker part of the group?",
+      "prompt": {
+        "kind": "choice",
+        "text": "Mei Ling and Siva play chess. Which sentence says the same thing with a pronoun?",
+        "options": [
+          "He plays chess.",
+          "We play chess.",
+          "They play chess.",
+          "She plays chess."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Warm-up: remember what you already know.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa1",
+      "role": "practice",
+      "preStep": "The idea: Small words tell us when things happen. Use \"on\" before a day. Use \"at\" before a clock time. Use \"in\" before the morning, the afternoon or the evening, but say \"at night\".\n\nWhy it matters: You need these words to tell friends about your week, and to be on time for class, the bus or a party.\n\nExample 1: \"Farid swims ____ Thursday.\" Step 1: What comes after the gap? A day. Step 2: A day needs \"on\". So we write \"Farid swims on Thursday.\" If we add a part of the day, the day still wins: \"on Thursday evening\".\n\nExample 2: A clock shows 12:15. Step 1: The hour is twelve. Step 2: 15 minutes is a quarter of an hour, and it has gone past twelve. So it is a quarter past twelve. At 12:30 it is half past twelve.\n\nExample 3: A clock shows 1:45. Step 1: Only 15 minutes are left before the next hour. Step 2: The next hour is two. So it is a quarter to two. In a sentence: \"The bus comes at a quarter to two.\"\n\nWatch out: \"A quarter to\" uses the NEXT hour, not the hour you see in the numbers. 1:45 is not \"a quarter to one\". Use \"past\" for the hour that has begun and \"to\" for the hour that is coming.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Siva has art class every week. Which sentence is correct?",
+        "options": [
+          "Siva has art class at Tuesday.",
+          "Siva has art class on Tuesday.",
+          "Siva has art class in Tuesday."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: use the Quick Rule one step at a time.",
+          "params": {
+            "scene": "habit-loop"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa2",
+      "role": "practice",
+      "preStep": "Tip: say the hour that has begun. Then ask: what part of an hour is 30 minutes?",
+      "prompt": {
+        "kind": "text",
+        "text": "Siva's alarm clock shows 7:30. Type this time in words. Use letters only, not numbers.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: use the Quick Rule one step at a time.",
+          "params": {
+            "scene": "clock-club"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa3",
+      "role": "practice",
+      "preStep": "Tip: \"past\" is for minutes after the hour, and \"to\" is for minutes before the next hour. Check the minutes, then the hour.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Siva's favourite cartoon starts at 6:15. Which sentence says this time in words?",
+        "options": [
+          "It starts at a quarter to six.",
+          "It starts at half past six.",
+          "It starts at a quarter past six.",
+          "It starts at a quarter past seven."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: use the Quick Rule one step at a time.",
+          "params": {
+            "scene": "clock-club"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa4",
+      "role": "practice",
+      "preStep": "Tip: the word \"to\" points forward. Ask: which hour is only 15 minutes away?",
+      "prompt": {
+        "kind": "text",
+        "text": "The library clock shows 8:45. Finish the sentence: \"It is a quarter to ____.\" Type one word.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: use the Quick Rule one step at a time.",
+          "params": {
+            "scene": "library"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa5",
+      "role": "practice",
+      "preStep": "Tip: a day and a part of the day can come together. Look for the day name first, because the day decides the small word.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Mei Ling's family goes to the market every week. Which sentence is correct?",
+        "options": [
+          "They shop in Sunday morning.",
+          "They shop at Sunday morning.",
+          "They shop on Sunday morning."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: use the Quick Rule one step at a time.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa6",
+      "role": "practice",
+      "preStep": "Tip: this time there are two small words to check. Check the one before the clock time, then the one before the part of the day.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Siva helps at the bakery. Which sentence is correct?",
+        "options": [
+          "It opens in six o'clock in the morning.",
+          "It opens at six o'clock in the morning.",
+          "It opens on six o'clock in the morning.",
+          "It opens at six o'clock on the morning."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: use the Quick Rule one step at a time.",
+          "params": {
+            "scene": "clock-club"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb1",
+      "role": "practice",
+      "preStep": "The idea: To ask about habits, begin with Do or Does. To say no, use don't or doesn't. Do and don't are for I, you, we and they. Does and doesn't are for he, she and it. The next verb stays plain, with no -s. For a duty, say \"have to\" or \"has to\".\n\nWhy it matters: You can ask friends about their week, say what you skip, and talk about your jobs at home.\n\nExample 1: \"Hana cycles to the park.\" Step 1: Hana is one person, so use Does. Step 2: Take the -s off the verb. The question is \"Does Hana cycle to the park?\" The \"no\" sentence is \"Hana doesn't cycle to the park.\"\n\nExample 2: \"The parade starts at noon.\" To ask about the time, put \"What time\" first, then the helper, then who or what, then the plain verb: \"What time does the parade start?\"\n\nExample 3: \"I have to fold the clothes.\" Now talk about Kumar. He is one person, so \"have\" changes: \"Kumar has to fold the clothes.\" After Does or doesn't it goes back to \"have\": \"Does Kumar have to fold the clothes?\"\n\nWatch out: Use only one -s. \"Does Hana cycles?\" is wrong, because Does already has the -s. And say \"Does Hana cycle?\", not \"Is Hana cycle?\"",
+      "prompt": {
+        "kind": "choice",
+        "text": "Mei Ling asks about Siva's habits. Which sentence is a correct question?",
+        "options": [
+          "Does Siva plays chess after lunch?",
+          "Is Siva play chess after lunch?",
+          "Does Siva play chess after lunch?",
+          "Do Siva play chess after lunch?"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: use the new idea step by step.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb2",
+      "role": "practice",
+      "preStep": "Tip: pick the helper that fits the person or thing, make it a \"no\" word, then add the plain verb.",
+      "prompt": {
+        "kind": "text",
+        "text": "Finish the sentence about a habit: \"Siva and Ali ____ chess in class.\" (not play) Use the present simple. Type two or three words.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: use the new idea step by step.",
+          "params": {
+            "scene": "habit-loop"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb3",
+      "role": "practice",
+      "preStep": "Tip: a short answer uses the same helper as the question. After \"No\", the helper needs its \"no\" form.",
+      "prompt": {
+        "kind": "text",
+        "text": "Read the question: \"Does Siva go to tuition?\" Finish the short answer: \"No, he ____.\" Type one or two words.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: use the new idea step by step.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb4",
+      "role": "practice",
+      "preStep": "Tip: check the order. The time words come first, then a helper, then who or what, then the plain verb.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Siva wants to visit the library early. Which sentence is a correct question?",
+        "options": [
+          "What time the library opens?",
+          "What time does the library open?",
+          "What time do the library open?",
+          "What time does the library opens?"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: use the new idea step by step.",
+          "params": {
+            "scene": "library"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb5",
+      "role": "practice",
+      "preStep": "Tip: a duty is a job you must do. When you stop talking about yourself and talk about one other person, look at what changes.",
+      "prompt": {
+        "kind": "text",
+        "text": "Ali says, \"I have to sweep the floor every week.\" Now tell a friend about Ali: \"Ali ____ sweep the floor every week.\" Use a form of \"have\". Type two words.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: use the new idea step by step.",
+          "params": {
+            "scene": "habit-loop"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb6",
+      "role": "practice",
+      "preStep": "Tip: find the helper first and check that it fits the person. Then check the form of \"have\" that comes after the helper.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Mei Ling asks about Siva's jobs at home. Which sentence is a correct question?",
+        "options": [
+          "Does Siva has to wash the car?",
+          "Do Siva have to wash the car?",
+          "Is Siva have to wash the car?",
+          "Does Siva have to wash the car?"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: use the new idea step by step.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch1",
+      "role": "stretch",
+      "preStep": "Check three things in each sentence: the helper, the plain verb after it, and the small word before the time.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Mei Ling writes about Siva's free time. Which sentence is completely correct?",
+        "options": [
+          "He don't have lessons on Tuesday afternoon.",
+          "He doesn't have lessons in Tuesday afternoon.",
+          "He doesn't have lessons on Tuesday afternoon.",
+          "He doesn't has lessons on Tuesday afternoon."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Challenge: put both parts of the chapter together.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch2",
+      "role": "stretch",
+      "preStep": "The answer is given, and you make the question. Put the parts in order and remember what a helper does to the main verb.",
+      "prompt": {
+        "kind": "text",
+        "text": "Read the answer: \"Ali gets up at 6:30.\" Now write the question for it. Start with \"What time\". Type the whole question.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Challenge: put both parts of the chapter together.",
+          "params": {
+            "scene": "clock-club"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch3",
+      "role": "stretch",
+      "preStep": "Read the plan first. Then check two things: is the sentence true, and is every word in it correct?",
+      "prompt": {
+        "kind": "choice",
+        "text": "Siva's plan: football at 4:45, homework at 5:30. Which sentence is true and correct?",
+        "options": [
+          "He plays football at a quarter past four.",
+          "He doesn't do homework at a quarter to five.",
+          "He don't do homework at a quarter to five.",
+          "He does homework on half past five."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Challenge: put both parts of the chapter together.",
+          "params": {
+            "scene": "timeline-scroll"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz1",
+      "role": "transfer",
+      "preStep": "Quick Rule: read the sign twice, once for the days and once for the times. Test each sentence against it.",
+      "prompt": {
+        "kind": "choice",
+        "text": "A clinic sign says: \"Open Monday to Friday, 8:30 to 5:00. Closed Saturday and Sunday.\" Which statement is true?",
+        "options": [
+          "It opens at a quarter past eight.",
+          "It doesn't open on Monday.",
+          "It doesn't open on Saturday.",
+          "It opens on Sunday."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Chapter quiz: show what you learned today.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz2",
+      "role": "transfer",
+      "preStep": "Quick Rule: say how much of the hour has gone by, then name the hour that has begun.",
+      "prompt": {
+        "kind": "text",
+        "text": "A bus timetable says that the bus leaves at 8:15. Tell your grandmother this time in words. Type letters only, not numbers.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Chapter quiz: show what you learned today.",
+          "params": {
+            "scene": "clock-club"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz3",
+      "role": "transfer",
+      "preStep": "Quick Rule: find who has the duty. Is it one person or more than one? Then check the verb and the word before the day.",
+      "prompt": {
+        "kind": "choice",
+        "text": "The class duty list says: \"Siva: sweep the floor, Thursday.\" Which sentence is correct?",
+        "options": [
+          "Siva has to sweep the floor at Thursday.",
+          "Siva has to sweeps the floor on Thursday.",
+          "Siva have to sweep the floor on Thursday.",
+          "Siva has to sweep the floor on Thursday."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Chapter quiz: show what you learned today.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz4",
+      "role": "transfer",
+      "preStep": "Quick Rule: read the facts first. Does the answer need a yes or a no? Then check the helper and the small word.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Ali is free on Thursday. Siva asks, \"Do you have tuition on Thursday?\" Which answer is true and correct?",
+        "options": [
+          "No, I don't. Come at four o'clock.",
+          "No, I doesn't. Come at four o'clock.",
+          "Yes, I do. I have tuition then.",
+          "No, I don't. Come on four o'clock."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Chapter quiz: show what you learned today.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "tb1",
+      "role": "transfer",
+      "preStep": "Think about the whole chapter: days, clock times, questions, \"no\" sentences and duties.",
+      "prompt": {
+        "kind": "reflection",
+        "text": "Explain in your own words how to tell a new friend about your week.",
+        "clarification": "Say which small words go before a day, a clock time and a part of the day. Then tell one job you must do each week. Give your own examples.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Teach-back: explain it in your own words.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "rv1",
+      "role": "retention",
+      "preStep": "Remember: check the helper, the form of \"have\" after it, and the small word before the time.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Ali wants to invite Siva to dinner. Which sentence is a correct question?",
+        "options": [
+          "Does Siva has to study on Friday night?",
+          "Does Siva have to study on Friday night?",
+          "Does Siva have to study in Friday night?",
+          "Do Siva have to study on Friday night?"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Review: what do you still remember?",
+          "params": {
+            "scene": "habit-loop"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,942 @@
+{
+  "lessonId": "s_geo_02",
+  "version": 1,
+  "curriculum": "KP2027",
+  "edition": "KP2027 Geografi Tingkatan 1",
+  "yearLevel": "Tingkatan 1",
+  "subject": "Geografi",
+  "language": "ms",
+  "spCode": "KP2027 GEO 1.2 (belum disahkan)",
+  "textbookRef": "Geografi Tingkatan 1 Bab 1 & 2: Kedudukan – latitud dan longitud (KP2027 belum disahkan)",
+  "title": "Geografi Tingkatan 1: Latitud dan Longitud",
+  "ui": {
+    "textSize": "normal",
+    "motion": "system"
+  },
+  "widgets": [
+    {
+      "id": "sentence-character-card",
+      "params": {
+        "language": "ms",
+        "segments": [
+          "Latitud: garisan yang melintang",
+          "Longitud: garisan yang menegak",
+          "Setiap nilai ada nombor dan huruf arah",
+          "Baca latitud dahulu, kemudian longitud"
+        ]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "wu1",
+      "role": "diagnostic",
+      "preStep": "Fikirkan rupa bumi seperti dalam gambar yang diambil oleh satelit. Bab ini melihat garisan khayalan pada permukaan bumi.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Manakah model yang menunjukkan bentuk bumi dengan paling tepat?",
+        "options": [
+          "Pelan kelas",
+          "Glob",
+          "Peta dinding"
+        ],
+        "support": {
+          "audioText": "Manakah model yang menunjukkan bentuk bumi dengan paling tepat?",
+          "englishGuide": "Which model shows the round shape of the Earth best?",
+          "glossary": [
+            {
+              "term": "model",
+              "en": "model"
+            },
+            {
+              "term": "bentuk",
+              "en": "shape"
+            },
+            {
+              "term": "paling tepat",
+              "en": "most accurately"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Memanaskan badan: ingat apa yang anda sudah tahu.",
+          "params": {
+            "scene": "compass-map"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "wu2",
+      "role": "diagnostic",
+      "preStep": "Pada peta, sesuatu tempat kadang-kadang terletak di antara dua garisan bernombor. Kita perlu tahu nombor yang berada di tengah-tengah.",
+      "prompt": {
+        "kind": "text",
+        "text": "Nombor manakah yang berada tepat di tengah-tengah antara 48 dengan 52? Taip nombor sahaja.",
+        "support": {
+          "audioText": "Nombor manakah yang berada tepat di tengah-tengah antara 48 dengan 52? Taip nombor sahaja.",
+          "englishGuide": "Which number is exactly in the middle of 48 and 52? Type the number only.",
+          "glossary": [
+            {
+              "term": "tepat",
+              "en": "exactly"
+            },
+            {
+              "term": "di tengah-tengah",
+              "en": "in the middle"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Memanaskan badan: ingat apa yang anda sudah tahu.",
+          "params": {
+            "scene": "compass-map"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "wu3",
+      "role": "diagnostic",
+      "preStep": "Ingat pelajaran Matematik tentang garisan selari. Bayangkan garisan pada buku latihan anda.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Manakah pernyataan yang benar tentang dua garisan selari?",
+        "options": [
+          "Bersilang di tengah",
+          "Bertemu di satu hujung",
+          "Tidak pernah bertemu"
+        ],
+        "support": {
+          "audioText": "Manakah pernyataan yang benar tentang dua garisan selari?",
+          "englishGuide": "Which statement about two parallel lines is true?",
+          "glossary": [
+            {
+              "term": "garisan selari",
+              "en": "parallel lines"
+            },
+            {
+              "term": "pernyataan",
+              "en": "statement"
+            },
+            {
+              "term": "benar",
+              "en": "true"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Memanaskan badan: ingat apa yang anda sudah tahu.",
+          "params": {
+            "scene": "compass-map"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa1",
+      "role": "practice",
+      "preStep": "Idea: Garisan latitud (juga dipanggil garisan lintang) ialah garisan khayalan yang melintang pada glob dan selari dengan Khatulistiwa. Khatulistiwa bernilai 0°. Nilai latitud bertambah hingga 90° di kutub. Tulis U jika tempat itu di Hemisfera Utara, atau S jika di Hemisfera Selatan.\n\nKenapa penting: Latitud memberitahu sama ada sesuatu tempat dekat dengan Khatulistiwa yang panas atau dekat dengan kutub yang sejuk.\n\nGarisan khas: Garisan Sartan 23½°U, Garisan Jadi 23½°S, Garisan Artik 66½°U dan Garisan Antartik 66½°S.\n\nContoh 1: Garisan pada sebuah glob berselang 5°. Titik H berada pada garisan keempat di sebelah bawah Khatulistiwa. Langkah 1: Mulakan kiraan pada Khatulistiwa, 0°. Langkah 2: Kira 5°, 10°, 15°, 20°. Langkah 3: Tambah huruf arah. Latitudnya 20°S.\n\nContoh 2: Garisan khas manakah yang terdekat dengan 70°U? Langkah 1: Huruf U bermaksud kita lihat bahagian atas glob. Langkah 2: Bandingkan nombor. 70 hanya 3½ lebih besar daripada 66½. Jadi, jawapannya Garisan Artik.\n\nContoh 3: Manakah lebih dekat dengan Khatulistiwa, 20°S atau 55°U? Bandingkan nombor sahaja: 20 lebih kecil daripada 55, jadi 20°S lebih dekat.\n\nAwas: Nombor latitud tidak boleh melebihi 90. Huruf arah pula mesti ditulis, kerana setiap nombor selain 0° dan 90° mempunyai satu garisan di setiap hemisfera.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Manakah cara yang betul untuk mengukur latitud sesuatu tempat?",
+        "options": [
+          "Dari Greenwich ke arah timur",
+          "Dari Khatulistiwa ke arah kutub",
+          "Dari pantai ke arah gunung"
+        ],
+        "support": {
+          "audioText": "Manakah cara yang betul untuk mengukur latitud sesuatu tempat?",
+          "englishGuide": "Which is the correct way to measure the latitude of a place?",
+          "glossary": [
+            {
+              "term": "cara mengukur",
+              "en": "way to measure"
+            },
+            {
+              "term": "latitud",
+              "en": "latitude"
+            },
+            {
+              "term": "sesuatu tempat",
+              "en": "a place"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian A: garisan yang melintang pada glob.",
+          "params": {
+            "scene": "compass-map"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa2",
+      "role": "practice",
+      "preStep": "Semak dua perkara bagi setiap nilai: adakah nombornya dalam had latitud, dan adakah huruf arahnya sesuai untuk latitud?",
+      "prompt": {
+        "kind": "choice",
+        "text": "Tiga orang murid masing-masing menulis satu nilai latitud. Manakah nilai yang mungkin?",
+        "options": [
+          "72°U",
+          "118°U",
+          "72°T"
+        ],
+        "support": {
+          "audioText": "Tiga orang murid masing-masing menulis satu nilai latitud. Manakah nilai yang mungkin?",
+          "englishGuide": "Three students each write one latitude value. Which value is possible?",
+          "glossary": [
+            {
+              "term": "nilai latitud",
+              "en": "latitude value"
+            },
+            {
+              "term": "murid",
+              "en": "student"
+            },
+            {
+              "term": "mungkin",
+              "en": "possible"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian A: garisan yang melintang pada glob.",
+          "params": {
+            "scene": "compass-map"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa3",
+      "role": "practice",
+      "preStep": "Huruf arah latitud bergantung pada kedudukan tempat itu berbanding Khatulistiwa. Bayangkan glob dan tentukan bahagiannya.",
+      "prompt": {
+        "kind": "text",
+        "text": "Pada glob biasa, Pekan P berada di atas Khatulistiwa. Apakah arah yang mesti ditulis selepas nombor latitudnya? Taip satu huruf atau satu perkataan.",
+        "support": {
+          "audioText": "Pada glob biasa, Pekan P berada di atas Khatulistiwa. Apakah arah yang mesti ditulis selepas nombor latitudnya? Taip satu huruf atau satu perkataan.",
+          "englishGuide": "On an ordinary globe, Town P is above the Equator. Which direction must be written after its latitude number? Type one letter or one word.",
+          "glossary": [
+            {
+              "term": "glob biasa",
+              "en": "ordinary globe"
+            },
+            {
+              "term": "di atas",
+              "en": "above"
+            },
+            {
+              "term": "nombor latitud",
+              "en": "latitude number"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian A: garisan yang melintang pada glob.",
+          "params": {
+            "scene": "compass-map"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa4",
+      "role": "practice",
+      "preStep": "Mulakan pada Khatulistiwa sebagai sifar. Setiap kali melangkah ke garisan seterusnya, tambah nilai selang yang diberikan.",
+      "prompt": {
+        "kind": "text",
+        "text": "Pada sebuah glob, garisan latitud dilukis setiap 10°. Titik K berada pada garisan ketiga selepas Khatulistiwa ke arah utara. Berapakah latitudnya, dalam darjah? Taip nombor sahaja.",
+        "support": {
+          "audioText": "Pada sebuah glob, garisan latitud dilukis setiap 10°. Titik K berada pada garisan ketiga selepas Khatulistiwa ke arah utara. Berapakah latitudnya, dalam darjah? Taip nombor sahaja.",
+          "englishGuide": "On a globe, the latitude lines are drawn every 10°. Point K is on the third line after the Equator, going north. How many degrees is its latitude? Type the number only.",
+          "glossary": [
+            {
+              "term": "dilukis setiap",
+              "en": "drawn every"
+            },
+            {
+              "term": "garisan ketiga",
+              "en": "third line"
+            },
+            {
+              "term": "selepas",
+              "en": "after"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian A: garisan yang melintang pada glob.",
+          "params": {
+            "scene": "compass-map"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa5",
+      "role": "practice",
+      "preStep": "Garisan khas bernilai 23½° atau 66½°, sekali di setiap hemisfera. Lihat huruf arah, kemudian bandingkan nombor.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Sebuah ladang terletak pada latitud 19°U. Manakah garisan khas yang paling dekat dengannya?",
+        "options": [
+          "Garisan Jadi",
+          "Garisan Artik",
+          "Garisan Sartan",
+          "Garisan Antartik"
+        ],
+        "support": {
+          "audioText": "Sebuah ladang terletak pada latitud 19°U. Manakah garisan khas yang paling dekat dengannya?",
+          "englishGuide": "A farm is at latitude 19°U. Which special line is nearest to it?",
+          "glossary": [
+            {
+              "term": "ladang",
+              "en": "farm"
+            },
+            {
+              "term": "garisan khas",
+              "en": "special line"
+            },
+            {
+              "term": "paling dekat",
+              "en": "nearest"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian A: garisan yang melintang pada glob.",
+          "params": {
+            "scene": "compass-map"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa6",
+      "role": "practice",
+      "preStep": "Untuk mengetahui jarak dari Khatulistiwa, bandingkan nombor latitud. Huruf arah hanya memberitahu hemisferanya.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Tiga pekan mempunyai latitud berikut: P 48°S, Q 12°U dan R 70°U. Pilih urutan dari yang paling dekat hingga yang paling jauh dari Khatulistiwa.",
+        "options": [
+          "P, Q, R",
+          "R, P, Q",
+          "Q, P, R"
+        ],
+        "support": {
+          "audioText": "Tiga pekan mempunyai latitud berikut: P 48°S, Q 12°U dan R 70°U. Pilih urutan dari yang paling dekat hingga yang paling jauh dari Khatulistiwa.",
+          "englishGuide": "Three towns have these latitudes: P 48°S, Q 12°U and R 70°U. Choose the order from the nearest to the farthest from the Equator.",
+          "glossary": [
+            {
+              "term": "urutan",
+              "en": "order"
+            },
+            {
+              "term": "paling dekat",
+              "en": "nearest"
+            },
+            {
+              "term": "paling jauh",
+              "en": "farthest"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian A: garisan yang melintang pada glob.",
+          "params": {
+            "scene": "compass-map"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb1",
+      "role": "practice",
+      "preStep": "Idea: Garisan longitud (juga dipanggil garisan bujur) ialah garisan khayalan yang menegak dan menyambungkan Kutub Utara dengan Kutub Selatan. Garisan Meridian Pangkal bernilai 0° dan melalui Greenwich, London. Nilai longitud bertambah hingga 180°. Tulis T di Hemisfera Timur, atau B di Hemisfera Barat.\n\nKenapa penting: Apabila latitud dan longitud digabungkan, kita mendapat kedudukan mutlak, iaitu satu titik yang tepat. Kapal, pesawat dan telefon pintar menggunakannya.\n\nContoh 1: Garisan pada sebuah peta berselang 5°. Titik H berada pada garisan latitud kedua di atas Khatulistiwa dan garisan longitud keempat di kiri Meridian Pangkal. Langkah 1: Baca latitud: 5°, 10°, jadi 10°U. Langkah 2: Baca longitud: 5°, 10°, 15°, 20°, jadi 20°B. Langkah 3: Tulis latitud dahulu: 10°U, 20°B.\n\nContoh 2: Titik V berada di tengah-tengah antara longitud 85°T dengan 95°T. Langkah 1: Jarak antara dua garisan itu 10°. Langkah 2: Separuh daripadanya 5°. Langkah 3: 85 + 5 = 90, jadi longitudnya 90°T.\n\nContoh 3: Bolehkah longitud bernilai 175°B? Boleh, kerana hadnya 180°, bukan 90° seperti latitud.\n\nAwas: Jangan tukar pasangan huruf. U dan S untuk latitud; T dan B untuk longitud. Garisan longitud juga tidak selari: lihat glob dari atas, dan garisannya kelihatan seperti ulas limau.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Manakah pernyataan yang benar tentang semua garisan longitud pada glob?",
+        "options": [
+          "Semuanya bertemu di kutub",
+          "Semuanya selari dengan Khatulistiwa",
+          "Semuanya bersilang di Greenwich"
+        ],
+        "support": {
+          "audioText": "Manakah pernyataan yang benar tentang semua garisan longitud pada glob?",
+          "englishGuide": "Which statement is true about all longitude lines on a globe?",
+          "glossary": [
+            {
+              "term": "garisan longitud",
+              "en": "longitude line"
+            },
+            {
+              "term": "pernyataan",
+              "en": "statement"
+            },
+            {
+              "term": "semua",
+              "en": "all"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian B: garisan yang menegak dan kedudukan mutlak.",
+          "params": {
+            "scene": "compass-map"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb2",
+      "role": "practice",
+      "preStep": "Had longitud tidak sama dengan had latitud. Semak nombor, kemudian semak huruf arah yang digunakan untuk longitud.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Siva mahu melabel satu garisan longitud pada peta dunia. Manakah label yang boleh digunakan?",
+        "options": [
+          "195°T",
+          "135°U",
+          "135°T"
+        ],
+        "support": {
+          "audioText": "Siva mahu melabel satu garisan longitud pada peta dunia. Manakah label yang boleh digunakan?",
+          "englishGuide": "Siva wants to label a longitude line on a world map. Which label can be used?",
+          "glossary": [
+            {
+              "term": "melabel",
+              "en": "to label"
+            },
+            {
+              "term": "peta dunia",
+              "en": "world map"
+            },
+            {
+              "term": "boleh digunakan",
+              "en": "can be used"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian B: garisan yang menegak dan kedudukan mutlak.",
+          "params": {
+            "scene": "compass-map"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb3",
+      "role": "practice",
+      "preStep": "Huruf arah longitud bergantung pada kedudukan tempat itu berbanding Meridian Pangkal. Lakar garisan itu di tengah peta.",
+      "prompt": {
+        "kind": "text",
+        "text": "Peta dunia biasa mempunyai Meridian Pangkal di tengahnya. Bandar J berada di sebelah kanan garisan itu. Apakah arah yang mesti ditulis selepas nombor longitudnya? Taip satu huruf atau satu perkataan.",
+        "support": {
+          "audioText": "Peta dunia biasa mempunyai Meridian Pangkal di tengahnya. Bandar J berada di sebelah kanan garisan itu. Apakah arah yang mesti ditulis selepas nombor longitudnya? Taip satu huruf atau satu perkataan.",
+          "englishGuide": "An ordinary world map has the Prime Meridian in the middle. Town J is to the right of that line. Which direction must be written after its longitude number? Type one letter or one word.",
+          "glossary": [
+            {
+              "term": "Meridian Pangkal",
+              "en": "Prime Meridian"
+            },
+            {
+              "term": "di sebelah kanan",
+              "en": "on the right side"
+            },
+            {
+              "term": "nombor longitud",
+              "en": "longitude number"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Lakar peta dunia dan tandakan Meridian Pangkal.",
+          "params": {
+            "scene": "compass-map"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb4",
+      "role": "practice",
+      "preStep": "Jika sesuatu titik berada di antara dua garisan, cari jarak antara garisan itu dahulu. Kemudian ambil separuh daripadanya.",
+      "prompt": {
+        "kind": "text",
+        "text": "Titik M berada tepat di tengah-tengah antara garisan longitud 100°T dengan 120°T. Berapakah longitud M, dalam darjah? Taip nombor sahaja.",
+        "support": {
+          "audioText": "Titik M berada tepat di tengah-tengah antara garisan longitud 100°T dengan 120°T. Berapakah longitud M, dalam darjah? Taip nombor sahaja.",
+          "englishGuide": "Point M is exactly in the middle of the longitude lines 100°T and 120°T. How many degrees is the longitude of M? Type the number only.",
+          "glossary": [
+            {
+              "term": "tepat",
+              "en": "exactly"
+            },
+            {
+              "term": "di tengah-tengah",
+              "en": "in the middle"
+            },
+            {
+              "term": "garisan longitud",
+              "en": "longitude line"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian B: garisan yang menegak dan kedudukan mutlak.",
+          "params": {
+            "scene": "compass-map"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb5",
+      "role": "practice",
+      "preStep": "Kira latitud dari Khatulistiwa dan longitud dari Meridian Pangkal secara berasingan. Selepas itu, gabungkan kedua-duanya.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Garisan pada sebuah peta berselang 10°. Titik A berada pada garisan latitud kelima di selatan Khatulistiwa dan garisan longitud ketiga di timur Meridian Pangkal. Manakah kedudukan mutlak A?",
+        "options": [
+          "30°S, 50°T",
+          "50°S, 30°T",
+          "50°U, 30°T",
+          "50°S, 30°B"
+        ],
+        "support": {
+          "audioText": "Garisan pada sebuah peta berselang 10°. Titik A berada pada garisan latitud kelima di selatan Khatulistiwa dan garisan longitud ketiga di timur Meridian Pangkal. Manakah kedudukan mutlak A?",
+          "englishGuide": "The lines on a map are 10° apart. Point A is on the fifth latitude line south of the Equator and the third longitude line east of the Prime Meridian. Which is the absolute location of A?",
+          "glossary": [
+            {
+              "term": "berselang",
+              "en": "spaced apart"
+            },
+            {
+              "term": "garisan kelima",
+              "en": "fifth line"
+            },
+            {
+              "term": "garisan ketiga",
+              "en": "third line"
+            },
+            {
+              "term": "kedudukan mutlak",
+              "en": "absolute location"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian B: garisan yang menegak dan kedudukan mutlak.",
+          "params": {
+            "scene": "compass-map"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb6",
+      "role": "practice",
+      "preStep": "Setiap tempat berada dalam dua hemisfera serentak: satu daripada huruf latitud dan satu daripada huruf longitud.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Sebuah pulau rekaan terletak di 25°S, 134°T. Manakah pasangan hemisfera bagi pulau itu?",
+        "options": [
+          "Selatan dan Timur",
+          "Utara dan Timur",
+          "Selatan dan Barat"
+        ],
+        "support": {
+          "audioText": "Sebuah pulau rekaan terletak di 25°S, 134°T. Manakah pasangan hemisfera bagi pulau itu?",
+          "englishGuide": "An imaginary island is at 25°S, 134°T. Which pair of hemispheres is the island in?",
+          "glossary": [
+            {
+              "term": "pulau rekaan",
+              "en": "imaginary island"
+            },
+            {
+              "term": "pasangan",
+              "en": "pair"
+            },
+            {
+              "term": "hemisfera",
+              "en": "hemisphere"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian B: garisan yang menegak dan kedudukan mutlak.",
+          "params": {
+            "scene": "compass-map"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch1",
+      "role": "stretch",
+      "preStep": "Lakar garis nombor menegak dengan Khatulistiwa sebagai sifar. Tandakan kedua-dua tempat, kemudian kira jarak dari satu ke satu.",
+      "prompt": {
+        "kind": "text",
+        "text": "Bandar P terletak di 14°U, 100°T dan bandar Q di 22°S, 100°T. Berapakah beza latitud, dalam darjah, antara dua bandar itu? Taip nombor sahaja.",
+        "support": {
+          "audioText": "Bandar P terletak di 14°U, 100°T dan bandar Q di 22°S, 100°T. Berapakah beza latitud, dalam darjah, antara dua bandar itu? Taip nombor sahaja.",
+          "englishGuide": "Town P is at 14°U, 100°T. Town Q is at 22°S, 100°T. What is the difference in latitude, in degrees, between the two towns? Type the number only.",
+          "glossary": [
+            {
+              "term": "beza",
+              "en": "difference"
+            },
+            {
+              "term": "latitud",
+              "en": "latitude"
+            },
+            {
+              "term": "darjah",
+              "en": "degrees"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Cabaran: ambil masa dan semak setiap langkah.",
+          "params": {
+            "scene": "compass-map"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch2",
+      "role": "stretch",
+      "preStep": "Selesaikan satu gerakan pada satu masa. Tanya dahulu: adakah gerakan itu mendekati atau menjauhi garisan sifar?",
+      "prompt": {
+        "kind": "choice",
+        "text": "Sebuah kapal berada di 8°S, 52°T. Kapal itu bergerak 12° ke utara, kemudian 10° ke barat. Manakah kedudukan baharunya?",
+        "options": [
+          "20°S, 42°T",
+          "4°U, 62°T",
+          "4°U, 42°T",
+          "4°S, 42°T"
+        ],
+        "support": {
+          "audioText": "Sebuah kapal berada di 8°S, 52°T. Kapal itu bergerak 12° ke utara, kemudian 10° ke barat. Manakah kedudukan baharunya?",
+          "englishGuide": "A ship is at 8°S, 52°T. It moves 12° north, then 10° west. Which is its new location?",
+          "glossary": [
+            {
+              "term": "bergerak",
+              "en": "to move"
+            },
+            {
+              "term": "kemudian",
+              "en": "then"
+            },
+            {
+              "term": "kedudukan baharu",
+              "en": "new location"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Cabaran: ambil masa dan semak setiap langkah.",
+          "params": {
+            "scene": "compass-map"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch3",
+      "role": "stretch",
+      "preStep": "Semak mengikut turutan: susunan dua nilai, had setiap nombor, dan huruf arah. Berhenti apabila anda menemui satu masalah.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Siva menulis kedudukan satu titik sebagai \"98°U, 45°T\". Manakah kesilapan dalam catatannya?",
+        "options": [
+          "Longitud ditulis dahulu",
+          "Nombor latitud melebihi had",
+          "Nombor longitud melebihi had",
+          "Huruf arah tidak ditulis"
+        ],
+        "support": {
+          "audioText": "Siva menulis kedudukan satu titik sebagai \"98°U, 45°T\". Manakah kesilapan dalam catatannya?",
+          "englishGuide": "Siva writes the location of a point as \"98°U, 45°T\". Which is the mistake in his note?",
+          "glossary": [
+            {
+              "term": "kesilapan",
+              "en": "mistake"
+            },
+            {
+              "term": "catatan",
+              "en": "note"
+            },
+            {
+              "term": "titik",
+              "en": "point"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Cabaran: ambil masa dan semak setiap langkah.",
+          "params": {
+            "scene": "compass-map"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz1",
+      "role": "transfer",
+      "preStep": "Bayangkan tangga dari Khatulistiwa ke kutub. Susun garisan khas mengikut nilainya, kemudian letakkan tempat itu pada tangga tersebut.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Seorang petani kopi mengukur latitud ladangnya, iaitu 14°S. Manakah pasangan garisan yang mengapit ladang itu?",
+        "options": [
+          "Khatulistiwa dan Garisan Sartan",
+          "Khatulistiwa dan Garisan Jadi",
+          "Garisan Jadi dan Garisan Antartik"
+        ],
+        "support": {
+          "audioText": "Seorang petani kopi mengukur latitud ladangnya, iaitu 14°S. Manakah pasangan garisan yang mengapit ladang itu?",
+          "englishGuide": "A coffee farmer measures the latitude of the farm: 14°S. Which pair of lines is the farm between?",
+          "glossary": [
+            {
+              "term": "petani kopi",
+              "en": "coffee farmer"
+            },
+            {
+              "term": "ladang",
+              "en": "farm"
+            },
+            {
+              "term": "pasangan garisan",
+              "en": "pair of lines"
+            },
+            {
+              "term": "di antara",
+              "en": "between"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Kuiz bab: tunjukkan apa yang anda pelajari hari ini.",
+          "params": {
+            "scene": "compass-map"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz2",
+      "role": "transfer",
+      "preStep": "Tentukan sama ada gerakan itu menjauhi atau mendekati Meridian Pangkal. Nilai longitud bertambah apabila kita menjauhinya.",
+      "prompt": {
+        "kind": "text",
+        "text": "Sebuah belon cuaca dilepaskan pada longitud 62°T. Angin meniupnya 9° ke timur. Berapakah longitudnya sekarang, dalam darjah? Taip nombor sahaja.",
+        "support": {
+          "audioText": "Sebuah belon cuaca dilepaskan pada longitud 62°T. Angin meniupnya 9° ke timur. Berapakah longitudnya sekarang, dalam darjah? Taip nombor sahaja.",
+          "englishGuide": "A weather balloon is released at longitude 62°T. The wind blows it 9° to the east. How many degrees is its longitude now? Type the number only.",
+          "glossary": [
+            {
+              "term": "belon cuaca",
+              "en": "weather balloon"
+            },
+            {
+              "term": "dilepaskan",
+              "en": "released"
+            },
+            {
+              "term": "angin",
+              "en": "wind"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Kuiz bab: tunjukkan apa yang anda pelajari hari ini.",
+          "params": {
+            "scene": "compass-map"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz3",
+      "role": "transfer",
+      "preStep": "Tukar perkataan atas, bawah, kanan dan kiri kepada huruf arah. Kemudian semak satu nilai pada satu masa.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Mei Ling mencari sekolah rakan penanya. Pada peta dunia biasa, sekolah itu berada di atas Khatulistiwa dan di sebelah kiri Meridian Pangkal. Manakah kedudukan yang sepadan?",
+        "options": [
+          "41°U, 88°B",
+          "41°S, 88°B",
+          "41°U, 88°T"
+        ],
+        "support": {
+          "audioText": "Mei Ling mencari sekolah rakan penanya. Pada peta dunia biasa, sekolah itu berada di atas Khatulistiwa dan di sebelah kiri Meridian Pangkal. Manakah kedudukan yang sepadan?",
+          "englishGuide": "Mei Ling is looking for the school of a pen friend. On an ordinary world map, it is above the Equator and to the left of the Prime Meridian. Which location matches?",
+          "glossary": [
+            {
+              "term": "rakan pena",
+              "en": "pen friend"
+            },
+            {
+              "term": "di atas",
+              "en": "above"
+            },
+            {
+              "term": "di sebelah kiri",
+              "en": "on the left side"
+            },
+            {
+              "term": "sepadan",
+              "en": "matching"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Kuiz bab: tunjukkan apa yang anda pelajari hari ini.",
+          "params": {
+            "scene": "compass-map"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz4",
+      "role": "transfer",
+      "preStep": "Cari nilai yang sama pada kedua-dua tempat. Nilai yang berbeza menunjukkan arah dari satu tempat ke tempat yang lain.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Menara J terletak di 3°U, 99°T dan menara K di 3°U, 115°T. Manakah pernyataan yang benar?",
+        "options": [
+          "K berada di utara J",
+          "K berada di barat J",
+          "K berada di timur J",
+          "K berada di selatan J"
+        ],
+        "support": {
+          "audioText": "Menara J terletak di 3°U, 99°T dan menara K di 3°U, 115°T. Manakah pernyataan yang benar?",
+          "englishGuide": "Tower J is at 3°U, 99°T and tower K is at 3°U, 115°T. Which statement is true?",
+          "glossary": [
+            {
+              "term": "menara",
+              "en": "tower"
+            },
+            {
+              "term": "pernyataan",
+              "en": "statement"
+            },
+            {
+              "term": "benar",
+              "en": "true"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Kuiz bab: tunjukkan apa yang anda pelajari hari ini.",
+          "params": {
+            "scene": "compass-map"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "tb1",
+      "role": "transfer",
+      "preStep": "Bayangkan anda memegang sebuah glob di hadapan rakan sekelas. Tunjukkan garisan sambil menerangkan langkah anda.",
+      "prompt": {
+        "kind": "reflection",
+        "text": "Terangkan dengan perkataan sendiri perbezaan antara latitud dengan longitud, dan cara menulis kedudukan mutlak sesuatu tempat.",
+        "clarification": "Dalam bahasa mudah: terangkan rupa setiap jenis garisan, tempat kiraannya bermula dan huruf arah yang digunakan. Kemudian tunjukkan satu contoh lokasi rekaan dan cara anda membacanya.",
+        "support": {
+          "audioText": "Terangkan dengan perkataan sendiri perbezaan antara latitud dengan longitud, dan cara menulis kedudukan mutlak sesuatu tempat.",
+          "englishGuide": "Explain in your own words the difference between latitude and longitude, and how to write the absolute location of a place.",
+          "glossary": [
+            {
+              "term": "perbezaan",
+              "en": "difference"
+            },
+            {
+              "term": "kedudukan mutlak",
+              "en": "absolute location"
+            },
+            {
+              "term": "perkataan sendiri",
+              "en": "own words"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Ajar semula: terangkan dengan perkataan anda sendiri.",
+          "params": {
+            "scene": "compass-map"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "rv1",
+      "role": "retention",
+      "preStep": "Ulang kaji: baca satu nilai pada satu masa. Ingat garisan sifar yang menjadi rujukan bagi setiap nilai.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Satu titik terletak di 8°S, 140°T. Manakah pernyataan yang menerangkan kedudukannya?",
+        "options": [
+          "Di utara Khatulistiwa, di timur Meridian Pangkal",
+          "Di selatan Khatulistiwa, di timur Meridian Pangkal",
+          "Di selatan Meridian Pangkal, di timur Khatulistiwa"
+        ],
+        "support": {
+          "audioText": "Satu titik terletak di 8°S, 140°T. Manakah pernyataan yang menerangkan kedudukannya?",
+          "englishGuide": "A point is at 8°S, 140°T. Which statement describes its position?",
+          "glossary": [
+            {
+              "term": "titik",
+              "en": "point"
+            },
+            {
+              "term": "menerangkan",
+              "en": "to describe"
+            },
+            {
+              "term": "kedudukan",
+              "en": "position"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Ulang kaji: latitud dan longitud.",
+          "params": {
+            "scene": "compass-map"
+          }
+        }
+      }
+    }
+  ]
+}

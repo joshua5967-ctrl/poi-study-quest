@@ -1,0 +1,2748 @@
+{
+  "lessonId": "s_geo_02",
+  "version": 1,
+  "language": "ms",
+  "skillId": "kp2027_t1_geo_latitud_longitud",
+  "prerequisite": {
+    "foundationCard": "Garisan khayalan pada peta dunia membantu kita mencari mana-mana tempat dengan tepat. Baca garisan yang melintang dahulu, kemudian garisan yang menegak. Setiap nilai memerlukan nombor dan huruf arah."
+  },
+  "mastery": {
+    "maxRescueCycles": 2,
+    "reviewDays": [
+      3,
+      7,
+      14
+    ],
+    "requireTransfer": true,
+    "xpPerIndependentCorrect": 25
+  },
+  "questions": [
+    {
+      "questionId": "wu1",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "Glob"
+      ],
+      "tutorNote": {
+        "rationale": "Warm-up: the Earth is round, so its lines are drawn on a curved surface.",
+        "source": "Geografi Tingkatan 1 Bab 1 & 2: Kedudukan – latitud dan longitud (KP2027 belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "flat_shape",
+          "match": [
+            "Pelan kelas",
+            "Peta dinding"
+          ],
+          "hint": "Pilihan itu rata atau bersegi. Bayangkan bumi yang dilihat dari angkasa lepas, kemudian bandingkan bentuknya."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Fikirkan bentuk bumi dari angkasa lepas. Cari benda yang melengkung di semua bahagian."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Manakah benda yang bentuknya paling serupa dengan bumi?",
+            "options": [
+              "Bola",
+              "Dadu",
+              "Buku"
+            ]
+          },
+          "acceptedAnswers": [
+            "Bola"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "flat_shape",
+              "match": [
+                "Dadu",
+                "Buku"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Dari angkasa lepas, angkasawan melihat rupa bumi. Manakah perkataan yang sesuai dengan rupa itu?",
+            "options": [
+              "Rata",
+              "Bersegi",
+              "Hampir bulat"
+            ]
+          },
+          "acceptedAnswers": [
+            "Hampir bulat"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "flat_shape",
+              "match": [
+                "Rata",
+                "Bersegi"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "wu2",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "50",
+        "lima puluh"
+      ],
+      "tutorNote": {
+        "rationale": "Warm-up: finding the number halfway between two others, needed for reading a grid.",
+        "source": "Geografi Tingkatan 1 Bab 1 & 2: Kedudukan – latitud dan longitud (KP2027 belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "picked_end",
+          "match": [
+            "48",
+            "48°",
+            "48 darjah",
+            "52",
+            "52°",
+            "52 darjah"
+          ],
+          "hint": "Itu nombor di hujung, bukan nombor di tengah. Jaraknya ke kedua-dua hujung mesti sama."
+        },
+        {
+          "misconceptionId": "gave_gap",
+          "match": [
+            "4",
+            "4°",
+            "4 darjah",
+            "2",
+            "2°",
+            "2 darjah",
+            "100",
+            "100°",
+            "100 darjah"
+          ],
+          "hint": "Itu ialah jarak atau separuh jarak, bukan kedudukan. Tambahkannya pada nombor yang lebih kecil dengan betul."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Cari jarak antara dua nombor itu, bahagikan kepada dua bahagian yang sama, kemudian tambah pada nombor yang kecil."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu2_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Pada sebatang pembaris, satu tanda dibuat tepat di tengah-tengah antara 20 cm dengan 30 cm. Berapakah bacaannya dalam cm? Taip nombor sahaja."
+          },
+          "acceptedAnswers": [
+            "25",
+            "25 cm",
+            "25cm",
+            "25 sentimeter",
+            "dua puluh lima"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "picked_end",
+              "match": [
+                "20",
+                "20°",
+                "20 darjah",
+                "30",
+                "30°",
+                "30 darjah"
+              ]
+            },
+            {
+              "misconceptionId": "gave_gap",
+              "match": [
+                "10",
+                "10°",
+                "10 darjah",
+                "5",
+                "5°",
+                "5 darjah",
+                "50",
+                "50°",
+                "50 darjah"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu2_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Jarum penimbang berhenti tepat di tengah-tengah antara 70 kg dengan 80 kg. Berapakah bacaannya dalam kg? Taip nombor sahaja."
+          },
+          "acceptedAnswers": [
+            "75",
+            "75 kg",
+            "75kg",
+            "75 kilogram",
+            "tujuh puluh lima"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "picked_end",
+              "match": [
+                "70",
+                "70°",
+                "70 darjah",
+                "80",
+                "80°",
+                "80 darjah"
+              ]
+            },
+            {
+              "misconceptionId": "gave_gap",
+              "match": [
+                "10",
+                "10°",
+                "10 darjah",
+                "5",
+                "5°",
+                "5 darjah",
+                "150",
+                "150°",
+                "150 darjah"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "wu3",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "Tidak pernah bertemu"
+      ],
+      "tutorNote": {
+        "rationale": "Warm-up: recalls what parallel lines are before looking at lines on a globe.",
+        "source": "Geografi Tingkatan 1 Bab 1 & 2: Kedudukan – latitud dan longitud (KP2027 belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "lines_cross",
+          "match": [
+            "Bersilang di tengah",
+            "Bertemu di satu hujung"
+          ],
+          "hint": "Garisan seperti itu akan bersilang atau berubah jaraknya. Semak sama ada ia masih boleh dipanggil selari."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Lukis dua garisan selari di atas kertas. Lihat jarak di hujung kiri dan di hujung kanan."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Manakah contoh garisan selari di sekeliling kita?",
+            "options": [
+              "Dua rel landasan lurus",
+              "Dua bilah gunting terbuka",
+              "Dua jalan di simpang empat"
+            ]
+          },
+          "acceptedAnswers": [
+            "Dua rel landasan lurus"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "lines_cross",
+              "match": [
+                "Dua bilah gunting terbuka",
+                "Dua jalan di simpang empat"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah mengukur jarak antara dua garisan selari di beberapa tempat. Manakah hasil yang akan diperolehnya?",
+            "options": [
+              "Jarak semakin besar",
+              "Jarak sentiasa sama",
+              "Jarak semakin kecil"
+            ]
+          },
+          "acceptedAnswers": [
+            "Jarak sentiasa sama"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "lines_cross",
+              "match": [
+                "Jarak semakin besar",
+                "Jarak semakin kecil"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Dari Khatulistiwa ke arah kutub"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: understands what latitude measures and where the count begins.",
+        "source": "Geografi Tingkatan 1 Bab 1 & 2: Kedudukan – latitud dan longitud (KP2027 belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "mixed_lines",
+          "match": [
+            "Dari Greenwich ke arah timur"
+          ],
+          "hint": "Pilihan itu berkaitan dengan garisan jenis lain, iaitu garisan yang menegak. Fikirkan garisan yang melintang."
+        },
+        {
+          "misconceptionId": "not_angle",
+          "match": [
+            "Dari pantai ke arah gunung"
+          ],
+          "hint": "Latitud ialah nilai darjah pada glob. Ia tidak bergantung pada pantai, bandar atau ketinggian tanah."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Baca semula Idea dalam kad. Garisan ini melintang. Fikirkan garisan yang bernilai sifar dan arah kiraannya."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva mahu mencari latitud sebuah pekan pada glob. Manakah langkah pertama yang sesuai?",
+            "options": [
+              "Cari garisan sifar di tengah glob",
+              "Cari garisan yang melalui Greenwich",
+              "Cari bandar besar yang terdekat"
+            ]
+          },
+          "acceptedAnswers": [
+            "Cari garisan sifar di tengah glob"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "mixed_lines",
+              "match": [
+                "Cari garisan yang melalui Greenwich"
+              ]
+            },
+            {
+              "misconceptionId": "not_angle",
+              "match": [
+                "Cari bandar besar yang terdekat"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Manakah soalan yang dapat dijawab dengan melihat nilai latitud sahaja?",
+            "options": [
+              "Berapa tinggi dari aras laut?",
+              "Berapa jauh ke timur atau barat?",
+              "Berapa jauh ke utara atau selatan?"
+            ]
+          },
+          "acceptedAnswers": [
+            "Berapa jauh ke utara atau selatan?"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "mixed_lines",
+              "match": [
+                "Berapa jauh ke timur atau barat?"
+              ]
+            },
+            {
+              "misconceptionId": "not_angle",
+              "match": [
+                "Berapa tinggi dari aras laut?"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "72°U"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: checks the range and the direction letter of a latitude value.",
+        "source": "Geografi Tingkatan 1 Bab 1 & 2: Kedudukan – latitud dan longitud (KP2027 belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "over_limit",
+          "match": [
+            "118°U"
+          ],
+          "hint": "Nombor itu terlalu besar untuk latitud. Ingat nilai paling besar, iaitu di kutub."
+        },
+        {
+          "misconceptionId": "wrong_letter",
+          "match": [
+            "72°T"
+          ],
+          "hint": "Nombornya boleh diterima, tetapi huruf arahnya milik garisan longitud. Semak huruf yang digunakan untuk latitud."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Uji nombor dahulu, kemudian uji huruf arah. Kedua-duanya mesti sesuai untuk latitud."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Sebuah buku log kapal mencatat latitud, tetapi dua catatan salah. Manakah catatan latitud yang boleh diterima?",
+            "options": [
+              "38°B",
+              "145°S",
+              "38°S"
+            ]
+          },
+          "acceptedAnswers": [
+            "38°S"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "over_limit",
+              "match": [
+                "145°S"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_letter",
+              "match": [
+                "38°B"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling melabel satu garisan latitud pada glob kertasnya. Manakah label yang sesuai?",
+            "options": [
+              "99°U",
+              "81°U",
+              "81°B"
+            ]
+          },
+          "acceptedAnswers": [
+            "81°U"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "over_limit",
+              "match": [
+                "99°U"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_letter",
+              "match": [
+                "81°B"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa3",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "U",
+        "Utara",
+        "arah utara",
+        "ke utara",
+        "di utara",
+        "sebelah utara",
+        "U (Utara)",
+        "Utara (U)",
+        "N",
+        "North"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: chooses the direction letter of a latitude from a described position.",
+        "source": "Geografi Tingkatan 1 Bab 1 & 2: Kedudukan – latitud dan longitud (KP2027 belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "opposite_side",
+          "match": [
+            "S",
+            "s",
+            "Selatan",
+            "selatan"
+          ],
+          "hint": "Anda memilih bahagian glob yang bertentangan. Lihat semula di sebelah mana Khatulistiwa tempat itu berada."
+        },
+        {
+          "misconceptionId": "longitude_letter",
+          "match": [
+            "T",
+            "t",
+            "Timur",
+            "timur",
+            "B",
+            "b",
+            "Barat",
+            "barat"
+          ],
+          "hint": "Arah itu digunakan untuk longitud. Latitud menggunakan arah menuju ke kutub."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Lakar sebuah glob dan lukis Khatulistiwa di tengahnya. Tandakan tempat itu, kemudian lihat kutub yang berada di bahagian yang sama."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa3_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Sebuah pulau terletak di antara Khatulistiwa dengan benua Antartika. Apakah arah yang mesti ditulis pada latitud pulau itu? Taip satu huruf atau satu perkataan."
+          },
+          "acceptedAnswers": [
+            "S",
+            "Selatan",
+            "arah selatan",
+            "ke selatan",
+            "di selatan",
+            "sebelah selatan",
+            "S (Selatan)",
+            "Selatan (S)",
+            "S (South)",
+            "South"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "opposite_side",
+              "match": [
+                "U",
+                "u",
+                "Utara",
+                "utara"
+              ]
+            },
+            {
+              "misconceptionId": "longitude_letter",
+              "match": [
+                "T",
+                "t",
+                "Timur",
+                "timur",
+                "B",
+                "b",
+                "Barat",
+                "barat"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa3_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Seekor beruang kutub hidup di kawasan Artik. Apakah arah yang mesti ditulis pada latitud habitatnya? Taip satu huruf atau satu perkataan."
+          },
+          "acceptedAnswers": [
+            "U",
+            "Utara",
+            "arah utara",
+            "ke utara",
+            "di utara",
+            "sebelah utara",
+            "U (Utara)",
+            "Utara (U)",
+            "N",
+            "North"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "opposite_side",
+              "match": [
+                "S",
+                "s",
+                "Selatan",
+                "selatan"
+              ]
+            },
+            {
+              "misconceptionId": "longitude_letter",
+              "match": [
+                "T",
+                "t",
+                "Timur",
+                "timur",
+                "B",
+                "b",
+                "Barat",
+                "barat"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa4",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "30",
+        "30°",
+        "30 °",
+        "30 darjah",
+        "tiga puluh",
+        "tiga puluh darjah",
+        "30°U",
+        "30° U",
+        "30U",
+        "30 U",
+        "30 darjah U",
+        "30 darjah Utara",
+        "30° Utara",
+        "30 Utara",
+        "tiga puluh darjah Utara",
+        "30°Utara"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: works out a latitude by counting equally spaced lines from the Equator.",
+        "source": "Geografi Tingkatan 1 Bab 1 & 2: Kedudukan – latitud dan longitud (KP2027 belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "counted_start",
+          "match": [
+            "20",
+            "20°",
+            "20 darjah",
+            "40",
+            "40°",
+            "40 darjah"
+          ],
+          "hint": "Bilangan langkah anda terlebih atau terkurang satu. Khatulistiwa ialah sifar, jadi kiraan bermula pada garisan selepasnya."
+        },
+        {
+          "misconceptionId": "forgot_multiply",
+          "match": [
+            "3",
+            "3°",
+            "3 darjah",
+            "13",
+            "13°",
+            "13 darjah",
+            "10",
+            "10°",
+            "10 darjah"
+          ],
+          "hint": "Jangan berhenti pada bilangan garisan, dan jangan campurkannya dengan selang. Setiap garisan mewakili satu selang penuh."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Letakkan jari pada Khatulistiwa. Lompat garisan demi garisan sambil menambah nilai selang setiap kali."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa4_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Peta dunia di kelas Ali mempunyai garisan latitud setiap 15°. Sebuah kapal berada pada garisan keempat selepas Khatulistiwa ke arah selatan. Berapakah latitud kapal itu, dalam darjah? Taip nombor sahaja."
+          },
+          "acceptedAnswers": [
+            "60",
+            "60°",
+            "60 °",
+            "60 darjah",
+            "enam puluh",
+            "enam puluh darjah",
+            "60°S",
+            "60° S",
+            "60S",
+            "60 S",
+            "60 darjah S",
+            "60 darjah Selatan",
+            "60° Selatan",
+            "60 Selatan",
+            "enam puluh darjah Selatan",
+            "60°Selatan"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "counted_start",
+              "match": [
+                "45",
+                "45°",
+                "45 darjah",
+                "75",
+                "75°",
+                "75 darjah"
+              ]
+            },
+            {
+              "misconceptionId": "forgot_multiply",
+              "match": [
+                "4",
+                "4°",
+                "4 darjah",
+                "19",
+                "19°",
+                "19 darjah",
+                "15",
+                "15°",
+                "15 darjah"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa4_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Sebuah atlas melukis garisan latitud setiap 5°. Satu tasik terletak pada garisan ketujuh selepas Khatulistiwa ke arah utara. Berapakah latitud tasik itu, dalam darjah? Taip nombor sahaja."
+          },
+          "acceptedAnswers": [
+            "35",
+            "35°",
+            "35 °",
+            "35 darjah",
+            "tiga puluh lima",
+            "tiga puluh lima darjah",
+            "35°U",
+            "35° U",
+            "35U",
+            "35 U",
+            "35 darjah U",
+            "35 darjah Utara",
+            "35° Utara",
+            "35 Utara",
+            "tiga puluh lima darjah Utara",
+            "35°Utara"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "counted_start",
+              "match": [
+                "30",
+                "30°",
+                "30 darjah",
+                "40",
+                "40°",
+                "40 darjah"
+              ]
+            },
+            {
+              "misconceptionId": "forgot_multiply",
+              "match": [
+                "7",
+                "7°",
+                "7 darjah",
+                "12",
+                "12°",
+                "12 darjah",
+                "5",
+                "5°",
+                "5 darjah"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa5",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Garisan Sartan"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: applies the values of the special latitude lines to find the nearest one.",
+        "source": "Geografi Tingkatan 1 Bab 1 & 2: Kedudukan – latitud dan longitud (KP2027 belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_side",
+          "match": [
+            "Garisan Jadi"
+          ],
+          "hint": "Nilai nombornya sepadan, tetapi garisan itu berada di hemisfera yang satu lagi. Semak huruf arah."
+        },
+        {
+          "misconceptionId": "wrong_distance",
+          "match": [
+            "Garisan Artik",
+            "Garisan Antartik"
+          ],
+          "hint": "Garisan itu terlalu jauh. Cari beza antara nombor dalam soalan dengan nilai setiap garisan khas."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Pilih hemisfera dahulu berdasarkan huruf arah. Selepas itu, cari garisan khas dengan beza darjah yang paling kecil."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa5_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Kapal penyelidik berhenti pada latitud 62°S. Manakah garisan khas yang paling hampir dengan kapal itu?",
+            "options": [
+              "Garisan Antartik",
+              "Garisan Sartan",
+              "Garisan Artik",
+              "Garisan Jadi"
+            ]
+          },
+          "acceptedAnswers": [
+            "Garisan Antartik"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_side",
+              "match": [
+                "Garisan Artik"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_distance",
+              "match": [
+                "Garisan Sartan",
+                "Garisan Jadi"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa5_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Sebuah stesen cuaca dibina pada latitud 28°S. Antara garisan khas berikut, manakah yang terdekat?",
+            "options": [
+              "Garisan Artik",
+              "Garisan Jadi",
+              "Garisan Antartik",
+              "Garisan Sartan"
+            ]
+          },
+          "acceptedAnswers": [
+            "Garisan Jadi"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_side",
+              "match": [
+                "Garisan Sartan"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_distance",
+              "match": [
+                "Garisan Artik",
+                "Garisan Antartik"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa6",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Q, P, R"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: compares latitudes by distance from the Equator, in either hemisphere.",
+        "source": "Geografi Tingkatan 1 Bab 1 & 2: Kedudukan – latitud dan longitud (KP2027 belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "reversed",
+          "match": [
+            "R, P, Q"
+          ],
+          "hint": "Urutan itu terbalik. Baca semula sama ada soalan bermula dengan yang dekat atau yang jauh."
+        },
+        {
+          "misconceptionId": "used_letters",
+          "match": [
+            "P, Q, R"
+          ],
+          "hint": "Urutan itu mengikut kedudukan dari bawah ke atas glob. Soalan meminta jarak dari Khatulistiwa, jadi bandingkan nombor."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Tutup huruf arah buat sementara. Susun nombor sahaja mengikut kehendak soalan."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa6_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Tiga kapal melaporkan latitud: K 26°U, L 63°S dan M 4°S. Pilih urutan kapal, bermula dengan yang paling hampir dengan Khatulistiwa.",
+            "options": [
+              "M, K, L",
+              "L, K, M",
+              "L, M, K"
+            ]
+          },
+          "acceptedAnswers": [
+            "M, K, L"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "reversed",
+              "match": [
+                "L, K, M"
+              ]
+            },
+            {
+              "misconceptionId": "used_letters",
+              "match": [
+                "L, M, K"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa6_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Stesen cuaca D berada di 57°U, E di 39°S dan F di 16°U. Pilih urutan stesen apabila jaraknya dari Khatulistiwa semakin bertambah.",
+            "options": [
+              "D, E, F",
+              "F, E, D",
+              "E, F, D"
+            ]
+          },
+          "acceptedAnswers": [
+            "F, E, D"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "reversed",
+              "match": [
+                "D, E, F"
+              ]
+            },
+            {
+              "misconceptionId": "used_letters",
+              "match": [
+                "E, F, D"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Semuanya bertemu di kutub"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: understands the shape of longitude lines on a globe, unlike latitude lines.",
+        "source": "Geografi Tingkatan 1 Bab 1 & 2: Kedudukan – latitud dan longitud (KP2027 belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "like_latitude",
+          "match": [
+            "Semuanya selari dengan Khatulistiwa"
+          ],
+          "hint": "Pilihan itu menggambarkan garisan latitud, iaitu garisan yang melintang. Fikirkan garisan yang menegak."
+        },
+        {
+          "misconceptionId": "wrong_shape",
+          "match": [
+            "Semuanya bersilang di Greenwich"
+          ],
+          "hint": "Bandingkan pilihan itu dengan garisan di antara ulas limau. Rupanya tidak sepadan."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Bayangkan glob sebagai limau yang dikupas. Garisan di antara ulasnya seperti garisan longitud."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling menjejaki satu garisan longitud pada glob dengan jarinya hingga ke kedua-dua hujung. Manakah laluan jarinya?",
+            "options": [
+              "Mengikut Khatulistiwa",
+              "Dari kutub ke kutub",
+              "Dari Greenwich ke Malaysia"
+            ]
+          },
+          "acceptedAnswers": [
+            "Dari kutub ke kutub"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "like_latitude",
+              "match": [
+                "Mengikut Khatulistiwa"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_shape",
+              "match": [
+                "Dari Greenwich ke Malaysia"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali membandingkan jarak antara dua garisan longitud di Khatulistiwa dan berhampiran kutub. Manakah pemerhatian yang betul?",
+            "options": [
+              "Jaraknya sama sahaja",
+              "Lebih luas berhampiran kutub",
+              "Lebih sempit berhampiran kutub"
+            ]
+          },
+          "acceptedAnswers": [
+            "Lebih sempit berhampiran kutub"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "like_latitude",
+              "match": [
+                "Jaraknya sama sahaja"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_shape",
+              "match": [
+                "Lebih luas berhampiran kutub"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "135°T"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: checks the range and the direction letter of a longitude value.",
+        "source": "Geografi Tingkatan 1 Bab 1 & 2: Kedudukan – latitud dan longitud (KP2027 belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "over_limit",
+          "match": [
+            "195°T"
+          ],
+          "hint": "Nombor itu sudah melepasi garisan terakhir bagi longitud. Ingat had bagi setiap sebelah Meridian Pangkal."
+        },
+        {
+          "misconceptionId": "wrong_letter",
+          "match": [
+            "135°U"
+          ],
+          "hint": "Huruf itu digunakan untuk latitud. Semak pasangan huruf yang betul untuk longitud."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Tanya dua soalan: adakah nombor itu dalam had longitud, dan adakah hurufnya untuk longitud?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Juruterbang menyemak tiga catatan longitud di skrin. Hanya satu yang munasabah. Manakah catatan itu?",
+            "options": [
+              "160°B",
+              "210°B",
+              "160°S"
+            ]
+          },
+          "acceptedAnswers": [
+            "160°B"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "over_limit",
+              "match": [
+                "210°B"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_letter",
+              "match": [
+                "160°S"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah membuat kad soalan tentang longitud. Manakah nilai yang wajar ditulis pada kadnya?",
+            "options": [
+              "107°S",
+              "107°T",
+              "250°T"
+            ]
+          },
+          "acceptedAnswers": [
+            "107°T"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "over_limit",
+              "match": [
+                "250°T"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_letter",
+              "match": [
+                "107°S"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb3",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "T",
+        "Timur",
+        "arah timur",
+        "ke timur",
+        "di timur",
+        "sebelah timur",
+        "T (Timur)",
+        "Timur (T)",
+        "E",
+        "East"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: chooses the direction letter of a longitude from a described position.",
+        "source": "Geografi Tingkatan 1 Bab 1 & 2: Kedudukan – latitud dan longitud (KP2027 belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "opposite_side",
+          "match": [
+            "B",
+            "b",
+            "Barat",
+            "barat"
+          ],
+          "hint": "Anda memilih sebelah yang bertentangan. Lihat semula di sebelah mana Meridian Pangkal tempat itu berada."
+        },
+        {
+          "misconceptionId": "latitude_letter",
+          "match": [
+            "U",
+            "u",
+            "Utara",
+            "utara",
+            "S",
+            "s",
+            "Selatan",
+            "selatan"
+          ],
+          "hint": "Arah itu digunakan untuk latitud. Longitud menggunakan arah di sebelah kanan atau kiri Meridian Pangkal."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Lukis Meridian Pangkal sebagai garisan menegak di tengah kertas. Tandakan tempat itu, kemudian fikirkan arah pada kompas."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb3_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Pada peta dunia yang berpusat di Greenwich, sebuah pulau berada di sebelah kiri Meridian Pangkal. Apakah arah yang mesti ditulis pada longitud pulau itu? Taip satu huruf atau satu perkataan."
+          },
+          "acceptedAnswers": [
+            "B",
+            "Barat",
+            "arah barat",
+            "ke barat",
+            "di barat",
+            "sebelah barat",
+            "B (Barat)",
+            "Barat (B)",
+            "W",
+            "West"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "opposite_side",
+              "match": [
+                "T",
+                "t",
+                "Timur",
+                "timur"
+              ]
+            },
+            {
+              "misconceptionId": "latitude_letter",
+              "match": [
+                "U",
+                "u",
+                "Utara",
+                "utara",
+                "S",
+                "s",
+                "Selatan",
+                "selatan"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb3_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Sebuah kapal merentasi Lautan Atlantik dari England dan tiba di New York. Apakah arah yang mesti ditulis pada longitud New York? Taip satu huruf atau satu perkataan."
+          },
+          "acceptedAnswers": [
+            "B",
+            "Barat",
+            "arah barat",
+            "ke barat",
+            "di barat",
+            "sebelah barat",
+            "B (Barat)",
+            "Barat (B)",
+            "W",
+            "West"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "opposite_side",
+              "match": [
+                "T",
+                "t",
+                "Timur",
+                "timur"
+              ]
+            },
+            {
+              "misconceptionId": "latitude_letter",
+              "match": [
+                "U",
+                "u",
+                "Utara",
+                "utara",
+                "S",
+                "s",
+                "Selatan",
+                "selatan"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb4",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "110",
+        "110°",
+        "110 °",
+        "110 darjah",
+        "seratus sepuluh",
+        "seratus sepuluh darjah",
+        "110°T",
+        "110° T",
+        "110T",
+        "110 T",
+        "110 darjah T",
+        "110 darjah Timur",
+        "110° Timur",
+        "110 Timur",
+        "seratus sepuluh darjah Timur",
+        "110°Timur"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: reads a longitude that lies halfway between two drawn lines.",
+        "source": "Geografi Tingkatan 1 Bab 1 & 2: Kedudukan – latitud dan longitud (KP2027 belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "picked_line",
+          "match": [
+            "100",
+            "100°",
+            "100 darjah",
+            "120",
+            "120°",
+            "120 darjah"
+          ],
+          "hint": "Itu nilai garisan yang dilukis. Titik itu tidak berada pada garisan tersebut, tetapi di antara kedua-duanya."
+        },
+        {
+          "misconceptionId": "gave_gap",
+          "match": [
+            "20",
+            "20°",
+            "20 darjah",
+            "10",
+            "10°",
+            "10 darjah",
+            "220",
+            "220°",
+            "220 darjah"
+          ],
+          "hint": "Itu hanya jarak, separuh jarak atau hasil tambah. Tambahkan separuh jarak pada nilai garisan yang lebih kecil."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Cari beza dua nilai itu, bahagi dua, kemudian tambah pada nilai yang lebih kecil."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb4_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Seekor paus dikesan tepat di tengah-tengah antara longitud 40°B dengan 50°B. Berapakah longitud paus itu, dalam darjah? Taip nombor sahaja."
+          },
+          "acceptedAnswers": [
+            "45",
+            "45°",
+            "45 °",
+            "45 darjah",
+            "empat puluh lima",
+            "empat puluh lima darjah",
+            "45°B",
+            "45° B",
+            "45B",
+            "45 B",
+            "45 darjah B",
+            "45 darjah Barat",
+            "45° Barat",
+            "45 Barat",
+            "empat puluh lima darjah Barat",
+            "45°Barat"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "picked_line",
+              "match": [
+                "40",
+                "40°",
+                "40 darjah",
+                "50",
+                "50°",
+                "50 darjah"
+              ]
+            },
+            {
+              "misconceptionId": "gave_gap",
+              "match": [
+                "10",
+                "10°",
+                "10 darjah",
+                "5",
+                "5°",
+                "5 darjah",
+                "90",
+                "90°",
+                "90 darjah"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb4_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Satu ribut berpusat di antara garisan 150°T dengan 160°T, dan jaraknya sama dari kedua-dua garisan. Berapakah longitud pusat ribut itu, dalam darjah? Taip nombor sahaja."
+          },
+          "acceptedAnswers": [
+            "155",
+            "155°",
+            "155 °",
+            "155 darjah",
+            "seratus lima puluh lima",
+            "seratus lima puluh lima darjah",
+            "155°T",
+            "155° T",
+            "155T",
+            "155 T",
+            "155 darjah T",
+            "155 darjah Timur",
+            "155° Timur",
+            "155 Timur",
+            "seratus lima puluh lima darjah Timur",
+            "155°Timur"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "picked_line",
+              "match": [
+                "150",
+                "150°",
+                "150 darjah",
+                "160",
+                "160°",
+                "160 darjah"
+              ]
+            },
+            {
+              "misconceptionId": "gave_gap",
+              "match": [
+                "10",
+                "10°",
+                "10 darjah",
+                "5",
+                "5°",
+                "5 darjah",
+                "310",
+                "310°",
+                "310 darjah"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb5",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "50°S, 30°T"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: reads the absolute location of a point from a described grid.",
+        "source": "Geografi Tingkatan 1 Bab 1 & 2: Kedudukan – latitud dan longitud (KP2027 belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "swapped_numbers",
+          "match": [
+            "30°S, 50°T"
+          ],
+          "hint": "Dua nombor itu telah tertukar tempat. Padankan setiap kiraan dengan garisan yang betul."
+        },
+        {
+          "misconceptionId": "wrong_direction",
+          "match": [
+            "50°U, 30°T",
+            "50°S, 30°B"
+          ],
+          "hint": "Nombornya betul, tetapi satu huruf arah tidak sepadan dengan soalan. Baca semula arah dari Khatulistiwa dan Meridian Pangkal."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Buat dua kiraan: satu untuk garisan yang melintang dan satu untuk garisan yang menegak. Tulis huruf arah pada setiap satu."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb5_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Garisan pada sebuah glob berselang 20°. Titik B terletak pada garisan latitud ketiga di utara Khatulistiwa dan garisan longitud kedua di barat Meridian Pangkal. Manakah kedudukan mutlak B?",
+            "options": [
+              "60°U, 40°T",
+              "60°S, 40°B",
+              "40°U, 60°B",
+              "60°U, 40°B"
+            ]
+          },
+          "acceptedAnswers": [
+            "60°U, 40°B"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "swapped_numbers",
+              "match": [
+                "40°U, 60°B"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_direction",
+              "match": [
+                "60°U, 40°T",
+                "60°S, 40°B"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb5_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Dalam sebuah atlas, garisan berselang 15°. Titik C ditanda pada garisan latitud ketiga di selatan Khatulistiwa dan garisan longitud kelima di barat Meridian Pangkal. Manakah kedudukan mutlak C?",
+            "options": [
+              "45°S, 75°B",
+              "75°S, 45°B",
+              "45°U, 75°B",
+              "45°S, 75°T"
+            ]
+          },
+          "acceptedAnswers": [
+            "45°S, 75°B"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "swapped_numbers",
+              "match": [
+                "75°S, 45°B"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_direction",
+              "match": [
+                "45°U, 75°B",
+                "45°S, 75°T"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb6",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Selatan dan Timur"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: names both hemispheres of a place from its coordinates.",
+        "source": "Geografi Tingkatan 1 Bab 1 & 2: Kedudukan – latitud dan longitud (KP2027 belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "misread_latitude",
+          "match": [
+            "Utara dan Timur"
+          ],
+          "hint": "Semak nilai yang pertama. Huruf di sebelahnya menunjukkan hemisfera di atas atau di bawah Khatulistiwa."
+        },
+        {
+          "misconceptionId": "misread_longitude",
+          "match": [
+            "Selatan dan Barat"
+          ],
+          "hint": "Semak nilai yang kedua. Huruf di sebelahnya menunjukkan hemisfera di kanan atau di kiri Meridian Pangkal."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Bulatkan huruf pada setiap nilai. Tukar huruf pertama kepada nama hemisfera, kemudian lakukan perkara yang sama untuk huruf kedua."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb6_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Dalam satu permainan peta, bendera Siva diletakkan di 54°U, 101°B. Manakah pasangan hemisfera bagi bendera itu?",
+            "options": [
+              "Selatan dan Barat",
+              "Utara dan Timur",
+              "Utara dan Barat"
+            ]
+          },
+          "acceptedAnswers": [
+            "Utara dan Barat"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "misread_latitude",
+              "match": [
+                "Selatan dan Barat"
+              ]
+            },
+            {
+              "misconceptionId": "misread_longitude",
+              "match": [
+                "Utara dan Timur"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb6_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Satelit mengambil gambar hutan di 11°S, 58°B. Manakah pasangan hemisfera bagi hutan itu?",
+            "options": [
+              "Utara dan Barat",
+              "Selatan dan Barat",
+              "Selatan dan Timur"
+            ]
+          },
+          "acceptedAnswers": [
+            "Selatan dan Barat"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "misread_latitude",
+              "match": [
+                "Utara dan Barat"
+              ]
+            },
+            {
+              "misconceptionId": "misread_longitude",
+              "match": [
+                "Selatan dan Timur"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch1",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "36",
+        "36°",
+        "36 °",
+        "36 darjah",
+        "tiga puluh enam",
+        "tiga puluh enam darjah"
+      ],
+      "tutorNote": {
+        "rationale": "Challenge: finds the difference in latitude between places on opposite sides of the Equator.",
+        "source": "Geografi Tingkatan 1 Bab 1 & 2: Kedudukan – latitud dan longitud (KP2027 belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "subtracted",
+          "match": [
+            "8",
+            "8°",
+            "8 darjah",
+            "-8",
+            "-8°",
+            "-8 darjah"
+          ],
+          "hint": "Anda menolak dua nombor itu. Cara itu sesuai hanya jika kedua-dua tempat berada di hemisfera yang sama."
+        },
+        {
+          "misconceptionId": "one_part",
+          "match": [
+            "14",
+            "14°",
+            "14 darjah",
+            "22",
+            "22°",
+            "22 darjah",
+            "100",
+            "100°",
+            "100 darjah"
+          ],
+          "hint": "Itu hanya sebahagian daripada perjalanan, atau nilai longitud. Kira jarak latitud dari tempat pertama hingga tempat kedua."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Bayangkan perjalanan dari satu tempat ke Khatulistiwa, kemudian dari Khatulistiwa ke tempat yang satu lagi."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch1_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Seekor burung hijrah terbang lurus dari 9°U ke 32°S mengikut garisan longitud 120°T. Berapa darjah latitudkah yang dilaluinya? Taip nombor sahaja."
+          },
+          "acceptedAnswers": [
+            "41",
+            "41°",
+            "41 °",
+            "41 darjah",
+            "empat puluh satu",
+            "empat puluh satu darjah"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "subtracted",
+              "match": [
+                "23",
+                "23°",
+                "23 darjah",
+                "-23",
+                "-23°",
+                "-23 darjah"
+              ]
+            },
+            {
+              "misconceptionId": "one_part",
+              "match": [
+                "9",
+                "9°",
+                "9 darjah",
+                "32",
+                "32°",
+                "32 darjah",
+                "120",
+                "120°",
+                "120 darjah"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch1_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Dua buah kapal berada pada longitud 85°B. Satu di 17°U dan satu lagi di 26°S. Berapakah jarak latitud antara kedua-duanya dalam darjah? Taip nombor sahaja."
+          },
+          "acceptedAnswers": [
+            "43",
+            "43°",
+            "43 °",
+            "43 darjah",
+            "empat puluh tiga",
+            "empat puluh tiga darjah"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "subtracted",
+              "match": [
+                "9",
+                "9°",
+                "9 darjah",
+                "-9",
+                "-9°",
+                "-9 darjah"
+              ]
+            },
+            {
+              "misconceptionId": "one_part",
+              "match": [
+                "17",
+                "17°",
+                "17 darjah",
+                "26",
+                "26°",
+                "26 darjah",
+                "85",
+                "85°",
+                "85 darjah"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch2",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "4°U, 42°T"
+      ],
+      "tutorNote": {
+        "rationale": "Challenge: finds a new absolute location after moves that cross the Equator.",
+        "source": "Geografi Tingkatan 1 Bab 1 & 2: Kedudukan – latitud dan longitud (KP2027 belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "latitude_step",
+          "match": [
+            "20°S, 42°T",
+            "4°S, 42°T"
+          ],
+          "hint": "Longitudnya betul, tetapi latitudnya belum betul. Apabila kapal melepasi Khatulistiwa, kira baki gerakan dan semak huruf arah."
+        },
+        {
+          "misconceptionId": "longitude_step",
+          "match": [
+            "4°U, 62°T"
+          ],
+          "hint": "Latitudnya betul, tetapi longitudnya bergerak ke arah yang salah. Semak sama ada ia mendekati atau menjauhi Meridian Pangkal."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Lakar Khatulistiwa dan Meridian Pangkal. Tandakan titik mula, buat gerakan pertama, kemudian gerakan kedua."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pesawat kecil bermula di 5°U, 96°T. Pesawat itu terbang 11° ke selatan, kemudian 8° ke timur. Manakah kedudukan akhirnya?",
+            "options": [
+              "6°S, 104°T",
+              "16°U, 104°T",
+              "6°S, 88°T",
+              "6°U, 104°T"
+            ]
+          },
+          "acceptedAnswers": [
+            "6°S, 104°T"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "latitude_step",
+              "match": [
+                "16°U, 104°T",
+                "6°U, 104°T"
+              ]
+            },
+            {
+              "misconceptionId": "longitude_step",
+              "match": [
+                "6°S, 88°T"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Seekor penyu bertanda satelit dilepaskan di 7°S, 33°B. Penyu itu berenang 16° ke utara, kemudian 12° ke timur. Manakah kedudukan terbaharunya?",
+            "options": [
+              "9°U, 45°B",
+              "9°S, 21°B",
+              "23°S, 21°B",
+              "9°U, 21°B"
+            ]
+          },
+          "acceptedAnswers": [
+            "9°U, 21°B"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "latitude_step",
+              "match": [
+                "9°S, 21°B",
+                "23°S, 21°B"
+              ]
+            },
+            {
+              "misconceptionId": "longitude_step",
+              "match": [
+                "9°U, 45°B"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch3",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "Nombor latitud melebihi had"
+      ],
+      "tutorNote": {
+        "rationale": "Challenge: finds the one mistake in a written absolute location.",
+        "source": "Geografi Tingkatan 1 Bab 1 & 2: Kedudukan – latitud dan longitud (KP2027 belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_range",
+          "match": [
+            "Nombor longitud melebihi had"
+          ],
+          "hint": "Anda memilih masalah pada saiz nombor. Bagi setiap nilai, lihat hurufnya, sebut had bagi garisan jenis itu, kemudian bandingkan."
+        },
+        {
+          "misconceptionId": "wrong_form",
+          "match": [
+            "Longitud ditulis dahulu",
+            "Huruf arah tidak ditulis"
+          ],
+          "hint": "Anda memilih masalah pada susunan atau huruf. Tanya: nilai manakah yang berada di depan, dan adakah setiap nombor diikuti huruf?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Labelkan setiap nilai sebagai garisan yang melintang atau menegak dengan melihat hurufnya. Kemudian semak susunan dan had nombor."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah menghantar lokasi \"112°T, 8°S\" kepada rakannya. Rakannya berkata ada satu kesilapan. Manakah kesilapan itu?",
+            "options": [
+              "Nombor latitud melebihi had",
+              "Huruf arah tidak ditulis",
+              "Nombor longitud melebihi had",
+              "Longitud ditulis dahulu"
+            ]
+          },
+          "acceptedAnswers": [
+            "Longitud ditulis dahulu"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_range",
+              "match": [
+                "Nombor latitud melebihi had",
+                "Nombor longitud melebihi had"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_form",
+              "match": [
+                "Huruf arah tidak ditulis"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Dalam satu permainan, kad lokasi bertulis \"13°U, 190°T\". Kad itu ditolak kerana satu kesilapan. Manakah sebabnya?",
+            "options": [
+              "Nombor longitud melebihi had",
+              "Longitud ditulis dahulu",
+              "Huruf arah tidak ditulis",
+              "Nombor latitud melebihi had"
+            ]
+          },
+          "acceptedAnswers": [
+            "Nombor longitud melebihi had"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_range",
+              "match": [
+                "Nombor latitud melebihi had"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_form",
+              "match": [
+                "Longitud ditulis dahulu",
+                "Huruf arah tidak ditulis"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz1",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "Khatulistiwa dan Garisan Jadi"
+      ],
+      "tutorNote": {
+        "rationale": "Quiz (A in a new context): places a latitude between two special lines.",
+        "source": "Geografi Tingkatan 1 Bab 1 & 2: Kedudukan – latitud dan longitud (KP2027 belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_half",
+          "match": [
+            "Khatulistiwa dan Garisan Sartan"
+          ],
+          "hint": "Pasangan itu berada di hemisfera yang bertentangan. Semak huruf arah pada nilai latitud."
+        },
+        {
+          "misconceptionId": "wrong_zone",
+          "match": [
+            "Garisan Jadi dan Garisan Antartik"
+          ],
+          "hint": "Hemisferanya betul, tetapi nombor latitud tidak berada di antara dua garisan itu. Bandingkan dengan nilai garisan khas."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Gunakan huruf arah untuk memilih hemisfera. Kemudian cari satu garisan yang nilainya lebih kecil dan satu yang lebih besar."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pasukan bola sepak Ali akan bertanding di sebuah bandar pada latitud 52°U. Manakah pasangan garisan yang mengapit bandar itu?",
+            "options": [
+              "Garisan Sartan dan Garisan Artik",
+              "Garisan Jadi dan Garisan Antartik",
+              "Khatulistiwa dan Garisan Sartan"
+            ]
+          },
+          "acceptedAnswers": [
+            "Garisan Sartan dan Garisan Artik"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_half",
+              "match": [
+                "Garisan Jadi dan Garisan Antartik"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_zone",
+              "match": [
+                "Khatulistiwa dan Garisan Sartan"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Sekumpulan saintis mengkaji penguin di pangkalan pada latitud 78°S. Manakah pasangan yang mengapit pangkalan itu?",
+            "options": [
+              "Garisan Jadi dan Garisan Antartik",
+              "Garisan Artik dan Kutub Utara",
+              "Garisan Antartik dan Kutub Selatan"
+            ]
+          },
+          "acceptedAnswers": [
+            "Garisan Antartik dan Kutub Selatan"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_half",
+              "match": [
+                "Garisan Artik dan Kutub Utara"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_zone",
+              "match": [
+                "Garisan Jadi dan Garisan Antartik"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz2",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "71",
+        "71°",
+        "71 °",
+        "71 darjah",
+        "tujuh puluh satu",
+        "tujuh puluh satu darjah",
+        "71°T",
+        "71° T",
+        "71T",
+        "71 T",
+        "71 darjah T",
+        "71 darjah Timur",
+        "71° Timur",
+        "71 Timur",
+        "tujuh puluh satu darjah Timur",
+        "71°Timur"
+      ],
+      "tutorNote": {
+        "rationale": "Quiz (B in a new context): works out a new longitude after a move.",
+        "source": "Geografi Tingkatan 1 Bab 1 & 2: Kedudukan – latitud dan longitud (KP2027 belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_way",
+          "match": [
+            "53",
+            "53°",
+            "53 darjah"
+          ],
+          "hint": "Anda mengira ke arah yang bertentangan. Semak sama ada nilai longitud patut bertambah atau berkurang."
+        },
+        {
+          "misconceptionId": "one_number",
+          "match": [
+            "62",
+            "62°",
+            "62 darjah",
+            "9",
+            "9°",
+            "9 darjah"
+          ],
+          "hint": "Itu nombor yang sudah ada dalam soalan. Gabungkan titik mula dengan gerakan untuk mendapat kedudukan sekarang."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Lukis garisan mendatar dengan Meridian Pangkal sebagai sifar. Tandakan titik mula dan lukis anak panah gerakan."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz2_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Sebuah bot nelayan berada pada longitud 124°T, lalu hanyut 8° ke barat akibat ribut. Berapakah longitud bot itu sekarang, dalam darjah? Taip nombor sahaja."
+          },
+          "acceptedAnswers": [
+            "116",
+            "116°",
+            "116 °",
+            "116 darjah",
+            "seratus enam belas",
+            "seratus enam belas darjah",
+            "116°T",
+            "116° T",
+            "116T",
+            "116 T",
+            "116 darjah T",
+            "116 darjah Timur",
+            "116° Timur",
+            "116 Timur",
+            "seratus enam belas darjah Timur",
+            "116°Timur"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_way",
+              "match": [
+                "132",
+                "132°",
+                "132 darjah"
+              ]
+            },
+            {
+              "misconceptionId": "one_number",
+              "match": [
+                "124",
+                "124°",
+                "124 darjah",
+                "8",
+                "8°",
+                "8 darjah"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz2_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Pelayar solo bermula pada longitud 48°B dan belayar 5° ke barat. Berapakah longitudnya selepas pelayaran itu, dalam darjah? Taip nombor sahaja."
+          },
+          "acceptedAnswers": [
+            "53",
+            "53°",
+            "53 °",
+            "53 darjah",
+            "lima puluh tiga",
+            "lima puluh tiga darjah",
+            "53°B",
+            "53° B",
+            "53B",
+            "53 B",
+            "53 darjah B",
+            "53 darjah Barat",
+            "53° Barat",
+            "53 Barat",
+            "lima puluh tiga darjah Barat",
+            "53°Barat"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_way",
+              "match": [
+                "43",
+                "43°",
+                "43 darjah"
+              ]
+            },
+            {
+              "misconceptionId": "one_number",
+              "match": [
+                "48",
+                "48°",
+                "48 darjah",
+                "5",
+                "5°",
+                "5 darjah"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz3",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "41°U, 88°B"
+      ],
+      "tutorNote": {
+        "rationale": "Quiz (A and B): matches a described map position with its written coordinates.",
+        "source": "Geografi Tingkatan 1 Bab 1 & 2: Kedudukan – latitud dan longitud (KP2027 belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "latitude_letter",
+          "match": [
+            "41°S, 88°B"
+          ],
+          "hint": "Semak nilai pertama. Huruf itu meletakkan tempat tersebut di sebelah Khatulistiwa yang salah."
+        },
+        {
+          "misconceptionId": "longitude_letter",
+          "match": [
+            "41°U, 88°T"
+          ],
+          "hint": "Semak nilai kedua. Huruf itu meletakkan tempat tersebut di sebelah Meridian Pangkal yang salah."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Lakar dua garisan sifar yang bersilang. Tandakan tempat itu, kemudian tulis huruf arah bagi setiap nilai."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pasukan penyelam menemui kapal karam. Pada peta dunia biasa, tapaknya di bawah Khatulistiwa dan di sebelah kanan Meridian Pangkal. Manakah catatan lokasi yang sesuai?",
+            "options": [
+              "34°S, 61°B",
+              "34°S, 61°T",
+              "34°U, 61°T"
+            ]
+          },
+          "acceptedAnswers": [
+            "34°S, 61°T"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "latitude_letter",
+              "match": [
+                "34°U, 61°T"
+              ]
+            },
+            {
+              "misconceptionId": "longitude_letter",
+              "match": [
+                "34°S, 61°B"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Teleskop baharu dibina di sebuah gunung. Pada peta dunia biasa, gunung itu di bawah Khatulistiwa dan di sebelah kiri Meridian Pangkal. Manakah lokasi teleskop itu?",
+            "options": [
+              "29°U, 67°B",
+              "29°S, 67°T",
+              "29°S, 67°B"
+            ]
+          },
+          "acceptedAnswers": [
+            "29°S, 67°B"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "latitude_letter",
+              "match": [
+                "29°U, 67°B"
+              ]
+            },
+            {
+              "misconceptionId": "longitude_letter",
+              "match": [
+                "29°S, 67°T"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz4",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "K berada di timur J"
+      ],
+      "tutorNote": {
+        "rationale": "Quiz (A and B): compares two absolute locations to find the direction between them.",
+        "source": "Geografi Tingkatan 1 Bab 1 & 2: Kedudukan – latitud dan longitud (KP2027 belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "same_value",
+          "match": [
+            "K berada di utara J",
+            "K berada di selatan J"
+          ],
+          "hint": "Pilihan itu menggunakan nilai yang sama pada kedua-dua tempat. Lihat nilai yang berbeza."
+        },
+        {
+          "misconceptionId": "opposite_way",
+          "match": [
+            "K berada di barat J"
+          ],
+          "hint": "Anda menggunakan garisan yang betul, tetapi arahnya terbalik. Lakar kedua-dua tempat berbanding garisan sifar."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Lakar kedua-dua tempat pada grid kecil. Mulakan pada tempat J, kemudian lihat arah untuk pergi ke tempat K."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pelantar minyak J berada di 12°U, 102°T, manakala pelantar K berada di 4°S, 102°T. Manakah pernyataan yang tepat?",
+            "options": [
+              "K berada di selatan J",
+              "K berada di timur J",
+              "K berada di utara J",
+              "K berada di barat J"
+            ]
+          },
+          "acceptedAnswers": [
+            "K berada di selatan J"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "same_value",
+              "match": [
+                "K berada di timur J",
+                "K berada di barat J"
+              ]
+            },
+            {
+              "misconceptionId": "opposite_way",
+              "match": [
+                "K berada di utara J"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Dua buah kapal berhubung melalui radio. Kapal J di 40°S, 20°B dan kapal K di 40°S, 65°B. Manakah ayat yang betul?",
+            "options": [
+              "K berada di timur J",
+              "K berada di utara J",
+              "K berada di selatan J",
+              "K berada di barat J"
+            ]
+          },
+          "acceptedAnswers": [
+            "K berada di barat J"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "same_value",
+              "match": [
+                "K berada di utara J",
+                "K berada di selatan J"
+              ]
+            },
+            {
+              "misconceptionId": "opposite_way",
+              "match": [
+                "K berada di timur J"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "tb1",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "open_reflection"
+      ],
+      "tutorNote": {
+        "rationale": "Teach-back: student explains latitude, longitude and absolute location in own words.",
+        "source": "Geografi Tingkatan 1 Bab 1 & 2: Kedudukan – latitud dan longitud (KP2027 belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Tiada jawapan salah. Terangkan langkah demi langkah dengan ayat anda sendiri dan beri sekurang-kurangnya satu contoh rekaan."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "tb1_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Bayangkan adik anda baru pertama kali melihat glob. Bagaimanakah anda menerangkan dua jenis garisan khayalan itu dan kegunaannya?",
+            "clarification": "Dalam bahasa mudah: terangkan rupa setiap jenis garisan, tempat kiraannya bermula dan huruf arah yang digunakan. Kemudian tunjukkan satu contoh lokasi rekaan dan cara anda membacanya."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "tb1_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Seorang rakan tidak hadir ke kelas hari ini. Ceritakan kepadanya langkah untuk mencari dan menulis lokasi satu titik pada peta dunia.",
+            "clarification": "Dalam bahasa mudah: terangkan rupa setiap jenis garisan, tempat kiraannya bermula dan huruf arah yang digunakan. Kemudian tunjukkan satu contoh lokasi rekaan dan cara anda membacanya."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "rv1",
+      "tag": "retention",
+      "acceptedAnswers": [
+        "Di selatan Khatulistiwa, di timur Meridian Pangkal"
+      ],
+      "tutorNote": {
+        "rationale": "Retention: recalls what each value and letter of an absolute location means.",
+        "source": "Geografi Tingkatan 1 Bab 1 & 2: Kedudukan – latitud dan longitud (KP2027 belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "letter_error",
+          "match": [
+            "Di utara Khatulistiwa, di timur Meridian Pangkal"
+          ],
+          "hint": "Satu huruf arah telah disalah baca. Semak huruf pada nilai pertama, kemudian huruf pada nilai kedua."
+        },
+        {
+          "misconceptionId": "swapped_lines",
+          "match": [
+            "Di selatan Meridian Pangkal, di timur Khatulistiwa"
+          ],
+          "hint": "Garisan rujukannya tertukar. Fikirkan garisan sifar untuk latitud dan garisan sifar untuk longitud."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Nilai pertama dirujuk kepada garisan sifar yang melintang. Nilai kedua dirujuk kepada garisan sifar yang menegak."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "rv1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Sebuah pelampung laut menghantar lokasinya: 19°U, 73°B. Manakah huraian yang tepat bagi pelampung itu?",
+            "options": [
+              "Di utara Khatulistiwa, di barat Meridian Pangkal",
+              "Di utara Meridian Pangkal, di barat Khatulistiwa",
+              "Di utara Khatulistiwa, di timur Meridian Pangkal"
+            ]
+          },
+          "acceptedAnswers": [
+            "Di utara Khatulistiwa, di barat Meridian Pangkal"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "letter_error",
+              "match": [
+                "Di utara Khatulistiwa, di timur Meridian Pangkal"
+              ]
+            },
+            {
+              "misconceptionId": "swapped_lines",
+              "match": [
+                "Di utara Meridian Pangkal, di barat Khatulistiwa"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "rv1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Peta harta karun rekaan menunjukkan tanda pangkah di 47°U, 26°T. Manakah maksud lokasi itu?",
+            "options": [
+              "Di utara Meridian Pangkal, di timur Khatulistiwa",
+              "Di selatan Khatulistiwa, di timur Meridian Pangkal",
+              "Di utara Khatulistiwa, di timur Meridian Pangkal"
+            ]
+          },
+          "acceptedAnswers": [
+            "Di utara Khatulistiwa, di timur Meridian Pangkal"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "letter_error",
+              "match": [
+                "Di selatan Khatulistiwa, di timur Meridian Pangkal"
+              ]
+            },
+            {
+              "misconceptionId": "swapped_lines",
+              "match": [
+                "Di utara Meridian Pangkal, di timur Khatulistiwa"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

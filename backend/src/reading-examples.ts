@@ -67,6 +67,38 @@ export const LESSON_EXAMPLES:Record<string,LessonExampleSet>={
       }
     ]
   },
+  j_eng_02:{
+    shortTopic:'My Week: Days, Times & Questions',
+    cards:[
+      {
+        angle:'Day, Time or Part of the Day?',
+        readCue:'Look at the word after the gap. Is it a day, a clock time or a part of the day?',
+        readExample:'Farid swims on Thursday.',
+        pictureCue:'Picture a calendar, a clock and a sunrise.',
+        pictureExample:'📅 Calendar, 🕐 clock, 🌅 sunrise: each one has its own small word.',
+        tellCue:'Say it in one simple sentence.',
+        tellExample:'"I check what kind of time it is before I choose the small word."'
+      },
+      {
+        angle:'Past or To?',
+        readCue:'Ask: have the minutes gone by, or are they still left before the next hour?',
+        readExample:'A clock shows 1:45 → a quarter to two.',
+        pictureCue:'Picture the long hand going down one side of the clock and up the other.',
+        pictureExample:'🕒 Going down = past. Going up = to the next hour.',
+        tellCue:'Say it in one simple sentence.',
+        tellExample:'"I say past after the hour and to before the next hour."'
+      },
+      {
+        angle:'The Helper Does the Work',
+        readCue:'After the helper in a question, the main verb stays plain.',
+        readExample:'Does Hana cycle to the park?',
+        pictureCue:'Picture the helper carrying the letter s in a bag.',
+        pictureExample:'🎒 The helper has the s, so the verb has nothing extra to carry.',
+        tellCue:'Say it in one simple sentence.',
+        tellExample:'"When there is a helper, the main verb stays plain."'
+      }
+    ]
+  },
   j_math_01:{
     shortTopic:'Equivalent Fractions',
     cards:[
@@ -96,6 +128,38 @@ export const LESSON_EXAMPLES:Record<string,LessonExampleSet>={
         pictureExample:'💧 Bottle 1 has 3 marks (filled to 2). Bottle 2 has 6 marks (filled to 4). Same water!',
         tellCue:'Say it in one simple sentence.',
         tellExample:'"Two fractions are equal if they fill up the exact same part of the whole."'
+      }
+    ]
+  },
+  j_math_02:{
+    shortTopic:'Comparing Fractions & Mixed Numbers',
+    cards:[
+      {
+        angle:'Make the Parts the Same Size',
+        readCue:'Look at the bottom numbers first. If they are different, change them to match.',
+        readExample:'Fifths and tenths: cut each fifth in half, and now both are tenths.',
+        pictureCue:'Picture same-size chocolate bars cut in different ways.',
+        pictureExample:'🍫 Cut all the bars into pieces of the same size, then count the pieces.',
+        tellCue:'Say it in one simple sentence.',
+        tellExample:'"I make the bottom numbers the same before I compare."'
+      },
+      {
+        angle:'Fill the Wholes',
+        readCue:'Ask: how many parts make one whole? Fill as many wholes as you can.',
+        readExample:'Ninths: every 9 parts fill one whole, and the parts left over stay as tenths.',
+        pictureCue:'Picture filling egg trays one at a time.',
+        pictureExample:'🥚 Full trays are the whole number. The tray that is not full is the fraction.',
+        tellCue:'Say it in one simple sentence.',
+        tellExample:'"I fill the wholes first, and then I count the parts left over."'
+      },
+      {
+        angle:'Break the Wholes Up',
+        readCue:'To make an improper fraction, cut every whole into parts and count all the parts.',
+        readExample:'Each whole pizza cut into ninths gives 9 more parts to count.',
+        pictureCue:'Picture opening every full tray and counting all the eggs.',
+        pictureExample:'🍕 Parts from the wholes + the extra parts = the top number.',
+        tellCue:'Say it in one simple sentence.',
+        tellExample:'"I count all the parts, and the bottom number stays the same."'
       }
     ]
   },
@@ -547,6 +611,38 @@ export const LESSON_EXAMPLES:Record<string,LessonExampleSet>={
       }
     ]
   },
+  s_geo_02:{
+    shortTopic:'Latitud & Longitud',
+    cards:[
+      {
+        angle:'Melintang atau Menegak?',
+        readCue:'Latitud melintang seperti anak tangga. Longitud menegak dari atas ke bawah.',
+        readExample:'Latitud: paling besar 90° · Longitud: paling besar 180°',
+        pictureCue:'Bayangkan sebuah tangga di sebelah ulas limau.',
+        pictureExample:'🪜 Anak tangga = latitud. 🍊 Garisan antara ulas = longitud.',
+        tellCue:'Terangkan peraturan ini dalam satu ayat.',
+        tellExample:'"Garisan latitud melintang, manakala garisan longitud menegak."'
+      },
+      {
+        angle:'Mula dari Sifar',
+        readCue:'Mulakan kiraan pada garisan 0°, kemudian tambah satu selang bagi setiap garisan.',
+        readExample:'Selang 5°, garisan keempat: 5°, 10°, 15°, 20°',
+        pictureCue:'Bayangkan anda memanjat tangga, bermula dari lantai.',
+        pictureExample:'🪜 Lantai ialah sifar. Setiap anak tangga menambah satu selang.',
+        tellCue:'Terangkan peraturan ini dalam satu ayat.',
+        tellExample:'"Saya mula mengira dari sifar dan menambah selang setiap kali."'
+      },
+      {
+        angle:'Gabungkan Dua Nilai',
+        readCue:'Baca latitud dahulu, kemudian longitud. Tulis huruf arah pada setiap nilai.',
+        readExample:'nilai latitud + huruf arah, kemudian nilai longitud + huruf arah',
+        pictureCue:'Bayangkan dua jalan yang bersilang di satu simpang.',
+        pictureExample:'📍 Tempat dua garisan bersilang ialah lokasi yang tepat.',
+        tellCue:'Terangkan peraturan ini dalam satu ayat.',
+        tellExample:'"Saya menulis latitud dahulu, kemudian longitud, bersama huruf arahnya."'
+      }
+    ]
+  },
   s_math_01:{
     shortTopic:'Adding Directed Numbers',
     cards:[
@@ -576,6 +672,38 @@ export const LESSON_EXAMPLES:Record<string,LessonExampleSet>={
         pictureExample:'🌡️ −5°C rises 2 steps to −3°C — closer to 0 means warmer!',
         tellCue:'Explain the rule in one sentence.',
         tellExample:'"Adding a positive number moves a negative value upward toward and past zero."'
+      }
+    ]
+  },
+  s_math_02:{
+    shortTopic:'Factors, Multiples, HCF & LCM',
+    cards:[
+      {
+        angle:'Factors Come in Pairs',
+        readCue:'Start from 1 and look for pairs that multiply to the number.',
+        readExample:'164: 1 × 164, 2 × 82, 4 × 41',
+        pictureCue:'Picture dance partners finding each other.',
+        pictureExample:'👫 Every factor has a partner. Stop when the partners start to repeat.',
+        tellCue:'Explain the rule in one sentence.',
+        tellExample:'"I find factors in pairs, starting from 1."'
+      },
+      {
+        angle:'Split Down to Primes',
+        readCue:'Keep splitting until no number can be split again.',
+        readExample:'164 → 2 × 82 → 2 × 2 × 41',
+        pictureCue:'Picture a tree that grows downwards.',
+        pictureExample:'🌳 Every branch ends when it reaches a prime number.',
+        tellCue:'Explain the rule in one sentence.',
+        tellExample:'"I stop splitting when every number is prime."'
+      },
+      {
+        angle:'Split or Wait?',
+        readCue:'Ask what the story is about: sharing things out, or things that repeat.',
+        readExample:'Two lamps blink at different speeds → waiting for a match → LCM',
+        pictureCue:'Picture a pair of scissors and a clock.',
+        pictureExample:'✂️ Cutting into equal parts = HCF. ⏰ Waiting for a match = LCM.',
+        tellCue:'Explain the rule in one sentence.',
+        tellExample:'"I use the HCF to split things equally and the LCM to find the next match."'
       }
     ]
   },

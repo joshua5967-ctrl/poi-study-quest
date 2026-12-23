@@ -1,0 +1,2569 @@
+{
+  "lessonId": "j_math_02",
+  "version": 1,
+  "language": "en",
+  "skillId": "kssr_s4_math_compare_improper_mixed",
+  "prerequisite": {
+    "foundationCard": "We can compare fractions fairly when their parts are the same size. If an amount is more than a whole, count the full wholes and the parts that are left."
+  },
+  "mastery": {
+    "maxRescueCycles": 2,
+    "reviewDays": [
+      3,
+      7,
+      14
+    ],
+    "requireTransfer": true,
+    "xpPerIndependentCorrect": 25
+  },
+  "questions": [
+    {
+      "questionId": "wu1",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "2/11, 6/11, 9/11"
+      ],
+      "tutorNote": {
+        "rationale": "Recalls which number is the denominator.",
+        "source": "Mathematics Year 4 SK (DLP) Unit 2: Fractions, Decimals and Percentages (page not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "looked_at_top",
+          "match": [
+            "4/9, 4/7, 4/5"
+          ],
+          "hint": "You matched the top numbers. The denominator is the other number in each fraction."
+        },
+        {
+          "misconceptionId": "one_different",
+          "match": [
+            "3/13, 5/13, 5/6"
+          ],
+          "hint": "Some of those match, but check every fraction in the list. All of them must match."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Point to the bottom number in every fraction. Are they all the same?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling sorts fraction cards by their bottom numbers. Which set of cards belongs together?",
+            "options": [
+              "1/12, 5/12, 7/12",
+              "5/8, 5/11, 5/14",
+              "2/15, 7/15, 7/8"
+            ]
+          },
+          "acceptedAnswers": [
+            "1/12, 5/12, 7/12"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "looked_at_top",
+              "match": [
+                "5/8, 5/11, 5/14"
+              ]
+            },
+            {
+              "misconceptionId": "one_different",
+              "match": [
+                "2/15, 7/15, 7/8"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva wants fractions with equal-sized parts, so the denominators must match. Which group should he use?",
+            "options": [
+              "3/14, 5/14, 5/7",
+              "3/7, 3/11, 3/16",
+              "2/15, 4/15, 8/15"
+            ]
+          },
+          "acceptedAnswers": [
+            "2/15, 4/15, 8/15"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "looked_at_top",
+              "match": [
+                "3/7, 3/11, 3/16"
+              ]
+            },
+            {
+              "misconceptionId": "one_different",
+              "match": [
+                "3/14, 5/14, 5/7"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "wu2",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "4",
+        "four",
+        "4 oranges",
+        "four oranges"
+      ],
+      "tutorNote": {
+        "rationale": "Recalls division with a remainder, which is needed for mixed numbers.",
+        "source": "Mathematics Year 4 SK (DLP) Unit 2: Fractions, Decimals and Percentages (page not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "gave_groups",
+          "match": [
+            "5",
+            "five"
+          ],
+          "hint": "That is the number of full groups. The question asks about the ones that do not fit."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Count up in equal groups until no more full groups fit. What is still outside?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu2_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Ali sticks 26 stamps in full rows of 7. How many stamps are left without a full row? Type only the number."
+          },
+          "acceptedAnswers": [
+            "5",
+            "five",
+            "5 stamps",
+            "five stamps"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "gave_groups",
+              "match": [
+                "3",
+                "three"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu2_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Siva shares 33 marbles into jars, with 9 marbles in each full jar. How many marbles do not fit in a full jar? Type only the number."
+          },
+          "acceptedAnswers": [
+            "6",
+            "six",
+            "6 marbles",
+            "six marbles"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "gave_groups",
+              "match": [
+                "3",
+                "three"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "wu3",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "24"
+      ],
+      "tutorNote": {
+        "rationale": "Recalls common multiples, which are needed for a shared denominator.",
+        "source": "Mathematics Year 4 SK (DLP) Unit 2: Fractions, Decimals and Percentages (page not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "one_table",
+          "match": [
+            "16",
+            "15"
+          ],
+          "hint": "That number is in only one of the two times tables. Test it with the other table too."
+        },
+        {
+          "misconceptionId": "no_table",
+          "match": [
+            "10"
+          ],
+          "hint": "That number is not in either times table. Say each table slowly and listen for it."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Say each times table aloud. Look for a number that you hear in both."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling counts in twos and Ali counts in fives. Which one of these numbers will both children say?",
+            "options": [
+              "25",
+              "12",
+              "21",
+              "30"
+            ]
+          },
+          "acceptedAnswers": [
+            "30"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "one_table",
+              "match": [
+                "25",
+                "12"
+              ]
+            },
+            {
+              "misconceptionId": "no_table",
+              "match": [
+                "21"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "A number can be shared equally by 4 people and also by 5 people. Which one is it?",
+            "options": [
+              "40",
+              "28",
+              "35",
+              "18"
+            ]
+          },
+          "acceptedAnswers": [
+            "40"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "one_table",
+              "match": [
+                "28",
+                "35"
+              ]
+            },
+            {
+              "misconceptionId": "no_table",
+              "match": [
+                "18"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Change the thirds into ninths."
+      ],
+      "tutorNote": {
+        "rationale": "Part A: chooses which fraction to rename when one denominator is a multiple of the other.",
+        "source": "Mathematics Year 4 SK (DLP) Unit 2: Fractions, Decimals and Percentages (page not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_way",
+          "match": [
+            "Change the ninths into thirds."
+          ],
+          "hint": "Bigger parts can be cut into smaller parts. Going the other way does not work here. Which parts are bigger?"
+        },
+        {
+          "misconceptionId": "other_action",
+          "match": [
+            "Add the two top numbers.",
+            "Swap the top and bottom numbers."
+          ],
+          "hint": "That does not make the parts the same size. Look at the two bottom numbers and how they are linked."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Look at both bottom numbers. Which one can you multiply to get the other?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah has two ribbons, 1/5 m and 3/10 m long. Which step helps her write both lengths with the same denominator?",
+            "options": [
+              "Change the fifths into tenths.",
+              "Change the tenths into fifths.",
+              "Swap the top and bottom numbers.",
+              "Add the two top numbers."
+            ]
+          },
+          "acceptedAnswers": [
+            "Change the fifths into tenths."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_way",
+              "match": [
+                "Change the tenths into fifths."
+              ]
+            },
+            {
+              "misconceptionId": "other_action",
+              "match": [
+                "Add the two top numbers.",
+                "Swap the top and bottom numbers."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Two jugs are 3/4 full and 5/12 full. Siva wants equal-sized parts so he can compare them. Which step should he do?",
+            "options": [
+              "Add the two top numbers.",
+              "Change the twelfths into quarters.",
+              "Swap the top and bottom numbers.",
+              "Change the quarters into twelfths."
+            ]
+          },
+          "acceptedAnswers": [
+            "Change the quarters into twelfths."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_way",
+              "match": [
+                "Change the twelfths into quarters."
+              ]
+            },
+            {
+              "misconceptionId": "other_action",
+              "match": [
+                "Add the two top numbers.",
+                "Swap the top and bottom numbers."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "6",
+        "six"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: renames a fraction so that the two denominators match.",
+        "source": "Mathematics Year 4 SK (DLP) Unit 2: Fractions, Decimals and Percentages (page not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "top_not_changed",
+          "match": [
+            "3",
+            "three"
+          ],
+          "hint": "You kept the old top number. When the pieces get smaller, you need more of them."
+        },
+        {
+          "misconceptionId": "used_other_top",
+          "match": [
+            "5",
+            "five"
+          ],
+          "hint": "That top number belongs to the other fraction. Work only with the fraction that you are changing."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "First find what the bottom number was multiplied by. Then use that multiplier on the top number."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa2_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Mei Ling compares 5/7 and 9/14. She writes 5/7 = ?/14. What is the missing top number? Type only the number."
+          },
+          "acceptedAnswers": [
+            "10",
+            "ten"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "top_not_changed",
+              "match": [
+                "5",
+                "five"
+              ]
+            },
+            {
+              "misconceptionId": "used_other_top",
+              "match": [
+                "9",
+                "nine"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa2_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Ali must rename 4/5 before he compares it with 11/15. Fill in the gap: 4/5 = ?/15. Type only the missing top number."
+          },
+          "acceptedAnswers": [
+            "12",
+            "twelve"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "top_not_changed",
+              "match": [
+                "4",
+                "four"
+              ]
+            },
+            {
+              "misconceptionId": "used_other_top",
+              "match": [
+                "11",
+                "eleven"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa3",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Aisyah eats more than Siva."
+      ],
+      "tutorNote": {
+        "rationale": "Part A: compares two fractions when one denominator is a multiple of the other.",
+        "source": "Mathematics Year 4 SK (DLP) Unit 2: Fractions, Decimals and Percentages (page not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "picked_smaller",
+          "match": [
+            "Siva eats more than Aisyah."
+          ],
+          "hint": "Make the denominators the same, then check again. Which top number is larger now?"
+        },
+        {
+          "misconceptionId": "thought_same",
+          "match": [
+            "They eat the same amount."
+          ],
+          "hint": "The amounts are close, but not equal. Rename one fraction and look at the top numbers."
+        },
+        {
+          "misconceptionId": "thought_impossible",
+          "match": [
+            "The amounts cannot be compared."
+          ],
+          "hint": "Fractions with different denominators can be compared. What must you do to them first?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Use the bigger denominator for both fractions. Then compare the top numbers."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Two bottles are the same size. Mei Ling fills 2/3 of hers and Ali fills 5/9 of his. Which statement is true?",
+            "options": [
+              "Mei Ling has more water.",
+              "Ali has more water.",
+              "They have the same amount of water.",
+              "The amounts cannot be compared."
+            ]
+          },
+          "acceptedAnswers": [
+            "Mei Ling has more water."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "picked_smaller",
+              "match": [
+                "Ali has more water."
+              ]
+            },
+            {
+              "misconceptionId": "thought_same",
+              "match": [
+                "They have the same amount of water."
+              ]
+            },
+            {
+              "misconceptionId": "thought_impossible",
+              "match": [
+                "The amounts cannot be compared."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah and Siva read the same storybook. Aisyah has read 2/5 of it and Siva has read 7/10 of it. Which statement is right?",
+            "options": [
+              "Aisyah has read more.",
+              "They have read the same amount.",
+              "Siva has read more.",
+              "The amounts cannot be compared."
+            ]
+          },
+          "acceptedAnswers": [
+            "Siva has read more."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "picked_smaller",
+              "match": [
+                "Aisyah has read more."
+              ]
+            },
+            {
+              "misconceptionId": "thought_same",
+              "match": [
+                "They have read the same amount."
+              ]
+            },
+            {
+              "misconceptionId": "thought_impossible",
+              "match": [
+                "The amounts cannot be compared."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa4",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "12",
+        "twelve"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: finds the smallest shared denominator for two small denominators.",
+        "source": "Mathematics Year 4 SK (DLP) Unit 2: Fractions, Decimals and Percentages (page not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "added",
+          "match": [
+            "7",
+            "seven"
+          ],
+          "hint": "You added the denominators. You need a number that is in both times tables."
+        },
+        {
+          "misconceptionId": "not_smallest",
+          "match": [
+            "24",
+            "36"
+          ],
+          "hint": "That number works, but a smaller one works too. Go back and find the first match."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Write the first few numbers of each times table. Which number appears in both lists first?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa4_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Siva is comparing 1/3 of a cake with 1/5 of a same-size cake. Which is the smallest denominator he can use for both? Type only the number."
+          },
+          "acceptedAnswers": [
+            "15",
+            "fifteen"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "added",
+              "match": [
+                "8",
+                "eight"
+              ]
+            },
+            {
+              "misconceptionId": "not_smallest",
+              "match": [
+                "30",
+                "45"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa4_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Two water tanks are 1/2 full and 3/7 full. Mei Ling wants to write both with the same denominator, as small as possible. What denominator does she use? Type only the number."
+          },
+          "acceptedAnswers": [
+            "14",
+            "fourteen"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "added",
+              "match": [
+                "9",
+                "nine"
+              ]
+            },
+            {
+              "misconceptionId": "not_smallest",
+              "match": [
+                "28",
+                "42"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa5",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "9/12 is bigger than 2/12."
+      ],
+      "tutorNote": {
+        "rationale": "Part A: renames both fractions correctly and compares them.",
+        "source": "Mathematics Year 4 SK (DLP) Unit 2: Fractions, Decimals and Percentages (page not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "tops_not_changed",
+          "match": [
+            "3/12 is bigger than 1/12."
+          ],
+          "hint": "Only the bottom numbers were changed there. The top numbers must be multiplied too."
+        },
+        {
+          "misconceptionId": "changed_only_one",
+          "match": [
+            "9/12 is bigger than 1/12.",
+            "3/12 is bigger than 2/12."
+          ],
+          "hint": "One fraction was changed correctly, but the other kept its old top number. Check each one."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Take one fraction at a time. Find its multiplier, then multiply its top and its bottom."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa5_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling walks 3/4 km and Aisyah walks 4/5 km. They change both distances to the same denominator. Which statement shows the right working?",
+            "options": [
+              "15/20 is smaller than 16/20.",
+              "3/20 is smaller than 4/20.",
+              "15/20 is bigger than 4/20.",
+              "3/20 is smaller than 16/20."
+            ]
+          },
+          "acceptedAnswers": [
+            "15/20 is smaller than 16/20."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "tops_not_changed",
+              "match": [
+                "3/20 is smaller than 4/20."
+              ]
+            },
+            {
+              "misconceptionId": "changed_only_one",
+              "match": [
+                "15/20 is bigger than 4/20.",
+                "3/20 is smaller than 16/20."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa5_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva paints 1/2 of a board blue and 2/7 of it red. He wants to know which colour covers more. Which statement uses the correct new fractions?",
+            "options": [
+              "7/14 is bigger than 2/14.",
+              "1/14 is smaller than 2/14.",
+              "1/14 is smaller than 4/14.",
+              "7/14 is bigger than 4/14."
+            ]
+          },
+          "acceptedAnswers": [
+            "7/14 is bigger than 4/14."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "tops_not_changed",
+              "match": [
+                "1/14 is smaller than 2/14."
+              ]
+            },
+            {
+              "misconceptionId": "changed_only_one",
+              "match": [
+                "7/14 is bigger than 2/14.",
+                "1/14 is smaller than 4/14."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa6",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "1/4, 5/12, 2/3"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: puts fractions with different denominators in order.",
+        "source": "Mathematics Year 4 SK (DLP) Unit 2: Fractions, Decimals and Percentages (page not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "reversed",
+          "match": [
+            "2/3, 5/12, 1/4"
+          ],
+          "hint": "Your order is neat, but it runs the wrong way. Read again where the list must start."
+        },
+        {
+          "misconceptionId": "by_looks",
+          "match": [
+            "1/4, 2/3, 5/12",
+            "2/3, 1/4, 5/12"
+          ],
+          "hint": "Do not order them by how big the numbers look. Rename every fraction with the same denominator first."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Write all the fractions with the same denominator. Then put the new top numbers in order."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa6_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling puts the smallest amount of paint first and the biggest amount last. Which order is correct?",
+            "options": [
+              "2/5, 7/15, 4/5",
+              "2/5, 4/5, 7/15",
+              "4/5, 7/15, 2/5",
+              "4/5, 2/5, 7/15"
+            ]
+          },
+          "acceptedAnswers": [
+            "2/5, 7/15, 4/5"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "reversed",
+              "match": [
+                "4/5, 7/15, 2/5"
+              ]
+            },
+            {
+              "misconceptionId": "by_looks",
+              "match": [
+                "2/5, 4/5, 7/15",
+                "4/5, 2/5, 7/15"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa6_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali lines up fraction strips, starting with the shortest strip. All the strips are parts of the same whole. Which order should he use?",
+            "options": [
+              "1/6, 2/3, 4/9",
+              "2/3, 4/9, 1/6",
+              "1/6, 4/9, 2/3",
+              "2/3, 1/6, 4/9"
+            ]
+          },
+          "acceptedAnswers": [
+            "1/6, 4/9, 2/3"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "reversed",
+              "match": [
+                "2/3, 4/9, 1/6"
+              ]
+            },
+            {
+              "misconceptionId": "by_looks",
+              "match": [
+                "1/6, 2/3, 4/9",
+                "2/3, 1/6, 4/9"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "9/4, 7/6, 11/8"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: recognises improper fractions.",
+        "source": "Mathematics Year 4 SK (DLP) Unit 2: Fractions, Decimals and Percentages (page not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "has_proper",
+          "match": [
+            "4/9, 6/7, 8/11",
+            "9/4, 6/7, 11/8"
+          ],
+          "hint": "At least one fraction there is less than a whole. Check every top number against its bottom number."
+        },
+        {
+          "misconceptionId": "mixed_numbers",
+          "match": [
+            "1 1/4, 1 1/6, 1 3/8"
+          ],
+          "hint": "Those have a whole number beside a fraction. That kind has a different name."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "For each fraction, compare the top number with the bottom number. Which is bigger?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva puts improper fractions in a red box. Which set of cards goes in the red box?",
+            "options": [
+              "8/5, 11/9, 7/2",
+              "5/8, 9/11, 2/7",
+              "1 3/5, 1 2/9, 3 1/2",
+              "8/5, 9/11, 7/2"
+            ]
+          },
+          "acceptedAnswers": [
+            "8/5, 11/9, 7/2"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "has_proper",
+              "match": [
+                "5/8, 9/11, 2/7",
+                "8/5, 9/11, 7/2"
+              ]
+            },
+            {
+              "misconceptionId": "mixed_numbers",
+              "match": [
+                "1 3/5, 1 2/9, 3 1/2"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah circles improper fractions in her book. In which group should she circle every number?",
+            "options": [
+              "1 1/3, 1 5/6, 1 3/8",
+              "3/4, 6/11, 8/13",
+              "4/3, 11/6, 13/8",
+              "4/3, 6/11, 13/8"
+            ]
+          },
+          "acceptedAnswers": [
+            "4/3, 11/6, 13/8"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "has_proper",
+              "match": [
+                "3/4, 6/11, 8/13",
+                "4/3, 6/11, 13/8"
+              ]
+            },
+            {
+              "misconceptionId": "mixed_numbers",
+              "match": [
+                "1 1/3, 1 5/6, 1 3/8"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "13",
+        "thirteen",
+        "13 quarters",
+        "thirteen quarters"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: reads a picture described in words and counts all the equal parts.",
+        "source": "Mathematics Year 4 SK (DLP) Unit 2: Fractions, Decimals and Percentages (page not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "forgot_extra",
+          "match": [
+            "12",
+            "twelve"
+          ],
+          "hint": "You counted the full shapes only. There are some extra parts to add."
+        },
+        {
+          "misconceptionId": "counted_shapes",
+          "match": [
+            "4",
+            "four"
+          ],
+          "hint": "You added the full shapes, not the parts inside them. How many parts does each full shape have?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Draw the picture. Count every part in the full shapes, then the extra parts."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb2_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "On a table there are 2 whole pizzas and 3 extra slices. Every whole pizza has 8 equal slices, and all the slices are the same size. How many slices are there in all? Type only the number."
+          },
+          "acceptedAnswers": [
+            "19",
+            "nineteen",
+            "19 slices",
+            "nineteen slices"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "forgot_extra",
+              "match": [
+                "16",
+                "sixteen"
+              ]
+            },
+            {
+              "misconceptionId": "counted_shapes",
+              "match": [
+                "5",
+                "five"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb2_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Mei Ling colours 4 full paper strips and 5 parts of the next strip. Each strip has 6 equal parts. How many sixths does she colour? Type only the number."
+          },
+          "acceptedAnswers": [
+            "29",
+            "twenty-nine",
+            "twenty nine",
+            "29 sixths",
+            "twenty-nine sixths",
+            "twenty nine sixths"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "forgot_extra",
+              "match": [
+                "24",
+                "twenty-four",
+                "twenty four"
+              ]
+            },
+            {
+              "misconceptionId": "counted_shapes",
+              "match": [
+                "9",
+                "nine"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb3",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "3 2/5"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: writes a picture described in words as a mixed number.",
+        "source": "Mathematics Year 4 SK (DLP) Unit 2: Fractions, Decimals and Percentages (page not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "mixed_up_places",
+          "match": [
+            "2 3/5",
+            "5 2/3"
+          ],
+          "hint": "The right numbers are there, but some are in the wrong places. Which number tells how many wholes are full?"
+        },
+        {
+          "misconceptionId": "wrong_left_over",
+          "match": [
+            "3 1/5"
+          ],
+          "hint": "The whole number is right. Count again how many parts are left over."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "How many full groups can you make? How many parts are left? How many parts make a whole?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Each chocolate bar breaks into 6 equal pieces. Ali has 25 pieces. Which answer shows his chocolate bars as a mixed number?",
+            "options": [
+              "4 1/6",
+              "1 4/6",
+              "6 1/4",
+              "4 2/6"
+            ]
+          },
+          "acceptedAnswers": [
+            "4 1/6"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "mixed_up_places",
+              "match": [
+                "1 4/6",
+                "6 1/4"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_left_over",
+              "match": [
+                "4 2/6"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "A cake is cut into 8 equal slices, and all the cakes are the same size. Guests eat 29 slices at a party. Which answer tells how many cakes they eat, as a mixed number?",
+            "options": [
+              "5 3/8",
+              "8 3/5",
+              "3 1/8",
+              "3 5/8"
+            ]
+          },
+          "acceptedAnswers": [
+            "3 5/8"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "mixed_up_places",
+              "match": [
+                "5 3/8",
+                "8 3/5"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_left_over",
+              "match": [
+                "3 1/8"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb4",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "11/4",
+        "11 / 4",
+        "11/ 4",
+        "11 /4"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: changes a mixed number into an improper fraction.",
+        "source": "Mathematics Year 4 SK (DLP) Unit 2: Fractions, Decimals and Percentages (page not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "only_added",
+          "match": [
+            "5/4"
+          ],
+          "hint": "You added the whole number to the top. First find how many parts are in the wholes."
+        },
+        {
+          "misconceptionId": "joined_digits",
+          "match": [
+            "23/4"
+          ],
+          "hint": "You put the digits side by side. The whole number must be changed into parts first."
+        },
+        {
+          "misconceptionId": "forgot_top",
+          "match": [
+            "8/4"
+          ],
+          "hint": "You changed the wholes into parts. Now add the parts that were already on top."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "How many parts are in the wholes? Add the extra parts, and keep the bottom number."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb4_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Siva has 2 4/5 litres of juice. Write this amount as an improper fraction (example format: 13/9)."
+          },
+          "acceptedAnswers": [
+            "14/5",
+            "14 / 5",
+            "14/ 5",
+            "14 /5",
+            "14/5 litres",
+            "14/5 l",
+            "14/5 liters"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "only_added",
+              "match": [
+                "6/5"
+              ]
+            },
+            {
+              "misconceptionId": "joined_digits",
+              "match": [
+                "24/5"
+              ]
+            },
+            {
+              "misconceptionId": "forgot_top",
+              "match": [
+                "10/5"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb4_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "A string is 3 1/5 m long. Change the mixed number into an improper fraction (example format: 13/9)."
+          },
+          "acceptedAnswers": [
+            "16/5",
+            "16 / 5",
+            "16/ 5",
+            "16 /5",
+            "16/5 m",
+            "16/5m",
+            "16/5 metres",
+            "16/5 meters"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "only_added",
+              "match": [
+                "4/5"
+              ]
+            },
+            {
+              "misconceptionId": "joined_digits",
+              "match": [
+                "31/5"
+              ]
+            },
+            {
+              "misconceptionId": "forgot_top",
+              "match": [
+                "15/5"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb5",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "3 3/4",
+        "3 3 / 4",
+        "3 3/ 4",
+        "3 3 /4",
+        "3 and 3/4",
+        "3 and 3 / 4",
+        "3 and 3/ 4",
+        "3 and 3 /4",
+        "3  3/4",
+        "3 & 3/4",
+        "3-3/4",
+        "3 + 3/4",
+        "3¾",
+        "3 ¾"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: changes an improper fraction into a mixed number.",
+        "source": "Mathematics Year 4 SK (DLP) Unit 2: Fractions, Decimals and Percentages (page not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "forgot_whole",
+          "match": [
+            "3/4"
+          ],
+          "hint": "You wrote only the part that is left over. How many full wholes are there as well?"
+        },
+        {
+          "misconceptionId": "left_too_many",
+          "match": [
+            "2 7/4"
+          ],
+          "hint": "There are still enough parts left to make another whole. Divide again."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "How many full groups of the bottom number are in the top number? What is the remainder?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb5_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Aisyah cycles 23/5 km. Change this distance into a mixed number (example format: 7 2/9)."
+          },
+          "acceptedAnswers": [
+            "4 3/5",
+            "4 3 / 5",
+            "4 3/ 5",
+            "4 3 /5",
+            "4 and 3/5",
+            "4 and 3 / 5",
+            "4 and 3/ 5",
+            "4 and 3 /5",
+            "4  3/5",
+            "4 & 3/5",
+            "4-3/5",
+            "4 + 3/5",
+            "4⅗",
+            "4 ⅗",
+            "4 3/5 km",
+            "4 3/5km"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "forgot_whole",
+              "match": [
+                "3/5"
+              ]
+            },
+            {
+              "misconceptionId": "left_too_many",
+              "match": [
+                "3 8/5"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb5_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "A tailor uses 19/4 m of cloth. Write the length as a mixed number (example format: 7 2/9)."
+          },
+          "acceptedAnswers": [
+            "4 3/4",
+            "4 3 / 4",
+            "4 3/ 4",
+            "4 3 /4",
+            "4 and 3/4",
+            "4 and 3 / 4",
+            "4 and 3/ 4",
+            "4 and 3 /4",
+            "4  3/4",
+            "4 & 3/4",
+            "4-3/4",
+            "4 + 3/4",
+            "4¾",
+            "4 ¾",
+            "4 3/4 m",
+            "4 3/4m"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "forgot_whole",
+              "match": [
+                "3/4"
+              ]
+            },
+            {
+              "misconceptionId": "left_too_many",
+              "match": [
+                "3 7/4"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb6",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Siva has the longer rope."
+      ],
+      "tutorNote": {
+        "rationale": "Part B: compares a mixed number with an improper fraction.",
+        "source": "Mathematics Year 4 SK (DLP) Unit 2: Fractions, Decimals and Percentages (page not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "picked_wrong",
+          "match": [
+            "Ali has the longer rope."
+          ],
+          "hint": "Change the mixed number into an improper fraction. Then compare the two top numbers again."
+        },
+        {
+          "misconceptionId": "wrong_same",
+          "match": [
+            "The ropes have the same length."
+          ],
+          "hint": "Do not decide by how the numbers look. Put both in the same form and check the top numbers."
+        },
+        {
+          "misconceptionId": "thought_impossible",
+          "match": [
+            "The ropes cannot be compared."
+          ],
+          "hint": "These two kinds of number can be compared. What can you change first?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Change the mixed number into an improper fraction. Then look at the top numbers."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb6_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling pours 11/5 litres of water into a tank. Aisyah pours 1 4/5 litres into another tank. Which statement is true?",
+            "options": [
+              "Mei Ling pours more water.",
+              "Aisyah pours more water.",
+              "They pour the same amount of water.",
+              "The amounts cannot be compared."
+            ]
+          },
+          "acceptedAnswers": [
+            "Mei Ling pours more water."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "picked_wrong",
+              "match": [
+                "Aisyah pours more water."
+              ]
+            },
+            {
+              "misconceptionId": "wrong_same",
+              "match": [
+                "They pour the same amount of water."
+              ]
+            },
+            {
+              "misconceptionId": "thought_impossible",
+              "match": [
+                "The amounts cannot be compared."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb6_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "A cat has a mass of 13/3 kg. A rabbit has a mass of 3 2/3 kg. Which statement about their masses is right?",
+            "options": [
+              "The rabbit is heavier.",
+              "The masses cannot be compared.",
+              "They have the same mass.",
+              "The cat is heavier."
+            ]
+          },
+          "acceptedAnswers": [
+            "The cat is heavier."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "picked_wrong",
+              "match": [
+                "The rabbit is heavier."
+              ]
+            },
+            {
+              "misconceptionId": "wrong_same",
+              "match": [
+                "They have the same mass."
+              ]
+            },
+            {
+              "misconceptionId": "thought_impossible",
+              "match": [
+                "The masses cannot be compared."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch1",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "Blue, red, green"
+      ],
+      "tutorNote": {
+        "rationale": "Mixes A and B: orders mixed numbers and improper fractions with different denominators.",
+        "source": "Mathematics Year 4 SK (DLP) Unit 2: Fractions, Decimals and Percentages (page not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "reversed",
+          "match": [
+            "Green, red, blue"
+          ],
+          "hint": "Your order runs the wrong way. Read again where the list must start."
+        },
+        {
+          "misconceptionId": "mixed_up_middle",
+          "match": [
+            "Red, blue, green",
+            "Blue, green, red"
+          ],
+          "hint": "Some of your order is not right yet. Write every amount with the same denominator and check again."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Turn all of them into improper fractions with the same denominator. Then order the top numbers."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "At a stall there are 2 1/3 litres of mango juice, 5/2 litres of lime juice and 13/6 litres of apple juice. Which order starts with the smallest amount?",
+            "options": [
+              "Mango, apple, lime",
+              "Lime, mango, apple",
+              "Apple, lime, mango",
+              "Apple, mango, lime"
+            ]
+          },
+          "acceptedAnswers": [
+            "Apple, mango, lime"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "reversed",
+              "match": [
+                "Lime, mango, apple"
+              ]
+            },
+            {
+              "misconceptionId": "mixed_up_middle",
+              "match": [
+                "Mango, apple, lime",
+                "Apple, lime, mango"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "From home, it is 5/2 km to the market, 9/4 km to the park and 2 3/8 km to the school. Which order goes from the nearest place to the farthest place?",
+            "options": [
+              "Market, school, park",
+              "Park, school, market",
+              "School, park, market",
+              "Park, market, school"
+            ]
+          },
+          "acceptedAnswers": [
+            "Park, school, market"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "reversed",
+              "match": [
+                "Market, school, park"
+              ]
+            },
+            {
+              "misconceptionId": "mixed_up_middle",
+              "match": [
+                "School, park, market",
+                "Park, market, school"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch2",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "14",
+        "fourteen",
+        "14 pieces",
+        "fourteen pieces"
+      ],
+      "tutorNote": {
+        "rationale": "Mixes A and B: turns a mixed number into an improper fraction with a new denominator.",
+        "source": "Mathematics Year 4 SK (DLP) Unit 2: Fractions, Decimals and Percentages (page not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "old_size",
+          "match": [
+            "7",
+            "seven"
+          ],
+          "hint": "You counted parts of the old size. Each of those parts must still be cut into smaller ones."
+        },
+        {
+          "misconceptionId": "wholes_only",
+          "match": [
+            "12",
+            "twelve"
+          ],
+          "hint": "You counted only the parts from the full wholes. Remember the fraction part too."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "How many small parts are in a whole? Count the parts for the wholes, then for the fraction part."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch2_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Ali has 2 2/3 metres of tape. He cuts it into short strips that are each 1/6 m long. How many strips does he make? Type only the number."
+          },
+          "acceptedAnswers": [
+            "16",
+            "sixteen",
+            "16 strips",
+            "sixteen strips"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "old_size",
+              "match": [
+                "8",
+                "eight"
+              ]
+            },
+            {
+              "misconceptionId": "wholes_only",
+              "match": [
+                "12",
+                "twelve"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch2_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "There are 2 3/4 litres of soup in a pot. A small bowl holds 1/8 litre. How many small bowls can be filled? Type only the number."
+          },
+          "acceptedAnswers": [
+            "22",
+            "twenty-two",
+            "twenty two",
+            "22 bowls",
+            "twenty-two bowls",
+            "twenty two bowls"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "old_size",
+              "match": [
+                "11",
+                "eleven"
+              ]
+            },
+            {
+              "misconceptionId": "wholes_only",
+              "match": [
+                "16",
+                "sixteen"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch3",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "She is wrong. Siva walked farther."
+      ],
+      "tutorNote": {
+        "rationale": "Mixes A and B: checks a claim by comparing a mixed number and an improper fraction.",
+        "source": "Mathematics Year 4 SK (DLP) Unit 2: Fractions, Decimals and Percentages (page not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "trusted_or_doubted",
+          "match": [
+            "She is right. She walked farther."
+          ],
+          "hint": "Check the speaker again. Write both amounts with the same denominator and compare the top numbers."
+        },
+        {
+          "misconceptionId": "thought_same",
+          "match": [
+            "She is wrong. The distances are equal."
+          ],
+          "hint": "The amounts are very close, but they are not equal. Use a denominator that works for both."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Change the mixed number into an improper fraction. Then give both fractions the same denominator."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali collects 9/4 litres of rainwater. Aisyah collects 2 1/8 litres. Ali says, \"I collected more than Aisyah.\" Which statement is true?",
+            "options": [
+              "He is wrong. Aisyah collected more.",
+              "He is wrong. The amounts are equal.",
+              "He is right. He collected more."
+            ]
+          },
+          "acceptedAnswers": [
+            "He is right. He collected more."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "trusted_or_doubted",
+              "match": [
+                "He is wrong. Aisyah collected more."
+              ]
+            },
+            {
+              "misconceptionId": "thought_same",
+              "match": [
+                "He is wrong. The amounts are equal."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva uses 8/3 tins of paint. Mei Ling uses 2 7/9 tins of the same size. Siva says, \"I used more paint.\" Which statement is right?",
+            "options": [
+              "He is wrong. Mei Ling used more paint.",
+              "He is right. He used more paint.",
+              "He is wrong. The amounts are equal."
+            ]
+          },
+          "acceptedAnswers": [
+            "He is wrong. Mei Ling used more paint."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "trusted_or_doubted",
+              "match": [
+                "He is right. He used more paint."
+              ]
+            },
+            {
+              "misconceptionId": "thought_same",
+              "match": [
+                "He is wrong. The amounts are equal."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz1",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "Aisyah has watered more."
+      ],
+      "tutorNote": {
+        "rationale": "Uses Part A in a new situation: compares two fractions when both must be renamed.",
+        "source": "Mathematics Year 4 SK (DLP) Unit 2: Fractions, Decimals and Percentages (page not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "picked_smaller",
+          "match": [
+            "Ali has watered more."
+          ],
+          "hint": "Check your new top numbers. Did you multiply the top and the bottom of each fraction?"
+        },
+        {
+          "misconceptionId": "thought_same",
+          "match": [
+            "They have watered the same amount."
+          ],
+          "hint": "The amounts are not equal. Rename both fractions with the same denominator to see the difference."
+        },
+        {
+          "misconceptionId": "thought_impossible",
+          "match": [
+            "The amounts cannot be compared."
+          ],
+          "hint": "You can compare them after a small change. What must be the same first?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Rename both fractions with the same denominator. Then compare the top numbers."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Two phones are the same model. The black phone is 3/4 charged and the white phone is 7/10 charged. Which statement is true?",
+            "options": [
+              "The white phone has more charge.",
+              "The black phone has more charge.",
+              "The phones have the same charge.",
+              "The charges cannot be compared."
+            ]
+          },
+          "acceptedAnswers": [
+            "The black phone has more charge."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "picked_smaller",
+              "match": [
+                "The white phone has more charge."
+              ]
+            },
+            {
+              "misconceptionId": "thought_same",
+              "match": [
+                "The phones have the same charge."
+              ]
+            },
+            {
+              "misconceptionId": "thought_impossible",
+              "match": [
+                "The charges cannot be compared."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva and Mei Ling fold the same number of paper cranes. After lunch, Siva has finished 1/2 of his and Mei Ling has finished 4/7 of hers. Which statement is right?",
+            "options": [
+              "Mei Ling has finished more.",
+              "Siva has finished more.",
+              "They have finished the same number.",
+              "The amounts cannot be compared."
+            ]
+          },
+          "acceptedAnswers": [
+            "Mei Ling has finished more."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "picked_smaller",
+              "match": [
+                "Siva has finished more."
+              ]
+            },
+            {
+              "misconceptionId": "thought_same",
+              "match": [
+                "They have finished the same number."
+              ]
+            },
+            {
+              "misconceptionId": "thought_impossible",
+              "match": [
+                "The amounts cannot be compared."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz2",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "13/4"
+      ],
+      "tutorNote": {
+        "rationale": "Uses Part B in a new situation: compares improper fractions and mixed numbers with a whole number.",
+        "source": "Mathematics Year 4 SK (DLP) Unit 2: Fractions, Decimals and Percentages (page not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "big_digits",
+          "match": [
+            "11/4",
+            "8/3"
+          ],
+          "hint": "The digits may look big, but the amount is still too small. How many full wholes does it make?"
+        },
+        {
+          "misconceptionId": "just_below",
+          "match": [
+            "2 5/6"
+          ],
+          "hint": "Look at the whole number in that mixed number. Does it reach the amount that is needed?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Work out how many full wholes each choice has. Is there a little more than you need?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "A fish tank needs MORE than 2 litres of water. Which one of these amounts, in litres, is enough?",
+            "options": [
+              "11/5",
+              "9/5",
+              "1 7/8",
+              "5/3"
+            ]
+          },
+          "acceptedAnswers": [
+            "11/5"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "big_digits",
+              "match": [
+                "9/5",
+                "5/3"
+              ]
+            },
+            {
+              "misconceptionId": "just_below",
+              "match": [
+                "1 7/8"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mum must use MORE than 4 cups of rice for a party. Which one of these amounts, in cups, should she choose?",
+            "options": [
+              "15/4",
+              "3 4/5",
+              "11/3",
+              "14/3"
+            ]
+          },
+          "acceptedAnswers": [
+            "14/3"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "big_digits",
+              "match": [
+                "15/4",
+                "11/3"
+              ]
+            },
+            {
+              "misconceptionId": "just_below",
+              "match": [
+                "3 4/5"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz3",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "17",
+        "seventeen",
+        "17 scoops",
+        "seventeen scoops"
+      ],
+      "tutorNote": {
+        "rationale": "Uses Part B in a new situation: changes a mixed number into a number of equal parts.",
+        "source": "Mathematics Year 4 SK (DLP) Unit 2: Fractions, Decimals and Percentages (page not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "only_added",
+          "match": [
+            "7",
+            "seven"
+          ],
+          "hint": "You added the whole number to the top number. How many scoops fill each whole?"
+        },
+        {
+          "misconceptionId": "wholes_only",
+          "match": [
+            "12",
+            "twelve"
+          ],
+          "hint": "You counted the scoops for the wholes only. Some more are needed for the fraction part."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "How many small scoops make a whole? Use that for the wholes, then add the rest."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz3_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "A bucket holds 3 3/8 litres of sand. Ali fills it with a scoop that holds 1/8 litre. How many full scoops fill the bucket? Type only the number."
+          },
+          "acceptedAnswers": [
+            "27",
+            "twenty-seven",
+            "twenty seven",
+            "27 scoops",
+            "twenty-seven scoops",
+            "twenty seven scoops"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "only_added",
+              "match": [
+                "6",
+                "six"
+              ]
+            },
+            {
+              "misconceptionId": "wholes_only",
+              "match": [
+                "24",
+                "twenty-four",
+                "twenty four"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz3_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Grandma feeds her chickens 3 2/7 kg of corn in a week. Her scoop holds 1/7 kg. How many full scoops does she use in the week? Type only the number."
+          },
+          "acceptedAnswers": [
+            "23",
+            "twenty-three",
+            "twenty three",
+            "23 scoops",
+            "twenty-three scoops",
+            "twenty three scoops"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "only_added",
+              "match": [
+                "5",
+                "five"
+              ]
+            },
+            {
+              "misconceptionId": "wholes_only",
+              "match": [
+                "21",
+                "twenty-one",
+                "twenty one"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz4",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "He practised longest on Tuesday."
+      ],
+      "tutorNote": {
+        "rationale": "Uses Parts A and B in a new situation: finds the largest of mixed and improper amounts.",
+        "source": "Mathematics Year 4 SK (DLP) Unit 2: Fractions, Decimals and Percentages (page not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "picked_other",
+          "match": [
+            "He practised longest on Monday.",
+            "He practised longest on Wednesday."
+          ],
+          "hint": "Rename all the amounts with the same denominator and look for the largest top number."
+        },
+        {
+          "misconceptionId": "thought_same",
+          "match": [
+            "He practised the same time each day."
+          ],
+          "hint": "The amounts are close, but not equal. Give them all the same denominator and look again."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Change every amount into an improper fraction with the same denominator. Which top number is largest?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "At the market, a papaya has a mass of 5/4 kg, a melon 1 3/8 kg and a pineapple 3/2 kg. Which statement is true?",
+            "options": [
+              "The papaya is the heaviest.",
+              "The pineapple is the heaviest.",
+              "The melon is the heaviest.",
+              "All the fruits have the same mass."
+            ]
+          },
+          "acceptedAnswers": [
+            "The pineapple is the heaviest."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "picked_other",
+              "match": [
+                "The papaya is the heaviest.",
+                "The melon is the heaviest."
+              ]
+            },
+            {
+              "misconceptionId": "thought_same",
+              "match": [
+                "All the fruits have the same mass."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah grows bean plants. The first is 4/3 m tall, the second is 11/9 m tall and the third is 1 4/9 m tall. Which statement is right?",
+            "options": [
+              "The third plant is the tallest.",
+              "The first plant is the tallest.",
+              "The second plant is the tallest.",
+              "All the plants have the same height."
+            ]
+          },
+          "acceptedAnswers": [
+            "The third plant is the tallest."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "picked_other",
+              "match": [
+                "The first plant is the tallest.",
+                "The second plant is the tallest."
+              ]
+            },
+            {
+              "misconceptionId": "thought_same",
+              "match": [
+                "All the plants have the same height."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "tb1",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "open_reflection"
+      ],
+      "tutorNote": {
+        "rationale": "Teach-back: the child explains the chapter in their own words.",
+        "source": "Mathematics Year 4 SK (DLP) Unit 2: Fractions, Decimals and Percentages (page not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Great effort! Pretend you are teaching a younger child. Choose your own numbers and say each step in order."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "tb1_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Explain in your own words how to change a mixed number into an improper fraction.",
+            "clarification": "Choose your own mixed number. Say what you multiply, what you add, and what stays the same."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "tb1_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Explain in your own words what an improper fraction is and how it can become a mixed number.",
+            "clarification": "You can talk about pizzas or cakes. Say how you find the whole number and what you do with the parts that are left."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "rv1",
+      "tag": "retention",
+      "acceptedAnswers": [
+        "6 2/5 is bigger than 6 3/10."
+      ],
+      "tutorNote": {
+        "rationale": "Review: mixes comparing fractions with different denominators and mixed numbers.",
+        "source": "Mathematics Year 4 SK (DLP) Unit 2: Fractions, Decimals and Percentages (page not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_change",
+          "match": [
+            "6 2/5 is equal to 8/5."
+          ],
+          "hint": "Change the mixed number into an improper fraction again. Multiply first, then add."
+        },
+        {
+          "misconceptionId": "wrong_whole",
+          "match": [
+            "6 2/5 is smaller than 6."
+          ],
+          "hint": "A mixed number is its whole number and a bit more. Think where it sits on a number line."
+        },
+        {
+          "misconceptionId": "wrong_name",
+          "match": [
+            "6 2/5 is an improper fraction."
+          ],
+          "hint": "Check the name. What do we call a whole number and a fraction written together?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Test each sentence by itself. Rename the fractions if the denominators are different."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "rv1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali writes some sentences about a mixed number. Which sentence is true?",
+            "options": [
+              "4 2/3 is smaller than 4 7/9.",
+              "4 2/3 is equal to 6/3.",
+              "4 2/3 is bigger than 5.",
+              "4 2/3 is a proper fraction."
+            ]
+          },
+          "acceptedAnswers": [
+            "4 2/3 is smaller than 4 7/9."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_change",
+              "match": [
+                "4 2/3 is equal to 6/3."
+              ]
+            },
+            {
+              "misconceptionId": "wrong_whole",
+              "match": [
+                "4 2/3 is bigger than 5."
+              ]
+            },
+            {
+              "misconceptionId": "wrong_name",
+              "match": [
+                "4 2/3 is a proper fraction."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "rv1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling checks her maths notes. Only one note is right. Which statement should she keep?",
+            "options": [
+              "5 3/4 is an improper fraction.",
+              "5 3/4 is equal to 8/4.",
+              "5 3/4 is bigger than 6.",
+              "5 3/4 is bigger than 5 1/8."
+            ]
+          },
+          "acceptedAnswers": [
+            "5 3/4 is bigger than 5 1/8."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_change",
+              "match": [
+                "5 3/4 is equal to 8/4."
+              ]
+            },
+            {
+              "misconceptionId": "wrong_whole",
+              "match": [
+                "5 3/4 is bigger than 6."
+              ]
+            },
+            {
+              "misconceptionId": "wrong_name",
+              "match": [
+                "5 3/4 is an improper fraction."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

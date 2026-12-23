@@ -98,7 +98,7 @@ const wrong=item=>item.prompt.options?.find(x=>x!==answer(item))??'unknown'
 
 test('schema, nested leak, duplicate JSON keys and Chinese review flags',()=>{
   assert.throws(()=>parseUnique('{"x":1,"\\u0078":2}'))
-  const {l,p}=structuredClone(pairs[1])
+  const {l,p}=structuredClone(pairs.find(x=>x.l.lessonId==='j_zh_01'))
   l.widgets[0].params.acceptedAnswers=[]
   assert.throws(()=>validatePair(l,p))
   delete l.widgets[0].params.acceptedAnswers
@@ -126,7 +126,7 @@ test('internal sync requires service scope, no browser origin or cookie',async t
   assert.equal((await call({Authorization:'Bearer incorrect'})).status,401)
   assert.deepEqual(await (await call()).json(),{claimed:0,sent:0,deferred:0})
 })
-test('all 1776 rendered prompts use only the selected fields and options',async()=>{
+test('all 2064 rendered prompts use only the selected fields and options',async()=>{
   let count=0
   const secret=crypto.randomUUID()
   for(const {l,p} of pairs) for(const base of l.questions) {
@@ -151,7 +151,7 @@ test('all 1776 rendered prompts use only the selected fields and options',async(
       count++
     }
   }
-  assert.equal(count,1776) // R22: +120 questions × 3 versions (five chapter 2 lessons)
+  assert.equal(count,2064) // R23: +96 questions × 3 versions (four more chapter 2 lessons)
 })
 test('expiry, stale account tab, and replay after a lost receipt',async t=>{
   const {api,login,sql,env,passTb}=fixture(t)
@@ -365,7 +365,7 @@ test('F-06: SYNC_TOKEN requires >= 32 chars and runtime grading enforces reviewe
   const res=await grade(q,answer(q,false),time)
   assert.equal(res.correct,false)
 })
-test('Phase 2A: all 592 pilot prompts include visuals and BM/Chinese prompts include leak-free support',async()=>{
+test('Phase 2A: all 688 pilot prompts include visuals and BM/Chinese prompts include leak-free support',async()=>{
   const secret=crypto.randomUUID()
   let visuals=0, langSupport=0
   for(const {l,p} of pairs) for(const base of l.questions) {
@@ -382,8 +382,8 @@ test('Phase 2A: all 592 pilot prompts include visuals and BM/Chinese prompts inc
       langSupport++
     }
   }
-  assert.equal(visuals,592)
-  assert.equal(langSupport,264)
+  assert.equal(visuals,688)
+  assert.equal(langSupport,288)
 })
 test('Phase 2B: adaptive stretch unlocks at >=75% first-try accuracy, skips below 75%, and returns blocks',async t=>{
   // Phase 2B: adaptive stretch unlocks at >=75% first-try accuracy, skips below 75%, and returns blocks
@@ -450,7 +450,7 @@ test('Phase 2B: adaptive stretch unlocks at >=75% first-try accuracy, skips belo
     assert.equal((await work(day2)).role,'transfer')
   }
 })
-test('Demo preview endpoint is disabled by default, requires parent auth when enabled, returns 592 shuffled public questions, and leaks zero private fields',async t=>{
+test('Demo preview endpoint is disabled by default, requires parent auth when enabled, returns 688 shuffled public questions, and leaks zero private fields',async t=>{
   const {api,env}=fixture(t)
   env.PARENT_PASSCODE='112233'
   await api('demo/lessons',undefined,404)
@@ -464,9 +464,9 @@ test('Demo preview endpoint is disabled by default, requires parent auth when en
   const demoResp=await worker.fetch(new Request(origin+'/api/demo/lessons',{headers:{Cookie:pCookie}}),env)
   assert.equal(demoResp.status,200)
   const res=await demoResp.json()
-  assert.equal(res.lessons.length,26)
+  assert.equal(res.lessons.length,30)
   const totalQs=res.lessons.reduce((sum,l)=>sum+l.questions.length,0)
-  assert.equal(totalQs,592)
+  assert.equal(totalQs,688)
   let choiceCount=0, movedCount=0
   for(const l of res.lessons){
     // R16: grouped by role; a chapter has 3 warm-ups, 12 practice, 3 challenges, 5 quiz/teach-back, 1 review (Life Quest 2/8/3/2/1)
@@ -590,7 +590,7 @@ test('Upgrade 3E: Private Textbook Library requires auth, scopes by yearLevel, l
   assert.equal(johnLib.yearLevel,'Standard 4')
   assert.match(johnLib.vaultUrl,/drive\.google\.com\/drive\/folders\//)
   assert.ok(johnLib.entries.every(e=>e.yearLevel==='Standard 4'))
-  for(const lid of ['j_math_01','j_sci_01','j_zh_01','j_eng_01','j_sej_01','j_bm_01','j_rbt_01','j_bm_02','j_sci_02','j_zh_02']){
+  for(const lid of ['j_math_01','j_sci_01','j_zh_01','j_eng_01','j_sej_01','j_bm_01','j_rbt_01','j_bm_02','j_sci_02','j_zh_02','j_math_02','j_eng_02']){
     assert.ok(johnLib.entries.some(e=>e.lessonIds.includes(lid)),`Missing library chapter for ${lid}`)
   }
   // Joseph gets Tingkatan 1 chapters + Joseph Drive vault only
@@ -599,7 +599,7 @@ test('Upgrade 3E: Private Textbook Library requires auth, scopes by yearLevel, l
   assert.equal(josephLib.yearLevel,'Tingkatan 1')
   assert.notEqual(josephLib.vaultUrl,johnLib.vaultUrl)
   assert.ok(josephLib.entries.every(e=>e.yearLevel==='Tingkatan 1'))
-  for(const lid of ['s_math_01','s_sci_01','s_bm_01','s_zh_01','s_geo_01','s_sej_01','s_sej_02','s_rbt_01','s_ask_01','s_eng_01','s_sci_02','s_zh_02']){
+  for(const lid of ['s_math_01','s_sci_01','s_bm_01','s_zh_01','s_geo_01','s_sej_01','s_sej_02','s_rbt_01','s_ask_01','s_eng_01','s_sci_02','s_zh_02','s_math_02','s_geo_02']){
     assert.ok(josephLib.entries.some(e=>e.lessonIds.includes(lid)),`Missing library chapter for ${lid}`)
   }
   // Demo endpoint requires parent auth and never leaks private Drive vault URLs
@@ -2153,7 +2153,7 @@ test('R16 tutor steps: every Part A / Part B tutor card is a full explanation an
       cards++
     }
   }
-  assert.equal(cards,52)
+  assert.equal(cards,60)
 })
 test('R17 tutor before practice: each part opens with its tutor step, and old practice comes after Part B',async t=>{
   // Data: in every lesson the practice served first is pa1 (Part A tutor), Part B starts at pb1 after all of Part A,
@@ -2613,15 +2613,19 @@ test('R21 typed answers in s_zh_01 and s_sej_02: every fair form is right on the
 
 // R22: chapter 2 lessons (j_bm_02, j_sci_02, s_sci_02, j_zh_02, s_zh_02).
 const R22=['j_bm_02','j_sci_02','s_sci_02','j_zh_02','s_zh_02']
-test('R22 no choice question of the new lessons, base or retry, can be turned into a typed one',()=>{
-  for(const id of R22){
+// R23: Monday's four chapter 2 lessons go through the same checks.
+const R23=['j_math_02','j_eng_02','s_math_02','s_geo_02']
+test('R22/R23 no choice question of the chapter 2 lessons, base or retry, can be turned into a typed one',()=>{
+  // English and Geografi are secondary subjects: the app never turns their choice questions into typed ones.
+  for(const id of [...R22,...R23].filter(id=>!isSecondarySubject(pairs.find(x=>x.l.lessonId===id).l.subject))){
     const {l,p}=pairs.find(x=>x.l.lessonId===id)
     for(const q of l.questions) for(const pr of [q.prompt,...p.questions.find(k=>k.questionId===q.questionId).retryVariants.map(v=>v.prompt)])
       assert.equal(isFitbEligible(pr),false,`${id} ${q.questionId}: ${pr.text}`)
   }
 })
-// Walk 29, 30 and 31 December for both boys: a week earlier they stop with ONE question of chapter 1 left.
+// Walk 28, 29, 30 and 31 December for both boys: a week earlier they stop with ONE question of chapter 1 left.
 for(const [who,date,ch1,ch2] of [
+  ['john','2026-12-28','j_math_01','j_math_02'],['john','2026-12-28','j_eng_01','j_eng_02'],['joseph','2026-12-28','s_math_01','s_math_02'],['joseph','2026-12-28','s_geo_01','s_geo_02'],
   ['john','2026-12-29','j_bm_01','j_bm_02'],['john','2026-12-30','j_sci_01','j_sci_02'],['john','2026-12-31','j_zh_01','j_zh_02'],
   ['joseph','2026-12-29','s_sej_01','s_sej_02'],['joseph','2026-12-30','s_sci_01','s_sci_02'],['joseph','2026-12-31','s_zh_01','s_zh_02'],
 ]) for(const slips of [false,true]) test(`R22 walk ${who} ${date} from one question left in ${ch1}${slips?', with misses':''}`,async t=>{
@@ -2651,7 +2655,11 @@ for(const [who,date,ch1,ch2] of [
   const before=new Set(d1.seen.map(s=>`${s.lesson}:${s.q}`))
   const d2=await go(at,null,slips)
   assert.equal(d2.ended,true,'the day ends')
-  const order=[...new Set(d2.seen.map(s=>s.lesson))], runs=d2.seen.map(s=>s.lesson).filter((x,i,a)=>x!==a[i-1])
+  // R23: reviews that are due come first, before any other work; after them each chapter is one unbroken run.
+  const isReview=s=>pairs.find(x=>x.l.lessonId===s.lesson).l.questions.find(k=>k.questionId===s.q).role==='retention'
+  const work=d2.seen.filter(s=>!isReview(s))
+  assert.deepEqual(d2.seen.slice(d2.seen.length-work.length),work,'every review comes before the other work')
+  const order=[...new Set(work.map(s=>s.lesson))], runs=work.map(s=>s.lesson).filter((x,i,a)=>x!==a[i-1])
   // Chapter 1 gives its one question left plus, a week later, one review: never the same review twice.
   const roleOf=q=>pairs.find(x=>x.l.lessonId===ch1).l.questions.find(k=>k.questionId===q).role
   const own=d2.seen.filter(s=>s.lesson===ch1).map(s=>s.q)
@@ -2717,7 +2725,49 @@ const R22_TYPED={
     rv1:[[['爷爷','爺爺','祖父','yé ye'],['奶奶','爸爸']],[['奶奶','祖母','嫲嫲','nǎi nai'],['爷爷','妈妈']],[['外公','外祖父','公公','wài gōng'],['外婆','爸爸']]],
   },
 }
-for(const id of R22) test(`R22 typed answers in ${id}: fair forms are right on the base question and every retry, wrong ones stay wrong`,async t=>{
+// R23: Monday's lessons. Right forms include units, number words, spaced and one-character fractions, and direction letters.
+Object.assign(R22_TYPED,{
+  j_math_02:{
+    wu2:[[['4','four','4 oranges'],['5','39','7']],[['5','Five','5 stamps'],['3']],[['6','six marbles'],['3','9']]],
+    pa2:[[['6','six'],['3','5']],[['10','ten'],['5','9']],[['12','twelve'],['4','11']]],
+    pa4:[[['12','twelve'],['24','7']],[['15','fifteen'],['8','30']],[['14','Fourteen'],['9','28']]],
+    pb2:[[['13','thirteen','13 quarters'],['12','4']],[['19','nineteen','19 slices'],['16','5']],[['29','twenty-nine','twenty nine','29 sixths'],['24','9']]],
+    pb4:[[['11/4','11 / 4'],['5/4','23/4','8/4','2 3/4','11']],[['14/5','14 /5','14/5 litres'],['6/5','10/5','24/5']],[['16/5','16/ 5','16/5 m'],['4/5','15/5','31/5']]],
+    pb5:[[['3 3/4','3 and 3/4','3 3 / 4','3¾','3 ¾'],['33/4','2 7/4','3/4','15/4','3 1/4','3']],[['4 3/5','4⅗','4 3/5 km'],['3/5','43/5','3 8/5']],[['4 3/4','4 & 3/4','4¾','4 3/4 m'],['43/4','3 7/4','3/4']]],
+    ch2:[[['14','fourteen','14 pieces'],['7','12']],[['16','sixteen','16 strips'],['8','12']],[['22','twenty-two','twenty two','22 bowls'],['11','16']]],
+    qz3:[[['17','seventeen','17 scoops'],['12','7']],[['27','twenty-seven','27 scoops'],['24','6']],[['23','twenty three'],['21','5']]],
+  },
+  j_eng_02:{
+    wu2:[[['Wednesday','wednesday','Wed'],['Monday','Thursday','Tuesday']],[['Sunday','sunday.'],['Friday','Monday']],[['Friday',"it's Friday"],['Wednesday','Saturday']]],
+    pa2:[[['half past seven','Half past seven','seven thirty','half past seven.'],['half past eight','7:30','a quarter past seven']],[['half past four','four thirty','four-thirty'],['half past five','half to four']],[['half past ten','ten thirty','it is half past ten'],['half past eleven','10.30']]],
+    pa4:[[['nine','9','a quarter to nine'],['eight','8','fifteen']],[['eleven','11'],['ten','10']],[['five','Five'],['four','4']]],
+    pb2:[[["don't play",'don’t play','do not play'],["doesn't play",'not play',"don't plays",'dont play']],[["doesn't drink",'does not drink'],["don't drink","doesn't drinks",'not drink']],[["doesn't open",'doesn’t open'],["don't open","isn't open"]]],
+    pb3:[[["doesn't",'doesn’t','does not',"No, he doesn't."],["don't",'does',"isn't"]],[["don't",'do not'],["doesn't",'do',"aren't"]],[["doesn't",'does not'],["don't","isn't"]]],
+    pb5:three([['has to','Has to'],['have to','had to','has','must']]),
+    ch2:[[['What time does Ali get up?','what time does ali get up','What time does he get up?'],['What time Ali gets up?','What time does Ali gets up?','What time do Ali get up?']],[['What time does Aisyah go to bed?','What time does she go to bed?'],['What time does Aisyah goes to bed?','What time is Aisyah go to bed?']],[['What time does the film start?','What time does it start?'],['What time the film starts?','What time do the film start?']]],
+    qz2:[[['a quarter past eight','quarter past eight','eight fifteen'],['a quarter to eight','half past eight','8:15']],[['quarter past three','fifteen minutes past three'],['quarter to three','half past three']],[['a quarter past two','two fifteen'],['quarter to two','2.15']]],
+  },
+  s_math_02:{
+    wu2:[[['8','eight','8 cups'],['28','7']],[['12','twelve books'],['11','33']],[['9','9 oranges'],['8','40']]],
+    pa4:[[['5','five'],['12','10','1']],[['7','seven'],['12','14','21']],[['11','eleven'],['6','22']]],
+    pa6:[[['12','twelve'],['6','4','120']],[['15','fifteen'],['5','3','150']],[['8','eight'],['4','80']]],
+    pb3:[[['24','twenty-four','twenty four'],['96','48','4']],[['30','thirty'],['150','60','5']],[['36','thirty six'],['108','72','3']]],
+    pb5:[[['40','forty','40 minutes','40 min'],['160','80','28','4']],[['36','36 days','thirty-six'],['216','72','30','6']],[['50','50 seconds','50 s'],['250','100','35','5']]],
+    ch1:[[['3','three','3 apples'],['16','5','6']],[['5','5 red tiles'],['8','9','10']],[['8','eight beads'],['12','5','16']]],
+    qz1:[[['12','12 cm','12cm'],['6','4','252','48']],[['15','15 m'],['5','225','30']],[['16','16 cm'],['8','160','48']]],
+    qz2:[[['30','thirty','30 buns'],['60','16','2','5']],[['45','45 cups','forty five'],['135','90','24','3']],[['48','48 badges'],['192','96','28','4']]],
+  },
+  s_geo_02:{
+    wu2:[[['50','lima puluh'],['48','2','100']],[['25','25 cm'],['20','5']],[['75','75 kg'],['70','5']]],
+    pa3:[[['U','u','Utara','arah utara'],['S','Selatan','T']],[['S','selatan','Selatan'],['U','Utara','B']],[['U','utara'],['S','selatan']]],
+    pa4:[[['30','30°','30°U','30 darjah'],['3','20','40']],[['60','60°S','enam puluh'],['4','45','75']],[['35','35° U','35 darjah Utara'],['7','30','40']]],
+    pb3:[[['T','timur','Timur'],['B','barat','U']],[['B','Barat','b'],['T','timur']],[['B','ke barat'],['T','Timur']]],
+    pb4:[[['110','110°','110°T'],['100','10','220']],[['45','45°B','45 darjah'],['40','5','90']],[['155','155 T'],['150','5','310']]],
+    ch1:[[['36','36°','36 darjah'],['8','14','100']],[['41','41°'],['23','120']],[['43','empat puluh tiga'],['9','85']]],
+    qz2:[[['71','71°','71°T'],['53','9','62']],[['116','116 darjah'],['132','8']],[['53','53°B'],['43','48']]],
+  },
+})
+for(const id of [...R22,...R23]) test(`R22 typed answers in ${id}: fair forms are right on the base question and every retry, wrong ones stay wrong`,async t=>{
   const {sql,env,get,passTb}=fixture(t)
   const who=id.startsWith('j_')?'john':'joseph', me=()=>get('SELECT * FROM students WHERE login_name=?',who)
   const time=Math.floor(Date.parse('2026-12-31T02:00:00Z')/1000), sid=me().student_id
@@ -2786,4 +2836,55 @@ test('R22 j_bm_02 pb1: only the right option has a verb, on the base question an
     assert.deepEqual(v.prompt.options.filter(hasVerb),v.acceptedAnswers,v.prompt.text)
   const shown=q.prompt.options.filter(o=>!k.acceptedAnswers.includes(o))
   assert.deepEqual(k.rescueCards.flatMap(c=>c.match).filter(m=>!shown.includes(m)),[],'every listed mistake is an option on screen')
+})
+// R23: what earlier reviews found by hand, checked for every choice question and retry of the Monday lessons.
+test('R23 every choice has one right option by value, a hint of its own for each wrong option, and no question is repeated',()=>{
+  const value=o=>{
+    const m=o.trim().match(/^(?:(\d+) )?(\d+)\/(\d+)$/)
+    return m?Number(m[1]??0)+Number(m[2])/Number(m[3]):/^-?\d+(\.\d+)?$/.test(o.trim())?Number(o):o.trim().toLowerCase()
+  }
+  let n=0
+  for(const id of R23){
+    const {l,p}=pairs.find(x=>x.l.lessonId===id), texts=[]
+    for(const q of l.questions){
+      const k=p.questions.find(x=>x.questionId===q.questionId)
+      for(const v of [{prompt:q.prompt,acceptedAnswers:k.acceptedAnswers,cards:k.rescueCards},...k.retryVariants.map(r=>({...r,cards:r.misconceptions}))]){
+        texts.push(v.prompt.text)
+        if(v.prompt.kind!=='choice') continue
+        const where=`${id} ${q.questionId}: ${v.prompt.text}`, opts=v.prompt.options
+        assert.equal(opts.filter(o=>v.acceptedAnswers.includes(o)).length,1,where)
+        assert.equal(new Set(opts.map(value)).size,opts.length,`two options are equal in ${where}`)
+        const wrong=opts.filter(o=>!v.acceptedAnswers.includes(o))
+        assert.deepEqual(v.cards.filter(c=>c.misconceptionId!=='default').flatMap(c=>c.match).sort(),[...wrong].sort(),`each wrong option has one hint in ${where}`)
+        n++
+      }
+    }
+    assert.equal(new Set(texts).size,72,`no repeated question in ${id}`)
+  }
+  console.log(`# R23 choice questions checked: ${n}`)
+})
+// R23: the plain case. Both chapter 1s were finished the Monday before, so Monday 28 December is reviews, then new questions.
+for(const [who,main,second] of [['john','j_math','j_eng'],['joseph','s_math','s_geo']]) test(`R23 Monday 28 December for ${who} with both chapter 1s finished: both chapter 2s are served in full`,async t=>{
+  const {env,get,passTb}=fixture(t)
+  const st=()=>get('SELECT * FROM students WHERE login_name=?',who), at=Math.floor(Date.parse('2026-12-28T02:00:00Z')/1000)
+  const walk=async time=>{
+    const seen=[]
+    for(let n=0;n<200;n++){
+      const item=(await daily(env,st(),time)).item
+      if(!item) return seen
+      seen.push({lesson:item.lesson.lessonId,q:item.questionId,role:item.role})
+      passTb(item,who)
+      if(item.prompt.kind==='choice') await lockMode(env.DB,st(),{instanceId:item.instanceId,mode:'mtpc'}).catch(()=>lockMode(env.DB,st(),{instanceId:item.instanceId,mode:'fitb'}))
+      assert.equal((await submit(env,st(),body(item,answer(item)),time)).correct,true,`${item.lesson.lessonId} ${item.questionId}`)
+    }
+    assert.fail('the day never ends')
+  }
+  const first=await walk(at-7*86400)
+  assert.deepEqual([...new Set(first.map(s=>s.lesson))],[`${main}_01`,`${second}_01`])
+  const monday=await walk(at), reviews=monday.filter(s=>s.role==='retention'), fresh=monday.filter(s=>s.role!=='retention')
+  assert.deepEqual(reviews.map(s=>s.lesson).sort(),[`${main}_01`,`${second}_01`].sort(),'one review of each chapter 1')
+  assert.deepEqual(monday.slice(0,2),reviews,'the reviews come first')
+  assert.deepEqual(fresh.map(s=>s.lesson).filter((x,i,a)=>x!==a[i-1]),[`${main}_02`,`${second}_02`])
+  assert.equal(new Set(fresh.map(s=>s.lesson+s.q)).size,46,'23 new questions in each lesson, none twice')
+  assert.equal(fresh.length,46)
 })

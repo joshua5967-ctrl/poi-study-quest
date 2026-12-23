@@ -1,0 +1,2806 @@
+{
+  "lessonId": "s_math_02",
+  "version": 1,
+  "language": "en",
+  "skillId": "kp2027_t1_math_factors_multiples",
+  "prerequisite": {
+    "foundationCard": "A factor divides a number exactly, and a multiple is in the number's times table. Use the largest shared factor when you split things into equal sets, and the smallest shared multiple when you wait for repeating things to match. Writing short lists and comparing them always helps."
+  },
+  "mastery": {
+    "maxRescueCycles": 2,
+    "reviewDays": [
+      3,
+      7,
+      14
+    ],
+    "requireTransfer": true,
+    "xpPerIndependentCorrect": 30
+  },
+  "questions": [
+    {
+      "questionId": "wu1",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "Some marbles are left over."
+      ],
+      "tutorNote": {
+        "rationale": "Recall: exact division and remainders, needed for the idea of a factor.",
+        "source": "Mathematics Form 1 (DLP KP2027) Chapter 2: Factors and Multiples (order not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "remainder_mix",
+          "match": [
+            "No marbles are left over."
+          ],
+          "hint": "Divide again slowly. Then multiply back and compare with the total you started with."
+        },
+        {
+          "misconceptionId": "wrong_count",
+          "match": [
+            "Each friend gets 8 marbles.",
+            "Each friend gets 30 marbles."
+          ],
+          "hint": "Check that number: multiply it by the number of equal groups or by the group size. Do you get the total?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Count up in equal jumps until you reach the total or go past it."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah puts 27 pencils equally into 3 boxes. Which statement about the pencils is correct?",
+            "options": [
+              "Each box gets 8 pencils.",
+              "Some pencils are left over.",
+              "Each box gets 30 pencils.",
+              "No pencils are left over."
+            ]
+          },
+          "acceptedAnswers": [
+            "No pencils are left over."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "remainder_mix",
+              "match": [
+                "Some pencils are left over."
+              ]
+            },
+            {
+              "misconceptionId": "wrong_count",
+              "match": [
+                "Each box gets 8 pencils.",
+                "Each box gets 30 pencils."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "A teacher puts 45 pupils into teams of 6. Which statement is true?",
+            "options": [
+              "Some pupils have no full team.",
+              "Every pupil is in a full team.",
+              "There are 9 full teams.",
+              "There are 51 full teams."
+            ]
+          },
+          "acceptedAnswers": [
+            "Some pupils have no full team."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "remainder_mix",
+              "match": [
+                "Every pupil is in a full team."
+              ]
+            },
+            {
+              "misconceptionId": "wrong_count",
+              "match": [
+                "There are 9 full teams.",
+                "There are 51 full teams."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "wu2",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "8",
+        "eight",
+        "8 cups",
+        "8cups",
+        "eight cups",
+        "8 cup",
+        "8cup",
+        "eight cup"
+      ],
+      "tutorNote": {
+        "rationale": "Recall: division facts within the times tables.",
+        "source": "Mathematics Form 1 (DLP KP2027) Chapter 2: Factors and Multiples (order not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_operation",
+          "match": [
+            "28",
+            "36",
+            "128"
+          ],
+          "hint": "You are splitting a total into equal groups. Think about which operation does that."
+        },
+        {
+          "misconceptionId": "near_fact",
+          "match": [
+            "7",
+            "9",
+            "6"
+          ],
+          "hint": "Very near. Multiply your answer by the number of groups and compare with the total."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Ask yourself: the number of groups times what gives the total?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu2_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "A librarian puts 36 books equally on 3 shelves. How many books are on each shelf? Type only the number."
+          },
+          "acceptedAnswers": [
+            "12",
+            "twelve",
+            "12 books",
+            "12books",
+            "twelve books",
+            "12 book",
+            "12book",
+            "twelve book"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_operation",
+              "match": [
+                "33",
+                "39",
+                "108"
+              ]
+            },
+            {
+              "misconceptionId": "near_fact",
+              "match": [
+                "11",
+                "13",
+                "10"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu2_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Mei Ling packs 45 oranges equally into 5 bags. How many oranges are in each bag? Type only the number."
+          },
+          "acceptedAnswers": [
+            "9",
+            "nine",
+            "9 oranges",
+            "9oranges",
+            "nine oranges",
+            "9 orange",
+            "9orange",
+            "nine orange"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_operation",
+              "match": [
+                "40",
+                "50",
+                "225"
+              ]
+            },
+            {
+              "misconceptionId": "near_fact",
+              "match": [
+                "8",
+                "10",
+                "7"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "wu3",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "5 and 8"
+      ],
+      "tutorNote": {
+        "rationale": "Recall: number pairs that multiply to a given total.",
+        "source": "Mathematics Form 1 (DLP KP2027) Chapter 2: Factors and Multiples (order not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "added",
+          "match": [
+            "30 and 10"
+          ],
+          "hint": "You added the pair. Equal rows need a different operation."
+        },
+        {
+          "misconceptionId": "wrong_product",
+          "match": [
+            "4 and 9",
+            "6 and 7"
+          ],
+          "hint": "Multiply that pair again and compare the result with the total in the question."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Multiply the numbers in each pair and look for the total."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Choose the pair of numbers that multiply to give 45.",
+            "options": [
+              "5 and 9",
+              "6 and 8",
+              "4 and 11",
+              "40 and 5"
+            ]
+          },
+          "acceptedAnswers": [
+            "5 and 9"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "added",
+              "match": [
+                "40 and 5"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_product",
+              "match": [
+                "6 and 8",
+                "4 and 11"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali arranges 27 stamps in full, equal rows. Which pair of numbers multiplies to make this total?",
+            "options": [
+              "20 and 7",
+              "4 and 7",
+              "5 and 6",
+              "3 and 9"
+            ]
+          },
+          "acceptedAnswers": [
+            "3 and 9"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "added",
+              "match": [
+                "20 and 7"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_product",
+              "match": [
+                "4 and 7",
+                "5 and 6"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "9 is a factor of 63."
+      ],
+      "tutorNote": {
+        "rationale": "Part A: tests the meaning of \"factor\" by exact division and by the order of the sentence.",
+        "source": "Mathematics Form 1 (DLP KP2027) Chapter 2: Factors and Multiples (order not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "reversed",
+          "match": [
+            "63 is a factor of 9."
+          ],
+          "hint": "Read it again slowly. Can a bigger number divide a smaller number exactly?"
+        },
+        {
+          "misconceptionId": "remainder",
+          "match": [
+            "8 is a factor of 54.",
+            "10 is a factor of 45."
+          ],
+          "hint": "Do that division. Is anything left over?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "For each sentence, divide the second number by the first number and check for a remainder."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva checks the sentences in his notes. Which sentence is correct?",
+            "options": [
+              "8 is a factor of 56.",
+              "7 is a factor of 48.",
+              "56 is a factor of 8.",
+              "6 is a factor of 40."
+            ]
+          },
+          "acceptedAnswers": [
+            "8 is a factor of 56."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "reversed",
+              "match": [
+                "56 is a factor of 8."
+              ]
+            },
+            {
+              "misconceptionId": "remainder",
+              "match": [
+                "7 is a factor of 48.",
+                "6 is a factor of 40."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "In a true-or-false game, Mei Ling must pick a true card. Which statement should she pick?",
+            "options": [
+              "9 is a factor of 75.",
+              "65 is a factor of 5.",
+              "4 is a factor of 62.",
+              "5 is a factor of 65."
+            ]
+          },
+          "acceptedAnswers": [
+            "5 is a factor of 65."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "reversed",
+              "match": [
+                "65 is a factor of 5."
+              ]
+            },
+            {
+              "misconceptionId": "remainder",
+              "match": [
+                "9 is a factor of 75.",
+                "4 is a factor of 62."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "The number itself is missing."
+      ],
+      "tutorNote": {
+        "rationale": "Part A: checks a full list of factors, including both ends of the list.",
+        "source": "Mathematics Form 1 (DLP KP2027) Chapter 2: Factors and Multiples (order not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "missed_error",
+          "match": [
+            "The list is complete."
+          ],
+          "hint": "Test the list again. Divide by every number shown, and check that every factor has a partner."
+        },
+        {
+          "misconceptionId": "wrong_gap",
+          "match": [
+            "The smallest factor is missing."
+          ],
+          "hint": "Look for the number you think is missing. Is it really not in the list?"
+        },
+        {
+          "misconceptionId": "false_alarm",
+          "match": [
+            "One number is not a factor."
+          ],
+          "hint": "Divide by each number in the list. Did you really find a remainder?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Pair the smallest number with the largest and work inwards. Each pair should multiply to the number in the question."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva is asked for all the factors of 18. He writes 1, 2, 3, 6, 8, 9, 18. Which statement about his list is true?",
+            "options": [
+              "One number is not a factor.",
+              "The list is complete.",
+              "The smallest factor is missing.",
+              "The number itself is missing."
+            ]
+          },
+          "acceptedAnswers": [
+            "One number is not a factor."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "missed_error",
+              "match": [
+                "The list is complete."
+              ]
+            },
+            {
+              "misconceptionId": "wrong_gap",
+              "match": [
+                "The number itself is missing.",
+                "The smallest factor is missing."
+              ]
+            },
+            {
+              "misconceptionId": "false_alarm",
+              "match": []
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah is asked for all the factors of 32. She writes 1, 2, 4, 8, 16, 32. Which statement describes her list?",
+            "options": [
+              "The smallest factor is missing.",
+              "The number itself is missing.",
+              "One number is not a factor.",
+              "The list is complete."
+            ]
+          },
+          "acceptedAnswers": [
+            "The list is complete."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "missed_error",
+              "match": []
+            },
+            {
+              "misconceptionId": "wrong_gap",
+              "match": [
+                "The number itself is missing.",
+                "The smallest factor is missing."
+              ]
+            },
+            {
+              "misconceptionId": "false_alarm",
+              "match": [
+                "One number is not a factor."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa3",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "11, 13, 17"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: recognises prime numbers and rejects 1 and odd composite numbers.",
+        "source": "Mathematics Form 1 (DLP KP2027) Chapter 2: Factors and Multiples (order not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "included_unit",
+          "match": [
+            "1, 11, 17"
+          ],
+          "hint": "Count the different factors of the smallest number in that group. A prime needs exactly two."
+        },
+        {
+          "misconceptionId": "included_composite",
+          "match": [
+            "9, 11, 13",
+            "11, 15, 17"
+          ],
+          "hint": "Not every odd number is prime. One number in that group can be split into smaller factors. Which one?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Check every number in the group. A single number that is not prime makes the whole group wrong."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling paints only the prime numbers on a number chart. Which set could she paint?",
+            "options": [
+              "5, 19, 21",
+              "5, 19, 23",
+              "1, 5, 23",
+              "15, 19, 23"
+            ]
+          },
+          "acceptedAnswers": [
+            "5, 19, 23"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "included_unit",
+              "match": [
+                "1, 5, 23"
+              ]
+            },
+            {
+              "misconceptionId": "included_composite",
+              "match": [
+                "5, 19, 21",
+                "15, 19, 23"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "A code uses primes and nothing else. Which set of numbers can be used in the code?",
+            "options": [
+              "3, 29, 31",
+              "1, 3, 29",
+              "3, 27, 31",
+              "29, 31, 33"
+            ]
+          },
+          "acceptedAnswers": [
+            "3, 29, 31"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "included_unit",
+              "match": [
+                "1, 3, 29"
+              ]
+            },
+            {
+              "misconceptionId": "included_composite",
+              "match": [
+                "3, 27, 31",
+                "29, 31, 33"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa4",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "5",
+        "five"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: completes a prime factorisation by finding the missing prime.",
+        "source": "Mathematics Form 1 (DLP KP2027) Chapter 2: Factors and Multiples (order not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "multiplied_known",
+          "match": [
+            "12"
+          ],
+          "hint": "You multiplied the primes shown. That is a good first step. What must that result be multiplied by to reach the starting number?"
+        },
+        {
+          "misconceptionId": "stopped_early",
+          "match": [
+            "10",
+            "15",
+            "20",
+            "30"
+          ],
+          "hint": "Use all the primes shown, not just some of them. Your answer must also be prime."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Multiply the primes shown, then divide the starting number by that result."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa4_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Siva writes 84 as a product of primes: 84 = 2 × 2 × 3 × ?. What is the missing prime number? Type only the number."
+          },
+          "acceptedAnswers": [
+            "7",
+            "seven"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "multiplied_known",
+              "match": [
+                "12"
+              ]
+            },
+            {
+              "misconceptionId": "stopped_early",
+              "match": [
+                "14",
+                "21",
+                "28",
+                "42"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa4_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "The ends of a factor tree for 66 are 2, 3 and one more prime number. What is that prime number? Type only the number."
+          },
+          "acceptedAnswers": [
+            "11",
+            "eleven"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "multiplied_known",
+              "match": [
+                "6"
+              ]
+            },
+            {
+              "misconceptionId": "stopped_early",
+              "match": [
+                "22",
+                "33"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa5",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "3 × 5 × 5"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: recognises a prime factorisation that is finished and correct.",
+        "source": "Mathematics Form 1 (DLP KP2027) Chapter 2: Factors and Multiples (order not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "not_all_prime",
+          "match": [
+            "3 × 25",
+            "5 × 15"
+          ],
+          "hint": "The product is right, but look at each number. Can any of them still be split into smaller factors?"
+        },
+        {
+          "misconceptionId": "wrong_product",
+          "match": [
+            "3 × 3 × 5"
+          ],
+          "hint": "All the numbers are prime, but multiply them. Do you get the starting number?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Multiply out each option first. Then check that each number in it is prime."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa5_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali draws a factor tree for 45 and finishes it correctly. Which answer should he get?",
+            "options": [
+              "5 × 9",
+              "3 × 5 × 5",
+              "3 × 15",
+              "3 × 3 × 5"
+            ]
+          },
+          "acceptedAnswers": [
+            "3 × 3 × 5"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "not_all_prime",
+              "match": [
+                "5 × 9",
+                "3 × 15"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_product",
+              "match": [
+                "3 × 5 × 5"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa5_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Choose the prime factorisation of 99.",
+            "options": [
+              "3 × 3 × 11",
+              "9 × 11",
+              "3 × 11 × 11",
+              "3 × 33"
+            ]
+          },
+          "acceptedAnswers": [
+            "3 × 3 × 11"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "not_all_prime",
+              "match": [
+                "9 × 11",
+                "3 × 33"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_product",
+              "match": [
+                "3 × 11 × 11"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa6",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "12",
+        "twelve"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: finds the HCF of two numbers.",
+        "source": "Mathematics Form 1 (DLP KP2027) Chapter 2: Factors and Multiples (order not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "not_highest",
+          "match": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "6"
+          ],
+          "hint": "That number is a common factor, but a larger number also divides both. Keep looking."
+        },
+        {
+          "misconceptionId": "not_factor_of_both",
+          "match": [
+            "24",
+            "60",
+            "120",
+            "36",
+            "8"
+          ],
+          "hint": "Divide both numbers by your answer. It must go into each of them exactly."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "List the factors of both numbers, circle those in both lists, then pick the largest circled number."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa6_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "What is the highest common factor of 30 and 75? Type only the number."
+          },
+          "acceptedAnswers": [
+            "15",
+            "fifteen"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "not_highest",
+              "match": [
+                "1",
+                "3",
+                "5"
+              ]
+            },
+            {
+              "misconceptionId": "not_factor_of_both",
+              "match": [
+                "30",
+                "75",
+                "150",
+                "45",
+                "10"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa6_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Aisyah lists the factors of 16 and the factors of 40. What is the largest number in both lists? Type only the number."
+          },
+          "acceptedAnswers": [
+            "8",
+            "eight"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "not_highest",
+              "match": [
+                "1",
+                "2",
+                "4"
+              ]
+            },
+            {
+              "misconceptionId": "not_factor_of_both",
+              "match": [
+                "16",
+                "40",
+                "80",
+                "24",
+                "10"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "18, 45, 63"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: tells multiples apart from factors and from numbers that only look alike.",
+        "source": "Mathematics Form 1 (DLP KP2027) Chapter 2: Factors and Multiples (order not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "gave_factors",
+          "match": [
+            "1, 3, 9"
+          ],
+          "hint": "Those numbers divide the number in the question. Multiples go the other way, in its times table."
+        },
+        {
+          "misconceptionId": "same_last_digit",
+          "match": [
+            "19, 29, 39"
+          ],
+          "hint": "Ending in the same digit is not enough. Divide each number and look for a remainder."
+        },
+        {
+          "misconceptionId": "one_slip",
+          "match": [
+            "18, 36, 48"
+          ],
+          "hint": "Check every number in that group. At least one of them is not in the times table."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Count up in equal jumps from the number in the question and see which group you land on."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Eggs are sold in boxes of 8, and Siva buys full boxes only. Which set shows numbers of eggs he could buy?",
+            "options": [
+              "16, 40, 72",
+              "1, 2, 4",
+              "18, 28, 38",
+              "16, 24, 36"
+            ]
+          },
+          "acceptedAnswers": [
+            "16, 40, 72"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "gave_factors",
+              "match": [
+                "1, 2, 4"
+              ]
+            },
+            {
+              "misconceptionId": "same_last_digit",
+              "match": [
+                "18, 28, 38"
+              ]
+            },
+            {
+              "misconceptionId": "one_slip",
+              "match": [
+                "16, 24, 36"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling counts up in steps of 12, starting from zero. Which set of numbers will she say?",
+            "options": [
+              "22, 32, 42",
+              "24, 60, 96",
+              "2, 3, 6",
+              "24, 36, 50"
+            ]
+          },
+          "acceptedAnswers": [
+            "24, 60, 96"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "gave_factors",
+              "match": [
+                "2, 3, 6"
+              ]
+            },
+            {
+              "misconceptionId": "same_last_digit",
+              "match": [
+                "22, 32, 42"
+              ]
+            },
+            {
+              "misconceptionId": "one_slip",
+              "match": [
+                "24, 36, 50"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "48"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: recognises a common multiple.",
+        "source": "Mathematics Form 1 (DLP KP2027) Chapter 2: Factors and Multiples (order not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "one_table_only",
+          "match": [
+            "36",
+            "40"
+          ],
+          "hint": "That number is in the times table of only one of the two numbers. Divide it by the other one too."
+        },
+        {
+          "misconceptionId": "gave_factor",
+          "match": [
+            "2"
+          ],
+          "hint": "That number divides both numbers, so it is a common factor. You need a number that both of them divide."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Divide each option by the first number, then by the second. Both divisions must be exact."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali counts in 4s and Siva counts in 10s, both starting from zero. Choose the number that both of them will say.",
+            "options": [
+              "50",
+              "60",
+              "44",
+              "2"
+            ]
+          },
+          "acceptedAnswers": [
+            "60"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "one_table_only",
+              "match": [
+                "50",
+                "44"
+              ]
+            },
+            {
+              "misconceptionId": "gave_factor",
+              "match": [
+                "2"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "A number is in the 6 times table and also in the 9 times table. Which answer could it be?",
+            "options": [
+              "54",
+              "48",
+              "3",
+              "45"
+            ]
+          },
+          "acceptedAnswers": [
+            "54"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "one_table_only",
+              "match": [
+                "48",
+                "45"
+              ]
+            },
+            {
+              "misconceptionId": "gave_factor",
+              "match": [
+                "3"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb3",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "24",
+        "twenty-four",
+        "twenty four"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: finds the LCM of two numbers.",
+        "source": "Mathematics Form 1 (DLP KP2027) Chapter 2: Factors and Multiples (order not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "not_lowest",
+          "match": [
+            "48",
+            "72",
+            "96"
+          ],
+          "hint": "That number is a common multiple, but there is a smaller one. Look for the first match."
+        },
+        {
+          "misconceptionId": "gave_hcf",
+          "match": [
+            "1",
+            "2",
+            "4"
+          ],
+          "hint": "That number divides both numbers, so it is a common factor. A common multiple is not smaller than either number."
+        },
+        {
+          "misconceptionId": "one_table_only",
+          "match": [
+            "8",
+            "12",
+            "16",
+            "20",
+            "36"
+          ],
+          "hint": "Divide your answer by both numbers. At least one of the divisions is not exact."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Write the first few multiples of each number and find the first number in both lists."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb3_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "What is the lowest common multiple of 10 and 15? Type only the number."
+          },
+          "acceptedAnswers": [
+            "30",
+            "thirty"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "not_lowest",
+              "match": [
+                "60",
+                "90",
+                "150"
+              ]
+            },
+            {
+              "misconceptionId": "gave_hcf",
+              "match": [
+                "1",
+                "5"
+              ]
+            },
+            {
+              "misconceptionId": "one_table_only",
+              "match": [
+                "10",
+                "15",
+                "20",
+                "25",
+                "45"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb3_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Mei Ling lists the multiples of 9 and the multiples of 12. What is the smallest number in both lists? Type only the number."
+          },
+          "acceptedAnswers": [
+            "36",
+            "thirty-six",
+            "thirty six"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "not_lowest",
+              "match": [
+                "72",
+                "108"
+              ]
+            },
+            {
+              "misconceptionId": "gave_hcf",
+              "match": [
+                "1",
+                "3"
+              ]
+            },
+            {
+              "misconceptionId": "one_table_only",
+              "match": [
+                "9",
+                "12",
+                "18",
+                "21",
+                "24"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb4",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Find the HCF."
+      ],
+      "tutorNote": {
+        "rationale": "Part B: chooses a method from the story, before any calculation.",
+        "source": "Mathematics Form 1 (DLP KP2027) Chapter 2: Factors and Multiples (order not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_tool",
+          "match": [
+            "Find the LCM."
+          ],
+          "hint": "Picture the story again. Is it about splitting amounts into equal parts, or about waiting for a match? Then choose the method for that kind of story."
+        },
+        {
+          "misconceptionId": "just_operate",
+          "match": [
+            "Add the numbers.",
+            "Multiply the numbers."
+          ],
+          "hint": "Try that with the numbers in the story. The result does not give what the story asks for."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Decide if the answer should be smaller than the numbers in the story, or bigger. That helps you choose."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "A green light flashes every 6 seconds and a red light flashes every 8 seconds. They have just flashed together. Which method gives the time until they next flash together?",
+            "options": [
+              "Multiply the numbers.",
+              "Find the LCM.",
+              "Find the HCF.",
+              "Add the numbers."
+            ]
+          },
+          "acceptedAnswers": [
+            "Find the LCM."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_tool",
+              "match": [
+                "Find the HCF."
+              ]
+            },
+            {
+              "misconceptionId": "just_operate",
+              "match": [
+                "Add the numbers.",
+                "Multiply the numbers."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Two planks are 90 cm and 120 cm long. Aisyah saws both into pieces of the same length, as long as possible, with no wood wasted. Which method gives the length of each piece?",
+            "options": [
+              "Find the HCF.",
+              "Multiply the numbers.",
+              "Add the numbers.",
+              "Find the LCM."
+            ]
+          },
+          "acceptedAnswers": [
+            "Find the HCF."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_tool",
+              "match": [
+                "Find the LCM."
+              ]
+            },
+            {
+              "misconceptionId": "just_operate",
+              "match": [
+                "Add the numbers.",
+                "Multiply the numbers."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb5",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "40",
+        "forty",
+        "40 minutes",
+        "40minutes",
+        "forty minutes",
+        "40 minute",
+        "40minute",
+        "forty minute",
+        "40 mins",
+        "40mins",
+        "forty mins",
+        "40 min",
+        "40min",
+        "forty min"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: uses the LCM to find when repeating events next happen together.",
+        "source": "Mathematics Form 1 (DLP KP2027) Chapter 2: Factors and Multiples (order not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "not_first",
+          "match": [
+            "80",
+            "120",
+            "160"
+          ],
+          "hint": "They do happen together then, but there is an earlier time. Look for the first match."
+        },
+        {
+          "misconceptionId": "gave_hcf",
+          "match": [
+            "2",
+            "4"
+          ],
+          "hint": "That is too soon. At least one of the two things has not happened again yet."
+        },
+        {
+          "misconceptionId": "added",
+          "match": [
+            "28"
+          ],
+          "hint": "Adding the two numbers does not work. List the times for each thing instead."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Make two lists of times by counting up in equal jumps, then find the first match."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb5_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Ali cleans his fish tank every 12 days and his bicycle every 18 days. Today he cleaned both. After how many days will he next clean both on the same day? Type only the number."
+          },
+          "acceptedAnswers": [
+            "36",
+            "thirty-six",
+            "thirty six",
+            "36 days",
+            "36days",
+            "thirty-six days",
+            "thirty six days",
+            "36 day",
+            "36day",
+            "thirty-six day",
+            "thirty six day"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "not_first",
+              "match": [
+                "72",
+                "108",
+                "216"
+              ]
+            },
+            {
+              "misconceptionId": "gave_hcf",
+              "match": [
+                "2",
+                "3",
+                "6"
+              ]
+            },
+            {
+              "misconceptionId": "added",
+              "match": [
+                "30"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb5_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "A toy robot beeps every 10 seconds and a toy car beeps every 25 seconds. They beep together now. After how many seconds will they next beep together? Type only the number."
+          },
+          "acceptedAnswers": [
+            "50",
+            "fifty",
+            "50 seconds",
+            "50seconds",
+            "fifty seconds",
+            "50 second",
+            "50second",
+            "fifty second",
+            "50 secs",
+            "50secs",
+            "fifty secs",
+            "50 sec",
+            "50sec",
+            "fifty sec",
+            "50 s",
+            "50s",
+            "fifty s"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "not_first",
+              "match": [
+                "100",
+                "150",
+                "250"
+              ]
+            },
+            {
+              "misconceptionId": "gave_hcf",
+              "match": [
+                "5"
+              ]
+            },
+            {
+              "misconceptionId": "added",
+              "match": [
+                "35"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb6",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "8 and 48"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: finds both the HCF and the LCM of a pair and keeps them apart.",
+        "source": "Mathematics Form 1 (DLP KP2027) Chapter 2: Factors and Multiples (order not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "swapped",
+          "match": [
+            "48 and 8"
+          ],
+          "hint": "You have the right numbers, but check the order. Which one divides both numbers?"
+        },
+        {
+          "misconceptionId": "not_highest",
+          "match": [
+            "4 and 48"
+          ],
+          "hint": "The first number does divide both, but it is not the highest one that does."
+        },
+        {
+          "misconceptionId": "just_multiplied",
+          "match": [
+            "8 and 384"
+          ],
+          "hint": "The second number is a common multiple, but multiplying the two numbers did not give the lowest one."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Find the largest number that divides both. Then find the smallest number that both divide."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb6_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling finds the HCF and then the LCM of 20 and 30. Which pair of answers should she write, in that order?",
+            "options": [
+              "60 and 10",
+              "5 and 60",
+              "10 and 600",
+              "10 and 60"
+            ]
+          },
+          "acceptedAnswers": [
+            "10 and 60"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "swapped",
+              "match": [
+                "60 and 10"
+              ]
+            },
+            {
+              "misconceptionId": "not_highest",
+              "match": [
+                "5 and 60"
+              ]
+            },
+            {
+              "misconceptionId": "just_multiplied",
+              "match": [
+                "10 and 600"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb6_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Look at the numbers 18 and 27. Choose the pair that gives their HCF followed by their LCM.",
+            "options": [
+              "9 and 54",
+              "54 and 9",
+              "3 and 54",
+              "9 and 486"
+            ]
+          },
+          "acceptedAnswers": [
+            "9 and 54"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "swapped",
+              "match": [
+                "54 and 9"
+              ]
+            },
+            {
+              "misconceptionId": "not_highest",
+              "match": [
+                "3 and 54"
+              ]
+            },
+            {
+              "misconceptionId": "just_multiplied",
+              "match": [
+                "9 and 486"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch1",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "3",
+        "three",
+        "3 apples",
+        "3apples",
+        "three apples",
+        "3 apple",
+        "3apple",
+        "three apple"
+      ],
+      "tutorNote": {
+        "rationale": "Mixes both parts: chooses the HCF, then divides to answer the question asked.",
+        "source": "Mathematics Form 1 (DLP KP2027) Chapter 2: Factors and Multiples (order not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "stopped_at_sets",
+          "match": [
+            "16"
+          ],
+          "hint": "That is the number of sets. The question asks for something else, so there is one more step."
+        },
+        {
+          "misconceptionId": "other_item",
+          "match": [
+            "5"
+          ],
+          "hint": "You shared out the wrong item. Read the last sentence of the question again."
+        },
+        {
+          "misconceptionId": "too_few_sets",
+          "match": [
+            "6",
+            "12",
+            "24"
+          ],
+          "hint": "You can make more sets than that. Use the largest number that divides both amounts."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Find the largest number of equal sets first. Then divide the amount of the item you need by that number."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch1_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "An artist uses 40 red tiles and 72 white tiles to make identical patterns. She makes as many patterns as possible and uses every tile. How many red tiles are in each pattern? Type only the number."
+          },
+          "acceptedAnswers": [
+            "5",
+            "five",
+            "5 red tiles",
+            "five red tiles",
+            "5 red tile",
+            "five red tile",
+            "5 tiles",
+            "5tiles",
+            "five tiles",
+            "5 tile",
+            "5tile",
+            "five tile"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "stopped_at_sets",
+              "match": [
+                "8"
+              ]
+            },
+            {
+              "misconceptionId": "other_item",
+              "match": [
+                "9"
+              ]
+            },
+            {
+              "misconceptionId": "too_few_sets",
+              "match": [
+                "10",
+                "20",
+                "40"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch1_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Siva makes identical bracelets from 96 green beads and 60 yellow beads. He makes as many bracelets as possible, with no beads left over. How many green beads are on each bracelet? Type only the number."
+          },
+          "acceptedAnswers": [
+            "8",
+            "eight",
+            "8 green beads",
+            "eight green beads",
+            "8 green bead",
+            "eight green bead",
+            "8 beads",
+            "8beads",
+            "eight beads",
+            "8 bead",
+            "8bead",
+            "eight bead"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "stopped_at_sets",
+              "match": [
+                "12"
+              ]
+            },
+            {
+              "misconceptionId": "other_item",
+              "match": [
+                "5"
+              ]
+            },
+            {
+              "misconceptionId": "too_few_sets",
+              "match": [
+                "16",
+                "24",
+                "32",
+                "48"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch2",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "12 and 30"
+      ],
+      "tutorNote": {
+        "rationale": "Mixes both parts: tests pairs against an HCF and an LCM at the same time.",
+        "source": "Mathematics Form 1 (DLP KP2027) Chapter 2: Factors and Multiples (order not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "only_hcf_fits",
+          "match": [
+            "6 and 12",
+            "6 and 30"
+          ],
+          "hint": "The HCF of that pair fits, but check its LCM too."
+        },
+        {
+          "misconceptionId": "only_lcm_fits",
+          "match": [
+            "12 and 20"
+          ],
+          "hint": "The LCM of that pair fits, but check its HCF too."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Both facts must be true for the same pair. Cross out a pair as soon as one fact fails."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali thinks of two numbers. Their HCF is 5 and their LCM is 60. Which pair of numbers is he thinking of?",
+            "options": [
+              "15 and 20",
+              "5 and 15",
+              "12 and 20",
+              "10 and 15"
+            ]
+          },
+          "acceptedAnswers": [
+            "15 and 20"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "only_hcf_fits",
+              "match": [
+                "5 and 15",
+                "10 and 15"
+              ]
+            },
+            {
+              "misconceptionId": "only_lcm_fits",
+              "match": [
+                "12 and 20"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Choose the pair of numbers with an HCF of 10 and an LCM of 100.",
+            "options": [
+              "10 and 50",
+              "25 and 20",
+              "10 and 20",
+              "20 and 50"
+            ]
+          },
+          "acceptedAnswers": [
+            "20 and 50"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "only_hcf_fits",
+              "match": [
+                "10 and 50",
+                "10 and 20"
+              ]
+            },
+            {
+              "misconceptionId": "only_lcm_fits",
+              "match": [
+                "25 and 20"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch3",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "The HCF is the smaller number."
+      ],
+      "tutorNote": {
+        "rationale": "Mixes both parts: looks at special pairs, such as one number dividing the other, or two primes.",
+        "source": "Mathematics Form 1 (DLP KP2027) Chapter 2: Factors and Multiples (order not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "mixed_up",
+          "match": [
+            "The HCF is the larger number.",
+            "The LCM is the smaller number."
+          ],
+          "hint": "Test it. The HCF must divide both numbers, and both numbers must divide the LCM."
+        },
+        {
+          "misconceptionId": "used_operation",
+          "match": [
+            "The LCM is their sum."
+          ],
+          "hint": "Work out that sum or product and test it. Does it do the job of an HCF or an LCM here?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "List the factors of each number, then a few multiples of each. Compare the lists with every statement."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah compares 15 and 45. She sees that 45 is a multiple of 15. Which statement is true for this pair?",
+            "options": [
+              "The LCM is the larger number.",
+              "The HCF is the larger number.",
+              "The LCM is their product.",
+              "The HCF is their sum."
+            ]
+          },
+          "acceptedAnswers": [
+            "The LCM is the larger number."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "mixed_up",
+              "match": [
+                "The HCF is the larger number."
+              ]
+            },
+            {
+              "misconceptionId": "used_operation",
+              "match": [
+                "The LCM is their product.",
+                "The HCF is their sum."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling chooses two different prime numbers, 11 and 13. Which statement about them is true?",
+            "options": [
+              "The LCM is the larger number.",
+              "The LCM is their product.",
+              "The HCF is their product.",
+              "The HCF is the smaller number."
+            ]
+          },
+          "acceptedAnswers": [
+            "The LCM is their product."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "mixed_up",
+              "match": [
+                "The LCM is the larger number.",
+                "The HCF is the smaller number."
+              ]
+            },
+            {
+              "misconceptionId": "used_operation",
+              "match": [
+                "The HCF is their product."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz1",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "12",
+        "twelve",
+        "12 cm",
+        "12cm",
+        "twelve cm",
+        "12 centimetres",
+        "12centimetres",
+        "twelve centimetres",
+        "12 centimeters",
+        "12centimeters",
+        "twelve centimeters"
+      ],
+      "tutorNote": {
+        "rationale": "Uses Part A in real life: the greatest equal length that fits two lengths exactly.",
+        "source": "Mathematics Form 1 (DLP KP2027) Chapter 2: Factors and Multiples (order not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "not_longest",
+          "match": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "6"
+          ],
+          "hint": "That length fits both, but a longer one fits both too."
+        },
+        {
+          "misconceptionId": "gave_multiple",
+          "match": [
+            "252",
+            "36",
+            "84"
+          ],
+          "hint": "That is too long to fit both. It must go into each length exactly."
+        },
+        {
+          "misconceptionId": "subtracted",
+          "match": [
+            "48"
+          ],
+          "hint": "Subtracting the lengths does not give an equal length that fits both. Think about factors."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "List the lengths that divide the first number exactly. Find the longest one that also divides the second number."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz1_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Two ropes are 45 m and 75 m long. A scout leader cuts them into equal pieces with nothing wasted. Each piece is as long as possible. How long is each piece, in metres? Type only the number."
+          },
+          "acceptedAnswers": [
+            "15",
+            "fifteen",
+            "15 m",
+            "15m",
+            "fifteen m",
+            "15 metres",
+            "15metres",
+            "fifteen metres",
+            "15 meters",
+            "15meters",
+            "fifteen meters"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "not_longest",
+              "match": [
+                "1",
+                "3",
+                "5"
+              ]
+            },
+            {
+              "misconceptionId": "gave_multiple",
+              "match": [
+                "225",
+                "45",
+                "75"
+              ]
+            },
+            {
+              "misconceptionId": "subtracted",
+              "match": [
+                "30"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz1_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "A wall panel is 32 cm wide and 80 cm tall. It is covered exactly with square tiles that are all the same size and as large as possible. How long is one side of a tile, in cm? Type only the number."
+          },
+          "acceptedAnswers": [
+            "16",
+            "sixteen",
+            "16 cm",
+            "16cm",
+            "sixteen cm",
+            "16 centimetres",
+            "16centimetres",
+            "sixteen centimetres",
+            "16 centimeters",
+            "16centimeters",
+            "sixteen centimeters"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "not_longest",
+              "match": [
+                "1",
+                "2",
+                "4",
+                "8"
+              ]
+            },
+            {
+              "misconceptionId": "gave_multiple",
+              "match": [
+                "160",
+                "32",
+                "80"
+              ]
+            },
+            {
+              "misconceptionId": "subtracted",
+              "match": [
+                "48"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz2",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "30",
+        "thirty",
+        "30 buns",
+        "30buns",
+        "thirty buns",
+        "30 bun",
+        "30bun",
+        "thirty bun",
+        "30 burger buns",
+        "thirty burger buns"
+      ],
+      "tutorNote": {
+        "rationale": "Uses Part B in real life: the smallest equal total from two pack sizes.",
+        "source": "Mathematics Form 1 (DLP KP2027) Chapter 2: Factors and Multiples (order not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "not_smallest",
+          "match": [
+            "60",
+            "90"
+          ],
+          "hint": "Those totals do match, but a smaller matching total is possible."
+        },
+        {
+          "misconceptionId": "gave_hcf",
+          "match": [
+            "2"
+          ],
+          "hint": "You cannot buy so few, because the items come in full packs."
+        },
+        {
+          "misconceptionId": "counted_packs",
+          "match": [
+            "5",
+            "3"
+          ],
+          "hint": "That is a number of packs. The question asks how many items there are."
+        },
+        {
+          "misconceptionId": "added",
+          "match": [
+            "16"
+          ],
+          "hint": "Adding the pack sizes does not make the two totals equal. List the totals for each pack size."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "List the totals you can get with each pack size. Find the first total in both lists."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz2_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Paper cups come in packs of 9 and lids come in packs of 15. Ali wants the same number of cups and lids. What is the smallest number of cups he can buy? Type only the number."
+          },
+          "acceptedAnswers": [
+            "45",
+            "forty-five",
+            "forty five",
+            "45 cups",
+            "45cups",
+            "forty-five cups",
+            "forty five cups",
+            "45 cup",
+            "45cup",
+            "forty-five cup",
+            "forty five cup",
+            "45 paper cups",
+            "forty-five paper cups",
+            "forty five paper cups"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "not_smallest",
+              "match": [
+                "90",
+                "135"
+              ]
+            },
+            {
+              "misconceptionId": "gave_hcf",
+              "match": [
+                "3"
+              ]
+            },
+            {
+              "misconceptionId": "counted_packs",
+              "match": [
+                "5"
+              ]
+            },
+            {
+              "misconceptionId": "added",
+              "match": [
+                "24"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz2_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Name badges come in boxes of 12 and badge clips come in boxes of 16. A school needs one clip for each badge, with none left over. What is the smallest number of badges it can buy? Type only the number."
+          },
+          "acceptedAnswers": [
+            "48",
+            "forty-eight",
+            "forty eight",
+            "48 badges",
+            "48badges",
+            "forty-eight badges",
+            "forty eight badges",
+            "48 badge",
+            "48badge",
+            "forty-eight badge",
+            "forty eight badge",
+            "48 name badges",
+            "forty-eight name badges",
+            "forty eight name badges"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "not_smallest",
+              "match": [
+                "96",
+                "192"
+              ]
+            },
+            {
+              "misconceptionId": "gave_hcf",
+              "match": [
+                "4"
+              ]
+            },
+            {
+              "misconceptionId": "counted_packs",
+              "match": [
+                "3"
+              ]
+            },
+            {
+              "misconceptionId": "added",
+              "match": [
+                "28"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz3",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "9 a.m."
+      ],
+      "tutorNote": {
+        "rationale": "Uses Part B in real life: turns the time until the next match into a clock time.",
+        "source": "Mathematics Form 1 (DLP KP2027) Chapter 2: Factors and Multiples (order not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "added_times",
+          "match": [
+            "8.50 a.m."
+          ],
+          "hint": "You added the two waiting times. Would both of them really start again at that moment?"
+        },
+        {
+          "misconceptionId": "used_hcf",
+          "match": [
+            "8.10 a.m."
+          ],
+          "hint": "That is too soon. Neither of the two has come round again yet."
+        },
+        {
+          "misconceptionId": "later_match",
+          "match": [
+            "10 a.m."
+          ],
+          "hint": "They do match then, but not for the first time. Look for an earlier match."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "List the minutes after the start for each one. Find the first match, then change it into hours."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "At a museum, a robot show starts every 15 minutes and a film starts every 40 minutes. Both start at 10 a.m. Which answer gives the next time both start together?",
+            "options": [
+              "10.55 a.m.",
+              "12 noon",
+              "2 p.m.",
+              "10.05 a.m."
+            ]
+          },
+          "acceptedAnswers": [
+            "12 noon"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "added_times",
+              "match": [
+                "10.55 a.m."
+              ]
+            },
+            {
+              "misconceptionId": "used_hcf",
+              "match": [
+                "10.05 a.m."
+              ]
+            },
+            {
+              "misconceptionId": "later_match",
+              "match": [
+                "2 p.m."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Two tour buses set off together at 2 p.m. The red bus sets off every 45 minutes and the blue bus sets off every 60 minutes. Which answer gives the next time they set off together?",
+            "options": [
+              "5 p.m.",
+              "2.15 p.m.",
+              "8 p.m.",
+              "3.45 p.m."
+            ]
+          },
+          "acceptedAnswers": [
+            "5 p.m."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "added_times",
+              "match": [
+                "3.45 p.m."
+              ]
+            },
+            {
+              "misconceptionId": "used_hcf",
+              "match": [
+                "2.15 p.m."
+              ]
+            },
+            {
+              "misconceptionId": "later_match",
+              "match": [
+                "8 p.m."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz4",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "When two ferries next leave together"
+      ],
+      "tutorNote": {
+        "rationale": "Uses both parts: matches everyday problems to the right method.",
+        "source": "Mathematics Form 1 (DLP KP2027) Chapter 2: Factors and Multiples (order not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "other_tool",
+          "match": [
+            "The greatest number of equal teams from two classes",
+            "The longest equal pieces cut from two ropes"
+          ],
+          "hint": "That problem needs the other one. Compare splitting into equal parts with waiting for a match."
+        },
+        {
+          "misconceptionId": "simple_sum",
+          "match": [
+            "The total cost of two ferry tickets"
+          ],
+          "hint": "That problem only needs adding or subtracting."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Say what each problem asks for in your own words. Is something being split up, or is something repeating?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva has four problems for homework. Which example needs the HCF?",
+            "options": [
+              "The day two clubs next meet together",
+              "The total number of fruits in two baskets",
+              "The first time two alarms ring together again",
+              "The greatest number of identical fruit hampers"
+            ]
+          },
+          "acceptedAnswers": [
+            "The greatest number of identical fruit hampers"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "other_tool",
+              "match": [
+                "The day two clubs next meet together",
+                "The first time two alarms ring together again"
+              ]
+            },
+            {
+              "misconceptionId": "simple_sum",
+              "match": [
+                "The total number of fruits in two baskets"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling writes four problems for her friends. Which example should they solve with the LCM?",
+            "options": [
+              "The first day two swimmers train together again",
+              "The largest square tile that fits a floor exactly",
+              "The difference in length between two ribbons",
+              "The longest equal strips cut from two ribbons"
+            ]
+          },
+          "acceptedAnswers": [
+            "The first day two swimmers train together again"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "other_tool",
+              "match": [
+                "The largest square tile that fits a floor exactly",
+                "The longest equal strips cut from two ribbons"
+              ]
+            },
+            {
+              "misconceptionId": "simple_sum",
+              "match": [
+                "The difference in length between two ribbons"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "tb1",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "open_reflection"
+      ],
+      "tutorNote": {
+        "rationale": "Teach-back: the student explains the HCF, the LCM and how to choose between them in own words.",
+        "source": "Mathematics Form 1 (DLP KP2027) Chapter 2: Factors and Multiples (order not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "There is no single right answer here. Explain a small step at a time, in your own words, and give an example."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "tb1_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Imagine you are the Mathematics teacher. Teach the class how to find the HCF and the LCM of two numbers, and when each one is useful.",
+            "clarification": "In simple words: say what each one means, and how you find it. Then give one everyday story for each. Use small numbers of your own."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "tb1_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Your friend always mixes up the HCF and the LCM. Write what you would say to help your friend choose the right one.",
+            "clarification": "In simple words: say what each one means, and how you find it. Then give one everyday story for each. Use small numbers of your own."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "rv1",
+      "tag": "retention",
+      "acceptedAnswers": [
+        "Their HCF is 5."
+      ],
+      "tutorNote": {
+        "rationale": "Review: mixes prime numbers, the HCF and the LCM.",
+        "source": "Mathematics Form 1 (DLP KP2027) Chapter 2: Factors and Multiples (order not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "swapped",
+          "match": [
+            "Their HCF is 75.",
+            "Their LCM is 5."
+          ],
+          "hint": "Check what that number does. Does it divide both numbers, or do both numbers divide it?"
+        },
+        {
+          "misconceptionId": "prime_mix",
+          "match": [
+            "Both are prime numbers."
+          ],
+          "hint": "Look for a factor other than the smallest one and the number itself. Is there one?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Work out the HCF and the LCM yourself, then test each statement."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "rv1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali studies the numbers 10 and 35. Which statement should he write in his notes?",
+            "options": [
+              "Their LCM is 70.",
+              "Their LCM is 5.",
+              "Their HCF is 70.",
+              "35 is a prime number."
+            ]
+          },
+          "acceptedAnswers": [
+            "Their LCM is 70."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "swapped",
+              "match": [
+                "Their LCM is 5.",
+                "Their HCF is 70."
+              ]
+            },
+            {
+              "misconceptionId": "prime_mix",
+              "match": [
+                "35 is a prime number."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "rv1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Look at 18 and 45. Which statement is true?",
+            "options": [
+              "Their LCM is 9.",
+              "Both are prime numbers.",
+              "Their HCF is 90.",
+              "Their HCF is 9."
+            ]
+          },
+          "acceptedAnswers": [
+            "Their HCF is 9."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "swapped",
+              "match": [
+                "Their LCM is 9.",
+                "Their HCF is 90."
+              ]
+            },
+            {
+              "misconceptionId": "prime_mix",
+              "match": [
+                "Both are prime numbers."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

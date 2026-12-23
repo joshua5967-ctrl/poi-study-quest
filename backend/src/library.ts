@@ -57,6 +57,35 @@ const ENTRIES: TextbookEntry[] = [
     keywords: ['fraction', 'numerator', 'denominator', 'equivalent', 'mixed number', 'improper', 'add', 'subtract', 'pecahan']
   },
   {
+    id: 'lib_j_math_02',
+    yearLevel: 'Standard 4',
+    subject: 'Mathematics',
+    curriculum: 'KSSR Semakan',
+    textbookRef: 'Mathematics Year 4 SK (DLP) Unit 2: Fractions, Decimals and Percentages (page not confirmed)',
+    chapter: 'Fractions: comparing, improper fractions and mixed numbers',
+    pages: 'belum disahkan',
+    lessonIds: ['j_math_02'],
+    summary: 'How to compare fractions when the bottom numbers are different, and how to change between improper fractions and mixed numbers.',
+    keyPoints: [
+      'Fractions are easy to compare when the parts are the same size, so change them to the same bottom number first.',
+      'When the bottom numbers match, the bigger top number is the bigger fraction.',
+      'An improper fraction has a top number that is equal to or bigger than its bottom number.',
+      'A mixed number is a whole number together with a proper fraction.'
+    ],
+    examples: [
+      'To compare tenths with fifths, change the fifths into tenths first.',
+      'A ruler shows a mixed number when something is longer than 1 whole unit but does not reach the next one.'
+    ],
+    glossary: [
+      { term: 'numerator', en: 'the top number: how many parts we have' },
+      { term: 'denominator', en: 'the bottom number: how many equal parts make one whole' },
+      { term: 'proper fraction', en: 'a fraction smaller than one whole' },
+      { term: 'improper fraction', en: 'a fraction equal to or bigger than one whole' },
+      { term: 'mixed number', en: 'a whole number and a proper fraction together' }
+    ],
+    keywords: ['mathematics', 'fractions', 'compare', 'denominator', 'improper fraction', 'mixed number']
+  },
+  {
     id: 'lib_j_sci_01',
     yearLevel: 'Standard 4',
     subject: 'Science',
@@ -188,6 +217,35 @@ const ENTRIES: TextbookEntry[] = [
       'He always brushes his teeth every morning.'
     ],
     keywords: ['english', 'get smart', 'country', 'nationality', 'always', 'usually', 'sometimes', 'never', 'present simple', 'present continuous']
+  },
+  {
+    id: 'lib_j_eng_02',
+    yearLevel: 'Standard 4',
+    subject: 'English',
+    curriculum: 'KSSR Semakan',
+    textbookRef: 'Get Smart Plus 4 Student\'s Book Unit 2: My Week (not confirmed)',
+    chapter: 'Unit 2: My Week',
+    pages: 'belum disahkan',
+    lessonIds: ['j_eng_02'],
+    summary: 'Talk about your week: say the day and the time, ask and answer questions about habits, and talk about jobs you must do.',
+    keyPoints: [
+      'Check if you are naming a day, a clock time or a part of the day. Each one has its own small word.',
+      '"Past" is for minutes after the hour. "To" is for minutes before the next hour.',
+      'Questions about habits begin with a helper, and the main verb stays plain.',
+      'To talk about a duty, use a form of "have" with "to".'
+    ],
+    examples: [
+      'Farid swims on Thursday.',
+      'The bus comes at a quarter to two.'
+    ],
+    glossary: [
+      { term: 'timetable', en: 'a list of times when things happen' },
+      { term: 'duty', en: 'a job that you must do' },
+      { term: 'habit', en: 'something you do again and again' },
+      { term: 'quarter of an hour', en: '15 minutes' },
+      { term: 'half an hour', en: '30 minutes' }
+    ],
+    keywords: ['english', 'my week', 'days', 'time', 'questions', 'habits', 'duties', 'present simple']
   },
   {
     id: 'lib_j_sej_01',
@@ -322,6 +380,35 @@ const ENTRIES: TextbookEntry[] = [
     keywords: ['math', 'algebra', 'linear equation', 'variable', 'balance', 'inverse', 'negative', 'rational', 'solve']
   },
   {
+    id: 'lib_s_math_02',
+    yearLevel: 'Tingkatan 1',
+    subject: 'Mathematics',
+    curriculum: 'KP2027',
+    textbookRef: 'Mathematics Form 1 (DLP KP2027) Chapter 2: Factors and Multiples (order not confirmed)',
+    chapter: 'Chapter 2: Factors and Multiples',
+    pages: 'belum disahkan',
+    lessonIds: ['s_math_02'],
+    summary: 'Factors, prime numbers and prime factorisation, multiples, and how to choose between the HCF and the LCM in everyday problems.',
+    keyPoints: [
+      'A factor divides a number exactly. Both 1 and the number itself count as factors.',
+      'A prime number has exactly two different factors, so 1 is not prime.',
+      'The HCF is the largest factor that two numbers share. The LCM is the smallest multiple that they share.',
+      'Splitting into equal sets points to the HCF. Waiting for repeating things to match points to the LCM.'
+    ],
+    examples: [
+      '164 = 2 × 2 × 41 is a prime factorisation, because every number in it is prime.',
+      'Packing two kinds of snacks into identical bags is an HCF problem.'
+    ],
+    glossary: [
+      { term: 'factor', en: 'a number that divides another number exactly' },
+      { term: 'multiple', en: 'a number in the times table of another number' },
+      { term: 'prime number', en: 'a number with exactly two different factors' },
+      { term: 'HCF', en: 'highest common factor' },
+      { term: 'LCM', en: 'lowest common multiple' }
+    ],
+    keywords: ['mathematics', 'factors', 'multiples', 'prime', 'prime factorisation', 'hcf', 'lcm']
+  },
+  {
     id: 'lib_s_sci_01',
     yearLevel: 'Tingkatan 1',
     subject: 'Science',
@@ -430,6 +517,35 @@ const ENTRIES: TextbookEntry[] = [
       { term: 'Garisan Khatulistiwa', en: 'Equator (0° latitude)' }
     ],
     keywords: ['geografi', 'arah', 'utara', 'selatan', 'timur', 'barat', 'tenggara', 'bearing', 'kompas', 'latitud', 'longitud', 'khatulistiwa', 'koordinat']
+  },
+  {
+    id: 'lib_s_geo_02',
+    yearLevel: 'Tingkatan 1',
+    subject: 'Geografi',
+    curriculum: 'KP2027',
+    textbookRef: 'Geografi Tingkatan 1 Bab 1 & 2: Kedudukan – latitud dan longitud (KP2027 belum disahkan)',
+    chapter: 'Kedudukan: Latitud dan Longitud',
+    pages: 'belum disahkan',
+    lessonIds: ['s_geo_02'],
+    summary: 'Garisan latitud dan garisan longitud, had nilainya, dan cara menggabungkan kedua-duanya untuk menyatakan kedudukan sesuatu tempat dengan tepat.',
+    keyPoints: [
+      'Garisan latitud melintang pada peta dunia. Nilainya paling besar 90°.',
+      'Garisan longitud menegak pada peta dunia. Nilainya paling besar 180°.',
+      'Setiap nilai memerlukan nombor dan huruf arah.',
+      'Dalam kedudukan mutlak, latitud ditulis dahulu, kemudian longitud.'
+    ],
+    examples: [
+      'Nilai 95° tidak boleh menjadi latitud, tetapi boleh menjadi longitud.',
+      'Jika selang garisan ialah 5°, garisan keempat dari sifar bernilai 20°.'
+    ],
+    glossary: [
+      { term: 'garisan latitud (lintang)', en: 'line of latitude' },
+      { term: 'garisan longitud (bujur)', en: 'line of longitude' },
+      { term: 'Khatulistiwa', en: 'Equator' },
+      { term: 'Meridian Pangkal', en: 'Prime Meridian' },
+      { term: 'kedudukan mutlak', en: 'absolute location' }
+    ],
+    keywords: ['geografi', 'latitud', 'longitud', 'lintang', 'bujur', 'khatulistiwa', 'meridian pangkal', 'kedudukan mutlak']
   },
   {
     id: 'lib_s_zh_01',
