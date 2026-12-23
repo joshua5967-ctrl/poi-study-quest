@@ -1,0 +1,2368 @@
+{
+  "lessonId": "j_sci_02",
+  "version": 1,
+  "language": "en",
+  "skillId": "kssr_s4_sci_humans_body_processes",
+  "prerequisite": {
+    "foundationCard": "The human body takes in what it needs and gets rid of what it cannot use. It also notices changes around it and acts to stay safe."
+  },
+  "mastery": {
+    "maxRescueCycles": 2,
+    "reviewDays": [
+      3,
+      7,
+      14
+    ],
+    "requireTransfer": true,
+    "xpPerIndependentCorrect": 25
+  },
+  "questions": [
+    {
+      "questionId": "wu1",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "Air to breathe"
+      ],
+      "tutorNote": {
+        "rationale": "Recalls the basic needs of humans.",
+        "source": "Science Year 4 SK (DLP) Unit 2: Humans (order not confirmed for 2027)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "want_not_need",
+          "match": [
+            "Toys to play with"
+          ],
+          "hint": "That is nice to have, but people can live without it. Look for something the body itself uses."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Imagine a day without each item. Which one would the body itself miss?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah packs a bag for a long hike. Which one is a basic need of her body?",
+            "options": [
+              "Music to hear",
+              "A camera to use",
+              "Stickers to share",
+              "Water to drink"
+            ]
+          },
+          "acceptedAnswers": [
+            "Water to drink"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "want_not_need",
+              "match": [
+                "Music to hear"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali draws a picture of human basic needs. Which one should he draw?",
+            "options": [
+              "Food to eat",
+              "A ball to kick",
+              "A television to watch",
+              "A game to win"
+            ]
+          },
+          "acceptedAnswers": [
+            "Food to eat"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "want_not_need",
+              "match": [
+                "A ball to kick"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "wu2",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "ears",
+        "ear",
+        "the ears",
+        "his ears",
+        "the ear"
+      ],
+      "tutorNote": {
+        "rationale": "Recalls which sensory organ does which job.",
+        "source": "Science Year 4 SK (DLP) Unit 2: Humans (order not confirmed for 2027)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_organ",
+          "match": [
+            "eyes",
+            "eye",
+            "nose",
+            "tongue",
+            "skin"
+          ],
+          "hint": "That organ collects a different kind of information. Read the clue again."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Pretend you are in the story. Which part of your head is doing the work?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu2_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Mei Ling looks up and sees a rainbow. Which sensory organ is she using? Type one word."
+          },
+          "acceptedAnswers": [
+            "eyes",
+            "eye",
+            "the eyes",
+            "her eyes",
+            "the eye"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_organ",
+              "match": [
+                "ears",
+                "ear",
+                "nose",
+                "tongue",
+                "skin"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu2_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Siva licks an ice cream and finds that it is sweet. Which sensory organ, found inside the mouth, tells him this? Type one word."
+          },
+          "acceptedAnswers": [
+            "tongue",
+            "the tongue",
+            "his tongue"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_organ",
+              "match": [
+                "nose",
+                "teeth",
+                "ears",
+                "skin",
+                "eyes"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "wu3",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "Mouth, gullet, stomach, intestines"
+      ],
+      "tutorNote": {
+        "rationale": "Recalls the path of food from the Year 3 topic on digestion.",
+        "source": "Science Year 4 SK (DLP) Unit 2: Humans (order not confirmed for 2027)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "order_mixed",
+          "match": [
+            "Mouth, stomach, gullet, intestines"
+          ],
+          "hint": "Trace the path slowly from the top of the body to the bottom. What comes first?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Put your finger on your lips and move it down slowly, as the food would travel."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah had noodles for lunch. The food has just left her stomach. Choose the part it goes to next.",
+            "options": [
+              "Gullet",
+              "Mouth",
+              "Intestines",
+              "Teeth"
+            ]
+          },
+          "acceptedAnswers": [
+            "Intestines"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "order_mixed",
+              "match": [
+                "Gullet"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali chews some papaya and swallows it. Choose the part that carries it down to his stomach.",
+            "options": [
+              "Gullet",
+              "Intestines",
+              "Anus",
+              "Teeth"
+            ]
+          },
+          "acceptedAnswers": [
+            "Gullet"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "order_mixed",
+              "match": [
+                "Intestines"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "He is exhaling, so air leaves his lungs."
+      ],
+      "tutorNote": {
+        "rationale": "Decides whether a person is inhaling or exhaling and links it to the air in the lungs.",
+        "source": "Science Year 4 SK (DLP) Unit 2: Humans (order not confirmed for 2027)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_word",
+          "match": [
+            "He is inhaling, so air leaves his lungs."
+          ],
+          "hint": "Check the word for this kind of breath. Is the air moving into the body or out of it?"
+        },
+        {
+          "misconceptionId": "wrong_result",
+          "match": [
+            "He is exhaling, so air fills his lungs."
+          ],
+          "hint": "You chose a good word for the breath. Now check where the air ends up."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "First decide which way the air is moving. Then think about where that leaves the air."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva takes a big sniff of a ripe durian. Which statement is correct?",
+            "options": [
+              "He is exhaling, so air fills his lungs.",
+              "He is inhaling, so air fills his lungs.",
+              "He is inhaling, so air leaves his lungs.",
+              "He is exhaling, so air leaves his lungs."
+            ]
+          },
+          "acceptedAnswers": [
+            "He is inhaling, so air fills his lungs."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_word",
+              "match": [
+                "He is exhaling, so air fills his lungs."
+              ]
+            },
+            {
+              "misconceptionId": "wrong_result",
+              "match": [
+                "He is inhaling, so air leaves his lungs."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah blows a row of soap bubbles. Which statement is correct?",
+            "options": [
+              "She is inhaling, so air leaves her lungs.",
+              "She is exhaling, so air leaves her lungs.",
+              "She is exhaling, so air fills her lungs.",
+              "She is inhaling, so air fills her lungs."
+            ]
+          },
+          "acceptedAnswers": [
+            "She is exhaling, so air leaves her lungs."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_word",
+              "match": [
+                "She is inhaling, so air leaves her lungs."
+              ]
+            },
+            {
+              "misconceptionId": "wrong_result",
+              "match": [
+                "She is exhaling, so air fills her lungs."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "trachea",
+        "windpipe",
+        "the trachea",
+        "the windpipe",
+        "wind pipe",
+        "wind-pipe",
+        "trakea"
+      ],
+      "tutorNote": {
+        "rationale": "Names the tube that carries air to and from the lungs.",
+        "source": "Science Year 4 SK (DLP) Unit 2: Humans (order not confirmed for 2027)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_part",
+          "match": [
+            "lungs",
+            "nose",
+            "gullet",
+            "oesophagus",
+            "esophagus",
+            "mouth"
+          ],
+          "hint": "That part is not the air tube. Think again about the path that air takes."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Touch the front of your neck gently. The hard tube you feel there is the one we want."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa2_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Ali breathes out. Air has just left his lungs. Which tube carries it up towards his throat and nose? Type one word."
+          },
+          "acceptedAnswers": [
+            "trachea",
+            "windpipe",
+            "the trachea",
+            "the windpipe",
+            "wind pipe",
+            "wind-pipe",
+            "trakea"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_part",
+              "match": [
+                "lungs",
+                "nose",
+                "gullet",
+                "oesophagus",
+                "esophagus",
+                "mouth"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa2_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "A doctor shows Aisyah a model of the breathing organs. One long tube joins the throat to the lungs. What is this air tube called? Type one word."
+          },
+          "acceptedAnswers": [
+            "trachea",
+            "windpipe",
+            "the trachea",
+            "the windpipe",
+            "wind pipe",
+            "wind-pipe",
+            "trakea"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_part",
+              "match": [
+                "lungs",
+                "nose",
+                "gullet",
+                "oesophagus",
+                "esophagus",
+                "mouth"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa3",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "His chest rises and gets bigger."
+      ],
+      "tutorNote": {
+        "rationale": "Links the movement of the chest to inhaling and exhaling.",
+        "source": "Science Year 4 SK (DLP) Unit 2: Humans (order not confirmed for 2027)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "opposite_movement",
+          "match": [
+            "His chest falls and gets smaller."
+          ],
+          "hint": "Try the same breath yourself with a hand on your chest. Which way does your hand move?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Does the chest hold more air or less air after this breath? The chest changes to match."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling lies down with a small teddy on her chest. She lets out a long breath. Which statement tells what the teddy does?",
+            "options": [
+              "The teddy moves down.",
+              "The teddy moves up.",
+              "The teddy stays still.",
+              "The teddy spins around."
+            ]
+          },
+          "acceptedAnswers": [
+            "The teddy moves down."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "opposite_movement",
+              "match": [
+                "The teddy moves up."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "A nurse puts a measuring tape around Ali’s chest and says, “Breathe in deeply.” Which statement tells how the reading changes?",
+            "options": [
+              "The reading goes down.",
+              "The reading stays the same.",
+              "The reading goes up.",
+              "The reading drops to zero."
+            ]
+          },
+          "acceptedAnswers": [
+            "The reading goes up."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "opposite_movement",
+              "match": [
+                "The reading goes down."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa4",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "The air going out has more carbon dioxide."
+      ],
+      "tutorNote": {
+        "rationale": "Compares the amounts of oxygen and carbon dioxide in inhaled and exhaled air.",
+        "source": "Science Year 4 SK (DLP) Unit 2: Humans (order not confirmed for 2027)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "gases_swapped",
+          "match": [
+            "The air going out has more oxygen."
+          ],
+          "hint": "You may have swapped the gases. Which one does the body use, and which one is a waste?"
+        },
+        {
+          "misconceptionId": "all_or_nothing",
+          "match": [
+            "The air going in has no oxygen."
+          ],
+          "hint": "Remember that air is always a mixture. The amounts change, but no gas disappears completely."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Think about which gas the body uses up and which gas it makes. Then compare the amounts."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling blows up a balloon with her mouth. Compare the air in the balloon with the fresh air around her. Which statement is correct?",
+            "options": [
+              "The balloon air has less oxygen.",
+              "The balloon air has less carbon dioxide.",
+              "The balloon air has no oxygen at all.",
+              "The balloon air is the same as fresh air."
+            ]
+          },
+          "acceptedAnswers": [
+            "The balloon air has less oxygen."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "gases_swapped",
+              "match": [
+                "The balloon air has less carbon dioxide."
+              ]
+            },
+            {
+              "misconceptionId": "all_or_nothing",
+              "match": [
+                "The balloon air has no oxygen at all."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Many pupils sit in a room with every door and window shut. Which statement tells how the air in the room changes?",
+            "options": [
+              "Its carbon dioxide slowly goes down.",
+              "Its oxygen is all gone in a second.",
+              "Its gases stay exactly the same.",
+              "Its oxygen slowly goes down."
+            ]
+          },
+          "acceptedAnswers": [
+            "Its oxygen slowly goes down."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "gases_swapped",
+              "match": [
+                "Its carbon dioxide slowly goes down."
+              ]
+            },
+            {
+              "misconceptionId": "all_or_nothing",
+              "match": [
+                "Its oxygen is all gone in a second."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa5",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Sleeping, walking, running"
+      ],
+      "tutorNote": {
+        "rationale": "Relates the rate of breathing to the type of activity.",
+        "source": "Science Year 4 SK (DLP) Unit 2: Humans (order not confirmed for 2027)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "order_reversed",
+          "match": [
+            "Running, walking, sleeping"
+          ],
+          "hint": "Check the direction again. Does the question move towards harder work or towards rest?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Compare how hard the body works at each moment. Harder work changes how often we breathe."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa5_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling reads a book, skips with a rope and strolls in the park. Which order goes from her fastest breathing to her slowest?",
+            "options": [
+              "Reading, strolling, skipping",
+              "Skipping, strolling, reading",
+              "Strolling, skipping, reading",
+              "Skipping, reading, strolling"
+            ]
+          },
+          "acceptedAnswers": [
+            "Skipping, strolling, reading"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "order_reversed",
+              "match": [
+                "Reading, strolling, skipping"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa5_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah has just finished a badminton match. Now she sits on a bench. Which statement tells how her breathing changes?",
+            "options": [
+              "It keeps getting faster.",
+              "It stops until she stands up.",
+              "It stays as fast as in the match.",
+              "It slowly becomes slower."
+            ]
+          },
+          "acceptedAnswers": [
+            "It slowly becomes slower."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "order_reversed",
+              "match": [
+                "It keeps getting faster."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa6",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "18",
+        "18 breaths",
+        "18 times",
+        "eighteen",
+        "eighteen breaths",
+        "eighteen times"
+      ],
+      "tutorNote": {
+        "rationale": "Works out a rate of breathing per minute from a count over half a minute.",
+        "source": "Science Year 4 SK (DLP) Unit 2: Humans (order not confirmed for 2027)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "half_minute_count",
+          "match": [
+            "9",
+            "nine"
+          ],
+          "hint": "That is the count for only part of the minute. The question asks about a full minute."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "How many half minutes make a full minute? Count the breaths in all of them."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa6_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Mei Ling walks around the field. She counts 13 breaths in half a minute. At the same rate, how many breaths does she take in one minute? Type only the number."
+          },
+          "acceptedAnswers": [
+            "26",
+            "26 breaths",
+            "26 times",
+            "twenty-six",
+            "twenty-six breaths",
+            "twenty-six times",
+            "twenty six",
+            "twenty six breaths",
+            "twenty six times"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "half_minute_count",
+              "match": [
+                "13",
+                "thirteen"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa6_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Siva skips with a rope. He counts 17 breaths in half a minute. At the same rate, how many breaths does he take in one minute? Type only the number."
+          },
+          "acceptedAnswers": [
+            "34",
+            "34 breaths",
+            "34 times",
+            "thirty-four",
+            "thirty-four breaths",
+            "thirty-four times",
+            "thirty four",
+            "thirty four breaths",
+            "thirty four times"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "half_minute_count",
+              "match": [
+                "17",
+                "seventeen"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "It is excretion, as his body made the waste."
+      ],
+      "tutorNote": {
+        "rationale": "Separates excretion from defecation by asking where the waste came from.",
+        "source": "Science Year 4 SK (DLP) Unit 2: Humans (order not confirmed for 2027)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_process",
+          "match": [
+            "It is defecation, as his body made the waste."
+          ],
+          "hint": "Check the name of the process. Does it match the place this waste came from?"
+        },
+        {
+          "misconceptionId": "wrong_reason",
+          "match": [
+            "It is excretion, as the waste is undigested food."
+          ],
+          "hint": "Check the reason. Was this waste ever part of a meal passing through?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Ask where the waste came from first. Then choose the name that matches."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Carbon dioxide leaves Aisyah’s body in her breath. Which statement about this is correct?",
+            "options": [
+              "It is defecation, as her body made the waste.",
+              "It is excretion, as the waste is undigested food.",
+              "It is excretion, as her body made the waste.",
+              "It is defecation, as the waste is undigested food."
+            ]
+          },
+          "acceptedAnswers": [
+            "It is excretion, as her body made the waste."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_process",
+              "match": [
+                "It is defecation, as her body made the waste."
+              ]
+            },
+            {
+              "misconceptionId": "wrong_reason",
+              "match": [
+                "It is excretion, as the waste is undigested food."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali’s body cannot break down some of the fibre in his lunch. It leaves his body later as solid waste. Which statement about this is correct?",
+            "options": [
+              "It is excretion, as the waste is undigested food.",
+              "It is defecation, as his body made the waste.",
+              "It is defecation, as the waste is undigested food.",
+              "It is excretion, as his body made the waste."
+            ]
+          },
+          "acceptedAnswers": [
+            "It is defecation, as the waste is undigested food."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_process",
+              "match": [
+                "It is excretion, as the waste is undigested food."
+              ]
+            },
+            {
+              "misconceptionId": "wrong_reason",
+              "match": [
+                "It is defecation, as his body made the waste."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "kidneys",
+        "kidney",
+        "the kidneys",
+        "two kidneys",
+        "both kidneys",
+        "the kidney"
+      ],
+      "tutorNote": {
+        "rationale": "Names the organs that make urine.",
+        "source": "Science Year 4 SK (DLP) Unit 2: Humans (order not confirmed for 2027)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "other_excretory_organ",
+          "match": [
+            "lungs",
+            "lung",
+            "skin"
+          ],
+          "hint": "That organ removes a different waste. Which waste is this question about?"
+        },
+        {
+          "misconceptionId": "storage_or_food_organ",
+          "match": [
+            "bladder",
+            "stomach",
+            "intestines",
+            "liver"
+          ],
+          "hint": "That part does not make this waste. Think about where the waste is first made."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "These two organs are shaped like beans. They sit at the back of the body, near the waist."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb2_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "A pair of organs takes extra water and wastes out of Ali’s blood and turns them into urine. What are these organs called? Type one word."
+          },
+          "acceptedAnswers": [
+            "kidneys",
+            "kidney",
+            "the kidneys",
+            "two kidneys",
+            "both kidneys",
+            "the kidney"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "other_excretory_organ",
+              "match": [
+                "lungs",
+                "lung",
+                "skin"
+              ]
+            },
+            {
+              "misconceptionId": "storage_or_food_organ",
+              "match": [
+                "bladder",
+                "stomach",
+                "intestines",
+                "liver"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb2_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Siva is sick, and a doctor tests his urine to check if two organs are working well. Which organs make urine? Type one word."
+          },
+          "acceptedAnswers": [
+            "kidneys",
+            "kidney",
+            "the kidneys",
+            "two kidneys",
+            "both kidneys",
+            "the kidney"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "other_excretory_organ",
+              "match": [
+                "lungs",
+                "lung",
+                "skin"
+              ]
+            },
+            {
+              "misconceptionId": "storage_or_food_organ",
+              "match": [
+                "bladder",
+                "stomach",
+                "intestines",
+                "liver"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb3",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "faeces",
+        "feces",
+        "the faeces",
+        "the feces",
+        "stool",
+        "stools",
+        "poo",
+        "poop",
+        "poos",
+        "poops",
+        "poo poo",
+        "excrement",
+        "faecal matter",
+        "fecal matter",
+        "tahi",
+        "najis"
+      ],
+      "tutorNote": {
+        "rationale": "Names the solid waste removed by defecation.",
+        "source": "Science Year 4 SK (DLP) Unit 2: Humans (order not confirmed for 2027)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "other_waste",
+          "match": [
+            "urine",
+            "sweat",
+            "carbon dioxide"
+          ],
+          "hint": "That waste is not solid. Look for the word that describes this waste in the question."
+        },
+        {
+          "misconceptionId": "process_not_waste",
+          "match": [
+            "defecation",
+            "excretion",
+            "digestion"
+          ],
+          "hint": "That is the name of a process. The question asks for the name of the waste itself."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "It is the part of a meal that the body could not digest. What is its science name?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb3_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Aisyah eats vegetables and papaya every day, so her solid waste is soft and easy to pass out. Type one word that names this solid waste."
+          },
+          "acceptedAnswers": [
+            "faeces",
+            "feces",
+            "the faeces",
+            "the feces",
+            "stool",
+            "stools",
+            "poo",
+            "poop",
+            "poos",
+            "poops",
+            "poo poo",
+            "excrement",
+            "faecal matter",
+            "fecal matter",
+            "tahi",
+            "najis"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "other_waste",
+              "match": [
+                "urine",
+                "sweat",
+                "carbon dioxide"
+              ]
+            },
+            {
+              "misconceptionId": "process_not_waste",
+              "match": [
+                "defecation",
+                "excretion",
+                "digestion"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb3_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "A baby’s diaper is wet, and there is also brown solid waste in it. Type one word that names the solid waste."
+          },
+          "acceptedAnswers": [
+            "faeces",
+            "feces",
+            "the faeces",
+            "the feces",
+            "stool",
+            "stools",
+            "poo",
+            "poop",
+            "poos",
+            "poops",
+            "poo poo",
+            "excrement",
+            "faecal matter",
+            "fecal matter",
+            "tahi",
+            "najis"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "other_waste",
+              "match": [
+                "urine",
+                "sweat",
+                "carbon dioxide"
+              ]
+            },
+            {
+              "misconceptionId": "process_not_waste",
+              "match": [
+                "defecation",
+                "excretion",
+                "digestion"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb4",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "The waste stays in his body longer."
+      ],
+      "tutorNote": {
+        "rationale": "Explains why habits such as drinking water and going to the toilet on time matter.",
+        "source": "Science Year 4 SK (DLP) Unit 2: Humans (order not confirmed for 2027)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_organ_job",
+          "match": [
+            "His lungs have to make the urine."
+          ],
+          "hint": "That mixes up the jobs of the organs. Which waste is this story about?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Picture the waste inside the body. What does this habit do to it?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah feels that she needs to defecate, but she keeps waiting until the next day. Which reason tells why this is a bad habit?",
+            "options": [
+              "Her lungs may fill up with faeces.",
+              "Her faeces may turn into sweat.",
+              "Her nose may stop smelling food.",
+              "Her faeces may become hard and dry."
+            ]
+          },
+          "acceptedAnswers": [
+            "Her faeces may become hard and dry."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_organ_job",
+              "match": [
+                "Her lungs may fill up with faeces."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali drinks very little water all day, even when it is hot. Which reason tells why this is a bad habit?",
+            "options": [
+              "His kidneys need water to digest rice.",
+              "His kidneys need water to make urine.",
+              "Water is the only food his body needs.",
+              "Water turns into oxygen in his lungs."
+            ]
+          },
+          "acceptedAnswers": [
+            "His kidneys need water to make urine."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_organ_job",
+              "match": [
+                "His kidneys need water to digest rice."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb5",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "The sound of the horn"
+      ],
+      "tutorNote": {
+        "rationale": "Identifies the stimulus in an everyday situation.",
+        "source": "Science Year 4 SK (DLP) Unit 2: Humans (order not confirmed for 2027)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "response_as_stimulus",
+          "match": [
+            "Ali moving aside"
+          ],
+          "hint": "That is what the person did. Look for what happened just before it."
+        },
+        {
+          "misconceptionId": "organ_as_stimulus",
+          "match": [
+            "Ali’s ears"
+          ],
+          "hint": "That is a body part. It detects the change, but it is not the change."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Which part of the story happened first and made the person act?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb5_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Something burns in the kitchen. Mei Ling smells it and walks out of the house. Which one is the stimulus?",
+            "options": [
+              "Mei Ling walking out",
+              "Mei Ling’s nose",
+              "The door of the house",
+              "The smell of smoke"
+            ]
+          },
+          "acceptedAnswers": [
+            "The smell of smoke"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "response_as_stimulus",
+              "match": [
+                "Mei Ling walking out"
+              ]
+            },
+            {
+              "misconceptionId": "organ_as_stimulus",
+              "match": [
+                "Mei Ling’s nose"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb5_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva picks up a metal spoon from a pot of hot curry. He drops it at once. Which one is the stimulus?",
+            "options": [
+              "The heat of the spoon",
+              "Siva letting go",
+              "The skin on his hand",
+              "The colour of the curry"
+            ]
+          },
+          "acceptedAnswers": [
+            "The heat of the spoon"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "response_as_stimulus",
+              "match": [
+                "Siva letting go"
+              ]
+            },
+            {
+              "misconceptionId": "organ_as_stimulus",
+              "match": [
+                "The skin on his hand"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb6",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "It keeps the dust out of her eyes."
+      ],
+      "tutorNote": {
+        "rationale": "Explains how a response to a stimulus protects the body.",
+        "source": "Science Year 4 SK (DLP) Unit 2: Humans (order not confirmed for 2027)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "opposite_effect",
+          "match": [
+            "It helps more dust reach her eyes."
+          ],
+          "hint": "Would that help the person or make things worse? Think about the danger in the story."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Find the danger in the story. Then ask how the quick action keeps that danger away from the body."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb6_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali steps on a sharp stone with his bare foot. He lifts his foot quickly. Which reason best explains his response?",
+            "options": [
+              "It pushes the stone deeper into his foot.",
+              "It makes the stone soft and smooth.",
+              "It stops the stone from cutting him.",
+              "It helps him to breathe more slowly."
+            ]
+          },
+          "acceptedAnswers": [
+            "It stops the stone from cutting him."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "opposite_effect",
+              "match": [
+                "It pushes the stone deeper into his foot."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb6_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling sips some milk that tastes spoiled. She spits it out right away. Which reason best explains her response?",
+            "options": [
+              "It stops bad milk from making her ill.",
+              "It helps her to swallow more bad milk.",
+              "It turns the bad milk fresh again.",
+              "It helps her to hear more clearly."
+            ]
+          },
+          "acceptedAnswers": [
+            "It stops bad milk from making her ill."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "opposite_effect",
+              "match": [
+                "It helps her to swallow more bad milk."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch1",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "skin",
+        "the skin",
+        "his skin",
+        "her skin",
+        "human skin"
+      ],
+      "tutorNote": {
+        "rationale": "Joins two ideas: one organ both excretes waste and detects stimuli.",
+        "source": "Science Year 4 SK (DLP) Unit 2: Humans (order not confirmed for 2027)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "other_sensory_organ",
+          "match": [
+            "nose",
+            "tongue",
+            "eyes",
+            "ears",
+            "hand",
+            "hands",
+            "fingers"
+          ],
+          "hint": "That organ fits only some of the clues. Check it against each clue again."
+        },
+        {
+          "misconceptionId": "other_excretory_organ",
+          "match": [
+            "kidneys",
+            "kidney",
+            "lungs",
+            "lung"
+          ],
+          "hint": "That organ removes a waste, but does it also detect touch or heat?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "This is the largest organ of the body, and you can see it. Test it with each clue."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch1_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "One organ covers Mei Ling’s whole body. It detects a mosquito landing on her arm, and it removes extra water and salts as sweat. Which organ is it? Type one word."
+          },
+          "acceptedAnswers": [
+            "skin",
+            "the skin",
+            "his skin",
+            "her skin",
+            "human skin"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "other_sensory_organ",
+              "match": [
+                "nose",
+                "tongue",
+                "eyes",
+                "ears",
+                "arm",
+                "arms"
+              ]
+            },
+            {
+              "misconceptionId": "other_excretory_organ",
+              "match": [
+                "kidneys",
+                "kidney",
+                "lungs",
+                "lung"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch1_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "One organ tells Ali that an ice cube is cold. The same organ gets wet with sweat when he runs. Which organ is it? Type one word."
+          },
+          "acceptedAnswers": [
+            "skin",
+            "the skin",
+            "his skin",
+            "her skin",
+            "human skin"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "other_sensory_organ",
+              "match": [
+                "nose",
+                "tongue",
+                "eyes",
+                "ears",
+                "hand",
+                "hands",
+                "fingers"
+              ]
+            },
+            {
+              "misconceptionId": "other_excretory_organ",
+              "match": [
+                "kidneys",
+                "kidney",
+                "lungs",
+                "lung"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch2",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "Faster breathing and more sweat"
+      ],
+      "tutorNote": {
+        "rationale": "Predicts how both breathing and sweating change with activity.",
+        "source": "Science Year 4 SK (DLP) Unit 2: Humans (order not confirmed for 2027)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "breathing_wrong",
+          "match": [
+            "Slower breathing and more sweat"
+          ],
+          "hint": "Check the breathing part again. Is the body working harder or resting?"
+        },
+        {
+          "misconceptionId": "sweat_wrong",
+          "match": [
+            "Faster breathing and less sweat"
+          ],
+          "hint": "Check the sweat part again. Is the body getting hotter or cooling down?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Is the body working harder or resting? Use that to decide about each change, one at a time."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah stops running and lies down in a cool room. Which pair of changes will happen in her body?",
+            "options": [
+              "Faster breathing and less sweat",
+              "Slower breathing and less sweat",
+              "Slower breathing and more sweat",
+              "Faster breathing and more sweat"
+            ]
+          },
+          "acceptedAnswers": [
+            "Slower breathing and less sweat"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "breathing_wrong",
+              "match": [
+                "Faster breathing and less sweat"
+              ]
+            },
+            {
+              "misconceptionId": "sweat_wrong",
+              "match": [
+                "Slower breathing and more sweat"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali puts down his pencil and helps to carry heavy boxes up a hill at noon. Which pair of changes will happen in his body?",
+            "options": [
+              "Fewer breaths but more sweat each minute",
+              "More breaths and more sweat each minute",
+              "More breaths but less sweat each minute",
+              "Fewer breaths and less sweat each minute"
+            ]
+          },
+          "acceptedAnswers": [
+            "More breaths and more sweat each minute"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "breathing_wrong",
+              "match": [
+                "Fewer breaths but more sweat each minute"
+              ]
+            },
+            {
+              "misconceptionId": "sweat_wrong",
+              "match": [
+                "More breaths but less sweat each minute"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch3",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "Breathing out also removes a waste gas."
+      ],
+      "tutorNote": {
+        "rationale": "Corrects a mistaken idea about excretion and defecation.",
+        "source": "Science Year 4 SK (DLP) Unit 2: Humans (order not confirmed for 2027)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wastes_mixed_up",
+          "match": [
+            "Breathing out also removes undigested food."
+          ],
+          "hint": "That mixes up two kinds of waste. Where does each one come from?"
+        },
+        {
+          "misconceptionId": "true_but_off_topic",
+          "match": [
+            "Breathing in fills the lungs with air."
+          ],
+          "hint": "Is that fact true, and does it really answer the mistake? Read the sentence again."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Think about where the waste in the story was made. Which fact proves the person wrong?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah says, “Defecation is excretion because something leaves the body.” Which answer corrects her best?",
+            "options": [
+              "That solid waste is undigested food.",
+              "That solid waste is made by the kidneys.",
+              "Defecation happens in the toilet.",
+              "That solid waste is a gas from the lungs."
+            ]
+          },
+          "acceptedAnswers": [
+            "That solid waste is undigested food."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wastes_mixed_up",
+              "match": [
+                "That solid waste is made by the kidneys."
+              ]
+            },
+            {
+              "misconceptionId": "true_but_off_topic",
+              "match": [
+                "Defecation happens in the toilet."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva says, “Urine is just water that I drank. My body did not make any waste.” Which answer corrects him best?",
+            "options": [
+              "Urine also holds undigested food.",
+              "Urine is a liquid, like tea and milk.",
+              "Urine also holds wastes from his blood.",
+              "Urine also holds the air he breathed in."
+            ]
+          },
+          "acceptedAnswers": [
+            "Urine also holds wastes from his blood."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wastes_mixed_up",
+              "match": [
+                "Urine also holds undigested food."
+              ]
+            },
+            {
+              "misconceptionId": "true_but_off_topic",
+              "match": [
+                "Urine is a liquid, like tea and milk."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz1",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "lungs",
+        "lung",
+        "the lungs",
+        "his lungs",
+        "her lungs",
+        "both lungs",
+        "the lung"
+      ],
+      "tutorNote": {
+        "rationale": "Applies the path of exhaled air in a new situation.",
+        "source": "Science Year 4 SK (DLP) Unit 2: Humans (order not confirmed for 2027)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "part_of_the_path",
+          "match": [
+            "nose",
+            "mouth",
+            "trachea",
+            "windpipe"
+          ],
+          "hint": "The air passes through that part, but it is not where the air was held."
+        },
+        {
+          "misconceptionId": "wrong_system",
+          "match": [
+            "kidneys",
+            "stomach",
+            "heart",
+            "skin"
+          ],
+          "hint": "That organ belongs to a different job of the body. Think about air."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Put your hands on your chest and breathe out. Which organs inside are getting smaller?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz1_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Siva plays the recorder in a music lesson. The air he blows comes from a pair of organs in his chest. What are they called? Type one word."
+          },
+          "acceptedAnswers": [
+            "lungs",
+            "lung",
+            "the lungs",
+            "his lungs",
+            "her lungs",
+            "both lungs",
+            "the lung"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "part_of_the_path",
+              "match": [
+                "nose",
+                "mouth",
+                "trachea",
+                "windpipe"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_system",
+              "match": [
+                "kidneys",
+                "stomach",
+                "heart",
+                "skin"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz1_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "On a cold morning in Cameron Highlands, Mei Ling sees a little white cloud each time she breathes out. Which pair of organs in her chest pushed out that air? Type one word."
+          },
+          "acceptedAnswers": [
+            "lungs",
+            "lung",
+            "the lungs",
+            "his lungs",
+            "her lungs",
+            "both lungs",
+            "the lung"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "part_of_the_path",
+              "match": [
+                "nose",
+                "mouth",
+                "trachea",
+                "windpipe"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_system",
+              "match": [
+                "kidneys",
+                "stomach",
+                "heart",
+                "skin"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz2",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "Her body needs more oxygen."
+      ],
+      "tutorNote": {
+        "rationale": "Explains why breathing gets faster during hard work.",
+        "source": "Science Year 4 SK (DLP) Unit 2: Humans (order not confirmed for 2027)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "needs_reversed",
+          "match": [
+            "Her body needs less oxygen."
+          ],
+          "hint": "That is the wrong way round. Is the body doing more work or less work now?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Think about the working muscles. What must the air bring in, and what must it carry away?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "A firefighter runs with a heavy hose and starts to breathe fast. Which reason explains this?",
+            "options": [
+              "More carbon dioxide must be removed.",
+              "Less carbon dioxide must be removed.",
+              "The body does not need air when it works.",
+              "The air tube has turned into a food tube."
+            ]
+          },
+          "acceptedAnswers": [
+            "More carbon dioxide must be removed."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "needs_reversed",
+              "match": [
+                "Less carbon dioxide must be removed."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva cycles up a steep hill and breathes faster and faster. Which reason explains this?",
+            "options": [
+              "His working muscles use less oxygen.",
+              "His muscles make oxygen for his lungs.",
+              "His lungs want to make more urine.",
+              "His working muscles use more oxygen."
+            ]
+          },
+          "acceptedAnswers": [
+            "His working muscles use more oxygen."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "needs_reversed",
+              "match": [
+                "His working muscles use less oxygen."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz3",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "Smell of satay, nose, walks to the stall"
+      ],
+      "tutorNote": {
+        "rationale": "Orders stimulus, sensory organ and response in a real situation.",
+        "source": "Science Year 4 SK (DLP) Unit 2: Humans (order not confirmed for 2027)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "response_first",
+          "match": [
+            "Walks to the stall, nose, smell of satay"
+          ],
+          "hint": "The action cannot come first. Something must happen before the person acts."
+        },
+        {
+          "misconceptionId": "organ_first",
+          "match": [
+            "Nose, smell of satay, walks to the stall"
+          ],
+          "hint": "The organ needs something to detect. What was there for it to detect?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Ask three questions in turn: what changed, which body part noticed it, and what did the person do?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "The school bell rings, and Mei Ling packs her bag. Which order shows the stimulus, the sensory organ and the response?",
+            "options": [
+              "Packs her bag, ears, sound of the bell",
+              "Sound of the bell, ears, packs her bag",
+              "Ears, sound of the bell, packs her bag",
+              "Sound of the bell, packs her bag, ears"
+            ]
+          },
+          "acceptedAnswers": [
+            "Sound of the bell, ears, packs her bag"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "response_first",
+              "match": [
+                "Packs her bag, ears, sound of the bell"
+              ]
+            },
+            {
+              "misconceptionId": "organ_first",
+              "match": [
+                "Ears, sound of the bell, packs her bag"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali is cycling. The traffic light turns red, so he stops. Which order shows the stimulus, the sensory organ and the response?",
+            "options": [
+              "Stops cycling, eyes, red light",
+              "Eyes, red light, stops cycling",
+              "Red light, stops cycling, eyes",
+              "Red light, eyes, stops cycling"
+            ]
+          },
+          "acceptedAnswers": [
+            "Red light, eyes, stops cycling"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "response_first",
+              "match": [
+                "Stops cycling, eyes, red light"
+              ]
+            },
+            {
+              "misconceptionId": "organ_first",
+              "match": [
+                "Eyes, red light, stops cycling"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz4",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "A gas leak in the kitchen"
+      ],
+      "tutorNote": {
+        "rationale": "Shows why every sensory organ matters for safety.",
+        "source": "Science Year 4 SK (DLP) Unit 2: Humans (order not confirmed for 2027)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "other_sense_still_works",
+          "match": [
+            "A red traffic light"
+          ],
+          "hint": "Another sensory organ can still detect that danger. Which organ has the problem?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Find the organ that cannot do its job in the story. Which danger is detected mainly by that organ?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah plays loud music through her earphones while she walks beside a road. Which one of these dangers is she most likely to miss?",
+            "options": [
+              "A deep hole in front of her",
+              "The smell of burning rubbish",
+              "A car honking behind her",
+              "A thorn that pricks her finger"
+            ]
+          },
+          "acceptedAnswers": [
+            "A car honking behind her"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "other_sense_still_works",
+              "match": [
+                "A deep hole in front of her"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva’s fingers are numb after he holds ice for a long time. Which one of these dangers are his fingers most likely to miss?",
+            "options": [
+              "A dog that is barking loudly",
+              "A bright flash of lightning",
+              "A plate that is too hot to hold",
+              "Milk that smells sour"
+            ]
+          },
+          "acceptedAnswers": [
+            "A plate that is too hot to hold"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "other_sense_still_works",
+              "match": [
+                "A dog that is barking loudly"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "tb1",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "open_reflection"
+      ],
+      "tutorNote": {
+        "rationale": "Teach-back: the child explains the chapter in their own words.",
+        "source": "Science Year 4 SK (DLP) Unit 2: Humans (order not confirmed for 2027)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Great effort! Pretend you are telling a younger child. Use one example from your own day."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "tb1_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Explain in your own words what happens in your body when you breathe in and when you breathe out.",
+            "clarification": "Tell where the air goes, how your chest moves, and how the air changes."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "tb1_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Explain in your own words how your sensory organs help to keep you safe.",
+            "clarification": "Give one example. Say what changed, which organ noticed it, and what you did next."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "rv1",
+      "tag": "retention",
+      "acceptedAnswers": [
+        "They take in oxygen and remove carbon dioxide."
+      ],
+      "tutorNote": {
+        "rationale": "Delayed review that joins breathing and excretion.",
+        "source": "Science Year 4 SK (DLP) Unit 2: Humans (order not confirmed for 2027)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "organ_jobs_mixed",
+          "match": [
+            "They take in oxygen and make urine."
+          ],
+          "hint": "One half of that sentence belongs to a different organ. Check each half by itself."
+        },
+        {
+          "misconceptionId": "gas_mixed",
+          "match": [
+            "They take in carbon dioxide and remove oxygen."
+          ],
+          "hint": "Check what happens to the gases in the body. Which gas is used and which is a waste?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Split each sentence into two halves. Both halves must be true."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "rv1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling breathes out slowly. Which statement about this breath is correct?",
+            "options": [
+              "It lets air out and removes faeces.",
+              "It lets air out and adds oxygen to her body.",
+              "It lets air in and removes sweat.",
+              "It lets air out and removes a waste gas."
+            ]
+          },
+          "acceptedAnswers": [
+            "It lets air out and removes a waste gas."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "organ_jobs_mixed",
+              "match": [
+                "It lets air out and removes faeces."
+              ]
+            },
+            {
+              "misconceptionId": "gas_mixed",
+              "match": [
+                "It lets air out and adds oxygen to her body."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "rv1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva blows air into a swimming ring. Which statement about the air in the ring is correct?",
+            "options": [
+              "It came from his stomach and holds a waste gas.",
+              "It came from his lungs and holds a waste gas.",
+              "It came from his lungs and is only oxygen.",
+              "It came from his kidneys and is only water."
+            ]
+          },
+          "acceptedAnswers": [
+            "It came from his lungs and holds a waste gas."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "organ_jobs_mixed",
+              "match": [
+                "It came from his stomach and holds a waste gas."
+              ]
+            },
+            {
+              "misconceptionId": "gas_mixed",
+              "match": [
+                "It came from his lungs and is only oxygen."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

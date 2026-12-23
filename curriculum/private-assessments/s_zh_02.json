@@ -1,0 +1,3840 @@
+{
+  "lessonId": "s_zh_02",
+  "version": 1,
+  "language": "zh",
+  "skillId": "kp2027_t1_bc_my_family",
+  "prerequisite": {
+    "foundationCard": "介绍一位家人，用“这是我的……”；说全家的人数，用“我家有……口人”。说工作用“是”，说工作的地方用“在……工作”，说年龄用“岁”，说爱做的事用“喜欢”。"
+  },
+  "mastery": {
+    "maxRescueCycles": 2,
+    "reviewDays": [
+      3,
+      7,
+      14
+    ],
+    "requireTransfer": true,
+    "xpPerIndependentCorrect": 25
+  },
+  "questions": [
+    {
+      "questionId": "wu1",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        {
+          "simplified": "I am a secondary student.",
+          "traditional": "I am a secondary student.",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Warm-up: understands the self-introduction sentences from the last chapter.",
+        "source": "Bahasa Cina Tingkatan 1 (bahasa kedua) — topik pilihan sendiri, buku teks/unit belum disahkan; KP2027 BC T1 (SP belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_meaning",
+          "match": [
+            "I like my secondary school.",
+            "I am a school teacher.",
+            "I am looking for a student."
+          ],
+          "hint": "找出句子里的关键字，想一想它说的是学校、名称，还是住的地方。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "把句子慢慢读一次，再一个词一个词地想它的英文意思。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "新同学说：“我叫美玲。”这句话的意思是哪一个？",
+            "options": [
+              "I am calling Mei Ling.",
+              "My name is Mei Ling.",
+              "I like Mei Ling.",
+              "I am looking for Mei Ling."
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "My name is Mei Ling.",
+              "traditional": "My name is Mei Ling.",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_meaning",
+              "match": [
+                "I am calling Mei Ling.",
+                "I like Mei Ling.",
+                "I am looking for Mei Ling."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "阿里说：“我住在马来西亚。”这句话的意思是哪一个？",
+            "options": [
+              "I like Malaysia.",
+              "I am going to Malaysia.",
+              "I live in Malaysia.",
+              "I was born in Malaysia."
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "I live in Malaysia.",
+              "traditional": "I live in Malaysia.",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_meaning",
+              "match": [
+                "I like Malaysia.",
+                "I am going to Malaysia.",
+                "I was born in Malaysia."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "wu2",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        {
+          "simplified": "九、十六、四十",
+          "traditional": "九、十六、四十",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Warm-up: reads and compares Chinese numbers, needed for counting people and saying ages.",
+        "source": "Bahasa Cina Tingkatan 1 (bahasa kedua) — topik pilihan sendiri, buku teks/unit belum disahkan; KP2027 BC T1 (SP belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_order",
+          "match": [
+            "四十、十六、九",
+            "十六、九、四十",
+            "九、四十、十六"
+          ],
+          "hint": "把每个汉字数字换成阿拉伯数字，写在旁边，再比一比大小。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "先看每一项的第一个数字是不是最小的，再检查后面两个。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "老师请你把数字从小排到大。哪一项排对了？",
+            "options": [
+              "八、十五、三十二",
+              "三十二、十五、八",
+              "八、三十二、十五",
+              "十五、八、三十二"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "八、十五、三十二",
+              "traditional": "八、十五、三十二",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_order",
+              "match": [
+                "三十二、十五、八",
+                "八、三十二、十五",
+                "十五、八、三十二"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "最小的数字在前面，最大的在后面。哪一项是对的？",
+            "options": [
+              "五十一、二十、十二",
+              "十二、二十、五十一",
+              "二十、十二、五十一",
+              "十二、五十一、二十"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "十二、二十、五十一",
+              "traditional": "十二、二十、五十一",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_order",
+              "match": [
+                "五十一、二十、十二",
+                "二十、十二、五十一",
+                "十二、五十一、二十"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "wu3",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        {
+          "simplified": "名字",
+          "traditional": "名字",
+          "reviewed": true
+        },
+        {
+          "simplified": "姓名",
+          "traditional": "姓名",
+          "reviewed": true
+        },
+        {
+          "simplified": "mingzi",
+          "traditional": "ming zi",
+          "reviewed": true
+        },
+        {
+          "simplified": "xingming",
+          "traditional": "xing ming",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Warm-up: recalls key words of the self-introduction chapter.",
+        "source": "Bahasa Cina Tingkatan 1 (bahasa kedua) — topik pilihan sendiri, buku teks/unit belum disahkan; KP2027 BC T1 (SP belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "single_character",
+          "match": [
+            "字",
+            "姓"
+          ],
+          "hint": "这个词语有两个汉字，写完数一数有没有漏字。"
+        },
+        {
+          "misconceptionId": "wrong_word",
+          "match": [
+            "年龄",
+            "朋友"
+          ],
+          "hint": "先想自我介绍的时候，哪一句话会用到这个词，再把词语写出来。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "先想自我介绍的时候，哪一句话会用到这个词，再把词语写出来。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu3_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "请写出“hobby”的中文词语（只写两个汉字，简体、繁体或拼音都可以）："
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "爱好",
+              "traditional": "愛好",
+              "reviewed": true
+            },
+            {
+              "simplified": "兴趣",
+              "traditional": "興趣",
+              "reviewed": true
+            },
+            {
+              "simplified": "嗜好",
+              "traditional": "嗜好",
+              "reviewed": true
+            },
+            {
+              "simplified": "喜好",
+              "traditional": "喜好",
+              "reviewed": true
+            },
+            {
+              "simplified": "aihao",
+              "traditional": "ai hao",
+              "reviewed": true
+            },
+            {
+              "simplified": "xingqu",
+              "traditional": "xing qu",
+              "reviewed": true
+            },
+            {
+              "simplified": "shihao",
+              "traditional": "shi hao",
+              "reviewed": true
+            },
+            {
+              "simplified": "xihao",
+              "traditional": "xi hao",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "single_character",
+              "match": [
+                "爱",
+                "愛",
+                "好"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_word",
+              "match": [
+                "年龄",
+                "朋友"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu3_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "请写出“this year”的中文词语（只写两个汉字，简体、繁体或拼音都可以）："
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "今年",
+              "traditional": "今年",
+              "reviewed": true
+            },
+            {
+              "simplified": "jinnian",
+              "traditional": "jin nian",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "single_character",
+              "match": [
+                "今",
+                "年"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_word",
+              "match": [
+                "今天",
+                "明年",
+                "去年"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        {
+          "simplified": "这是我的爸爸。",
+          "traditional": "這是我的爸爸。",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Part A (family members): the pattern “this is my …”, with the family word at the end.",
+        "source": "Bahasa Cina Tingkatan 1 (bahasa kedua) — topik pilihan sendiri, buku teks/unit belum disahkan; KP2027 BC T1 (SP belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "word_order",
+          "match": [
+            "这我是的爸爸。",
+            "我的这是爸爸。",
+            "这是爸爸的我。"
+          ],
+          "hint": "次序是：先说“这是”，再说是谁的，最后才说家人的称呼。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "把句子分成三部分：这是、谁的、什么人，再看次序对不对。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "放学时，弟弟在校门口等志明。志明向朋友介绍他，应该说哪一句？",
+            "options": [
+              "这我是的弟弟。",
+              "我的这是弟弟。",
+              "这是弟弟的我。",
+              "这是我的弟弟。"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "这是我的弟弟。",
+              "traditional": "這是我的弟弟。",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "word_order",
+              "match": [
+                "这我是的弟弟。",
+                "我的这是弟弟。",
+                "这是弟弟的我。"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "阿里和爷爷去巴刹，遇见同学。阿里介绍爷爷，哪一句说得对？",
+            "options": [
+              "这是我的爷爷。",
+              "这我是的爷爷。",
+              "我的这是爷爷。",
+              "这是爷爷的我。"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "这是我的爷爷。",
+              "traditional": "這是我的爺爺。",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "word_order",
+              "match": [
+                "这我是的爷爷。",
+                "我的这是爷爷。",
+                "这是爷爷的我。"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        {
+          "simplified": "我家有八口人。",
+          "traditional": "我家有八口人。",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Part A: states the size of a family with the right pattern and measure word.",
+        "source": "Bahasa Cina Tingkatan 1 (bahasa kedua) — topik pilihan sendiri, buku teks/unit belum disahkan; KP2027 BC T1 (SP belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_measure",
+          "match": [
+            "我家有八岁人。"
+          ],
+          "hint": "“岁”是说年龄的。说全家的人数，要用另一个量词。"
+        },
+        {
+          "misconceptionId": "word_order",
+          "match": [
+            "我家八口有人。",
+            "我有家八口人。"
+          ],
+          "hint": "次序是：我家、有、数字、量词、人。一个一个对照。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "先找数字，再看数字前面和后面的字有没有放对。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "美玲的家很热闹，一共有 9 个人。她应该说哪一句？",
+            "options": [
+              "我家有九岁人。",
+              "我家九口有人。",
+              "我家有九口人。",
+              "我有家九口人。"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "我家有九口人。",
+              "traditional": "我家有九口人。",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_measure",
+              "match": [
+                "我家有九岁人。"
+              ]
+            },
+            {
+              "misconceptionId": "word_order",
+              "match": [
+                "我家九口有人。",
+                "我有家九口人。"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "家豪和很多家人一起住，一共 10 个人。他介绍自己的家，哪一句是对的？",
+            "options": [
+              "我家有十岁人。",
+              "我家十口有人。",
+              "我有家十口人。",
+              "我家有十口人。"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "我家有十口人。",
+              "traditional": "我家有十口人。",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_measure",
+              "match": [
+                "我家有十岁人。"
+              ]
+            },
+            {
+              "misconceptionId": "word_order",
+              "match": [
+                "我家十口有人。",
+                "我有家十口人。"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa3",
+      "tag": "practice",
+      "acceptedAnswers": [
+        {
+          "simplified": "妹妹",
+          "traditional": "妹妹",
+          "reviewed": true
+        },
+        {
+          "simplified": "妹",
+          "traditional": "妹",
+          "reviewed": true
+        },
+        {
+          "simplified": "小妹",
+          "traditional": "小妹",
+          "reviewed": true
+        },
+        {
+          "simplified": "小妹妹",
+          "traditional": "小妹妹",
+          "reviewed": true
+        },
+        {
+          "simplified": "meimei",
+          "traditional": "mei mei",
+          "reviewed": true
+        },
+        {
+          "simplified": "mei",
+          "traditional": "mei",
+          "reviewed": true
+        },
+        {
+          "simplified": "xiaomei",
+          "traditional": "xiao mei",
+          "reviewed": true
+        },
+        {
+          "simplified": "xiaomeimei",
+          "traditional": "xiao mei mei",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Part A: writes the word for a female family member, checking age and gender.",
+        "source": "Bahasa Cina Tingkatan 1 (bahasa kedua) — topik pilihan sendiri, buku teks/unit belum disahkan; KP2027 BC T1 (SP belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_age",
+          "match": [
+            "姐姐",
+            "jiejie"
+          ],
+          "hint": "再看英文词：这个人的年纪比你大还是比你小？年纪不同，称呼就不同。"
+        },
+        {
+          "misconceptionId": "wrong_gender",
+          "match": [
+            "弟弟",
+            "哥哥"
+          ],
+          "hint": "这个家人是女的，写的字常常有“女”字旁。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "这个家人是女的。先想她的年纪，再写称呼，很多都有“女”字旁。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa3_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "美玲想在照片下面写“older sister”。请写出中文称呼（只写两个汉字，简体、繁体或拼音都可以）："
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "姐姐",
+              "traditional": "姐姐",
+              "reviewed": true
+            },
+            {
+              "simplified": "姐",
+              "traditional": "姐",
+              "reviewed": true
+            },
+            {
+              "simplified": "大姐",
+              "traditional": "大姐",
+              "reviewed": true
+            },
+            {
+              "simplified": "家姐",
+              "traditional": "家姐",
+              "reviewed": true
+            },
+            {
+              "simplified": "jiejie",
+              "traditional": "jie jie",
+              "reviewed": true
+            },
+            {
+              "simplified": "jie",
+              "traditional": "jie",
+              "reviewed": true
+            },
+            {
+              "simplified": "dajie",
+              "traditional": "da jie",
+              "reviewed": true
+            },
+            {
+              "simplified": "jiajie",
+              "traditional": "jia jie",
+              "reviewed": true
+            },
+            {
+              "simplified": "姊姊",
+              "traditional": "姊姊",
+              "reviewed": true
+            },
+            {
+              "simplified": "zizi",
+              "traditional": "zi zi",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_age",
+              "match": [
+                "妹妹",
+                "meimei"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_gender",
+              "match": [
+                "哥哥",
+                "弟弟"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa3_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "阿里要做一张卡送给他的 mother。请写出“mother”的中文称呼（只写两个汉字，简体、繁体或拼音都可以）："
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "妈妈",
+              "traditional": "媽媽",
+              "reviewed": true
+            },
+            {
+              "simplified": "妈",
+              "traditional": "媽",
+              "reviewed": true
+            },
+            {
+              "simplified": "母亲",
+              "traditional": "母親",
+              "reviewed": true
+            },
+            {
+              "simplified": "妈咪",
+              "traditional": "媽咪",
+              "reviewed": true
+            },
+            {
+              "simplified": "阿妈",
+              "traditional": "阿媽",
+              "reviewed": true
+            },
+            {
+              "simplified": "老妈",
+              "traditional": "老媽",
+              "reviewed": true
+            },
+            {
+              "simplified": "娘",
+              "traditional": "娘",
+              "reviewed": true
+            },
+            {
+              "simplified": "mama",
+              "traditional": "ma ma",
+              "reviewed": true
+            },
+            {
+              "simplified": "ma",
+              "traditional": "ma",
+              "reviewed": true
+            },
+            {
+              "simplified": "muqin",
+              "traditional": "mu qin",
+              "reviewed": true
+            },
+            {
+              "simplified": "mami",
+              "traditional": "ma mi",
+              "reviewed": true
+            },
+            {
+              "simplified": "ama",
+              "traditional": "a ma",
+              "reviewed": true
+            },
+            {
+              "simplified": "laoma",
+              "traditional": "lao ma",
+              "reviewed": true
+            },
+            {
+              "simplified": "niang",
+              "traditional": "niang",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_age",
+              "match": [
+                "奶奶",
+                "外婆"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_gender",
+              "match": [
+                "爸爸",
+                "父亲",
+                "父親"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa4",
+      "tag": "practice",
+      "acceptedAnswers": [
+        {
+          "simplified": "她",
+          "traditional": "她",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Part A: picks the pronoun that matches the family member.",
+        "source": "Bahasa Cina Tingkatan 1 (bahasa kedua) — topik pilihan sendiri, buku teks/unit belum disahkan; KP2027 BC T1 (SP belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_gender",
+          "match": [
+            "他"
+          ],
+          "hint": "这些字读音一样，写法不同。看字的左边：一个是“亻”，一个是“女”。"
+        },
+        {
+          "misconceptionId": "not_a_person",
+          "match": [
+            "它"
+          ],
+          "hint": "这个字是用来说动物或东西的，家人不可以用。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "先想前一句的家人是男的还是女的，再看字的左边。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "我的哥哥很高。____每天打篮球。哪一个字填进空格最对？",
+            "options": [
+              "她",
+              "他",
+              "它"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "他",
+              "traditional": "他",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_gender",
+              "match": [
+                "她"
+              ]
+            },
+            {
+              "misconceptionId": "not_a_person",
+              "match": [
+                "它"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "妈妈回来了。____买了很多水果。空格里要写哪一个字？",
+            "options": [
+              "他",
+              "它",
+              "她"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "她",
+              "traditional": "她",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_gender",
+              "match": [
+                "他"
+              ]
+            },
+            {
+              "misconceptionId": "not_a_person",
+              "match": [
+                "它"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa5",
+      "tag": "practice",
+      "acceptedAnswers": [
+        {
+          "simplified": "四",
+          "traditional": "四",
+          "reviewed": true
+        },
+        {
+          "simplified": "四口",
+          "traditional": "四口",
+          "reviewed": true
+        },
+        {
+          "simplified": "四口人",
+          "traditional": "四口人",
+          "reviewed": true
+        },
+        {
+          "simplified": "四个",
+          "traditional": "四個",
+          "reviewed": true
+        },
+        {
+          "simplified": "四个人",
+          "traditional": "四個人",
+          "reviewed": true
+        },
+        {
+          "simplified": "四人",
+          "traditional": "四人",
+          "reviewed": true
+        },
+        {
+          "simplified": "有四口人",
+          "traditional": "有四口人",
+          "reviewed": true
+        },
+        {
+          "simplified": "他家有四口人",
+          "traditional": "他家有四口人",
+          "reviewed": true
+        },
+        {
+          "simplified": "4",
+          "traditional": "4",
+          "reviewed": true
+        },
+        {
+          "simplified": "4口",
+          "traditional": "4口",
+          "reviewed": true
+        },
+        {
+          "simplified": "4口人",
+          "traditional": "4口人",
+          "reviewed": true
+        },
+        {
+          "simplified": "4个",
+          "traditional": "4個",
+          "reviewed": true
+        },
+        {
+          "simplified": "4个人",
+          "traditional": "4個人",
+          "reviewed": true
+        },
+        {
+          "simplified": "4人",
+          "traditional": "4人",
+          "reviewed": true
+        },
+        {
+          "simplified": "有4口人",
+          "traditional": "有4口人",
+          "reviewed": true
+        },
+        {
+          "simplified": "他家有4口人",
+          "traditional": "他家有4口人",
+          "reviewed": true
+        },
+        {
+          "simplified": "si",
+          "traditional": "si",
+          "reviewed": true
+        },
+        {
+          "simplified": "sikou",
+          "traditional": "si kou",
+          "reviewed": true
+        },
+        {
+          "simplified": "sikouren",
+          "traditional": "si kou ren",
+          "reviewed": true
+        },
+        {
+          "simplified": "sigeren",
+          "traditional": "si ge ren",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Part A: counts everyone in a family, including the speaker.",
+        "source": "Bahasa Cina Tingkatan 1 (bahasa kedua) — topik pilihan sendiri, buku teks/unit belum disahkan; KP2027 BC T1 (SP belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "forgot_self",
+          "match": [
+            "三",
+            "3",
+            "三口",
+            "三口人",
+            "3口人"
+          ],
+          "hint": "说话的人也是家里的一个人，你数了吗？"
+        },
+        {
+          "misconceptionId": "miscounted",
+          "match": [
+            "五",
+            "5",
+            "五口人"
+          ],
+          "hint": "再数一次：每个称呼前面有没有“两个”？有的话要数两次。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "把家人一个一个写下来，再数一数，最后检查有没有漏了说话的人。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa5_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "美玲说：“我和爸爸、妈妈，还有两个哥哥一起住。”她家有几口人？（只写数目，汉字或数字都可以）"
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "五",
+              "traditional": "五",
+              "reviewed": true
+            },
+            {
+              "simplified": "五口",
+              "traditional": "五口",
+              "reviewed": true
+            },
+            {
+              "simplified": "五口人",
+              "traditional": "五口人",
+              "reviewed": true
+            },
+            {
+              "simplified": "五个",
+              "traditional": "五個",
+              "reviewed": true
+            },
+            {
+              "simplified": "五个人",
+              "traditional": "五個人",
+              "reviewed": true
+            },
+            {
+              "simplified": "五人",
+              "traditional": "五人",
+              "reviewed": true
+            },
+            {
+              "simplified": "有五口人",
+              "traditional": "有五口人",
+              "reviewed": true
+            },
+            {
+              "simplified": "她家有五口人",
+              "traditional": "她家有五口人",
+              "reviewed": true
+            },
+            {
+              "simplified": "5",
+              "traditional": "5",
+              "reviewed": true
+            },
+            {
+              "simplified": "5口",
+              "traditional": "5口",
+              "reviewed": true
+            },
+            {
+              "simplified": "5口人",
+              "traditional": "5口人",
+              "reviewed": true
+            },
+            {
+              "simplified": "5个",
+              "traditional": "5個",
+              "reviewed": true
+            },
+            {
+              "simplified": "5个人",
+              "traditional": "5個人",
+              "reviewed": true
+            },
+            {
+              "simplified": "5人",
+              "traditional": "5人",
+              "reviewed": true
+            },
+            {
+              "simplified": "有5口人",
+              "traditional": "有5口人",
+              "reviewed": true
+            },
+            {
+              "simplified": "她家有5口人",
+              "traditional": "她家有5口人",
+              "reviewed": true
+            },
+            {
+              "simplified": "wu",
+              "traditional": "wu",
+              "reviewed": true
+            },
+            {
+              "simplified": "wukou",
+              "traditional": "wu kou",
+              "reviewed": true
+            },
+            {
+              "simplified": "wukouren",
+              "traditional": "wu kou ren",
+              "reviewed": true
+            },
+            {
+              "simplified": "wugeren",
+              "traditional": "wu ge ren",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "forgot_self",
+              "match": [
+                "四",
+                "4",
+                "四口",
+                "四口人",
+                "4口人"
+              ]
+            },
+            {
+              "misconceptionId": "miscounted",
+              "match": [
+                "三",
+                "3",
+                "六",
+                "6"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa5_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "家豪的全家福里有爸爸、妈妈、两个姐姐、一个妹妹和家豪。他家有几口人？（只写数目，汉字或数字都可以）"
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "六",
+              "traditional": "六",
+              "reviewed": true
+            },
+            {
+              "simplified": "六口",
+              "traditional": "六口",
+              "reviewed": true
+            },
+            {
+              "simplified": "六口人",
+              "traditional": "六口人",
+              "reviewed": true
+            },
+            {
+              "simplified": "六个",
+              "traditional": "六個",
+              "reviewed": true
+            },
+            {
+              "simplified": "六个人",
+              "traditional": "六個人",
+              "reviewed": true
+            },
+            {
+              "simplified": "六人",
+              "traditional": "六人",
+              "reviewed": true
+            },
+            {
+              "simplified": "有六口人",
+              "traditional": "有六口人",
+              "reviewed": true
+            },
+            {
+              "simplified": "他家有六口人",
+              "traditional": "他家有六口人",
+              "reviewed": true
+            },
+            {
+              "simplified": "6",
+              "traditional": "6",
+              "reviewed": true
+            },
+            {
+              "simplified": "6口",
+              "traditional": "6口",
+              "reviewed": true
+            },
+            {
+              "simplified": "6口人",
+              "traditional": "6口人",
+              "reviewed": true
+            },
+            {
+              "simplified": "6个",
+              "traditional": "6個",
+              "reviewed": true
+            },
+            {
+              "simplified": "6个人",
+              "traditional": "6個人",
+              "reviewed": true
+            },
+            {
+              "simplified": "6人",
+              "traditional": "6人",
+              "reviewed": true
+            },
+            {
+              "simplified": "有6口人",
+              "traditional": "有6口人",
+              "reviewed": true
+            },
+            {
+              "simplified": "他家有6口人",
+              "traditional": "他家有6口人",
+              "reviewed": true
+            },
+            {
+              "simplified": "liu",
+              "traditional": "liu",
+              "reviewed": true
+            },
+            {
+              "simplified": "liukou",
+              "traditional": "liu kou",
+              "reviewed": true
+            },
+            {
+              "simplified": "liukouren",
+              "traditional": "liu kou ren",
+              "reviewed": true
+            },
+            {
+              "simplified": "liugeren",
+              "traditional": "liu ge ren",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "forgot_self",
+              "match": [
+                "五",
+                "5",
+                "五口",
+                "五口人",
+                "5口人"
+              ]
+            },
+            {
+              "misconceptionId": "miscounted",
+              "match": [
+                "四",
+                "4",
+                "七",
+                "7"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa6",
+      "tag": "practice",
+      "acceptedAnswers": [
+        {
+          "simplified": "我有一个哥哥，没有妹妹。",
+          "traditional": "我有一個哥哥，沒有妹妹。",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Part A (harder): says which siblings one has and does not have.",
+        "source": "Bahasa Cina Tingkatan 1 (bahasa kedua) — topik pilihan sendiri, buku teks/unit belum disahkan; KP2027 BC T1 (SP belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "bu_you",
+          "match": [
+            "我有一个哥哥，不有妹妹。"
+          ],
+          "hint": "“有”的前面不可以放“不”。想一想“有”的相反要怎样说。"
+        },
+        {
+          "misconceptionId": "wrong_info",
+          "match": [
+            "我有一个妹妹，没有哥哥。",
+            "我没有哥哥，也没有妹妹。"
+          ],
+          "hint": "把表里的人数一个一个对照：哪一个是 1，哪一个是 0？"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "先看表里的人数，再检查句子里“有”的用法。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa6_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "美玲填表格：姐姐 1 个，弟弟 0 个。哪一句是美玲说的？",
+            "options": [
+              "我有一个姐姐，没有弟弟。",
+              "我有一个弟弟，没有姐姐。",
+              "我有一个姐姐，不有弟弟。",
+              "我没有姐姐，也没有弟弟。"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "我有一个姐姐，没有弟弟。",
+              "traditional": "我有一個姐姐，沒有弟弟。",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "bu_you",
+              "match": [
+                "我有一个姐姐，不有弟弟。"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_info",
+              "match": [
+                "我有一个弟弟，没有姐姐。",
+                "我没有姐姐，也没有弟弟。"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa6_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "同学想知道阿里有没有兄弟姐妹。阿里的资料是：弟弟 1 个，姐姐 0 个。哪一句回答是对的？",
+            "options": [
+              "我有一个姐姐，没有弟弟。",
+              "我有一个弟弟，没有姐姐。",
+              "我有一个弟弟，不有姐姐。",
+              "我没有弟弟，也没有姐姐。"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "我有一个弟弟，没有姐姐。",
+              "traditional": "我有一個弟弟，沒有姐姐。",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "bu_you",
+              "match": [
+                "我有一个弟弟，不有姐姐。"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_info",
+              "match": [
+                "我有一个姐姐，没有弟弟。",
+                "我没有弟弟，也没有姐姐。"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        {
+          "simplified": "商人",
+          "traditional": "商人",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Part B (describing family): recognises job words.",
+        "source": "Bahasa Cina Tingkatan 1 (bahasa kedua) — topik pilihan sendiri, buku teks/unit belum disahkan; KP2027 BC T1 (SP belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_job",
+          "match": [
+            "歌手",
+            "工程师",
+            "收银员"
+          ],
+          "hint": "一个字一个字地看，再想一想：做这份工作的人每天做什么？"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "先想这个英文词是做什么的人，再从汉字里找线索。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "阿里的妈妈是 housewife。哪一个词语是对的？",
+            "options": [
+              "收银员",
+              "商人",
+              "歌手",
+              "家庭主妇"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "家庭主妇",
+              "traditional": "家庭主婦",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_job",
+              "match": [
+                "收银员",
+                "商人",
+                "歌手"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "美玲的姑姑在超市当 cashier。她的工作是哪一个？",
+            "options": [
+              "收银员",
+              "家庭主妇",
+              "工程师",
+              "商人"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "收银员",
+              "traditional": "收銀員",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_job",
+              "match": [
+                "家庭主妇",
+                "工程师",
+                "商人"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        {
+          "simplified": "我爸爸是商人。",
+          "traditional": "我爸爸是商人。",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Part B: states a family member’s job with the right verb and order.",
+        "source": "Bahasa Cina Tingkatan 1 (bahasa kedua) — topik pilihan sendiri, buku teks/unit belum disahkan; KP2027 BC T1 (SP belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_verb",
+          "match": [
+            "我爸爸在商人。",
+            "我爸爸有商人。"
+          ],
+          "hint": "想一想：“在”后面放地方，“有”表示 have。说工作要用哪一个动词？"
+        },
+        {
+          "misconceptionId": "word_order",
+          "match": [
+            "我爸爸商人是。"
+          ],
+          "hint": "动词要放在人和工作的中间，不可以放在最后。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "先找“谁”，再找动词，最后找工作，看看次序对不对。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "朋友问起美玲的妈妈。美玲想说：“My mother is a cashier.”她应该说哪一句？",
+            "options": [
+              "我妈妈在收银员。",
+              "我妈妈收银员是。",
+              "我妈妈是收银员。",
+              "我妈妈有收银员。"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "我妈妈是收银员。",
+              "traditional": "我媽媽是收銀員。",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_verb",
+              "match": [
+                "我妈妈在收银员。",
+                "我妈妈有收银员。"
+              ]
+            },
+            {
+              "misconceptionId": "word_order",
+              "match": [
+                "我妈妈收银员是。"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "志明在作文里写叔叔的工作：“My uncle is a singer.”中文要写哪一句？",
+            "options": [
+              "我叔叔在歌手。",
+              "我叔叔歌手是。",
+              "我叔叔有歌手。",
+              "我叔叔是歌手。"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "我叔叔是歌手。",
+              "traditional": "我叔叔是歌手。",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_verb",
+              "match": [
+                "我叔叔在歌手。",
+                "我叔叔有歌手。"
+              ]
+            },
+            {
+              "misconceptionId": "word_order",
+              "match": [
+                "我叔叔歌手是。"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb3",
+      "tag": "practice",
+      "acceptedAnswers": [
+        {
+          "simplified": "医生",
+          "traditional": "醫生",
+          "reviewed": true
+        },
+        {
+          "simplified": "大夫",
+          "traditional": "大夫",
+          "reviewed": true
+        },
+        {
+          "simplified": "医师",
+          "traditional": "醫師",
+          "reviewed": true
+        },
+        {
+          "simplified": "女医生",
+          "traditional": "女醫生",
+          "reviewed": true
+        },
+        {
+          "simplified": "yisheng",
+          "traditional": "yi sheng",
+          "reviewed": true
+        },
+        {
+          "simplified": "daifu",
+          "traditional": "dai fu",
+          "reviewed": true
+        },
+        {
+          "simplified": "dafu",
+          "traditional": "da fu",
+          "reviewed": true
+        },
+        {
+          "simplified": "yishi",
+          "traditional": "yi shi",
+          "reviewed": true
+        },
+        {
+          "simplified": "nüyisheng",
+          "traditional": "nü yi sheng",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Part B: writes a common job word.",
+        "source": "Bahasa Cina Tingkatan 1 (bahasa kedua) — topik pilihan sendiri, buku teks/unit belum disahkan; KP2027 BC T1 (SP belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "single_character",
+          "match": [
+            "医",
+            "醫",
+            "生"
+          ],
+          "hint": "工作的名称有两个汉字，看看有没有漏字。"
+        },
+        {
+          "misconceptionId": "wrong_job",
+          "match": [
+            "护士",
+            "護士",
+            "老师",
+            "老師"
+          ],
+          "hint": "再想一想：这个英文词说的人每天做什么？不要和别的工作搞错。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "先想这个英文词说的人每天做什么，再写出两个汉字。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb3_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "阿里的姐姐是 nurse。请用中文写出她的工作（只写两个汉字，简体、繁体或拼音都可以）："
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "护士",
+              "traditional": "護士",
+              "reviewed": true
+            },
+            {
+              "simplified": "护理师",
+              "traditional": "護理師",
+              "reviewed": true
+            },
+            {
+              "simplified": "女护士",
+              "traditional": "女護士",
+              "reviewed": true
+            },
+            {
+              "simplified": "hushi",
+              "traditional": "hu shi",
+              "reviewed": true
+            },
+            {
+              "simplified": "hulishi",
+              "traditional": "hu li shi",
+              "reviewed": true
+            },
+            {
+              "simplified": "nühushi",
+              "traditional": "nü hu shi",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "single_character",
+              "match": [
+                "护",
+                "護",
+                "士"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_job",
+              "match": [
+                "医生",
+                "醫生",
+                "老师",
+                "老師"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb3_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "家豪的叔叔是 driver。请用中文写出他的工作（只写两个汉字，简体、繁体或拼音都可以）："
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "司机",
+              "traditional": "司機",
+              "reviewed": true
+            },
+            {
+              "simplified": "驾驶员",
+              "traditional": "駕駛員",
+              "reviewed": true
+            },
+            {
+              "simplified": "开车的",
+              "traditional": "開車的",
+              "reviewed": true
+            },
+            {
+              "simplified": "siji",
+              "traditional": "si ji",
+              "reviewed": true
+            },
+            {
+              "simplified": "jiashiyuan",
+              "traditional": "jia shi yuan",
+              "reviewed": true
+            },
+            {
+              "simplified": "kaichede",
+              "traditional": "kai che de",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "single_character",
+              "match": [
+                "司",
+                "机",
+                "機"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_job",
+              "match": [
+                "商人",
+                "歌手"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb4",
+      "tag": "practice",
+      "acceptedAnswers": [
+        {
+          "simplified": "她在医院工作。",
+          "traditional": "她在醫院工作。",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Part B: matches a job with a sensible workplace and uses the workplace pattern.",
+        "source": "Bahasa Cina Tingkatan 1 (bahasa kedua) — topik pilihan sendiri, buku teks/unit belum disahkan; KP2027 BC T1 (SP belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_place",
+          "match": [
+            "她在农场工作。",
+            "她在餐馆工作。"
+          ],
+          "hint": "想一想：做这份工作的人，每天在什么地方见到人、帮助人？"
+        },
+        {
+          "misconceptionId": "used_shi",
+          "match": [
+            "她是医院工作。"
+          ],
+          "hint": "地方的前面要用哪一个字？“是”后面放的是工作，不是地方。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "先看地方合不合理，再看地方前面的字对不对。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "美玲的姑姑是收银员，客人买了东西就给她钱。哪一句最合理？",
+            "options": [
+              "她在操场工作。",
+              "她在超市工作。",
+              "她在森林工作。",
+              "她是超市工作。"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "她在超市工作。",
+              "traditional": "她在超市工作。",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_place",
+              "match": [
+                "她在操场工作。",
+                "她在森林工作。"
+              ]
+            },
+            {
+              "misconceptionId": "used_shi",
+              "match": [
+                "她是超市工作。"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "家豪的爸爸是医生，生病的人都去找他。哪一句最合理？",
+            "options": [
+              "他在餐馆工作。",
+              "他在农场工作。",
+              "他在诊所工作。",
+              "他是诊所工作。"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "他在诊所工作。",
+              "traditional": "他在診所工作。",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_place",
+              "match": [
+                "他在餐馆工作。",
+                "他在农场工作。"
+              ]
+            },
+            {
+              "misconceptionId": "used_shi",
+              "match": [
+                "他是诊所工作。"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb5",
+      "tag": "practice",
+      "acceptedAnswers": [
+        {
+          "simplified": "四十三",
+          "traditional": "四十三",
+          "reviewed": true
+        },
+        {
+          "simplified": "四十三岁",
+          "traditional": "四十三歲",
+          "reviewed": true
+        },
+        {
+          "simplified": "sishisan",
+          "traditional": "si shi san",
+          "reviewed": true
+        },
+        {
+          "simplified": "sishisansui",
+          "traditional": "si shi san sui",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Part B: writes an adult’s age in characters.",
+        "source": "Bahasa Cina Tingkatan 1 (bahasa kedua) — topik pilihan sendiri, buku teks/unit belum disahkan; KP2027 BC T1 (SP belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "reversed",
+          "match": [
+            "三十四"
+          ],
+          "hint": "个位数和十位数放反了吗？先读左边的数字，再读右边的数字。"
+        },
+        {
+          "misconceptionId": "missing_ten",
+          "match": [
+            "四三"
+          ],
+          "hint": "两位数的中间要有一个字，表示左边的数字是几个十。"
+        },
+        {
+          "misconceptionId": "used_digit",
+          "match": [
+            "43",
+            "43岁",
+            "43歲"
+          ],
+          "hint": "题目要你用汉字写，不要写阿拉伯数字。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "先看左边的数字有几个十，再写右边的个位数，写完读一读。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb5_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "阿里的妈妈今年 38 岁。请用汉字写出她的年龄（只写三个汉字，不用写“岁”，拼音也可以）："
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "三十八",
+              "traditional": "三十八",
+              "reviewed": true
+            },
+            {
+              "simplified": "三十八岁",
+              "traditional": "三十八歲",
+              "reviewed": true
+            },
+            {
+              "simplified": "sanshiba",
+              "traditional": "san shi ba",
+              "reviewed": true
+            },
+            {
+              "simplified": "sanshibasui",
+              "traditional": "san shi ba sui",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "reversed",
+              "match": [
+                "八十三"
+              ]
+            },
+            {
+              "misconceptionId": "missing_ten",
+              "match": [
+                "三八"
+              ]
+            },
+            {
+              "misconceptionId": "used_digit",
+              "match": [
+                "38",
+                "38岁",
+                "38歲"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb5_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "志明的舅舅刚过生日，现在 52 岁。请用汉字写出舅舅的年龄（只写三个汉字，不用写“岁”，拼音也可以）："
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "五十二",
+              "traditional": "五十二",
+              "reviewed": true
+            },
+            {
+              "simplified": "五十二岁",
+              "traditional": "五十二歲",
+              "reviewed": true
+            },
+            {
+              "simplified": "wushier",
+              "traditional": "wu shi er",
+              "reviewed": true
+            },
+            {
+              "simplified": "wushiersui",
+              "traditional": "wu shi er sui",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "reversed",
+              "match": [
+                "二十五"
+              ]
+            },
+            {
+              "misconceptionId": "missing_ten",
+              "match": [
+                "五二"
+              ]
+            },
+            {
+              "misconceptionId": "used_digit",
+              "match": [
+                "52",
+                "52岁",
+                "52歲"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb6",
+      "tag": "practice",
+      "acceptedAnswers": [
+        {
+          "simplified": "哥哥喜欢打羽毛球。",
+          "traditional": "哥哥喜歡打羽毛球。",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Part B (harder): understands a habit and states it as a simple like.",
+        "source": "Bahasa Cina Tingkatan 1 (bahasa kedua) — topik pilihan sendiri, buku teks/unit belum disahkan; KP2027 BC T1 (SP belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "word_order",
+          "match": [
+            "哥哥打羽毛球喜欢。",
+            "哥哥在喜欢打羽毛球。"
+          ],
+          "hint": "次序是：人、喜好的词、做的事情。中间不用再加别的字。"
+        },
+        {
+          "misconceptionId": "opposite",
+          "match": [
+            "哥哥不喜欢打羽毛球。"
+          ],
+          "hint": "他是开心地做，还是不想做？再读一次题目。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "先读懂题目：这个人开心吗？再看句子的次序。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb6_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "妹妹一有空就画画，画完了还会笑。哪一句说得最对？",
+            "options": [
+              "妹妹喜欢画画。",
+              "妹妹画画喜欢。",
+              "妹妹在喜欢画画。",
+              "妹妹不喜欢画画。"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "妹妹喜欢画画。",
+              "traditional": "妹妹喜歡畫畫。",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "word_order",
+              "match": [
+                "妹妹画画喜欢。",
+                "妹妹在喜欢画画。"
+              ]
+            },
+            {
+              "misconceptionId": "opposite",
+              "match": [
+                "妹妹不喜欢画画。"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb6_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "爸爸每天早上都要喝咖啡，他说很好喝。哪一句是对的？",
+            "options": [
+              "爸爸喝咖啡喜欢。",
+              "爸爸喜欢喝咖啡。",
+              "爸爸在喜欢喝咖啡。",
+              "爸爸不喜欢喝咖啡。"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "爸爸喜欢喝咖啡。",
+              "traditional": "爸爸喜歡喝咖啡。",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "word_order",
+              "match": [
+                "爸爸喝咖啡喜欢。",
+                "爸爸在喜欢喝咖啡。"
+              ]
+            },
+            {
+              "misconceptionId": "opposite",
+              "match": [
+                "爸爸不喜欢喝咖啡。"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch1",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        {
+          "simplified": "家豪没有哥哥。",
+          "traditional": "家豪沒有哥哥。",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Stretch (A + B): reads a short family text and works out who is not in the family.",
+        "source": "Bahasa Cina Tingkatan 1 (bahasa kedua) — topik pilihan sendiri, buku teks/unit belum disahkan; KP2027 BC T1 (SP belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "opposite",
+          "match": [
+            "家豪没有姐姐。"
+          ],
+          "hint": "这个人在话里有没有出现？再找一次。"
+        },
+        {
+          "misconceptionId": "wrong_detail",
+          "match": [
+            "家豪家有四口人。",
+            "家豪的姐姐在学校工作。"
+          ],
+          "hint": "把人数和工作的地方跟这段话对照，每个字都要一样。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "把话里的家人都圈出来。没有出现的称呼，就是家里没有的人。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "美玲说：“我家有四口人：爸爸、妈妈、哥哥和我。哥哥在餐馆工作，爸爸在公司工作。”哪一句是对的？",
+            "options": [
+              "美玲没有哥哥。",
+              "美玲家有三口人。",
+              "美玲的哥哥在公司工作。",
+              "美玲没有弟弟。"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "美玲没有弟弟。",
+              "traditional": "美玲沒有弟弟。",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "opposite",
+              "match": [
+                "美玲没有哥哥。"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_detail",
+              "match": [
+                "美玲家有三口人。",
+                "美玲的哥哥在公司工作。"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "阿里写道：“我家有六口人：爷爷、爸爸、妈妈、两个妹妹和我。妈妈在银行工作。”哪一句是对的？",
+            "options": [
+              "阿里没有姐姐。",
+              "阿里没有妹妹。",
+              "阿里家有五口人。",
+              "阿里的爷爷在银行工作。"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "阿里没有姐姐。",
+              "traditional": "阿里沒有姐姐。",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "opposite",
+              "match": [
+                "阿里没有妹妹。"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_detail",
+              "match": [
+                "阿里家有五口人。",
+                "阿里的爷爷在银行工作。"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch2",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        {
+          "simplified": "弟弟",
+          "traditional": "弟弟",
+          "reviewed": true
+        },
+        {
+          "simplified": "弟",
+          "traditional": "弟",
+          "reviewed": true
+        },
+        {
+          "simplified": "小弟",
+          "traditional": "小弟",
+          "reviewed": true
+        },
+        {
+          "simplified": "小弟弟",
+          "traditional": "小弟弟",
+          "reviewed": true
+        },
+        {
+          "simplified": "我的弟弟",
+          "traditional": "我的弟弟",
+          "reviewed": true
+        },
+        {
+          "simplified": "我弟弟",
+          "traditional": "我弟弟",
+          "reviewed": true
+        },
+        {
+          "simplified": "他是我的弟弟",
+          "traditional": "他是我的弟弟",
+          "reviewed": true
+        },
+        {
+          "simplified": "他是我弟弟",
+          "traditional": "他是我弟弟",
+          "reviewed": true
+        },
+        {
+          "simplified": "didi",
+          "traditional": "di di",
+          "reviewed": true
+        },
+        {
+          "simplified": "di",
+          "traditional": "di",
+          "reviewed": true
+        },
+        {
+          "simplified": "xiaodi",
+          "traditional": "xiao di",
+          "reviewed": true
+        },
+        {
+          "simplified": "xiaodidi",
+          "traditional": "xiao di di",
+          "reviewed": true
+        },
+        {
+          "simplified": "wodedidi",
+          "traditional": "wo de di di",
+          "reviewed": true
+        },
+        {
+          "simplified": "tashiwodedidi",
+          "traditional": "ta shi wo de di di",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Stretch (A + B): compares ages and gender to work out the right sibling word.",
+        "source": "Bahasa Cina Tingkatan 1 (bahasa kedua) — topik pilihan sendiri, buku teks/unit belum disahkan; KP2027 BC T1 (SP belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_age",
+          "match": [
+            "哥哥",
+            "gege"
+          ],
+          "hint": "比一比两个人的年龄：这个人比“我”大，还是比“我”小？"
+        },
+        {
+          "misconceptionId": "wrong_gender",
+          "match": [
+            "妹妹",
+            "姐姐"
+          ],
+          "hint": "再看题目写的是儿子还是女儿。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "分两步想：是男的还是女的？比“我”大还是小？"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch2_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "小芳今年十七岁，我十三岁。她是我妈妈的女儿（daughter）。她是我的什么人？（只写两个汉字，简体、繁体或拼音都可以）"
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "姐姐",
+              "traditional": "姐姐",
+              "reviewed": true
+            },
+            {
+              "simplified": "姐",
+              "traditional": "姐",
+              "reviewed": true
+            },
+            {
+              "simplified": "大姐",
+              "traditional": "大姐",
+              "reviewed": true
+            },
+            {
+              "simplified": "家姐",
+              "traditional": "家姐",
+              "reviewed": true
+            },
+            {
+              "simplified": "我的姐姐",
+              "traditional": "我的姐姐",
+              "reviewed": true
+            },
+            {
+              "simplified": "我姐姐",
+              "traditional": "我姐姐",
+              "reviewed": true
+            },
+            {
+              "simplified": "她是我的姐姐",
+              "traditional": "她是我的姐姐",
+              "reviewed": true
+            },
+            {
+              "simplified": "她是我姐姐",
+              "traditional": "她是我姐姐",
+              "reviewed": true
+            },
+            {
+              "simplified": "jiejie",
+              "traditional": "jie jie",
+              "reviewed": true
+            },
+            {
+              "simplified": "jie",
+              "traditional": "jie",
+              "reviewed": true
+            },
+            {
+              "simplified": "dajie",
+              "traditional": "da jie",
+              "reviewed": true
+            },
+            {
+              "simplified": "jiajie",
+              "traditional": "jia jie",
+              "reviewed": true
+            },
+            {
+              "simplified": "wodejiejie",
+              "traditional": "wo de jie jie",
+              "reviewed": true
+            },
+            {
+              "simplified": "tashiwodejiejie",
+              "traditional": "ta shi wo de jie jie",
+              "reviewed": true
+            },
+            {
+              "simplified": "姊姊",
+              "traditional": "姊姊",
+              "reviewed": true
+            },
+            {
+              "simplified": "zizi",
+              "traditional": "zi zi",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_age",
+              "match": [
+                "妹妹",
+                "meimei"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_gender",
+              "match": [
+                "哥哥",
+                "弟弟"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch2_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "我读中一，十三岁。我爸爸妈妈的女儿（daughter）小美读三年级，九岁。小美是我的什么人？（只写两个汉字，简体、繁体或拼音都可以）"
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "妹妹",
+              "traditional": "妹妹",
+              "reviewed": true
+            },
+            {
+              "simplified": "妹",
+              "traditional": "妹",
+              "reviewed": true
+            },
+            {
+              "simplified": "小妹",
+              "traditional": "小妹",
+              "reviewed": true
+            },
+            {
+              "simplified": "小妹妹",
+              "traditional": "小妹妹",
+              "reviewed": true
+            },
+            {
+              "simplified": "我的妹妹",
+              "traditional": "我的妹妹",
+              "reviewed": true
+            },
+            {
+              "simplified": "我妹妹",
+              "traditional": "我妹妹",
+              "reviewed": true
+            },
+            {
+              "simplified": "她是我的妹妹",
+              "traditional": "她是我的妹妹",
+              "reviewed": true
+            },
+            {
+              "simplified": "她是我妹妹",
+              "traditional": "她是我妹妹",
+              "reviewed": true
+            },
+            {
+              "simplified": "meimei",
+              "traditional": "mei mei",
+              "reviewed": true
+            },
+            {
+              "simplified": "mei",
+              "traditional": "mei",
+              "reviewed": true
+            },
+            {
+              "simplified": "xiaomei",
+              "traditional": "xiao mei",
+              "reviewed": true
+            },
+            {
+              "simplified": "xiaomeimei",
+              "traditional": "xiao mei mei",
+              "reviewed": true
+            },
+            {
+              "simplified": "wodemeimei",
+              "traditional": "wo de mei mei",
+              "reviewed": true
+            },
+            {
+              "simplified": "tashiwodemeimei",
+              "traditional": "ta shi wo de mei mei",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_age",
+              "match": [
+                "姐姐",
+                "jiejie"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_gender",
+              "match": [
+                "弟弟",
+                "哥哥"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch3",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        {
+          "simplified": "我妈妈四十一岁，是商人，喜欢唱歌。",
+          "traditional": "我媽媽四十一歲，是商人，喜歡唱歌。",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Stretch (A + B): builds one full description from age, job and hobby.",
+        "source": "Bahasa Cina Tingkatan 1 (bahasa kedua) — topik pilihan sendiri, buku teks/unit belum disahkan; KP2027 BC T1 (SP belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_number",
+          "match": [
+            "我妈妈十四岁，是商人，喜欢唱歌。"
+          ],
+          "hint": "把卡上的年龄读一次：左边的数字是几个十？再和句子对照。"
+        },
+        {
+          "misconceptionId": "wrong_word",
+          "match": [
+            "我妈妈四十一岁，在商人，喜欢唱歌。",
+            "我妈妈四十一口，是商人，喜欢唱歌。"
+          ],
+          "hint": "检查两个地方：年龄后面的量词，还有工作前面的动词。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "把句子分成三小段：年龄、工作、喜好，一段一段对照资料卡。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "家豪做了叔叔的资料卡：叔叔｜35 岁｜司机｜爱好：钓鱼。哪一句介绍没有错？",
+            "options": [
+              "我叔叔五十三岁，是司机，喜欢钓鱼。",
+              "我叔叔三十五岁，在司机，喜欢钓鱼。",
+              "我叔叔三十五岁，是司机，喜欢钓鱼。",
+              "我叔叔三十五口，是司机，喜欢钓鱼。"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "我叔叔三十五岁，是司机，喜欢钓鱼。",
+              "traditional": "我叔叔三十五歲，是司機，喜歡釣魚。",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_number",
+              "match": [
+                "我叔叔五十三岁，是司机，喜欢钓鱼。"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_word",
+              "match": [
+                "我叔叔三十五岁，在司机，喜欢钓鱼。",
+                "我叔叔三十五口，是司机，喜欢钓鱼。"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "美玲要介绍阿姨。卡上写着：阿姨｜29 岁｜护士｜爱好：跑步。她应该说哪一句？",
+            "options": [
+              "我阿姨九十二岁，是护士，喜欢跑步。",
+              "我阿姨二十九岁，在护士，喜欢跑步。",
+              "我阿姨二十九口，是护士，喜欢跑步。",
+              "我阿姨二十九岁，是护士，喜欢跑步。"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "我阿姨二十九岁，是护士，喜欢跑步。",
+              "traditional": "我阿姨二十九歲，是護士，喜歡跑步。",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_number",
+              "match": [
+                "我阿姨九十二岁，是护士，喜欢跑步。"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_word",
+              "match": [
+                "我阿姨二十九岁，在护士，喜欢跑步。",
+                "我阿姨二十九口，是护士，喜欢跑步。"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz1",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        {
+          "simplified": "你家有几口人？",
+          "traditional": "你家有幾口人？",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Transfer: chooses the right question about a friend’s family.",
+        "source": "Bahasa Cina Tingkatan 1 (bahasa kedua) — topik pilihan sendiri, buku teks/unit belum disahkan; KP2027 BC T1 (SP belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_question",
+          "match": [
+            "你家在哪里？",
+            "你今年几岁？",
+            "你家人喜欢什么？"
+          ],
+          "hint": "先想你要知道的是人数、工作，还是有没有这个人，再看问题里的问题词。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "把每个问题的意思想一遍，再和你想知道的事情对照。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "你在朋友家做功课，想知道他爸爸的工作。你应该问哪一句？",
+            "options": [
+              "你爸爸叫什么名字？",
+              "你爸爸做什么工作？",
+              "你爸爸今年几岁？",
+              "你爸爸喜欢什么？"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "你爸爸做什么工作？",
+              "traditional": "你爸爸做什麼工作？",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_question",
+              "match": [
+                "你爸爸叫什么名字？",
+                "你爸爸今年几岁？",
+                "你爸爸喜欢什么？"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "坐校车时，你想知道旁边的同学有没有姐姐。你应该问哪一句？",
+            "options": [
+              "你姐姐几岁？",
+              "你是姐姐吗？",
+              "你有姐姐吗？",
+              "你姐姐在哪里？"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "你有姐姐吗？",
+              "traditional": "你有姐姐嗎？",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_question",
+              "match": [
+                "你姐姐几岁？",
+                "你是姐姐吗？",
+                "你姐姐在哪里？"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz2",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        {
+          "simplified": "这是我的奶奶。她六十八岁。",
+          "traditional": "這是我的奶奶。她六十八歲。",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Transfer: introduces a family member and gives the age, with the matching pronoun.",
+        "source": "Bahasa Cina Tingkatan 1 (bahasa kedua) — topik pilihan sendiri, buku teks/unit belum disahkan; KP2027 BC T1 (SP belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_pronoun",
+          "match": [
+            "这是我的奶奶。他六十八岁。"
+          ],
+          "hint": "这位家人是男的还是女的？看看第二句的第一个字，左边对不对。"
+        },
+        {
+          "misconceptionId": "wrong_pattern",
+          "match": [
+            "这是我的奶奶。她六十八口。",
+            "这我的是奶奶。她六十八岁。"
+          ],
+          "hint": "检查第一句的次序，再检查年龄后面的量词。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "一共有两句话。先检查第一句的次序，再检查第二句的每个字。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "学校展览全家福。你要在哥哥（17 岁）的照片下面写介绍，哪一个写得对？",
+            "options": [
+              "这是我的哥哥。他十七岁。",
+              "这是我的哥哥。她十七岁。",
+              "这是我的哥哥。他十七口。",
+              "这我的是哥哥。他十七岁。"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "这是我的哥哥。他十七岁。",
+              "traditional": "這是我的哥哥。他十七歲。",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_pronoun",
+              "match": [
+                "这是我的哥哥。她十七岁。"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_pattern",
+              "match": [
+                "这是我的哥哥。他十七口。",
+                "这我的是哥哥。他十七岁。"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "你发信息给朋友，介绍照片里的姑姑（36 岁）。哪一个信息写得对？",
+            "options": [
+              "这是我的姑姑。他三十六岁。",
+              "这是我的姑姑。她三十六岁。",
+              "这是我的姑姑。她三十六口。",
+              "这我的是姑姑。她三十六岁。"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "这是我的姑姑。她三十六岁。",
+              "traditional": "這是我的姑姑。她三十六歲。",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_pronoun",
+              "match": [
+                "这是我的姑姑。他三十六岁。"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_pattern",
+              "match": [
+                "这是我的姑姑。她三十六口。",
+                "这我的是姑姑。她三十六岁。"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz3",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        {
+          "simplified": "厨师",
+          "traditional": "廚師",
+          "reviewed": true
+        },
+        {
+          "simplified": "厨子",
+          "traditional": "廚子",
+          "reviewed": true
+        },
+        {
+          "simplified": "大厨",
+          "traditional": "大廚",
+          "reviewed": true
+        },
+        {
+          "simplified": "主厨",
+          "traditional": "主廚",
+          "reviewed": true
+        },
+        {
+          "simplified": "头厨",
+          "traditional": "頭廚",
+          "reviewed": true
+        },
+        {
+          "simplified": "他是厨师",
+          "traditional": "他是廚師",
+          "reviewed": true
+        },
+        {
+          "simplified": "叔叔是厨师",
+          "traditional": "叔叔是廚師",
+          "reviewed": true
+        },
+        {
+          "simplified": "chushi",
+          "traditional": "chu shi",
+          "reviewed": true
+        },
+        {
+          "simplified": "chuzi",
+          "traditional": "chu zi",
+          "reviewed": true
+        },
+        {
+          "simplified": "dachu",
+          "traditional": "da chu",
+          "reviewed": true
+        },
+        {
+          "simplified": "zhuchu",
+          "traditional": "zhu chu",
+          "reviewed": true
+        },
+        {
+          "simplified": "touchu",
+          "traditional": "tou chu",
+          "reviewed": true
+        },
+        {
+          "simplified": "tashichushi",
+          "traditional": "ta shi chu shi",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Transfer: works out a job from a description of the place and the action, then writes it.",
+        "source": "Bahasa Cina Tingkatan 1 (bahasa kedua) — topik pilihan sendiri, buku teks/unit belum disahkan; KP2027 BC T1 (SP belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "named_place",
+          "match": [
+            "餐馆",
+            "餐館",
+            "餐厅"
+          ],
+          "hint": "题目问的是做这份工作的人叫什么，不是地方。"
+        },
+        {
+          "misconceptionId": "wrong_job",
+          "match": [
+            "司机",
+            "司機",
+            "商人",
+            "服务员",
+            "服务員"
+          ],
+          "hint": "再看题目里的动词：这个人每天做什么事？"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "圈出题目里的地方和动词，再想做这件事的人叫什么。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz3_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "舅舅每天在田里种稻米（padi）。舅舅的工作是什么？（只写两个汉字，简体、繁体或拼音都可以）"
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "农夫",
+              "traditional": "農夫",
+              "reviewed": true
+            },
+            {
+              "simplified": "农民",
+              "traditional": "農民",
+              "reviewed": true
+            },
+            {
+              "simplified": "农人",
+              "traditional": "農人",
+              "reviewed": true
+            },
+            {
+              "simplified": "稻农",
+              "traditional": "稻農",
+              "reviewed": true
+            },
+            {
+              "simplified": "种田的",
+              "traditional": "種田的",
+              "reviewed": true
+            },
+            {
+              "simplified": "他是农夫",
+              "traditional": "他是農夫",
+              "reviewed": true
+            },
+            {
+              "simplified": "舅舅是农夫",
+              "traditional": "舅舅是農夫",
+              "reviewed": true
+            },
+            {
+              "simplified": "他是农民",
+              "traditional": "他是農民",
+              "reviewed": true
+            },
+            {
+              "simplified": "nongfu",
+              "traditional": "nong fu",
+              "reviewed": true
+            },
+            {
+              "simplified": "nongmin",
+              "traditional": "nong min",
+              "reviewed": true
+            },
+            {
+              "simplified": "nongren",
+              "traditional": "nong ren",
+              "reviewed": true
+            },
+            {
+              "simplified": "daonong",
+              "traditional": "dao nong",
+              "reviewed": true
+            },
+            {
+              "simplified": "zhongtiande",
+              "traditional": "zhong tian de",
+              "reviewed": true
+            },
+            {
+              "simplified": "tashinongfu",
+              "traditional": "ta shi nong fu",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "named_place",
+              "match": [
+                "田里",
+                "农场",
+                "農場"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_job",
+              "match": [
+                "司机",
+                "司機",
+                "商人",
+                "渔夫"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz3_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "姑姑每天在学校教学生读书、写字。姑姑的工作是什么？（只写两个汉字，简体、繁体或拼音都可以）"
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "老师",
+              "traditional": "老師",
+              "reviewed": true
+            },
+            {
+              "simplified": "教师",
+              "traditional": "教師",
+              "reviewed": true
+            },
+            {
+              "simplified": "教员",
+              "traditional": "教員",
+              "reviewed": true
+            },
+            {
+              "simplified": "导师",
+              "traditional": "導師",
+              "reviewed": true
+            },
+            {
+              "simplified": "女老师",
+              "traditional": "女老師",
+              "reviewed": true
+            },
+            {
+              "simplified": "她是老师",
+              "traditional": "她是老師",
+              "reviewed": true
+            },
+            {
+              "simplified": "姑姑是老师",
+              "traditional": "姑姑是老師",
+              "reviewed": true
+            },
+            {
+              "simplified": "她是教师",
+              "traditional": "她是教師",
+              "reviewed": true
+            },
+            {
+              "simplified": "laoshi",
+              "traditional": "lao shi",
+              "reviewed": true
+            },
+            {
+              "simplified": "jiaoshi",
+              "traditional": "jiao shi",
+              "reviewed": true
+            },
+            {
+              "simplified": "jiaoyuan",
+              "traditional": "jiao yuan",
+              "reviewed": true
+            },
+            {
+              "simplified": "daoshi",
+              "traditional": "dao shi",
+              "reviewed": true
+            },
+            {
+              "simplified": "nülaoshi",
+              "traditional": "nü lao shi",
+              "reviewed": true
+            },
+            {
+              "simplified": "tashilaoshi",
+              "traditional": "ta shi lao shi",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "named_place",
+              "match": [
+                "学校",
+                "學校",
+                "课室"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_job",
+              "match": [
+                "护士",
+                "護士",
+                "学生",
+                "學生",
+                "医生",
+                "醫生"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz4",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        {
+          "simplified": "他是司机。",
+          "traditional": "他是司機。",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Transfer: gives the answer that matches the question asked about the family.",
+        "source": "Bahasa Cina Tingkatan 1 (bahasa kedua) — topik pilihan sendiri, buku teks/unit belum disahkan; KP2027 BC T1 (SP belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "answered_other_question",
+          "match": [
+            "他十九岁。",
+            "他喜欢看书。",
+            "他有一个女儿。"
+          ],
+          "hint": "这个回答说的是另一样事情。再看问题里的问题词。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "先圈出问题里的问题词，再找说同一样事情的回答。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "邻居跟你聊天，问：“你妈妈今年几岁？”哪一个回答最合适？",
+            "options": [
+              "她是商人。",
+              "她有四个孩子。",
+              "她喜欢唱歌。",
+              "她四十岁。"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "她四十岁。",
+              "traditional": "她四十歲。",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "answered_other_question",
+              "match": [
+                "她是商人。",
+                "她有四个孩子。",
+                "她喜欢唱歌。"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "华文学会的新朋友问你：“你家有几口人？”哪一个回答最合适？",
+            "options": [
+              "有六口人。",
+              "我家在马六甲。",
+              "我弟弟六岁。",
+              "我有六本书。"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "有六口人。",
+              "traditional": "有六口人。",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "answered_other_question",
+              "match": [
+                "我家在马六甲。",
+                "我弟弟六岁。",
+                "我有六本书。"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "tb1",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        {
+          "simplified": "open_reflection",
+          "traditional": "open_reflection",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Teach-back: the child explains the patterns for naming, counting and describing family members.",
+        "source": "Bahasa Cina Tingkatan 1 (bahasa kedua) — topik pilihan sendiri, buku teks/unit belum disahkan; KP2027 BC T1 (SP belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "你今天学了很多，真棒！想一想你会怎样介绍一位家人，简单说说就可以了。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "tb1_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "如果你要教朋友介绍他的全家福，你会教他说哪几句话？为什么？",
+            "clarification": "说一说你会用哪些句型，还有哪些字要小心用。用中文、英文或马来文说都可以。"
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "open_reflection",
+              "traditional": "open_reflection",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "tb1_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "选一位家人，用你自己的话说说：介绍这位家人时，要先说什么，再说什么？",
+            "clarification": "说一说你会用哪些句型，还有哪些字要小心用。用中文、英文或马来文说都可以。"
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "open_reflection",
+              "traditional": "open_reflection",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "rv1",
+      "tag": "retention",
+      "acceptedAnswers": [
+        {
+          "simplified": "爷爷",
+          "traditional": "爺爺",
+          "reviewed": true
+        },
+        {
+          "simplified": "祖父",
+          "traditional": "祖父",
+          "reviewed": true
+        },
+        {
+          "simplified": "公公",
+          "traditional": "公公",
+          "reviewed": true
+        },
+        {
+          "simplified": "阿公",
+          "traditional": "阿公",
+          "reviewed": true
+        },
+        {
+          "simplified": "阿爷",
+          "traditional": "阿爺",
+          "reviewed": true
+        },
+        {
+          "simplified": "爷",
+          "traditional": "爺",
+          "reviewed": true
+        },
+        {
+          "simplified": "yeye",
+          "traditional": "ye ye",
+          "reviewed": true
+        },
+        {
+          "simplified": "zufu",
+          "traditional": "zu fu",
+          "reviewed": true
+        },
+        {
+          "simplified": "gonggong",
+          "traditional": "gong gong",
+          "reviewed": true
+        },
+        {
+          "simplified": "agong",
+          "traditional": "a gong",
+          "reviewed": true
+        },
+        {
+          "simplified": "aye",
+          "traditional": "a ye",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Review (A + B): reads a short description with age, likes or job and gives the family word.",
+        "source": "Bahasa Cina Tingkatan 1 (bahasa kedua) — topik pilihan sendiri, buku teks/unit belum disahkan; KP2027 BC T1 (SP belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_gender",
+          "match": [
+            "奶奶",
+            "祖母"
+          ],
+          "hint": "再看题目开头：这位长辈是男的还是女的？"
+        },
+        {
+          "misconceptionId": "wrong_generation",
+          "match": [
+            "爸爸",
+            "叔叔",
+            "伯伯"
+          ],
+          "hint": "这位长辈的年纪比爸爸妈妈还大，要用另一个称呼。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "一步一步想：谁的爸爸或妈妈？是男的还是女的？"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "rv1_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "她以前是护士，现在六十九岁，是我爸爸的妈妈。我叫她什么？（只写两个汉字，简体、繁体或拼音都可以）"
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "奶奶",
+              "traditional": "奶奶",
+              "reviewed": true
+            },
+            {
+              "simplified": "祖母",
+              "traditional": "祖母",
+              "reviewed": true
+            },
+            {
+              "simplified": "婆婆",
+              "traditional": "婆婆",
+              "reviewed": true
+            },
+            {
+              "simplified": "嫲嫲",
+              "traditional": "嫲嫲",
+              "reviewed": true
+            },
+            {
+              "simplified": "嬷嬷",
+              "traditional": "嬤嬤",
+              "reviewed": true
+            },
+            {
+              "simplified": "阿嬷",
+              "traditional": "阿嬤",
+              "reviewed": true
+            },
+            {
+              "simplified": "阿嫲",
+              "traditional": "阿嫲",
+              "reviewed": true
+            },
+            {
+              "simplified": "阿婆",
+              "traditional": "阿婆",
+              "reviewed": true
+            },
+            {
+              "simplified": "nainai",
+              "traditional": "nai nai",
+              "reviewed": true
+            },
+            {
+              "simplified": "zumu",
+              "traditional": "zu mu",
+              "reviewed": true
+            },
+            {
+              "simplified": "popo",
+              "traditional": "po po",
+              "reviewed": true
+            },
+            {
+              "simplified": "ama",
+              "traditional": "a ma",
+              "reviewed": true
+            },
+            {
+              "simplified": "apo",
+              "traditional": "a po",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_gender",
+              "match": [
+                "爷爷",
+                "爺爺",
+                "祖父"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_generation",
+              "match": [
+                "妈妈",
+                "媽媽",
+                "姑姑",
+                "阿姨"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "rv1_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "他以前在邮政局工作，喜欢种花，是我妈妈的爸爸。我叫他什么？（只写两个汉字，简体、繁体或拼音都可以）"
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "外公",
+              "traditional": "外公",
+              "reviewed": true
+            },
+            {
+              "simplified": "外祖父",
+              "traditional": "外祖父",
+              "reviewed": true
+            },
+            {
+              "simplified": "公公",
+              "traditional": "公公",
+              "reviewed": true
+            },
+            {
+              "simplified": "阿公",
+              "traditional": "阿公",
+              "reviewed": true
+            },
+            {
+              "simplified": "姥爷",
+              "traditional": "姥爺",
+              "reviewed": true
+            },
+            {
+              "simplified": "老爷",
+              "traditional": "老爺",
+              "reviewed": true
+            },
+            {
+              "simplified": "waigong",
+              "traditional": "wai gong",
+              "reviewed": true
+            },
+            {
+              "simplified": "waizufu",
+              "traditional": "wai zu fu",
+              "reviewed": true
+            },
+            {
+              "simplified": "gonggong",
+              "traditional": "gong gong",
+              "reviewed": true
+            },
+            {
+              "simplified": "agong",
+              "traditional": "a gong",
+              "reviewed": true
+            },
+            {
+              "simplified": "laoye",
+              "traditional": "lao ye",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_gender",
+              "match": [
+                "外婆",
+                "外祖母"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_generation",
+              "match": [
+                "爸爸",
+                "舅舅",
+                "叔叔"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,513 @@
+{
+  "lessonId": "s_sci_02",
+  "version": 1,
+  "curriculum": "KP2027",
+  "edition": "KP2027 Science Form 1 (DLP)",
+  "yearLevel": "Tingkatan 1",
+  "subject": "Science",
+  "language": "en",
+  "spCode": "KP2027 Science Form 1 2.1–2.3 (not confirmed)",
+  "textbookRef": "Science Form 1 (DLP KP2027) Chapter 2: Cells and Organisation of Organisms (order not confirmed)",
+  "title": "Cells and the Organisation of Organisms",
+  "ui": {
+    "textSize": "normal",
+    "motion": "system"
+  },
+  "widgets": [
+    {
+      "id": "science-process",
+      "params": {
+        "steps": [
+          "Look closely at a single cell",
+          "Match each cell part to its job",
+          "Compare plant cells with animal cells",
+          "Ask: one cell, or many cells?",
+          "See how cells build up a whole body"
+        ]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "wu1",
+      "role": "diagnostic",
+      "preStep": "Living things carry out life processes: they grow, breathe, need food and produce young. Things that never do these are non-living.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Aisyah lists things she sees in the school garden. Which group has living things only?",
+        "options": [
+          "Stone, snail, grass",
+          "Fern, bench, snail",
+          "Fern, snail, grass",
+          "Water, soil, grass"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Warm-up: remember what you already know.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "wu2",
+      "role": "diagnostic",
+      "preStep": "Your body has many organs. Each organ has its own main job.",
+      "prompt": {
+        "kind": "text",
+        "text": "Which organ pumps blood to every part of your body? Type one word.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Warm-up: remember what you already know.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "wu3",
+      "role": "diagnostic",
+      "preStep": "Plants have parts too. Each part does a special job that helps the whole plant stay alive.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Mei Ling waters her chilli plant. Which pair matches a plant part with its main job?",
+        "options": [
+          "Petals: take in water",
+          "Roots: take in water",
+          "Roots: attract insects",
+          "Fruit: hold the plant in soil"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Warm-up: remember what you already know.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa1",
+      "role": "practice",
+      "preStep": "The idea: A cell is the basic unit of life. Every living thing is built from cells, and each cell part has its own job. Cells of both plants and animals have a cell membrane (a thin gate around the cell), cytoplasm (jelly where activities take place), a nucleus (the control centre) and mitochondria (they release energy). Plant cells also have a stiff cell wall and a large vacuole filled with cell sap. Their green parts have chloroplasts, which use light to make food.\n\nWhy it matters: If you know each part's job, you can work out what a cell is and what it can do.\n\nExample 1: A drawing shows a cell with a large vacuole in the middle. Step 1: Pick the special clue: the large vacuole. Step 2: Which kind of cell has one? A plant cell. Step 3: Look for a second clue to be sure, such as a stiff outer layer.\n\nExample 2: Nurul asks what fills the space between the parts of a cell. Step 1: Find the job: a place where activities happen. Step 2: Match it: cytoplasm.\n\nExample 3: Cells are tiny, so we view them on a slide under a microscope. Total magnification = eyepiece × objective. Step 1: The eyepiece is ×10. Step 2: The objective is ×4. Step 3: 10 × 4 = 40, so the cell looks 40 times bigger.\n\nWatch out: Not every plant cell is green. A cell from under the soil has no chloroplasts, but it still has a stiff outer layer. So check that layer first.",
+      "prompt": {
+        "kind": "choice",
+        "text": "A photo shows one cell from either a plant or an animal. It has a cell wall, a nucleus and many green chloroplasts. Which statement is correct?",
+        "options": [
+          "It was taken from an animal.",
+          "It was taken from a plant.",
+          "It could be from either one.",
+          "It is not a real cell."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: match each clue to a cell part or a microscope rule.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa2",
+      "role": "practice",
+      "preStep": "Tip: underline the job in the question first. Then think of the cell part that does that job.",
+      "prompt": {
+        "kind": "text",
+        "text": "A school has a principal who gives instructions to everyone. Which cell part directs all the activities of a cell in the same way? Type its name.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: match each clue to a cell part or a microscope rule.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa3",
+      "role": "practice",
+      "preStep": "Tip: compare the two kinds of cell. Which part does one have that the other does not, and what does that part do?",
+      "prompt": {
+        "kind": "choice",
+        "text": "An animal cell and a plant cell are put in pure water. Both take in water. The animal cell bursts but the plant cell does not. Which reason explains this best?",
+        "options": [
+          "The plant cell has a bigger nucleus.",
+          "Green parts soak up all the extra water.",
+          "A strong wall supports the plant cell.",
+          "The plant cell is not alive."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: match each clue to a cell part or a microscope rule.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa4",
+      "role": "practice",
+      "preStep": "Tip: many cells are almost see-through, like clear plastic. Think about what you would see before and after the drop of liquid is added.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Ali puts a thin piece of onion skin on a slide and adds a drop of iodine solution. Which reason explains why he adds it?",
+        "options": [
+          "To make the onion cells grow bigger",
+          "To feed the cells so that they stay alive",
+          "To clean the lens of the microscope",
+          "To make the cell parts easier to see"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: match each clue to a cell part or a microscope rule.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa5",
+      "role": "practice",
+      "preStep": "Tip: total magnification = eyepiece power × objective power. For example, ×5 and ×10 give 5 × 10 = 50.",
+      "prompt": {
+        "kind": "text",
+        "text": "Aisyah uses a ×10 eyepiece and a ×40 objective lens to look at a leaf cell. What is the total magnification? Type only the number.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: match each clue to a cell part or a microscope rule.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa6",
+      "role": "practice",
+      "preStep": "Tip: sort the parts into two lists: parts that nearly all cells have, and extra parts that plant cells have.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Which group of parts would you find in BOTH a hibiscus leaf cell and a human skin cell?",
+        "options": [
+          "Nucleus, cell wall, cytoplasm",
+          "Nucleus, cytoplasm, cell membrane",
+          "Chloroplast, nucleus, cell membrane",
+          "Cell wall, chloroplast, nucleus"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: match each clue to a cell part or a microscope rule.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb1",
+      "role": "practice",
+      "preStep": "The idea: Some living things are unicellular: the whole body is just one cell. Others are multicellular: they have many cells that share the work. In a multicellular organism the cells are organised in levels: cell, tissue, organ, system, organism. Similar cells form a tissue. Different tissues form an organ. Organs that work together form a system. All the systems together make the organism.\n\nWhy it matters: Sharing the work lets a big body do many things at once. Doctors also use these levels to describe which part of the body is ill.\n\nExample 1: Euglena lives in ponds. Step 1: Count its cells: one. Step 2: Does that cell do every job, such as moving and growing? Yes. Step 3: So Euglena is unicellular.\n\nExample 2: A mango tree has leaf cells, root cells and many other kinds. Step 1: Count its cells: far more than one. Step 2: Do they have different jobs? Yes. Step 3: So the tree is multicellular.\n\nExample 3: Kumar lifts a bag. Step 1: Cell: one muscle cell in his arm. Step 2: Tissue: many muscle cells together. Step 3: Organ: the whole biceps muscle. Step 4: System: all his muscles, called the muscular system. Step 5: Organism: Kumar himself.\n\nWatch out: One cell in your finger is not an organism, because it cannot live on its own for long. A unicellular living thing is a complete organism, even though it is so small. Always ask: \"Is this the whole living thing, or only a part of it?\"",
+      "prompt": {
+        "kind": "choice",
+        "text": "P is one cell that feeds and moves by itself. Q has thousands of cells with different jobs. R is a single cell that floats in a pond. Which answer lists all the unicellular organisms?",
+        "options": [
+          "P and Q only",
+          "P and R only",
+          "P, Q and R",
+          "P only"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: from one cell to a whole living thing.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb2",
+      "role": "practice",
+      "preStep": "Tip: a living thing with parts such as leaves, legs or fins needs many cells. Many living things that you can see only with a microscope have a single cell.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Which pair of organisms are both multicellular?",
+        "options": [
+          "Hibiscus and Amoeba",
+          "Yeast and human",
+          "Hibiscus and cat",
+          "Paramecium and yeast"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: from one cell to a whole living thing.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb3",
+      "role": "practice",
+      "preStep": "Tip: ask two questions. Are the cells alike or different? Are they doing one job together?",
+      "prompt": {
+        "kind": "text",
+        "text": "Many similar flat cells join into a thin sheet that lines the inside of your cheek. Which level of organisation is this sheet? Type one word.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: from one cell to a whole living thing.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb4",
+      "role": "practice",
+      "preStep": "Tip: start with the single cell. At each step, ask: \"Is the next thing built from the one before it?\"",
+      "prompt": {
+        "kind": "choice",
+        "text": "Which order goes from the lowest level of organisation to the highest?",
+        "options": [
+          "Heart muscle, heart muscle cell, heart, circulatory system",
+          "Heart muscle cell, heart muscle, heart, circulatory system",
+          "Heart muscle cell, heart, heart muscle, circulatory system",
+          "Circulatory system, heart, heart muscle, heart muscle cell"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: from one cell to a whole living thing.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb5",
+      "role": "practice",
+      "preStep": "Tip: look at all the organs in the list. What one big job do they do together? The name of the system tells you that job or body part.",
+      "prompt": {
+        "kind": "text",
+        "text": "The nose, windpipe and lungs work together to bring oxygen into the body. Which body system is this? Type its name.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: from one cell to a whole living thing.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb6",
+      "role": "practice",
+      "preStep": "Tip: remember the levels. Ask what the thing is built from, and whether those parts share one main job.",
+      "prompt": {
+        "kind": "choice",
+        "text": "The stomach has muscle tissue that churns food, lining tissue that makes juices and nerve tissue. Which statement explains why the stomach is an organ?",
+        "options": [
+          "Several kinds of tissue work together in it.",
+          "It is one of the biggest parts of the body.",
+          "It is made of only one kind of cell.",
+          "It is found inside the body."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: from one cell to a whole living thing.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch1",
+      "role": "stretch",
+      "preStep": "Use both parts of the chapter. First count the cells in the organism. Then use the cell parts to decide what it can do.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Chlamydomonas lives in ponds. Its whole body is one cell with a cell wall, a nucleus and a chloroplast. Which statement about it is correct?",
+        "options": [
+          "It is multicellular and can make its food.",
+          "It is unicellular and can make its food.",
+          "It is unicellular and cannot make its food.",
+          "It is multicellular and has no control centre."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Challenge: take your time and check every clue.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch2",
+      "role": "stretch",
+      "preStep": "Use the total magnification rule backwards. If you know the total and one lens, divide to find the other lens.",
+      "prompt": {
+        "kind": "text",
+        "text": "Siva sees a Paramecium magnified 900 times. His eyepiece is ×15. What is the power of his objective lens? Type only the number.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Challenge: take your time and check every clue.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch3",
+      "role": "stretch",
+      "preStep": "Go up the levels one at a time. Ask what goes wrong in the cell first, then what this does to the next level.",
+      "prompt": {
+        "kind": "choice",
+        "text": "In an illness, the mitochondria in many muscle cells work poorly. Which order shows how the problem spreads upwards?",
+        "options": [
+          "Cells lose their shape, muscles turn green, person tires",
+          "Person tires, muscles weaken, cells lack energy",
+          "Cells lack energy, muscles weaken, person tires",
+          "Cells lack light, muscles weaken, person tires"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Challenge: take your time and check every clue.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz1",
+      "role": "transfer",
+      "preStep": "Quick Rule: when a cell has a lot of one part, it needs a lot of what that part does.",
+      "prompt": {
+        "kind": "choice",
+        "text": "A sprinter’s leg muscle cells have far more mitochondria than her skin cells. Which reason explains this best?",
+        "options": [
+          "Leg muscles need a stiffer shape.",
+          "Running needs plenty of energy.",
+          "Leg muscles are covered by skin.",
+          "Leg muscles make food from light."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Quiz: use what you learned in a new situation.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz2",
+      "role": "transfer",
+      "preStep": "Quick Rule: turn the everyday story into a job. Then name the cell part with the same job.",
+      "prompt": {
+        "kind": "text",
+        "text": "Officers at the airport decide who may enter or leave the country. Which part of a cell controls what enters and leaves in the same way? Type its name.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Quiz: use what you learned in a new situation.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz3",
+      "role": "transfer",
+      "preStep": "Quick Rule: a weak lens shows a wide area with less detail. A strong lens shows a small area with more detail.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Aisyah has just put a slide of a mosquito wing under the microscope. Which step should she do first?",
+        "options": [
+          "Use the high-power objective lens",
+          "Take away the eyepiece",
+          "Use the low-power objective lens",
+          "Switch off the light source"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Quiz: use what you learned in a new situation.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz4",
+      "role": "transfer",
+      "preStep": "Quick Rule: first name the organ in the story. Then ask which team of organs it works with, and what the team does.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Mei Ling’s grandfather visits a kidney clinic. Which answer gives the system that kidneys belong to, and its job?",
+        "options": [
+          "Digestive system: breaks down food",
+          "Excretory system: removes waste",
+          "Excretory system: moves the bones",
+          "Nervous system: carries messages"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Quiz: use what you learned in a new situation.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "tb1",
+      "role": "transfer",
+      "preStep": "Think about one plant or animal you know well. Start from a tiny cell inside it and work up to the whole living thing.",
+      "prompt": {
+        "kind": "reflection",
+        "text": "Explain in your own words what a cell is made of, and how many cells work together to form a whole organism.",
+        "clarification": "In simple words: name two or three cell parts and their jobs. Then say how cells build up, step by step, into a whole living thing. Use one example.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Teach-back: explain it in your own words.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "rv1",
+      "role": "retention",
+      "preStep": "Compare the two organisms in two ways: how many cells they have, and what their cells contain.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Compare an Amoeba with a hibiscus plant. Which statement is correct?",
+        "options": [
+          "Both of them are multicellular.",
+          "Only the Amoeba has chloroplasts.",
+          "Only the hibiscus has cell walls.",
+          "Both of them are unicellular."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Review: Chapter 2, cells and living things.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -79,6 +79,35 @@ const ENTRIES: TextbookEntry[] = [
     keywords: ['science', 'observation', 'inference', 'variable', 'manipulated', 'responding', 'constant', 'fair test', 'predict', 'classify']
   },
   {
+    id: 'lib_j_sci_02',
+    yearLevel: 'Standard 4',
+    subject: 'Science',
+    curriculum: 'KSSR Semakan',
+    textbookRef: 'Science Year 4 SK (DLP) Unit 2: Humans (order not confirmed for 2027)',
+    chapter: 'Unit 2: Humans',
+    pages: 'belum disahkan',
+    lessonIds: ['j_sci_02'],
+    summary: 'How air moves in and out of the body, how the body gets rid of its wastes, and how we notice changes around us and react to stay safe.',
+    keyPoints: [
+      'To inhale is to breathe in; to exhale is to breathe out.',
+      'The harder the body works, the higher the rate of breathing.',
+      'Excretion removes wastes that the body has made. Defecation removes food that could not be digested.',
+      'A stimulus is a change that we notice. A response is what we do about it.'
+    ],
+    examples: [
+      'Smelling a jasmine flower means breathing in; blowing out a candle means breathing out.',
+      'An ant bites your leg (stimulus) and you brush it away (response).'
+    ],
+    glossary: [
+      { term: 'inhale', en: 'to breathe in' },
+      { term: 'exhale', en: 'to breathe out' },
+      { term: 'excretion', en: 'removing wastes made by the body' },
+      { term: 'stimulus', en: 'a change that the body notices' },
+      { term: 'response', en: 'what the body does about a change' }
+    ],
+    keywords: ['science', 'humans', 'breathing', 'inhale', 'exhale', 'excretion', 'defecation', 'stimulus', 'response']
+  },
+  {
     id: 'lib_j_zh_01',
     yearLevel: 'Standard 4',
     subject: 'Chinese',
@@ -108,6 +137,35 @@ const ENTRIES: TextbookEntry[] = [
       { term: '朋友 (péng you)', en: 'friend' }
     ],
     keywords: ['chinese', 'bc', 'pinyin', 'school', 'library', 'canteen', 'classroom', 'stroke', '学校', '教室', '图书馆', '食堂']
+  },
+  {
+    id: 'lib_j_zh_02',
+    yearLevel: 'Standard 4',
+    subject: 'Chinese',
+    curriculum: 'KSSR Semakan',
+    textbookRef: 'Bahasa Cina Tahun 4 SK Unit 2: 我住的地方 (unit belum disahkan)',
+    chapter: 'Unit 2: Where I Live',
+    pages: 'belum disahkan',
+    lessonIds: ['j_zh_02'],
+    summary: 'Names of places near home, what people do there, how to say where something is, and how to say the way people travel.',
+    keyPoints: [
+      'Think first of what people do at a place, then read the whole name to the last character.',
+      'Where something is: the thing + 在 + the other thing + the position word.',
+      'How someone travels: person + transport + 去 + the place.',
+      '附近有… means there is one nearby; 附近没有… means there is none.'
+    ],
+    examples: [
+      '猫在桌子下面。(The cat is under the table.)',
+      '球在盒子里面。(Qiú zài hézi lǐmian. — The ball is inside the box.)'
+    ],
+    glossary: [
+      { term: '附近 (fù jìn)', en: 'nearby' },
+      { term: '面包店 (miàn bāo diàn)', en: 'bakery' },
+      { term: '电影院 (diàn yǐng yuàn)', en: 'cinema' },
+      { term: '下面 (xià mian)', en: 'under' },
+      { term: '里面 (lǐ mian)', en: 'inside' }
+    ],
+    keywords: ['chinese', 'bahasa cina', 'places', 'position', 'transport', 'nearby', 'directions']
   },
   {
     id: 'lib_j_eng_01',
@@ -189,6 +247,35 @@ const ENTRIES: TextbookEntry[] = [
     keywords: ['bahasa melayu', 'tatabahasa', 'kata nama', 'kata nama am', 'kata nama khas', 'huruf besar', 'penjodoh bilangan']
   },
   {
+    id: 'lib_j_bm_02',
+    yearLevel: 'Standard 4',
+    subject: 'Bahasa Melayu',
+    curriculum: 'KSSR Semakan',
+    textbookRef: 'Buku Teks Bahasa Melayu Tahun 4 (KSSR Semakan) — unit belum disahkan',
+    chapter: 'Tatabahasa: Kata Ganti Nama dan Kata Kerja',
+    pages: 'belum disahkan',
+    lessonIds: ['j_bm_02'],
+    summary: 'Pilih kata yang menggantikan nama mengikut orangnya, dan bina kata kerja aktif dengan imbuhan yang sesuai. Kenal pasti juga kata kerja yang memerlukan objek.',
+    keyPoints: [
+      'Tanya diri kamu: siapa yang bercakap, siapa yang mendengar, dan siapa yang diceritakan?',
+      'Ada kata khas untuk orang yang dihormati kerana umur atau jawatannya.',
+      'Imbuhan meN- berubah bentuk mengikut huruf pertama kata dasar.',
+      'Kata kerja transitif memerlukan objek; kata kerja tak transitif sudah lengkap tanpa objek.'
+    ],
+    examples: [
+      'Kata dasar "baca" menjadi "membaca"; kata dasar "tendang" menjadi "menendang".',
+      '"Raju menendang bola." Objeknya ialah bola.'
+    ],
+    glossary: [
+      { term: 'kata ganti nama', en: 'pronoun' },
+      { term: 'kata kerja', en: 'verb' },
+      { term: 'kata dasar', en: 'root word' },
+      { term: 'imbuhan', en: 'affix' },
+      { term: 'objek', en: 'object' }
+    ],
+    keywords: ['bahasa melayu', 'tatabahasa', 'kata ganti nama', 'kata kerja', 'imbuhan', 'transitif', 'tak transitif']
+  },
+  {
     id: 'lib_j_rbt_01',
     yearLevel: 'Standard 4',
     subject: 'RBT',
@@ -256,6 +343,35 @@ const ENTRIES: TextbookEntry[] = [
       '2.5 kg × 1000 = 2500 g.'
     ],
     keywords: ['science', 'variables', 'manipulated', 'responding', 'constant', 'hypothesis', 'control', 'fair test', 'si units', 'kilogram', 'grams']
+  },
+  {
+    id: 'lib_s_sci_02',
+    yearLevel: 'Tingkatan 1',
+    subject: 'Science',
+    curriculum: 'KP2027',
+    textbookRef: 'Science Form 1 (DLP KP2027) Chapter 2: Cells and Organisation of Organisms (order not confirmed)',
+    chapter: 'Chapter 2: Cells and the Organisation of Organisms',
+    pages: 'belum disahkan',
+    lessonIds: ['s_sci_02'],
+    summary: 'The parts of a cell and their jobs, how plant and animal cells differ, how to use a microscope, and how cells are organised to build a whole living thing.',
+    keyPoints: [
+      'The cell is the basic unit of life, and each cell part has its own job.',
+      'Total magnification = eyepiece power × objective power.',
+      'Unicellular organisms have one cell; multicellular organisms have many cells that share the work.',
+      'Going up the levels, each level is built from the one below it, from a single cell to the whole organism.'
+    ],
+    examples: [
+      'A ×10 eyepiece with a ×4 objective makes the specimen look 40 times bigger.',
+      'Euglena is one complete living cell; a mango tree has very many cells.'
+    ],
+    glossary: [
+      { term: 'unicellular', en: 'made of one cell' },
+      { term: 'multicellular', en: 'made of many cells' },
+      { term: 'specimen', en: 'the thing you look at under a microscope' },
+      { term: 'magnification', en: 'how many times bigger something looks' },
+      { term: 'organism', en: 'a complete living thing' }
+    ],
+    keywords: ['science', 'cell', 'microscope', 'magnification', 'unicellular', 'multicellular', 'organism', 'levels of organisation']
   },
   {
     id: 'lib_s_bm_01',
@@ -343,6 +459,35 @@ const ENTRIES: TextbookEntry[] = [
       { term: '日期 (rì qī)', en: 'date' }
     ],
     keywords: ['chinese', 'bahasa cina', 'self introduction', 'age', 'hobby', 'days', 'time', 'date', 'month']
+  },
+  {
+    id: 'lib_s_zh_02',
+    yearLevel: 'Tingkatan 1',
+    subject: 'Chinese',
+    curriculum: 'KP2027',
+    textbookRef: 'Bahasa Cina Tingkatan 1 (bahasa kedua) — topik pilihan sendiri, buku teks/unit belum disahkan',
+    chapter: 'My Family: people, jobs, age and likes',
+    pages: 'belum disahkan',
+    lessonIds: ['s_zh_02'],
+    summary: 'Introduce the people in your family in Chinese and say what work they do, how old they are and what they like.',
+    keyPoints: [
+      '这是我的… (this is my…): the family word comes last.',
+      '我家有…口人 gives the size of the whole family; 个 counts the people one by one.',
+      'The opposite of 有 (have) is 没有, never 不有.',
+      'A job comes after 是; a workplace goes between 在 and 工作; an age ends with 岁.'
+    ],
+    examples: [
+      '我叔叔是记者。(Wǒ shūshu shì jì zhě. — My uncle is a reporter.)',
+      '姑姑喜欢下棋。(My aunt likes to play chess.)'
+    ],
+    glossary: [
+      { term: '家人 (jiā rén)', en: 'family members' },
+      { term: '叔叔 (shū shu)', en: 'uncle (father’s side)' },
+      { term: '记者 (jì zhě)', en: 'reporter' },
+      { term: '工作 (gōng zuò)', en: 'work, job' },
+      { term: '喜欢 (xǐ huan)', en: 'to like' }
+    ],
+    keywords: ['chinese', 'bahasa cina', 'family', 'jobs', 'age', 'likes', 'introduction']
   },
   {
     id: 'lib_s_sej_01',

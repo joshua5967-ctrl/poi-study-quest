@@ -163,6 +163,38 @@ export const LESSON_EXAMPLES:Record<string,LessonExampleSet>={
       }
     ]
   },
+  j_sci_02:{
+    shortTopic:'Breathing, Wastes & Reactions',
+    cards:[
+      {
+        angle:'Air In, Air Out',
+        readCue:'Inhale means breathe in. Exhale means breathe out.',
+        readExample:'Smelling a jasmine flower = inhale. Blowing out a candle = exhale.',
+        pictureCue:'Picture a balloon that grows and shrinks.',
+        pictureExample:'🎈 Balloon grows = breathing in. Balloon shrinks = breathing out.',
+        tellCue:'Say it in one simple sentence.',
+        tellExample:'"I inhale to bring air in and exhale to let air out."'
+      },
+      {
+        angle:'Where Did the Waste Come From?',
+        readCue:'Ask: did the body make this waste, or is it food that was not digested?',
+        readExample:'Sweat = made by the body, so it is excretion.',
+        pictureCue:'Picture two bins with different labels.',
+        pictureExample:'🗑️ Bin 1: made by the body. Bin 2: food that could not be digested.',
+        tellCue:'Say it in one simple sentence.',
+        tellExample:'"Excretion removes wastes that my body has made."'
+      },
+      {
+        angle:'Notice, Then Act',
+        readCue:'The stimulus comes first. The response comes after it.',
+        readExample:'An ant bites your leg → you brush it away.',
+        pictureCue:'Picture two dominoes: the first one pushes the second.',
+        pictureExample:'🐜 Bite first, 🤚 brush second.',
+        tellCue:'Say it in one simple sentence.',
+        tellExample:'"A stimulus is what I notice, and a response is what I do about it."'
+      }
+    ]
+  },
   j_sej_01:{
     shortTopic:'Fakta Sejarah (History Facts)',
     cards:[
@@ -224,6 +256,38 @@ export const LESSON_EXAMPLES:Record<string,LessonExampleSet>={
         pictureExample:'🏥 The building where doctors help sick people is 医院 (hospital).',
         tellCue:'Say it in one simple sentence.',
         tellExample:'"Matching the character meaning to a picture helps me remember Chinese words."'
+      }
+    ]
+  },
+  j_zh_02:{
+    shortTopic:'Where I Live',
+    cards:[
+      {
+        angle:'What Do People Do There?',
+        readCue:'Think of what people do at the place, then read its whole name.',
+        readExample:'面包店 = bakery · 电影院 = cinema',
+        pictureCue:'Picture a row of buildings with name signs.',
+        pictureExample:'🎬 Films inside? Then it is the 电影院.',
+        tellCue:'Say it in one simple sentence.',
+        tellExample:'"I think of what people do at a place, and then I read its whole name."'
+      },
+      {
+        angle:'Where Is It?',
+        readCue:'Say the thing, then 在, then the other thing, then the position word.',
+        readExample:'猫在桌子下面。(The cat is under the table.)',
+        pictureCue:'Picture a cat hiding under a table.',
+        pictureExample:'🐱 Cat + 在 + table + under: the position word comes last.',
+        tellCue:'Say it in one simple sentence.',
+        tellExample:'"In Chinese, the position word comes at the end."'
+      },
+      {
+        angle:'How Do People Go?',
+        readCue:'Say the person, then the transport, then 去, then the place.',
+        readExample:'The order is: who + how + 去 + where.',
+        pictureCue:'Picture an arrow from a person to the seaside.',
+        pictureExample:'🧍➡️🏖️ Who, how, 去, where.',
+        tellCue:'Say it in one simple sentence.',
+        tellExample:'"I say how I travel before I say where I am going."'
       }
     ]
   },
@@ -291,6 +355,38 @@ export const LESSON_EXAMPLES:Record<string,LessonExampleSet>={
       }
     ]
   },
+  j_bm_02:{
+    shortTopic:'Kata Ganti Nama & Kata Kerja',
+    cards:[
+      {
+        angle:'Siapa Bercakap?',
+        readCue:'Ask: who is speaking, who is listening, and who is the story about?',
+        readExample:'"Kak Lina rajin. Kak Lina mengemas bilik." → ganti nama yang kedua supaya tidak berulang.',
+        pictureCue:'Picture a group talking: a speaker, a listener, and a person far away.',
+        pictureExample:'🗣️ Speaker, 👂 listener, 👉 the one in the story: each has its own word.',
+        tellCue:'Say it in one simple sentence.',
+        tellExample:'"I choose the word by asking who speaks, who listens and who the story is about."'
+      },
+      {
+        angle:'Huruf Pertama Kata Dasar',
+        readCue:'Look at the first letter of the root word before you add the prefix.',
+        readExample:'baca → membaca · tendang → menendang',
+        pictureCue:'Picture the prefix as a hook that must fit the first letter.',
+        pictureExample:'🪝 Some first letters stay; others drop off when the hook is joined.',
+        tellCue:'Say it in one simple sentence.',
+        tellExample:'"The first letter of the root word decides the shape of the prefix."'
+      },
+      {
+        angle:'Perlu Objek atau Tidak?',
+        readCue:'After the verb, ask "apa?". Does the sentence need the answer?',
+        readExample:'"Raju menendang bola." (ada objek) · "Buah kelapa itu jatuh." (tiada objek)',
+        pictureCue:'Picture an arrow from the action to the thing that receives it.',
+        pictureExample:'➡️ Arrow lands on something = transitif. No arrow needed = tak transitif.',
+        tellCue:'Say it in one simple sentence.',
+        tellExample:'"A transitive verb needs an object, but an intransitive verb is already complete."'
+      }
+    ]
+  },
   s_zh_01:{
     shortTopic:'自我介绍与时间 (Me, Days & Time)',
     cards:[
@@ -320,6 +416,38 @@ export const LESSON_EXAMPLES:Record<string,LessonExampleSet>={
         pictureExample:'🕑 Hour (点) then minutes (分); month (月) then day (日).',
         tellCue:'Say it in one simple sentence.',
         tellExample:'"In Chinese the bigger unit comes first, so the month comes before the day."'
+      }
+    ]
+  },
+  s_zh_02:{
+    shortTopic:'我的家人 (My Family)',
+    cards:[
+      {
+        angle:'Introduce a Person',
+        readCue:'Say 这是, then 我的, then the family word.',
+        readExample:'这是我的叔叔。(This is my uncle.)',
+        pictureCue:'Picture holding a photo and pointing at one face.',
+        pictureExample:'📷 Point (这是), whose (我的), who (叔叔).',
+        tellCue:'Say it in one simple sentence.',
+        tellExample:'"I say this is, then my, and then the family word."'
+      },
+      {
+        angle:'Count the Family',
+        readCue:'Count everyone who lives at home, and count yourself too.',
+        readExample:'我家有…口人: put the number before 口人.',
+        pictureCue:'Picture everyone sitting round the dinner table.',
+        pictureExample:'🍚 Every chair with a person counts, and yours counts too.',
+        tellCue:'Say it in one simple sentence.',
+        tellExample:'"I count every person at home, and I do not forget myself."'
+      },
+      {
+        angle:'Job and Workplace',
+        readCue:'Use 是 before the job, and 在 before the place.',
+        readExample:'我叔叔是记者。(My uncle is a reporter.)',
+        pictureCue:'Picture a name tag and a building.',
+        pictureExample:'🏷️ Name tag = 是. 🏢 Building = 在.',
+        tellCue:'Say it in one simple sentence.',
+        tellExample:'"The word 是 goes with the job, and the word 在 goes with the place."'
       }
     ]
   },
@@ -512,6 +640,38 @@ export const LESSON_EXAMPLES:Record<string,LessonExampleSet>={
         pictureExample:'☕ Same tea amount, same starting heat — ONLY the cup material changes!',
         tellCue:'Explain the rule in one sentence.',
         tellExample:'"Whatever factor we deliberately vary across test runs is the manipulated variable."'
+      }
+    ]
+  },
+  s_sci_02:{
+    shortTopic:'Cells & Levels of Organisation',
+    cards:[
+      {
+        angle:'Each Part Has a Job',
+        readCue:'Match each cell part to the job it does for the cell.',
+        readExample:'Cytoplasm = the jelly where the cell’s activities take place.',
+        pictureCue:'Picture a busy factory with one worker for each job.',
+        pictureExample:'🏭 The cell is the factory, and every part inside is a worker.',
+        tellCue:'Explain the rule in one sentence.',
+        tellExample:'"Every cell part has its own job that keeps the cell alive."'
+      },
+      {
+        angle:'Through the Microscope',
+        readCue:'Multiply the power of the eyepiece by the power of the objective.',
+        readExample:'×10 eyepiece and ×4 objective → looks 40 times bigger',
+        pictureCue:'Picture two magnifying glasses, one behind the other.',
+        pictureExample:'🔬 Two lenses work together, so their powers are multiplied.',
+        tellCue:'Explain the rule in one sentence.',
+        tellExample:'"Total magnification is the eyepiece power times the objective power."'
+      },
+      {
+        angle:'One Cell or Many?',
+        readCue:'Count the cells in the whole living thing, not in one part of it.',
+        readExample:'Euglena = one cell. Mango tree = very many cells with different jobs.',
+        pictureCue:'Picture a one-man band next to a full orchestra.',
+        pictureExample:'🎻 One player does everything, or many players share the work.',
+        tellCue:'Explain the rule in one sentence.',
+        tellExample:'"A unicellular organism is one complete cell, but a multicellular one has many cells that share the work."'
       }
     ]
   },

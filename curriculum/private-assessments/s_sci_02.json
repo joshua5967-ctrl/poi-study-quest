@@ -1,0 +1,2585 @@
+{
+  "lessonId": "s_sci_02",
+  "version": 1,
+  "language": "en",
+  "skillId": "kp2027_t1_sci_cells_organisation",
+  "prerequisite": {
+    "foundationCard": "Every living thing is built from cells, and each part of a cell has its own job. Some living things have just a single cell, while others have many cells that work as a team. Match each clue in a question to a job, or to a level from small to large."
+  },
+  "mastery": {
+    "maxRescueCycles": 2,
+    "reviewDays": [
+      3,
+      7,
+      14
+    ],
+    "requireTransfer": true,
+    "xpPerIndependentCorrect": 30
+  },
+  "questions": [
+    {
+      "questionId": "wu1",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "Fern, snail, grass"
+      ],
+      "tutorNote": {
+        "rationale": "Recall from primary school: living and non-living things.",
+        "source": "Science Form 1 (DLP KP2027) Chapter 2: Cells and Organisation of Organisms (order not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "mixed_group",
+          "match": [
+            "Stone, snail, grass",
+            "Fern, bench, snail",
+            "Water, soil, grass"
+          ],
+          "hint": "One item in that group never grows, breathes or produces young. Check each item by itself."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Check every item in the group. Even one item that never grows or breathes makes the group wrong."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali draws what he saw at the beach. Which group should he label \"all living\"?",
+            "options": [
+              "Crab, seaweed, fish",
+              "Crab, sand, seaweed",
+              "Empty shell, fish, rock",
+              "Boat, seaweed, fish"
+            ]
+          },
+          "acceptedAnswers": [
+            "Crab, seaweed, fish"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "mixed_group",
+              "match": [
+                "Crab, sand, seaweed",
+                "Empty shell, fish, rock",
+                "Boat, seaweed, fish"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva sorts pictures of a farm. Which set of pictures shows only living things?",
+            "options": [
+              "Hen, tractor, goat",
+              "Hen, goat, corn plant",
+              "Fence, goat, corn plant",
+              "Goat, bucket, straw hat"
+            ]
+          },
+          "acceptedAnswers": [
+            "Hen, goat, corn plant"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "mixed_group",
+              "match": [
+                "Hen, tractor, goat",
+                "Fence, goat, corn plant",
+                "Goat, bucket, straw hat"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "wu2",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "heart",
+        "the heart",
+        "hearts",
+        "the hearts"
+      ],
+      "tutorNote": {
+        "rationale": "Recall major organs; needed for levels of organisation in Part B.",
+        "source": "Science Form 1 (DLP KP2027) Chapter 2: Cells and Organisation of Organisms (order not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "other_organ",
+          "match": [
+            "lungs",
+            "lung",
+            "brain",
+            "stomach",
+            "kidney",
+            "kidneys",
+            "liver",
+            "blood"
+          ],
+          "hint": "That organ has a different job. Read the job in the question again."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Think about where this organ is in your body and what you feel it doing."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu2_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Which pair of organs in your chest fills with air when you breathe in? Type one word."
+          },
+          "acceptedAnswers": [
+            "lungs",
+            "the lungs",
+            "lung",
+            "the lung"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "other_organ",
+              "match": [
+                "heart",
+                "nose",
+                "stomach",
+                "brain",
+                "kidneys",
+                "ribs"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu2_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Which organ inside your skull do you use to think and remember? Type one word."
+          },
+          "acceptedAnswers": [
+            "brain",
+            "the brain",
+            "brains",
+            "the brains"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "other_organ",
+              "match": [
+                "heart",
+                "mind",
+                "eyes",
+                "lungs",
+                "head"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "wu3",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "Roots: take in water"
+      ],
+      "tutorNote": {
+        "rationale": "Recall plant parts and their jobs; prepares for the idea that each part has a job.",
+        "source": "Science Form 1 (DLP KP2027) Chapter 2: Cells and Organisation of Organisms (order not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_job",
+          "match": [
+            "Petals: take in water",
+            "Roots: attract insects",
+            "Fruit: hold the plant in soil"
+          ],
+          "hint": "That job belongs to a different part of the plant. Match the part to where it is found."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Picture the part on a real plant. Where is it, and what could it do from there?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Bees visit a sunflower. Which pair matches a part of the plant with the right job?",
+            "options": [
+              "Petals: attract insects",
+              "Petals: absorb minerals",
+              "Stem: make seeds",
+              "Roots: catch sunlight"
+            ]
+          },
+          "acceptedAnswers": [
+            "Petals: attract insects"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_job",
+              "match": [
+                "Petals: absorb minerals",
+                "Stem: make seeds",
+                "Roots: catch sunlight"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "A tall maize plant stands in a field. Which pair gives a correct part and job?",
+            "options": [
+              "Seeds: hold up the leaves",
+              "Leaves: take water from the soil",
+              "Stem: holds up the leaves",
+              "Stem: makes pollen"
+            ]
+          },
+          "acceptedAnswers": [
+            "Stem: holds up the leaves"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_job",
+              "match": [
+                "Seeds: hold up the leaves",
+                "Leaves: take water from the soil",
+                "Stem: makes pollen"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "It was taken from a plant."
+      ],
+      "tutorNote": {
+        "rationale": "Uses visible structures to decide whether a cell is from a plant or an animal.",
+        "source": "Science Form 1 (DLP KP2027) Chapter 2: Cells and Organisation of Organisms (order not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "opposite_kind",
+          "match": [
+            "It was taken from an animal."
+          ],
+          "hint": "Look at the clues again. Is there a stiff outer layer, or is it missing?"
+        },
+        {
+          "misconceptionId": "no_decision",
+          "match": [
+            "It could be from either one.",
+            "It is not a real cell."
+          ],
+          "hint": "The clues are enough to decide. Find the part that only one kind of cell can have."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "List the parts named in the question. Then ask which of them are found in only one kind of cell."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva draws a cell from either a cat or a rose bush. It has a soft, uneven shape, a nucleus and a cell membrane, but no cell wall. Which answer is right?",
+            "options": [
+              "The cell is from the cat.",
+              "The cell is from the rose bush.",
+              "The cell is from both of them.",
+              "Nobody can tell from this."
+            ]
+          },
+          "acceptedAnswers": [
+            "The cell is from the cat."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "opposite_kind",
+              "match": [
+                "The cell is from the rose bush."
+              ]
+            },
+            {
+              "misconceptionId": "no_decision",
+              "match": [
+                "The cell is from both of them.",
+                "Nobody can tell from this."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "A cell comes from either a potato or a chicken. It has a cell wall and a big vacuole, but nothing green inside. Which statement fits the clues?",
+            "options": [
+              "It must be a chicken cell.",
+              "It is neither, as it is not green.",
+              "It must be a potato cell.",
+              "More than one cell is needed."
+            ]
+          },
+          "acceptedAnswers": [
+            "It must be a potato cell."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "opposite_kind",
+              "match": [
+                "It must be a chicken cell."
+              ]
+            },
+            {
+              "misconceptionId": "no_decision",
+              "match": [
+                "It is neither, as it is not green.",
+                "More than one cell is needed."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "nucleus",
+        "the nucleus",
+        "nuclei",
+        "the nuclei",
+        "cell nucleus",
+        "the cell nucleus",
+        "a nucleus"
+      ],
+      "tutorNote": {
+        "rationale": "Names a cell structure from its function in a new description.",
+        "source": "Science Form 1 (DLP KP2027) Chapter 2: Cells and Organisation of Organisms (order not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "other_part",
+          "match": [
+            "cytoplasm",
+            "mitochondria",
+            "mitochondrion",
+            "cell membrane",
+            "membrane",
+            "cell wall",
+            "vacuole",
+            "chloroplast",
+            "chloroplasts",
+            "brain"
+          ],
+          "hint": "That part has a different job. Compare its job with the clue in the question."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Find the words that describe the job. Think of the parts of a cell one by one until a job fits."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa2_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "A town needs a power station. Which cell part, found in both animal and plant cells, is like a power station because it releases energy from food? Type its name."
+          },
+          "acceptedAnswers": [
+            "mitochondria",
+            "the mitochondria",
+            "mitochondrion",
+            "the mitochondrion",
+            "a mitochondrion",
+            "mitochondrions",
+            "mitochondrias"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "other_part",
+              "match": [
+                "nucleus",
+                "cytoplasm",
+                "cell membrane",
+                "membrane",
+                "cell wall",
+                "vacuole",
+                "chloroplast",
+                "chloroplasts"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa2_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "A spinach leaf cell is full of tiny green parts that trap sunlight. What is the name of these parts? Type the name."
+          },
+          "acceptedAnswers": [
+            "chloroplasts",
+            "the chloroplasts",
+            "chloroplast",
+            "the chloroplast",
+            "a chloroplast"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "other_part",
+              "match": [
+                "chlorophyll",
+                "nucleus",
+                "mitochondria",
+                "mitochondrion",
+                "vacuole",
+                "cell wall",
+                "cytoplasm",
+                "leaf",
+                "leaves"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa3",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "A strong wall supports the plant cell."
+      ],
+      "tutorNote": {
+        "rationale": "Applies the function of the cell wall (support and fixed shape) to explain an observation.",
+        "source": "Science Form 1 (DLP KP2027) Chapter 2: Cells and Organisation of Organisms (order not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_structure",
+          "match": [
+            "The plant cell has a bigger nucleus.",
+            "Green parts soak up all the extra water."
+          ],
+          "hint": "That part does not make a cell stiff. Think about the outside of the cell."
+        },
+        {
+          "misconceptionId": "size_or_life",
+          "match": [
+            "The plant cell is not alive."
+          ],
+          "hint": "Being big, old or alive does not explain this. Look for a part that gives strength."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Think about which cell part is stiff, and which part is only thin and soft."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "A celery stick has no bones, yet it can stand upright and feels firm. Which reason about its cells helps to explain this?",
+            "options": [
+              "Each cell has a stiff outer wall.",
+              "Each cell has cytoplasm inside it.",
+              "The nucleus holds each cell up.",
+              "The cells are bigger than animal cells."
+            ]
+          },
+          "acceptedAnswers": [
+            "Each cell has a stiff outer wall."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_structure",
+              "match": [
+                "Each cell has cytoplasm inside it.",
+                "The nucleus holds each cell up."
+              ]
+            },
+            {
+              "misconceptionId": "size_or_life",
+              "match": [
+                "The cells are bigger than animal cells."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Under a microscope, onion cells look like neat bricks, but cheek cells look rounded and uneven. Which reason explains the neat shape?",
+            "options": [
+              "Onion cells have a nucleus that pulls them straight.",
+              "Onion cells have walls that fix their shape.",
+              "Onion cells have a thin membrane around them.",
+              "Onion cells are much older than cheek cells."
+            ]
+          },
+          "acceptedAnswers": [
+            "Onion cells have walls that fix their shape."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_structure",
+              "match": [
+                "Onion cells have a nucleus that pulls them straight.",
+                "Onion cells have a thin membrane around them."
+              ]
+            },
+            {
+              "misconceptionId": "size_or_life",
+              "match": [
+                "Onion cells are much older than cheek cells."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa4",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "To make the cell parts easier to see"
+      ],
+      "tutorNote": {
+        "rationale": "Explains why a stain is used when preparing a slide.",
+        "source": "Science Form 1 (DLP KP2027) Chapter 2: Cells and Organisation of Organisms (order not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "changes_cell",
+          "match": [
+            "To make the onion cells grow bigger",
+            "To feed the cells so that they stay alive"
+          ],
+          "hint": "The liquid does not make cells bigger, make them grow or feed them. Think about what your eyes need."
+        },
+        {
+          "misconceptionId": "wrong_tool",
+          "match": [
+            "To clean the lens of the microscope"
+          ],
+          "hint": "That does not help with see-through cells. Think about colour."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Imagine looking at clear glass on a white table. What would help you to notice it?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling adds methylene blue to cheek cells on a slide. Which statement tells what the blue liquid does?",
+            "options": [
+              "It gives the cells more energy.",
+              "It colours parts such as the nucleus.",
+              "It turns them into plant cells.",
+              "It raises the power of the lens."
+            ]
+          },
+          "acceptedAnswers": [
+            "It colours parts such as the nucleus."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "changes_cell",
+              "match": [
+                "It gives the cells more energy.",
+                "It turns them into plant cells."
+              ]
+            },
+            {
+              "misconceptionId": "wrong_tool",
+              "match": [
+                "It raises the power of the lens."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva focuses his microscope well, but the cells on his slide look clear and he cannot tell the parts apart. Which action would help most?",
+            "options": [
+              "Add a drop of a suitable stain",
+              "Add sugar so that the cells grow",
+              "Put a thicker piece of onion on the slide",
+              "Look without using the eyepiece"
+            ]
+          },
+          "acceptedAnswers": [
+            "Add a drop of a suitable stain"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "changes_cell",
+              "match": [
+                "Add sugar so that the cells grow"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_tool",
+              "match": [
+                "Put a thicker piece of onion on the slide",
+                "Look without using the eyepiece"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa5",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "400",
+        "400x",
+        "400 x",
+        "x400",
+        "x 400",
+        "400×",
+        "400 ×",
+        "×400",
+        "× 400",
+        "400 times",
+        "four hundred",
+        "four hundred times"
+      ],
+      "tutorNote": {
+        "rationale": "Calculates total magnification from the eyepiece and the objective lens.",
+        "source": "Science Form 1 (DLP KP2027) Chapter 2: Cells and Organisation of Organisms (order not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "added_lenses",
+          "match": [
+            "50"
+          ],
+          "hint": "You added the two powers. The rule for total magnification uses a different operation."
+        },
+        {
+          "misconceptionId": "zero_error",
+          "match": [
+            "40",
+            "4000"
+          ],
+          "hint": "Your method may be right, but check the number of zeros."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Write down the power of each lens. Use the rule for total magnification, then check the zeros."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa5_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "A microscope has a ×15 eyepiece and a ×10 objective lens. How many times bigger does a cheek cell look? Type only the number."
+          },
+          "acceptedAnswers": [
+            "150",
+            "150x",
+            "150 x",
+            "x150",
+            "x 150",
+            "150×",
+            "150 ×",
+            "×150",
+            "× 150",
+            "150 times",
+            "one hundred and fifty",
+            "one hundred and fifty times",
+            "one hundred fifty",
+            "one hundred fifty times",
+            "a hundred and fifty",
+            "a hundred and fifty times"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "added_lenses",
+              "match": [
+                "25"
+              ]
+            },
+            {
+              "misconceptionId": "zero_error",
+              "match": [
+                "15",
+                "1500"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa5_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Siva sets up a ×5 eyepiece with a ×40 objective lens to view a hair. What total magnification does he get? Type only the number."
+          },
+          "acceptedAnswers": [
+            "200",
+            "200x",
+            "200 x",
+            "x200",
+            "x 200",
+            "200×",
+            "200 ×",
+            "×200",
+            "× 200",
+            "200 times",
+            "two hundred",
+            "two hundred times"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "added_lenses",
+              "match": [
+                "45"
+              ]
+            },
+            {
+              "misconceptionId": "zero_error",
+              "match": [
+                "20",
+                "2000"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa6",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Nucleus, cytoplasm, cell membrane"
+      ],
+      "tutorNote": {
+        "rationale": "Compares structures shared by plant and animal cells with structures found only in plant cells.",
+        "source": "Science Form 1 (DLP KP2027) Chapter 2: Cells and Organisation of Organisms (order not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "one_part_wrong",
+          "match": [
+            "Nucleus, cell wall, cytoplasm",
+            "Chloroplast, nucleus, cell membrane",
+            "Cell wall, chloroplast, nucleus"
+          ],
+          "hint": "At least one part in that group does not fit. Check each part against the kind of cell in the question."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Test each part in the group one at a time. One wrong part makes the whole group wrong."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa6_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah compares a green lettuce cell with a fish muscle cell. Which pair of parts is found in the lettuce cell only?",
+            "options": [
+              "Cell wall, mitochondrion",
+              "Cell membrane, chloroplast",
+              "Nucleus, cytoplasm",
+              "Cell wall, chloroplast"
+            ]
+          },
+          "acceptedAnswers": [
+            "Cell wall, chloroplast"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "one_part_wrong",
+              "match": [
+                "Cell wall, mitochondrion",
+                "Cell membrane, chloroplast",
+                "Nucleus, cytoplasm"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa6_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali ticks the parts he expects to see in a goat muscle cell. Which set should he tick?",
+            "options": [
+              "Mitochondria, nucleus, cytoplasm",
+              "Mitochondria, cell wall, nucleus",
+              "Chloroplasts, nucleus, cytoplasm",
+              "Cell wall, cytoplasm, chloroplasts"
+            ]
+          },
+          "acceptedAnswers": [
+            "Mitochondria, nucleus, cytoplasm"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "one_part_wrong",
+              "match": [
+                "Mitochondria, cell wall, nucleus",
+                "Chloroplasts, nucleus, cytoplasm",
+                "Cell wall, cytoplasm, chloroplasts"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "P and R only"
+      ],
+      "tutorNote": {
+        "rationale": "Classifies described organisms as unicellular or multicellular from the number of cells.",
+        "source": "Science Form 1 (DLP KP2027) Chapter 2: Cells and Organisation of Organisms (order not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "mixed_types",
+          "match": [
+            "P and Q only",
+            "P, Q and R"
+          ],
+          "hint": "One letter in that answer is the other type. Check how many cells it has."
+        },
+        {
+          "misconceptionId": "missed_one",
+          "match": [
+            "P only"
+          ],
+          "hint": "You have missed one that fits. Check every letter again."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "For each letter, ask how many cells make up the whole living thing. Then read which type the question wants."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "J has root, stem and leaf cells. K is a single cell that swims with tiny hairs. L has skin, nerve and muscle cells. Which answer lists all the multicellular organisms?",
+            "options": [
+              "J and L only",
+              "J and K only",
+              "J, K and L",
+              "J only"
+            ]
+          },
+          "acceptedAnswers": [
+            "J and L only"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "mixed_types",
+              "match": [
+                "J and K only",
+                "J, K and L"
+              ]
+            },
+            {
+              "misconceptionId": "missed_one",
+              "match": [
+                "J only"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "In a drop of water, Mei Ling finds X, whose whole body is one cell, Y, a worm built from many cells, and Z, a single green cell. Which answer lists every unicellular organism she found?",
+            "options": [
+              "Y and Z only",
+              "X, Y and Z",
+              "X and Z only",
+              "Z only"
+            ]
+          },
+          "acceptedAnswers": [
+            "X and Z only"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "mixed_types",
+              "match": [
+                "Y and Z only",
+                "X, Y and Z"
+              ]
+            },
+            {
+              "misconceptionId": "missed_one",
+              "match": [
+                "Z only"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Hibiscus and cat"
+      ],
+      "tutorNote": {
+        "rationale": "Recognises common unicellular and multicellular organisms.",
+        "source": "Science Form 1 (DLP KP2027) Chapter 2: Cells and Organisation of Organisms (order not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "half_right",
+          "match": [
+            "Hibiscus and Amoeba",
+            "Yeast and human"
+          ],
+          "hint": "Only one name in that pair fits, or the two are swapped. Test both names."
+        },
+        {
+          "misconceptionId": "opposite_type",
+          "match": [
+            "Paramecium and yeast"
+          ],
+          "hint": "Read again which type the question asks for."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Think about each name in the pair. Can you see it easily, with body parts? Or do you need a microscope?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali wants two unicellular organisms for his poster. Which pair should he choose?",
+            "options": [
+              "Amoeba and prawn",
+              "Amoeba and yeast",
+              "Yeast and banana tree",
+              "Prawn and banana tree"
+            ]
+          },
+          "acceptedAnswers": [
+            "Amoeba and yeast"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "half_right",
+              "match": [
+                "Amoeba and prawn",
+                "Yeast and banana tree"
+              ]
+            },
+            {
+              "misconceptionId": "opposite_type",
+              "match": [
+                "Prawn and banana tree"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "A quiz asks for one unicellular organism followed by one multicellular organism. Which pair is in the right order?",
+            "options": [
+              "Paramecium, durian tree",
+              "Durian tree, Paramecium",
+              "Butterfly, durian tree",
+              "Paramecium, Amoeba"
+            ]
+          },
+          "acceptedAnswers": [
+            "Paramecium, durian tree"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "half_right",
+              "match": [
+                "Durian tree, Paramecium"
+              ]
+            },
+            {
+              "misconceptionId": "opposite_type",
+              "match": [
+                "Butterfly, durian tree",
+                "Paramecium, Amoeba"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb3",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "tissue",
+        "the tissue",
+        "tissues",
+        "the tissues",
+        "a tissue",
+        "tissue level",
+        "epithelial tissue",
+        "epithelium tissue"
+      ],
+      "tutorNote": {
+        "rationale": "Names the level of organisation formed by similar cells that do the same job.",
+        "source": "Science Form 1 (DLP KP2027) Chapter 2: Cells and Organisation of Organisms (order not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "level_too_high",
+          "match": [
+            "organ",
+            "organs",
+            "system",
+            "systems",
+            "organism"
+          ],
+          "hint": "That level is made of more than one kind of cell group. Here the cells are all alike."
+        },
+        {
+          "misconceptionId": "level_too_low",
+          "match": [
+            "cell",
+            "cells"
+          ],
+          "hint": "There are many cells here, not just one. Go up one level."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "This is a level of organisation. It is above a single cell, and all its cells are of a similar kind."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb3_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Under your skin, fat cells of the same kind are packed together to store energy. What do we call a group of similar cells like this? Type one word."
+          },
+          "acceptedAnswers": [
+            "tissue",
+            "the tissue",
+            "tissues",
+            "the tissues",
+            "a tissue",
+            "fat tissue",
+            "fatty tissue",
+            "adipose tissue"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "level_too_high",
+              "match": [
+                "organ",
+                "organs",
+                "system",
+                "systems",
+                "organism"
+              ]
+            },
+            {
+              "misconceptionId": "level_too_low",
+              "match": [
+                "cell",
+                "cells"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb3_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "A leaf is covered by one layer of similar cells that protects it. At which level of organisation is this layer? Type one word."
+          },
+          "acceptedAnswers": [
+            "tissue",
+            "the tissue",
+            "tissues",
+            "the tissues",
+            "a tissue",
+            "tissue level",
+            "epidermal tissue",
+            "epidermis tissue"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "level_too_high",
+              "match": [
+                "organ",
+                "organs",
+                "system",
+                "systems",
+                "organism"
+              ]
+            },
+            {
+              "misconceptionId": "level_too_low",
+              "match": [
+                "cell",
+                "cells"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb4",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Heart muscle cell, heart muscle, heart, circulatory system"
+      ],
+      "tutorNote": {
+        "rationale": "Orders real examples from the lowest to the highest level of organisation.",
+        "source": "Science Form 1 (DLP KP2027) Chapter 2: Cells and Organisation of Organisms (order not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_start",
+          "match": [
+            "Heart muscle, heart muscle cell, heart, circulatory system",
+            "Circulatory system, heart, heart muscle, heart muscle cell"
+          ],
+          "hint": "Check the first item. It should be the smallest one, a single cell."
+        },
+        {
+          "misconceptionId": "middle_swapped",
+          "match": [
+            "Heart muscle cell, heart, heart muscle, circulatory system"
+          ],
+          "hint": "The first item is right. Now check whether each thing is built from the one just before it."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Find the one that is a single cell and the one that contains all the others. Then place the ones in the middle."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva arranges four picture cards about the stomach, from simplest to most complex. Which order is correct?",
+            "options": [
+              "Lining cell, stomach, stomach lining, digestive system",
+              "Stomach lining, lining cell, stomach, digestive system",
+              "Lining cell, stomach lining, stomach, digestive system",
+              "Digestive system, stomach, stomach lining, lining cell"
+            ]
+          },
+          "acceptedAnswers": [
+            "Lining cell, stomach lining, stomach, digestive system"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_start",
+              "match": [
+                "Stomach lining, lining cell, stomach, digestive system",
+                "Digestive system, stomach, stomach lining, lining cell"
+              ]
+            },
+            {
+              "misconceptionId": "middle_swapped",
+              "match": [
+                "Lining cell, stomach, stomach lining, digestive system"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Plants have levels of organisation too. Which order runs from the smallest part of a papaya plant to the largest?",
+            "options": [
+              "Leaf surface cell, leaf surface layer, leaf, shoot system",
+              "Shoot system, leaf, leaf surface layer, leaf surface cell",
+              "Leaf, leaf surface cell, leaf surface layer, shoot system",
+              "Leaf surface cell, leaf, leaf surface layer, shoot system"
+            ]
+          },
+          "acceptedAnswers": [
+            "Leaf surface cell, leaf surface layer, leaf, shoot system"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_start",
+              "match": [
+                "Shoot system, leaf, leaf surface layer, leaf surface cell",
+                "Leaf, leaf surface cell, leaf surface layer, shoot system"
+              ]
+            },
+            {
+              "misconceptionId": "middle_swapped",
+              "match": [
+                "Leaf surface cell, leaf, leaf surface layer, shoot system"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb5",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "respiratory system",
+        "the respiratory system",
+        "breathing system",
+        "the breathing system",
+        "respiration system",
+        "the respiration system",
+        "respiratory",
+        "breathing",
+        "human respiratory system"
+      ],
+      "tutorNote": {
+        "rationale": "Names a body system from its organs.",
+        "source": "Science Form 1 (DLP KP2027) Chapter 2: Cells and Organisation of Organisms (order not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "other_system",
+          "match": [
+            "digestive system",
+            "digestive",
+            "circulatory system",
+            "blood circulatory system",
+            "nervous system",
+            "skeletal system",
+            "excretory system"
+          ],
+          "hint": "That system has different organs. Check that every organ in the list belongs to it."
+        },
+        {
+          "misconceptionId": "named_an_organ",
+          "match": [
+            "lungs",
+            "lung",
+            "nose",
+            "windpipe"
+          ],
+          "hint": "The question asks for a whole system, not one part of it."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Think about what would stop working if all of these organs were missing. That job leads you to the name."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb5_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "The brain, spinal cord and nerves carry messages around the body. Which body system is this? Type its name."
+          },
+          "acceptedAnswers": [
+            "nervous system",
+            "the nervous system",
+            "nerve system",
+            "the nerve system",
+            "nerves system",
+            "the nerves system",
+            "nervous",
+            "human nervous system"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "other_system",
+              "match": [
+                "digestive system",
+                "digestive",
+                "circulatory system",
+                "blood circulatory system",
+                "respiratory system",
+                "skeletal system",
+                "excretory system",
+                "muscular system"
+              ]
+            },
+            {
+              "misconceptionId": "named_an_organ",
+              "match": [
+                "brain",
+                "spinal cord",
+                "nerves",
+                "nerve"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb5_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "The skull, ribs and backbone support the body and protect soft organs. Which body system is this? Type its name."
+          },
+          "acceptedAnswers": [
+            "skeletal system",
+            "the skeletal system",
+            "skeleton system",
+            "the skeleton system",
+            "bone system",
+            "the bone system",
+            "skeleton",
+            "the skeleton",
+            "skeletal",
+            "human skeletal system",
+            "bones system"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "other_system",
+              "match": [
+                "digestive system",
+                "digestive",
+                "circulatory system",
+                "blood circulatory system",
+                "respiratory system",
+                "nervous system",
+                "excretory system",
+                "muscular system"
+              ]
+            },
+            {
+              "misconceptionId": "named_an_organ",
+              "match": [
+                "skull",
+                "ribs",
+                "rib",
+                "backbone",
+                "spine"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb6",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Several kinds of tissue work together in it."
+      ],
+      "tutorNote": {
+        "rationale": "Explains why a structure counts as an organ: different tissues working together.",
+        "source": "Science Form 1 (DLP KP2027) Chapter 2: Cells and Organisation of Organisms (order not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "size_or_place",
+          "match": [
+            "It is one of the biggest parts of the body.",
+            "It is found inside the body."
+          ],
+          "hint": "Size, colour and place in the body do not decide the level. Look at what it is built from."
+        },
+        {
+          "misconceptionId": "one_kind_only",
+          "match": [
+            "It is made of only one kind of cell."
+          ],
+          "hint": "That describes a lower level. Read again how many kinds of tissue are named."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Think about the level just below an organ. Is there one kind or more than one kind of it here?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb6_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "A leaf has tissue that covers it, tissue that makes food and tissue that carries water. Which reason shows that a leaf is an organ?",
+            "options": [
+              "It is green and grows on a stem.",
+              "All of its cells are exactly the same.",
+              "Its different tissues share the work.",
+              "It is large enough to see easily."
+            ]
+          },
+          "acceptedAnswers": [
+            "Its different tissues share the work."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "size_or_place",
+              "match": [
+                "It is green and grows on a stem.",
+                "It is large enough to see easily."
+              ]
+            },
+            {
+              "misconceptionId": "one_kind_only",
+              "match": [
+                "All of its cells are exactly the same."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb6_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Skin has tissue that covers it, tissue that stores fat and nerve tissue that senses touch. Which reason best supports calling skin an organ?",
+            "options": [
+              "It is on the outside of the whole body.",
+              "It combines more than one type of tissue.",
+              "It is a single layer of similar cells.",
+              "It can be many different colours."
+            ]
+          },
+          "acceptedAnswers": [
+            "It combines more than one type of tissue."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "size_or_place",
+              "match": [
+                "It is on the outside of the whole body.",
+                "It can be many different colours."
+              ]
+            },
+            {
+              "misconceptionId": "one_kind_only",
+              "match": [
+                "It is a single layer of similar cells."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch1",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "It is unicellular and can make its food."
+      ],
+      "tutorNote": {
+        "rationale": "Combines number of cells with cell structures to describe an unfamiliar organism.",
+        "source": "Science Form 1 (DLP KP2027) Chapter 2: Cells and Organisation of Organisms (order not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "cell_count_wrong",
+          "match": [
+            "It is multicellular and can make its food.",
+            "It is multicellular and has no control centre."
+          ],
+          "hint": "Check the first half of that option. How many cells does the whole organism have?"
+        },
+        {
+          "misconceptionId": "part_job_wrong",
+          "match": [
+            "It is unicellular and cannot make its food."
+          ],
+          "hint": "The first half is fine. Now check which cell part is needed for the second half."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Split each option into two halves. Check the first half with the number of cells and the second half with the parts named."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "A yeast cell is a complete organism. It has a cell wall and a nucleus, but no chloroplasts. Which statement describes yeast?",
+            "options": [
+              "It has one cell and must take in food.",
+              "It has one cell and uses light to make food.",
+              "It has many cells and must take in food.",
+              "It has many cells and uses light to make food."
+            ]
+          },
+          "acceptedAnswers": [
+            "It has one cell and must take in food."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "cell_count_wrong",
+              "match": [
+                "It has many cells and must take in food.",
+                "It has many cells and uses light to make food."
+              ]
+            },
+            {
+              "misconceptionId": "part_job_wrong",
+              "match": [
+                "It has one cell and uses light to make food."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Moss is a small plant. It has many cells, and most of them contain chloroplasts. Which statement about moss is true?",
+            "options": [
+              "It is unicellular because it is a small plant.",
+              "It is multicellular but cannot make any food.",
+              "It is unicellular and makes food using light.",
+              "It is multicellular and makes food using light."
+            ]
+          },
+          "acceptedAnswers": [
+            "It is multicellular and makes food using light."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "cell_count_wrong",
+              "match": [
+                "It is unicellular because it is a small plant.",
+                "It is unicellular and makes food using light."
+              ]
+            },
+            {
+              "misconceptionId": "part_job_wrong",
+              "match": [
+                "It is multicellular but cannot make any food."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch2",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "60",
+        "60x",
+        "60 x",
+        "x60",
+        "x 60",
+        "60×",
+        "60 ×",
+        "×60",
+        "× 60",
+        "60 times",
+        "sixty",
+        "sixty times"
+      ],
+      "tutorNote": {
+        "rationale": "Rearranges the magnification rule to find an unknown lens power.",
+        "source": "Science Form 1 (DLP KP2027) Chapter 2: Cells and Organisation of Organisms (order not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "subtracted",
+          "match": [
+            "885"
+          ],
+          "hint": "You subtracted. The two powers are not added in the rule, so do not undo it by subtracting."
+        },
+        {
+          "misconceptionId": "multiplied",
+          "match": [
+            "13500",
+            "13,500"
+          ],
+          "hint": "You multiplied the total by a lens. The total already includes both lenses."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Write the rule, put in the two numbers you know, then work backwards. Multiply at the end to check."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch2_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "A yeast cell looks 80 times bigger under a ×4 objective lens. What is the power of the eyepiece? Type only the number."
+          },
+          "acceptedAnswers": [
+            "20",
+            "20x",
+            "20 x",
+            "x20",
+            "x 20",
+            "20×",
+            "20 ×",
+            "×20",
+            "× 20",
+            "20 times",
+            "twenty",
+            "twenty times"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "subtracted",
+              "match": [
+                "76"
+              ]
+            },
+            {
+              "misconceptionId": "multiplied",
+              "match": [
+                "320"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch2_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "A tiny pond organism is viewed at a total magnification of ×800 with a ×100 objective lens. What is the power of the eyepiece? Type only the number."
+          },
+          "acceptedAnswers": [
+            "8",
+            "8x",
+            "8 x",
+            "x8",
+            "x 8",
+            "8×",
+            "8 ×",
+            "×8",
+            "× 8",
+            "8 times",
+            "eight",
+            "eight times"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "subtracted",
+              "match": [
+                "700"
+              ]
+            },
+            {
+              "misconceptionId": "multiplied",
+              "match": [
+                "80000",
+                "80,000"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch3",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "Cells lack energy, muscles weaken, person tires"
+      ],
+      "tutorNote": {
+        "rationale": "Links damage to a cell structure with its effect at higher levels of organisation.",
+        "source": "Science Form 1 (DLP KP2027) Chapter 2: Cells and Organisation of Organisms (order not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_job_first",
+          "match": [
+            "Cells lose their shape, muscles turn green, person tires",
+            "Cells lack light, muscles weaken, person tires"
+          ],
+          "hint": "Check the first step. Is that really the job of the damaged part?"
+        },
+        {
+          "misconceptionId": "wrong_direction",
+          "match": [
+            "Person tires, muscles weaken, cells lack energy"
+          ],
+          "hint": "The effect should start in the cells and move up to the whole body. Check the direction."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Start with the job of the damaged part. Then follow the effect upwards, from the cell to the whole organism."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "A disease destroys the chloroplasts in the leaves of a chilli plant. Which order shows what happens, from cell to organism?",
+            "options": [
+              "Cells make less food, leaves weaken, plant grows slowly",
+              "Plant grows slowly, leaves weaken, cells make less food",
+              "Cells lose all their water, leaves grow bigger, plant grows faster",
+              "Cells have no control centre, leaves turn greener, plant grows faster"
+            ]
+          },
+          "acceptedAnswers": [
+            "Cells make less food, leaves weaken, plant grows slowly"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_job_first",
+              "match": [
+                "Cells lose all their water, leaves grow bigger, plant grows faster",
+                "Cells have no control centre, leaves turn greener, plant grows faster"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_direction",
+              "match": [
+                "Plant grows slowly, leaves weaken, cells make less food"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "A chemical breaks the membranes of cells lining the stomach. Which order shows the effect, going up the levels?",
+            "options": [
+              "Cells make less food from light, stomach shrinks, digestion gets worse",
+              "Cells leak and die, stomach is hurt, digestion gets worse",
+              "Digestion gets worse, stomach is hurt, cells leak and die",
+              "Cells become stiffer, stomach gets stronger, digestion improves"
+            ]
+          },
+          "acceptedAnswers": [
+            "Cells leak and die, stomach is hurt, digestion gets worse"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_job_first",
+              "match": [
+                "Cells make less food from light, stomach shrinks, digestion gets worse",
+                "Cells become stiffer, stomach gets stronger, digestion improves"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_direction",
+              "match": [
+                "Digestion gets worse, stomach is hurt, cells leak and die"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz1",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "Running needs plenty of energy."
+      ],
+      "tutorNote": {
+        "rationale": "Applies the function of mitochondria to explain why some cells contain many of them.",
+        "source": "Science Form 1 (DLP KP2027) Chapter 2: Cells and Organisation of Organisms (order not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "other_part_job",
+          "match": [
+            "Leg muscles need a stiffer shape.",
+            "Leg muscles make food from light."
+          ],
+          "hint": "That is linked to a different cell part. Recall what mitochondria do."
+        },
+        {
+          "misconceptionId": "not_a_need",
+          "match": [
+            "Leg muscles are covered by skin."
+          ],
+          "hint": "That may sound true, but it does not explain a need for more mitochondria."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Recall what mitochondria do for a cell. Then ask why this cell would need more of that."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "The heart beats day and night without resting. Its muscle cells are packed with mitochondria. Which reason fits this fact?",
+            "options": [
+              "Its cells use energy all the time.",
+              "Its cells must store a lot of cell sap.",
+              "The heart is near the middle of the chest.",
+              "Its cells need more control centres."
+            ]
+          },
+          "acceptedAnswers": [
+            "Its cells use energy all the time."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "other_part_job",
+              "match": [
+                "Its cells must store a lot of cell sap.",
+                "Its cells need more control centres."
+              ]
+            },
+            {
+              "misconceptionId": "not_a_need",
+              "match": [
+                "The heart is near the middle of the chest."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "A pigeon can fly for hours. Scientists find huge numbers of mitochondria in its flight muscles. Which reason is the best explanation?",
+            "options": [
+              "Pigeons have feathers on their wings.",
+              "The muscles must trap sunlight in the air.",
+              "Long flights use up a lot of energy.",
+              "The muscle cells need walls to stay firm."
+            ]
+          },
+          "acceptedAnswers": [
+            "Long flights use up a lot of energy."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "other_part_job",
+              "match": [
+                "The muscles must trap sunlight in the air.",
+                "The muscle cells need walls to stay firm."
+              ]
+            },
+            {
+              "misconceptionId": "not_a_need",
+              "match": [
+                "Pigeons have feathers on their wings."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz2",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "cell membrane",
+        "the cell membrane",
+        "membrane",
+        "the membrane",
+        "cell membranes",
+        "the cell membranes",
+        "membranes",
+        "the membranes",
+        "plasma membrane",
+        "the plasma membrane",
+        "cell surface membrane",
+        "the cell surface membrane",
+        "a cell membrane"
+      ],
+      "tutorNote": {
+        "rationale": "Transfers the function of the cell membrane to everyday comparisons.",
+        "source": "Science Form 1 (DLP KP2027) Chapter 2: Cells and Organisation of Organisms (order not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "support_part",
+          "match": [
+            "cell wall",
+            "wall"
+          ],
+          "hint": "That part gives strength and shape. The question is about choosing what may pass."
+        },
+        {
+          "misconceptionId": "inside_part",
+          "match": [
+            "nucleus",
+            "cytoplasm",
+            "vacuole",
+            "mitochondria",
+            "mitochondrion",
+            "chloroplast",
+            "chloroplasts"
+          ],
+          "hint": "That part is inside the cell. Think about where things enter and leave."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "In the story, something lets some things pass and stops others. Which cell part does that?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz2_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "A strainer lets tea through but holds back the tea leaves. Which cell part, found in animal cells too, lets only some substances through? Type its name."
+          },
+          "acceptedAnswers": [
+            "cell membrane",
+            "the cell membrane",
+            "membrane",
+            "the membrane",
+            "cell membranes",
+            "the cell membranes",
+            "membranes",
+            "the membranes",
+            "plasma membrane",
+            "the plasma membrane",
+            "cell surface membrane",
+            "the cell surface membrane",
+            "a cell membrane"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "support_part",
+              "match": [
+                "cell wall",
+                "wall"
+              ]
+            },
+            {
+              "misconceptionId": "inside_part",
+              "match": [
+                "nucleus",
+                "cytoplasm",
+                "vacuole",
+                "mitochondria",
+                "mitochondrion",
+                "chloroplast",
+                "chloroplasts"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz2_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "A mosquito net lets air into the room but keeps insects out. Which thin layer around the cytoplasm of every cell also chooses what may pass? Type its name."
+          },
+          "acceptedAnswers": [
+            "cell membrane",
+            "the cell membrane",
+            "membrane",
+            "the membrane",
+            "cell membranes",
+            "the cell membranes",
+            "membranes",
+            "the membranes",
+            "plasma membrane",
+            "the plasma membrane",
+            "cell surface membrane",
+            "the cell surface membrane",
+            "a cell membrane"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "support_part",
+              "match": [
+                "cell wall",
+                "wall"
+              ]
+            },
+            {
+              "misconceptionId": "inside_part",
+              "match": [
+                "nucleus",
+                "vacuole",
+                "mitochondria",
+                "mitochondrion",
+                "chloroplast",
+                "chloroplasts"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz3",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "Use the low-power objective lens"
+      ],
+      "tutorNote": {
+        "rationale": "Applies correct microscope use: locate the specimen with the low-power objective before increasing the power.",
+        "source": "Science Form 1 (DLP KP2027) Chapter 2: Cells and Organisation of Organisms (order not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "too_strong",
+          "match": [
+            "Use the high-power objective lens"
+          ],
+          "hint": "That gives a smaller area to search, so the specimen is harder to find."
+        },
+        {
+          "misconceptionId": "not_lens",
+          "match": [
+            "Take away the eyepiece",
+            "Switch off the light source"
+          ],
+          "hint": "That does not help you to find the specimen. Think about which objective lens to use."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "It is hard to find a tiny thing when you can see only a small area. Think about which lens shows a wide area."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali starts with the ×40 objective lens and cannot find the pollen grains on his slide. Which action should he try?",
+            "options": [
+              "Change to a weaker lens and search again",
+              "Change to a stronger lens and search again",
+              "Throw the slide away and stop looking",
+              "Shake the microscope until they appear"
+            ]
+          },
+          "acceptedAnswers": [
+            "Change to a weaker lens and search again"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "too_strong",
+              "match": [
+                "Change to a stronger lens and search again"
+              ]
+            },
+            {
+              "misconceptionId": "not_lens",
+              "match": [
+                "Throw the slide away and stop looking",
+                "Shake the microscope until they appear"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "In a clinic, a worker must find one small group of cells on a large slide and then study it closely. Which order of lenses is best?",
+            "options": [
+              "High power first, then low power",
+              "Low power first, then high power",
+              "High power all the time",
+              "No lens first, then high power"
+            ]
+          },
+          "acceptedAnswers": [
+            "Low power first, then high power"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "too_strong",
+              "match": [
+                "High power first, then low power",
+                "High power all the time"
+              ]
+            },
+            {
+              "misconceptionId": "not_lens",
+              "match": [
+                "No lens first, then high power"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz4",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "Excretory system: removes waste"
+      ],
+      "tutorNote": {
+        "rationale": "Links an organ in a health situation to its body system and the job of that system.",
+        "source": "Science Form 1 (DLP KP2027) Chapter 2: Cells and Organisation of Organisms (order not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "other_team",
+          "match": [
+            "Digestive system: breaks down food",
+            "Nervous system: carries messages"
+          ],
+          "hint": "That is a real system, but the organ in the story is not in it."
+        },
+        {
+          "misconceptionId": "job_mismatch",
+          "match": [
+            "Excretory system: moves the bones"
+          ],
+          "hint": "Check the second half. That job does not go with that system."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Find the organ in the story. Think about what it does every day, then check both halves of each option."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva’s uncle has a blocked blood vessel near his heart. Which answer gives the system with the problem, and its job?",
+            "options": [
+              "Circulatory system: carries blood",
+              "Skeletal system: supports the body",
+              "Circulatory system: digests food",
+              "Respiratory system: takes in oxygen"
+            ]
+          },
+          "acceptedAnswers": [
+            "Circulatory system: carries blood"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "other_team",
+              "match": [
+                "Skeletal system: supports the body",
+                "Respiratory system: takes in oxygen"
+              ]
+            },
+            {
+              "misconceptionId": "job_mismatch",
+              "match": [
+                "Circulatory system: digests food"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali eats too fast and gets a stomach ache. Which answer gives the system that the stomach belongs to, and its job?",
+            "options": [
+              "Circulatory system: carries blood to all parts",
+              "Digestive system: sends messages to the brain",
+              "Digestive system: breaks down food",
+              "Excretory system: removes waste as urine"
+            ]
+          },
+          "acceptedAnswers": [
+            "Digestive system: breaks down food"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "other_team",
+              "match": [
+                "Circulatory system: carries blood to all parts",
+                "Excretory system: removes waste as urine"
+              ]
+            },
+            {
+              "misconceptionId": "job_mismatch",
+              "match": [
+                "Digestive system: sends messages to the brain"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "tb1",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "open_reflection"
+      ],
+      "tutorNote": {
+        "rationale": "Teach-back: student explains cell parts, plant and animal cells, and levels of organisation in own words.",
+        "source": "Science Form 1 (DLP KP2027) Chapter 2: Cells and Organisation of Organisms (order not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "There is no wrong answer here. Explain one step at a time in your own words and give at least one example."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "tb1_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Imagine you are the Science teacher. Tell the class how a plant cell differs from an animal cell, and how cells are organised in a body.",
+            "clarification": "In simple words: name two or three cell parts and their jobs. Then say how cells build up, step by step, into a whole living thing. Use one example."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "tb1_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Your younger cousin asks, \"How can something as big as an elephant be made of tiny cells?\" Write what you would say.",
+            "clarification": "In simple words: name two or three cell parts and their jobs. Then say how cells build up, step by step, into a whole living thing. Use one example."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "rv1",
+      "tag": "retention",
+      "acceptedAnswers": [
+        "Only the hibiscus has cell walls."
+      ],
+      "tutorNote": {
+        "rationale": "Review: compares two organisms by number of cells, cell structures and levels of organisation.",
+        "source": "Science Form 1 (DLP KP2027) Chapter 2: Cells and Organisation of Organisms (order not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "false_similarity",
+          "match": [
+            "Both of them are multicellular.",
+            "Both of them are unicellular."
+          ],
+          "hint": "That is not true for both organisms. Check each one by itself."
+        },
+        {
+          "misconceptionId": "false_difference",
+          "match": [
+            "Only the Amoeba has chloroplasts."
+          ],
+          "hint": "That mixes up the two organisms. Check what each one is made of."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Test each statement on both organisms, one at a time. It must be true for the first and for the second."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "rv1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Yeast makes bread rise, and a cat sleeps by the oven. Which statement is true about both organisms?",
+            "options": [
+              "Both are built from many cells.",
+              "Both have cells with a nucleus.",
+              "Both have cells with chloroplasts.",
+              "The yeast has organs but the cat does not."
+            ]
+          },
+          "acceptedAnswers": [
+            "Both have cells with a nucleus."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "false_similarity",
+              "match": [
+                "Both are built from many cells.",
+                "Both have cells with chloroplasts."
+              ]
+            },
+            {
+              "misconceptionId": "false_difference",
+              "match": [
+                "The yeast has organs but the cat does not."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "rv1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "A Paramecium and a human both feed, grow and move. Which statement gives a real difference between them?",
+            "options": [
+              "Only the human has tissues and organs.",
+              "Only the Paramecium is a living thing.",
+              "Only the human is made of cells.",
+              "Only the Paramecium has a cell wall."
+            ]
+          },
+          "acceptedAnswers": [
+            "Only the human has tissues and organs."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "false_similarity",
+              "match": []
+            },
+            {
+              "misconceptionId": "false_difference",
+              "match": [
+                "Only the Paramecium is a living thing.",
+                "Only the human is made of cells.",
+                "Only the Paramecium has a cell wall."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

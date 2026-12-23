@@ -1,0 +1,1051 @@
+{
+  "lessonId": "j_zh_02",
+  "version": 1,
+  "curriculum": "KSSR Semakan",
+  "edition": "KSSR Semakan 2017 BCSK",
+  "yearLevel": "Standard 4",
+  "subject": "Chinese",
+  "language": "zh",
+  "spCode": "KSSR Semakan BCSK Tahun 4 (SP belum disahkan)",
+  "textbookRef": "Bahasa Cina Tahun 4 SK Unit 2: 我住的地方 (unit belum disahkan)",
+  "title": "我住的地方 (Where I Live)",
+  "ui": {
+    "textSize": "large",
+    "motion": "system"
+  },
+  "widgets": [
+    {
+      "id": "sentence-character-card",
+      "params": {
+        "language": "zh",
+        "segments": [
+          "店",
+          "站",
+          "局",
+          "园",
+          "院",
+          "楼",
+          "街",
+          "路",
+          "附",
+          "近"
+        ]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "wu1",
+      "role": "diagnostic",
+      "preStep": "复习：有些词语是地方，有些是人，有些是物品。人可以“去”一个地方。",
+      "prompt": {
+        "kind": "choice",
+        "text": "哪一个词语是一个地方？",
+        "options": [
+          "铅笔",
+          "学校",
+          "雨伞",
+          "老师"
+        ],
+        "support": {
+          "pinyin": "Nǎ yī gè cí yǔ shì yī gè dì fang?",
+          "audioText": "哪一个词语是一个地方？",
+          "englishGuide": "Which word is a place?",
+          "glossary": [
+            {
+              "term": "哪一个",
+              "pinyin": "nǎ yī gè",
+              "en": "which one"
+            },
+            {
+              "term": "词语",
+              "pinyin": "cí yǔ",
+              "en": "word / phrase"
+            },
+            {
+              "term": "地方",
+              "pinyin": "dì fang",
+              "en": "place"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Warm-up: remember what was learned before.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "wu2",
+      "role": "diagnostic",
+      "preStep": "复习动作：说地方的时候，也要会说人们在那里做什么，比如“看书”和“跑步”。",
+      "prompt": {
+        "kind": "choice",
+        "text": "哪一个词语的意思是“eat a meal”？",
+        "options": [
+          "看书",
+          "跑步",
+          "吃饭",
+          "写字"
+        ],
+        "support": {
+          "pinyin": "Nǎ yī gè cí yǔ de yì si shì “eat a meal”?",
+          "audioText": "哪一个词语的意思是“eat a meal”？",
+          "englishGuide": "Which Chinese word means \"eat a meal\"?",
+          "glossary": [
+            {
+              "term": "词语",
+              "pinyin": "cí yǔ",
+              "en": "word / phrase"
+            },
+            {
+              "term": "的意思是",
+              "pinyin": "de yì si shì",
+              "en": "means"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Warm-up: remember what was learned before.",
+          "params": {
+            "scene": "canteen"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "wu3",
+      "role": "diagnostic",
+      "preStep": "复习常用字：很多每天看到的东西，用一个汉字就可以说出来，比如“门”和“花”。",
+      "prompt": {
+        "kind": "text",
+        "text": "请写出“home”的中文（只写一个汉字，拼音也可以）：",
+        "support": {
+          "pinyin": "Qǐng xiě chū “home” de Zhōng wén (zhǐ xiě yī gè hàn zì, pīn yīn yě kě yǐ):",
+          "audioText": "请写出“home”的中文（只写一个汉字，拼音也可以）：",
+          "englishGuide": "Write the Chinese for \"home\" (one character only; pinyin is fine too).",
+          "glossary": [
+            {
+              "term": "请写出",
+              "pinyin": "qǐng xiě chū",
+              "en": "please write"
+            },
+            {
+              "term": "汉字",
+              "pinyin": "hàn zì",
+              "en": "Chinese character"
+            },
+            {
+              "term": "拼音",
+              "pinyin": "pīn yīn",
+              "en": "pinyin"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Warm-up: remember what was learned before.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa1",
+      "role": "practice",
+      "preStep": "想一想 (The idea): 我们家附近有很多地方。每个地方都有用处。先想“人们在那里做什么”，再看名字末尾的字。(There are many places near our home. Each place has a use. First think \"what do people do there?\", then look at the last character of the name.)\n\n为什么重要 (Why it matters): 知道地方的名字，我们可以问路，也可以告诉别人要去哪里。(When we know the names of places, we can ask the way and tell others where we want to go.)\n\n例子1 (Example 1): 面包店。第一步：人们在那里做什么？买面包。第二步：看末尾的字“店”。“店”是卖东西的地方。所以“面包店”是 bakery。(Step 1: People buy bread there. Step 2: The last character means a place that sells things. So this word means bakery.)\n\n例子2 (Example 2): 电影院。第一步：人们在那里做什么？看电影。第二步：整个词语一起读。所以“电影院”是 cinema。(Step 1: People watch films there. Step 2: Read the whole word together. So this word means cinema.)\n\n例子3 (Example 3): 足球场。第一步：人们在那里做什么？踢足球。第二步：“场”是很大的空地。所以“足球场”是 football field。(Step 1: People play football there. Step 2: The last character means a big open space. So this word means football field.)\n\n小心 (Watch out): 有些地方有两个或三个名字，意思一样。不要只看一个字就选，要读完整个词语。(Some places have two or three names with the same meaning. Do not choose after reading only one character. Read the whole word.)",
+      "prompt": {
+        "kind": "choice",
+        "text": "哪一个词语的意思是“market”？",
+        "options": [
+          "公园",
+          "银行",
+          "诊所",
+          "菜市场"
+        ],
+        "support": {
+          "pinyin": "Nǎ yī gè cí yǔ de yì si shì “market”?",
+          "audioText": "哪一个词语的意思是“market”？",
+          "englishGuide": "Which Chinese word means \"market\" (where people buy fresh food)?",
+          "glossary": [
+            {
+              "term": "哪一个",
+              "pinyin": "nǎ yī gè",
+              "en": "which one"
+            },
+            {
+              "term": "词语",
+              "pinyin": "cí yǔ",
+              "en": "word / phrase"
+            },
+            {
+              "term": "的意思是",
+              "pinyin": "de yì si shì",
+              "en": "means"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: use the Quick Rule one step at a time.",
+          "params": {
+            "scene": "compass-map"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa2",
+      "role": "practice",
+      "preStep": "记住方法：先找出句子里的人要做什么，再想哪一个地方可以帮他。",
+      "prompt": {
+        "kind": "choice",
+        "text": "爸爸的车没有油了。他应该去哪一个地方？",
+        "options": [
+          "加油站",
+          "邮局",
+          "书店",
+          "公园"
+        ],
+        "support": {
+          "pinyin": "Bà ba de chē méi yǒu yóu le. Tā yīng gāi qù nǎ yī gè dì fang?",
+          "audioText": "爸爸的车没有油了。他应该去哪一个地方？",
+          "englishGuide": "Dad's car has run out of fuel. Which place should he go to?",
+          "glossary": [
+            {
+              "term": "没有",
+              "pinyin": "méi yǒu",
+              "en": "do not have"
+            },
+            {
+              "term": "油",
+              "pinyin": "yóu",
+              "en": "oil / fuel"
+            },
+            {
+              "term": "应该",
+              "pinyin": "yīng gāi",
+              "en": "should"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: use the Quick Rule one step at a time.",
+          "params": {
+            "scene": "compass-map"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa3",
+      "role": "practice",
+      "preStep": "先想这个地方用来做什么，再说出读音，然后写出完整的词语。",
+      "prompt": {
+        "kind": "text",
+        "text": "请写出“park”的中文词语（两个汉字，拼音也可以）：",
+        "support": {
+          "pinyin": "Qǐng xiě chū “park” de Zhōng wén cí yǔ (liǎng gè hàn zì, pīn yīn yě kě yǐ):",
+          "audioText": "请写出“park”的中文词语（两个汉字，拼音也可以）：",
+          "englishGuide": "Write the Chinese word for \"park\", the place with grass, trees and a playground (two characters; pinyin is fine too).",
+          "glossary": [
+            {
+              "term": "请写出",
+              "pinyin": "qǐng xiě chū",
+              "en": "please write"
+            },
+            {
+              "term": "中文",
+              "pinyin": "Zhōng wén",
+              "en": "Chinese language"
+            },
+            {
+              "term": "两个",
+              "pinyin": "liǎng gè",
+              "en": "two"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: use the Quick Rule one step at a time.",
+          "params": {
+            "scene": "compass-map"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa4",
+      "role": "practice",
+      "preStep": "读每一句时，问自己两件事：这是什么地方？人们真的会在那里做这件事吗？",
+      "prompt": {
+        "kind": "choice",
+        "text": "哪一句的意思合理？",
+        "options": [
+          "我在邮局里踢足球。",
+          "我在菜市场买鱼。",
+          "我在加油站睡觉。",
+          "我在书店里洗澡。"
+        ],
+        "support": {
+          "pinyin": "Nǎ yī jù de yì si hé lǐ?",
+          "audioText": "哪一句的意思合理？",
+          "englishGuide": "Which sentence makes sense?",
+          "glossary": [
+            {
+              "term": "哪一句",
+              "pinyin": "nǎ yī jù",
+              "en": "which sentence"
+            },
+            {
+              "term": "意思",
+              "pinyin": "yì si",
+              "en": "meaning"
+            },
+            {
+              "term": "合理",
+              "pinyin": "hé lǐ",
+              "en": "sensible / makes sense"
+            },
+            {
+              "term": "菜市场（也叫巴刹）",
+              "pinyin": "cài shì chǎng (yě jiào bā shā)",
+              "en": "market"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: use the Quick Rule one step at a time.",
+          "params": {
+            "scene": "compass-map"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa5",
+      "role": "practice",
+      "preStep": "填空时，先读句子里的动作，再想做这件事要去的地方，最后写出完整的词语。",
+      "prompt": {
+        "kind": "text",
+        "text": "我想寄信，我去____（post office）。请写出地方的名称（拼音也可以）：",
+        "support": {
+          "pinyin": "Wǒ xiǎng jì xìn, wǒ qù ____ (post office). Qǐng xiě chū dì fang de míng chēng (pīn yīn yě kě yǐ):",
+          "audioText": "我想寄信，我去____（post office）。请写出地方的名称（拼音也可以）：",
+          "englishGuide": "I want to post a letter, so I go to the ____ (post office). Write the name of the place (pinyin is fine too).",
+          "glossary": [
+            {
+              "term": "寄信",
+              "pinyin": "jì xìn",
+              "en": "post a letter"
+            },
+            {
+              "term": "地方",
+              "pinyin": "dì fang",
+              "en": "place"
+            },
+            {
+              "term": "名称",
+              "pinyin": "míng chēng",
+              "en": "name"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: use the Quick Rule one step at a time.",
+          "params": {
+            "scene": "compass-map"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa6",
+      "role": "practice",
+      "preStep": "有些地方是人们工作或买东西的，有些地方是人们睡觉、过夜的。先分清楚这两种。",
+      "prompt": {
+        "kind": "choice",
+        "text": "哪一个地方有很多人的家？",
+        "options": [
+          "警察局",
+          "加油站",
+          "住宅区",
+          "菜市场"
+        ],
+        "support": {
+          "pinyin": "Nǎ yī gè dì fang yǒu hěn duō rén de jiā?",
+          "audioText": "哪一个地方有很多人的家？",
+          "englishGuide": "Which place has many people's homes?",
+          "glossary": [
+            {
+              "term": "很多",
+              "pinyin": "hěn duō",
+              "en": "many"
+            },
+            {
+              "term": "人的家",
+              "pinyin": "rén de jiā",
+              "en": "people's homes"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: use the Quick Rule one step at a time.",
+          "params": {
+            "scene": "compass-map"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb1",
+      "role": "practice",
+      "preStep": "想一想 (The idea): 说一样东西在哪里，次序是：东西 ＋ 在 ＋ 另一样东西 ＋ 位置词。(To say where something is, the order is: the thing + \"zài\" + another thing + the position word.)\n\n为什么重要 (Why it matters): 别人问路，或者朋友要来我们家，我们都要说出位置。(We need this when someone asks the way, or when a friend is coming to our home.)\n\n例子1 (Example 1): 猫在哪里？第一步：先说“猫”。第二步：说“在”。第三步：说“桌子下面”。完整的句子是：猫在桌子下面。(Step 1: Say the cat. Step 2: Say \"zài\". Step 3: Say table, then under. The cat is under the table.)\n\n例子2 (Example 2): 球在哪里？先说“球”，再说“在”，然后说“盒子里面”。完整的句子是：球在盒子里面。(Say the ball, then \"zài\", then box, then inside. The ball is inside the box.)\n\n例子3 (Example 3): 说怎样去一个地方，次序是：人 ＋ 交通 ＋ 去 ＋ 地方。比如：叔叔开车去海边。(To say how someone travels, the order is: person + transport + \"qù\" + place. Uncle drives to the seaside.)\n\n小心 (Watch out): 英文先说 under，再说 the table。中文相反：先说“桌子”，再说“下面”。不要说“在下面桌子”。(English says \"under\" first, then \"the table\". Chinese is the opposite: say the table first, then the position word.)",
+      "prompt": {
+        "kind": "choice",
+        "text": "哪一个词语的意思是“opposite”？",
+        "options": [
+          "上面",
+          "里面",
+          "下面",
+          "对面"
+        ],
+        "support": {
+          "pinyin": "Nǎ yī gè cí yǔ de yì si shì “opposite”?",
+          "audioText": "哪一个词语的意思是“opposite”？",
+          "englishGuide": "Which Chinese word means \"opposite\" (facing, across the road)?",
+          "glossary": [
+            {
+              "term": "哪一个",
+              "pinyin": "nǎ yī gè",
+              "en": "which one"
+            },
+            {
+              "term": "词语",
+              "pinyin": "cí yǔ",
+              "en": "word / phrase"
+            },
+            {
+              "term": "的意思是",
+              "pinyin": "de yì si shì",
+              "en": "means"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: use the new idea step by step.",
+          "params": {
+            "scene": "compass-map"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb2",
+      "role": "practice",
+      "preStep": "记住次序：先说要找的地方，再说“在”，接着说另一个地方，位置词放在末尾。",
+      "prompt": {
+        "kind": "choice",
+        "text": "“My house is beside the park.”哪一句中文是对的？",
+        "options": [
+          "我家在公园旁边。",
+          "我家在旁边公园。",
+          "我家旁边在公园。",
+          "在公园我家旁边。"
+        ],
+        "support": {
+          "pinyin": "“My house is beside the park.” Nǎ yī jù Zhōng wén shì duì de?",
+          "audioText": "“My house is beside the park.”哪一句中文是对的？",
+          "englishGuide": "\"My house is beside the park.\" Which Chinese sentence is correct?",
+          "glossary": [
+            {
+              "term": "哪一句",
+              "pinyin": "nǎ yī jù",
+              "en": "which sentence"
+            },
+            {
+              "term": "中文",
+              "pinyin": "Zhōng wén",
+              "en": "Chinese language"
+            },
+            {
+              "term": "是对的",
+              "pinyin": "shì duì de",
+              "en": "is correct"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: use the new idea step by step.",
+          "params": {
+            "scene": "compass-map"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb3",
+      "role": "practice",
+      "preStep": "位置词常常有两个汉字：第一个字说方向，第二个字是“边”或“面”。",
+      "prompt": {
+        "kind": "text",
+        "text": "“the left side”是“____边”。请写出空格里的汉字（拼音也可以）：",
+        "support": {
+          "pinyin": "“The left side” shì “____ biān”. Qǐng xiě chū kòng gé lǐ de hàn zì (pīn yīn yě kě yǐ):",
+          "audioText": "“the left side”是“____边”。请写出空格里的汉字（拼音也可以）：",
+          "englishGuide": "Complete the Chinese word for \"the left side\". Write the missing character (pinyin is fine too).",
+          "glossary": [
+            {
+              "term": "空格",
+              "pinyin": "kòng gé",
+              "en": "blank space"
+            },
+            {
+              "term": "汉字",
+              "pinyin": "hàn zì",
+              "en": "Chinese character"
+            },
+            {
+              "term": "拼音",
+              "pinyin": "pīn yīn",
+              "en": "pinyin"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: use the new idea step by step.",
+          "params": {
+            "scene": "compass-map"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb4",
+      "role": "practice",
+      "preStep": "每个中文句子都要有合适的动作字。先看英文句子的动作，再想它的中文字。",
+      "prompt": {
+        "kind": "text",
+        "text": "“Grandpa and Grandma live in Ipoh.”：公公和婆婆____在怡保。请写一个汉字（拼音也可以）：",
+        "support": {
+          "pinyin": "“Grandpa and Grandma live in Ipoh.”: Gōng gong hé pó po ____ zài Yí bǎo. Qǐng xiě yī gè hàn zì (pīn yīn yě kě yǐ):",
+          "audioText": "“Grandpa and Grandma live in Ipoh.”：公公和婆婆____在怡保。请写一个汉字（拼音也可以）：",
+          "englishGuide": "Complete the sentence \"Grandpa and Grandma live in Ipoh.\" Write one character (pinyin is fine too).",
+          "glossary": [
+            {
+              "term": "公公和婆婆",
+              "pinyin": "gōng gong hé pó po",
+              "en": "Grandpa and Grandma"
+            },
+            {
+              "term": "怡保",
+              "pinyin": "Yí bǎo",
+              "en": "Ipoh"
+            },
+            {
+              "term": "一个汉字",
+              "pinyin": "yī gè hàn zì",
+              "en": "one character"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: use the new idea step by step.",
+          "params": {
+            "scene": "compass-map"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb5",
+      "role": "practice",
+      "preStep": "说怎样去一个地方，次序是：人、交通、“去”、地方。",
+      "prompt": {
+        "kind": "choice",
+        "text": "“I walk to the library.”哪一句中文是对的？",
+        "options": [
+          "我去走路图书馆。",
+          "我走路去图书馆。",
+          "走路我图书馆去。",
+          "我走路图书馆。"
+        ],
+        "support": {
+          "pinyin": "“I walk to the library.” Nǎ yī jù Zhōng wén shì duì de?",
+          "audioText": "“I walk to the library.”哪一句中文是对的？",
+          "englishGuide": "\"I walk to the library.\" Which Chinese sentence is correct?",
+          "glossary": [
+            {
+              "term": "哪一句",
+              "pinyin": "nǎ yī jù",
+              "en": "which sentence"
+            },
+            {
+              "term": "中文",
+              "pinyin": "Zhōng wén",
+              "en": "Chinese language"
+            },
+            {
+              "term": "是对的",
+              "pinyin": "shì duì de",
+              "en": "is correct"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: use the new idea step by step.",
+          "params": {
+            "scene": "compass-map"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb6",
+      "role": "practice",
+      "preStep": "“附近有……”说出不远的地方有什么；“没有……”说出那里缺少什么。两部分都要读。",
+      "prompt": {
+        "kind": "choice",
+        "text": "“我家附近有书店，没有餐馆。”哪一句是对的？",
+        "options": [
+          "我家附近没有书店。",
+          "我家附近有餐馆。",
+          "我可以在附近买书。",
+          "我可以在附近的餐馆吃饭。"
+        ],
+        "support": {
+          "pinyin": "“Wǒ jiā fù jìn yǒu shū diàn, méi yǒu cān guǎn.” Nǎ yī jù shì duì de?",
+          "audioText": "“我家附近有书店，没有餐馆。”哪一句是对的？",
+          "englishGuide": "\"There is a bookshop near my home, but no restaurant.\" Which sentence is correct?",
+          "glossary": [
+            {
+              "term": "附近",
+              "pinyin": "fù jìn",
+              "en": "nearby"
+            },
+            {
+              "term": "没有",
+              "pinyin": "méi yǒu",
+              "en": "there is no"
+            },
+            {
+              "term": "餐馆",
+              "pinyin": "cān guǎn",
+              "en": "restaurant"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: use the new idea step by step.",
+          "params": {
+            "scene": "compass-map"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch1",
+      "role": "stretch",
+      "preStep": "先在纸上画一条线，把三个地方从左到右写下来，再检查每一句。",
+      "prompt": {
+        "kind": "choice",
+        "text": "从左到右：商店、学校、邮局。哪一句是对的？",
+        "options": [
+          "学校在邮局右边。",
+          "商店在邮局右边。",
+          "邮局在学校左边。",
+          "学校在商店右边。"
+        ],
+        "support": {
+          "pinyin": "Cóng zuǒ dào yòu: shāng diàn, xué xiào, yóu jú. Nǎ yī jù shì duì de?",
+          "audioText": "从左到右：商店、学校、邮局。哪一句是对的？",
+          "englishGuide": "From left to right: shop, school, post office. Which sentence is correct?",
+          "glossary": [
+            {
+              "term": "从左到右",
+              "pinyin": "cóng zuǒ dào yòu",
+              "en": "from left to right"
+            },
+            {
+              "term": "商店",
+              "pinyin": "shāng diàn",
+              "en": "shop"
+            },
+            {
+              "term": "邮局",
+              "pinyin": "yóu jú",
+              "en": "post office"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Challenge: use Part A and Part B together.",
+          "params": {
+            "scene": "compass-map"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch2",
+      "role": "stretch",
+      "preStep": "两样东西的位置常常是相反的。画一画，再从另一样东西那里看过去。",
+      "prompt": {
+        "kind": "text",
+        "text": "巴士在德士前面，所以德士在巴士____面。请写相反的方向（一个汉字，拼音也可以）：",
+        "support": {
+          "pinyin": "Bā shì zài dé shì qián miàn, suǒ yǐ dé shì zài bā shì ____ miàn. Qǐng xiě xiāng fǎn de fāng xiàng (yī gè hàn zì, pīn yīn yě kě yǐ):",
+          "audioText": "巴士在德士前面，所以德士在巴士____面。请写相反的方向（一个汉字，拼音也可以）：",
+          "englishGuide": "The bus is in front of the taxi, so where is the taxi? Write the opposite direction to complete the word (one character; pinyin is fine too).",
+          "glossary": [
+            {
+              "term": "德士",
+              "pinyin": "dé shì",
+              "en": "taxi"
+            },
+            {
+              "term": "所以",
+              "pinyin": "suǒ yǐ",
+              "en": "so"
+            },
+            {
+              "term": "相反",
+              "pinyin": "xiāng fǎn",
+              "en": "opposite in meaning"
+            },
+            {
+              "term": "方向",
+              "pinyin": "fāng xiàng",
+              "en": "direction"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Challenge: use Part A and Part B together.",
+          "params": {
+            "scene": "compass-map"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch3",
+      "role": "stretch",
+      "preStep": "“先”是第一件事，“再”是第二件事。把每件事换成地方，按次序写下来。",
+      "prompt": {
+        "kind": "choice",
+        "text": "“我先坐巴士去买菜，再走路去寄信。”哪一个次序是对的？",
+        "options": [
+          "菜市场、邮局",
+          "邮局、菜市场",
+          "菜市场、理发店",
+          "公园、邮局"
+        ],
+        "support": {
+          "pinyin": "“Wǒ xiān zuò bā shì qù mǎi cài, zài zǒu lù qù jì xìn.” Nǎ yī gè cì xù shì duì de?",
+          "audioText": "“我先坐巴士去买菜，再走路去寄信。”哪一个次序是对的？",
+          "englishGuide": "\"First I take the bus to buy vegetables, then I walk to post a letter.\" Which order of places is correct?",
+          "glossary": [
+            {
+              "term": "先",
+              "pinyin": "xiān",
+              "en": "first"
+            },
+            {
+              "term": "再",
+              "pinyin": "zài",
+              "en": "then"
+            },
+            {
+              "term": "次序",
+              "pinyin": "cì xù",
+              "en": "order"
+            },
+            {
+              "term": "寄信",
+              "pinyin": "jì xìn",
+              "en": "post a letter"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Challenge: use Part A and Part B together.",
+          "params": {
+            "scene": "compass-map"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz1",
+      "role": "transfer",
+      "preStep": "别人问问题时，先听问题的重点：问“哪里”、问“怎样”，还是问“有没有”？",
+      "prompt": {
+        "kind": "choice",
+        "text": "朋友问：“你家在哪里？”哪一句回答得最好？",
+        "options": [
+          "我坐巴士去学校。",
+          "我家在学校旁边。",
+          "我家有四个人。",
+          "我很喜欢我的家。"
+        ],
+        "support": {
+          "pinyin": "Péng you wèn: “Nǐ jiā zài nǎ lǐ?” Nǎ yī jù huí dá de zuì hǎo?",
+          "audioText": "朋友问：“你家在哪里？”哪一句回答得最好？",
+          "englishGuide": "A friend asks, \"Where is your home?\" Which sentence is the best answer?",
+          "glossary": [
+            {
+              "term": "问",
+              "pinyin": "wèn",
+              "en": "ask"
+            },
+            {
+              "term": "哪里",
+              "pinyin": "nǎ lǐ",
+              "en": "where"
+            },
+            {
+              "term": "回答",
+              "pinyin": "huí dá",
+              "en": "answer / reply"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Chapter quiz: show what was learned today.",
+          "params": {
+            "scene": "compass-map"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz2",
+      "role": "transfer",
+      "preStep": "读手机信息时，先找出位置词，再想：这个人或东西在那个地方的里面还是外面？",
+      "prompt": {
+        "kind": "choice",
+        "text": "妈妈的信息：“我在菜市场对面等你。”哪一句是对的？",
+        "options": [
+          "妈妈在菜市场里面。",
+          "妈妈在菜市场楼上。",
+          "妈妈在菜市场外面。",
+          "妈妈在家里等我。"
+        ],
+        "support": {
+          "pinyin": "Mā ma de xìn xī: “Wǒ zài cài shì chǎng duì miàn děng nǐ.” Nǎ yī jù shì duì de?",
+          "audioText": "妈妈的信息：“我在菜市场对面等你。”哪一句是对的？",
+          "englishGuide": "Mum's message: \"I am waiting for you opposite the market.\" Which sentence is correct?",
+          "glossary": [
+            {
+              "term": "信息",
+              "pinyin": "xìn xī",
+              "en": "message"
+            },
+            {
+              "term": "等",
+              "pinyin": "děng",
+              "en": "wait"
+            },
+            {
+              "term": "哪一句",
+              "pinyin": "nǎ yī jù",
+              "en": "which sentence"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Chapter quiz: show what was learned today.",
+          "params": {
+            "scene": "compass-map"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz3",
+      "role": "transfer",
+      "preStep": "句子里有一个英文的地方名称。先读懂整句话，想一想人们去那里做什么，再写中文。",
+      "prompt": {
+        "kind": "text",
+        "text": "天气很热，我们坐车去 swimming pool。请写出 swimming pool 的中文词语（拼音也可以）：",
+        "support": {
+          "pinyin": "Tiān qì hěn rè, wǒ men zuò chē qù swimming pool. Qǐng xiě chū swimming pool de Zhōng wén cí yǔ (pīn yīn yě kě yǐ):",
+          "audioText": "天气很热，我们坐车去 swimming pool。请写出 swimming pool 的中文词语（拼音也可以）：",
+          "englishGuide": "The weather is hot, so we go by car to the swimming pool. Write the Chinese word for \"swimming pool\" (pinyin is fine too).",
+          "glossary": [
+            {
+              "term": "天气",
+              "pinyin": "tiān qì",
+              "en": "weather"
+            },
+            {
+              "term": "很热",
+              "pinyin": "hěn rè",
+              "en": "very hot"
+            },
+            {
+              "term": "请写出",
+              "pinyin": "qǐng xiě chū",
+              "en": "please write"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Chapter quiz: show what was learned today.",
+          "params": {
+            "scene": "compass-map"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz4",
+      "role": "transfer",
+      "preStep": "找出交通的线索：路远不远？有没有轮子？要不要买票？再选出合适的句子。",
+      "prompt": {
+        "kind": "choice",
+        "text": "图书馆很近。阿里没有脚踏车，也不坐车。哪一句说出他怎样去？",
+        "options": [
+          "他坐巴士去图书馆。",
+          "他骑脚踏车去图书馆。",
+          "他坐德士去图书馆。",
+          "他走路去图书馆。"
+        ],
+        "support": {
+          "pinyin": "Tú shū guǎn hěn jìn. Ā Lǐ méi yǒu jiǎo tà chē, yě bù zuò chē. Nǎ yī jù shuō chū tā zěn yàng qù?",
+          "audioText": "图书馆很近。阿里没有脚踏车，也不坐车。哪一句说出他怎样去？",
+          "englishGuide": "The library is very near. Ali has no bicycle and does not take any vehicle. Which sentence says how he goes there?",
+          "glossary": [
+            {
+              "term": "很近",
+              "pinyin": "hěn jìn",
+              "en": "very near"
+            },
+            {
+              "term": "脚踏车",
+              "pinyin": "jiǎo tà chē",
+              "en": "bicycle"
+            },
+            {
+              "term": "怎样",
+              "pinyin": "zěn yàng",
+              "en": "how"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Chapter quiz: show what was learned today.",
+          "params": {
+            "scene": "compass-map"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "tb1",
+      "role": "transfer",
+      "preStep": "回想今天学的两部分：家附近的地方，还有怎样说位置和怎样去。",
+      "prompt": {
+        "kind": "reflection",
+        "text": "用你自己的话说一说：怎样认出家附近的地方，又怎样说出它们在哪里？",
+        "clarification": "说一说你先想什么，再怎样排好句子的次序。可以用你家附近的地方做例子。用中文或英文说都可以。",
+        "support": {
+          "pinyin": "Yòng nǐ zì jǐ de huà shuō yī shuō: zěn yàng rèn chū jiā fù jìn de dì fang, yòu zěn yàng shuō chū tā men zài nǎ lǐ?",
+          "audioText": "用你自己的话说一说：怎样认出家附近的地方，又怎样说出它们在哪里？",
+          "englishGuide": "Explain in your own words how to recognise the places near home, and how to say where they are.",
+          "glossary": [
+            {
+              "term": "用你自己的话",
+              "pinyin": "yòng nǐ zì jǐ de huà",
+              "en": "in your own words"
+            },
+            {
+              "term": "怎样",
+              "pinyin": "zěn yàng",
+              "en": "how"
+            },
+            {
+              "term": "认出",
+              "pinyin": "rèn chū",
+              "en": "recognise"
+            },
+            {
+              "term": "附近",
+              "pinyin": "fù jìn",
+              "en": "nearby"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Teach-back: explain it in your own words.",
+          "params": {
+            "scene": "compass-map"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "rv1",
+      "role": "retention",
+      "preStep": "复习：先看中文句子的位置词，再看英文句子缺少了哪一个地方。",
+      "prompt": {
+        "kind": "text",
+        "text": "“The bank is beside the school.”：____在学校旁边。请写出地方的名称（两个汉字，拼音也可以）：",
+        "support": {
+          "pinyin": "“The bank is beside the school.”: ____ zài xué xiào páng biān. Qǐng xiě chū dì fang de míng chēng (liǎng gè hàn zì, pīn yīn yě kě yǐ):",
+          "audioText": "“The bank is beside the school.”：____在学校旁边。请写出地方的名称（两个汉字，拼音也可以）：",
+          "englishGuide": "Complete the Chinese sentence for \"The bank is beside the school.\" Write the name of the place (two characters; pinyin is fine too).",
+          "glossary": [
+            {
+              "term": "地方",
+              "pinyin": "dì fang",
+              "en": "place"
+            },
+            {
+              "term": "名称",
+              "pinyin": "míng chēng",
+              "en": "name"
+            },
+            {
+              "term": "两个汉字",
+              "pinyin": "liǎng gè hàn zì",
+              "en": "two characters"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Review: remember Part A and Part B.",
+          "params": {
+            "scene": "compass-map"
+          }
+        }
+      }
+    }
+  ]
+}

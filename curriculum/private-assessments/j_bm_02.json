@@ -1,0 +1,2386 @@
+{
+  "lessonId": "j_bm_02",
+  "version": 1,
+  "language": "ms",
+  "skillId": "kssr_y4_bm_ganti_nama_kata_kerja",
+  "prerequisite": {
+    "foundationCard": "Kata ganti nama menggantikan nama orang atau benda, dan dipilih mengikut siapa yang bercakap, siapa yang mendengar dan bilangan orangnya. Kata kerja menunjukkan perbuatan, dan bentuk imbuhannya mengikut huruf pertama kata dasar. Sesetengah kata kerja perlu objek, manakala yang lain sudah lengkap sendiri."
+  },
+  "mastery": {
+    "maxRescueCycles": 2,
+    "reviewDays": [
+      3,
+      7,
+      14
+    ],
+    "requireTransfer": true,
+    "xpPerIndependentCorrect": 25
+  },
+  "questions": [
+    {
+      "questionId": "wu1",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "berenang"
+      ],
+      "tutorNote": {
+        "rationale": "Warm-up: recognises an action word among nouns and adjectives.",
+        "source": "Buku Teks Bahasa Melayu Tahun 4 (KSSR Semakan) — unit belum disahkan"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "noun_pick",
+          "match": [
+            "kasut",
+            "dapur"
+          ],
+          "hint": "Perkataan itu ialah nama sesuatu. Cari perkataan tentang apa yang orang buat."
+        },
+        {
+          "misconceptionId": "adj_pick",
+          "match": [
+            "merah"
+          ],
+          "hint": "Perkataan itu menerangkan sifat. Cari perkataan tentang apa yang orang buat."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Cuba lakonkan setiap perkataan. Perkataan yang boleh kamu lakonkan dengan badan ialah perbuatan."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah melihat beberapa kad perkataan. Manakah kad yang menunjukkan sesuatu yang boleh dilakukan?",
+            "options": [
+              "payung",
+              "manis",
+              "jambatan",
+              "menyanyi"
+            ]
+          },
+          "acceptedAnswers": [
+            "menyanyi"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "noun_pick",
+              "match": [
+                "payung",
+                "jambatan"
+              ]
+            },
+            {
+              "misconceptionId": "adj_pick",
+              "match": [
+                "manis"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva menyalin senarai perkataan daripada buku cerita. Manakah kata kerja?",
+            "options": [
+              "berjalan",
+              "almari",
+              "tinggi",
+              "halaman"
+            ]
+          },
+          "acceptedAnswers": [
+            "berjalan"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "noun_pick",
+              "match": [
+                "almari",
+                "halaman"
+              ]
+            },
+            {
+              "misconceptionId": "adj_pick",
+              "match": [
+                "tinggi"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "wu2",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "Aisyah minum susu."
+      ],
+      "tutorNote": {
+        "rationale": "Warm-up: a complete sentence tells who and what the person does.",
+        "source": "Buku Teks Bahasa Melayu Tahun 4 (KSSR Semakan) — unit belum disahkan"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "phrase_only",
+          "match": [
+            "Di dalam almari besar itu.",
+            "Sangat laju dan.",
+            "Meja bulat yang."
+          ],
+          "hint": "Bahagian itu masih tergantung. Tanya: siapa orangnya, dan apa yang dilakukannya?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Cari ayat yang menjawab soalan \"siapa\" dan juga soalan \"buat apa\"."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pilih ayat yang tidak tergantung.",
+            "options": [
+              "Siva mencuci kasut.",
+              "Pada waktu pagi yang sejuk.",
+              "Kucing hitam dan.",
+              "Dengan sebatang."
+            ]
+          },
+          "acceptedAnswers": [
+            "Siva mencuci kasut."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "phrase_only",
+              "match": [
+                "Pada waktu pagi yang sejuk.",
+                "Kucing hitam dan.",
+                "Dengan sebatang."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Manakah ayat yang memberitahu orang dan perbuatannya?",
+            "options": [
+              "Di tepi sungai yang dalam.",
+              "Kerana hujan lebat.",
+              "Pokok yang.",
+              "Ali memancing ikan."
+            ]
+          },
+          "acceptedAnswers": [
+            "Ali memancing ikan."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "phrase_only",
+              "match": [
+                "Di tepi sungai yang dalam.",
+                "Kerana hujan lebat.",
+                "Pokok yang."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "wu3",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "5",
+        "lima",
+        "5 orang",
+        "lima orang"
+      ],
+      "tutorNote": {
+        "rationale": "Warm-up: tells one person from many, needed for choosing a pronoun.",
+        "source": "Buku Teks Bahasa Melayu Tahun 4 (KSSR Semakan) — unit belum disahkan"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "miscount",
+          "match": [
+            "4",
+            "6",
+            "7",
+            "empat",
+            "enam",
+            "tujuh"
+          ],
+          "hint": "Baca semula perlahan-lahan. Tunjuk setiap orang yang disebut sambil mengira."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Kira orang yang disebut di awal ayat sahaja, kemudian taip nombornya."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu3_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Ali, Siva, Ravi, Abu, Siti dan Mei Ling menyiram pokok bunga di sekolah. Berapa orang yang menyiram pokok? Taip nombor sahaja."
+          },
+          "acceptedAnswers": [
+            "6",
+            "enam",
+            "6 orang",
+            "enam orang"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "miscount",
+              "match": [
+                "4",
+                "5",
+                "7",
+                "empat",
+                "lima",
+                "tujuh"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu3_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Siti, Abu, Ravi dan Ah Kow makan tengah hari di kantin. Berapa orang yang makan? Taip nombor sahaja."
+          },
+          "acceptedAnswers": [
+            "4",
+            "empat",
+            "4 orang",
+            "empat orang"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "miscount",
+              "match": [
+                "5",
+                "6",
+                "7",
+                "lima",
+                "enam",
+                "tujuh"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Dia suka bermain badminton."
+      ],
+      "tutorNote": {
+        "rationale": "Part A: picks the pronoun by person (speaker, listener, person talked about) and number.",
+        "source": "Buku Teks Bahasa Melayu Tahun 4 (KSSR Semakan) — unit belum disahkan"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_number",
+          "match": [
+            "Mereka suka bermain badminton."
+          ],
+          "hint": "Kira orangnya dahulu. Adakah ayat itu tentang seorang atau tentang ramai orang?"
+        },
+        {
+          "misconceptionId": "wrong_person",
+          "match": [
+            "Kami suka bermain badminton.",
+            "Kamu suka bermain badminton."
+          ],
+          "hint": "Tanya: siapa yang bercakap, siapa yang mendengar, dan siapa yang diceritakan?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Buat dua langkah: kira orangnya, kemudian tanya sama ada orang itu bercakap, mendengar atau diceritakan."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Cikgu bercerita tentang Ali, Siva dan Aisyah yang pergi ke kedai. Manakah ayat yang menggantikan nama murid-murid itu dengan betul?",
+            "options": [
+              "Dia membeli aiskrim.",
+              "Mereka membeli aiskrim.",
+              "Saya membeli aiskrim.",
+              "Kamu membeli aiskrim."
+            ]
+          },
+          "acceptedAnswers": [
+            "Mereka membeli aiskrim."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_number",
+              "match": [
+                "Dia membeli aiskrim."
+              ]
+            },
+            {
+              "misconceptionId": "wrong_person",
+              "match": [
+                "Saya membeli aiskrim.",
+                "Kamu membeli aiskrim."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling memberitahu kelas tentang hobinya sendiri. Manakah ayat yang betul?",
+            "options": [
+              "Dia suka menari.",
+              "Kamu suka menari.",
+              "Mereka suka menari.",
+              "Saya suka menari."
+            ]
+          },
+          "acceptedAnswers": [
+            "Saya suka menari."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_number",
+              "match": [
+                "Mereka suka menari."
+              ]
+            },
+            {
+              "misconceptionId": "wrong_person",
+              "match": [
+                "Dia suka menari.",
+                "Kamu suka menari."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Adakah beg kamu berat?"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: second-person pronoun for the listener.",
+        "source": "Buku Teks Bahasa Melayu Tahun 4 (KSSR Semakan) — unit belum disahkan"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "self_pick",
+          "match": [
+            "Adakah beg saya berat?"
+          ],
+          "hint": "Kata ganti nama itu merujuk kepada orang yang bercakap. Benda itu milik siapa?"
+        },
+        {
+          "misconceptionId": "third_pick",
+          "match": [
+            "Adakah beg mereka berat?",
+            "Adakah beg dia berat?"
+          ],
+          "hint": "Kata ganti nama itu untuk orang yang diceritakan. Di sini, pemilik benda itu sedang mendengar."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Cari siapa pemilik benda itu. Adakah pemiliknya sedang bercakap atau sedang mendengar?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pensel Aisyah hilang. Mei Ling mahu menolong, lalu bertanya kepada Aisyah. Manakah soalan yang sesuai?",
+            "options": [
+              "Di manakah pensel saya?",
+              "Di manakah pensel dia?",
+              "Di manakah pensel awak?",
+              "Di manakah pensel mereka?"
+            ]
+          },
+          "acceptedAnswers": [
+            "Di manakah pensel awak?"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "self_pick",
+              "match": [
+                "Di manakah pensel saya?"
+              ]
+            },
+            {
+              "misconceptionId": "third_pick",
+              "match": [
+                "Di manakah pensel dia?",
+                "Di manakah pensel mereka?"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva memandang Ali dan memuji lukisan yang dibuat oleh Ali. Manakah ayat yang diucapkan oleh Siva?",
+            "options": [
+              "Cantiknya lukisan kami!",
+              "Cantiknya lukisan kamu!",
+              "Cantiknya lukisan saya!",
+              "Cantiknya lukisan mereka!"
+            ]
+          },
+          "acceptedAnswers": [
+            "Cantiknya lukisan kamu!"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "self_pick",
+              "match": [
+                "Cantiknya lukisan kami!",
+                "Cantiknya lukisan saya!"
+              ]
+            },
+            {
+              "misconceptionId": "third_pick",
+              "match": [
+                "Cantiknya lukisan mereka!"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa3",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "mereka"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: third-person pronoun, one person or many.",
+        "source": "Buku Teks Bahasa Melayu Tahun 4 (KSSR Semakan) — unit belum disahkan"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "one_many",
+          "match": [
+            "dia",
+            "beliau"
+          ],
+          "hint": "Semak bilangan orang dalam kurungan: seorang atau ramai?"
+        },
+        {
+          "misconceptionId": "wrong_person",
+          "match": [
+            "kami",
+            "kita",
+            "saya",
+            "kamu",
+            "awak"
+          ],
+          "hint": "Orang dalam kurungan sedang diceritakan. Orang itu tidak bercakap dan tidak mendengar."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Kira orang dalam kurungan. Kemudian pilih kata ganti nama untuk orang yang diceritakan."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa3_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Mei Ling ialah murid Tahun 4. Cikgu bercerita: \"(Mei Ling) menangkap belalang di padang.\" Ganti perkataan dalam kurungan dengan satu kata ganti nama. Taip satu perkataan sahaja."
+          },
+          "acceptedAnswers": [
+            "dia"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "one_many",
+              "match": [
+                "mereka"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_person",
+              "match": [
+                "kami",
+                "kita",
+                "saya",
+                "kamu",
+                "awak"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa3_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Pemandu bas bercerita: \"(Budak-budak lelaki itu) menunggu bas di perhentian.\" Ganti perkataan dalam kurungan dengan satu kata ganti nama. Taip satu perkataan sahaja."
+          },
+          "acceptedAnswers": [
+            "mereka"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "one_many",
+              "match": [
+                "dia",
+                "beliau"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_person",
+              "match": [
+                "kami",
+                "kita",
+                "saya",
+                "kamu",
+                "awak"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa4",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Beliau selalu membantu murid."
+      ],
+      "tutorNote": {
+        "rationale": "Part A: respectful third-person pronoun and who it is used for.",
+        "source": "Buku Teks Bahasa Melayu Tahun 4 (KSSR Semakan) — unit belum disahkan"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "not_respect",
+          "match": [
+            "Dia selalu membantu murid.",
+            "Ia selalu membantu murid.",
+            "Mereka selalu membantu murid."
+          ],
+          "hint": "Pilihan itu belum menunjukkan hormat yang khas. Fikirkan umur dan jawatan orang yang diceritakan."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Fikirkan: siapakah yang dihormati kerana umur atau jawatannya, dan apakah kata khas untuk orang seperti itu?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva menulis karangan. Manakah orang yang patut diganti dengan kata ganti nama hormat?",
+            "options": [
+              "bayi jiran sebelah",
+              "rakan sekelas Siva",
+              "guru besar",
+              "adik lelaki Siva"
+            ]
+          },
+          "acceptedAnswers": [
+            "guru besar"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "not_respect",
+              "match": [
+                "bayi jiran sebelah",
+                "rakan sekelas Siva",
+                "adik lelaki Siva"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali menulis surat terima kasih tentang doktor yang merawat datuknya. Manakah ayat yang paling hormat?",
+            "options": [
+              "Dia merawat datuk dengan teliti.",
+              "Ia merawat datuk dengan teliti.",
+              "Kamu merawat datuk dengan teliti.",
+              "Beliau merawat datuk dengan teliti."
+            ]
+          },
+          "acceptedAnswers": [
+            "Beliau merawat datuk dengan teliti."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "not_respect",
+              "match": [
+                "Dia merawat datuk dengan teliti.",
+                "Ia merawat datuk dengan teliti.",
+                "Kamu merawat datuk dengan teliti."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa5",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "kami",
+        "kami berdua"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: inclusive or exclusive first-person plural; the bracket shows exactly who is in the group.",
+        "source": "Buku Teks Bahasa Melayu Tahun 4 (KSSR Semakan) — unit belum disahkan"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "listener_mix",
+          "match": [
+            "kita",
+            "kita berdua"
+          ],
+          "hint": "Lihat semula pendengar. Adakah pendengar itu berada dalam kurungan atau di luar kurungan?"
+        },
+        {
+          "misconceptionId": "wrong_person",
+          "match": [
+            "mereka",
+            "dia",
+            "saya",
+            "kamu",
+            "awak"
+          ],
+          "hint": "Orang yang bercakap ada dalam kurungan bersama seorang lagi. Cari kata ganti nama untuk kumpulan seperti itu."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Senaraikan orang dalam kurungan. Kemudian semak sama ada orang yang mendengar ada dalam senarai itu."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa5_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Siva mengajak Ali: \"(Saya dan awak) boleh bermain dam bersama-sama.\" Ganti perkataan dalam kurungan dengan satu kata ganti nama. Taip satu perkataan sahaja."
+          },
+          "acceptedAnswers": [
+            "kita",
+            "kita berdua"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "listener_mix",
+              "match": [
+                "kami",
+                "kami berdua"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_person",
+              "match": [
+                "mereka",
+                "dia",
+                "saya",
+                "kamu",
+                "awak"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa5_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Aisyah memberitahu gurunya: \"(Saya dan Mei Ling) sudah menghantar buku latihan kepada cikgu.\" Ganti perkataan dalam kurungan dengan satu kata ganti nama. Taip satu perkataan sahaja."
+          },
+          "acceptedAnswers": [
+            "kami",
+            "kami berdua"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "listener_mix",
+              "match": [
+                "kita",
+                "kita berdua"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_person",
+              "match": [
+                "mereka",
+                "dia",
+                "saya",
+                "kamu",
+                "awak"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa6",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Ini pensel baharu saya."
+      ],
+      "tutorNote": {
+        "rationale": "Part A: demonstrative pronouns (kata ganti nama tunjuk) for near and far things.",
+        "source": "Buku Teks Bahasa Melayu Tahun 4 (KSSR Semakan) — unit belum disahkan"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "distance_mix",
+          "match": [
+            "Itu pensel baharu saya."
+          ],
+          "hint": "Bayangkan kamu di tempat orang itu. Benda itu dekat dengan tangan kamu atau jauh?"
+        },
+        {
+          "misconceptionId": "person_word",
+          "match": [
+            "Dia pensel baharu saya.",
+            "Mereka pensel baharu saya."
+          ],
+          "hint": "Perkataan itu untuk orang. Yang ditunjuk di sini ialah benda."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Yang ditunjuk ialah benda. Fikirkan jarak benda itu daripada orang yang bercakap."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa6_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Dari tingkap kelas, Aisyah menunjuk ke arah sebuah gunung yang jauh. Manakah ayat yang betul?",
+            "options": [
+              "Itu gunung yang tinggi.",
+              "Ini gunung yang tinggi.",
+              "Beliau gunung yang tinggi.",
+              "Dia gunung yang tinggi."
+            ]
+          },
+          "acceptedAnswers": [
+            "Itu gunung yang tinggi."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "distance_mix",
+              "match": [
+                "Ini gunung yang tinggi."
+              ]
+            },
+            {
+              "misconceptionId": "person_word",
+              "match": [
+                "Beliau gunung yang tinggi.",
+                "Dia gunung yang tinggi."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa6_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali berdiri di jeti dan menunjuk ke arah sebuah kapal yang jauh di laut. Manakah ayat yang betul?",
+            "options": [
+              "Mereka kapal nelayan.",
+              "Itu kapal nelayan.",
+              "Kami kapal nelayan.",
+              "Ini kapal nelayan."
+            ]
+          },
+          "acceptedAnswers": [
+            "Itu kapal nelayan."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "distance_mix",
+              "match": [
+                "Ini kapal nelayan."
+              ]
+            },
+            {
+              "misconceptionId": "person_word",
+              "match": [
+                "Mereka kapal nelayan.",
+                "Kami kapal nelayan."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Abang mengayuh basikal."
+      ],
+      "tutorNote": {
+        "rationale": "Part B: recognises a sentence that has a verb, not only a description or an identity.",
+        "source": "Buku Teks Bahasa Melayu Tahun 4 (KSSR Semakan) — unit belum disahkan"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "describes",
+          "match": [
+            "Basikal itu berwarna biru.",
+            "Rumah kami besar."
+          ],
+          "hint": "Ayat itu menerangkan sifat sahaja. Cari ayat tentang sesuatu yang dilakukan."
+        },
+        {
+          "misconceptionId": "identity",
+          "match": [
+            "Ayah seorang guru."
+          ],
+          "hint": "Ayat itu memberitahu siapa orang itu. Cari ayat tentang sesuatu yang dilakukan."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Bagi setiap ayat, tanya: adakah seseorang sedang membuat sesuatu?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pilih ayat yang menunjukkan perbuatan seseorang.",
+            "options": [
+              "Kakak mengangkat baldi.",
+              "Kek itu sangat sedap.",
+              "Beg Aisyah berat.",
+              "Ibu ialah seorang doktor."
+            ]
+          },
+          "acceptedAnswers": [
+            "Kakak mengangkat baldi."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "describes",
+              "match": [
+                "Kek itu sangat sedap.",
+                "Beg Aisyah berat."
+              ]
+            },
+            {
+              "misconceptionId": "identity",
+              "match": [
+                "Ibu ialah seorang doktor."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Manakah ayat yang memberitahu apa yang dibuat oleh Siva?",
+            "options": [
+              "Rambut Siva kerinting.",
+              "Siva melipat baju.",
+              "Siva sepupu Ali.",
+              "Baju Siva cantik."
+            ]
+          },
+          "acceptedAnswers": [
+            "Siva melipat baju."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "describes",
+              "match": [
+                "Rambut Siva kerinting.",
+                "Baju Siva cantik."
+              ]
+            },
+            {
+              "misconceptionId": "identity",
+              "match": [
+                "Siva sepupu Ali."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "membasuh"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: chooses the right meN- form (mem-, me-, men-) for the root word.",
+        "source": "Buku Teks Bahasa Melayu Tahun 4 (KSSR Semakan) — unit belum disahkan"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_prefix",
+          "match": [
+            "menbasuh",
+            "mengbasuh",
+            "mebasuh"
+          ],
+          "hint": "Bentuk imbuhan itu tidak sepadan dengan huruf pertama kata dasar. Semak semula huruf itu."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Sebut kata dasar itu dan dengar bunyi huruf pertamanya. Kemudian ingat bentuk imbuhan bagi huruf itu."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pilih jawapan yang betul: Aisyah ____ gambar kapal di atas kertas. (kata dasar: lukis)",
+            "options": [
+              "melukis",
+              "menlukis",
+              "memlukis",
+              "menglukis"
+            ]
+          },
+          "acceptedAnswers": [
+            "melukis"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_prefix",
+              "match": [
+                "menlukis",
+                "memlukis",
+                "menglukis"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pilih jawapan yang betul: Siva ____ sampan di tasik. (kata dasar: dayung)",
+            "options": [
+              "memdayung",
+              "mengdayung",
+              "medayung",
+              "mendayung"
+            ]
+          },
+          "acceptedAnswers": [
+            "mendayung"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_prefix",
+              "match": [
+                "memdayung",
+                "mengdayung",
+                "medayung"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb3",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "menyapu"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: forms the active verb from a root word that starts with s.",
+        "source": "Buku Teks Bahasa Melayu Tahun 4 (KSSR Semakan) — unit belum disahkan"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "letter_kept",
+          "match": [
+            "mensapu",
+            "mengsapu",
+            "mesapu",
+            "memsapu"
+          ],
+          "hint": "Semak huruf pertama kata dasar. Bagi sesetengah kata dasar, huruf itu berubah apabila imbuhan ditambah."
+        },
+        {
+          "misconceptionId": "no_prefix",
+          "match": [
+            "sapu"
+          ],
+          "hint": "Itu masih kata dasar. Tambahkan imbuhan di hadapannya."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Lihat huruf pertama kata dasar dan ingat kembali apa yang berlaku kepada huruf itu apabila meN- ditambah."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb3_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Bina kata kerja aktif daripada kata dasar \"sikat\" untuk tempat kosong: Mei Ling ____ rambut adiknya. Kata kerja itu bermula dengan me-. Taip satu perkataan sahaja."
+          },
+          "acceptedAnswers": [
+            "menyikat"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "letter_kept",
+              "match": [
+                "mensikat",
+                "mengsikat",
+                "mesikat",
+                "memsikat"
+              ]
+            },
+            {
+              "misconceptionId": "no_prefix",
+              "match": [
+                "sikat"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb3_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Bina kata kerja aktif daripada kata dasar \"simpan\" untuk tempat kosong: Ali ____ duit syiling di dalam tabung. Kata kerja itu bermula dengan me-. Taip satu perkataan sahaja."
+          },
+          "acceptedAnswers": [
+            "menyimpan"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "letter_kept",
+              "match": [
+                "mensimpan",
+                "mengsimpan",
+                "mesimpan",
+                "memsimpan"
+              ]
+            },
+            {
+              "misconceptionId": "no_prefix",
+              "match": [
+                "simpan"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb4",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Siva membeli roti."
+      ],
+      "tutorNote": {
+        "rationale": "Part B: finds the verb that takes an object.",
+        "source": "Buku Teks Bahasa Melayu Tahun 4 (KSSR Semakan) — unit belum disahkan"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "no_object",
+          "match": [
+            "Bayi itu ketawa.",
+            "Burung itu terbang.",
+            "Nenek sedang berehat."
+          ],
+          "hint": "Kata kerja itu sudah lengkap sendiri. Cari kata kerja yang disusuli orang atau benda yang menerima perbuatan."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Uji setiap ayat dengan soalan \"apa?\" selepas kata kerjanya. Tempat dan masa tidak dikira."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pilih ayat yang kata kerjanya diikuti oleh objek.",
+            "options": [
+              "Kakak tersenyum.",
+              "Ali berlari di padang.",
+              "Kucing itu bersembunyi.",
+              "Ibu merebus telur."
+            ]
+          },
+          "acceptedAnswers": [
+            "Ibu merebus telur."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "no_object",
+              "match": [
+                "Kakak tersenyum.",
+                "Ali berlari di padang.",
+                "Kucing itu bersembunyi."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva mencari kata kerja yang mempunyai penerima perbuatan. Manakah ayat yang sesuai?",
+            "options": [
+              "Aisyah memetik bunga.",
+              "Ayah pulang pada waktu petang.",
+              "Pokok itu tumbang.",
+              "Murid-murid berbaris."
+            ]
+          },
+          "acceptedAnswers": [
+            "Aisyah memetik bunga."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "no_object",
+              "match": [
+                "Ayah pulang pada waktu petang.",
+                "Pokok itu tumbang.",
+                "Murid-murid berbaris."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb5",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "menampal"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: forms the active verb from root words that start with t, p or k.",
+        "source": "Buku Teks Bahasa Melayu Tahun 4 (KSSR Semakan) — unit belum disahkan"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "letter_kept",
+          "match": [
+            "mentampal",
+            "memtampal",
+            "mengtampal",
+            "metampal"
+          ],
+          "hint": "Semak huruf pertama kata dasar. Bagi sesetengah kata dasar, huruf itu berubah apabila imbuhan ditambah."
+        },
+        {
+          "misconceptionId": "no_prefix",
+          "match": [
+            "tampal"
+          ],
+          "hint": "Itu masih kata dasar. Tambahkan imbuhan di hadapannya."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Lihat huruf pertama kata dasar dan ingat kembali apa yang berlaku kepada huruf itu apabila meN- ditambah."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb5_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Bina kata kerja aktif daripada kata dasar \"pukul\" untuk tempat kosong: Siva ____ gendang dalam persembahan itu. Kata kerja itu bermula dengan me-. Taip satu perkataan sahaja."
+          },
+          "acceptedAnswers": [
+            "memukul"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "letter_kept",
+              "match": [
+                "mempukul",
+                "menpukul",
+                "mengpukul",
+                "mepukul"
+              ]
+            },
+            {
+              "misconceptionId": "no_prefix",
+              "match": [
+                "pukul"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb5_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Bina kata kerja aktif daripada kata dasar \"kutip\" untuk tempat kosong: Ali ____ sampah di tepi pantai. Kata kerja itu bermula dengan me-. Taip satu perkataan sahaja."
+          },
+          "acceptedAnswers": [
+            "mengutip"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "letter_kept",
+              "match": [
+                "mengkutip",
+                "menkutip",
+                "memkutip",
+                "mekutip"
+              ]
+            },
+            {
+              "misconceptionId": "no_prefix",
+              "match": [
+                "kutip"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb6",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Adik menangis."
+      ],
+      "tutorNote": {
+        "rationale": "Part B: finds the intransitive verb, which is complete without an object.",
+        "source": "Buku Teks Bahasa Melayu Tahun 4 (KSSR Semakan) — unit belum disahkan"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "needs_object",
+          "match": [
+            "Ayah membaiki.",
+            "Ibu membeli.",
+            "Kakak membawa."
+          ],
+          "hint": "Kata kerja itu memerlukan penerima perbuatan. Cari kata kerja yang tidak perlu disusuli soalan \"apa?\"."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Tanya \"apa?\" selepas setiap kata kerja. Cari ayat yang tidak memerlukan soalan itu."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb6_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pilih ayat yang tidak perlu ditambah objek lagi.",
+            "options": [
+              "Harimau itu mengaum.",
+              "Siva mengangkat.",
+              "Aisyah mengambil.",
+              "Pekerja itu memotong."
+            ]
+          },
+          "acceptedAnswers": [
+            "Harimau itu mengaum."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "needs_object",
+              "match": [
+                "Siva mengangkat.",
+                "Aisyah mengambil.",
+                "Pekerja itu memotong."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb6_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Manakah ayat yang menggunakan kata kerja tak transitif?",
+            "options": [
+              "Mei Ling memotong kertas.",
+              "Katak itu melompat.",
+              "Abang menangkap ikan.",
+              "Nenek menjahit baju."
+            ]
+          },
+          "acceptedAnswers": [
+            "Katak itu melompat."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "needs_object",
+              "match": [
+                "Mei Ling memotong kertas.",
+                "Abang menangkap ikan.",
+                "Nenek menjahit baju."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch1",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "Mereka menanam cili."
+      ],
+      "tutorNote": {
+        "rationale": "Challenge: checks the pronoun and the meN- form in one sentence.",
+        "source": "Buku Teks Bahasa Melayu Tahun 4 (KSSR Semakan) — unit belum disahkan"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "pronoun_error",
+          "match": [
+            "Dia menanam cili.",
+            "Dia mentanam cili."
+          ],
+          "hint": "Semak kata ganti namanya dahulu. Siapa yang dimaksudkan, dan seorang atau ramai?"
+        },
+        {
+          "misconceptionId": "verb_error",
+          "match": [
+            "Mereka mentanam cili."
+          ],
+          "hint": "Kata ganti namanya sesuai, tetapi ejaan kata kerjanya belum betul. Semak imbuhannya."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Buat dua semakan: kata ganti nama untuk orang itu, kemudian bentuk imbuhan bagi kata dasarnya."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Doktor Farah dihormati oleh penduduk kampung. Manakah ayat tentang doktor itu yang betul kata ganti nama dan kata kerjanya?",
+            "options": [
+              "Beliau merawat pesakit.",
+              "Beliau menrawat pesakit.",
+              "Mereka merawat pesakit.",
+              "Mereka menrawat pesakit."
+            ]
+          },
+          "acceptedAnswers": [
+            "Beliau merawat pesakit."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "pronoun_error",
+              "match": [
+                "Mereka merawat pesakit.",
+                "Mereka menrawat pesakit."
+              ]
+            },
+            {
+              "misconceptionId": "verb_error",
+              "match": [
+                "Beliau menrawat pesakit."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah bercerita tentang perbuatannya sendiri semalam. Manakah ayat Aisyah yang betul kata ganti nama dan kata kerjanya?",
+            "options": [
+              "Dia mencari kucing di laman.",
+              "Saya memcari kucing di laman.",
+              "Saya mencari kucing di laman.",
+              "Dia memcari kucing di laman."
+            ]
+          },
+          "acceptedAnswers": [
+            "Saya mencari kucing di laman."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "pronoun_error",
+              "match": [
+                "Dia mencari kucing di laman.",
+                "Dia memcari kucing di laman."
+              ]
+            },
+            {
+              "misconceptionId": "verb_error",
+              "match": [
+                "Saya memcari kucing di laman."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch2",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "mereka mengecat"
+      ],
+      "tutorNote": {
+        "rationale": "Challenge: a pronoun plus the menge- form of a one-syllable root word.",
+        "source": "Buku Teks Bahasa Melayu Tahun 4 (KSSR Semakan) — unit belum disahkan"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "pronoun_error",
+          "match": [
+            "dia mengecat",
+            "kami mengecat",
+            "kita mengecat"
+          ],
+          "hint": "Semak kata ganti namanya dahulu. Siapa yang dimaksudkan, dan seorang atau ramai?"
+        },
+        {
+          "misconceptionId": "verb_error",
+          "match": [
+            "mereka mencat",
+            "mereka mengcat",
+            "mereka mecat",
+            "mereka cat"
+          ],
+          "hint": "Kata ganti namanya sesuai, tetapi ejaan kata kerjanya belum betul. Semak imbuhannya."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Buat dua semakan: kata ganti nama untuk orang itu, kemudian bentuk imbuhan bagi kata dasarnya."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch2_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Mei Ling ialah murid Tahun 4. Cikgu bercerita: \"(Mei Ling) lap papan putih.\" Ganti perkataan dalam kurungan dengan kata ganti nama, dan tukar \"lap\" kepada kata kerja aktif. Taip dua perkataan itu sahaja."
+          },
+          "acceptedAnswers": [
+            "dia mengelap",
+            "dia melap"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "pronoun_error",
+              "match": [
+                "mereka mengelap",
+                "kami mengelap",
+                "saya mengelap"
+              ]
+            },
+            {
+              "misconceptionId": "verb_error",
+              "match": [
+                "dia menglap",
+                "dia menlap",
+                "dia memlap",
+                "dia lap"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch2_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Siva memberitahu gurunya: \"(Saya dan Ali) pam tayar basikal tadi.\" Ganti perkataan dalam kurungan dengan kata ganti nama, dan tukar \"pam\" kepada kata kerja aktif. Taip dua perkataan itu sahaja."
+          },
+          "acceptedAnswers": [
+            "kami mengepam"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "pronoun_error",
+              "match": [
+                "kita mengepam",
+                "mereka mengepam",
+                "saya mengepam"
+              ]
+            },
+            {
+              "misconceptionId": "verb_error",
+              "match": [
+                "kami mempam",
+                "kami memam",
+                "kami mengpam",
+                "kami pam"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch3",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "Mereka memotong kek."
+      ],
+      "tutorNote": {
+        "rationale": "Challenge: a suitable pronoun together with a transitive verb and its object.",
+        "source": "Buku Teks Bahasa Melayu Tahun 4 (KSSR Semakan) — unit belum disahkan"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "pronoun_error",
+          "match": [
+            "Dia memotong kek."
+          ],
+          "hint": "Semak orangnya: seorang atau ramai, dan adakah pendengar termasuk?"
+        },
+        {
+          "misconceptionId": "no_object",
+          "match": [
+            "Mereka sedang tersenyum.",
+            "Mereka memotong."
+          ],
+          "hint": "Kata ganti namanya sesuai, tetapi tiada penerima perbuatan dalam ayat itu."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Semak kata ganti nama dahulu. Selepas itu tanya \"apa?\" selepas kata kerja untuk mencari objek."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva berseorangan di tepi pantai. Ayah bercerita tentang Siva. Manakah ayat yang betul kata ganti namanya dan ada objek?",
+            "options": [
+              "Dia berenang.",
+              "Mereka membina istana pasir.",
+              "Dia membina istana pasir.",
+              "Dia membina."
+            ]
+          },
+          "acceptedAnswers": [
+            "Dia membina istana pasir."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "pronoun_error",
+              "match": [
+                "Mereka membina istana pasir."
+              ]
+            },
+            {
+              "misconceptionId": "no_object",
+              "match": [
+                "Dia berenang.",
+                "Dia membina."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali mengajak Siva berkhemah bersama-samanya. Manakah ajakan yang betul kata ganti namanya dan ada objek?",
+            "options": [
+              "Mari kami memasang khemah.",
+              "Mari kita memasang khemah.",
+              "Mari kita memasang.",
+              "Mari kita berehat."
+            ]
+          },
+          "acceptedAnswers": [
+            "Mari kita memasang khemah."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "pronoun_error",
+              "match": [
+                "Mari kami memasang khemah."
+              ]
+            },
+            {
+              "misconceptionId": "no_object",
+              "match": [
+                "Mari kita memasang.",
+                "Mari kita berehat."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz1",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "Adakah kamu melawat zoo?"
+      ],
+      "tutorNote": {
+        "rationale": "Quiz: second-person pronoun and meN- form in a letter or message.",
+        "source": "Buku Teks Bahasa Melayu Tahun 4 (KSSR Semakan) — unit belum disahkan"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "pronoun_error",
+          "match": [
+            "Adakah dia melawat zoo?",
+            "Adakah mereka melawat zoo?"
+          ],
+          "hint": "Semak kata ganti namanya dahulu. Siapa yang dimaksudkan, dan seorang atau ramai?"
+        },
+        {
+          "misconceptionId": "verb_error",
+          "match": [
+            "Adakah kamu memlawat zoo?"
+          ],
+          "hint": "Kata ganti namanya sesuai, tetapi ejaan kata kerjanya belum betul. Semak imbuhannya."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Buat dua semakan: kata ganti nama untuk orang itu, kemudian bentuk imbuhan bagi kata dasarnya."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali menghantar pesanan kepada Siva sebelum latihan bola sepak. Ali ingin tahu tentang barang yang ada pada Siva. Manakah soalan yang betul?",
+            "options": [
+              "Adakah awak membawa bola?",
+              "Adakah awak menbawa bola?",
+              "Adakah saya membawa bola?",
+              "Adakah mereka membawa bola?"
+            ]
+          },
+          "acceptedAnswers": [
+            "Adakah awak membawa bola?"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "pronoun_error",
+              "match": [
+                "Adakah saya membawa bola?",
+                "Adakah mereka membawa bola?"
+              ]
+            },
+            {
+              "misconceptionId": "verb_error",
+              "match": [
+                "Adakah awak menbawa bola?"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling mengepos hadiah kepada Ali. Dalam pesanannya kepada Ali, Mei Ling ingin tahu sama ada hadiah itu sudah sampai. Manakah soalan yang betul?",
+            "options": [
+              "Sudahkah kami menerima hadiah itu?",
+              "Sudahkah kamu menterima hadiah itu?",
+              "Sudahkah dia menerima hadiah itu?",
+              "Sudahkah kamu menerima hadiah itu?"
+            ]
+          },
+          "acceptedAnswers": [
+            "Sudahkah kamu menerima hadiah itu?"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "pronoun_error",
+              "match": [
+                "Sudahkah kami menerima hadiah itu?",
+                "Sudahkah dia menerima hadiah itu?"
+              ]
+            },
+            {
+              "misconceptionId": "verb_error",
+              "match": [
+                "Sudahkah kamu menterima hadiah itu?"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz2",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "menggoreng"
+      ],
+      "tutorNote": {
+        "rationale": "Quiz: forms active verbs from root words that start with g or h, in everyday writing.",
+        "source": "Buku Teks Bahasa Melayu Tahun 4 (KSSR Semakan) — unit belum disahkan"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_prefix",
+          "match": [
+            "mengoreng",
+            "mengegoreng",
+            "memgoreng",
+            "megoreng"
+          ],
+          "hint": "Bentuk imbuhan itu belum sepadan. Semak huruf pertama kata dasar dan pastikan huruf itu tidak hilang jika ia patut kekal."
+        },
+        {
+          "misconceptionId": "no_prefix",
+          "match": [
+            "goreng"
+          ],
+          "hint": "Itu masih kata dasar. Tambahkan imbuhan di hadapannya."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Lihat huruf pertama kata dasar. Ingat bentuk imbuhan meN- bagi huruf itu, kemudian sebut perkataan penuhnya."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz2_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Aisyah menulis cara Mei Ling membuat kad hari jadi. Bina kata kerja aktif daripada kata dasar \"gunting\" untuk tempat kosong: Mei Ling ____ kertas warna. Kata kerja itu bermula dengan me-. Taip satu perkataan sahaja."
+          },
+          "acceptedAnswers": [
+            "menggunting"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_prefix",
+              "match": [
+                "mengunting",
+                "mengegunting",
+                "memgunting",
+                "megunting"
+              ]
+            },
+            {
+              "misconceptionId": "no_prefix",
+              "match": [
+                "gunting"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz2_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Ali menulis laporan tentang kelasnya. Bina kata kerja aktif daripada kata dasar \"hias\" untuk tempat kosong: Murid-murid ____ papan kenyataan. Kata kerja itu bermula dengan me-. Taip satu perkataan sahaja."
+          },
+          "acceptedAnswers": [
+            "menghias",
+            "menghiasi"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_prefix",
+              "match": [
+                "mengias",
+                "memhias",
+                "menhias",
+                "mehias"
+              ]
+            },
+            {
+              "misconceptionId": "no_prefix",
+              "match": [
+                "hias"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz3",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "Beliau menyampaikan hadiah."
+      ],
+      "tutorNote": {
+        "rationale": "Quiz: respectful pronoun and meN- form in a report.",
+        "source": "Buku Teks Bahasa Melayu Tahun 4 (KSSR Semakan) — unit belum disahkan"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "pronoun_error",
+          "match": [
+            "Kamu menyampaikan hadiah.",
+            "Kamu mensampaikan hadiah."
+          ],
+          "hint": "Semak kata ganti namanya. Orang itu seorang sahaja dan perlu dihormati."
+        },
+        {
+          "misconceptionId": "verb_error",
+          "match": [
+            "Beliau mensampaikan hadiah."
+          ],
+          "hint": "Kata ganti namanya sesuai, tetapi ejaan kata kerjanya belum betul. Semak imbuhannya."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Buat dua semakan: kata ganti nama untuk orang itu, kemudian bentuk imbuhan bagi kata dasarnya."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah menulis tentang seorang jururawat yang telah lama berkhidmat di klinik. Manakah ayat yang hormat dan betul?",
+            "options": [
+              "Beliau menolong pesakit.",
+              "Mereka menolong pesakit.",
+              "Beliau mentolong pesakit.",
+              "Ia mentolong pesakit."
+            ]
+          },
+          "acceptedAnswers": [
+            "Beliau menolong pesakit."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "pronoun_error",
+              "match": [
+                "Mereka menolong pesakit.",
+                "Ia mentolong pesakit."
+              ]
+            },
+            {
+              "misconceptionId": "verb_error",
+              "match": [
+                "Beliau mentolong pesakit."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali menulis berita tentang ketua kampung yang bijaksana. Manakah ayat yang hormat dan betul?",
+            "options": [
+              "Beliau mempimpin mesyuarat itu.",
+              "Mereka memimpin mesyuarat itu.",
+              "Ia mempimpin mesyuarat itu.",
+              "Beliau memimpin mesyuarat itu."
+            ]
+          },
+          "acceptedAnswers": [
+            "Beliau memimpin mesyuarat itu."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "pronoun_error",
+              "match": [
+                "Mereka memimpin mesyuarat itu.",
+                "Ia mempimpin mesyuarat itu."
+              ]
+            },
+            {
+              "misconceptionId": "verb_error",
+              "match": [
+                "Beliau mempimpin mesyuarat itu."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz4",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "Kami menjual kuih lapis."
+      ],
+      "tutorNote": {
+        "rationale": "Quiz: inclusive or exclusive pronoun and meN- form in real conversations.",
+        "source": "Buku Teks Bahasa Melayu Tahun 4 (KSSR Semakan) — unit belum disahkan"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "listener_mix",
+          "match": [
+            "Kita menjual kuih lapis.",
+            "Kita memjual kuih lapis."
+          ],
+          "hint": "Semak pendengarnya. Adakah pendengar itu turut melakukan perbuatan tersebut?"
+        },
+        {
+          "misconceptionId": "verb_error",
+          "match": [
+            "Kami memjual kuih lapis."
+          ],
+          "hint": "Kata ganti namanya sesuai, tetapi ejaan kata kerjanya belum betul. Semak imbuhannya."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Buat dua semakan: adakah pendengar termasuk dalam kumpulan, dan adakah imbuhan kata kerja itu betul?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva pulang dari perkhemahan pengakap. Siva bercerita kepada ibunya, yang tidak menyertai perkhemahan itu. Manakah ayat yang betul?",
+            "options": [
+              "Kita memasak nasi di sana.",
+              "Kami menmasak nasi di sana.",
+              "Kita menmasak nasi di sana.",
+              "Kami memasak nasi di sana."
+            ]
+          },
+          "acceptedAnswers": [
+            "Kami memasak nasi di sana."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "listener_mix",
+              "match": [
+                "Kita memasak nasi di sana.",
+                "Kita menmasak nasi di sana."
+              ]
+            },
+            {
+              "misconceptionId": "verb_error",
+              "match": [
+                "Kami menmasak nasi di sana."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali mengajak Siva mengemas kelas bersama-samanya. Manakah ayat yang betul?",
+            "options": [
+              "Mari kita menyusun meja.",
+              "Mari kami menyusun meja.",
+              "Mari kita mensusun meja.",
+              "Mari kami mensusun meja."
+            ]
+          },
+          "acceptedAnswers": [
+            "Mari kita menyusun meja."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "listener_mix",
+              "match": [
+                "Mari kami menyusun meja.",
+                "Mari kami mensusun meja."
+              ]
+            },
+            {
+              "misconceptionId": "verb_error",
+              "match": [
+                "Mari kita mensusun meja."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "tb1",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "open_reflection"
+      ],
+      "tutorNote": {
+        "rationale": "Teach-back: child explains how to choose a pronoun and how to test if a verb needs an object, in own words.",
+        "source": "Buku Teks Bahasa Melayu Tahun 4 (KSSR Semakan) — unit belum disahkan"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Tiada jawapan salah. Terangkan dengan ayat kamu sendiri dan beri satu contoh untuk setiap bahagian."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "tb1_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Bayangkan kamu guru kelas. Terangkan cara memilih kata ganti nama dan cara menguji sama ada kata kerja itu transitif atau tak transitif.",
+            "clarification": "Dalam bahasa mudah: tulis satu ayat yang menggunakan kata ganti nama dan terangkan sebab kamu memilihnya. Kemudian beri satu kata kerja yang perlu objek dan satu yang tidak perlu."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "tb1_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Seorang rakan tidak hadir ke kelas hari ini. Ceritakan kepadanya cara menggantikan nama orang dalam ayat dan cara mencari objek selepas kata kerja.",
+            "clarification": "Dalam bahasa mudah: tulis satu ayat yang menggunakan kata ganti nama dan terangkan sebab kamu memilihnya. Kemudian beri satu kata kerja yang perlu objek dan satu yang tidak perlu."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "rv1",
+      "tag": "retention",
+      "acceptedAnswers": [
+        "Dia memakai topi merah."
+      ],
+      "tutorNote": {
+        "rationale": "Retention: chooses the sentence with both a suitable pronoun and a correct meN- form.",
+        "source": "Buku Teks Bahasa Melayu Tahun 4 (KSSR Semakan) — unit belum disahkan"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "pronoun_error",
+          "match": [
+            "Mereka memakai topi merah.",
+            "Kami mempakai topi merah."
+          ],
+          "hint": "Semak kata ganti namanya dahulu. Siapa yang dimaksudkan, dan seorang atau ramai?"
+        },
+        {
+          "misconceptionId": "verb_error",
+          "match": [
+            "Dia mempakai topi merah."
+          ],
+          "hint": "Kata ganti namanya sesuai, tetapi ejaan kata kerjanya belum betul. Semak imbuhannya."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Buat dua semakan: kata ganti nama untuk orang itu, kemudian bentuk imbuhan bagi kata dasarnya."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "rv1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ramai ibu bapa datang bergotong-royong di sekolah. Ali menulis berita tentang ibu bapa itu. Manakah ayat yang betul kata ganti nama dan kata kerjanya?",
+            "options": [
+              "Dia mengecat dinding.",
+              "Mereka mencat dinding.",
+              "Mereka mengecat dinding.",
+              "Dia mencat dinding."
+            ]
+          },
+          "acceptedAnswers": [
+            "Mereka mengecat dinding."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "pronoun_error",
+              "match": [
+                "Dia mengecat dinding.",
+                "Dia mencat dinding."
+              ]
+            },
+            {
+              "misconceptionId": "verb_error",
+              "match": [
+                "Mereka mencat dinding."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "rv1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling menulis diari tentang kegiatannya sendiri di kampung. Manakah ayat yang betul kata ganti nama dan kata kerjanya?",
+            "options": [
+              "Saya memberi ayam makan.",
+              "Saya menberi ayam makan.",
+              "Dia memberi ayam makan.",
+              "Dia menberi ayam makan."
+            ]
+          },
+          "acceptedAnswers": [
+            "Saya memberi ayam makan."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "pronoun_error",
+              "match": [
+                "Dia memberi ayam makan.",
+                "Dia menberi ayam makan."
+              ]
+            },
+            {
+              "misconceptionId": "verb_error",
+              "match": [
+                "Saya menberi ayam makan."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

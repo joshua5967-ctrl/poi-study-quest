@@ -1,0 +1,512 @@
+{
+  "lessonId": "j_sci_02",
+  "version": 1,
+  "curriculum": "KSSR Semakan",
+  "edition": "KSSR Semakan 2017 DLP",
+  "yearLevel": "Standard 4",
+  "subject": "Science",
+  "language": "en",
+  "spCode": "KSSR Semakan Science Year 4 2.1 / 2.2 / 2.3 (not confirmed)",
+  "textbookRef": "Science Year 4 SK (DLP) Unit 2: Humans (order not confirmed for 2027)",
+  "title": "Humans: Breathing, Excretion and Responding to Stimuli",
+  "ui": {
+    "textSize": "large",
+    "motion": "system"
+  },
+  "widgets": [
+    {
+      "id": "science-process",
+      "params": {
+        "steps": [
+          "Air moves in and out",
+          "The body uses what it needs",
+          "Wastes leave the body",
+          "We notice changes and stay safe"
+        ]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "wu1",
+      "role": "diagnostic",
+      "preStep": "Living things have basic needs. If a basic need is missing for too long, they cannot stay alive.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Siva lists some things on a card. Which one does his body need to stay alive?",
+        "options": [
+          "Toys to play with",
+          "Air to breathe",
+          "A phone to use",
+          "A bicycle to ride"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Warm-up: remember what you already know.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "wu2",
+      "role": "diagnostic",
+      "preStep": "We have five sensory organs. Each one collects a different kind of information about the world around us.",
+      "prompt": {
+        "kind": "text",
+        "text": "Ali is in bed. He can tell that a cat is meowing outside. Which sensory organ is he using? Type one word.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Warm-up: remember what you already know.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "wu3",
+      "role": "diagnostic",
+      "preStep": "Food moves through the body in a fixed order, starting at the mouth. It is broken down along the way.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Siva swallows some rice. Which order shows the path of the rice?",
+        "options": [
+          "Mouth, stomach, gullet, intestines",
+          "Mouth, intestines, gullet, stomach",
+          "Mouth, gullet, stomach, intestines",
+          "Gullet, mouth, intestines, stomach"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Warm-up: remember what you already know.",
+          "params": {
+            "scene": "canteen"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa1",
+      "role": "practice",
+      "preStep": "The idea: Breathing moves air in and out of your body. To inhale is to breathe in. The air goes through your nose, down the trachea (the windpipe in your neck) and into your lungs. To exhale is to breathe out. The air goes back the same way.\n\nWhy it matters: Your body keeps some of the oxygen from the air, because it needs oxygen to stay alive. It also adds carbon dioxide, a waste gas, to the air before that air leaves you.\n\nExample 1: Hana smells a jasmine flower. Step 1: Is the air moving in or out? In, so she is inhaling. Step 2: What happens to her body? Her lungs fill up like balloons, so her chest moves up and out.\n\nExample 2: Farid blows out a birthday candle. Step 1: Is the air moving in or out? Out, so he is exhaling. Step 2: What happens to his body? His lungs get smaller, so his chest moves down and in.\n\nExample 3: Kumar sits and draws. His breaths are slow. Then he chases his kitten around the field. His body is working harder, so his breaths come faster.\n\nWatch out: Do not say that we inhale only oxygen and exhale only carbon dioxide. The air is a mixture of gases both times. Only the amounts change.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Ali blows on his hot soup to cool it. Which statement is correct?",
+        "options": [
+          "He is inhaling, so air leaves his lungs.",
+          "He is exhaling, so air fills his lungs.",
+          "He is inhaling, so air fills his lungs.",
+          "He is exhaling, so air leaves his lungs."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: use the Quick Rule one step at a time.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa2",
+      "role": "practice",
+      "preStep": "Tip: picture the whole path of the air. Ask which part joins the top of the path to the bottom.",
+      "prompt": {
+        "kind": "text",
+        "text": "Mei Ling inhales. The air has passed her nose and throat. Which tube now carries it down into her chest? Type one word.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: use the Quick Rule one step at a time.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa3",
+      "role": "practice",
+      "preStep": "Tip: think of a balloon. What happens to its size when air goes in, and when air comes out?",
+      "prompt": {
+        "kind": "choice",
+        "text": "Siva puts his hands on his chest and takes a deep breath in. Which statement tells what he feels?",
+        "options": [
+          "His chest falls and gets smaller.",
+          "His chest does not move at all.",
+          "His chest turns from side to side.",
+          "His chest rises and gets bigger."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: use the Quick Rule one step at a time.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa4",
+      "role": "practice",
+      "preStep": "Tip: the body uses one gas and makes another. Ask what has been kept and what has been added.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Siva compares the air he breathes in with the air he breathes out. Which statement is correct?",
+        "options": [
+          "The air going out has more oxygen.",
+          "The air going in has no oxygen.",
+          "The air going out has more carbon dioxide.",
+          "Both have the same amount of every gas."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: use the Quick Rule one step at a time.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa5",
+      "role": "practice",
+      "preStep": "Tip: ask how hard the body is working. The rate of breathing changes to match the activity.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Ali sleeps, walks to school and runs a race. Which order goes from his slowest breathing to his fastest?",
+        "options": [
+          "Running, walking, sleeping",
+          "Sleeping, walking, running",
+          "Walking, sleeping, running",
+          "Sleeping, running, walking"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: use the Quick Rule one step at a time.",
+          "params": {
+            "scene": "pitch-stage"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa6",
+      "role": "practice",
+      "preStep": "Tip: the rate of breathing is the number of breaths in one full minute. Check how long the counting lasted.",
+      "prompt": {
+        "kind": "text",
+        "text": "Ali rests on a chair. He counts 9 breaths in half a minute. At the same rate, how many breaths does he take in one minute? Type only the number.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: use the Quick Rule one step at a time.",
+          "params": {
+            "scene": "pitch-stage"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb1",
+      "role": "practice",
+      "preStep": "The idea: Excretion removes wastes that the body has made. The kidneys make urine, the skin gives out sweat, and the lungs let out carbon dioxide and water vapour. Defecation removes faeces, the part of food that the body could not digest. Defecation is not excretion.\n\nWhy it matters: Wastes that build up can make you ill. Drink enough water, eat vegetables and go to the toilet when you need to. Your body also stays safe by noticing changes. A change that you notice is a stimulus. What you do about it is your response.\n\nExample 1: Sweat drips from Kumar’s forehead. Step 1: What is leaving? Water and salts. Step 2: Where did they come from? From inside his body, not from a meal passing through. So this is excretion.\n\nExample 2: Bright sunlight shines on Hana’s face. Step 1: The stimulus is the light. Step 2: Her eyes detect it. Step 3: Her response is to put on a cap. This protects her eyes.\n\nExample 3: An ant bites Farid’s leg. The stimulus is the bite. His skin detects it. His response is to brush the ant away, so he is not bitten again.\n\nWatch out: Do not decide by the place where a waste comes out. Ask where the waste came from. Also, a sensory organ is not the stimulus. The organ only detects it.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Siva goes to the toilet to pass urine. Which statement about this is correct?",
+        "options": [
+          "It is excretion, as his body made the waste.",
+          "It is defecation, as his body made the waste.",
+          "It is excretion, as the waste is undigested food.",
+          "It is defecation, as the waste is undigested food."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: use the new idea step by step.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb2",
+      "role": "practice",
+      "preStep": "Tip: match each waste to the organ that removes it. Ask first if the waste is a liquid, a gas or a solid.",
+      "prompt": {
+        "kind": "text",
+        "text": "Mei Ling drinks a lot of water, so she passes more urine. Which pair of organs made the urine? Type one word.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: use the new idea step by step.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb3",
+      "role": "practice",
+      "preStep": "Tip: solid, liquid and gas wastes have different names. Think about which kind this one is.",
+      "prompt": {
+        "kind": "text",
+        "text": "Siva eats corn. The part his body cannot digest leaves through the anus as solid waste. What is this solid waste called? Type one word.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: use the new idea step by step.",
+          "params": {
+            "scene": "canteen"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb4",
+      "role": "practice",
+      "preStep": "Tip: ask what each waste needs so that it can leave the body easily and on time.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Siva often holds in his urine because he wants to keep playing. Which reason tells why this is a bad habit?",
+        "options": [
+          "The waste stays in his body longer.",
+          "His lungs have to make the urine.",
+          "The urine turns back into food.",
+          "His body runs out of oxygen."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: use the new idea step by step.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb5",
+      "role": "practice",
+      "preStep": "Tip: tell the story in order. Something changes first, a sensory organ detects it, and then the person acts.",
+      "prompt": {
+        "kind": "choice",
+        "text": "A lorry honks behind Ali, and he quickly moves to the side of the road. Which one is the stimulus?",
+        "options": [
+          "Ali moving aside",
+          "The sound of the horn",
+          "Ali’s ears",
+          "The side of the road"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: use the new idea step by step.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb6",
+      "role": "practice",
+      "preStep": "Tip: ask what could have happened if the person had done nothing.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Wind blows dust at Aisyah, and she shuts her eyes at once. Which reason best explains her response?",
+        "options": [
+          "It helps more dust reach her eyes.",
+          "It makes the wind stop blowing.",
+          "It keeps the dust out of her eyes.",
+          "It helps her to digest her food."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: use the new idea step by step.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch1",
+      "role": "stretch",
+      "preStep": "Some organs have more than one job. Find the organ that fits every clue, not just one of them.",
+      "prompt": {
+        "kind": "text",
+        "text": "One organ gives out salty water when Siva plays in the sun. It also detects the heat of a hot cup. Which organ is it? Type one word.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Challenge: put both parts of the chapter together.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch2",
+      "role": "stretch",
+      "preStep": "Two things change at once here. Decide about the breathing first, then decide about the sweat.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Siva stops reading and plays football under the hot sun. Which pair of changes will happen in his body?",
+        "options": [
+          "Slower breathing and more sweat",
+          "Faster breathing and less sweat",
+          "Slower breathing and less sweat",
+          "Faster breathing and more sweat"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Challenge: put both parts of the chapter together.",
+          "params": {
+            "scene": "pitch-stage"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch3",
+      "role": "stretch",
+      "preStep": "Listen for the mistake in what the person says. Then look for a true fact that puts it right.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Ali says, “Breathing out has nothing to do with excretion.” Which answer corrects him best?",
+        "options": [
+          "Breathing out also removes undigested food.",
+          "Breathing in fills the lungs with air.",
+          "Breathing out also removes urine.",
+          "Breathing out also removes a waste gas."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Challenge: put both parts of the chapter together.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz1",
+      "role": "transfer",
+      "preStep": "Quick Rule: follow the path of the air backwards. Where was the air before it reached the nose or mouth?",
+      "prompt": {
+        "kind": "text",
+        "text": "Ali breathes out on a cold mirror and it turns foggy. Which pair of organs in his chest did the warm, wet air come from? Type one word.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Chapter quiz: show what you learned today.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz2",
+      "role": "transfer",
+      "preStep": "Quick Rule: link the activity to what the body needs from the air and what it must get rid of.",
+      "prompt": {
+        "kind": "choice",
+        "text": "The lift is broken, so Aisyah climbs many stairs. At the top she is breathing fast. Which reason explains this?",
+        "options": [
+          "Her body needs less oxygen.",
+          "Her body has stopped making any waste.",
+          "Her body needs more oxygen.",
+          "Her chest has stopped moving."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Chapter quiz: show what you learned today.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz3",
+      "role": "transfer",
+      "preStep": "Quick Rule: put the story in order. What changed, what detected it, and what was done about it?",
+      "prompt": {
+        "kind": "choice",
+        "text": "At the night market, Siva smells satay and walks to the stall. Which order shows the stimulus, the sensory organ and the response?",
+        "options": [
+          "Walks to the stall, nose, smell of satay",
+          "Smell of satay, nose, walks to the stall",
+          "Nose, smell of satay, walks to the stall",
+          "Smell of satay, walks to the stall, nose"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Chapter quiz: show what you learned today.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz4",
+      "role": "transfer",
+      "preStep": "Quick Rule: each sensory organ detects its own kind of stimulus. Ask which organ is not working well.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Ali has a bad cold. His nose is blocked and he cannot smell. Which one of these dangers is he most likely to miss?",
+        "options": [
+          "A gas leak in the kitchen",
+          "A red traffic light",
+          "A loud fire alarm",
+          "A sharp stone under his foot"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Chapter quiz: show what you learned today.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "tb1",
+      "role": "transfer",
+      "preStep": "Think about one thing your body did today to stay healthy or safe. How did it do that?",
+      "prompt": {
+        "kind": "reflection",
+        "text": "Explain in your own words how your body gets rid of its wastes.",
+        "clarification": "Name some wastes, say which part of the body removes each one, and say why this keeps you healthy.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Teach-back: explain it in your own words.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "rv1",
+      "role": "retention",
+      "preStep": "Remember: one breath does two helpful things. Check both halves of each sentence before you choose.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Which statement about the lungs is correct?",
+        "options": [
+          "They take in oxygen and remove carbon dioxide.",
+          "They take in oxygen and make urine.",
+          "They take in carbon dioxide and remove oxygen.",
+          "They digest food and remove sweat."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Review: what do you still remember?",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    }
+  ]
+}

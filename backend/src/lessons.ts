@@ -163,6 +163,11 @@ export async function daily(env:Env,s:Student,t=now()){
   const history=(await stmt(db,`SELECT i.skill_id,i.question_id,i.cycle,i.review_day,a.correct,a.submitted_at,
     json_extract(a.acknowledged_json,'$.next') follow FROM attempts a JOIN question_instances i USING(instance_id)
     WHERE a.student_id=? ORDER BY a.rowid DESC`,id).all<Row>()).results
+  // R22: the 3, 7 and 14 day reviews of a chapter can fall due together (its subject comes once a week). They ask the
+  // same question, so once one is answered right the next one waits for another day instead of repeating at once.
+  const reviewedToday=new Set(history.filter(h=>h.review_day && h.correct && day(h.submitted_at)===day(t)).map(h=>h.skill_id))
+  const tomorrow=t-(t+28800)%86400+86400
+  for(const r of lessons) if(r.due_at!==null && reviewedToday.has(r.skill_id)) r.due_at=Math.max(Number(r.due_at),tomorrow)
   const skippedRows=(await stmt(db,"SELECT lesson_id,question_id FROM tech_support_logs WHERE student_id=? AND safe_skip_used=1 AND status='OPEN'",id).all<Row>()).results
   const skipped=new Set<string>(skippedRows.map(r=>`${String(r.lesson_id)}:${String(r.question_id)}`))
   const schedule=todaySchedule(s.year_level,t)

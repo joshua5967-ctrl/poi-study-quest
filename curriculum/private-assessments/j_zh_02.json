@@ -1,0 +1,3002 @@
+{
+  "lessonId": "j_zh_02",
+  "version": 1,
+  "language": "zh",
+  "skillId": "kssr_s4_bcsk_where_i_live",
+  "prerequisite": {
+    "foundationCard": "先想人们在那里做什么，再看地方名称末尾的字。说位置时，次序是：要找的地方、“在”、另一个地方、位置词。说怎样出门时，先说交通工具，再说目的地。"
+  },
+  "mastery": {
+    "maxRescueCycles": 2,
+    "reviewDays": [
+      3,
+      7,
+      14
+    ],
+    "requireTransfer": true,
+    "xpPerIndependentCorrect": 25
+  },
+  "questions": [
+    {
+      "questionId": "wu1",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        {
+          "simplified": "学校",
+          "traditional": "學校",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Warm-up: sorts place words from people and things, using chapter 1 words.",
+        "source": "Bahasa Cina Tahun 4 SK Unit 2: 我住的地方 (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "thing_not_place",
+          "match": [
+            "铅笔",
+            "雨伞"
+          ],
+          "hint": "这个词语是一样东西吗？东西可以用手拿，地方不可以。"
+        },
+        {
+          "misconceptionId": "person_not_place",
+          "match": [
+            "老师"
+          ],
+          "hint": "这个词语是一个人吗？题目问的是可以去的地方。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "每个词语都试一试：我可以“去”那里吗？"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "哪一个词语表示我们可以去的地方？",
+            "options": [
+              "食堂",
+              "椅子",
+              "水壶",
+              "朋友"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "食堂",
+              "traditional": "食堂",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "thing_not_place",
+              "match": [
+                "椅子",
+                "水壶"
+              ]
+            },
+            {
+              "misconceptionId": "person_not_place",
+              "match": [
+                "朋友"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "下面哪一项是地方，不是人，也不是物品？",
+            "options": [
+              "课本",
+              "杯子",
+              "哥哥",
+              "操场"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "操场",
+              "traditional": "操場",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "thing_not_place",
+              "match": [
+                "课本",
+                "杯子"
+              ]
+            },
+            {
+              "misconceptionId": "person_not_place",
+              "match": [
+                "哥哥"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "wu2",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        {
+          "simplified": "吃饭",
+          "traditional": "吃飯",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Warm-up: recalls action words needed to say what people do at a place.",
+        "source": "Bahasa Cina Tahun 4 SK Unit 2: 我住的地方 (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_action",
+          "match": [
+            "看书",
+            "跑步",
+            "写字"
+          ],
+          "hint": "先看清楚英文的动作，再想一想做这个动作时的样子。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "先看清楚英文的动作，再想一想做这个动作时的样子。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "哪一个词语的意思是“buy things”？",
+            "options": [
+              "看书",
+              "买东西",
+              "唱歌",
+              "跑步"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "买东西",
+              "traditional": "買東西",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_action",
+              "match": [
+                "看书",
+                "唱歌",
+                "跑步"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "哪一个词语的意思是“see a doctor”？",
+            "options": [
+              "看医生",
+              "看书",
+              "写字",
+              "唱歌"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "看医生",
+              "traditional": "看醫生",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_action",
+              "match": [
+                "看书",
+                "写字",
+                "唱歌"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "wu3",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        {
+          "simplified": "家",
+          "traditional": "家",
+          "reviewed": true
+        },
+        {
+          "simplified": "家里",
+          "traditional": "家裡",
+          "reviewed": true
+        },
+        {
+          "simplified": "我家",
+          "traditional": "我家",
+          "reviewed": true
+        },
+        {
+          "simplified": "我的家",
+          "traditional": "我的家",
+          "reviewed": true
+        },
+        {
+          "simplified": "jia",
+          "traditional": "jia",
+          "reviewed": true
+        },
+        {
+          "simplified": "jiali",
+          "traditional": "jia li",
+          "reviewed": true
+        },
+        {
+          "simplified": "wojia",
+          "traditional": "wo jia",
+          "reviewed": true
+        },
+        {
+          "simplified": "wodejia",
+          "traditional": "wo de jia",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Warm-up: recalls a very common one-character word used in this chapter.",
+        "source": "Bahasa Cina Tahun 4 SK Unit 2: 我住的地方 (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_common_word",
+          "match": [
+            "门",
+            "花"
+          ],
+          "hint": "这是另外一个常用字。再读一次英文词，想一想它的意思。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "先想英文词的意思，再说出中文的读音，只写一个汉字。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu3_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "请写出“car”的中文（只写一个汉字，拼音也可以）："
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "车",
+              "traditional": "車",
+              "reviewed": true
+            },
+            {
+              "simplified": "汽车",
+              "traditional": "汽車",
+              "reviewed": true
+            },
+            {
+              "simplified": "车子",
+              "traditional": "車子",
+              "reviewed": true
+            },
+            {
+              "simplified": "轿车",
+              "traditional": "轎車",
+              "reviewed": true
+            },
+            {
+              "simplified": "小车",
+              "traditional": "小車",
+              "reviewed": true
+            },
+            {
+              "simplified": "小汽车",
+              "traditional": "小汽車",
+              "reviewed": true
+            },
+            {
+              "simplified": "che",
+              "traditional": "che",
+              "reviewed": true
+            },
+            {
+              "simplified": "qiche",
+              "traditional": "qi che",
+              "reviewed": true
+            },
+            {
+              "simplified": "chezi",
+              "traditional": "che zi",
+              "reviewed": true
+            },
+            {
+              "simplified": "jiaoche",
+              "traditional": "jiao che",
+              "reviewed": true
+            },
+            {
+              "simplified": "xiaoche",
+              "traditional": "xiao che",
+              "reviewed": true
+            },
+            {
+              "simplified": "xiaoqiche",
+              "traditional": "xiao qi che",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_common_word",
+              "match": [
+                "门",
+                "路"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu3_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "请写出“tree”的中文（只写一个汉字，拼音也可以）："
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "树",
+              "traditional": "樹",
+              "reviewed": true
+            },
+            {
+              "simplified": "大树",
+              "traditional": "大樹",
+              "reviewed": true
+            },
+            {
+              "simplified": "树木",
+              "traditional": "樹木",
+              "reviewed": true
+            },
+            {
+              "simplified": "shu",
+              "traditional": "shu",
+              "reviewed": true
+            },
+            {
+              "simplified": "dashu",
+              "traditional": "da shu",
+              "reviewed": true
+            },
+            {
+              "simplified": "shumu",
+              "traditional": "shu mu",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_common_word",
+              "match": [
+                "花",
+                "草"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        {
+          "simplified": "菜市场",
+          "traditional": "菜市場",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Part A: recognises the name of a common place near home.",
+        "source": "Bahasa Cina Tahun 4 SK Unit 2: 我住的地方 (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "other_place",
+          "match": [
+            "公园",
+            "银行",
+            "诊所"
+          ],
+          "hint": "先想人们在英文说的那个地方做什么，再一个一个读完整的词语。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "先想人们在英文说的那个地方做什么，再一个一个读完整的词语。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "哪一个词语的意思是“police station”？",
+            "options": [
+              "医院",
+              "邮局",
+              "警察局",
+              "公园"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "警察局",
+              "traditional": "警察局",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "other_place",
+              "match": [
+                "医院",
+                "邮局",
+                "公园"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "哪一个词语的意思是“bus stop”？",
+            "options": [
+              "银行",
+              "巴士站",
+              "医院",
+              "警察局"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "巴士站",
+              "traditional": "巴士站",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "other_place",
+              "match": [
+                "银行",
+                "医院",
+                "警察局"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        {
+          "simplified": "加油站",
+          "traditional": "加油站",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Part A: links a need in a sentence to the place that meets it.",
+        "source": "Bahasa Cina Tahun 4 SK Unit 2: 我住的地方 (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "need_not_matched",
+          "match": [
+            "邮局",
+            "书店",
+            "公园"
+          ],
+          "hint": "再读句子：那个人现在需要什么？想一想每个地方能不能帮他。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "再读句子：那个人现在需要什么？想一想每个地方能不能帮他。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "哥哥的头发太长了。他应该去哪一个地方？",
+            "options": [
+              "银行",
+              "菜市场",
+              "加油站",
+              "理发店"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "理发店",
+              "traditional": "理髮店",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "need_not_matched",
+              "match": [
+                "银行",
+                "菜市场",
+                "加油站"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "着火了！救火车会从哪一个地方开来？",
+            "options": [
+              "书店",
+              "理发店",
+              "消防局",
+              "公园"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "消防局",
+              "traditional": "消防局",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "need_not_matched",
+              "match": [
+                "书店",
+                "理发店",
+                "公园"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa3",
+      "tag": "practice",
+      "acceptedAnswers": [
+        {
+          "simplified": "公园",
+          "traditional": "公園",
+          "reviewed": true
+        },
+        {
+          "simplified": "gongyuan",
+          "traditional": "gong yuan",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Part A: writes the name of a place near home from its English meaning.",
+        "source": "Bahasa Cina Tahun 4 SK Unit 2: 我住的地方 (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "one_character_only",
+          "match": [
+            "公",
+            "园"
+          ],
+          "hint": "还没有写完整。这个地方的名称要写两个汉字。"
+        },
+        {
+          "misconceptionId": "other_place",
+          "match": [
+            "操场",
+            "学校"
+          ],
+          "hint": "这是另一个地方。先想英文词的意思，再想人们在那里做什么。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "先想英文词的意思，再慢慢说出中文读音，写两个汉字。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa3_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "请写出“hospital”的中文词语（两个汉字，拼音也可以）："
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "医院",
+              "traditional": "醫院",
+              "reviewed": true
+            },
+            {
+              "simplified": "yiyuan",
+              "traditional": "yi yuan",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "one_character_only",
+              "match": [
+                "医",
+                "院"
+              ]
+            },
+            {
+              "misconceptionId": "other_place",
+              "match": [
+                "医生",
+                "学校"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa3_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "请写出“clinic”的中文词语（两个汉字，拼音也可以）："
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "诊所",
+              "traditional": "診所",
+              "reviewed": true
+            },
+            {
+              "simplified": "诊疗所",
+              "traditional": "診療所",
+              "reviewed": true
+            },
+            {
+              "simplified": "医务所",
+              "traditional": "醫務所",
+              "reviewed": true
+            },
+            {
+              "simplified": "zhensuo",
+              "traditional": "zhen suo",
+              "reviewed": true
+            },
+            {
+              "simplified": "zhenliaosuo",
+              "traditional": "zhen liao suo",
+              "reviewed": true
+            },
+            {
+              "simplified": "yiwusuo",
+              "traditional": "yi wu suo",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "one_character_only",
+              "match": [
+                "诊",
+                "所"
+              ]
+            },
+            {
+              "misconceptionId": "other_place",
+              "match": [
+                "医生",
+                "厕所"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa4",
+      "tag": "practice",
+      "acceptedAnswers": [
+        {
+          "simplified": "我在菜市场买鱼。",
+          "traditional": "我在菜市場買魚。",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Part A: matches a place with what people really do there.",
+        "source": "Bahasa Cina Tahun 4 SK Unit 2: 我住的地方 (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "action_not_for_place",
+          "match": [
+            "我在邮局里踢足球。",
+            "我在加油站睡觉。",
+            "我在书店里洗澡。"
+          ],
+          "hint": "把句子想成一幅画。人们会在那个地方做这件事吗？"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "把句子想成一幅画。人们会在那个地方做这件事吗？"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "哪一句说的事情在生活中是对的？",
+            "options": [
+              "奶奶在面包店买蛋糕。",
+              "奶奶在银行里种很多菜。",
+              "奶奶在理发店里游泳。",
+              "奶奶在车站煮饭。"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "奶奶在面包店买蛋糕。",
+              "traditional": "奶奶在麵包店買蛋糕。",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "action_not_for_place",
+              "match": [
+                "奶奶在银行里种很多菜。",
+                "奶奶在理发店里游泳。",
+                "奶奶在车站煮饭。"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "哪一句里的地方和动作配得对？",
+            "options": [
+              "医生在公园里卖车票。",
+              "医生在消防局剪头发。",
+              "医生在巴士站洗衣服。",
+              "医生在医院工作。"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "医生在医院工作。",
+              "traditional": "醫生在醫院工作。",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "action_not_for_place",
+              "match": [
+                "医生在公园里卖车票。",
+                "医生在消防局剪头发。",
+                "医生在巴士站洗衣服。"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa5",
+      "tag": "practice",
+      "acceptedAnswers": [
+        {
+          "simplified": "邮局",
+          "traditional": "郵局",
+          "reviewed": true
+        },
+        {
+          "simplified": "邮政局",
+          "traditional": "郵政局",
+          "reviewed": true
+        },
+        {
+          "simplified": "youju",
+          "traditional": "you ju",
+          "reviewed": true
+        },
+        {
+          "simplified": "youzhengju",
+          "traditional": "you zheng ju",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Part A: writes the place that fits the action in the sentence.",
+        "source": "Bahasa Cina Tahun 4 SK Unit 2: 我住的地方 (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "one_character_only",
+          "match": [
+            "邮",
+            "局"
+          ],
+          "hint": "还没有写完整。名称不只有一个汉字，再想一想。"
+        },
+        {
+          "misconceptionId": "other_place",
+          "match": [
+            "学校",
+            "公园"
+          ],
+          "hint": "这个地方不合适。再看句子里的动作和英文词。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "先看动作，再看英文词，然后说出这个地方的中文读音。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa5_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "妈妈要存钱，她去____（bank）。请写出地方的名称（拼音也可以）："
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "银行",
+              "traditional": "銀行",
+              "reviewed": true
+            },
+            {
+              "simplified": "yinhang",
+              "traditional": "yin hang",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "one_character_only",
+              "match": [
+                "银",
+                "行"
+              ]
+            },
+            {
+              "misconceptionId": "other_place",
+              "match": [
+                "商店",
+                "学校"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa5_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "我想买故事书，我去____（bookshop）。请写出地方的名称（拼音也可以）："
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "书店",
+              "traditional": "書店",
+              "reviewed": true
+            },
+            {
+              "simplified": "书局",
+              "traditional": "書局",
+              "reviewed": true
+            },
+            {
+              "simplified": "书坊",
+              "traditional": "書坊",
+              "reviewed": true
+            },
+            {
+              "simplified": "书屋",
+              "traditional": "書屋",
+              "reviewed": true
+            },
+            {
+              "simplified": "书城",
+              "traditional": "書城",
+              "reviewed": true
+            },
+            {
+              "simplified": "书铺",
+              "traditional": "書鋪",
+              "reviewed": true
+            },
+            {
+              "simplified": "shudian",
+              "traditional": "shu dian",
+              "reviewed": true
+            },
+            {
+              "simplified": "shuju",
+              "traditional": "shu ju",
+              "reviewed": true
+            },
+            {
+              "simplified": "shufang",
+              "traditional": "shu fang",
+              "reviewed": true
+            },
+            {
+              "simplified": "shuwu",
+              "traditional": "shu wu",
+              "reviewed": true
+            },
+            {
+              "simplified": "shucheng",
+              "traditional": "shu cheng",
+              "reviewed": true
+            },
+            {
+              "simplified": "shupu",
+              "traditional": "shu pu",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "one_character_only",
+              "match": [
+                "书",
+                "店"
+              ]
+            },
+            {
+              "misconceptionId": "other_place",
+              "match": [
+                "图书馆",
+                "学校"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa6",
+      "tag": "practice",
+      "acceptedAnswers": [
+        {
+          "simplified": "住宅区",
+          "traditional": "住宅區",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Part A: tells places where people live from places where people work or shop.",
+        "source": "Bahasa Cina Tahun 4 SK Unit 2: 我住的地方 (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "work_or_shop_place",
+          "match": [
+            "警察局",
+            "加油站",
+            "菜市场"
+          ],
+          "hint": "那里是工作、买东西或等车的地方。想一想：晚上人们回到哪里睡觉？"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "那里是工作、买东西或等车的地方。想一想：晚上人们回到哪里睡觉？"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa6_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "哪一个地方是高楼，里面有很多家庭？",
+            "options": [
+              "消防局",
+              "公寓",
+              "加油站",
+              "巴士站"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "公寓",
+              "traditional": "公寓",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "work_or_shop_place",
+              "match": [
+                "消防局",
+                "加油站",
+                "巴士站"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa6_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "哪一个词语的意思是“village”？",
+            "options": [
+              "乡村",
+              "邮局",
+              "商店",
+              "银行"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "乡村",
+              "traditional": "鄉村",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "work_or_shop_place",
+              "match": [
+                "邮局",
+                "商店",
+                "银行"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        {
+          "simplified": "对面",
+          "traditional": "對面",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Part B: recognises a basic position word.",
+        "source": "Bahasa Cina Tahun 4 SK Unit 2: 我住的地方 (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "other_position",
+          "match": [
+            "上面",
+            "里面",
+            "下面"
+          ],
+          "hint": "用手指一指英文词说的位置，再读每个中文词语的第一个字。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "用手指一指英文词说的位置，再读每个中文词语的第一个字。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "哪一个词语的意思是“beside”？",
+            "options": [
+              "里面",
+              "上面",
+              "旁边",
+              "对面"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "旁边",
+              "traditional": "旁邊",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "other_position",
+              "match": [
+                "里面",
+                "上面",
+                "对面"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "哪一个词语的意思是“right side”？",
+            "options": [
+              "左边",
+              "右边",
+              "下面",
+              "里面"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "右边",
+              "traditional": "右邊",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "other_position",
+              "match": [
+                "左边",
+                "下面",
+                "里面"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        {
+          "simplified": "我家在公园旁边。",
+          "traditional": "我家在公園旁邊。",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Part B: builds a location sentence in the correct word order.",
+        "source": "Bahasa Cina Tahun 4 SK Unit 2: 我住的地方 (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "position_word_too_early",
+          "match": [
+            "我家在旁边公园。",
+            "我家旁边在公园。"
+          ],
+          "hint": "位置词放得太早了。先说另一个地方，再说位置词。"
+        },
+        {
+          "misconceptionId": "zai_wrong_place",
+          "match": [
+            "在公园我家旁边。"
+          ],
+          "hint": "看一看“在”放在哪里：它要在两个地方的中间。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "一步一步检查：要找的地方、“在”、另一个地方、位置词。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "“The shop is opposite the school.”哪一句中文是对的？",
+            "options": [
+              "商店在对面学校。",
+              "商店对面在学校。",
+              "在学校商店对面。",
+              "商店在学校对面。"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "商店在学校对面。",
+              "traditional": "商店在學校對面。",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "position_word_too_early",
+              "match": [
+                "商店在对面学校。",
+                "商店对面在学校。"
+              ]
+            },
+            {
+              "misconceptionId": "zai_wrong_place",
+              "match": [
+                "在学校商店对面。"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "“The bus stop is to the right of the bank.”哪一句中文是对的？",
+            "options": [
+              "车站在右边银行。",
+              "车站右边在银行。",
+              "车站在银行右边。",
+              "在银行车站右边。"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "车站在银行右边。",
+              "traditional": "車站在銀行右邊。",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "position_word_too_early",
+              "match": [
+                "车站在右边银行。",
+                "车站右边在银行。"
+              ]
+            },
+            {
+              "misconceptionId": "zai_wrong_place",
+              "match": [
+                "在银行车站右边。"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb3",
+      "tag": "practice",
+      "acceptedAnswers": [
+        {
+          "simplified": "左",
+          "traditional": "左",
+          "reviewed": true
+        },
+        {
+          "simplified": "左边",
+          "traditional": "左邊",
+          "reviewed": true
+        },
+        {
+          "simplified": "zuo",
+          "traditional": "zuo",
+          "reviewed": true
+        },
+        {
+          "simplified": "zuobian",
+          "traditional": "zuo bian",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Part B: writes the direction character of a position word.",
+        "source": "Bahasa Cina Tahun 4 SK Unit 2: 我住的地方 (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_direction",
+          "match": [
+            "右",
+            "下",
+            "上"
+          ],
+          "hint": "这是另一个方向。用手指一指英文词说的位置，再写。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "先用手指出英文词说的方向，再说出那个方向的中文读音。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb3_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "“in front of the school”是“学校____面”。请写出空格里的汉字（拼音也可以）："
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "前",
+              "traditional": "前",
+              "reviewed": true
+            },
+            {
+              "simplified": "前面",
+              "traditional": "前面",
+              "reviewed": true
+            },
+            {
+              "simplified": "前边",
+              "traditional": "前邊",
+              "reviewed": true
+            },
+            {
+              "simplified": "qian",
+              "traditional": "qian",
+              "reviewed": true
+            },
+            {
+              "simplified": "qianmian",
+              "traditional": "qian mian",
+              "reviewed": true
+            },
+            {
+              "simplified": "qianbian",
+              "traditional": "qian bian",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_direction",
+              "match": [
+                "下",
+                "里",
+                "对"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb3_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "“behind the shop”是“商店____面”。请写出空格里的汉字（拼音也可以）："
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "后",
+              "traditional": "後",
+              "reviewed": true
+            },
+            {
+              "simplified": "后面",
+              "traditional": "後面",
+              "reviewed": true
+            },
+            {
+              "simplified": "后边",
+              "traditional": "後邊",
+              "reviewed": true
+            },
+            {
+              "simplified": "hou",
+              "traditional": "hou",
+              "reviewed": true
+            },
+            {
+              "simplified": "houmian",
+              "traditional": "hou mian",
+              "reviewed": true
+            },
+            {
+              "simplified": "houbian",
+              "traditional": "hou bian",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_direction",
+              "match": [
+                "下",
+                "里",
+                "对"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb4",
+      "tag": "practice",
+      "acceptedAnswers": [
+        {
+          "simplified": "住",
+          "traditional": "住",
+          "reviewed": true
+        },
+        {
+          "simplified": "居住",
+          "traditional": "居住",
+          "reviewed": true
+        },
+        {
+          "simplified": "zhu",
+          "traditional": "zhu",
+          "reviewed": true
+        },
+        {
+          "simplified": "juzhu",
+          "traditional": "ju zhu",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Part B: supplies the action character in sentences about home and travel.",
+        "source": "Bahasa Cina Tahun 4 SK Unit 2: 我住的地方 (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_verb",
+          "match": [
+            "去",
+            "吃",
+            "看"
+          ],
+          "hint": "这个动作不合适。再看英文句子的动作词，把整句读一次。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "这个动作不合适。再看英文句子的动作词，把整句读一次。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb4_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "“I take the bus to school.”：我____巴士去学校。请写一个汉字（拼音也可以）："
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "坐",
+              "traditional": "坐",
+              "reviewed": true
+            },
+            {
+              "simplified": "搭",
+              "traditional": "搭",
+              "reviewed": true
+            },
+            {
+              "simplified": "乘",
+              "traditional": "乘",
+              "reviewed": true
+            },
+            {
+              "simplified": "乘坐",
+              "traditional": "乘坐",
+              "reviewed": true
+            },
+            {
+              "simplified": "乘搭",
+              "traditional": "乘搭",
+              "reviewed": true
+            },
+            {
+              "simplified": "搭乘",
+              "traditional": "搭乘",
+              "reviewed": true
+            },
+            {
+              "simplified": "zuo",
+              "traditional": "zuo",
+              "reviewed": true
+            },
+            {
+              "simplified": "da",
+              "traditional": "da",
+              "reviewed": true
+            },
+            {
+              "simplified": "cheng",
+              "traditional": "cheng",
+              "reviewed": true
+            },
+            {
+              "simplified": "chengzuo",
+              "traditional": "cheng zuo",
+              "reviewed": true
+            },
+            {
+              "simplified": "chengda",
+              "traditional": "cheng da",
+              "reviewed": true
+            },
+            {
+              "simplified": "dacheng",
+              "traditional": "da cheng",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_verb",
+              "match": [
+                "吃",
+                "看",
+                "写"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb4_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "“I walk to the park.”：我____路去公园。请写一个汉字（拼音也可以）："
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "走",
+              "traditional": "走",
+              "reviewed": true
+            },
+            {
+              "simplified": "走路",
+              "traditional": "走路",
+              "reviewed": true
+            },
+            {
+              "simplified": "zou",
+              "traditional": "zou",
+              "reviewed": true
+            },
+            {
+              "simplified": "zoulu",
+              "traditional": "zou lu",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_verb",
+              "match": [
+                "吃",
+                "看",
+                "写"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb5",
+      "tag": "practice",
+      "acceptedAnswers": [
+        {
+          "simplified": "我走路去图书馆。",
+          "traditional": "我走路去圖書館。",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Part B: says how someone travels, in the correct word order.",
+        "source": "Bahasa Cina Tahun 4 SK Unit 2: 我住的地方 (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "order_wrong",
+          "match": [
+            "我去走路图书馆。",
+            "走路我图书馆去。"
+          ],
+          "hint": "检查次序：先说人，再说怎样去，地方放在句子的末尾。"
+        },
+        {
+          "misconceptionId": "missing_qu",
+          "match": [
+            "我走路图书馆。"
+          ],
+          "hint": "这一句少了一个字。交通和地方的中间还要有一个动作字。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "检查次序：先说人，再说怎样去，地方放在句子的末尾。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb5_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "“Mum takes a taxi to the market.”哪一句中文是对的？",
+            "options": [
+              "妈妈坐德士去菜市场。",
+              "妈妈去坐德士菜市场。",
+              "坐德士妈妈菜市场去。",
+              "妈妈坐德士菜市场。"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "妈妈坐德士去菜市场。",
+              "traditional": "媽媽坐德士去菜市場。",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "order_wrong",
+              "match": [
+                "妈妈去坐德士菜市场。",
+                "坐德士妈妈菜市场去。"
+              ]
+            },
+            {
+              "misconceptionId": "missing_qu",
+              "match": [
+                "妈妈坐德士菜市场。"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb5_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "“We take the train to Penang.”哪一句中文是对的？",
+            "options": [
+              "我们去坐火车槟城。",
+              "坐火车我们槟城去。",
+              "我们坐火车槟城。",
+              "我们坐火车去槟城。"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "我们坐火车去槟城。",
+              "traditional": "我們坐火車去檳城。",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "order_wrong",
+              "match": [
+                "我们去坐火车槟城。",
+                "坐火车我们槟城去。"
+              ]
+            },
+            {
+              "misconceptionId": "missing_qu",
+              "match": [
+                "我们坐火车槟城。"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb6",
+      "tag": "practice",
+      "acceptedAnswers": [
+        {
+          "simplified": "我可以在附近买书。",
+          "traditional": "我可以在附近買書。",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Part B: understands what is and is not nearby, then links it to what people can do there.",
+        "source": "Bahasa Cina Tahun 4 SK Unit 2: 我住的地方 (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "read_opposite",
+          "match": [
+            "我家附近没有书店。",
+            "我家附近有餐馆。"
+          ],
+          "hint": "再读一次：哪一个地方“有”，哪一个地方“没有”？不要弄反。"
+        },
+        {
+          "misconceptionId": "place_use_mixed",
+          "match": [
+            "我可以在附近的餐馆吃饭。"
+          ],
+          "hint": "做这件事要去什么地方？那个地方在附近吗？"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "再读一次：哪一个地方“有”，哪一个地方“没有”？不要弄反。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb6_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "“学校附近有公园，没有诊所。”哪一句是对的？",
+            "options": [
+              "学校附近没有公园。",
+              "放学后可以去附近玩滑梯。",
+              "学校附近有诊所。",
+              "可以在附近的诊所看病。"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "放学后可以去附近玩滑梯。",
+              "traditional": "放學後可以去附近玩滑梯。",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "read_opposite",
+              "match": [
+                "学校附近没有公园。",
+                "学校附近有诊所。"
+              ]
+            },
+            {
+              "misconceptionId": "place_use_mixed",
+              "match": [
+                "可以在附近的诊所看病。"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb6_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "“车站附近有银行，没有邮局。”哪一句是对的？",
+            "options": [
+              "我们可以在附近存钱。",
+              "车站附近没有银行。",
+              "车站附近有邮局。",
+              "可以在附近的邮局寄信。"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "我们可以在附近存钱。",
+              "traditional": "我們可以在附近存錢。",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "read_opposite",
+              "match": [
+                "车站附近没有银行。",
+                "车站附近有邮局。"
+              ]
+            },
+            {
+              "misconceptionId": "place_use_mixed",
+              "match": [
+                "可以在附近的邮局寄信。"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch1",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        {
+          "simplified": "学校在商店右边。",
+          "traditional": "學校在商店右邊。",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Challenge: reads the order of three places and checks position sentences.",
+        "source": "Bahasa Cina Tahun 4 SK Unit 2: 我住的地方 (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "left_right_reversed",
+          "match": [
+            "学校在邮局右边。",
+            "商店在邮局右边。",
+            "邮局在学校左边。"
+          ],
+          "hint": "方向弄反了。画出三个地方，用手指着第一个地方，再看另一个在哪一边。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "方向弄反了。画出三个地方，用手指着第一个地方，再看另一个在哪一边。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "从左到右：公园、书店、医院。哪一句是对的？",
+            "options": [
+              "书店在公园左边。",
+              "公园在医院右边。",
+              "书店在医院左边。",
+              "医院在书店左边。"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "书店在医院左边。",
+              "traditional": "書店在醫院左邊。",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "left_right_reversed",
+              "match": [
+                "书店在公园左边。",
+                "公园在医院右边。",
+                "医院在书店左边。"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "从左到右：车站、银行、诊所。哪一句是对的？",
+            "options": [
+              "诊所在银行左边。",
+              "诊所在车站右边。",
+              "银行在车站左边。",
+              "车站在诊所右边。"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "诊所在车站右边。",
+              "traditional": "診所在車站右邊。",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "left_right_reversed",
+              "match": [
+                "诊所在银行左边。",
+                "银行在车站左边。",
+                "车站在诊所右边。"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch2",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        {
+          "simplified": "后",
+          "traditional": "後",
+          "reviewed": true
+        },
+        {
+          "simplified": "后面",
+          "traditional": "後面",
+          "reviewed": true
+        },
+        {
+          "simplified": "后边",
+          "traditional": "後邊",
+          "reviewed": true
+        },
+        {
+          "simplified": "hou",
+          "traditional": "hou",
+          "reviewed": true
+        },
+        {
+          "simplified": "houmian",
+          "traditional": "hou mian",
+          "reviewed": true
+        },
+        {
+          "simplified": "houbian",
+          "traditional": "hou bian",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Challenge: works out the opposite position and writes the character.",
+        "source": "Bahasa Cina Tahun 4 SK Unit 2: 我住的地方 (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "same_direction",
+          "match": [
+            "前",
+            "前面"
+          ],
+          "hint": "这和句子里已经有的方向一样。题目要相反的方向。"
+        },
+        {
+          "misconceptionId": "not_opposite",
+          "match": [
+            "里",
+            "左"
+          ],
+          "hint": "这个方向不是相反的。画出两样东西，再想一想。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "先圈出句子里的方向字，再想和它相反的字。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch2_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "看地图：车站在银行左边，所以银行在车站____边。请写相反的方向（一个汉字，拼音也可以）："
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "右",
+              "traditional": "右",
+              "reviewed": true
+            },
+            {
+              "simplified": "右边",
+              "traditional": "右邊",
+              "reviewed": true
+            },
+            {
+              "simplified": "右面",
+              "traditional": "右面",
+              "reviewed": true
+            },
+            {
+              "simplified": "you",
+              "traditional": "you",
+              "reviewed": true
+            },
+            {
+              "simplified": "youbian",
+              "traditional": "you bian",
+              "reviewed": true
+            },
+            {
+              "simplified": "youmian",
+              "traditional": "you mian",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "same_direction",
+              "match": [
+                "左",
+                "左边"
+              ]
+            },
+            {
+              "misconceptionId": "not_opposite",
+              "match": [
+                "里",
+                "前"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch2_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "书店在诊所下面，所以诊所在书店____面。请写相反的方向（一个汉字，拼音也可以）："
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "上",
+              "traditional": "上",
+              "reviewed": true
+            },
+            {
+              "simplified": "上面",
+              "traditional": "上面",
+              "reviewed": true
+            },
+            {
+              "simplified": "上边",
+              "traditional": "上邊",
+              "reviewed": true
+            },
+            {
+              "simplified": "shang",
+              "traditional": "shang",
+              "reviewed": true
+            },
+            {
+              "simplified": "shangmian",
+              "traditional": "shang mian",
+              "reviewed": true
+            },
+            {
+              "simplified": "shangbian",
+              "traditional": "shang bian",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "same_direction",
+              "match": [
+                "下",
+                "下面"
+              ]
+            },
+            {
+              "misconceptionId": "not_opposite",
+              "match": [
+                "里",
+                "左"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch3",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        {
+          "simplified": "菜市场、邮局",
+          "traditional": "菜市場、郵局",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Challenge: turns two trips into two places, in the correct order.",
+        "source": "Bahasa Cina Tahun 4 SK Unit 2: 我住的地方 (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "order_reversed",
+          "match": [
+            "邮局、菜市场"
+          ],
+          "hint": "地方找对了，可是次序反了。再看“先”和“再”。"
+        },
+        {
+          "misconceptionId": "place_mismatch",
+          "match": [
+            "菜市场、理发店",
+            "公园、邮局"
+          ],
+          "hint": "有的地方不能做句子里的事。先找动作，再换成地方。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "先圈出“先”和“再”，再想每个动作要去什么地方。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "“我先走路去存钱，再坐德士去看病。”哪一个次序是对的？",
+            "options": [
+              "医院、银行",
+              "银行、加油站",
+              "书店、医院",
+              "银行、医院"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "银行、医院",
+              "traditional": "銀行、醫院",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "order_reversed",
+              "match": [
+                "医院、银行"
+              ]
+            },
+            {
+              "misconceptionId": "place_mismatch",
+              "match": [
+                "银行、加油站",
+                "书店、医院"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "“我先骑脚踏车去买书，再走路去玩滑梯。”哪一个次序是对的？",
+            "options": [
+              "公园、书店",
+              "书店、消防局",
+              "书店、公园",
+              "银行、公园"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "书店、公园",
+              "traditional": "書店、公園",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "order_reversed",
+              "match": [
+                "公园、书店"
+              ]
+            },
+            {
+              "misconceptionId": "place_mismatch",
+              "match": [
+                "书店、消防局",
+                "银行、公园"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz1",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        {
+          "simplified": "我家在学校旁边。",
+          "traditional": "我家在學校旁邊。",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Quiz: chooses the reply that really answers a question about place or travel.",
+        "source": "Bahasa Cina Tahun 4 SK Unit 2: 我住的地方 (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "answers_other_question",
+          "match": [
+            "我坐巴士去学校。",
+            "我家有四个人。",
+            "我很喜欢我的家。"
+          ],
+          "hint": "这一句说的是别的事情。再看问句：别人想知道什么？"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "这一句说的是别的事情。再看问句：别人想知道什么？"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "老师问：“你怎样来学校？”哪一句回答得最好？",
+            "options": [
+              "我坐校车来。",
+              "学校在公园对面。",
+              "我在学校读书。",
+              "我们的学校很大。"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "我坐校车来。",
+              "traditional": "我坐校車來。",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "answers_other_question",
+              "match": [
+                "学校在公园对面。",
+                "我在学校读书。",
+                "我们的学校很大。"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "叔叔问：“请问，这里附近有餐馆吗？”哪一句回答得最好？",
+            "options": [
+              "我坐德士来这里。",
+              "我和妈妈吃饱了。",
+              "我喜欢吃炒饭。",
+              "有，在银行对面。"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "有，在银行对面。",
+              "traditional": "有，在銀行對面。",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "answers_other_question",
+              "match": [
+                "我坐德士来这里。",
+                "我和妈妈吃饱了。",
+                "我喜欢吃炒饭。"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz2",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        {
+          "simplified": "妈妈在菜市场外面。",
+          "traditional": "媽媽在菜市場外面。",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Quiz: understands a position word in a real message.",
+        "source": "Bahasa Cina Tahun 4 SK Unit 2: 我住的地方 (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "inside_mixup",
+          "match": [
+            "妈妈在菜市场里面。"
+          ],
+          "hint": "再看位置词。这个人或东西真的进到那个地方里了吗？"
+        },
+        {
+          "misconceptionId": "wrong_position",
+          "match": [
+            "妈妈在菜市场楼上。",
+            "妈妈在家里等我。"
+          ],
+          "hint": "这和信息里说的位置不一样。再读一次信息里的位置词。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "再看位置词。这个人或东西真的进到那个地方里了吗？"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "哥哥的信息：“我在图书馆后面踢球。”哪一句是对的？",
+            "options": [
+              "哥哥在图书馆里面踢球。",
+              "哥哥不在图书馆里面。",
+              "哥哥在图书馆前面踢球。",
+              "哥哥在家里踢球。"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "哥哥不在图书馆里面。",
+              "traditional": "哥哥不在圖書館裡面。",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "inside_mixup",
+              "match": [
+                "哥哥在图书馆里面踢球。"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_position",
+              "match": [
+                "哥哥在图书馆前面踢球。",
+                "哥哥在家里踢球。"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "爸爸的信息：“我的车停在银行旁边。”哪一句是对的？",
+            "options": [
+              "车在银行外面。",
+              "车在银行里面。",
+              "车离银行很远。",
+              "车停在银行楼上。"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "车在银行外面。",
+              "traditional": "車在銀行外面。",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "inside_mixup",
+              "match": [
+                "车在银行里面。"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_position",
+              "match": [
+                "车离银行很远。",
+                "车停在银行楼上。"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz3",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        {
+          "simplified": "游泳池",
+          "traditional": "游泳池",
+          "reviewed": true
+        },
+        {
+          "simplified": "泳池",
+          "traditional": "泳池",
+          "reviewed": true
+        },
+        {
+          "simplified": "youyongchi",
+          "traditional": "you yong chi",
+          "reviewed": true
+        },
+        {
+          "simplified": "yongchi",
+          "traditional": "yong chi",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Quiz: writes the name of a place for a family outing.",
+        "source": "Bahasa Cina Tahun 4 SK Unit 2: 我住的地方 (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "incomplete_word",
+          "match": [
+            "游泳",
+            "池"
+          ],
+          "hint": "还没有写完整。这个词语还要有一个字说明它是什么地方。"
+        },
+        {
+          "misconceptionId": "other_place",
+          "match": [
+            "公园",
+            "海边"
+          ],
+          "hint": "这是另一个地方。再想英文词的意思。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "先想人们去那里做什么或看什么，再加上表示地方的字。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz3_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "叔叔从沙巴回来，爸爸开车去 airport 接他。请写出 airport 的中文词语（拼音也可以）："
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "机场",
+              "traditional": "機場",
+              "reviewed": true
+            },
+            {
+              "simplified": "飞机场",
+              "traditional": "飞機場",
+              "reviewed": true
+            },
+            {
+              "simplified": "jichang",
+              "traditional": "ji chang",
+              "reviewed": true
+            },
+            {
+              "simplified": "feijichang",
+              "traditional": "fei ji chang",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "incomplete_word",
+              "match": [
+                "飞机",
+                "机"
+              ]
+            },
+            {
+              "misconceptionId": "other_place",
+              "match": [
+                "车站",
+                "巴士站"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz3_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "星期六，我们坐巴士去 zoo 看老虎。请写出 zoo 的中文词语（拼音也可以）："
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "动物园",
+              "traditional": "動物園",
+              "reviewed": true
+            },
+            {
+              "simplified": "dongwuyuan",
+              "traditional": "dong wu yuan",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "incomplete_word",
+              "match": [
+                "动物",
+                "园"
+              ]
+            },
+            {
+              "misconceptionId": "other_place",
+              "match": [
+                "公园",
+                "学校"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz4",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        {
+          "simplified": "他走路去图书馆。",
+          "traditional": "他走路去圖書館。",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Quiz: uses clues in a real situation to work out how someone travels.",
+        "source": "Bahasa Cina Tahun 4 SK Unit 2: 我住的地方 (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "clue_missed",
+          "match": [
+            "他坐巴士去图书馆。",
+            "他骑脚踏车去图书馆。",
+            "他坐德士去图书馆。"
+          ],
+          "hint": "再找线索：句子说了什么交通，或者没有什么交通？把不合的句子去掉。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "再找线索：句子说了什么交通，或者没有什么交通？把不合的句子去掉。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva 去外婆家。他买了票，坐上一辆在铁路上走的长长的车。哪一句说出他怎样去？",
+            "options": [
+              "他坐飞机去。",
+              "他坐德士去。",
+              "他坐火车去。",
+              "他骑摩托车去。"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "他坐火车去。",
+              "traditional": "他坐火車去。",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "clue_missed",
+              "match": [
+                "他坐飞机去。",
+                "他坐德士去。",
+                "他骑摩托车去。"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "美玲自己去学校。她的车有两个轮子，不用油，要用脚踩。哪一句说出她怎样去？",
+            "options": [
+              "她坐摩托车去学校。",
+              "她骑脚踏车去学校。",
+              "她坐巴士去学校。",
+              "她走路去学校。"
+            ]
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "她骑脚踏车去学校。",
+              "traditional": "她騎腳踏車去學校。",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "clue_missed",
+              "match": [
+                "她坐摩托车去学校。",
+                "她坐巴士去学校。",
+                "她走路去学校。"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "tb1",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        {
+          "simplified": "open_reflection",
+          "traditional": "open_reflection",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Teach-back: the child explains how to recognise places and the word order for position and travel.",
+        "source": "Bahasa Cina Tahun 4 SK Unit 2: 我住的地方 (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "你今天学了很多，真棒！选一个你家附近的地方，慢慢说给我听就可以了。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "tb1_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "用你自己的话告诉新朋友：怎样用中文说出你家在哪里？",
+            "clarification": "说一说你先想什么，再怎样排好句子的次序。可以用你家附近的地方做例子。用中文或英文说都可以。"
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "open_reflection",
+              "traditional": "open_reflection",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "tb1_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "用你自己的话说一说：怎样用中文说出你去学校的方法？",
+            "clarification": "说一说你先想什么，再怎样排好句子的次序。可以用你家附近的地方做例子。用中文或英文说都可以。"
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "open_reflection",
+              "traditional": "open_reflection",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "rv1",
+      "tag": "retention",
+      "acceptedAnswers": [
+        {
+          "simplified": "银行",
+          "traditional": "銀行",
+          "reviewed": true
+        },
+        {
+          "simplified": "yinhang",
+          "traditional": "yin hang",
+          "reviewed": true
+        }
+      ],
+      "tutorNote": {
+        "rationale": "Review (A + B): supplies a place name inside a position sentence.",
+        "source": "Bahasa Cina Tahun 4 SK Unit 2: 我住的地方 (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "one_character_only",
+          "match": [
+            "银",
+            "行"
+          ],
+          "hint": "还没有写完整。地方的名称要写两个汉字。"
+        },
+        {
+          "misconceptionId": "other_place",
+          "match": [
+            "学校",
+            "商店"
+          ],
+          "hint": "这不是空格里的地方。看英文句子里最先说的地方。"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "英文句子最先说的地方，就是空格里的地方。想一想人们在那里做什么。"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "rv1_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "“The park is behind my house.”：____在我家后面。请写出地方的名称（两个汉字，拼音也可以）："
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "公园",
+              "traditional": "公園",
+              "reviewed": true
+            },
+            {
+              "simplified": "gongyuan",
+              "traditional": "gong yuan",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "one_character_only",
+              "match": [
+                "公",
+                "园"
+              ]
+            },
+            {
+              "misconceptionId": "other_place",
+              "match": [
+                "我家",
+                "操场"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "rv1_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "“The hospital is opposite the shop.”：____在商店对面。请写出地方的名称（两个汉字，拼音也可以）："
+          },
+          "acceptedAnswers": [
+            {
+              "simplified": "医院",
+              "traditional": "醫院",
+              "reviewed": true
+            },
+            {
+              "simplified": "yiyuan",
+              "traditional": "yi yuan",
+              "reviewed": true
+            }
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "one_character_only",
+              "match": [
+                "医",
+                "院"
+              ]
+            },
+            {
+              "misconceptionId": "other_place",
+              "match": [
+                "商店",
+                "医生"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

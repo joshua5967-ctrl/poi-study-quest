@@ -1,0 +1,937 @@
+{
+  "lessonId": "j_bm_02",
+  "version": 1,
+  "curriculum": "KSSR Semakan",
+  "edition": "KSSR Semakan Bahasa Melayu Tahun 4",
+  "yearLevel": "Standard 4",
+  "subject": "Bahasa Melayu",
+  "language": "ms",
+  "spCode": "KSSR Semakan BM Tahun 4 Tatabahasa 5.1: kata ganti nama dan kata kerja (belum disahkan)",
+  "textbookRef": "Buku Teks Bahasa Melayu Tahun 4 (KSSR Semakan) — unit belum disahkan",
+  "title": "Bahasa Melayu Tahun 4 Tatabahasa: Kata Ganti Nama dan Kata Kerja",
+  "ui": {
+    "textSize": "large",
+    "motion": "system"
+  },
+  "widgets": [
+    {
+      "id": "sentence-character-card",
+      "params": {
+        "language": "ms",
+        "segments": [
+          "Siapa? Bercakap · mendengar · diceritakan",
+          "Berapa? Seorang atau ramai",
+          "Kata kerja: lihat huruf pertama kata dasar",
+          "Tanya \"apa?\" untuk mencari objek"
+        ]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "wu1",
+      "role": "diagnostic",
+      "preStep": "Kata kerja menunjukkan perbuatan, iaitu apa yang dilakukan. Nama benda dan sifat bukan kata kerja.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Manakah perkataan yang menunjukkan perbuatan?",
+        "options": [
+          "kasut",
+          "berenang",
+          "merah",
+          "dapur"
+        ],
+        "support": {
+          "audioText": "Manakah perkataan yang menunjukkan perbuatan?",
+          "englishGuide": "Which word shows an action?",
+          "glossary": [
+            {
+              "term": "perkataan",
+              "en": "word"
+            },
+            {
+              "term": "menunjukkan",
+              "en": "to show"
+            },
+            {
+              "term": "perbuatan",
+              "en": "action"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Memanaskan badan: ingat apa yang kamu sudah tahu.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "wu2",
+      "role": "diagnostic",
+      "preStep": "Ayat yang lengkap memberitahu siapa atau apa, dan juga apa yang dilakukan. Frasa yang tergantung belum menjadi ayat.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Manakah ayat yang lengkap?",
+        "options": [
+          "Di dalam almari besar itu.",
+          "Sangat laju dan.",
+          "Aisyah minum susu.",
+          "Meja bulat yang."
+        ],
+        "support": {
+          "audioText": "Manakah ayat yang lengkap?",
+          "englishGuide": "Which sentence is complete?",
+          "glossary": [
+            {
+              "term": "ayat",
+              "en": "sentence"
+            },
+            {
+              "term": "lengkap",
+              "en": "complete"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Memanaskan badan: ingat apa yang kamu sudah tahu.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "wu3",
+      "role": "diagnostic",
+      "preStep": "Kira setiap orang yang disebut. Tanda koma dan perkataan \"dan\" memisahkan orang yang berlainan.",
+      "prompt": {
+        "kind": "text",
+        "text": "Aisyah, Siva, Mei Ling, Ali dan Siti bermain congkak di dewan. Berapa orang murid yang bermain? Taip nombor sahaja.",
+        "support": {
+          "audioText": "Aisyah, Siva, Mei Ling, Ali dan Siti bermain congkak di dewan. Berapa orang murid yang bermain? Taip nombor sahaja.",
+          "englishGuide": "Aisyah, Siva, Mei Ling, Ali and Siti are playing congkak in the hall. How many pupils are playing? Type the number only.",
+          "glossary": [
+            {
+              "term": "berapa",
+              "en": "how many"
+            },
+            {
+              "term": "dewan",
+              "en": "hall"
+            },
+            {
+              "term": "nombor",
+              "en": "number"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Memanaskan badan: ingat apa yang kamu sudah tahu.",
+          "params": {
+            "scene": "canteen"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa1",
+      "role": "practice",
+      "preStep": "Idea: Kata ganti nama mengambil tempat nama orang atau benda. Diri sendiri: saya. Orang yang diajak bercakap: kamu atau awak. Orang yang diceritakan: dia (seorang), beliau (seorang yang dihormati) atau mereka (ramai). Kumpulan yang ada saya: kami atau kita. Untuk menunjuk: ini (dekat) dan itu (jauh).\n\nKenapa penting: Tanpa kata ganti nama, nama yang sama akan berulang-ulang dan karangan kamu membosankan. Kata yang salah pula membuat pembaca keliru tentang siapa.\n\nContoh 1: \"Kak Lina rajin. Kak Lina mengemas bilik.\" Langkah 1: Kira orangnya. Kak Lina seorang sahaja. Langkah 2: Kak Lina bercakap, mendengar atau diceritakan? Kak Lina diceritakan. Langkah 3: Tulis \"Kak Lina rajin. Dia mengemas bilik.\"\n\nContoh 2: Abu berkata kepada Raju, \"Kami memancing semalam, tetapi kamu tidak ikut.\" Raju tidak termasuk, jadi Abu guna \"kami\". Kemudian Abu berkata, \"Esok kita memancing bersama-sama.\" Kali ini Raju termasuk, jadi Abu guna \"kita\".\n\nContoh 3: \"Penghulu berucap di balai raya.\" Langkah 1: Penghulu seorang sahaja. Langkah 2: Penghulu ialah orang yang dihormati. Langkah 3: Tulis \"Beliau berucap di balai raya.\"\n\nAwas: Jangan keliru antara \"kami\" dengan \"kita\". Tanya dahulu: adakah orang yang mendengar termasuk dalam kumpulan itu? Jika tidak termasuk, guna \"kami\".",
+      "prompt": {
+        "kind": "choice",
+        "text": "Siva ialah murid Tahun 4. Aisyah bercerita tentang Siva. Manakah ayat yang menggantikan nama \"Siva\" dengan betul?",
+        "options": [
+          "Mereka suka bermain badminton.",
+          "Kami suka bermain badminton.",
+          "Dia suka bermain badminton.",
+          "Kamu suka bermain badminton."
+        ],
+        "support": {
+          "audioText": "Siva ialah murid Tahun 4. Aisyah bercerita tentang Siva. Manakah ayat yang menggantikan nama \"Siva\" dengan betul?",
+          "englishGuide": "Siva is a Standard 4 pupil. Aisyah is telling a story about Siva. Which sentence replaces the name \"Siva\" correctly?",
+          "glossary": [
+            {
+              "term": "menggantikan",
+              "en": "to replace"
+            },
+            {
+              "term": "bercerita tentang",
+              "en": "to tell a story about"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian A: pilih kata ganti nama yang sesuai.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa2",
+      "role": "practice",
+      "preStep": "Cari dahulu orang yang sedang mendengar. Kata ganti nama untuk pendengar berbeza daripada kata ganti nama untuk orang yang diceritakan.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Ali bercakap dengan Siva. Ali bertanya tentang beg yang dibawa oleh Siva. Manakah soalan yang betul?",
+        "options": [
+          "Adakah beg kamu berat?",
+          "Adakah beg saya berat?",
+          "Adakah beg mereka berat?",
+          "Adakah beg dia berat?"
+        ],
+        "support": {
+          "audioText": "Ali bercakap dengan Siva. Ali bertanya tentang beg yang dibawa oleh Siva. Manakah soalan yang betul?",
+          "englishGuide": "Ali is talking to Siva. Ali asks about the bag that Siva is carrying. Which question is correct?",
+          "glossary": [
+            {
+              "term": "bertanya",
+              "en": "to ask"
+            },
+            {
+              "term": "soalan",
+              "en": "question"
+            },
+            {
+              "term": "dibawa",
+              "en": "carried"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian A: pilih kata ganti nama yang sesuai.",
+          "params": {
+            "scene": "canteen"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa3",
+      "role": "practice",
+      "preStep": "Perkataan dalam kurungan ialah orang yang diceritakan. Tentukan dahulu sama ada seorang atau ramai.",
+      "prompt": {
+        "kind": "text",
+        "text": "Cikgu bercerita: \"(Murid-murid Tahun 4) menyanyi di dewan.\" Ganti perkataan dalam kurungan dengan satu kata ganti nama. Taip satu perkataan sahaja.",
+        "support": {
+          "audioText": "Cikgu bercerita: \"(Murid-murid Tahun 4) menyanyi di dewan.\" Ganti perkataan dalam kurungan dengan satu kata ganti nama. Taip satu perkataan sahaja.",
+          "englishGuide": "Our teacher tells a story: \"(The Standard 4 pupils) are singing in the hall.\" Replace the words in brackets with one pronoun. Type one word only.",
+          "glossary": [
+            {
+              "term": "kata ganti nama",
+              "en": "pronoun"
+            },
+            {
+              "term": "kurungan",
+              "en": "brackets"
+            },
+            {
+              "term": "ganti",
+              "en": "to replace"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian A: pilih kata ganti nama yang sesuai.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa4",
+      "role": "practice",
+      "preStep": "Bahasa Melayu ada kata ganti nama hormat untuk seorang yang dihormati, misalnya kerana umur atau jawatannya.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Aisyah menulis tentang Cikgu Lim dalam majalah sekolah. Manakah ayat yang menggunakan kata ganti nama paling hormat?",
+        "options": [
+          "Dia selalu membantu murid.",
+          "Beliau selalu membantu murid.",
+          "Ia selalu membantu murid.",
+          "Mereka selalu membantu murid."
+        ],
+        "support": {
+          "audioText": "Aisyah menulis tentang Cikgu Lim dalam majalah sekolah. Manakah ayat yang menggunakan kata ganti nama paling hormat?",
+          "englishGuide": "Aisyah writes about Cikgu Lim in the school magazine. Which sentence uses the most respectful pronoun?",
+          "glossary": [
+            {
+              "term": "paling hormat",
+              "en": "most respectful"
+            },
+            {
+              "term": "majalah",
+              "en": "magazine"
+            },
+            {
+              "term": "kata ganti nama",
+              "en": "pronoun"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian A: pilih kata ganti nama yang sesuai.",
+          "params": {
+            "scene": "library"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa5",
+      "role": "practice",
+      "preStep": "Apabila kumpulan itu ada orang yang bercakap, semak satu perkara lagi: adakah orang yang mendengar termasuk dalam kumpulan itu?",
+      "prompt": {
+        "kind": "text",
+        "text": "Ali memberitahu Mei Ling: \"(Saya dan Siva) akan ke kedai. Awak tunggu di sini.\" Ganti perkataan dalam kurungan dengan satu kata ganti nama. Taip satu perkataan sahaja.",
+        "support": {
+          "audioText": "Ali memberitahu Mei Ling: \"(Saya dan Siva) akan ke kedai. Awak tunggu di sini.\" Ganti perkataan dalam kurungan dengan satu kata ganti nama. Taip satu perkataan sahaja.",
+          "englishGuide": "Ali tells Mei Ling: \"(Siva and I) are going to the shop. You wait here.\" Replace the words in brackets with one pronoun. Type one word only.",
+          "glossary": [
+            {
+              "term": "kata ganti nama",
+              "en": "pronoun"
+            },
+            {
+              "term": "memberitahu",
+              "en": "to tell"
+            },
+            {
+              "term": "kurungan",
+              "en": "brackets"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian A: pilih kata ganti nama yang sesuai.",
+          "params": {
+            "scene": "canteen"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa6",
+      "role": "practice",
+      "preStep": "Untuk menunjuk benda, tanya: adakah benda itu dekat dengan orang yang bercakap atau jauh daripadanya?",
+      "prompt": {
+        "kind": "choice",
+        "text": "Siva memegang sebatang pensel dan menunjukkannya kepada rakan. Manakah ayat yang diucapkan oleh Siva?",
+        "options": [
+          "Itu pensel baharu saya.",
+          "Dia pensel baharu saya.",
+          "Ini pensel baharu saya.",
+          "Mereka pensel baharu saya."
+        ],
+        "support": {
+          "audioText": "Siva memegang sebatang pensel dan menunjukkannya kepada rakan. Manakah ayat yang diucapkan oleh Siva?",
+          "englishGuide": "Siva is holding a pencil and showing it to a friend. Which sentence does Siva say?",
+          "glossary": [
+            {
+              "term": "memegang",
+              "en": "to hold"
+            },
+            {
+              "term": "diucapkan",
+              "en": "spoken"
+            },
+            {
+              "term": "rakan",
+              "en": "friend"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian A: pilih kata ganti nama yang sesuai.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb1",
+      "role": "practice",
+      "preStep": "Idea: Kata kerja menunjukkan perbuatan. Banyak kata kerja aktif dibina dengan imbuhan meN- di hadapan kata dasar. Bentuknya ikut huruf pertama kata dasar: me- (l, m, n, r, w, y), mem- (b, f), men- (c, d, j), meng- (a, e, i, o, u, g, h). Huruf p, t, k dan s pula gugur dan diganti dengan bunyi m, n, ng dan ny.\n\nKenapa penting: Ejaan kata kerja yang betul menjadikan ayat kamu jelas. Kamu juga perlu tahu sama ada ayat itu masih memerlukan objek, iaitu orang atau benda yang menerima perbuatan.\n\nContoh 1: Kata dasar \"baca\". Langkah 1: Huruf pertama ialah b. Langkah 2: Huruf b menerima mem-. Langkah 3: Jadi \"membaca\".\n\nContoh 2: Kata dasar \"tendang\". Langkah 1: Huruf pertama ialah t. Langkah 2: Huruf t gugur dan diganti dengan n. Langkah 3: Jadi \"menendang\". Begitu juga \"sepak\" menjadi \"menyepak\".\n\nContoh 3: \"Raju menendang bola.\" Tanya: menendang apa? Bola. Bola ialah objek, jadi \"menendang\" ialah kata kerja transitif. Ayat \"Raju menendang\" sahaja belum lengkap. Lihat pula \"Buah kelapa itu jatuh.\" Ayat itu lengkap tanpa soalan \"jatuh apa?\", jadi \"jatuh\" ialah kata kerja tak transitif.\n\nAwas: Keterangan tempat atau masa bukan objek. Dalam \"Raju duduk di kerusi\", \"di kerusi\" ialah tempat, jadi \"duduk\" masih tak transitif.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Manakah ayat yang mempunyai kata kerja?",
+        "options": [
+          "Basikal itu berwarna biru.",
+          "Ayah seorang guru.",
+          "Rumah kami besar.",
+          "Abang mengayuh basikal."
+        ],
+        "support": {
+          "audioText": "Manakah ayat yang mempunyai kata kerja?",
+          "englishGuide": "Which sentence has a verb?",
+          "glossary": [
+            {
+              "term": "ayat",
+              "en": "sentence"
+            },
+            {
+              "term": "mempunyai",
+              "en": "to have"
+            },
+            {
+              "term": "kata kerja",
+              "en": "verb"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian B: kenali dan bina kata kerja aktif.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb2",
+      "role": "practice",
+      "preStep": "Lihat huruf pertama kata dasar dahulu. Huruf itu menentukan bentuk imbuhan meN- yang sesuai.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Pilih jawapan yang betul: Ibu ____ sayur di sinki. (kata dasar: basuh)",
+        "options": [
+          "menbasuh",
+          "mengbasuh",
+          "membasuh",
+          "mebasuh"
+        ],
+        "support": {
+          "audioText": "Pilih jawapan yang betul: Ibu ____ sayur di sinki. (kata dasar: basuh)",
+          "englishGuide": "Choose the correct answer: Mother ____ the vegetables in the sink. (root word: basuh)",
+          "glossary": [
+            {
+              "term": "kata dasar",
+              "en": "root word"
+            },
+            {
+              "term": "sayur",
+              "en": "vegetables"
+            },
+            {
+              "term": "sinki",
+              "en": "sink"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian B: kenali dan bina kata kerja aktif.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb3",
+      "role": "practice",
+      "preStep": "Sebut kata dasar itu perlahan-lahan. Semak sama ada huruf pertamanya kekal atau gugur apabila imbuhan ditambah.",
+      "prompt": {
+        "kind": "text",
+        "text": "Bina kata kerja aktif daripada kata dasar \"sapu\" untuk tempat kosong: Kakak ____ lantai dapur. Kata kerja itu bermula dengan me-. Taip satu perkataan sahaja.",
+        "support": {
+          "audioText": "Bina kata kerja aktif daripada kata dasar \"sapu\" untuk tempat kosong: Kakak ____ lantai dapur. Kata kerja itu bermula dengan me-. Taip satu perkataan sahaja.",
+          "englishGuide": "Build an active verb from the root word \"sapu\" for the blank: Sister ____ the kitchen floor. The verb starts with me-. Type one word only.",
+          "glossary": [
+            {
+              "term": "kata dasar",
+              "en": "root word"
+            },
+            {
+              "term": "lantai",
+              "en": "floor"
+            },
+            {
+              "term": "tempat kosong",
+              "en": "blank"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian B: kenali dan bina kata kerja aktif.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb4",
+      "role": "practice",
+      "preStep": "Selepas kata kerja, tanya \"apa?\" atau \"siapa?\". Jika ayat itu perlu jawapannya, kata kerja itu transitif.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Manakah ayat yang mempunyai kata kerja transitif?",
+        "options": [
+          "Bayi itu ketawa.",
+          "Siva membeli roti.",
+          "Burung itu terbang.",
+          "Nenek sedang berehat."
+        ],
+        "support": {
+          "audioText": "Manakah ayat yang mempunyai kata kerja transitif?",
+          "englishGuide": "Which sentence has a transitive verb?",
+          "glossary": [
+            {
+              "term": "transitif",
+              "en": "transitive (needs an object)"
+            },
+            {
+              "term": "kata kerja",
+              "en": "verb"
+            },
+            {
+              "term": "mempunyai",
+              "en": "to have"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian B: kenali dan bina kata kerja aktif.",
+          "params": {
+            "scene": "canteen"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb5",
+      "role": "practice",
+      "preStep": "Huruf pertama sesetengah kata dasar gugur dan diganti dengan bunyi lain. Sebut perkataan yang kamu bina untuk mengujinya.",
+      "prompt": {
+        "kind": "text",
+        "text": "Bina kata kerja aktif daripada kata dasar \"tampal\" untuk tempat kosong: Aisyah ____ poster pada dinding kelas. Kata kerja itu bermula dengan me-. Taip satu perkataan sahaja.",
+        "support": {
+          "audioText": "Bina kata kerja aktif daripada kata dasar \"tampal\" untuk tempat kosong: Aisyah ____ poster pada dinding kelas. Kata kerja itu bermula dengan me-. Taip satu perkataan sahaja.",
+          "englishGuide": "Build an active verb from the root word \"tampal\" for the blank: Aisyah ____ a poster on the classroom wall. The verb starts with me-. Type one word only.",
+          "glossary": [
+            {
+              "term": "kata dasar",
+              "en": "root word"
+            },
+            {
+              "term": "dinding",
+              "en": "wall"
+            },
+            {
+              "term": "tempat kosong",
+              "en": "blank"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian B: kenali dan bina kata kerja aktif.",
+          "params": {
+            "scene": "library"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb6",
+      "role": "practice",
+      "preStep": "Kata kerja tak transitif sudah lengkap tanpa objek. Baca ayat itu dan rasa: adakah ayat itu masih tergantung?",
+      "prompt": {
+        "kind": "choice",
+        "text": "Manakah ayat yang sudah lengkap walaupun tiada objek?",
+        "options": [
+          "Ayah membaiki.",
+          "Ibu membeli.",
+          "Adik menangis.",
+          "Kakak membawa."
+        ],
+        "support": {
+          "audioText": "Manakah ayat yang sudah lengkap walaupun tiada objek?",
+          "englishGuide": "Which sentence is already complete although it has no object?",
+          "glossary": [
+            {
+              "term": "objek",
+              "en": "object (receives the action)"
+            },
+            {
+              "term": "lengkap",
+              "en": "complete"
+            },
+            {
+              "term": "walaupun",
+              "en": "although"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian B: kenali dan bina kata kerja aktif.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch1",
+      "role": "stretch",
+      "preStep": "Semak dua perkara satu demi satu: kata ganti nama dahulu, kemudian ejaan kata kerja.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Ali dan Siva membantu di kebun. Cikgu bercerita tentang kedua-dua murid itu. Manakah ayat yang betul kata ganti nama dan kata kerjanya?",
+        "options": [
+          "Dia menanam cili.",
+          "Mereka mentanam cili.",
+          "Dia mentanam cili.",
+          "Mereka menanam cili."
+        ],
+        "support": {
+          "audioText": "Ali dan Siva membantu di kebun. Cikgu bercerita tentang kedua-dua murid itu. Manakah ayat yang betul kata ganti nama dan kata kerjanya?",
+          "englishGuide": "Ali and Siva are helping in the garden. Cikgu is telling a story about both of them. Which sentence has the correct pronoun and verb?",
+          "glossary": [
+            {
+              "term": "kebun",
+              "en": "garden / farm"
+            },
+            {
+              "term": "kata ganti nama",
+              "en": "pronoun"
+            },
+            {
+              "term": "kata kerja",
+              "en": "verb"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Cabaran: semak kata ganti nama dan kata kerja sekali gus.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch2",
+      "role": "stretch",
+      "preStep": "Kata dasar yang ada satu suku kata sahaja menerima imbuhan menge-. Contohnya, \"tin\" menjadi \"mengetin\".",
+      "prompt": {
+        "kind": "text",
+        "text": "Cikgu bercerita: \"(Ali dan Siva) cat pagar sekolah.\" Ganti perkataan dalam kurungan dengan kata ganti nama, dan tukar \"cat\" kepada kata kerja aktif. Taip dua perkataan itu sahaja.",
+        "support": {
+          "audioText": "Cikgu bercerita: \"(Ali dan Siva) cat pagar sekolah.\" Ganti perkataan dalam kurungan dengan kata ganti nama, dan tukar \"cat\" kepada kata kerja aktif. Taip dua perkataan itu sahaja.",
+          "englishGuide": "Our teacher tells a story: \"(Ali and Siva) cat [paint] the school fence.\" Replace the words in brackets with a pronoun, and change \"cat\" into an active verb. Type those words only.",
+          "glossary": [
+            {
+              "term": "pagar",
+              "en": "fence"
+            },
+            {
+              "term": "kurungan",
+              "en": "brackets"
+            },
+            {
+              "term": "suku kata",
+              "en": "syllable"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Cabaran: semak kata ganti nama dan kata kerja sekali gus.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch3",
+      "role": "stretch",
+      "preStep": "Ada dua syarat: kata ganti nama mesti sesuai, dan ayat mesti ada objek. Buang pilihan yang gagal satu syarat.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Mei Ling dan Aisyah berada di dapur. Ibu bercerita tentang kedua-dua budak itu. Manakah ayat yang betul kata ganti namanya dan ada objek?",
+        "options": [
+          "Mereka memotong kek.",
+          "Mereka sedang tersenyum.",
+          "Dia memotong kek.",
+          "Mereka memotong."
+        ],
+        "support": {
+          "audioText": "Mei Ling dan Aisyah berada di dapur. Ibu bercerita tentang kedua-dua budak itu. Manakah ayat yang betul kata ganti namanya dan ada objek?",
+          "englishGuide": "Mei Ling and Aisyah are in the kitchen. Mother is telling a story about both girls. Which sentence has the correct pronoun and an object?",
+          "glossary": [
+            {
+              "term": "objek",
+              "en": "object (receives the action)"
+            },
+            {
+              "term": "kata ganti nama",
+              "en": "pronoun"
+            },
+            {
+              "term": "dapur",
+              "en": "kitchen"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Cabaran: semak kata ganti nama dan kata kerja sekali gus.",
+          "params": {
+            "scene": "canteen"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz1",
+      "role": "transfer",
+      "preStep": "Dalam surat atau pesanan, pembaca ialah orang yang kamu ajak bercakap. Semak juga ejaan kata kerja.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Aisyah menulis surat kepada Mei Ling. Aisyah ingin tahu tentang cuti Mei Ling. Manakah soalan yang betul?",
+        "options": [
+          "Adakah dia melawat zoo?",
+          "Adakah kamu melawat zoo?",
+          "Adakah kamu memlawat zoo?",
+          "Adakah mereka melawat zoo?"
+        ],
+        "support": {
+          "audioText": "Aisyah menulis surat kepada Mei Ling. Aisyah ingin tahu tentang cuti Mei Ling. Manakah soalan yang betul?",
+          "englishGuide": "Aisyah writes a letter to Mei Ling. She wants to know about Mei Ling's holiday. Which question is correct?",
+          "glossary": [
+            {
+              "term": "surat",
+              "en": "letter"
+            },
+            {
+              "term": "cuti",
+              "en": "holiday"
+            },
+            {
+              "term": "soalan",
+              "en": "question"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Kuiz: gunakan ilmu ini dalam situasi harian.",
+          "params": {
+            "scene": "library"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz2",
+      "role": "transfer",
+      "preStep": "Lihat huruf pertama kata dasar. Tentukan sama ada huruf itu kekal atau gugur, kemudian tambah imbuhan yang sesuai.",
+      "prompt": {
+        "kind": "text",
+        "text": "Siva menulis resipi ibunya. Bina kata kerja aktif daripada kata dasar \"goreng\" untuk tempat kosong: Ibu ____ pisang dalam minyak panas. Kata kerja itu bermula dengan me-. Taip satu perkataan sahaja.",
+        "support": {
+          "audioText": "Siva menulis resipi ibunya. Bina kata kerja aktif daripada kata dasar \"goreng\" untuk tempat kosong: Ibu ____ pisang dalam minyak panas. Kata kerja itu bermula dengan me-. Taip satu perkataan sahaja.",
+          "englishGuide": "Siva writes down his mother's recipe. Build an active verb from the root word \"goreng\" for the blank: Mother ____ bananas in hot oil. The verb starts with me-. Type one word only.",
+          "glossary": [
+            {
+              "term": "resipi",
+              "en": "recipe"
+            },
+            {
+              "term": "kata dasar",
+              "en": "root word"
+            },
+            {
+              "term": "minyak",
+              "en": "oil"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Kuiz: gunakan ilmu ini dalam situasi harian.",
+          "params": {
+            "scene": "canteen"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz3",
+      "role": "transfer",
+      "preStep": "Dalam laporan atau berita, gunakan kata ganti nama hormat untuk orang yang berjawatan. Kemudian semak ejaan kata kerja.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Siva menulis laporan tentang guru besar pada Hari Anugerah. Manakah ayat yang hormat dan betul?",
+        "options": [
+          "Beliau mensampaikan hadiah.",
+          "Kamu menyampaikan hadiah.",
+          "Beliau menyampaikan hadiah.",
+          "Kamu mensampaikan hadiah."
+        ],
+        "support": {
+          "audioText": "Siva menulis laporan tentang guru besar pada Hari Anugerah. Manakah ayat yang hormat dan betul?",
+          "englishGuide": "Siva writes a report about the headmaster at the prize-giving day. Which sentence is respectful and correct?",
+          "glossary": [
+            {
+              "term": "laporan",
+              "en": "report"
+            },
+            {
+              "term": "hormat",
+              "en": "respectful"
+            },
+            {
+              "term": "Hari Anugerah",
+              "en": "prize-giving day"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Kuiz: gunakan ilmu ini dalam situasi harian.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz4",
+      "role": "transfer",
+      "preStep": "Fikirkan siapa yang mendengar, dan adakah orang itu turut melakukan perbuatan tersebut. Kemudian semak ejaan kata kerja.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Mei Ling dan Aisyah membuka gerai kuih. Mei Ling bercakap dengan seorang pembeli tentang gerai itu. Manakah ayat yang betul?",
+        "options": [
+          "Kita menjual kuih lapis.",
+          "Kami menjual kuih lapis.",
+          "Kami memjual kuih lapis.",
+          "Kita memjual kuih lapis."
+        ],
+        "support": {
+          "audioText": "Mei Ling dan Aisyah membuka gerai kuih. Mei Ling bercakap dengan seorang pembeli tentang gerai itu. Manakah ayat yang betul?",
+          "englishGuide": "Mei Ling and Aisyah run a kuih stall. Mei Ling is talking to a buyer about the stall. Which sentence is correct?",
+          "glossary": [
+            {
+              "term": "gerai",
+              "en": "stall"
+            },
+            {
+              "term": "pembeli",
+              "en": "buyer"
+            },
+            {
+              "term": "kuih",
+              "en": "local cake"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Kuiz: gunakan ilmu ini dalam situasi harian.",
+          "params": {
+            "scene": "canteen"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "tb1",
+      "role": "transfer",
+      "preStep": "Bayangkan kamu sedang mengajar adik kamu. Gunakan contoh kamu sendiri.",
+      "prompt": {
+        "kind": "reflection",
+        "text": "Terangkan dengan perkataan sendiri bagaimana kamu memilih kata ganti nama yang betul, dan bagaimana kamu tahu sama ada sesuatu kata kerja memerlukan objek.",
+        "clarification": "Dalam bahasa mudah: tulis satu ayat yang menggunakan kata ganti nama dan terangkan sebab kamu memilihnya. Kemudian beri satu kata kerja yang perlu objek dan satu yang tidak perlu.",
+        "support": {
+          "audioText": "Terangkan dengan perkataan sendiri bagaimana kamu memilih kata ganti nama yang betul, dan bagaimana kamu tahu sama ada sesuatu kata kerja memerlukan objek.",
+          "englishGuide": "Explain in your own words how to choose the right pronoun, and how to know whether a verb needs an object.",
+          "glossary": [
+            {
+              "term": "kata ganti nama",
+              "en": "pronoun"
+            },
+            {
+              "term": "objek",
+              "en": "object (receives the action)"
+            },
+            {
+              "term": "perkataan sendiri",
+              "en": "your own words"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Ajar semula: terangkan dengan perkataan kamu sendiri.",
+          "params": {
+            "scene": "library"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "rv1",
+      "role": "retention",
+      "preStep": "Ulang kaji: semak kata ganti nama mengikut orangnya, kemudian semak huruf pertama kata dasar bagi kata kerja.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Siva menulis tentang adik lelakinya yang belajar di tadika. Manakah ayat yang betul kata ganti nama dan kata kerjanya?",
+        "options": [
+          "Dia mempakai topi merah.",
+          "Dia memakai topi merah.",
+          "Mereka memakai topi merah.",
+          "Kami mempakai topi merah."
+        ],
+        "support": {
+          "audioText": "Siva menulis tentang adik lelakinya yang belajar di tadika. Manakah ayat yang betul kata ganti nama dan kata kerjanya?",
+          "englishGuide": "Siva writes about his little brother, who is in kindergarten. Which sentence has the correct pronoun and verb?",
+          "glossary": [
+            {
+              "term": "tadika",
+              "en": "kindergarten"
+            },
+            {
+              "term": "kata ganti nama",
+              "en": "pronoun"
+            },
+            {
+              "term": "kata kerja",
+              "en": "verb"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Ulang kaji: semak kata ganti nama dan kata kerja.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    }
+  ]
+}

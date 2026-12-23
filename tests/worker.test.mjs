@@ -126,7 +126,7 @@ test('internal sync requires service scope, no browser origin or cookie',async t
   assert.equal((await call({Authorization:'Bearer incorrect'})).status,401)
   assert.deepEqual(await (await call()).json(),{claimed:0,sent:0,deferred:0})
 })
-test('all 1416 rendered prompts use only the selected fields and options',async()=>{
+test('all 1776 rendered prompts use only the selected fields and options',async()=>{
   let count=0
   const secret=crypto.randomUUID()
   for(const {l,p} of pairs) for(const base of l.questions) {
@@ -151,7 +151,7 @@ test('all 1416 rendered prompts use only the selected fields and options',async(
       count++
     }
   }
-  assert.equal(count,1416) // R20: +48 questions × 3 versions (s_zh_01, s_sej_02)
+  assert.equal(count,1776) // R22: +120 questions × 3 versions (five chapter 2 lessons)
 })
 test('expiry, stale account tab, and replay after a lost receipt',async t=>{
   const {api,login,sql,env,passTb}=fixture(t)
@@ -365,7 +365,7 @@ test('F-06: SYNC_TOKEN requires >= 32 chars and runtime grading enforces reviewe
   const res=await grade(q,answer(q,false),time)
   assert.equal(res.correct,false)
 })
-test('Phase 2A: all 472 pilot prompts include visuals and BM/Chinese prompts include leak-free support',async()=>{
+test('Phase 2A: all 592 pilot prompts include visuals and BM/Chinese prompts include leak-free support',async()=>{
   const secret=crypto.randomUUID()
   let visuals=0, langSupport=0
   for(const {l,p} of pairs) for(const base of l.questions) {
@@ -382,8 +382,8 @@ test('Phase 2A: all 472 pilot prompts include visuals and BM/Chinese prompts inc
       langSupport++
     }
   }
-  assert.equal(visuals,472)
-  assert.equal(langSupport,192)
+  assert.equal(visuals,592)
+  assert.equal(langSupport,264)
 })
 test('Phase 2B: adaptive stretch unlocks at >=75% first-try accuracy, skips below 75%, and returns blocks',async t=>{
   // Phase 2B: adaptive stretch unlocks at >=75% first-try accuracy, skips below 75%, and returns blocks
@@ -450,7 +450,7 @@ test('Phase 2B: adaptive stretch unlocks at >=75% first-try accuracy, skips belo
     assert.equal((await work(day2)).role,'transfer')
   }
 })
-test('Demo preview endpoint is disabled by default, requires parent auth when enabled, returns 472 shuffled public questions, and leaks zero private fields',async t=>{
+test('Demo preview endpoint is disabled by default, requires parent auth when enabled, returns 592 shuffled public questions, and leaks zero private fields',async t=>{
   const {api,env}=fixture(t)
   env.PARENT_PASSCODE='112233'
   await api('demo/lessons',undefined,404)
@@ -464,9 +464,9 @@ test('Demo preview endpoint is disabled by default, requires parent auth when en
   const demoResp=await worker.fetch(new Request(origin+'/api/demo/lessons',{headers:{Cookie:pCookie}}),env)
   assert.equal(demoResp.status,200)
   const res=await demoResp.json()
-  assert.equal(res.lessons.length,21)
+  assert.equal(res.lessons.length,26)
   const totalQs=res.lessons.reduce((sum,l)=>sum+l.questions.length,0)
-  assert.equal(totalQs,472)
+  assert.equal(totalQs,592)
   let choiceCount=0, movedCount=0
   for(const l of res.lessons){
     // R16: grouped by role; a chapter has 3 warm-ups, 12 practice, 3 challenges, 5 quiz/teach-back, 1 review (Life Quest 2/8/3/2/1)
@@ -590,7 +590,7 @@ test('Upgrade 3E: Private Textbook Library requires auth, scopes by yearLevel, l
   assert.equal(johnLib.yearLevel,'Standard 4')
   assert.match(johnLib.vaultUrl,/drive\.google\.com\/drive\/folders\//)
   assert.ok(johnLib.entries.every(e=>e.yearLevel==='Standard 4'))
-  for(const lid of ['j_math_01','j_sci_01','j_zh_01','j_eng_01','j_sej_01','j_bm_01','j_rbt_01']){
+  for(const lid of ['j_math_01','j_sci_01','j_zh_01','j_eng_01','j_sej_01','j_bm_01','j_rbt_01','j_bm_02','j_sci_02','j_zh_02']){
     assert.ok(johnLib.entries.some(e=>e.lessonIds.includes(lid)),`Missing library chapter for ${lid}`)
   }
   // Joseph gets Tingkatan 1 chapters + Joseph Drive vault only
@@ -599,7 +599,7 @@ test('Upgrade 3E: Private Textbook Library requires auth, scopes by yearLevel, l
   assert.equal(josephLib.yearLevel,'Tingkatan 1')
   assert.notEqual(josephLib.vaultUrl,johnLib.vaultUrl)
   assert.ok(josephLib.entries.every(e=>e.yearLevel==='Tingkatan 1'))
-  for(const lid of ['s_math_01','s_sci_01','s_bm_01','s_zh_01','s_geo_01','s_sej_01','s_sej_02','s_rbt_01','s_ask_01','s_eng_01']){
+  for(const lid of ['s_math_01','s_sci_01','s_bm_01','s_zh_01','s_geo_01','s_sej_01','s_sej_02','s_rbt_01','s_ask_01','s_eng_01','s_sci_02','s_zh_02']){
     assert.ok(josephLib.entries.some(e=>e.lessonIds.includes(lid)),`Missing library chapter for ${lid}`)
   }
   // Demo endpoint requires parent auth and never leaks private Drive vault URLs
@@ -2153,7 +2153,7 @@ test('R16 tutor steps: every Part A / Part B tutor card is a full explanation an
       cards++
     }
   }
-  assert.equal(cards,42)
+  assert.equal(cards,52)
 })
 test('R17 tutor before practice: each part opens with its tutor step, and old practice comes after Part B',async t=>{
   // Data: in every lesson the practice served first is pa1 (Part A tutor), Part B starts at pb1 after all of Part A,
@@ -2609,4 +2609,171 @@ test('R21 typed answers in s_zh_01 and s_sej_02: every fair form is right on the
     if(prompts.some(x=>x.kind==='text' || (l.lessonId==='s_zh_01' && isFitbEligible(x)))) assert.ok(table[q.questionId],`${l.lessonId} ${q.questionId} is covered`)
   }
   console.log(`# R21 typed answers checked: ${n}`)
+})
+
+// R22: chapter 2 lessons (j_bm_02, j_sci_02, s_sci_02, j_zh_02, s_zh_02).
+const R22=['j_bm_02','j_sci_02','s_sci_02','j_zh_02','s_zh_02']
+test('R22 no choice question of the new lessons, base or retry, can be turned into a typed one',()=>{
+  for(const id of R22){
+    const {l,p}=pairs.find(x=>x.l.lessonId===id)
+    for(const q of l.questions) for(const pr of [q.prompt,...p.questions.find(k=>k.questionId===q.questionId).retryVariants.map(v=>v.prompt)])
+      assert.equal(isFitbEligible(pr),false,`${id} ${q.questionId}: ${pr.text}`)
+  }
+})
+// Walk 29, 30 and 31 December for both boys: a week earlier they stop with ONE question of chapter 1 left.
+for(const [who,date,ch1,ch2] of [
+  ['john','2026-12-29','j_bm_01','j_bm_02'],['john','2026-12-30','j_sci_01','j_sci_02'],['john','2026-12-31','j_zh_01','j_zh_02'],
+  ['joseph','2026-12-29','s_sej_01','s_sej_02'],['joseph','2026-12-30','s_sci_01','s_sci_02'],['joseph','2026-12-31','s_zh_01','s_zh_02'],
+]) for(const slips of [false,true]) test(`R22 walk ${who} ${date} from one question left in ${ch1}${slips?', with misses':''}`,async t=>{
+  const {env,get,passTb}=fixture(t)
+  const st=()=>get('SELECT * FROM students WHERE login_name=?',who)
+  const at=Math.floor(Date.parse(`${date}T02:00:00Z`)/1000)
+  const wrongOf=item=>item.prompt.options?.find(o=>o!==answer(item))??(item.lesson.lessonId.includes('_zh_')?'错误':'zzqqx')
+  const go=async(time,stopAt,miss)=>{
+    const seen=[];let item,n=0
+    for(;n<500;n++){
+      item=(await daily(env,st(),time)).item
+      if(!item || stopAt?.(item)) break
+      const first=item.cycle===0
+      if(first) seen.push({lesson:item.lesson.lessonId,q:item.questionId})
+      passTb(item,who)
+      if(first && item.prompt.kind==='choice') await lockMode(env.DB,st(),{instanceId:item.instanceId,mode:'mtpc'}).catch(()=>lockMode(env.DB,st(),{instanceId:item.instanceId,mode:'fitb'}))
+      const bad=miss && first && item.prompt.kind!=='reflection' && seen.filter(s=>s.lesson===item.lesson.lessonId).length%5===0
+      const r=await submit(env,st(),body(item,bad?wrongOf(item):answer(item)),time)
+      assert.equal(r.correct,!bad,`${item.lesson.lessonId} ${item.questionId}`)
+    }
+    return {seen,ended:!item,n}
+  }
+  const p1=pairs.find(x=>x.l.lessonId===ch1).l.questions.filter(q=>q.role!=='retention').length
+  let c=0;const ids=new Set()
+  const d1=await go(at-7*86400,it=>it.lesson.lessonId===ch1 && !ids.has(it.questionId) && (ids.add(it.questionId),++c>p1-1),false)
+  assert.equal(d1.ended,false,'stopped with one question left')
+  const before=new Set(d1.seen.map(s=>`${s.lesson}:${s.q}`))
+  const d2=await go(at,null,slips)
+  assert.equal(d2.ended,true,'the day ends')
+  const order=[...new Set(d2.seen.map(s=>s.lesson))], runs=d2.seen.map(s=>s.lesson).filter((x,i,a)=>x!==a[i-1])
+  // Chapter 1 gives its one question left plus, a week later, one review: never the same review twice.
+  const roleOf=q=>pairs.find(x=>x.l.lessonId===ch1).l.questions.find(k=>k.questionId===q).role
+  const own=d2.seen.filter(s=>s.lesson===ch1).map(s=>s.q)
+  assert.equal(new Set(own.filter(q=>roleOf(q)!=='retention')).size,1,`only the one question left of ${ch1}: ${own}`)
+  assert.ok(own.filter(q=>roleOf(q)==='retention').length<=1,`at most one review of ${ch1}: ${own}`)
+  assert.ok(order.indexOf(ch1)<order.indexOf(ch2),`chapter 2 after chapter 1: ${order}`)
+  assert.equal(runs.length,order.length,`no jumping: ${runs}`)
+  assert.deepEqual(d2.seen.filter(s=>before.has(`${s.lesson}:${s.q}`)),[],'nothing answered last week is asked again')
+  const times={};for(const s of d2.seen) times[`${s.lesson}:${s.q}`]=(times[`${s.lesson}:${s.q}`]||0)+1
+  assert.ok(Math.max(...Object.values(times))<=(slips?2:1),`no loops: ${JSON.stringify(times)}`)
+  const n2=new Set(d2.seen.filter(s=>s.lesson===ch2).map(s=>s.q)).size
+  assert.ok(n2>=20,`most of ${ch2} is served (${n2})`)
+  console.log(`# R22 walk ${who} ${date}${slips?' with misses':''}: ${d2.n} questions, ${runs.join(' > ')}, ${n2} from ${ch2}`)
+})
+// R22: typed questions of the new lessons, base and both retries, marked through the real submit path.
+const three=x=>[x,x,x]
+const R22_TYPED={
+  j_bm_02:{
+    wu3:[[['5','lima','5 orang'],['3','4 orang']],[['6','enam orang'],['5','1']],[['4','Empat'],['3','lima']]],
+    pa3:[[['mereka','Mereka'],['dia','kami']],[['dia'],['mereka','saya']],[['mereka'],['dia','kita']]],
+    pa5:[[['kami','kami berdua'],['kita','mereka']],[['kita','Kita berdua'],['kami','saya']],[['kami'],['kita','dia']]],
+    pb3:[[['menyapu'],['mensapu','sapu','mengsapu']],[['menyikat'],['mensikat','sikat']],[['menyimpan'],['mensimpan','simpan']]],
+    pb5:[[['menampal'],['mentampal','tampal']],[['memukul'],['mempukul','pukul']],[['mengutip'],['mengkutip','kutip']]],
+    ch2:[[['mereka mengecat','Mereka mengecat'],['dia mengecat','mereka mencat']],[['dia mengelap','dia melap'],['mereka mengelap']],[['kami mengepam'],['kita mengepam','kami mempam']]],
+    qz2:[[['menggoreng'],['mengoreng','goreng']],[['menggunting'],['mengunting','gunting']],[['menghias','menghiasi'],['menhias','hias']]],
+  },
+  j_sci_02:{
+    wu2:[[['ears','ear','the ears'],['eyes','nose']],[['eyes','Eye'],['ears','skin']],[['tongue','the tongue'],['nose','teeth']]],
+    pa2:three([['trachea','windpipe','the windpipe'],['lungs','gullet','nose']]),
+    pa6:[[['18','eighteen','18 breaths'],['9','19']],[['26','twenty-six','twenty six'],['13','36']],[['34','thirty four'],['17','24']]],
+    pb2:three([['kidneys','kidney','the kidneys'],['lungs','skin','liver']]),
+    pb3:three([['faeces','feces','stool','poo','poop'],['urine','sweat','defecation']]),
+    ch1:three([['skin','the skin','Skin'],['tongue','lungs','kidneys']]),
+    qz1:three([['lungs','lung','the lungs'],['nose','kidneys','stomach']]),
+  },
+  s_sci_02:{
+    wu2:[[['heart','the heart'],['lungs']],[['lungs','the lungs'],['heart','kidneys']],[['brain','the brain'],['heart']]],
+    pa2:[[['nucleus','the nucleus'],['cytoplasm','cell wall']],[['mitochondria','mitochondrion'],['nucleus','chloroplast']],[['chloroplasts','chloroplast'],['mitochondria','chlorophyll']]],
+    pa5:[[['400','400x','x400','×400','400 times'],['50','40']],[['150','x150','150 times'],['25','1500']],[['200','200 x'],['45','20']]],
+    pb3:three([['tissue','tissues','a tissue'],['organ','cell','system']]),
+    pb5:[[['respiratory system','breathing system','respiratory'],['digestive system','lungs']],[['nervous system','nervous'],['brain','skeletal system']],[['skeletal system','skeleton'],['muscular system','nervous system']]],
+    ch2:[[['60','60x','x60'],['885','15']],[['20','×20'],['320','76']],[['8','eight','x8'],['700','80']]],
+    qz2:three([['cell membrane','membrane','plasma membrane'],['cell wall','nucleus','cytoplasm']]),
+  },
+  j_zh_02:{
+    wu3:[[['家','jiā'],['车']],[['车','車','汽车','chē'],['家','树']],[['树','樹','shù'],['花']]],
+    pa3:[[['公园','公園','gōng yuán'],['医院']],[['医院','醫院','yī yuàn'],['诊所','公园']],[['诊所','診所','zhěnsuǒ','医务所'],['医院']]],
+    pa5:[[['邮局','郵局','yóu jú','邮政局'],['银行']],[['银行','銀行','yín háng'],['邮局']],[['书店','書店','书局','shū diàn'],['学校','银行']]],
+    pb3:[[['左','左边','zuǒ'],['右']],[['前','前面','qián'],['后','旁']],[['后','後','后面','hòu'],['前']]],
+    pb4:[[['住','zhù'],['坐','走']],[['坐','搭','乘','zuò'],['走','住']],[['走','zǒu'],['坐','跑步']]],
+    ch2:[[['后','後面','hòu'],['前']],[['右','右边','yòu'],['左']],[['上','上面','shàng'],['下']]],
+    qz3:[[['游泳池','泳池','yóu yǒng chí'],['公园']],[['机场','機場','飞机场','jī chǎng'],['车站']],[['动物园','動物園','dòng wù yuán'],['公园','医院']]],
+    rv1:[[['银行','銀行'],['学校']],[['公园','gōngyuán'],['我家']],[['医院','yīyuàn'],['商店']]],
+  },
+  s_zh_02:{
+    wu3:[[['名字','姓名','míng zi'],['今年']],[['爱好','愛好','兴趣','ài hào'],['名字']],[['今年','jīn nián'],['明年','今天']]],
+    pa3:[[['妹妹','mèi mei'],['姐姐','弟弟']],[['姐姐','姊姊','jiě jie'],['妹妹','哥哥']],[['妈妈','媽媽','母亲','mā ma'],['爸爸','奶奶']]],
+    pa5:[[['四','4','四口人','4个人'],['三','3','五']],[['五','5','五口'],['四','4']],[['六','6','六个人'],['五','4']]],
+    pb3:[[['医生','醫生','yī shēng','大夫'],['护士']],[['护士','護士','hù shi'],['医生','老师']],[['司机','司機','sī jī'],['医生','厨师']]],
+    pb5:[[['四十三','四十三岁','sì shí sān'],['三十四','四三']],[['三十八','sān shí bā','三十八歲'],['八十三']],[['五十二','wǔ shí èr'],['二十五']]],
+    ch2:[[['弟弟','我的弟弟','dì di'],['哥哥','妹妹']],[['姐姐','jiě jie'],['妹妹','哥哥']],[['妹妹','mèi mei'],['姐姐','弟弟']]],
+    qz3:[[['厨师','廚師','chú shī'],['老师','服务员']],[['农夫','農夫','农民','nóng fū'],['厨师']],[['老师','老師','教师','lǎo shī'],['学生','医生']]],
+    rv1:[[['爷爷','爺爺','祖父','yé ye'],['奶奶','爸爸']],[['奶奶','祖母','嫲嫲','nǎi nai'],['爷爷','妈妈']],[['外公','外祖父','公公','wài gōng'],['外婆','爸爸']]],
+  },
+}
+for(const id of R22) test(`R22 typed answers in ${id}: fair forms are right on the base question and every retry, wrong ones stay wrong`,async t=>{
+  const {sql,env,get,passTb}=fixture(t)
+  const who=id.startsWith('j_')?'john':'joseph', me=()=>get('SELECT * FROM students WHERE login_name=?',who)
+  const time=Math.floor(Date.parse('2026-12-31T02:00:00Z')/1000), sid=me().student_id
+  const {l,p}=pairs.find(x=>x.l.lessonId===id), table=R22_TYPED[id]
+  const mark=async(qid,cycle,value)=>{
+    const role=l.questions.find(q=>q.questionId===qid).role, review=role==='retention'?3:null
+    const add=(c,v,pr)=>{
+      sql.exec(`UPDATE question_instances SET closed_at=${time} WHERE closed_at IS NULL`)
+      const iid=crypto.randomUUID()
+      sql.prepare('INSERT INTO question_instances VALUES (?,?,?,?,?,?,?,?,?,?,?,?,NULL)').run(iid,sid,id,l.version,p.skillId,qid,v,c,pr,review,time,time+86400)
+      return iid
+    }
+    const iid=cycle?add(cycle,p.questions.find(q=>q.questionId===qid).retryVariants[cycle-1].variantId,add(0,null,null)):add(0,null,null)
+    // typo_used=1: judge the answer itself, not the one-time spelling warning.
+    sql.prepare('INSERT INTO instance_modes(instance_id,student_id,mode,typo_used,locked_at) VALUES(?,?,?,1,?)').run(iid,sid,'fitb',time)
+    passTb({cycle,role,instanceId:iid,lesson:{lessonId:id,subject:l.subject,title:l.title},prompt:{}},who)
+    sql.exec('DELETE FROM review_schedule')
+    if(review){
+      sql.prepare("INSERT OR IGNORE INTO skill_mastery VALUES(?,?,'provisional',?)").run(sid,p.skillId,time)
+      sql.prepare('INSERT INTO review_schedule VALUES(?,?,?,3,?,NULL)').run(sid,p.skillId,time-3*86400,time)
+    }
+    return (await submit(env,me(),{attemptId:crypto.randomUUID(),instanceId:iid,answer:value},time)).correct
+  }
+  const out=[];let n=0
+  for(const [qid,cycles] of Object.entries(table)) for(let c=0;c<3;c++) for(const [values,want] of [[cycles[c][0],true],[cycles[c][1],false]])
+    for(const v of values){n++;if(await mark(qid,c,v)!==want) out.push(`${qid} try ${c+1}: ${v} should be ${want?'right':'wrong'}`)}
+  assert.deepEqual(out,[])
+  assert.deepEqual(l.questions.filter(q=>q.prompt.kind==='text').map(q=>q.questionId).sort(),Object.keys(table).sort(),'every typed question is covered')
+  console.log(`# R22 typed answers checked in ${id}: ${n}`)
+})
+// R22: a subject comes once a week, so the 3 and 7 day reviews of a finished chapter fall due together.
+test('R22 two overdue reviews of one chapter are asked on two different days, not twice in a row',async t=>{
+  const {env,get,sql}=fixture(t)
+  sql.exec("UPDATE lesson_versions SET retired_at=1 WHERE lesson_id!='j_bm_01'")
+  const st=()=>get("SELECT * FROM students WHERE login_name='john'"), {l,p}=pairs.find(x=>x.l.lessonId==='j_bm_01')
+  const tue=Math.floor(Date.parse('2026-12-29T02:00:00Z')/1000), done=tue-7*86400, sid=st().student_id
+  sql.prepare("INSERT INTO skill_mastery VALUES(?,?,'provisional',?)").run(sid,p.skillId,done)
+  for(const d of [3,7,14]) sql.prepare('INSERT INTO review_schedule VALUES(?,?,?,?,?,NULL)').run(sid,p.skillId,done,d,done+d*86400)
+  for(const q of l.questions.filter(q=>q.role!=='retention')){
+    const iid=crypto.randomUUID()
+    sql.prepare('INSERT INTO question_instances VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)').run(iid,sid,'j_bm_01',l.version,p.skillId,q.questionId,null,0,null,null,done,done+86400,done)
+    sql.prepare('INSERT INTO attempts VALUES(?,?,?,?,?,?,?)').run(crypto.randomUUID(),sid,iid,'x',1,'{}',done)
+  }
+  const reviewsOn=async time=>{
+    let n=0
+    for(;n<10;n++){
+      const item=(await daily(env,st(),time)).item
+      if(!item) break
+      assert.equal(item.role,'retention')
+      await lockMode(env.DB,st(),{instanceId:item.instanceId,mode:'mtpc'}).catch(()=>{})
+      assert.equal((await submit(env,st(),body(item,answer(item)),time)).correct,true)
+    }
+    return n
+  }
+  assert.equal(await reviewsOn(tue),1,'one review on 29 December')
+  assert.equal(await reviewsOn(tue+7*86400),1,'the next one a week later')
+  assert.equal(await reviewsOn(tue+14*86400),1,'the last one the week after')
+  assert.equal(await reviewsOn(tue+21*86400),0,'then the chapter is done')
 })

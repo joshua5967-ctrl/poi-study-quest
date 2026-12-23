@@ -1,0 +1,1040 @@
+{
+  "lessonId": "s_zh_02",
+  "version": 1,
+  "curriculum": "KP2027",
+  "edition": "KP2027 Bahasa Cina Tingkatan 1 (bahasa kedua)",
+  "yearLevel": "Tingkatan 1",
+  "subject": "Chinese",
+  "language": "zh",
+  "spCode": "KP2027 BC T1 (SP belum disahkan)",
+  "textbookRef": "Bahasa Cina Tingkatan 1 (bahasa kedua) — topik pilihan sendiri, buku teks/unit belum disahkan",
+  "title": "我的家人 (My Family)",
+  "ui": {
+    "textSize": "normal",
+    "motion": "system"
+  },
+  "widgets": [
+    {
+      "id": "sentence-character-card",
+      "params": {
+        "language": "zh",
+        "segments": [
+          "家",
+          "有",
+          "口",
+          "人",
+          "这",
+          "是",
+          "的",
+          "个",
+          "在",
+          "岁"
+        ]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "wu1",
+      "role": "diagnostic",
+      "preStep": "复习自我介绍的句型：先认出句子里的动词，再看它后面说的是什么。",
+      "prompt": {
+        "kind": "choice",
+        "text": "“我是中学生。”的意思是哪一个？",
+        "options": [
+          "I am a secondary student.",
+          "I like my secondary school.",
+          "I am a school teacher.",
+          "I am looking for a student."
+        ],
+        "support": {
+          "pinyin": "“Wǒ shì zhōng xué shēng.” de yì si shì nǎ yī gè?",
+          "audioText": "“我是中学生。”的意思是哪一个？",
+          "englishGuide": "What does the Chinese sentence in the question mean?",
+          "glossary": [
+            {
+              "term": "意思",
+              "pinyin": "yì si",
+              "en": "meaning"
+            },
+            {
+              "term": "哪一个",
+              "pinyin": "nǎ yī gè",
+              "en": "which one"
+            },
+            {
+              "term": "是",
+              "pinyin": "shì",
+              "en": "am / is / are"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Memanaskan badan: ingat apa yang anda sudah tahu.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "wu2",
+      "role": "diagnostic",
+      "preStep": "复习数字：“十”前面的数字表示有几个十，“十”后面的数字是个位数，比如“二十七”是 27。",
+      "prompt": {
+        "kind": "choice",
+        "text": "哪一项的数字从小到大排列？",
+        "options": [
+          "四十、十六、九",
+          "十六、九、四十",
+          "九、四十、十六",
+          "九、十六、四十"
+        ],
+        "support": {
+          "pinyin": "Nǎ yī xiàng de shù zì cóng xiǎo dào dà pái liè?",
+          "audioText": "哪一项的数字从小到大排列？",
+          "englishGuide": "Which choice has the numbers going from the smallest to the biggest?",
+          "glossary": [
+            {
+              "term": "哪一项",
+              "pinyin": "nǎ yī xiàng",
+              "en": "which one (of the choices)"
+            },
+            {
+              "term": "从小到大",
+              "pinyin": "cóng xiǎo dào dà",
+              "en": "from small to big"
+            },
+            {
+              "term": "排列",
+              "pinyin": "pái liè",
+              "en": "arranged"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Memanaskan badan: ingat apa yang anda sudah tahu.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "wu3",
+      "role": "diagnostic",
+      "preStep": "复习自我介绍常用的词语：先想这个英文词的意思，再写出两个汉字。",
+      "prompt": {
+        "kind": "text",
+        "text": "请写出“name”的中文词语（只写两个汉字，简体、繁体或拼音都可以）：",
+        "support": {
+          "pinyin": "Qǐng xiě chū “name” de Zhōng wén cí yǔ (zhǐ xiě liǎng gè hàn zì, jiǎn tǐ, fán tǐ huò pīn yīn dōu kě yǐ):",
+          "audioText": "请写出“name”的中文词语（只写两个汉字，简体、繁体或拼音都可以）：",
+          "englishGuide": "Write the Chinese word for “name” (two characters only; Simplified, Traditional or Pinyin are all accepted).",
+          "glossary": [
+            {
+              "term": "请写出",
+              "pinyin": "qǐng xiě chū",
+              "en": "please write"
+            },
+            {
+              "term": "词语",
+              "pinyin": "cí yǔ",
+              "en": "word / phrase"
+            },
+            {
+              "term": "汉字",
+              "pinyin": "hàn zì",
+              "en": "Chinese character"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Memanaskan badan: ingat apa yang anda sudah tahu.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa1",
+      "role": "practice",
+      "preStep": "想一想 (The idea): 介绍家人有三个好用的句型：“这是我的……”“我家有……口人”“我有……，没有……”。先说是谁，再说有几个人。(Three useful patterns for your family: This is my…; There are … people in my family; I have…, I do not have….)\n\n为什么重要 (Why it matters): 同学看你的全家福，或者亲戚来拜年时，你都要介绍家人。(You introduce your family when friends look at your family photo or when relatives visit.)\n\n例子1 (Example 1): 介绍叔叔。第一步，先说“这是”。第二步，加上“我的”。第三步，最后说称呼：“这是我的叔叔。”叔叔是男的，下一句用“他”；说女的，用“她”。(Step 1: this is. Step 2: my. Step 3: the family word last. Use 他 for a man and 她 for a woman.)\n\n例子2 (Example 2): 数人数。小慧和爸爸、叔叔一起住。第一步，一个一个数，也要数自己。第二步，放进句型：“我家有三口人。”(Step 1: count everyone, and count yourself too. Step 2: put the number before 口人.)\n\n例子3 (Example 3): 中文会分大小：比你大的男孩是“哥哥”，比你小的是“弟弟”。女孩也有两个不同的称呼。数他们用“个”：“我有两个哥哥，没有弟弟。”(Chinese has different words for older and younger. Count them with 个.)\n\n小心 (Watch out): “有”的相反是“没有”，不可以用“不”。说全家的人数用“口”，说一个一个的人用“个”。(The opposite of 有 is 没有; never put 不 before 有.)",
+      "prompt": {
+        "kind": "choice",
+        "text": "美玲给同学看全家福，先介绍爸爸。哪一句是对的？",
+        "options": [
+          "这我是的爸爸。",
+          "我的这是爸爸。",
+          "这是我的爸爸。",
+          "这是爸爸的我。"
+        ],
+        "support": {
+          "pinyin": "Měi Líng gěi tóng xué kàn quán jiā fú, xiān jiè shào bà ba. Nǎ yī jù shì duì de?",
+          "audioText": "美玲给同学看全家福，先介绍爸爸。哪一句是对的？",
+          "englishGuide": "Mei Ling shows her classmate a family photo and introduces her father first. Which sentence is correct?",
+          "glossary": [
+            {
+              "term": "全家福",
+              "pinyin": "quán jiā fú",
+              "en": "family photo"
+            },
+            {
+              "term": "介绍",
+              "pinyin": "jiè shào",
+              "en": "introduce"
+            },
+            {
+              "term": "先",
+              "pinyin": "xiān",
+              "en": "first"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian A: guna Peraturan Ringkas langkah demi langkah.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa2",
+      "role": "practice",
+      "preStep": "记住方法：说全家的人数，先说“我家有”，再说数字，最后说“口人”。",
+      "prompt": {
+        "kind": "choice",
+        "text": "志明家有 8 个人。他应该说哪一句？",
+        "options": [
+          "我家有八岁人。",
+          "我家有八口人。",
+          "我家八口有人。",
+          "我有家八口人。"
+        ],
+        "support": {
+          "pinyin": "Zhì Míng jiā yǒu 8 gè rén. Tā yīng gāi shuō nǎ yī jù?",
+          "audioText": "志明家有 8 个人。他应该说哪一句？",
+          "englishGuide": "There are 8 people in Zhi Ming’s family. Which sentence should he say?",
+          "glossary": [
+            {
+              "term": "家",
+              "pinyin": "jiā",
+              "en": "home / family"
+            },
+            {
+              "term": "人",
+              "pinyin": "rén",
+              "en": "person / people"
+            },
+            {
+              "term": "应该",
+              "pinyin": "yīng gāi",
+              "en": "should"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian A: guna Peraturan Ringkas langkah demi langkah.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa3",
+      "role": "practice",
+      "preStep": "记住方法：称呼女的家人，很多字都有“女”字旁。写之前，先想她的年纪比你大还是比你小。",
+      "prompt": {
+        "kind": "text",
+        "text": "请写出“younger sister”的中文称呼（只写两个汉字，简体、繁体或拼音都可以）：",
+        "support": {
+          "pinyin": "Qǐng xiě chū “younger sister” de Zhōng wén chēng hu (zhǐ xiě liǎng gè hàn zì, jiǎn tǐ, fán tǐ huò pīn yīn dōu kě yǐ):",
+          "audioText": "请写出“younger sister”的中文称呼（只写两个汉字，简体、繁体或拼音都可以）：",
+          "englishGuide": "Write the Chinese word for “younger sister” (two characters only; Simplified, Traditional or Pinyin are all accepted).",
+          "glossary": [
+            {
+              "term": "请写出",
+              "pinyin": "qǐng xiě chū",
+              "en": "please write"
+            },
+            {
+              "term": "称呼",
+              "pinyin": "chēng hu",
+              "en": "what we call someone"
+            },
+            {
+              "term": "汉字",
+              "pinyin": "hàn zì",
+              "en": "Chinese character"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian A: guna Peraturan Ringkas langkah demi langkah.",
+          "params": {
+            "scene": "library"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa4",
+      "role": "practice",
+      "preStep": "记住方法：先看前一句说的是谁，是男的、女的，还是动物，再选代替的字。",
+      "prompt": {
+        "kind": "choice",
+        "text": "这是我的姐姐。____读中三。空格应该填哪一个字？",
+        "options": [
+          "她",
+          "他",
+          "它"
+        ],
+        "support": {
+          "pinyin": "Zhè shì wǒ de jiě jie. ____ dú zhōng sān. Kòng gé yīng gāi tián nǎ yī gè zì?",
+          "audioText": "这是我的姐姐。____读中三。空格应该填哪一个字？",
+          "englishGuide": "This is my older sister. ____ is in Form 3. Which character goes in the blank?",
+          "glossary": [
+            {
+              "term": "空格",
+              "pinyin": "kòng gé",
+              "en": "blank"
+            },
+            {
+              "term": "应该填",
+              "pinyin": "yīng gāi tián",
+              "en": "should fill in"
+            },
+            {
+              "term": "字",
+              "pinyin": "zì",
+              "en": "character"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian A: guna Peraturan Ringkas langkah demi langkah.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa5",
+      "role": "practice",
+      "preStep": "记住方法：用手指一个一个数，“一个”数一次，“两个”数两次，别忘了说话的人。",
+      "prompt": {
+        "kind": "text",
+        "text": "阿里说：“我家有爸爸、妈妈、一个弟弟和我。”他家有几口人？（只写数目，汉字或数字都可以）",
+        "support": {
+          "pinyin": "Ā Lǐ shuō: “Wǒ jiā yǒu bà ba, mā ma, yī gè dì di hé wǒ.” Tā jiā yǒu jǐ kǒu rén? (zhǐ xiě shù mù, hàn zì huò shù zì dōu kě yǐ)",
+          "audioText": "阿里说：“我家有爸爸、妈妈、一个弟弟和我。”他家有几口人？（只写数目，汉字或数字都可以）",
+          "englishGuide": "Ali says: “In my family there are Dad, Mum, one younger brother and me.” How many people are there? (Write only the number, in characters or digits.)",
+          "glossary": [
+            {
+              "term": "几口人",
+              "pinyin": "jǐ kǒu rén",
+              "en": "how many people (in a family)"
+            },
+            {
+              "term": "数目",
+              "pinyin": "shù mù",
+              "en": "number"
+            },
+            {
+              "term": "和",
+              "pinyin": "hé",
+              "en": "and"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian A: guna Peraturan Ringkas langkah demi langkah.",
+          "params": {
+            "scene": "library"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa6",
+      "role": "practice",
+      "preStep": "记住方法：先看人数。人数不是零，用“有”；人数是零，用“有”的相反。",
+      "prompt": {
+        "kind": "choice",
+        "text": "家豪的家人表写着：哥哥 1 个，妹妹 0 个。家豪应该说哪一句？",
+        "options": [
+          "我有一个妹妹，没有哥哥。",
+          "我有一个哥哥，不有妹妹。",
+          "我没有哥哥，也没有妹妹。",
+          "我有一个哥哥，没有妹妹。"
+        ],
+        "support": {
+          "pinyin": "Jiā Háo de jiā rén biǎo xiě zhe: gē ge 1 gè, mèi mei 0 gè. Jiā Háo yīng gāi shuō nǎ yī jù?",
+          "audioText": "家豪的家人表写着：哥哥 1 个，妹妹 0 个。家豪应该说哪一句？",
+          "englishGuide": "Jia Hao’s family table says: older brothers 1, younger sisters 0. Which sentence should Jia Hao say?",
+          "glossary": [
+            {
+              "term": "家人",
+              "pinyin": "jiā rén",
+              "en": "family members"
+            },
+            {
+              "term": "表",
+              "pinyin": "biǎo",
+              "en": "table / chart"
+            },
+            {
+              "term": "写着",
+              "pinyin": "xiě zhe",
+              "en": "has written on it"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian A: guna Peraturan Ringkas langkah demi langkah.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb1",
+      "role": "practice",
+      "preStep": "想一想 (The idea): 认识家人以后，可以多说一些事情：工作、地方、年龄和爱做的事。句型是：“他是……”“他在……工作”“他……岁”“他喜欢……”。(After saying who someone is, you can say more: job, workplace, age and likes.)\n\n为什么重要 (Why it matters): 写作文《我的家人》，或者跟朋友聊天时，都会用到这些句子。(You need these sentences in a composition about your family and when you chat with friends.)\n\n例子1 (Example 1): 小慧的叔叔是记者 (reporter)。第一步，说工作，用“是”：“我叔叔是记者。”第二步，说地方，用“在……工作”：“他在报馆工作。”(Step 1: use 是 before the job. Step 2: put the place between 在 and 工作.)\n\n例子2 (Example 2): 说年龄。姑姑 27 岁。第一步，把数字写成汉字：二十七。第二步，在后面加“岁”：“我姑姑二十七岁。”年龄前面不用“是”。(Step 1: write the number in characters. Step 2: add 岁. You do not need 是 before an age.)\n\n例子3 (Example 3): 说爱做的事。先说“喜欢”，再说做什么：“姑姑喜欢下棋。”不喜欢的，在前面加“不”：“她不喜欢跑步。”(Say 喜欢 first, then the activity. Add 不 in front for “does not like”.)\n\n小心 (Watch out): “是”后面放工作，“在”后面放地方，不要换过来。认工作的词语时，看最后一个字：“师”“员”“人”“手”常常表示做这份工作的人。(是 goes with the job, 在 goes with the place. The last character of a job word often means “a person who does this”.)",
+      "prompt": {
+        "kind": "choice",
+        "text": "哪一个词语的意思是 businessman？",
+        "options": [
+          "歌手",
+          "工程师",
+          "商人",
+          "收银员"
+        ],
+        "support": {
+          "pinyin": "Nǎ yī gè cí yǔ de yì si shì businessman?",
+          "audioText": "哪一个词语的意思是 businessman？",
+          "englishGuide": "Which Chinese word means “businessman”?",
+          "glossary": [
+            {
+              "term": "哪一个",
+              "pinyin": "nǎ yī gè",
+              "en": "which one"
+            },
+            {
+              "term": "词语",
+              "pinyin": "cí yǔ",
+              "en": "word / phrase"
+            },
+            {
+              "term": "意思",
+              "pinyin": "yì si",
+              "en": "meaning"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian B: guna Peraturan Ringkas langkah demi langkah.",
+          "params": {
+            "scene": "workshop-blueprint"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb2",
+      "role": "practice",
+      "preStep": "记住方法：说一个人的工作，次序是“谁”、动词、工作。动词和英文的“is”意思一样。",
+      "prompt": {
+        "kind": "choice",
+        "text": "家豪想说：“My father is a businessman.”哪一句是对的？",
+        "options": [
+          "我爸爸在商人。",
+          "我爸爸是商人。",
+          "我爸爸商人是。",
+          "我爸爸有商人。"
+        ],
+        "support": {
+          "pinyin": "Jiā Háo xiǎng shuō: “My father is a businessman.” Nǎ yī jù shì duì de?",
+          "audioText": "家豪想说：“My father is a businessman.”哪一句是对的？",
+          "englishGuide": "Jia Hao wants to say the English sentence in the question. Which Chinese sentence is correct?",
+          "glossary": [
+            {
+              "term": "想说",
+              "pinyin": "xiǎng shuō",
+              "en": "want to say"
+            },
+            {
+              "term": "哪一句",
+              "pinyin": "nǎ yī jù",
+              "en": "which sentence"
+            },
+            {
+              "term": "对",
+              "pinyin": "duì",
+              "en": "correct"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian B: guna Peraturan Ringkas langkah demi langkah.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb3",
+      "role": "practice",
+      "preStep": "记住方法：先想这个人每天做什么，再写工作的名称。写完数一数，是不是两个汉字。",
+      "prompt": {
+        "kind": "text",
+        "text": "志明的妈妈是 doctor。请用中文写出这份工作（只写两个汉字，简体、繁体或拼音都可以）：",
+        "support": {
+          "pinyin": "Zhì Míng de mā ma shì doctor. Qǐng yòng Zhōng wén xiě chū zhè fèn gōng zuò (zhǐ xiě liǎng gè hàn zì, jiǎn tǐ, fán tǐ huò pīn yīn dōu kě yǐ):",
+          "audioText": "志明的妈妈是 doctor。请用中文写出这份工作（只写两个汉字，简体、繁体或拼音都可以）：",
+          "englishGuide": "Zhi Ming’s mother is a doctor. Write this job in Chinese (two characters only; Simplified, Traditional or Pinyin are all accepted).",
+          "glossary": [
+            {
+              "term": "这份",
+              "pinyin": "zhè fèn",
+              "en": "this (job)"
+            },
+            {
+              "term": "工作",
+              "pinyin": "gōng zuò",
+              "en": "job / work"
+            },
+            {
+              "term": "用中文",
+              "pinyin": "yòng Zhōng wén",
+              "en": "in Chinese"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian B: guna Peraturan Ringkas langkah demi langkah.",
+          "params": {
+            "scene": "library"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb4",
+      "role": "practice",
+      "preStep": "记住方法：先想做这份工作的人常常去哪里，再用“在＋地方＋工作”。",
+      "prompt": {
+        "kind": "choice",
+        "text": "志明的姐姐是护士。哪一句说她工作的地方，最合理？",
+        "options": [
+          "她在医院工作。",
+          "她在农场工作。",
+          "她在餐馆工作。",
+          "她是医院工作。"
+        ],
+        "support": {
+          "pinyin": "Zhì Míng de jiě jie shì hù shi. Nǎ yī jù shuō tā gōng zuò de dì fang, zuì hé lǐ?",
+          "audioText": "志明的姐姐是护士。哪一句说她工作的地方，最合理？",
+          "englishGuide": "Zhi Ming’s older sister is a nurse. Which sentence about where she works makes the most sense?",
+          "glossary": [
+            {
+              "term": "工作的地方",
+              "pinyin": "gōng zuò de dì fang",
+              "en": "workplace"
+            },
+            {
+              "term": "最合理",
+              "pinyin": "zuì hé lǐ",
+              "en": "makes the most sense"
+            },
+            {
+              "term": "哪一句",
+              "pinyin": "nǎ yī jù",
+              "en": "which sentence"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian B: guna Peraturan Ringkas langkah demi langkah.",
+          "params": {
+            "scene": "workshop-blueprint"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb5",
+      "role": "practice",
+      "preStep": "记住方法：几十几的数字，先写有几个十，再写“十”，最后写个位数，比如 67 写成“六十七”。",
+      "prompt": {
+        "kind": "text",
+        "text": "美玲的爸爸 43 岁。请用汉字写出他的年龄（只写三个汉字，不用写“岁”，拼音也可以）：",
+        "support": {
+          "pinyin": "Měi Líng de bà ba 43 suì. Qǐng yòng hàn zì xiě chū tā de nián líng (zhǐ xiě sān gè hàn zì, bú yòng xiě “suì”, pīn yīn yě kě yǐ):",
+          "audioText": "美玲的爸爸 43 岁。请用汉字写出他的年龄（只写三个汉字，不用写“岁”，拼音也可以）：",
+          "englishGuide": "Mei Ling’s father is 43. Write his age in Chinese characters (three characters only; you need not write suì; Pinyin is also accepted).",
+          "glossary": [
+            {
+              "term": "年龄",
+              "pinyin": "nián líng",
+              "en": "age"
+            },
+            {
+              "term": "用汉字",
+              "pinyin": "yòng hàn zì",
+              "en": "in Chinese characters"
+            },
+            {
+              "term": "不用",
+              "pinyin": "bú yòng",
+              "en": "no need to"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian B: guna Peraturan Ringkas langkah demi langkah.",
+          "params": {
+            "scene": "library"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb6",
+      "role": "practice",
+      "preStep": "记住方法：一个人常常开心地做一件事，就是他的喜好。先说人，再说喜好，最后说做什么。",
+      "prompt": {
+        "kind": "choice",
+        "text": "哥哥每天下午都开心地去打羽毛球。哪一句说得最对？",
+        "options": [
+          "哥哥打羽毛球喜欢。",
+          "哥哥在喜欢打羽毛球。",
+          "哥哥不喜欢打羽毛球。",
+          "哥哥喜欢打羽毛球。"
+        ],
+        "support": {
+          "pinyin": "Gē ge měi tiān xià wǔ dōu kāi xīn de qù dǎ yǔ máo qiú. Nǎ yī jù shuō de zuì duì?",
+          "audioText": "哥哥每天下午都开心地去打羽毛球。哪一句说得最对？",
+          "englishGuide": "Every afternoon my older brother happily goes to play badminton. Which sentence is the best?",
+          "glossary": [
+            {
+              "term": "每天下午",
+              "pinyin": "měi tiān xià wǔ",
+              "en": "every afternoon"
+            },
+            {
+              "term": "开心",
+              "pinyin": "kāi xīn",
+              "en": "happy"
+            },
+            {
+              "term": "打羽毛球",
+              "pinyin": "dǎ yǔ máo qiú",
+              "en": "play badminton"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian B: guna Peraturan Ringkas langkah demi langkah.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch1",
+      "role": "stretch",
+      "preStep": "挑战：先读完整段话，把家人一个一个写下来，再检查每个句子和这段话一样不一样。",
+      "prompt": {
+        "kind": "choice",
+        "text": "家豪说：“我家有五口人：爸爸、妈妈、姐姐、弟弟和我。姐姐在医院工作。”哪一句是对的？",
+        "options": [
+          "家豪没有姐姐。",
+          "家豪家有四口人。",
+          "家豪没有哥哥。",
+          "家豪的姐姐在学校工作。"
+        ],
+        "support": {
+          "pinyin": "Jiā Háo shuō: “Wǒ jiā yǒu wǔ kǒu rén: bà ba, mā ma, jiě jie, dì di hé wǒ. Jiě jie zài yī yuàn gōng zuò.” Nǎ yī jù shì duì de?",
+          "audioText": "家豪说：“我家有五口人：爸爸、妈妈、姐姐、弟弟和我。姐姐在医院工作。”哪一句是对的？",
+          "englishGuide": "Jia Hao says: “There are five people in my family: Dad, Mum, my older sister, my younger brother and me. My older sister works in a hospital.” Which sentence is true?",
+          "glossary": [
+            {
+              "term": "医院",
+              "pinyin": "yī yuàn",
+              "en": "hospital"
+            },
+            {
+              "term": "工作",
+              "pinyin": "gōng zuò",
+              "en": "work"
+            },
+            {
+              "term": "哪一句",
+              "pinyin": "nǎ yī jù",
+              "en": "which sentence"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Cabaran: ambil masa dan semak setiap langkah.",
+          "params": {
+            "scene": "timeline-scroll"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch2",
+      "role": "stretch",
+      "preStep": "挑战：先看是儿子还是女儿，再比一比两个人的年龄，最后写称呼。",
+      "prompt": {
+        "kind": "text",
+        "text": "我十三岁。小强是我妈妈的儿子（son），今年八岁。他是我的什么人？（只写两个汉字，简体、繁体或拼音都可以）",
+        "support": {
+          "pinyin": "Wǒ shí sān suì. Xiǎo Qiáng shì wǒ mā ma de ér zi (son), jīn nián bā suì. Tā shì wǒ de shén me rén? (zhǐ xiě liǎng gè hàn zì, jiǎn tǐ, fán tǐ huò pīn yīn dōu kě yǐ)",
+          "audioText": "我十三岁。小强是我妈妈的儿子（son），今年八岁。他是我的什么人？（只写两个汉字，简体、繁体或拼音都可以）",
+          "englishGuide": "I am 13. Xiao Qiang is my mother’s son and he is 8 this year. How is he related to me? (two characters only; Simplified, Traditional or Pinyin are all accepted)",
+          "glossary": [
+            {
+              "term": "儿子",
+              "pinyin": "ér zi",
+              "en": "son"
+            },
+            {
+              "term": "什么人",
+              "pinyin": "shén me rén",
+              "en": "who / what relation"
+            },
+            {
+              "term": "今年",
+              "pinyin": "jīn nián",
+              "en": "this year"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Cabaran: ambil masa dan semak setiap langkah.",
+          "params": {
+            "scene": "library"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch3",
+      "role": "stretch",
+      "preStep": "挑战：资料卡有三样资料，每一样用不同的句型。一样一样检查，不要急。",
+      "prompt": {
+        "kind": "choice",
+        "text": "资料卡写着：妈妈｜41 岁｜商人｜爱好：唱歌。哪一句介绍是对的？",
+        "options": [
+          "我妈妈十四岁，是商人，喜欢唱歌。",
+          "我妈妈四十一岁，是商人，喜欢唱歌。",
+          "我妈妈四十一岁，在商人，喜欢唱歌。",
+          "我妈妈四十一口，是商人，喜欢唱歌。"
+        ],
+        "support": {
+          "pinyin": "Zī liào kǎ xiě zhe: mā ma | 41 suì | shāng rén | ài hào: chàng gē. Nǎ yī jù jiè shào shì duì de?",
+          "audioText": "资料卡写着：妈妈｜41 岁｜商人｜爱好：唱歌。哪一句介绍是对的？",
+          "englishGuide": "The information card says: Mother | 41 years old | businesswoman | hobby: singing. Which introduction is correct?",
+          "glossary": [
+            {
+              "term": "资料卡",
+              "pinyin": "zī liào kǎ",
+              "en": "information card"
+            },
+            {
+              "term": "介绍",
+              "pinyin": "jiè shào",
+              "en": "introduction"
+            },
+            {
+              "term": "唱歌",
+              "pinyin": "chàng gē",
+              "en": "sing"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Cabaran: ambil masa dan semak setiap langkah.",
+          "params": {
+            "scene": "timeline-scroll"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz1",
+      "role": "transfer",
+      "preStep": "生活应用：先想清楚你要知道什么，再读每个问题，看问题词合不合适。",
+      "prompt": {
+        "kind": "choice",
+        "text": "休息时，你想知道新朋友家里有多少人。你应该问哪一句？",
+        "options": [
+          "你家有几口人？",
+          "你家在哪里？",
+          "你今年几岁？",
+          "你家人喜欢什么？"
+        ],
+        "support": {
+          "pinyin": "Xiū xi shí, nǐ xiǎng zhī dào xīn péng you jiā li yǒu duō shǎo rén. Nǐ yīng gāi wèn nǎ yī jù?",
+          "audioText": "休息时，你想知道新朋友家里有多少人。你应该问哪一句？",
+          "englishGuide": "At recess, you want to know how many people there are in your new friend’s family. Which question should you ask?",
+          "glossary": [
+            {
+              "term": "休息",
+              "pinyin": "xiū xi",
+              "en": "recess / rest"
+            },
+            {
+              "term": "想知道",
+              "pinyin": "xiǎng zhī dào",
+              "en": "want to know"
+            },
+            {
+              "term": "多少",
+              "pinyin": "duō shǎo",
+              "en": "how many"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Kuiz: guna apa yang anda pelajari dalam situasi baharu.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz2",
+      "role": "transfer",
+      "preStep": "生活应用：介绍家人时，先说是谁，再说年龄。写下来的字也要合适。",
+      "prompt": {
+        "kind": "choice",
+        "text": "家长日，奶奶（68 岁）陪你去学校。你写卡片介绍奶奶，哪一个写得对？",
+        "options": [
+          "这是我的奶奶。他六十八岁。",
+          "这是我的奶奶。她六十八口。",
+          "这我的是奶奶。她六十八岁。",
+          "这是我的奶奶。她六十八岁。"
+        ],
+        "support": {
+          "pinyin": "Jiā zhǎng rì, nǎi nai (68 suì) péi nǐ qù xué xiào. Nǐ xiě kǎ piàn jiè shào nǎi nai, nǎ yī gè xiě de duì?",
+          "audioText": "家长日，奶奶（68 岁）陪你去学校。你写卡片介绍奶奶，哪一个写得对？",
+          "englishGuide": "On Parents’ Day your grandmother (68 years old) goes to school with you. You write a card to introduce her. Which one is written correctly?",
+          "glossary": [
+            {
+              "term": "家长日",
+              "pinyin": "jiā zhǎng rì",
+              "en": "Parents’ Day"
+            },
+            {
+              "term": "陪",
+              "pinyin": "péi",
+              "en": "go along with"
+            },
+            {
+              "term": "卡片",
+              "pinyin": "kǎ piàn",
+              "en": "card"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Kuiz: guna apa yang anda pelajari dalam situasi baharu.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz3",
+      "role": "transfer",
+      "preStep": "生活应用：看一个人在哪里、做什么事，就可以知道他的工作。",
+      "prompt": {
+        "kind": "text",
+        "text": "叔叔每天在餐馆煮菜给客人吃。叔叔的工作是什么？（只写两个汉字，简体、繁体或拼音都可以）",
+        "support": {
+          "pinyin": "Shū shu měi tiān zài cān guǎn zhǔ cài gěi kè rén chī. Shū shu de gōng zuò shì shén me? (zhǐ xiě liǎng gè hàn zì, jiǎn tǐ, fán tǐ huò pīn yīn dōu kě yǐ)",
+          "audioText": "叔叔每天在餐馆煮菜给客人吃。叔叔的工作是什么？（只写两个汉字，简体、繁体或拼音都可以）",
+          "englishGuide": "Uncle cooks food for customers in a restaurant every day. What is his job? (two characters only; Simplified, Traditional or Pinyin are all accepted)",
+          "glossary": [
+            {
+              "term": "餐馆",
+              "pinyin": "cān guǎn",
+              "en": "restaurant"
+            },
+            {
+              "term": "煮菜",
+              "pinyin": "zhǔ cài",
+              "en": "cook dishes"
+            },
+            {
+              "term": "客人",
+              "pinyin": "kè rén",
+              "en": "customer / guest"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Kuiz: guna apa yang anda pelajari dalam situasi baharu.",
+          "params": {
+            "scene": "workshop-blueprint"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz4",
+      "role": "transfer",
+      "preStep": "生活应用：回答以前，先听清楚问题问的是哪一样：工作、年龄还是人数。",
+      "prompt": {
+        "kind": "choice",
+        "text": "在食堂，同学问你：“你哥哥做什么工作？”哪一个回答最合适？",
+        "options": [
+          "他十九岁。",
+          "他喜欢看书。",
+          "他是司机。",
+          "他有一个女儿。"
+        ],
+        "support": {
+          "pinyin": "Zài shí táng, tóng xué wèn nǐ: “Nǐ gē ge zuò shén me gōng zuò?” Nǎ yī gè huí dá zuì hé shì?",
+          "audioText": "在食堂，同学问你：“你哥哥做什么工作？”哪一个回答最合适？",
+          "englishGuide": "At the canteen a classmate asks you: “What does your older brother do for work?” Which answer fits best?",
+          "glossary": [
+            {
+              "term": "食堂",
+              "pinyin": "shí táng",
+              "en": "canteen"
+            },
+            {
+              "term": "回答",
+              "pinyin": "huí dá",
+              "en": "answer"
+            },
+            {
+              "term": "最合适",
+              "pinyin": "zuì hé shì",
+              "en": "fits best"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Kuiz: guna apa yang anda pelajari dalam situasi baharu.",
+          "params": {
+            "scene": "clock-club"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "tb1",
+      "role": "transfer",
+      "preStep": "回想今天学的两部分：怎样说家里有什么人，怎样说家人的工作、年龄和喜好。",
+      "prompt": {
+        "kind": "reflection",
+        "text": "用你自己的话说一说：怎样用中文介绍你的家人？",
+        "clarification": "说一说你会用哪些句型，还有哪些字要小心用。用中文、英文或马来文说都可以。",
+        "support": {
+          "pinyin": "Yòng nǐ zì jǐ de huà shuō yī shuō: zěn yàng yòng Zhōng wén jiè shào nǐ de jiā rén?",
+          "audioText": "用你自己的话说一说：怎样用中文介绍你的家人？",
+          "englishGuide": "Explain in your own words how to introduce your family in Chinese.",
+          "glossary": [
+            {
+              "term": "用你自己的话",
+              "pinyin": "yòng nǐ zì jǐ de huà",
+              "en": "in your own words"
+            },
+            {
+              "term": "介绍",
+              "pinyin": "jiè shào",
+              "en": "introduce"
+            },
+            {
+              "term": "家人",
+              "pinyin": "jiā rén",
+              "en": "family members"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Ajar semula: terangkan dengan perkataan anda sendiri.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "rv1",
+      "role": "retention",
+      "preStep": "复习：先看是爸爸那边还是妈妈那边的长辈，再看是男的还是女的，然后写出称呼。",
+      "prompt": {
+        "kind": "text",
+        "text": "他七十一岁，喜欢看报纸，是我爸爸的爸爸。我叫他什么？（只写两个汉字，简体、繁体或拼音都可以）",
+        "support": {
+          "pinyin": "Tā qī shí yī suì, xǐ huan kàn bào zhǐ, shì wǒ bà ba de bà ba. Wǒ jiào tā shén me? (zhǐ xiě liǎng gè hàn zì, jiǎn tǐ, fán tǐ huò pīn yīn dōu kě yǐ)",
+          "audioText": "他七十一岁，喜欢看报纸，是我爸爸的爸爸。我叫他什么？（只写两个汉字，简体、繁体或拼音都可以）",
+          "englishGuide": "He is 71 and likes reading the newspaper. He is my father’s father. What do I call him? (two characters only; Simplified, Traditional or Pinyin are all accepted)",
+          "glossary": [
+            {
+              "term": "看报纸",
+              "pinyin": "kàn bào zhǐ",
+              "en": "read the newspaper"
+            },
+            {
+              "term": "叫",
+              "pinyin": "jiào",
+              "en": "call"
+            },
+            {
+              "term": "什么",
+              "pinyin": "shén me",
+              "en": "what"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Ulang kaji: ingat semula Bahagian A dan Bahagian B.",
+          "params": {
+            "scene": "library"
+          }
+        }
+      }
+    }
+  ]
+}
