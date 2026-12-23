@@ -2741,7 +2741,7 @@ Object.assign(R22_TYPED,{
     wu2:[[['Wednesday','wednesday','Wed'],['Monday','Thursday','Tuesday']],[['Sunday','sunday.'],['Friday','Monday']],[['Friday',"it's Friday"],['Wednesday','Saturday']]],
     pa2:[[['half past seven','Half past seven','seven thirty','half past seven.'],['half past eight','7:30','a quarter past seven']],[['half past four','four thirty','four-thirty'],['half past five','half to four']],[['half past ten','ten thirty','it is half past ten'],['half past eleven','10.30']]],
     pa4:[[['nine','9','a quarter to nine'],['eight','8','fifteen']],[['eleven','11'],['ten','10']],[['five','Five'],['four','4']]],
-    pb2:[[["don't play",'don’t play','do not play'],["doesn't play",'not play',"don't plays",'dont play']],[["doesn't drink",'does not drink'],["don't drink","doesn't drinks",'not drink']],[["doesn't open",'doesn’t open'],["don't open","isn't open"]]],
+    pb2:[[["don't play",'don’t play','do not play'],["doesn't play",'not play',"don't plays",'dont play']],[["doesn't drink",'does not drink'],["don't drink","doesn't drinks",'not drink']],[["doesn't sell",'doesn’t sell','does not sell','does not sell fish'],["don't sell","isn't sell","doesn't sells",'doesnt sell','not sell']]],
     pb3:[[["doesn't",'doesn’t','does not',"No, he doesn't."],["don't",'does',"isn't"]],[["don't",'do not'],["doesn't",'do',"aren't"]],[["doesn't",'does not'],["don't","isn't"]]],
     pb5:three([['has to','Has to'],['have to','had to','has','must']]),
     ch2:[[['What time does Ali get up?','what time does ali get up','What time does he get up?'],['What time Ali gets up?','What time does Ali gets up?','What time do Ali get up?']],[['What time does Aisyah go to bed?','What time does she go to bed?'],['What time does Aisyah goes to bed?','What time is Aisyah go to bed?']],[['What time does the film start?','What time does it start?'],['What time the film starts?','What time do the film start?']]],
@@ -2887,4 +2887,33 @@ for(const [who,main,second] of [['john','j_math','j_eng'],['joseph','s_math','s_
   assert.deepEqual(fresh.map(s=>s.lesson).filter((x,i,a)=>x!==a[i-1]),[`${main}_02`,`${second}_02`])
   assert.equal(new Set(fresh.map(s=>s.lesson+s.q)).size,46,'23 new questions in each lesson, none twice')
   assert.equal(fresh.length,46)
+})
+// R23 re-check: three text faults the independent review found.
+test('R23 no library line or reading card gives an answer of its own lesson, ignoring case and punctuation',async()=>{
+  const {libraryFor}=await import('../backend/src/library.ts'), {LESSON_EXAMPLES}=await import('../backend/src/reading-examples.ts')
+  const plain=s=>` ${s.normalize('NFKC').toLowerCase().replace(/[\u2018\u2019']/g,'').replace(/[^\p{L}\p{M}\p{N}\/]+/gu,' ').trim()} `
+  const strings=o=>typeof o==='string'?[o]:Object.values(o).flatMap(strings), out=[]
+  for(const id of R23){
+    const {l,p}=pairs.find(x=>x.l.lessonId===id)
+    // The book title is left out: "Year 4" there is not a give-away.
+    const {id:_i,lessonIds:_l,yearLevel:_y,textbookRef:_t,...entry}=libraryFor(l.yearLevel).entries.find(e=>e.lessonIds.includes(id))
+    const answers=new Set(p.questions.flatMap(k=>[k,...k.retryVariants].flatMap(v=>v.acceptedAnswers)).filter(a=>a!=='open_reflection').map(plain))
+    for(const line of strings([entry,LESSON_EXAMPLES[id]])) for(const a of answers) if(plain(line).includes(a)) out.push(`${id}: "${a.trim()}" in "${line}"`)
+  }
+  assert.deepEqual(out,[])
+})
+test('R23 j_math_02 card "Fill the Wholes": the parts left over keep their size',async()=>{
+  const {LESSON_EXAMPLES}=await import('../backend/src/reading-examples.ts')
+  const card=LESSON_EXAMPLES.j_math_02.cards.find(c=>c.angle==='Fill the Wholes')
+  assert.match(card.readExample,/^Ninths: .* stay as ninths\.$/)
+  assert.doesNotMatch(card.readExample,/tenths/)
+})
+test('R23 j_eng_02 pb2: the verb in brackets is never also an adjective, so only do/does + not + verb is right',()=>{
+  const {l,p}=pairs.find(x=>x.l.lessonId==='j_eng_02'), k=p.questions.find(q=>q.questionId==='pb2')
+  const adjectives=['open','close','clean','dry','empty','warm','cool','free','clear','quiet']   // "The shop is not open" is good English
+  for(const v of [{prompt:l.questions.find(q=>q.questionId==='pb2').prompt,acceptedAnswers:k.acceptedAnswers},...k.retryVariants]){
+    const verb=v.prompt.text.match(/\(not (\w+)\)/)[1]
+    assert.ok(!adjectives.includes(verb),v.prompt.text)
+    for(const a of v.acceptedAnswers) assert.match(a,new RegExp(`^(don['’]t|doesn['’]t|do not|does not) ${verb}\\b`),a)
+  }
 })

@@ -73,7 +73,7 @@ const ENTRIES: TextbookEntry[] = [
       'A mixed number is a whole number together with a proper fraction.'
     ],
     examples: [
-      'To compare tenths with fifths, change the fifths into tenths first.',
+      'To compare sixths with halves, change the halves into sixths first.',
       'A ruler shows a mixed number when something is longer than 1 whole unit but does not reach the next one.'
     ],
     glossary: [

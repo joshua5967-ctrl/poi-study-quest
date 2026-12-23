@@ -1349,56 +1349,56 @@
           "variantId": "pb2_v2",
           "prompt": {
             "kind": "text",
-            "text": "Finish the sentence about a shop: \"This shop ____ early.\" (not open) Use the present simple. Type two or three words."
+            "text": "Finish the sentence about a shop: \"This shop ____ fish.\" (not sell) Use the present simple. Type two or three words."
           },
           "acceptedAnswers": [
-            "doesn't open",
-            "doesn’t open",
-            "does not open",
-            "doesn't open.",
-            "doesn’t open.",
-            "does not open.",
-            "doesn't open early",
-            "doesn’t open early",
-            "does not open early"
+            "doesn't sell",
+            "doesn’t sell",
+            "does not sell",
+            "doesn't sell.",
+            "doesn’t sell.",
+            "does not sell.",
+            "doesn't sell fish",
+            "doesn’t sell fish",
+            "does not sell fish"
           ],
           "misconceptions": [
             {
               "misconceptionId": "wrong_helper",
               "match": [
-                "don't open",
-                "don’t open",
-                "do not open"
+                "don't sell",
+                "don’t sell",
+                "do not sell"
               ]
             },
             {
               "misconceptionId": "extra_s",
               "match": [
-                "doesn't opens",
-                "doesn’t opens",
-                "does not opens",
-                "don't opens",
-                "don’t opens"
+                "doesn't sells",
+                "doesn’t sells",
+                "does not sells",
+                "don't sells",
+                "don’t sells"
               ]
             },
             {
               "misconceptionId": "no_helper",
               "match": [
-                "not open",
-                "not opens",
-                "no open",
-                "isn't opening",
-                "isn’t opening",
-                "is not opening",
-                "is not open",
-                "isn't open",
-                "isn’t open"
+                "not sell",
+                "not sells",
+                "no sell",
+                "isn't selling",
+                "isn’t selling",
+                "is not selling",
+                "is not sell",
+                "isn't sell",
+                "isn’t sell"
               ]
             },
             {
               "misconceptionId": "apostrophe",
               "match": [
-                "doesnt open"
+                "doesnt sell"
               ]
             },
             {

@@ -137,7 +137,7 @@ export const LESSON_EXAMPLES:Record<string,LessonExampleSet>={
       {
         angle:'Make the Parts the Same Size',
         readCue:'Look at the bottom numbers first. If they are different, change them to match.',
-        readExample:'Fifths and tenths: cut each fifth in half, and now both are tenths.',
+        readExample:'Halves and sixths: cut each half into 3 equal parts, and now both are sixths.',
         pictureCue:'Picture same-size chocolate bars cut in different ways.',
         pictureExample:'🍫 Cut all the bars into pieces of the same size, then count the pieces.',
         tellCue:'Say it in one simple sentence.',
@@ -146,7 +146,7 @@ export const LESSON_EXAMPLES:Record<string,LessonExampleSet>={
       {
         angle:'Fill the Wholes',
         readCue:'Ask: how many parts make one whole? Fill as many wholes as you can.',
-        readExample:'Ninths: every 9 parts fill one whole, and the parts left over stay as tenths.',
+        readExample:'Ninths: every 9 parts fill one whole, and the parts left over stay as ninths.',
         pictureCue:'Picture filling egg trays one at a time.',
         pictureExample:'🥚 Full trays are the whole number. The tray that is not full is the fraction.',
         tellCue:'Say it in one simple sentence.',
