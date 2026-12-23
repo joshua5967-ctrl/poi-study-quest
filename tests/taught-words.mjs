@@ -39,3 +39,19 @@ export const TAUGHT={
     ...t('the reasons the lesson teaches','Perbezaan pemilihan sumber, sudut pandangan dan tujuan penulisan')},
   s_sej_02:t('the main idea the tutor card teaches','pa1#0:reworded','pa1#1:reworded','pb1#0:reworded')
 }
+// Words that another lesson of the same subject and year may show, on its library page or reading cards.
+// They are kept apart from TAUGHT, so the lesson's own page is still checked for them.
+export const TAUGHT_ELSEWHERE={
+  j_zh_02:{...t('chapter 1 school words; the warm-up asks for them again','学校','食堂'),
+    ...t('coincidence: a pinyin note, or one character inside another word, not a direction','ch2#1:answer','ch2#2:answer')},
+  j_sci_02:t('the senses chapter 1 teaches; the warm-up asks for them again','ears','eyes'),
+  j_eng_01:t('grammar word: the question helper in chapter 2, not the action in this question','does'),
+  j_eng_02:t('coincidence: a textbook page number','pa4#2:answer'),
+  j_bm_01:t('common word in a sentence about objects; the line does not say that a ball is round','bola'),
+  s_bm_02:t('very common word inside explanations; the line does not say what it is for','atau'),
+  s_geo_02:t('compass directions chapter 1 teaches; the questions ask where a place is','pa3#0:answer','pa3#1:answer','pa3#2:answer','pb3#0:answer','pb3#1:answer','pb3#2:answer'),
+  s_zh_02:{...t('chapter 1 self-introduction words; the warm-up asks for them again','爱好','今年'),
+    ...t('coincidence: the 6 in Saturday, the question counts people','pa5#2:answer')},
+  s_sej_02:{...t('method name chapter 1 teaches; the warm-up asks for it again','arkeologi'),
+    ...t('coincidence: the numbers of the years go up, the question is about the sea level','qz2#0:answer','qz2#1:answer','qz2#2:answer')}
+}

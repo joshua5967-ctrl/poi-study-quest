@@ -102,7 +102,7 @@ const ENTRIES: TextbookEntry[] = [
       'Always change ONLY ONE manipulated variable at a time so the test stays fair.'
     ],
     examples: [
-      'Observation: The bread has green spots. Inference: The bread was kept for too long.',
+      'Observation: The torch light is dim. Inference: The batteries are weak.',
       'Testing sunlight on plant growth → Manipulated: amount of sunlight; Constant: type of plant, pot size, amount of water; Responding: height of plant.'
     ],
     keywords: ['science', 'observation', 'inference', 'variable', 'manipulated', 'responding', 'constant', 'fair test', 'predict', 'classify']
@@ -149,7 +149,7 @@ const ENTRIES: TextbookEntry[] = [
     keyPoints: [
       'School places & items: 学校 (xué xiào = school), 课室 / 教室 (kè shì / jiào shì = classroom), 图书馆 (tú shū guǎn = library), 食堂 (shí táng = canteen), 书包 (shū bāo = schoolbag).',
       'People at school: 老师 (lǎo shī = teacher), 朋友 (péng you = friend).',
-      'Basic sentence pattern: Subject + 在 (zài, at) + Place + Action (e.g. 我在公园跑步 = I run in the park).',
+      'Basic sentence pattern: Subject + 在 (zài, at) + Place + Action (e.g. 我在海边玩 = I play at the beach).',
       'Stroke order rules: top to bottom, left to right, horizontal before vertical, outside before inside, close the box last.'
     ],
     examples: [
@@ -184,7 +184,7 @@ const ENTRIES: TextbookEntry[] = [
       '附近有… means there is one nearby; 附近没有… means there is none.'
     ],
     examples: [
-      '猫在桌子下面。(The cat is under the table.)',
+      '猫在床下面。(The cat is under the bed.)',
       '球在盒子里面。(Qiú zài hézi lǐmian. — The ball is inside the box.)'
     ],
     glossary: [

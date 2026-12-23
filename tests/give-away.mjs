@@ -22,6 +22,12 @@ const SMALL=new Set('this that these those with from have what which when where 
 const words=s=>new Set((plain(s).match(/[\p{L}\p{M}]{4,}/gu)??[]).filter(w=>!SMALL.has(w)))
 const textOf=a=>typeof a==='string'?a:a.simplified
 
+// The library pages and reading cards of the other lessons of the same subject and year. The app shows those too.
+export function otherPages(l){
+  const all=libraryFor(l.yearLevel).entries, own=all.find(e=>e.lessonIds.includes(l.lessonId))
+  if(!own)return []
+  return all.filter(e=>e!==own&&e.subject===own.subject).flatMap(({id,lessonIds,yearLevel,textbookRef,...entry})=>strings([entry,lessonIds.map(i=>LESSON_EXAMPLES[i])]))
+}
 // `lines` replaces the lesson's own library page and cards, so a test can try a single line.
 export function giveAways(l,p,taught=[],lines){
   const found=libraryFor(l.yearLevel).entries.find(e=>e.lessonIds.includes(l.lessonId))

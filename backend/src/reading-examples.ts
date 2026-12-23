@@ -297,27 +297,27 @@ export const LESSON_EXAMPLES:Record<string,LessonExampleSet>={
       {
         angle:'Two Characters = One Place',
         readCue:'Join two small Chinese words to make a place name.',
-        readExample:'公 (public) + 园 (garden) = 公园 (gōng yuán · park)',
-        pictureCue:'Picture kids playing on a park slide.',
-        pictureExample:'🛝 A big garden open to everyone = 公园 (park)!',
+        readExample:'山 (mountain) + 洞 (hole) = 山洞 (shān dòng · cave)',
+        pictureCue:'Picture a dark hole in the side of a mountain.',
+        pictureExample:'🦇 A hole in a mountain where bats sleep = 山洞 (cave)!',
         tellCue:'Say it in one simple sentence.',
-        tellExample:'"Two Chinese characters join together to name a place, like 公园 for park."'
+        tellExample:'"Two Chinese characters join together to name a place, like 山洞 for cave."'
       },
       {
         angle:'Clue Inside the Word',
         readCue:'Spot the key character that gives the meaning.',
-        readExample:'书 (book) + 店 (shop) = 书店 (shū diàn · bookshop)',
-        pictureCue:'Picture shelves full of storybooks in a shop.',
-        pictureExample:'📚 See the word 书 (book) + 店 (shop)? That means a bookshop!',
+        readExample:'竹 (bamboo) + 林 (forest) = 竹林 (zhú lín · bamboo forest)',
+        pictureCue:'Picture tall green bamboo all around you.',
+        pictureExample:'🎋 See the word 竹 (bamboo) + 林 (forest)? That means a bamboo forest!',
         tellCue:'Say it in one simple sentence.',
         tellExample:'"Looking at each character helps us guess what the place word means."'
       },
       {
         angle:'Everyday Signboard',
         readCue:'Read the pair of characters out loud with Pinyin.',
-        readExample:'医 (doctor) + 院 (building) = 医院 (yī yuàn · hospital)',
-        pictureCue:'Picture a big building with a red cross sign.',
-        pictureExample:'🏥 The building where doctors help sick people is 医院 (hospital).',
+        readExample:'鞋 (shoe) + 店 (shop) = 鞋店 (xié diàn · shoe shop)',
+        pictureCue:'Picture a shop window full of shoes.',
+        pictureExample:'👟 The shop where people buy new shoes is 鞋店 (shoe shop).',
         tellCue:'Say it in one simple sentence.',
         tellExample:'"Matching the character meaning to a picture helps me remember Chinese words."'
       }
@@ -338,9 +338,9 @@ export const LESSON_EXAMPLES:Record<string,LessonExampleSet>={
       {
         angle:'Where Is It?',
         readCue:'Say the thing, then 在, then the other thing, then the position word.',
-        readExample:'猫在桌子下面。(The cat is under the table.)',
-        pictureCue:'Picture a cat hiding under a table.',
-        pictureExample:'🐱 Cat + 在 + table + under: the position word comes last.',
+        readExample:'猫在床下面。(The cat is under the bed.)',
+        pictureCue:'Picture a cat hiding under a bed.',
+        pictureExample:'🐱 Cat + 在 + bed + under: the position word comes last.',
         tellCue:'Say it in one simple sentence.',
         tellExample:'"In Chinese, the position word comes at the end."'
       },

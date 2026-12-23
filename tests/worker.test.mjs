@@ -2992,6 +2992,25 @@ test('R24 every allowed word has a reason and is really needed',async()=>{
   }
   assert.deepEqual(spare,[])
 })
+// R24 fix: a page of another chapter gives a question away just as well as the lesson's own page.
+test('R24 no other page of the same subject gives a question away',async()=>{
+  const {giveAways,otherPages}=await import('./give-away.mjs'), {TAUGHT,TAUGHT_ELSEWHERE}=await import('./taught-words.mjs'), out=[], spare=[]
+  for(const {l,p} of pairs){
+    const lines=otherPages(l), own=Object.keys(TAUGHT[l.lessonId]??{}), more=TAUGHT_ELSEWHERE[l.lessonId]??{}
+    for(const g of giveAways(l,p,[...own,...Object.keys(more)],lines)) out.push(`${l.lessonId} ${g.at} (${g.how}) "${g.answer}" in "${g.line}"`)
+    for(const [w,why] of Object.entries(more)){
+      assert.ok(why.length>15,`${l.lessonId} ${w}`)
+      if(!giveAways(l,p,[...own,...Object.keys(more).filter(x=>x!==w)],lines).length) spare.push(`${l.lessonId} ${w}`)
+    }
+  }
+  assert.deepEqual(out,[])
+  assert.deepEqual(spare,[],'every allowed word is really needed')
+})
+test('R24 the science skills example uses no situation from a question',async()=>{
+  const {libraryFor}=await import('../backend/src/library.ts'), page=libraryFor('Standard 4').entries.find(e=>e.lessonIds.includes('j_sci_01'))
+  const asked=JSON.stringify(pairs.filter(x=>x.l.subject===page.subject&&x.l.yearLevel==='Standard 4').map(x=>x.p)).toLowerCase(), line=page.examples[0].toLowerCase()
+  for(const w of ['bread','green spots','torch','batteries']) assert.equal(line.includes(w)&&asked.includes(w),false,w)
+})
 // R24: Joseph's Tuesday 29 December.
 for(const finished of [true,false]) test(`R24 Tuesday 29 December for Joseph, Bahasa Melayu chapter 1 ${finished?'finished: chapter 2 is served in full':'unfinished: the rest of chapter 1 is served and chapter 2 waits'}`,async t=>{
   const {env,get,passTb}=fixture(t)
