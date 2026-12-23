@@ -2777,3 +2777,13 @@ test('R22 two overdue reviews of one chapter are asked on two different days, no
   assert.equal(await reviewsOn(tue+14*86400),1,'the last one the week after')
   assert.equal(await reviewsOn(tue+21*86400),0,'then the chapter is done')
 })
+// R22 re-check: "berwarna" is itself a beR- verb, so it can't stand in a wrong option of "which sentence has a verb?".
+test('R22 j_bm_02 pb1: only the right option has a verb, on the base question and both retries',()=>{
+  const {l,p}=pairs.find(x=>x.l.lessonId==='j_bm_02'), q=l.questions.find(x=>x.questionId==='pb1'), k=p.questions.find(x=>x.questionId==='pb1')
+  // A word with a verb prefix (beR-, meN-, teR-, di-) that is not a plain root or noun.
+  const hasVerb=s=>s.toLowerCase().split(/[^a-z]+/).some(w=>/^(ber|me|ter|di)[a-z]{4,}$/.test(w) && !['merah','meja','berat','besar'].includes(w))
+  for(const v of [{prompt:q.prompt,acceptedAnswers:k.acceptedAnswers},...k.retryVariants])
+    assert.deepEqual(v.prompt.options.filter(hasVerb),v.acceptedAnswers,v.prompt.text)
+  const shown=q.prompt.options.filter(o=>!k.acceptedAnswers.includes(o))
+  assert.deepEqual(k.rescueCards.flatMap(c=>c.match).filter(m=>!shown.includes(m)),[],'every listed mistake is an option on screen')
+})
