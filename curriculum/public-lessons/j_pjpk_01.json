@@ -141,7 +141,7 @@
           "kind": "context-scene",
           "caption": "Pemanas minda: ingat apa yang kamu sudah tahu.",
           "params": {
-            "scene": "canteen"
+            "scene": "classroom"
           }
         }
       }
@@ -368,7 +368,7 @@
           "kind": "context-scene",
           "caption": "Bahagian A: bersenam dan bermain dengan selamat.",
           "params": {
-            "scene": "canteen"
+            "scene": "school"
           }
         }
       }
@@ -835,7 +835,7 @@
           "kind": "context-scene",
           "caption": "Kuiz: gunakan ilmu ini dalam situasi harian.",
           "params": {
-            "scene": "school"
+            "scene": "clock-club"
           }
         }
       }

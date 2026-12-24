@@ -3166,3 +3166,47 @@ for(const who of ['john','joseph']) for(const friday of [true,false]) test(`R25 
   }
   console.log(`# R25 ${who} Friday ${friday?'finished':'skipped'}: Wed 30 = ${days[30].length} questions, Thu 31 = ${days[31].length} questions`)
 })
+
+// R25 fix: a question's picture must not show its answer or go against its text. Each scene always draws the same thing.
+const pictureFaults=l=>{
+  const {p}=pairs.find(x=>x.l.lessonId===l.lessonId), out=[]
+  // What the drawing gives away when it is the answer.
+  const SHOWS={school:/bangunan|rumah|sekolah|roof|house|building/i,canteen:/minum|meneguk|telur|\begg|plate|cup/i,
+    'workshop-blueprint':/rectangle/i,classroom:/rectangle/i,'mini-builder':/\bsquare|\bcube/i,'habit-loop':/\bwin/i}
+  // Words in the question that the drawing goes against. For the plate the options count too: it would point to a wrong one.
+  const AGAINST={
+    'clock-club':/pukul|o'clock|\b[ap]\.m\.|\d[:.]\d\d|hari kemudian|几点/i,          // the hands always show 3:00
+    school:/tingkat|rumah pangsa|di atas bumbung|retak|square|corner/i,              // one low house, nothing on the roof, no cracks, square windows
+    canteen:/telur|\begg/i,                                                          // the plate looks like a fried egg
+    'habit-loop':/match|perlawanan/i}                                                // it says "Win"
+  for(const q of l.questions){
+    const v=q.prompt.visual, scene=v?.params?.scene
+    if(q.prompt.kind==='reflection') continue
+    const right=p.questions.find(k=>k.questionId===q.questionId).acceptedAnswers.map(a=>typeof a==='string'?a:a.simplified)
+    if(right.some(a=>SHOWS[scene]?.test(a))) out.push(`${l.lessonId} ${q.questionId}: ${scene} shows the answer`)
+    if(AGAINST[scene]?.test([q.prompt.text,...(scene==='canteen'?q.prompt.options??[]:[])].join(' | '))) out.push(`${l.lessonId} ${q.questionId}: ${scene} does not fit the text`)
+  }
+  return out
+}
+test('R25 no picture in the four new lessons shows the answer or goes against the question',async()=>{
+  assert.deepEqual(R25.flatMap(id=>pictureFaults(pairs.find(x=>x.l.lessonId===id).l)),[])
+  // The check itself finds each picture the review reported.
+  for(const [id,q,scene] of [['j_rbt_02','pa1','workshop-blueprint'],['j_pjpk_01','qz3','school'],['s_eng_02','pa3','clock-club'],['s_eng_02','ch3','clock-club'],['j_moral_01','pb3','clock-club'],['j_moral_01','ch3','clock-club']]){
+    const l=structuredClone(pairs.find(x=>x.l.lessonId===id).l)
+    l.questions.find(x=>x.questionId===q).prompt.visual.params.scene=scene
+    assert.equal(pictureFaults(l).length,1,`${id} ${q} ${scene}`)
+  }
+  // Retries never show a picture, so only the first question needs the check.
+  const seed=await shuffleSeed(crypto.randomUUID(),crypto.randomUUID())
+  for(const id of R25){
+    const {l,p}=pairs.find(x=>x.l.lessonId===id)
+    for(const q of l.questions) for(const cycle of [1,2])
+      assert.equal(render({public_json:JSON.stringify(l),private_json:JSON.stringify(p),instance_id:'i',cycle,question_id:q.questionId,expires_at:100},null,seed).prompt.visual,undefined,`${id} ${q.questionId} retry ${cycle}`)
+  }
+})
+test('R25 j_moral_01 pa2: the fan option is correct Malay everywhere',()=>{
+  const {p}=pairs.find(x=>x.l.lessonId==='j_moral_01'), v=p.questions.find(k=>k.questionId==='pa2').retryVariants[1]
+  assert.ok(v.prompt.options.includes('Memusingkan bilah kipas dengan jari'))
+  assert.ok(v.misconceptions.some(m=>m.match.includes('Memusingkan bilah kipas dengan jari')))
+  assert.doesNotMatch(JSON.stringify(p),/Memusing bilah/)
+})

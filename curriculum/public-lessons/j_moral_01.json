@@ -63,7 +63,7 @@
           "kind": "context-scene",
           "caption": "Pemanas minda: ingat apa yang kamu sudah tahu.",
           "params": {
-            "scene": "school"
+            "scene": "library"
           }
         }
       }
@@ -217,7 +217,7 @@
           "kind": "context-scene",
           "caption": "Bahagian A: mengambil berat akan jiran.",
           "params": {
-            "scene": "school"
+            "scene": "classroom"
           }
         }
       }
@@ -491,7 +491,7 @@
           "kind": "context-scene",
           "caption": "Bahagian B: menjalankan tugas terhadap jiran.",
           "params": {
-            "scene": "clock-club"
+            "scene": "school"
           }
         }
       }
@@ -525,7 +525,7 @@
           "kind": "context-scene",
           "caption": "Bahagian B: menjalankan tugas terhadap jiran.",
           "params": {
-            "scene": "clock-club"
+            "scene": "library"
           }
         }
       }
@@ -565,7 +565,7 @@
           "kind": "context-scene",
           "caption": "Bahagian B: menjalankan tugas terhadap jiran.",
           "params": {
-            "scene": "school"
+            "scene": "classroom"
           }
         }
       }
@@ -723,7 +723,7 @@
           "kind": "context-scene",
           "caption": "Cabaran: gabungkan Bahagian A dan Bahagian B.",
           "params": {
-            "scene": "clock-club"
+            "scene": "library"
           }
         }
       }
@@ -797,7 +797,7 @@
           "kind": "context-scene",
           "caption": "Kuiz: gunakan ilmu ini dalam situasi harian.",
           "params": {
-            "scene": "school"
+            "scene": "library"
           }
         }
       }
@@ -831,7 +831,7 @@
           "kind": "context-scene",
           "caption": "Kuiz: gunakan ilmu ini dalam situasi harian.",
           "params": {
-            "scene": "school"
+            "scene": "classroom"
           }
         }
       }
@@ -946,7 +946,7 @@
           "kind": "context-scene",
           "caption": "Ulang kaji: ingat semula kedua-dua bahagian.",
           "params": {
-            "scene": "school"
+            "scene": "classroom"
           }
         }
       }

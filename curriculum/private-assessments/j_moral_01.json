@@ -507,7 +507,7 @@
             "options": [
               "Membuka kipas itu sendiri",
               "Mencadangkan kipas itu dihantar ke kedai",
-              "Memusing bilah kipas dengan jari",
+              "Memusingkan bilah kipas dengan jari",
               "Menyuruh adik memasang wayar kipas"
             ]
           },
@@ -519,7 +519,7 @@
               "misconceptionId": "bahaya_diri",
               "match": [
                 "Membuka kipas itu sendiri",
-                "Memusing bilah kipas dengan jari"
+                "Memusingkan bilah kipas dengan jari"
               ]
             },
             {
