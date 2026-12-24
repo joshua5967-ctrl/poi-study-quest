@@ -27,6 +27,8 @@ const TEST_PUBLISHED_AT=Math.floor(Date.parse('2026-12-01T00:00:00Z')/1000)
 }
 
 const pairs=pilots(false)
+// R25: Moral and PJPK now have lessons on John's Thursday. HIDE takes them away, to keep the stand-in case tested.
+const HIDE_MORAL_PJPK="UPDATE lesson_versions SET retired_at=1 WHERE lesson_id IN ('j_moral_01','j_pjpk_01')"
 const setup=await seed({john:'synthetic',joseph:'synthetic'})
 const origin='https://test.invalid'
 function fixture(t){
@@ -126,7 +128,7 @@ test('internal sync requires service scope, no browser origin or cookie',async t
   assert.equal((await call({Authorization:'Bearer incorrect'})).status,401)
   assert.deepEqual(await (await call()).json(),{claimed:0,sent:0,deferred:0})
 })
-test('all 2136 rendered prompts use only the selected fields and options',async()=>{
+test('all 2424 rendered prompts use only the selected fields and options',async()=>{
   let count=0
   const secret=crypto.randomUUID()
   for(const {l,p} of pairs) for(const base of l.questions) {
@@ -151,7 +153,7 @@ test('all 2136 rendered prompts use only the selected fields and options',async(
       count++
     }
   }
-  assert.equal(count,2136) // R24: +24 questions × 3 versions (s_bm_02)
+  assert.equal(count,2424) // R25: +96 questions × 3 versions (four lessons)
 })
 test('expiry, stale account tab, and replay after a lost receipt',async t=>{
   const {api,login,sql,env,passTb}=fixture(t)
@@ -365,7 +367,7 @@ test('F-06: SYNC_TOKEN requires >= 32 chars and runtime grading enforces reviewe
   const res=await grade(q,answer(q,false),time)
   assert.equal(res.correct,false)
 })
-test('Phase 2A: all 712 pilot prompts include visuals and BM/Chinese prompts include leak-free support',async()=>{
+test('Phase 2A: all 808 pilot prompts include visuals and BM/Chinese prompts include leak-free support',async()=>{
   const secret=crypto.randomUUID()
   let visuals=0, langSupport=0
   for(const {l,p} of pairs) for(const base of l.questions) {
@@ -382,8 +384,8 @@ test('Phase 2A: all 712 pilot prompts include visuals and BM/Chinese prompts inc
       langSupport++
     }
   }
-  assert.equal(visuals,712)
-  assert.equal(langSupport,312)
+  assert.equal(visuals,808)
+  assert.equal(langSupport,360)
 })
 test('Phase 2B: adaptive stretch unlocks at >=75% first-try accuracy, skips below 75%, and returns blocks',async t=>{
   // Phase 2B: adaptive stretch unlocks at >=75% first-try accuracy, skips below 75%, and returns blocks
@@ -450,7 +452,7 @@ test('Phase 2B: adaptive stretch unlocks at >=75% first-try accuracy, skips belo
     assert.equal((await work(day2)).role,'transfer')
   }
 })
-test('Demo preview endpoint is disabled by default, requires parent auth when enabled, returns 712 shuffled public questions, and leaks zero private fields',async t=>{
+test('Demo preview endpoint is disabled by default, requires parent auth when enabled, returns 808 shuffled public questions, and leaks zero private fields',async t=>{
   const {api,env}=fixture(t)
   env.PARENT_PASSCODE='112233'
   await api('demo/lessons',undefined,404)
@@ -464,9 +466,9 @@ test('Demo preview endpoint is disabled by default, requires parent auth when en
   const demoResp=await worker.fetch(new Request(origin+'/api/demo/lessons',{headers:{Cookie:pCookie}}),env)
   assert.equal(demoResp.status,200)
   const res=await demoResp.json()
-  assert.equal(res.lessons.length,31)
+  assert.equal(res.lessons.length,35)
   const totalQs=res.lessons.reduce((sum,l)=>sum+l.questions.length,0)
-  assert.equal(totalQs,712)
+  assert.equal(totalQs,808)
   let choiceCount=0, movedCount=0
   for(const l of res.lessons){
     // R16: grouped by role; a chapter has 3 warm-ups, 12 practice, 3 challenges, 5 quiz/teach-back, 1 review (Life Quest 2/8/3/2/1)
@@ -782,6 +784,8 @@ test('Audit P0/P1 Regressions: Monday weekParity, Tue/Thu/Fri fallbacks, 409 MOD
   // 2. P0-3: John Tue (missing BM) & Thu (missing Moral/PJPK) fall back to 2 playable blocks instead of 1
   {
     const {env,sql}=fixture(t)
+    // R25: Moral and PJPK have lessons now, so they are taken away here to keep testing the fall-back.
+    sql.exec(HIDE_MORAL_PJPK)
     const student=n=>sql.prepare('SELECT * FROM students WHERE login_name=?').get(n)
     const tue=Math.floor(Date.parse('2026-12-22T02:00:00Z')/1000)
     const thu=Math.floor(Date.parse('2026-12-24T02:00:00Z')/1000)
@@ -2153,7 +2157,7 @@ test('R16 tutor steps: every Part A / Part B tutor card is a full explanation an
       cards++
     }
   }
-  assert.equal(cards,62)
+  assert.equal(cards,70)
 })
 test('R17 tutor before practice: each part opens with its tutor step, and old practice comes after Part B',async t=>{
   // Data: in every lesson the practice served first is pa1 (Part A tutor), Part B starts at pb1 after all of Part A,
@@ -2359,8 +2363,9 @@ test('R19 third miss in Joseph\'s Science lesson shows the real explanation and 
 })
 
 // R19: walk a whole Thursday and Friday for each boy, with a few third misses: no subject jumping, the day can finish.
-const walkDay=async(t,login,iso)=>{
-  const {env,get,passTb}=fixture(t)
+const walkDay=async(t,login,iso,hide)=>{
+  const {env,sql,get,passTb}=fixture(t)
+  if(hide) sql.exec(hide)
   const st=()=>get('SELECT * FROM students WHERE login_name=?',login)
   const time=Math.floor(Date.parse(iso)/1000)
   const runs=[],missed=new Set()
@@ -2384,7 +2389,7 @@ const walkDay=async(t,login,iso)=>{
   return {served,lessons:new Set(runs).size,runs,ended:!item}
 }
 for(const login of ['john','joseph']) test(`R19 whole Thursday for ${login}: the stand-in subject stays the same and the day ends`,async t=>{
-  const r=await walkDay(t,login,'2026-12-24T02:00:00Z')
+  const r=await walkDay(t,login,'2026-12-24T02:00:00Z',HIDE_MORAL_PJPK)
   console.log(`# R19 walk Thursday ${login}: ${r.served} questions served, ${r.lessons} lessons: ${r.runs.join(' > ')}`)
   assert.equal(r.ended,true,'the day can finish')
   assert.equal(r.lessons,2,'two blocks, two lessons')
@@ -2454,6 +2459,7 @@ test('R20 a review-only stand-in is followed by a stand-in with real work, and t
   const mon=Math.floor(Date.parse('2026-12-21T02:00:00Z')/1000)
   await play(mon)
   sql.exec("UPDATE lesson_versions SET retired_at=NULL")
+  sql.exec(HIDE_MORAL_PJPK)
   const thu=Math.floor(Date.parse('2026-12-24T03:00:00Z')/1000)
   const day4=await play(thu,400)
   console.log(`# R20 Thursday with a review-only stand-in: ${day4.n} questions, lessons ${day4.lessons.join(' > ')}`)
@@ -2618,9 +2624,11 @@ const R22=['j_bm_02','j_sci_02','s_sci_02','j_zh_02','s_zh_02']
 const R23=['j_math_02','j_eng_02','s_math_02','s_geo_02']
 // R24: Joseph's Bahasa Melayu chapter 2, for Tuesday.
 const R24=['s_bm_02']
+// R25: Wednesday's RBT chapter 2, Thursday's English chapter 2, and the first Pendidikan Moral and PJPK lessons.
+const R25=['j_rbt_02','s_eng_02','j_moral_01','j_pjpk_01']
 test('R22/R23 no choice question of the chapter 2 lessons, base or retry, can be turned into a typed one',()=>{
   // English and Geografi are secondary subjects: the app never turns their choice questions into typed ones.
-  for(const id of [...R22,...R23,...R24].filter(id=>!isSecondarySubject(pairs.find(x=>x.l.lessonId===id).l.subject))){
+  for(const id of [...R22,...R23,...R24,...R25].filter(id=>!isSecondarySubject(pairs.find(x=>x.l.lessonId===id).l.subject))){
     const {l,p}=pairs.find(x=>x.l.lessonId===id)
     for(const q of l.questions) for(const pr of [q.prompt,...p.questions.find(k=>k.questionId===q.questionId).retryVariants.map(v=>v.prompt)])
       assert.equal(isFitbEligible(pr),false,`${id} ${q.questionId}: ${pr.text}`)
@@ -2730,6 +2738,40 @@ const R22_TYPED={
 }
 // R23: Monday's lessons. Right forms include units, number words, spaced and one-character fractions, and direction letters.
 Object.assign(R22_TYPED,{
+  j_rbt_02:{
+    wu2:[[["4", "four", "4 corners", "four corners"], ["0", "2", "3", "three"]], [["5", "five", "5 corners", "five corners"], ["0", "1", "3", "4"]], [["6", "six", "6 corners", "six corners"], ["0", "2", "4", "5"]]],
+    pa3:[[["6", "six", "6 stickers", "six stickers"], ["3", "4", "5", "five"]], [["5", "five", "5 colours", "five colours"], ["1", "3", "4", "four"]], [["10", "ten", "10 faces", "ten faces"], ["2", "8", "9", "eight"]]],
+    pa6:[[["7", "seven", "7 dots", "seven dots"], ["8", "eight", "3", "4"]], [["8", "eight", "8 beads", "eight beads"], ["9", "nine", "3", "4"]], [["9", "nine", "9 corners", "nine corners"], ["10", "ten", "3", "4"]]],
+    pb2:[[["9", "nine", "9 forms", "nine forms"], ["3", "three", "5", "6"]], [["11", "eleven", "11 forms", "eleven forms"], ["3", "three", "6", "10"]], [["8", "eight", "8 forms", "eight forms"], ["3", "three", "4", "6"]]],
+    pb5:[[["15", "fifteen", "15 cm", "15cm"], ["6", "9", "6 cm", "9 cm"]], [["20", "twenty", "20 cm", "20cm"], ["12", "8", "12 cm", "8 cm"]], [["25", "twenty-five", "25 cm", "25cm"], ["18", "7", "18 cm", "7 cm"]]],
+    ch1:[[["12", "twelve", "12 cylinders", "twelve cylinders"], ["4", "four", "7", "seven"]], [["15", "fifteen", "15 fins", "fifteen fins"], ["3", "three", "8", "eight"]], [["14", "fourteen", "14 cones", "fourteen cones"], ["2", "two", "9", "nine"]]],
+    qz2:[[["5", "five", "5 cm", "5cm"], ["25", "25 cm", "16", "19"]], [["7", "seven", "7 cm", "7cm"], ["33", "33 cm", "15", "32"]], [["4", "four", "4 cm", "4cm"], ["46", "46 cm", "24", "30"]]]
+  },
+  s_eng_02:{
+    wu2:[[["sitting"], ["siting", "sittting", "sat", "sits"]], [["riding"], ["rideing", "ridding", "rode", "rides"]], [["swimming"], ["swiming", "swimmimg", "swam", "swims"]]],
+    pa3:[[["was watching"], ["were watching", "is watching", "watching", "watched", "was watch", "was watched"]], [["were looking"], ["was looking", "are looking", "looking", "looked", "were look", "were looked"]], [["was frying"], ["were frying", "is frying", "frying", "fried", "was fry", "was fried"]]],
+    pa5:[[["couldn't", "couldn’t", "could not"], ["could", "can't", "cannot", "can", "couldnt", "could'nt"]], [["could"], ["couldn't", "could not", "can", "can't", "coud", "cold"]], [["could"], ["couldn't", "could not", "can", "can't", "coud", "cold"]]],
+    ch1:[[["spoke"], ["speaks", "speaked", "spoken", "speak", "looked", "looking", "shows"]], [["heard"], ["hears", "heared", "hearing", "hear", "brushed", "brushing", "drops"]], [["fell"], ["falls", "falled", "fallen", "fall", "took", "taking", "laughs"]]],
+    qz1:[[["were carrying"], ["was carrying", "are carrying", "carrying", "carried", "were carry", "were carried"]], [["was chopping"], ["were chopping", "is chopping", "chopping", "chopped", "was choping", "was chopped"]], [["were painting"], ["was painting", "are painting", "painting", "painted", "were paint", "were painted"]]],
+    qz4:[[["stole"], ["steals", "stealing", "stolen", "steal", "stealed", "stoled"]], [["gave"], ["gives", "giving", "given", "give", "gived", "gaved"]], [["stopped"], ["stops", "stopping", "stop", "stoped", "stoppped"]]]
+  },
+  j_moral_01:{
+    wu3:[[["bising", "bingit"], ["sunyi", "senyap", "diam", "besar"]], [["kotor"], ["kemas", "bersih", "kecil", "kosong"]], [["jauh"], ["hampir", "dekat", "jiran", "jalan"]]],
+    pa4:[[["terima kasih", "terimakasih", "terima kasih!", "terima kasih banyak", "terima kasih mak cik", "terima kasih, mak cik"], ["tahniah", "tolong", "sama-sama", "tak kisah"]], [["tahniah", "tahniah!"], ["terima kasih", "tolong", "teruk", "tidak"]], [["tolong", "tolonglah"], ["terima kasih", "tahniah", "tarik", "tendang"]]],
+    pb4:[[["Khamis", "hari Khamis", "Kamis", "hari Kamis"], ["Rabu", "hari Rabu", "Jumaat", "hari Jumaat"]], [["Ahad", "hari Ahad", "Minggu", "hari Minggu"], ["Sabtu", "hari Sabtu", "Isnin", "hari Isnin"]], [["Sabtu", "hari Sabtu"], ["Jumaat", "hari Jumaat", "Ahad", "hari Ahad"]]],
+    pb6:[[["izin", "keizinan", "kebenaran"], ["maaf", "terima kasih", "basikal", "duit"]], [["kebenaran", "keizinan", "izin"], ["maaf", "kasihan", "kunci", "bola"]], [["izin", "keizinan", "kebenaran"], ["maaf", "terima kasih", "mangga", "buah"]]],
+    qz1:[[["gotong-royong", "gotong royong", "gotongroyong", "gotong - royong", "bergotong-royong", "bergotong royong"], ["kerjasama", "kerja sama", "bekerjasama", "riadah"]], [["gotong-royong", "gotong royong", "gotongroyong", "gotong - royong", "bergotong-royong", "bergotong royong"], ["kerjasama", "kerja sama", "membersihkan", "berkebun"]], [["gotong-royong", "gotong royong", "gotongroyong", "gotong - royong", "bergotong-royong", "bergotong royong"], ["kerjasama", "kerja sama", "sukarela", "bermain"]]],
+    qz3:[[["lif", "lift", "sebuah lif"], ["lantai", "lorong", "laman", "longkang"]], [["tangga", "anak tangga"], ["tingkap", "tiang", "tingkat", "taman"]], [["koridor", "corridor"], ["kaki tingkat", "katil", "kolam", "kedai"]]]
+  },
+  j_pjpk_01:{
+    wu2:[[["sabun", "sabun tangan", "sabun cecair", "soap"], ["tuala", "syampu", "air", "berus"]], [["sabun", "sabun tangan", "sabun cecair", "soap"], ["tuala", "syampu", "air", "berus"]], [["sabun", "sabun tangan", "sabun cecair", "soap"], ["tuala", "syampu", "air", "berus"]]],
+    pa3:[[["licin", "sangat licin", "slippery"], ["basah", "keras", "lembap"]], [["licin", "sangat licin", "slippery"], ["berminyak", "kotor", "basah"]], [["licin", "sangat licin", "slippery"], ["berlumut", "hijau", "keras"]]],
+    pa5:[[["berhenti", "berhenti dahulu", "stop"], ["terus", "berehat", "berlari", "mula"]], [["berhenti", "berhenti dahulu", "stop"], ["terus", "berehat", "berlari", "mula"]], [["berhenti", "berhenti dahulu", "stop"], ["terus", "berehat", "berlari", "mula"]]],
+    pb2:[[["karbohidrat", "kumpulan karbohidrat", "carbohydrate"], ["protein", "tenaga", "bijirin"]], [["protein", "kumpulan protein", "protin"], ["vitamin", "daging", "karbohidrat"]], [["karbohidrat", "kabohidrat", "carbohydrates"], ["protein", "vitamin", "gandum"]]],
+    pb4:[[["kuman", "bakteria", "virus", "germs"], ["habuk", "semut", "lalat", "debu"]], [["kuman", "bakteria", "virus", "germs"], ["habuk", "semut", "lalat", "debu"]], [["kuman", "bakteria", "virus", "germs"], ["habuk", "semut", "lalat", "debu"]]],
+    pb5:[[["4", "empat", "4 bahagian"], ["2", "8", "6"]], [["6", "enam", "6 keping"], ["3", "12", "4"]], [["10", "sepuluh", "10 blok"], ["5", "20", "4"]]],
+    ch2:[[["7", "tujuh", "7 petak"], ["14", "28"]], [["9", "sembilan", "9 petak"], ["18", "36"]], [["11", "sebelas", "11 petak"], ["22", "44"]]]
+  },
   s_bm_02:{
     wu2:[[['murah','Murah'],['tidak mahal','mahal']],[['kering','Kering'],['basah','lembap']],[['ringan','enteng'],['berat','tidak berat']]],
     pa3:[[['atau','Atau','ataupun'],['dan','tetapi']],[['atau','ataupun'],['dan']],[['atau'],['dan','tetapi']]],
@@ -2779,7 +2821,7 @@ Object.assign(R22_TYPED,{
     qz2:[[['71','71°','71°T'],['53','9','62']],[['116','116 darjah'],['132','8']],[['53','53°B'],['43','48']]],
   },
 })
-for(const id of [...R22,...R23,...R24]) test(`R22 typed answers in ${id}: fair forms are right on the base question and every retry, wrong ones stay wrong`,async t=>{
+for(const id of [...R22,...R23,...R24,...R25]) test(`R22 typed answers in ${id}: fair forms are right on the base question and every retry, wrong ones stay wrong`,async t=>{
   const {sql,env,get,passTb}=fixture(t)
   const who=id.startsWith('j_')?'john':'joseph', me=()=>get('SELECT * FROM students WHERE login_name=?',who)
   const time=Math.floor(Date.parse('2026-12-31T02:00:00Z')/1000), sid=me().student_id
@@ -2856,7 +2898,7 @@ test('R23 every choice has one right option by value, a hint of its own for each
     return m?Number(m[1]??0)+Number(m[2])/Number(m[3]):/^-?\d+(\.\d+)?$/.test(o.trim())?Number(o):o.trim().toLowerCase()
   }
   let n=0
-  for(const id of [...R23,...R24]){
+  for(const id of [...R23,...R24,...R25]){
     const {l,p}=pairs.find(x=>x.l.lessonId===id), texts=[]
     for(const q of l.questions){
       const k=p.questions.find(x=>x.questionId===q.questionId)
@@ -3034,4 +3076,93 @@ for(const finished of [true,false]) test(`R24 Tuesday 29 December for Joseph, Ba
   assert.equal(of('s_bm_02').length,finished?23:0)
   assert.equal(new Set(of('s_bm_02').map(x=>x.q)).size,of('s_bm_02').length)
   assert.equal(of('s_bm_01').length,finished?0:first.length===8?new Set(pairs.find(x=>x.l.lessonId==='s_bm_01').l.questions.map(q=>q.questionId)).size-1-8:0,'chapter 1 is not repeated')
+})
+// R25: Pendidikan Moral and PJPK are new subjects. They must work everywhere a subject is used.
+test('R25 the lesson schema accepts Pendidikan Moral and PJPK for Standard 4 in Malay, and still refuses the wrong ones',()=>{
+  const {l,p}=pairs.find(x=>x.l.lessonId==='j_bm_01')
+  for(const subject of ['Pendidikan Moral','PJPK']){
+    validatePair({...structuredClone(l),subject},p)
+    assert.throws(()=>validatePair({...structuredClone(l),subject,language:'en'},{...structuredClone(p),language:'en'}),/schema/,`${subject} in English`)
+    assert.throws(()=>validatePair({...structuredClone(l),subject,yearLevel:'Tingkatan 1',curriculum:'KP2027'},p),/schema/,`${subject} for Form 1`)
+  }
+  for(const subject of ['Moral','PJ','Pendidikan Islam','']) assert.throws(()=>validatePair({...structuredClone(l),subject},p),/schema/,subject)
+})
+test('R25 the parent page names every subject and calls the secondary ones secondary',async t=>{
+  const {env,get,passTb}=fixture(t)
+  env.PARENT_PASSCODE='445566'
+  const john=()=>get("SELECT * FROM students WHERE login_name='john'"), at=Math.floor(Date.parse('2026-12-24T02:00:00Z')/1000)
+  // One Moral answer and one PJPK answer, so both reach the parent's list of answers.
+  const seen=new Set()
+  for(let n=0;n<80&&seen.size<3;n++){
+    const it=(await daily(env,john(),at)).item
+    if(!it) break
+    seen.add(it.lesson.subject);passTb(it)
+    if(it.prompt.kind==='choice') await lockMode(env.DB,john(),{instanceId:it.instanceId,mode:'mtpc'}).catch(()=>lockMode(env.DB,john(),{instanceId:it.instanceId,mode:'fitb'}))
+    assert.equal((await submit(env,john(),body(it,answer(it)),at)).correct,true)
+  }
+  assert.deepEqual([...seen].sort(),['Chinese','PJPK','Pendidikan Moral'].sort())
+  const log=await worker.fetch(new Request(origin+'/api/parent/login',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify({passcode:'445566'})}),env)
+  const res=await worker.fetch(new Request(origin+'/api/parent/overview',{headers:{Origin:origin,Cookie:log.headers.get('Set-Cookie').split(';')[0]}}),env)
+  assert.equal(res.status,200)
+  const data=await res.json(), units=new Map(data.units.map(u=>[u.lessonId,u]))
+  assert.equal(units.get('j_moral_01').subject,'Pendidikan Moral')
+  assert.equal(units.get('j_pjpk_01').subject,'PJPK')
+  for(const {l} of pairs) assert.equal(units.get(l.lessonId).tier,
+    l.lessonId.includes('_life_')?'Open Reflection':isSecondarySubject(l.subject)?'Secondary MCQ':l.subject==='Chinese'?'Prime + Verbal/Writing':'Prime',l.lessonId)
+  for(const subject of ['Pendidikan Moral','PJPK']){
+    assert.ok(data.liveAttempts.some(a=>a.subject===subject&&a.questionText.length>10),`${subject} in the answers`)
+    assert.ok(data.teachbacks.some(a=>a.subject===subject),`${subject} in the reading checks`)
+  }
+})
+test('R25 Moral and PJPK have a library page for John only, and their choice questions stay choice questions',async()=>{
+  const {libraryFor}=await import('../backend/src/library.ts'), {LESSON_EXAMPLES}=await import('../backend/src/reading-examples.ts')
+  for(const [id,subject] of [['j_moral_01','Pendidikan Moral'],['j_pjpk_01','PJPK']]){
+    assert.equal(libraryFor('Standard 4').entries.find(e=>e.lessonIds.includes(id))?.subject,subject)
+    assert.ok(!libraryFor('Tingkatan 1').entries.some(e=>e.lessonIds.includes(id)||e.subject===subject))
+    assert.equal(LESSON_EXAMPLES[id].cards.length,3)
+    assert.equal(isSecondarySubject(subject),true)
+  }
+})
+test('R25 the Friday booster can pick Moral and PJPK, and their reviews come back',async t=>{
+  for(const id of ['j_moral_01','j_pjpk_01']){
+    const {env,sql,get,passTb}=fixture(t), john=()=>get("SELECT * FROM students WHERE login_name='john'")
+    sql.prepare("UPDATE lesson_versions SET retired_at=1 WHERE lesson_id NOT IN (?,'j_math_01')").run(id)
+    const walk=async iso=>{
+      const time=Math.floor(Date.parse(iso)/1000), seen=[];let d
+      while((d=await daily(env,john(),time)).item){
+        const it=d.item;assert.ok(seen.length<200)
+        seen.push({mode:d.schedule.today.mode,lesson:it.lesson.lessonId,role:it.role});passTb(it)
+        if(it.prompt.kind==='choice') await lockMode(env.DB,john(),{instanceId:it.instanceId,mode:'mtpc'}).catch(()=>lockMode(env.DB,john(),{instanceId:it.instanceId,mode:'fitb'}))
+        assert.equal((await submit(env,john(),body(it,answer(it)),time)).correct,true)
+      }
+      return seen
+    }
+    const fri=await walk('2026-12-25T02:00:00Z')
+    assert.ok(fri.every(x=>x.mode==='booster'))
+    assert.equal(fri.filter(x=>x.lesson===id).length,23,`${id} is worked through on Friday`)
+    const next=await walk('2027-01-01T02:00:00Z')
+    assert.equal(next.filter(x=>x.lesson===id&&x.role==='retention').length,1,`${id} review a week later`)
+  }
+})
+// R25: Wednesday 30 and Thursday 31 December with Rounds 22-25 live from Saturday 26 December.
+for(const who of ['john','joseph']) for(const friday of [true,false]) test(`R25 ${who} Wed 30 and Thu 31 December, Friday ${friday?'finished':'skipped'}: the new lessons wait for their day and are served in full`,async t=>{
+  const {env,sql,get,passTb}=fixture(t), st=()=>get('SELECT * FROM students WHERE login_name=?',who), at=d=>Math.floor(Date.parse(`2026-12-${d}T02:00:00Z`)/1000)
+  for(const id of [...R22,...R23,...R24,...R25,'s_sej_02']) sql.prepare('UPDATE lesson_versions SET published_at=? WHERE lesson_id=?').run(at(26),id)
+  const days={}
+  for(const d of friday?[21,22,23,24,25,26,27,28,29,30,31]:[21,22,23,24,26,27,28,29,30,31]){
+    const seen=days[d]=[];let it
+    while((it=(await daily(env,st(),at(d))).item)){
+      assert.ok(seen.length<200,'the day ends')
+      seen.push({lesson:it.lesson.lessonId,q:it.questionId,role:it.role});passTb(it,who)
+      if(it.prompt.kind==='choice') await lockMode(env.DB,st(),{instanceId:it.instanceId,mode:'mtpc'}).catch(()=>lockMode(env.DB,st(),{instanceId:it.instanceId,mode:'fitb'}))
+      assert.equal((await submit(env,st(),body(it,answer(it)),at(d))).correct,true,`${it.lesson.lessonId} ${it.questionId}`)
+    }
+  }
+  const fresh=(d,id)=>new Set(days[d].filter(x=>x.lesson===id&&x.role!=='retention').map(x=>x.q)).size
+  const due=who==='john'?{30:['j_sci_02','j_rbt_02'],31:['j_zh_02','j_moral_01','j_pjpk_01']}:{30:['s_sci_02'],31:['s_zh_02','s_eng_02']}
+  for(const [d,ids] of Object.entries(due)) for(const id of ids){
+    assert.equal(fresh(d,id),23,`${id} in full on ${d} December`)
+    for(const other of Object.keys(days)) if(other!==d) assert.equal(fresh(other,id),0,`${id} is not used on ${other} December`)
+  }
+  console.log(`# R25 ${who} Friday ${friday?'finished':'skipped'}: Wed 30 = ${days[30].length} questions, Thu 31 = ${days[31].length} questions`)
 })

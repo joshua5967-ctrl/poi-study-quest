@@ -1,0 +1,2706 @@
+{
+  "lessonId": "j_rbt_02",
+  "version": 1,
+  "language": "en",
+  "skillId": "kssr_y4_rbt_unit2_shapes_forms_combining",
+  "prerequisite": {
+    "foundationCard": "Look at an object one part at a time and feel its surfaces: some are flat and some are curved. Then ask what job each part must do, and picture whether its surface can do that job."
+  },
+  "mastery": {
+    "maxRescueCycles": 2,
+    "reviewDays": [
+      3,
+      7,
+      14
+    ],
+    "requireTransfer": true,
+    "xpPerIndependentCorrect": 25
+  },
+  "questions": [
+    {
+      "questionId": "wu1",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "Rectangle"
+      ],
+      "tutorNote": {
+        "rationale": "Tells straight sides from curved sides.",
+        "source": "RBT Tahun 4 Unit 2: Pengenalan Reka Bentuk – bentuk asas dan gabungan (not confirmed for 2027)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "all_curved",
+          "match": [
+            "Circle",
+            "Oval"
+          ],
+          "hint": "Trace it with your finger. Does your finger ever move in a straight line?"
+        },
+        {
+          "misconceptionId": "part_curved",
+          "match": [
+            "Semicircle"
+          ],
+          "hint": "Part of it looks straight or pointed. Now check every side, all the way round."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Trace the whole edge with your finger. Look for any place where it bends round."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva wants a sticker with straight sides only. Which sticker should he pick?",
+            "options": [
+              "A kite shape",
+              "An egg shape",
+              "A half moon shape",
+              "A full moon shape"
+            ]
+          },
+          "acceptedAnswers": [
+            "A kite shape"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "all_curved",
+              "match": [
+                "An egg shape",
+                "A full moon shape"
+              ]
+            },
+            {
+              "misconceptionId": "part_curved",
+              "match": [
+                "A half moon shape"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah sorts her paper cut-outs. Which cut-out has no curved side at all?",
+            "options": [
+              "A heart",
+              "A raindrop",
+              "A round coin",
+              "A pointed star"
+            ]
+          },
+          "acceptedAnswers": [
+            "A pointed star"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "all_curved",
+              "match": [
+                "A round coin"
+              ]
+            },
+            {
+              "misconceptionId": "part_curved",
+              "match": [
+                "A heart",
+                "A raindrop"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "wu2",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "4",
+        "four",
+        "4 corners",
+        "four corners",
+        "4 corner",
+        "four corner",
+        "4.",
+        "four."
+      ],
+      "tutorNote": {
+        "rationale": "Counts the corners of a flat shape with straight sides.",
+        "source": "RBT Tahun 4 Unit 2: Pengenalan Reka Bentuk – bentuk asas dan gabungan (not confirmed for 2027)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "missed_some",
+          "match": [
+            "0",
+            "2",
+            "3",
+            "three"
+          ],
+          "hint": "You have missed a corner. Mark the place where you start, then go all the way round."
+        },
+        {
+          "misconceptionId": "counted_extra",
+          "match": [
+            "5",
+            "6",
+            "8",
+            "five"
+          ],
+          "hint": "That is too many. Stop counting when you come back to your starting corner."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Draw the shape. Put a dot at every place where the sides meet, then count the dots."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu2_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Mei Ling draws a pentagon. It is a closed shape with one more side than a square. How many corners does it have? Type only the number."
+          },
+          "acceptedAnswers": [
+            "5",
+            "five",
+            "5 corners",
+            "five corners",
+            "5 corner",
+            "five corner",
+            "5.",
+            "five."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "missed_some",
+              "match": [
+                "0",
+                "1",
+                "3",
+                "4",
+                "four"
+              ]
+            },
+            {
+              "misconceptionId": "counted_extra",
+              "match": [
+                "6",
+                "7",
+                "10",
+                "six"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu2_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Siva cuts out a hexagon. It is a closed shape with two more sides than a square. How many corners does it have? Type only the number."
+          },
+          "acceptedAnswers": [
+            "6",
+            "six",
+            "6 corners",
+            "six corners",
+            "6 corner",
+            "six corner",
+            "6.",
+            "six."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "missed_some",
+              "match": [
+                "0",
+                "2",
+                "4",
+                "5",
+                "five"
+              ]
+            },
+            {
+              "misconceptionId": "counted_extra",
+              "match": [
+                "7",
+                "8",
+                "12",
+                "eight"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "wu3",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "A matchbox"
+      ],
+      "tutorNote": {
+        "rationale": "Tells a solid form from a flat shape or a picture.",
+        "source": "RBT Tahun 4 Unit 2: Pengenalan Reka Bentuk – bentuk asas dan gabungan (not confirmed for 2027)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "drawn_shape",
+          "match": [
+            "A circle drawn in a book"
+          ],
+          "hint": "That one is only drawn on a surface. Does it have any height?"
+        },
+        {
+          "misconceptionId": "picture_only",
+          "match": [
+            "A photo of a box",
+            "The shadow of a ball"
+          ],
+          "hint": "That shows a real thing, but the picture or shadow itself is flat."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Ask: does it have length, width and height, or is it only on a surface?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah looks for something that has length, width and height. Which one should she choose?",
+            "options": [
+              "A square drawn on the floor",
+              "A house brick",
+              "The shadow of a cup",
+              "A picture of a drum"
+            ]
+          },
+          "acceptedAnswers": [
+            "A house brick"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "drawn_shape",
+              "match": [
+                "A square drawn on the floor"
+              ]
+            },
+            {
+              "misconceptionId": "picture_only",
+              "match": [
+                "The shadow of a cup",
+                "A picture of a drum"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali needs a real 3D object that he can fill with rice. Which one can he use?",
+            "options": [
+              "An empty tin",
+              "A drawing of a bowl",
+              "A rectangle on a chart",
+              "The shadow of a pail"
+            ]
+          },
+          "acceptedAnswers": [
+            "An empty tin"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "drawn_shape",
+              "match": [
+                "A rectangle on a chart"
+              ]
+            },
+            {
+              "misconceptionId": "picture_only",
+              "match": [
+                "A drawing of a bowl",
+                "The shadow of a pail"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Rectangle"
+      ],
+      "tutorNote": {
+        "rationale": "Names the flat shape of one face of a solid form.",
+        "source": "RBT Tahun 4 Unit 2: Pengenalan Reka Bentuk – bentuk asas dan gabungan (not confirmed for 2027)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "round_shape",
+          "match": [
+            "Circle"
+          ],
+          "hint": "That shape is curved all the way round. Does the face have a curved side?"
+        },
+        {
+          "misconceptionId": "wrong_corners",
+          "match": [
+            "Triangle",
+            "Pentagon"
+          ],
+          "hint": "The straight sides are right. Now count the corners of the face again."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Look only at the face that is drawn around. Count its sides and corners."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva puts a dice on paper and draws around it. Which flat shape does he get?",
+            "options": [
+              "Square",
+              "Circle",
+              "Hexagon",
+              "Triangle"
+            ]
+          },
+          "acceptedAnswers": [
+            "Square"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "round_shape",
+              "match": [
+                "Circle"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_corners",
+              "match": [
+                "Hexagon",
+                "Triangle"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali draws around one sloping side of a toy pyramid. Which flat shape does he get?",
+            "options": [
+              "Hexagon",
+              "Square",
+              "Circle",
+              "Triangle"
+            ]
+          },
+          "acceptedAnswers": [
+            "Triangle"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "round_shape",
+              "match": [
+                "Circle"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_corners",
+              "match": [
+                "Hexagon",
+                "Square"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Cube"
+      ],
+      "tutorNote": {
+        "rationale": "Names a solid form from a clue about its surfaces.",
+        "source": "RBT Tahun 4 Unit 2: Pengenalan Reka Bentuk – bentuk asas dan gabungan (not confirmed for 2027)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "mixed_form",
+          "match": [
+            "Cone",
+            "Cylinder"
+          ],
+          "hint": "That form has both a flat face and a curved surface. Does the clue say that?"
+        },
+        {
+          "misconceptionId": "opposite",
+          "match": [
+            "Sphere"
+          ],
+          "hint": "Read the clue again. Are the surfaces flat or curved?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Close your eyes and picture holding the form. Which surfaces do your hands feel?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "This form is round like a marble. It has no flat face and no corner. Which solid form is it?",
+            "options": [
+              "Cylinder",
+              "Cube",
+              "Cone",
+              "Sphere"
+            ]
+          },
+          "acceptedAnswers": [
+            "Sphere"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "mixed_form",
+              "match": [
+                "Cylinder",
+                "Cone"
+              ]
+            },
+            {
+              "misconceptionId": "opposite",
+              "match": [
+                "Cube"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "This form is like a long brick. All its faces are flat rectangles. Which solid form is it?",
+            "options": [
+              "Cuboid",
+              "Sphere",
+              "Cylinder",
+              "Cone"
+            ]
+          },
+          "acceptedAnswers": [
+            "Cuboid"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "mixed_form",
+              "match": [
+                "Cylinder",
+                "Cone"
+              ]
+            },
+            {
+              "misconceptionId": "opposite",
+              "match": [
+                "Sphere"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa3",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "6",
+        "six",
+        "6 stickers",
+        "six stickers",
+        "6 sticker",
+        "six sticker",
+        "6 faces",
+        "six faces",
+        "6 flat faces",
+        "six flat faces",
+        "6.",
+        "six."
+      ],
+      "tutorNote": {
+        "rationale": "Counts all the flat faces of a solid form.",
+        "source": "RBT Tahun 4 Unit 2: Pengenalan Reka Bentuk – bentuk asas dan gabungan (not confirmed for 2027)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "missed_faces",
+          "match": [
+            "3",
+            "4",
+            "5",
+            "five"
+          ],
+          "hint": "Some faces are missing from your count. Think about the sides you cannot see."
+        },
+        {
+          "misconceptionId": "other_part",
+          "match": [
+            "8",
+            "12",
+            "eight",
+            "twelve"
+          ],
+          "hint": "You may be counting corners or edges. A face is a flat part that you can lay your palm on."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Count in order: the top (if there is a flat one), the bottom, then each side."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa3_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "A toy pyramid has a flat bottom and 4 sloping sides. Aisyah paints each face a different colour. How many colours does she need? Type only the number."
+          },
+          "acceptedAnswers": [
+            "5",
+            "five",
+            "5 colours",
+            "five colours",
+            "5 colors",
+            "five colors",
+            "5 colour",
+            "five colour",
+            "5 faces",
+            "five faces",
+            "5.",
+            "five."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "missed_faces",
+              "match": [
+                "1",
+                "3",
+                "4",
+                "four"
+              ]
+            },
+            {
+              "misconceptionId": "other_part",
+              "match": [
+                "8",
+                "eight"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa3_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "A wooden post has a flat top, a flat bottom and 8 flat sides around it. How many flat faces does it have? Type only the number."
+          },
+          "acceptedAnswers": [
+            "10",
+            "ten",
+            "10 faces",
+            "ten faces",
+            "10 flat faces",
+            "ten flat faces",
+            "10 face",
+            "ten face",
+            "10.",
+            "ten."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "missed_faces",
+              "match": [
+                "2",
+                "8",
+                "9",
+                "eight",
+                "nine"
+              ]
+            },
+            {
+              "misconceptionId": "other_part",
+              "match": [
+                "16",
+                "24"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa4",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "A drinks can"
+      ],
+      "tutorNote": {
+        "rationale": "Matches a solid form to an everyday object.",
+        "source": "RBT Tahun 4 Unit 2: Pengenalan Reka Bentuk – bentuk asas dan gabungan (not confirmed for 2027)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "flat_only",
+          "match": [
+            "A dice"
+          ],
+          "hint": "That object has flat faces all round. Is the form in the question like that?"
+        },
+        {
+          "misconceptionId": "curved_mixup",
+          "match": [
+            "A marble",
+            "A party hat"
+          ],
+          "hint": "You found something with a curve. Now check its ends. Are they flat, or pointed, or not there at all?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Picture the form first. Then hold each object in your mind and compare the surfaces."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which object has the form of a cone?",
+            "options": [
+              "A torch battery",
+              "A cereal box",
+              "A pointed clown hat",
+              "A golf ball"
+            ]
+          },
+          "acceptedAnswers": [
+            "A pointed clown hat"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "flat_only",
+              "match": [
+                "A cereal box"
+              ]
+            },
+            {
+              "misconceptionId": "curved_mixup",
+              "match": [
+                "A torch battery",
+                "A golf ball"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which object has the form of a sphere?",
+            "options": [
+              "A football",
+              "A kitchen funnel",
+              "A thick storybook",
+              "A soup tin"
+            ]
+          },
+          "acceptedAnswers": [
+            "A football"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "flat_only",
+              "match": [
+                "A thick storybook"
+              ]
+            },
+            {
+              "misconceptionId": "curved_mixup",
+              "match": [
+                "A kitchen funnel",
+                "A soup tin"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa5",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "The cube is solid and the square is flat."
+      ],
+      "tutorNote": {
+        "rationale": "Tells a flat shape from the solid form that looks like it.",
+        "source": "RBT Tahun 4 Unit 2: Pengenalan Reka Bentuk – bentuk asas dan gabungan (not confirmed for 2027)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "swapped",
+          "match": [
+            "The cube is flat and the square is solid."
+          ],
+          "hint": "You mixed up the names. Which one has height as well as length and width?"
+        },
+        {
+          "misconceptionId": "wrong_fact",
+          "match": [
+            "The cube has a curved surface.",
+            "The square has more corners."
+          ],
+          "hint": "Check that fact again. Picture each one and look at its surfaces and corners."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Say what each one is like: can it only be drawn, or does it take up space?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa5_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "How is a sphere different from a circle?",
+            "options": [
+              "The sphere has more corners.",
+              "The circle is made of straight sides.",
+              "The sphere is solid and the circle is flat.",
+              "The sphere is flat and the circle is solid."
+            ]
+          },
+          "acceptedAnswers": [
+            "The sphere is solid and the circle is flat."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "swapped",
+              "match": [
+                "The sphere is flat and the circle is solid."
+              ]
+            },
+            {
+              "misconceptionId": "wrong_fact",
+              "match": [
+                "The sphere has more corners.",
+                "The circle is made of straight sides."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa5_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "How is a cuboid different from a rectangle?",
+            "options": [
+              "The cuboid is solid and the rectangle is flat.",
+              "The rectangle has more corners.",
+              "The cuboid is flat and the rectangle is solid.",
+              "The cuboid has a curved surface."
+            ]
+          },
+          "acceptedAnswers": [
+            "The cuboid is solid and the rectangle is flat."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "swapped",
+              "match": [
+                "The cuboid is flat and the rectangle is solid."
+              ]
+            },
+            {
+              "misconceptionId": "wrong_fact",
+              "match": [
+                "The rectangle has more corners.",
+                "The cuboid has a curved surface."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa6",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "7",
+        "seven",
+        "7 dots",
+        "seven dots",
+        "7 sticky dots",
+        "seven sticky dots",
+        "7 corners",
+        "seven corners",
+        "7.",
+        "seven."
+      ],
+      "tutorNote": {
+        "rationale": "Adds the corners of several flat shapes and knows that a curve has none.",
+        "source": "RBT Tahun 4 Unit 2: Pengenalan Reka Bentuk – bentuk asas dan gabungan (not confirmed for 2027)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "counted_curve",
+          "match": [
+            "8",
+            "eight"
+          ],
+          "hint": "You are close. Look again at the shape with the curved edge. Do any straight sides meet there?"
+        },
+        {
+          "misconceptionId": "not_all",
+          "match": [
+            "3",
+            "4",
+            "6",
+            "four"
+          ],
+          "hint": "You counted only some of the corners, or you counted the shapes. Go through the cut-outs one by one."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Sketch every cut-out. Put a dot on each corner and count all the dots."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa6_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Aisyah cuts out 2 rectangles and a circle. She puts a bead on every corner. How many beads does she use? Type only the number."
+          },
+          "acceptedAnswers": [
+            "8",
+            "eight",
+            "8 beads",
+            "eight beads",
+            "8 bead",
+            "eight bead",
+            "8 corners",
+            "eight corners",
+            "8.",
+            "eight."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "counted_curve",
+              "match": [
+                "9",
+                "nine"
+              ]
+            },
+            {
+              "misconceptionId": "not_all",
+              "match": [
+                "3",
+                "4",
+                "6",
+                "four"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa6_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Ali cuts out 3 triangles and an oval. He colours every corner red. How many corners does he colour? Type only the number."
+          },
+          "acceptedAnswers": [
+            "9",
+            "nine",
+            "9 corners",
+            "nine corners",
+            "9 corner",
+            "nine corner",
+            "9 red corners",
+            "nine red corners",
+            "9.",
+            "nine."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "counted_curve",
+              "match": [
+                "10",
+                "ten"
+              ]
+            },
+            {
+              "misconceptionId": "not_all",
+              "match": [
+                "3",
+                "4",
+                "6",
+                "three"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "A cylinder and a cone"
+      ],
+      "tutorNote": {
+        "rationale": "Splits a product into the solid forms that make it.",
+        "source": "RBT Tahun 4 Unit 2: Pengenalan Reka Bentuk – bentuk asas dan gabungan (not confirmed for 2027)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "half_right",
+          "match": [
+            "A cylinder and a sphere",
+            "A cube and a cone"
+          ],
+          "hint": "One of those forms is right. Check the other part of the product again."
+        },
+        {
+          "misconceptionId": "none_right",
+          "match": [
+            "A cube and a sphere"
+          ],
+          "hint": "Look at the product one part at a time. Which form is each part like?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Read the words about each part. Match one form to each part."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali makes a model ice cream. It has a scoop like a ball in a pointed holder. Which two forms should he join?",
+            "options": [
+              "A sphere and a cone",
+              "A sphere and a cube",
+              "A cylinder and a cone",
+              "A cube and a cylinder"
+            ]
+          },
+          "acceptedAnswers": [
+            "A sphere and a cone"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "half_right",
+              "match": [
+                "A sphere and a cube",
+                "A cylinder and a cone"
+              ]
+            },
+            {
+              "misconceptionId": "none_right",
+              "match": [
+                "A cube and a cylinder"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva makes a toy hammer. It has a head like a brick and a long round handle. Which two forms should he join?",
+            "options": [
+              "A cuboid and a cone",
+              "A sphere and a cylinder",
+              "A sphere and a cone",
+              "A cuboid and a cylinder"
+            ]
+          },
+          "acceptedAnswers": [
+            "A cuboid and a cylinder"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "half_right",
+              "match": [
+                "A cuboid and a cone",
+                "A sphere and a cylinder"
+              ]
+            },
+            {
+              "misconceptionId": "none_right",
+              "match": [
+                "A sphere and a cone"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "9",
+        "nine",
+        "9 forms",
+        "nine forms",
+        "9 solid forms",
+        "nine solid forms",
+        "9 pieces",
+        "nine pieces",
+        "9.",
+        "nine."
+      ],
+      "tutorNote": {
+        "rationale": "Reads the parts in a labelled sketch and finds how many forms are needed.",
+        "source": "RBT Tahun 4 Unit 2: Pengenalan Reka Bentuk – bentuk asas dan gabungan (not confirmed for 2027)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "counted_kinds",
+          "match": [
+            "3",
+            "three"
+          ],
+          "hint": "That is how many kinds of forms there are. How many pieces must be made?"
+        },
+        {
+          "misconceptionId": "missed_part",
+          "match": [
+            "5",
+            "6",
+            "7",
+            "six"
+          ],
+          "hint": "You left out a part. Tick each label as you add it."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Read every label again and write down its number before you add."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb2_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Mei Ling's sketch of a castle has these labels: 1 cuboid (hall), 5 cylinders (towers), 5 cones (roofs). How many solid forms must she make altogether? Type only the number."
+          },
+          "acceptedAnswers": [
+            "11",
+            "eleven",
+            "11 forms",
+            "eleven forms",
+            "11 solid forms",
+            "eleven solid forms",
+            "11 pieces",
+            "eleven pieces",
+            "11.",
+            "eleven."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "counted_kinds",
+              "match": [
+                "3",
+                "three"
+              ]
+            },
+            {
+              "misconceptionId": "missed_part",
+              "match": [
+                "6",
+                "10",
+                "six",
+                "ten"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb2_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Siva's sketch of a robot has these labels: 2 cubes (head and body), 4 cylinders (arms and legs), 2 spheres (hands). How many solid forms must he make altogether? Type only the number."
+          },
+          "acceptedAnswers": [
+            "8",
+            "eight",
+            "8 forms",
+            "eight forms",
+            "8 solid forms",
+            "eight solid forms",
+            "8 pieces",
+            "eight pieces",
+            "8.",
+            "eight."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "counted_kinds",
+              "match": [
+                "3",
+                "three"
+              ]
+            },
+            {
+              "misconceptionId": "missed_part",
+              "match": [
+                "4",
+                "6",
+                "four",
+                "six"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb3",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Four short cylinders"
+      ],
+      "tutorNote": {
+        "rationale": "Chooses a form that rolls for a part that must roll.",
+        "source": "RBT Tahun 4 Unit 2: Pengenalan Reka Bentuk – bentuk asas dan gabungan (not confirmed for 2027)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "flat_faces",
+          "match": [
+            "Four small cubes",
+            "Four small cuboids"
+          ],
+          "hint": "That form rests on a flat face. What happens when you push it?"
+        },
+        {
+          "misconceptionId": "pointed",
+          "match": [
+            "Four small pyramids"
+          ],
+          "hint": "That form has a flat bottom and a pointed top. Will it turn over and over smoothly?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "The part must turn smoothly. What kind of surface can do that?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah makes a paint roller. The main part must turn and spread paint on a wall. Which part should she use?",
+            "options": [
+              "A foam cylinder",
+              "A foam cube",
+              "A foam cuboid",
+              "A foam pyramid"
+            ]
+          },
+          "acceptedAnswers": [
+            "A foam cylinder"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "flat_faces",
+              "match": [
+                "A foam cube",
+                "A foam cuboid"
+              ]
+            },
+            {
+              "misconceptionId": "pointed",
+              "match": [
+                "A foam pyramid"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali makes a tool to roll over clay and press it thin. Which main part should he use?",
+            "options": [
+              "A wooden cuboid",
+              "A wooden cube",
+              "A wooden pyramid",
+              "A wooden cylinder"
+            ]
+          },
+          "acceptedAnswers": [
+            "A wooden cylinder"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "flat_faces",
+              "match": [
+                "A wooden cuboid",
+                "A wooden cube"
+              ]
+            },
+            {
+              "misconceptionId": "pointed",
+              "match": [
+                "A wooden pyramid"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb4",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "On its flat face"
+      ],
+      "tutorNote": {
+        "rationale": "Knows that a form rests steadily when a flat part is underneath.",
+        "source": "RBT Tahun 4 Unit 2: Pengenalan Reka Bentuk – bentuk asas dan gabungan (not confirmed for 2027)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "curved_down",
+          "match": [
+            "On its curved surface"
+          ],
+          "hint": "That way, it touches the surface below along a curve. Will it stay still if someone bumps the table?"
+        },
+        {
+          "misconceptionId": "tip_or_edge",
+          "match": [
+            "On its pointed tip"
+          ],
+          "hint": "That way, only a tiny part touches the surface below. Will it balance?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Which part of the form gives the most contact with the surface below?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali uses a soup tin as the bottom of a model lamp. How should he place the tin so that the lamp stays still?",
+            "options": [
+              "Curved side down",
+              "Tilted on its rim",
+              "Flat end down"
+            ]
+          },
+          "acceptedAnswers": [
+            "Flat end down"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "curved_down",
+              "match": [
+                "Curved side down"
+              ]
+            },
+            {
+              "misconceptionId": "tip_or_edge",
+              "match": [
+                "Tilted on its rim"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva cuts a foam ball into two halves. He uses one half as the roof of a model hut. How should it sit so that it does not rock?",
+            "options": [
+              "With the cut face down",
+              "With the round part down",
+              "Standing on its thin edge"
+            ]
+          },
+          "acceptedAnswers": [
+            "With the cut face down"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "curved_down",
+              "match": [
+                "With the round part down"
+              ]
+            },
+            {
+              "misconceptionId": "tip_or_edge",
+              "match": [
+                "Standing on its thin edge"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb5",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "15",
+        "fifteen",
+        "15 cm",
+        "15cm",
+        "fifteen cm",
+        "15 centimetres",
+        "15 centimeters",
+        "fifteen centimetres",
+        "fifteen centimeters",
+        "15.",
+        "15 cm.",
+        "15 cms"
+      ],
+      "tutorNote": {
+        "rationale": "Uses the height labels on a sketch to find the height of the whole product.",
+        "source": "RBT Tahun 4 Unit 2: Pengenalan Reka Bentuk – bentuk asas dan gabungan (not confirmed for 2027)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "one_part",
+          "match": [
+            "6",
+            "9",
+            "6 cm",
+            "9 cm"
+          ],
+          "hint": "That is the height of one part. The question asks about the whole product."
+        },
+        {
+          "misconceptionId": "took_away",
+          "match": [
+            "3",
+            "three",
+            "3 cm"
+          ],
+          "hint": "You found how much taller one part is. What happens to the height when parts are stacked?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Draw the parts in a stack, write the height next to each part, then find the full height."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb5_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Aisyah's sketch shows a cuboid labelled 12 cm high. A cube labelled 8 cm high sits on top of it. How tall is the whole model in cm? Type only the number."
+          },
+          "acceptedAnswers": [
+            "20",
+            "twenty",
+            "20 cm",
+            "20cm",
+            "twenty cm",
+            "20 centimetres",
+            "20 centimeters",
+            "twenty centimetres",
+            "twenty centimeters",
+            "20.",
+            "20 cm.",
+            "20 cms"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "one_part",
+              "match": [
+                "12",
+                "8",
+                "12 cm",
+                "8 cm"
+              ]
+            },
+            {
+              "misconceptionId": "took_away",
+              "match": [
+                "4",
+                "four",
+                "4 cm"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb5_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Ali's sketch of a tower shows a cylinder labelled 18 cm high with a cone labelled 7 cm high on top. How tall is the whole tower in cm? Type only the number."
+          },
+          "acceptedAnswers": [
+            "25",
+            "twenty-five",
+            "25 cm",
+            "25cm",
+            "twenty-five cm",
+            "25 centimetres",
+            "25 centimeters",
+            "twenty-five centimetres",
+            "twenty-five centimeters",
+            "twenty five",
+            "twenty five cm",
+            "twenty five centimetres",
+            "twenty five centimeters",
+            "25.",
+            "25 cm.",
+            "25 cms"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "one_part",
+              "match": [
+                "18",
+                "7",
+                "18 cm",
+                "7 cm"
+              ]
+            },
+            {
+              "misconceptionId": "took_away",
+              "match": [
+                "11",
+                "eleven",
+                "11 cm"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb6",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Open tubes joined to an open box"
+      ],
+      "tutorNote": {
+        "rationale": "Chooses hollow, open forms for a product that must hold things.",
+        "source": "RBT Tahun 4 Unit 2: Pengenalan Reka Bentuk – bentuk asas dan gabungan (not confirmed for 2027)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "closed_form",
+          "match": [
+            "Sealed tubes joined to a sealed box"
+          ],
+          "hint": "There is space inside those forms. But how will the things get in?"
+        },
+        {
+          "misconceptionId": "solid_form",
+          "match": [
+            "Solid cylinders joined to a solid cube",
+            "Solid cones joined to a solid cuboid"
+          ],
+          "hint": "Those forms are full inside. Is there any space for the things?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Imagine putting the things into the product. Is there space, and is there a way in?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb6_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali wants a table set that holds spoons and also packets of sauce. Which combination works?",
+            "options": [
+              "A solid cylinder beside a solid cuboid",
+              "A sealed tin beside a sealed box",
+              "A solid cone beside a solid cube",
+              "An open tin beside an open box"
+            ]
+          },
+          "acceptedAnswers": [
+            "An open tin beside an open box"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "closed_form",
+              "match": [
+                "A sealed tin beside a sealed box"
+              ]
+            },
+            {
+              "misconceptionId": "solid_form",
+              "match": [
+                "A solid cylinder beside a solid cuboid",
+                "A solid cone beside a solid cube"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb6_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling wants a shelf set to keep her paintbrushes and her seashells. Which combination works?",
+            "options": [
+              "Open jars on an open tray",
+              "Sealed jars on a sealed crate",
+              "Solid cubes on a solid cuboid",
+              "Solid cylinders on a solid cube"
+            ]
+          },
+          "acceptedAnswers": [
+            "Open jars on an open tray"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "closed_form",
+              "match": [
+                "Sealed jars on a sealed crate"
+              ]
+            },
+            {
+              "misconceptionId": "solid_form",
+              "match": [
+                "Solid cubes on a solid cuboid",
+                "Solid cylinders on a solid cube"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch1",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "12",
+        "twelve",
+        "12 cylinders",
+        "twelve cylinders",
+        "12 cylinder",
+        "twelve cylinder",
+        "12.",
+        "twelve."
+      ],
+      "tutorNote": {
+        "rationale": "Reads the right part of a parts list and multiplies for several products.",
+        "source": "RBT Tahun 4 Unit 2: Pengenalan Reka Bentuk – bentuk asas dan gabungan (not confirmed for 2027)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "one_product",
+          "match": [
+            "4",
+            "four"
+          ],
+          "hint": "That is enough for a single product. How many products will be made?"
+        },
+        {
+          "misconceptionId": "added",
+          "match": [
+            "7",
+            "seven"
+          ],
+          "hint": "You added the numbers. Every product needs its own set of parts."
+        },
+        {
+          "misconceptionId": "all_forms",
+          "match": [
+            "15",
+            "fifteen"
+          ],
+          "hint": "You included other parts too. Count only the kind of part that the question asks for."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Draw one product and circle the parts you need. Then do the same for each product."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch1_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "The sketch of a toy dart shows 1 cylinder and 3 flat triangle fins. The class makes 5 darts. How many triangle fins must they cut? Type only the number."
+          },
+          "acceptedAnswers": [
+            "15",
+            "fifteen",
+            "15 fins",
+            "fifteen fins",
+            "15 triangles",
+            "fifteen triangles",
+            "15 triangle fins",
+            "fifteen triangle fins",
+            "15.",
+            "fifteen."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "one_product",
+              "match": [
+                "3",
+                "three"
+              ]
+            },
+            {
+              "misconceptionId": "added",
+              "match": [
+                "8",
+                "eight"
+              ]
+            },
+            {
+              "misconceptionId": "all_forms",
+              "match": [
+                "20",
+                "twenty"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch1_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "The sketch of a toy gate shows 1 cuboid and 2 cones. The pupils make 7 gates. How many cones must they prepare? Type only the number."
+          },
+          "acceptedAnswers": [
+            "14",
+            "fourteen",
+            "14 cones",
+            "fourteen cones",
+            "14 cone",
+            "fourteen cone",
+            "14.",
+            "fourteen."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "one_product",
+              "match": [
+                "2",
+                "two"
+              ]
+            },
+            {
+              "misconceptionId": "added",
+              "match": [
+                "9",
+                "nine"
+              ]
+            },
+            {
+              "misconceptionId": "all_forms",
+              "match": [
+                "21",
+                "twenty-one"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch2",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "A soup tin"
+      ],
+      "tutorNote": {
+        "rationale": "Matches an object to its view from above and its view from the side.",
+        "source": "RBT Tahun 4 Unit 2: Pengenalan Reka Bentuk – bentuk asas dan gabungan (not confirmed for 2027)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "side_wrong",
+          "match": [
+            "A tennis ball",
+            "A pointed clown hat"
+          ],
+          "hint": "The view from above can fit. Now stand in front of it in your mind. What outline do you see?"
+        },
+        {
+          "misconceptionId": "top_wrong",
+          "match": [
+            "A cereal box"
+          ],
+          "hint": "Look down at it from above in your mind. Does the outline have corners or not?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Check each object twice: once from above and once from the side."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "A sketch shows a circle when you look from above and a triangle when you look from the side. Which object is it?",
+            "options": [
+              "A round tent with a pointed top",
+              "A football on the grass",
+              "A square table",
+              "A drinks can"
+            ]
+          },
+          "acceptedAnswers": [
+            "A round tent with a pointed top"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "side_wrong",
+              "match": [
+                "A football on the grass",
+                "A drinks can"
+              ]
+            },
+            {
+              "misconceptionId": "top_wrong",
+              "match": [
+                "A square table"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "A sketch shows a circle from above and a circle from every side too. Which object is it?",
+            "options": [
+              "A coin on a table",
+              "A dice",
+              "A paper cone",
+              "A glass marble"
+            ]
+          },
+          "acceptedAnswers": [
+            "A glass marble"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "side_wrong",
+              "match": [
+                "A coin on a table",
+                "A paper cone"
+              ]
+            },
+            {
+              "misconceptionId": "top_wrong",
+              "match": [
+                "A dice"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch3",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "Use cylinders, because a curved surface rolls."
+      ],
+      "tutorNote": {
+        "rationale": "Fixes a design by changing the form and gives a reason that fits.",
+        "source": "RBT Tahun 4 Unit 2: Pengenalan Reka Bentuk – bentuk asas dan gabungan (not confirmed for 2027)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "same_form",
+          "match": [
+            "Use bigger cubes, because they are heavier.",
+            "Use smaller cubes, because they are lighter."
+          ],
+          "hint": "The form has not changed, only its size. Will the same problem come back?"
+        },
+        {
+          "misconceptionId": "wrong_reason",
+          "match": [
+            "Use pyramids, because a point turns easily."
+          ],
+          "hint": "Try that form in your mind. Would it really do this job?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Say the problem in your own words. Which kind of surface would solve it?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah glues a ball under her model vase. The vase keeps rolling away. Which change fixes it?",
+            "options": [
+              "Use a bigger ball, because it is heavier.",
+              "Use a smaller ball, because it is lower.",
+              "Use a cone with the tip down, because it is sharp.",
+              "Use a cuboid, because a flat face stays still."
+            ]
+          },
+          "acceptedAnswers": [
+            "Use a cuboid, because a flat face stays still."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "same_form",
+              "match": [
+                "Use a bigger ball, because it is heavier.",
+                "Use a smaller ball, because it is lower."
+              ]
+            },
+            {
+              "misconceptionId": "wrong_reason",
+              "match": [
+                "Use a cone with the tip down, because it is sharp."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva uses a ball for the ground floor of a model house. The next floor slides off the top. Which change fixes it?",
+            "options": [
+              "Use a cube, because its top is flat.",
+              "Use a cone, because its top is pointed.",
+              "Use a smaller ball, because it is lighter.",
+              "Use a bigger ball, because it is taller."
+            ]
+          },
+          "acceptedAnswers": [
+            "Use a cube, because its top is flat."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "same_form",
+              "match": [
+                "Use a smaller ball, because it is lighter.",
+                "Use a bigger ball, because it is taller."
+              ]
+            },
+            {
+              "misconceptionId": "wrong_reason",
+              "match": [
+                "Use a cone, because its top is pointed."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz1",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "Boxes with flat lids"
+      ],
+      "tutorNote": {
+        "rationale": "Uses surfaces to decide which objects stack safely.",
+        "source": "RBT Tahun 4 Unit 2: Pengenalan Reka Bentuk – bentuk asas dan gabungan (not confirmed for 2027)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "round_form",
+          "match": [
+            "Ball-shaped jars"
+          ],
+          "hint": "That form is curved all over. What will it do when another one is put on it?"
+        },
+        {
+          "misconceptionId": "top_not_flat",
+          "match": [
+            "Boxes with dome lids",
+            "Bottles with pointed caps"
+          ],
+          "hint": "The bottom may be fine. Now look at the top. Can the next one rest on it?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Picture putting one on top of another. Where do they touch?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "A shop assistant builds a tall tower of biscuit tins. Which tins can be used?",
+            "options": [
+              "Tins with pointed lids",
+              "Tins with level lids",
+              "Tins like a football",
+              "Tins with bulging lids"
+            ]
+          },
+          "acceptedAnswers": [
+            "Tins with level lids"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "round_form",
+              "match": [
+                "Tins like a football"
+              ]
+            },
+            {
+              "misconceptionId": "top_not_flat",
+              "match": [
+                "Tins with pointed lids",
+                "Tins with bulging lids"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling makes soap to sell. She wants to pile the bars neatly in a carton. Which bars should she make?",
+            "options": [
+              "Cube-shaped bars",
+              "Ball-shaped bars",
+              "Egg-shaped bars",
+              "Cone-shaped bars"
+            ]
+          },
+          "acceptedAnswers": [
+            "Cube-shaped bars"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "round_form",
+              "match": [
+                "Ball-shaped bars",
+                "Egg-shaped bars"
+              ]
+            },
+            {
+              "misconceptionId": "top_not_flat",
+              "match": [
+                "Cone-shaped bars"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz2",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "5",
+        "five",
+        "5 cm",
+        "5cm",
+        "five cm",
+        "5 centimetres",
+        "5 centimeters",
+        "five centimetres",
+        "five centimeters",
+        "5.",
+        "5 cm.",
+        "5 cms"
+      ],
+      "tutorNote": {
+        "rationale": "Uses height labels in real life to see how much space is left.",
+        "source": "RBT Tahun 4 Unit 2: Pengenalan Reka Bentuk – bentuk asas dan gabungan (not confirmed for 2027)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "used_total",
+          "match": [
+            "25",
+            "25 cm"
+          ],
+          "hint": "That is the height of the model. The question asks for the space that is left above it."
+        },
+        {
+          "misconceptionId": "one_part",
+          "match": [
+            "16",
+            "19",
+            "16 cm"
+          ],
+          "hint": "You used only one part of the model. Both parts take up space."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Draw the space. Draw the stacked parts inside it. Which bit is empty?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz2_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "A cupboard space is 40 cm high. Siva puts in a model: a cube 25 cm high with a cone 8 cm high on top. How many cm of space are left above it? Type only the number."
+          },
+          "acceptedAnswers": [
+            "7",
+            "seven",
+            "7 cm",
+            "7cm",
+            "seven cm",
+            "7 centimetres",
+            "7 centimeters",
+            "seven centimetres",
+            "seven centimeters",
+            "7.",
+            "7 cm.",
+            "7 cms"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "used_total",
+              "match": [
+                "33",
+                "33 cm"
+              ]
+            },
+            {
+              "misconceptionId": "one_part",
+              "match": [
+                "15",
+                "32",
+                "15 cm"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz2_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "A carton is 50 cm high inside. Ali puts in a model: a cylinder 26 cm high with a cube 20 cm high on top. How many cm of space are left above it? Type only the number."
+          },
+          "acceptedAnswers": [
+            "4",
+            "four",
+            "4 cm",
+            "4cm",
+            "four cm",
+            "4 centimetres",
+            "4 centimeters",
+            "four centimetres",
+            "four centimeters",
+            "4.",
+            "4 cm.",
+            "4 cms"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "used_total",
+              "match": [
+                "46",
+                "46 cm"
+              ]
+            },
+            {
+              "misconceptionId": "one_part",
+              "match": [
+                "24",
+                "30",
+                "24 cm"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz3",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "Two circles and one rectangle"
+      ],
+      "tutorNote": {
+        "rationale": "Finds the flat shapes that cover a solid form.",
+        "source": "RBT Tahun 4 Unit 2: Pengenalan Reka Bentuk – bentuk asas dan gabungan (not confirmed for 2027)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_count",
+          "match": [
+            "One circle and two rectangles"
+          ],
+          "hint": "The kinds of shapes are right. Now check how many of each you need."
+        },
+        {
+          "misconceptionId": "wrong_shape",
+          "match": [
+            "Two circles and one triangle",
+            "Three circles"
+          ],
+          "hint": "Check the shape of every piece. Imagine peeling each piece off and laying it flat."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Start with the ends or the bottom. Then think about the sides. What does each piece look like when it is flat?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "A closed gift box is like a long tent with a floor. Ali cuts a separate piece of paper for each face. Which pieces should he cut?",
+            "options": [
+              "Three triangles and two rectangles",
+              "Two circles and three rectangles",
+              "Five triangles",
+              "Two triangles and three rectangles"
+            ]
+          },
+          "acceptedAnswers": [
+            "Two triangles and three rectangles"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_count",
+              "match": [
+                "Three triangles and two rectangles"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_shape",
+              "match": [
+                "Two circles and three rectangles",
+                "Five triangles"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva covers a model pyramid that stands on a square. He cuts a separate piece for each face. Which pieces should he cut?",
+            "options": [
+              "Four squares and one triangle",
+              "One square and four triangles",
+              "One circle and four triangles",
+              "Five squares"
+            ]
+          },
+          "acceptedAnswers": [
+            "One square and four triangles"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_count",
+              "match": [
+                "Four squares and one triangle"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_shape",
+              "match": [
+                "One circle and four triangles",
+                "Five squares"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz4",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "A cuboid with a pyramid roof"
+      ],
+      "tutorNote": {
+        "rationale": "Chooses the combination of forms that does both jobs.",
+        "source": "RBT Tahun 4 Unit 2: Pengenalan Reka Bentuk – bentuk asas dan gabungan (not confirmed for 2027)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "first_job",
+          "match": [
+            "A ball with a pyramid roof"
+          ],
+          "hint": "Look at the first job again. Does this product stay still or move the way it should?"
+        },
+        {
+          "misconceptionId": "second_job",
+          "match": [
+            "A cuboid with a level roof"
+          ],
+          "hint": "The first job is done. Now test the second job."
+        },
+        {
+          "misconceptionId": "both_jobs",
+          "match": [
+            "A ball with a level roof"
+          ],
+          "hint": "Test this one against both jobs in the question. Does it do either of them?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Write down both jobs. Put a tick for each job that the product can do."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "A trolley for Sports Day must roll along, and food boxes must rest on top of it. Which design does both jobs?",
+            "options": [
+              "A flat board on four wheels",
+              "A flat board on four cubes",
+              "A big cone on four wheels",
+              "A big cone on four cubes"
+            ]
+          },
+          "acceptedAnswers": [
+            "A flat board on four wheels"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "first_job",
+              "match": [
+                "A flat board on four cubes"
+              ]
+            },
+            {
+              "misconceptionId": "second_job",
+              "match": [
+                "A big cone on four wheels"
+              ]
+            },
+            {
+              "misconceptionId": "both_jobs",
+              "match": [
+                "A big cone on four cubes"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "A money box must stay still on a desk, and coins must go inside it. Which design does both jobs?",
+            "options": [
+              "A hollow ball with a slot",
+              "A solid ball with no slot",
+              "A solid cube with no slot",
+              "A hollow cube with a slot"
+            ]
+          },
+          "acceptedAnswers": [
+            "A hollow cube with a slot"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "first_job",
+              "match": [
+                "A hollow ball with a slot"
+              ]
+            },
+            {
+              "misconceptionId": "second_job",
+              "match": [
+                "A solid cube with no slot"
+              ]
+            },
+            {
+              "misconceptionId": "both_jobs",
+              "match": [
+                "A solid ball with no slot"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "tb1",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "open_reflection"
+      ],
+      "tutorNote": {
+        "rationale": "Teach-back in own words: shapes, forms and the job of each part.",
+        "source": "RBT Tahun 4 Unit 2: Pengenalan Reka Bentuk – bentuk asas dan gabungan (not confirmed for 2027)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "You can do it! Start with one object near you. Say what it looks like and what each part does."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "tb1_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Explain in your own words how you would build a toy vehicle from simple forms.",
+            "clarification": "Write 2 or 3 sentences. Say which form you would use for each part, and why."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "tb1_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Explain in your own words how a flat shape and a solid form are different, and how a designer uses solid forms.",
+            "clarification": "Write 2 or 3 sentences. Give an example of each one from home or school."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "rv1",
+      "tag": "retention",
+      "acceptedAnswers": [
+        "It can stand and it can roll."
+      ],
+      "tutorNote": {
+        "rationale": "Reviews the surfaces of a form and what they let it do.",
+        "source": "RBT Tahun 4 Unit 2: Pengenalan Reka Bentuk – bentuk asas dan gabungan (not confirmed for 2027)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "flat_or_solid",
+          "match": [
+            "It is a flat shape."
+          ],
+          "hint": "Can you hold this form and turn it around, or is it only a drawing on paper?"
+        },
+        {
+          "misconceptionId": "wrong_surface",
+          "match": [
+            "It has flat faces only.",
+            "It has a pointed tip."
+          ],
+          "hint": "Picture touching the form all over. Where is it flat? Where is it curved? What does each part do?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Test each sentence with a real object in your mind."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "rv1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which sentence about a cube is correct?",
+            "options": [
+              "It rolls like a ball.",
+              "It stands on any of its faces.",
+              "It is a flat shape with four sides.",
+              "It has a curved surface."
+            ]
+          },
+          "acceptedAnswers": [
+            "It stands on any of its faces."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "flat_or_solid",
+              "match": [
+                "It is a flat shape with four sides."
+              ]
+            },
+            {
+              "misconceptionId": "wrong_surface",
+              "match": [
+                "It rolls like a ball.",
+                "It has a curved surface."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "rv1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which sentence about a sphere is correct?",
+            "options": [
+              "It has nowhere flat to stand on.",
+              "It has a flat end and a tip.",
+              "It is the same as a flat circle.",
+              "It stacks well in a tall tower."
+            ]
+          },
+          "acceptedAnswers": [
+            "It has nowhere flat to stand on."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "flat_or_solid",
+              "match": [
+                "It is the same as a flat circle."
+              ]
+            },
+            {
+              "misconceptionId": "wrong_surface",
+              "match": [
+                "It has a flat end and a tip.",
+                "It stacks well in a tall tower."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

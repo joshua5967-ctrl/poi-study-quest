@@ -1,0 +1,2528 @@
+{
+  "lessonId": "j_pjpk_01",
+  "version": 1,
+  "language": "ms",
+  "skillId": "kssr_y4_pjpk_senaman_selamat_makanan_seimbang",
+  "prerequisite": {
+    "foundationCard": "Senaman yang selamat bermula dengan ringan dan berakhir dengan tenang, di kawasan yang sesuai. Setiap kumpulan makanan ada tugas yang berbeza, jadi badan memerlukan makanan yang pelbagai dan bersih. Baca soalan perlahan-lahan dan fikirkan sebab bagi setiap pilihan."
+  },
+  "mastery": {
+    "maxRescueCycles": 2,
+    "reviewDays": [
+      3,
+      7,
+      14
+    ],
+    "requireTransfer": true,
+    "xpPerIndependentCorrect": 25
+  },
+  "questions": [
+    {
+      "questionId": "wu1",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "Kasut sukan"
+      ],
+      "tutorNote": {
+        "rationale": "Warm-up: chooses footwear and clothes that are comfortable and secure for sport.",
+        "source": "PJPK Tahun 4: Kecergasan, keselamatan dan pemakanan sihat (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "not_secure",
+          "match": [
+            "Stoking sahaja",
+            "Selipar yang longgar"
+          ],
+          "hint": "Bayangkan kamu berlari begitu. Kaki kamu mudah tersangkut, tergelincir atau tersadung."
+        },
+        {
+          "misconceptionId": "not_sport",
+          "match": [
+            "Kasut bertumit tinggi"
+          ],
+          "hint": "Barang itu sesuai untuk masa lain. Ia menyukarkan pergerakan semasa bersukan."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Tanya dua perkara: bolehkah saya bergerak dengan selesa, dan adakah semuanya kemas pada badan?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali akan menjalani latihan larian pada waktu petang. Manakah pakaian yang sesuai untuknya?",
+            "options": [
+              "Jaket tebal dan seluar jean",
+              "Kemeja putih dan tali leher",
+              "Baju-T dan seluar sukan",
+              "Seluar labuh yang meleret ke tanah"
+            ]
+          },
+          "acceptedAnswers": [
+            "Baju-T dan seluar sukan"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "not_secure",
+              "match": [
+                "Seluar labuh yang meleret ke tanah"
+              ]
+            },
+            {
+              "misconceptionId": "not_sport",
+              "match": [
+                "Jaket tebal dan seluar jean",
+                "Kemeja putih dan tali leher"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Tali kasut Siva terburai ketika dia hendak masuk ke gelanggang. Apakah yang patut dibuatnya?",
+            "options": [
+              "Mengikat tali itu dengan kemas",
+              "Membiarkan tali itu terlepas",
+              "Memijak tali itu ketika berjalan",
+              "Menukar kasut itu dengan selipar"
+            ]
+          },
+          "acceptedAnswers": [
+            "Mengikat tali itu dengan kemas"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "not_secure",
+              "match": [
+                "Membiarkan tali itu terlepas",
+                "Memijak tali itu ketika berjalan"
+              ]
+            },
+            {
+              "misconceptionId": "not_sport",
+              "match": [
+                "Menukar kasut itu dengan selipar"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "wu2",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "sabun",
+        "sabun tangan",
+        "sabun cecair",
+        "sabun cair",
+        "sabun buku",
+        "sabun mandi",
+        "sabun basuh tangan",
+        "sabun cuci tangan",
+        "sabun pencuci tangan",
+        "pencuci tangan",
+        "cecair pencuci tangan",
+        "cecair pencuci",
+        "pencuci",
+        "sabun pencuci",
+        "sabun basuh",
+        "soap",
+        "hand soap"
+      ],
+      "tutorNote": {
+        "rationale": "Warm-up: names the item used with water to clean hands.",
+        "source": "PJPK Tahun 4: Kecergasan, keselamatan dan pemakanan sihat (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "drying",
+          "match": [
+            "tuala",
+            "tisu",
+            "kain"
+          ],
+          "hint": "Benda itu digunakan untuk mengeringkan tangan. Cari benda yang digunakan ketika tangan masih basah."
+        },
+        {
+          "misconceptionId": "other_item",
+          "match": [
+            "syampu",
+            "berus",
+            "ubat gigi"
+          ],
+          "hint": "Benda itu mempunyai kegunaan lain. Fikirkan benda yang digosok pada tapak tangan yang basah."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Benda ini berbuih apabila digosok dengan air. Ia ada di tepi sinki."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu2_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Ali membilas tangannya dengan air sahaja, tetapi minyak kari masih melekat. Benda berbuih apakah yang patut digunakannya untuk membersihkan tangan? Taip satu perkataan."
+          },
+          "acceptedAnswers": [
+            "sabun",
+            "sabun tangan",
+            "sabun cecair",
+            "sabun cair",
+            "sabun buku",
+            "sabun mandi",
+            "sabun basuh tangan",
+            "sabun cuci tangan",
+            "sabun pencuci tangan",
+            "pencuci tangan",
+            "cecair pencuci tangan",
+            "cecair pencuci",
+            "pencuci",
+            "sabun pencuci",
+            "sabun basuh",
+            "soap",
+            "hand soap"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "drying",
+              "match": [
+                "tuala",
+                "tisu",
+                "kain"
+              ]
+            },
+            {
+              "misconceptionId": "other_item",
+              "match": [
+                "syampu",
+                "berus",
+                "ubat gigi"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu2_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Bekas di tepi sinki kantin sudah kosong. Murid hanya dapat membasahkan tangan dan tidak dapat membuat buih untuk mencucinya. Apakah yang perlu diisi ke dalam bekas itu? Taip satu perkataan."
+          },
+          "acceptedAnswers": [
+            "sabun",
+            "sabun tangan",
+            "sabun cecair",
+            "sabun cair",
+            "sabun buku",
+            "sabun mandi",
+            "sabun basuh tangan",
+            "sabun cuci tangan",
+            "sabun pencuci tangan",
+            "pencuci tangan",
+            "cecair pencuci tangan",
+            "cecair pencuci",
+            "pencuci",
+            "sabun pencuci",
+            "sabun basuh",
+            "soap",
+            "hand soap"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "drying",
+              "match": [
+                "tuala",
+                "tisu",
+                "kain"
+              ]
+            },
+            {
+              "misconceptionId": "other_item",
+              "match": [
+                "syampu",
+                "berus",
+                "ubat gigi"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "wu3",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "Bayam"
+      ],
+      "tutorNote": {
+        "rationale": "Warm-up: tells vegetables and fruit from other foods.",
+        "source": "PJPK Tahun 4: Kecergasan, keselamatan dan pemakanan sihat (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "protein_food",
+          "match": [
+            "Telur",
+            "Ikan"
+          ],
+          "hint": "Makanan itu biasanya menjadi lauk utama. Cari makanan yang dipetik daripada tumbuhan."
+        },
+        {
+          "misconceptionId": "grain_food",
+          "match": [
+            "Beras"
+          ],
+          "hint": "Makanan itu datang daripada bijirin seperti padi atau gandum. Cari sayur atau buah."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Bayangkan kebun. Manakah yang dapat dipetik sebagai sayur atau buah?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali mahu membawa buah untuk datuknya. Manakah yang patut dipilihnya?",
+            "options": [
+              "Tauhu",
+              "Betik",
+              "Roti",
+              "Ayam"
+            ]
+          },
+          "acceptedAnswers": [
+            "Betik"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "protein_food",
+              "match": [
+                "Tauhu",
+                "Ayam"
+              ]
+            },
+            {
+              "misconceptionId": "grain_food",
+              "match": [
+                "Roti"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah menanam sayur di kebun sekolah. Manakah hasil tanamannya?",
+            "options": [
+              "Kobis",
+              "Mi",
+              "Telur",
+              "Ikan"
+            ]
+          },
+          "acceptedAnswers": [
+            "Kobis"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "protein_food",
+              "match": [
+                "Telur",
+                "Ikan"
+              ]
+            },
+            {
+              "misconceptionId": "grain_food",
+              "match": [
+                "Mi"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Berjoging perlahan-lahan"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: chooses a light movement to warm up before the main activity.",
+        "source": "PJPK Tahun 4: Kecergasan, keselamatan dan pemakanan sihat (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "rush",
+          "match": [
+            "Memecut sekuat hati"
+          ],
+          "hint": "Gerakan itu terlalu kuat untuk permulaan. Badan perlu bersedia sedikit demi sedikit."
+        },
+        {
+          "misconceptionId": "idle",
+          "match": [
+            "Duduk diam di garisan mula",
+            "Berbaring di tepi padang"
+          ],
+          "hint": "Badan tidak bergerak jika begitu, jadi badan masih belum bersedia."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Cari gerakan yang ringan. Gerakan itu tidak terlalu kuat, tetapi badan tetap bergerak."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah hendak bermain badminton dengan kakaknya. Apakah yang patut dibuatnya sebelum permainan bermula?",
+            "options": [
+              "Memusingkan bahu dan lengan",
+              "Bersandar pada dinding gelanggang",
+              "Terus memukul dengan sekuat tenaga",
+              "Menonton video di telefon"
+            ]
+          },
+          "acceptedAnswers": [
+            "Memusingkan bahu dan lengan"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "rush",
+              "match": [
+                "Terus memukul dengan sekuat tenaga"
+              ]
+            },
+            {
+              "misconceptionId": "idle",
+              "match": [
+                "Bersandar pada dinding gelanggang",
+                "Menonton video di telefon"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Guru meminta Siva memilih gerakan untuk memulakan kelas PJ. Manakah pilihan yang betul?",
+            "options": [
+              "Berlumba mengelilingi padang",
+              "Melompat setinggi-tingginya",
+              "Duduk sambil bersembang",
+              "Berjalan setempat dan meregang"
+            ]
+          },
+          "acceptedAnswers": [
+            "Berjalan setempat dan meregang"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "rush",
+              "match": [
+                "Berlumba mengelilingi padang",
+                "Melompat setinggi-tingginya"
+              ]
+            },
+            {
+              "misconceptionId": "idle",
+              "match": [
+                "Duduk sambil bersembang"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Regangan ringan → perlawanan → jalan perlahan"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: orders the light start, the main activity and the calm ending.",
+        "source": "PJPK Tahun 4: Kecergasan, keselamatan dan pemakanan sihat (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "no_start",
+          "match": [
+            "Perlawanan → regangan ringan → jalan perlahan"
+          ],
+          "hint": "Lihat langkah yang pertama. Adakah badan sudah bersedia untuk aktiviti yang kuat?"
+        },
+        {
+          "misconceptionId": "no_end",
+          "match": [
+            "Regangan ringan → jalan perlahan → perlawanan"
+          ],
+          "hint": "Lihat langkah yang terakhir. Adakah badan diberi peluang untuk tenang semula?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Cari aktiviti yang paling kuat dahulu, kemudian semak apa yang ada sebelum dan selepasnya."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling menulis rancangan latihan lariannya. Manakah susunan yang selamat?",
+            "options": [
+              "Joging perlahan → jalan santai → lari pecut",
+              "Lari pecut → joging perlahan → jalan santai",
+              "Joging perlahan → lari pecut → jalan santai"
+            ]
+          },
+          "acceptedAnswers": [
+            "Joging perlahan → lari pecut → jalan santai"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "no_start",
+              "match": [
+                "Lari pecut → joging perlahan → jalan santai"
+              ]
+            },
+            {
+              "misconceptionId": "no_end",
+              "match": [
+                "Joging perlahan → jalan santai → lari pecut"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Kelas Ali akan bermain bola tampar. Manakah aturan aktiviti yang betul dari awal hingga akhir?",
+            "options": [
+              "Hayun tangan → bola tampar → langkah perlahan",
+              "Bola tampar → hayun tangan → langkah perlahan",
+              "Hayun tangan → langkah perlahan → bola tampar"
+            ]
+          },
+          "acceptedAnswers": [
+            "Hayun tangan → bola tampar → langkah perlahan"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "no_start",
+              "match": [
+                "Bola tampar → hayun tangan → langkah perlahan"
+              ]
+            },
+            {
+              "misconceptionId": "no_end",
+              "match": [
+                "Hayun tangan → langkah perlahan → bola tampar"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa3",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "licin",
+        "sangat licin",
+        "amat licin",
+        "licin sekali",
+        "slippery"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: knows the word for a surface that makes players lose their footing.",
+        "source": "PJPK Tahun 4: Kecergasan, keselamatan dan pemakanan sihat (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "surface_look",
+          "match": [
+            "basah",
+            "keras",
+            "kotor",
+            "lembap"
+          ],
+          "hint": "Itu menerangkan rupa atau keadaan lain permukaan itu. Cari perkataan yang menerangkan sebab kaki tidak dapat mencengkamnya."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Bayangkan kamu memijak kulit pisang. Apakah perkataan untuk permukaan seperti itu? Lihat juga huruf pertama yang diberi."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa3_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Minyak tertumpah di lantai dewan. Siva hampir jatuh tergelincir kerana lantai itu menjadi ____. Lengkapkan ayat dengan satu perkataan yang bermula dengan \"li\"."
+          },
+          "acceptedAnswers": [
+            "licin",
+            "sangat licin",
+            "amat licin",
+            "licin sekali",
+            "slippery"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "surface_look",
+              "match": [
+                "berminyak",
+                "keras",
+                "kotor",
+                "basah"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa3_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Lumut tumbuh pada batu di tepi kolam. Aisyah berjalan dengan cermat supaya tidak tergelincir kerana batu itu ____. Apakah perkataan yang sesuai? Kata itu bermula dengan \"li\"."
+          },
+          "acceptedAnswers": [
+            "licin",
+            "sangat licin",
+            "amat licin",
+            "licin sekali",
+            "slippery"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "surface_look",
+              "match": [
+                "berlumut",
+                "keras",
+                "hijau",
+                "basah"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa4",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Padang permainan"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: picks a play area that is open, dry and away from vehicles.",
+        "source": "PJPK Tahun 4: Kecergasan, keselamatan dan pemakanan sihat (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "traffic",
+          "match": [
+            "Tempat letak kereta",
+            "Tepi jalan raya"
+          ],
+          "hint": "Kenderaan boleh lalu di tempat itu. Pemandu mungkin tidak nampak kamu."
+        },
+        {
+          "misconceptionId": "obstacle",
+          "match": [
+            "Tangga rumah pangsa"
+          ],
+          "hint": "Tempat itu ada benda yang boleh menyebabkan kamu terlanggar atau jatuh."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Bagi setiap tempat, tanya: ada kenderaan? Ada benda berbahaya? Cukup luaskah?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling mengajak rakannya bermain badminton. Di manakah mereka patut bermain?",
+            "options": [
+              "Di dapur rumah",
+              "Di gelanggang yang lapang",
+              "Di lorong motosikal",
+              "Di tepi longkang besar"
+            ]
+          },
+          "acceptedAnswers": [
+            "Di gelanggang yang lapang"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "traffic",
+              "match": [
+                "Di lorong motosikal"
+              ]
+            },
+            {
+              "misconceptionId": "obstacle",
+              "match": [
+                "Di dapur rumah",
+                "Di tepi longkang besar"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah dan adiknya mahu bermain kejar-kejar. Tempat manakah yang selamat untuk mereka?",
+            "options": [
+              "Koridor yang penuh pasu",
+              "Tapak pembinaan rumah",
+              "Dewan yang luas dan kering",
+              "Simpang jalan di taman"
+            ]
+          },
+          "acceptedAnswers": [
+            "Dewan yang luas dan kering"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "traffic",
+              "match": [
+                "Simpang jalan di taman"
+              ]
+            },
+            {
+              "misconceptionId": "obstacle",
+              "match": [
+                "Koridor yang penuh pasu",
+                "Tapak pembinaan rumah"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa5",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "berhenti",
+        "berhenti dahulu",
+        "berhenti dulu",
+        "berhenti segera",
+        "berhenti daripada",
+        "berhentilah",
+        "hentikan",
+        "menghentikan",
+        "stop"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: knows the first thing to do when the body hurts during exercise.",
+        "source": "PJPK Tahun 4: Kecergasan, keselamatan dan pemakanan sihat (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "go_on",
+          "match": [
+            "terus",
+            "teruskan",
+            "cuba",
+            "sambung",
+            "mula"
+          ],
+          "hint": "Jika gerakan itu diteruskan, keadaan badan boleh menjadi lebih teruk."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Baca perkataan selepas tempat kosong. Apakah yang patut berlaku kepada gerakan itu apabila badan memberi tanda sakit?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa5_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Lutut Mei Ling luka ketika bermain di taman. \"Mei Ling perlu ____ bermain, lalu duduk berehat dan memanggil orang dewasa.\" Lengkapkan ayat dengan satu perkataan yang bermula dengan huruf b."
+          },
+          "acceptedAnswers": [
+            "berhenti",
+            "berhenti dahulu",
+            "berhenti dulu",
+            "berhenti segera",
+            "berhenti daripada",
+            "berhentilah",
+            "hentikan",
+            "menghentikan",
+            "stop"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "go_on",
+              "match": [
+                "terus",
+                "teruskan",
+                "cuba",
+                "sambung",
+                "mula"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa5_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Ali berasa pening semasa melompat tali. \"Ali patut ____ melompat, kemudian berehat dan memberitahu ibunya.\" Apakah perkataan yang sesuai? Perkataan itu bermula dengan huruf b."
+          },
+          "acceptedAnswers": [
+            "berhenti",
+            "berhenti dahulu",
+            "berhenti dulu",
+            "berhenti segera",
+            "berhenti daripada",
+            "berhentilah",
+            "hentikan",
+            "menghentikan",
+            "stop"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "go_on",
+              "match": [
+                "terus",
+                "teruskan",
+                "cuba",
+                "sambung",
+                "mula"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa6",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Minum air pada waktu rehat"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: replaces lost water at a suitable time during activity.",
+        "source": "PJPK Tahun 4: Kecergasan, keselamatan dan pemakanan sihat (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "delay",
+          "match": [
+            "Menahan haus hingga pulang",
+            "Terus bermain walaupun haus"
+          ],
+          "hint": "Badan memerlukan air sekarang, bukan lama selepas itu. Jangan abaikan tanda haus."
+        },
+        {
+          "misconceptionId": "not_water",
+          "match": [
+            "Membasahkan baju tanpa minum"
+          ],
+          "hint": "Perbuatan itu tidak memasukkan air ke dalam badan."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Fikirkan: adakah tindakan itu menggantikan air yang hilang, dan adakah ia dibuat pada masa yang sesuai?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa6_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali hendak berbasikal jauh bersama-sama ayahnya. Manakah persediaan yang betul supaya mereka tidak kehausan?",
+            "options": [
+              "Merancang untuk minum di rumah nanti",
+              "Membawa roti kering sahaja",
+              "Memakai topi tanpa membawa minuman",
+              "Mengisi botol dengan air kosong"
+            ]
+          },
+          "acceptedAnswers": [
+            "Mengisi botol dengan air kosong"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "delay",
+              "match": [
+                "Merancang untuk minum di rumah nanti"
+              ]
+            },
+            {
+              "misconceptionId": "not_water",
+              "match": [
+                "Membawa roti kering sahaja",
+                "Memakai topi tanpa membawa minuman"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa6_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva berasa haus semasa latihan bola sepak. Guru memberikan masa rehat. Apakah tindakan yang betul?",
+            "options": [
+              "Meneguk air dari botolnya",
+              "Menyimpan botolnya untuk esok",
+              "Mencuci muka tanpa minum",
+              "Menunggu sehingga latihan tamat"
+            ]
+          },
+          "acceptedAnswers": [
+            "Meneguk air dari botolnya"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "delay",
+              "match": [
+                "Menyimpan botolnya untuk esok",
+                "Menunggu sehingga latihan tamat"
+              ]
+            },
+            {
+              "misconceptionId": "not_water",
+              "match": [
+                "Mencuci muka tanpa minum"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Bihun"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: matches a food to the group with the job named in the question.",
+        "source": "PJPK Tahun 4: Kecergasan, keselamatan dan pemakanan sihat (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "mix_main",
+          "match": [
+            "Tauhu",
+            "Ayam"
+          ],
+          "hint": "Makanan itu termasuk dalam kumpulan lain yang tugas utamanya berbeza. Baca semula tugas yang disebut dalam soalan."
+        },
+        {
+          "misconceptionId": "mix_veg",
+          "match": [
+            "Kangkung"
+          ],
+          "hint": "Itu sayur atau buah. Tugas utamanya menjaga kesihatan badan."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Buat dua langkah: cari tugas yang disebut dalam soalan, kemudian cari makanan dalam kumpulan itu."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Adik Ali sedang membesar. Manakah makanan daripada kumpulan yang tugas utamanya membantu tumbesaran?",
+            "options": [
+              "Roti",
+              "Timun",
+              "Mi",
+              "Ikan"
+            ]
+          },
+          "acceptedAnswers": [
+            "Ikan"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "mix_main",
+              "match": [
+                "Roti",
+                "Mi"
+              ]
+            },
+            {
+              "misconceptionId": "mix_veg",
+              "match": [
+                "Timun"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Kelas Aisyah akan mendaki bukit. Guru meminta mereka membawa makanan daripada kumpulan pembekal tenaga. Manakah pilihan yang betul?",
+            "options": [
+              "Capati",
+              "Telur",
+              "Sawi",
+              "Tembikai"
+            ]
+          },
+          "acceptedAnswers": [
+            "Capati"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "mix_main",
+              "match": [
+                "Telur"
+              ]
+            },
+            {
+              "misconceptionId": "mix_veg",
+              "match": [
+                "Sawi",
+                "Tembikai"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "karbohidrat",
+        "kumpulan karbohidrat",
+        "karbohidrate",
+        "karbohydrat",
+        "karbohydrate",
+        "kabohidrat",
+        "carbohydrate",
+        "carbohydrates"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: names the food group from everyday examples.",
+        "source": "PJPK Tahun 4: Kecergasan, keselamatan dan pemakanan sihat (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "other_group",
+          "match": [
+            "protein",
+            "vitamin",
+            "lemak",
+            "serat"
+          ],
+          "hint": "Itu bukan nama kumpulan yang diminta. Semak huruf-huruf awal yang diberi dan contoh makanan dalam soalan."
+        },
+        {
+          "misconceptionId": "food_or_job",
+          "match": [
+            "bijirin",
+            "tenaga",
+            "gandum"
+          ],
+          "hint": "Itu nama makanan, sumbernya atau tugasnya. Soalan meminta nama kumpulan."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Baca contoh makanan dalam soalan. Ingat kad Bahagian B, kemudian padankan dengan huruf-huruf awal yang diberi."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb2_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Ayam, ikan dan telur berada dalam kumpulan makanan yang sama. Apakah nama kumpulan itu? Taip satu perkataan yang bermula dengan \"pro\"."
+          },
+          "acceptedAnswers": [
+            "protein",
+            "kumpulan protein",
+            "protin",
+            "proteins"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "other_group",
+              "match": [
+                "vitamin",
+                "lemak",
+                "serat",
+                "mineral"
+              ]
+            },
+            {
+              "misconceptionId": "food_or_job",
+              "match": [
+                "daging",
+                "tumbesaran",
+                "lauk"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb2_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Siva bersarapan dengan oat dan roti bakar. Kedua-duanya termasuk dalam satu kumpulan makanan. Namakan kumpulan itu dengan satu perkataan yang bermula dengan \"kar\"."
+          },
+          "acceptedAnswers": [
+            "karbohidrat",
+            "kumpulan karbohidrat",
+            "karbohidrate",
+            "karbohydrat",
+            "karbohydrate",
+            "kabohidrat",
+            "carbohydrate",
+            "carbohydrates"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "other_group",
+              "match": [
+                "protein",
+                "vitamin",
+                "lemak",
+                "serat"
+              ]
+            },
+            {
+              "misconceptionId": "food_or_job",
+              "match": [
+                "bijirin",
+                "tenaga",
+                "gandum"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb3",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Hirisan timun"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: finds the food group that is missing from a meal.",
+        "source": "PJPK Tahun 4: Kecergasan, keselamatan dan pemakanan sihat (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "repeat_group",
+          "match": [
+            "Sekeping roti",
+            "Semangkuk mi",
+            "Sepotong ikan"
+          ],
+          "hint": "Makanan itu sekumpulan dengan makanan yang sudah ada. Masih ada satu kumpulan yang tertinggal."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Tulis kumpulan bagi setiap makanan yang sudah ada. Kumpulan manakah yang belum kamu tulis?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Sarapan Aisyah ada roti dan jambu batu. Satu kumpulan makanan masih kurang. Apakah yang patut ditambah?",
+            "options": [
+              "Sebiji telur rebus",
+              "Sepotong betik",
+              "Sekeping biskut",
+              "Semangkuk bubur nasi"
+            ]
+          },
+          "acceptedAnswers": [
+            "Sebiji telur rebus"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "repeat_group",
+              "match": [
+                "Sepotong betik",
+                "Sekeping biskut",
+                "Semangkuk bubur nasi"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva mengambil ikan kukus dan sayur sawi untuk makan tengah hari. Dia mahu melengkapkan kumpulan makanannya. Apakah pilihan yang betul?",
+            "options": [
+              "Seketul ayam",
+              "Sepotong tembikai",
+              "Sekeping tauhu",
+              "Semangkuk nasi"
+            ]
+          },
+          "acceptedAnswers": [
+            "Semangkuk nasi"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "repeat_group",
+              "match": [
+                "Seketul ayam",
+                "Sepotong tembikai",
+                "Sekeping tauhu"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb4",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "kuman",
+        "kuman-kuman",
+        "kuman penyakit",
+        "bakteria",
+        "virus",
+        "mikrob",
+        "mikroorganisma",
+        "mikroorganisme",
+        "mikro-organisma",
+        "parasit",
+        "kulat",
+        "germ",
+        "germs",
+        "bacteria"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: names the tiny living things that make hand and food hygiene necessary.",
+        "source": "PJPK Tahun 4: Kecergasan, keselamatan dan pemakanan sihat (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "visible_thing",
+          "match": [
+            "habuk",
+            "debu",
+            "semut",
+            "lalat",
+            "pasir"
+          ],
+          "hint": "Benda itu masih dapat dilihat dengan mata. Soalan bertanya tentang benda hidup yang jauh lebih kecil."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Kita hanya dapat melihatnya dengan mikroskop, dan ia boleh menyebabkan penyakit. Apakah namanya?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb4_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Kuih Mei Ling jatuh ke lantai. Dia tidak memakannya walaupun kuih itu nampak bersih. Benda hidup yang sangat kecil dari lantai mungkin melekat padanya dan membuatnya sakit. Apakah nama benda itu? Taip satu perkataan."
+          },
+          "acceptedAnswers": [
+            "kuman",
+            "kuman-kuman",
+            "kuman penyakit",
+            "bakteria",
+            "virus",
+            "mikrob",
+            "mikroorganisma",
+            "mikroorganisme",
+            "mikro-organisma",
+            "parasit",
+            "kulat",
+            "germ",
+            "germs",
+            "bacteria"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "visible_thing",
+              "match": [
+                "habuk",
+                "debu",
+                "semut",
+                "lalat",
+                "pasir"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb4_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Siva tidak berkongsi sudu dengan rakannya yang demam. Benda hidup yang tidak dapat dilihat boleh berpindah melalui sudu dan menyebabkan penyakit. Apakah benda itu? Taip satu perkataan."
+          },
+          "acceptedAnswers": [
+            "kuman",
+            "kuman-kuman",
+            "kuman penyakit",
+            "bakteria",
+            "virus",
+            "mikrob",
+            "mikroorganisma",
+            "mikroorganisme",
+            "mikro-organisma",
+            "parasit",
+            "kulat",
+            "germ",
+            "germs",
+            "bacteria"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "visible_thing",
+              "match": [
+                "habuk",
+                "debu",
+                "semut",
+                "lalat",
+                "air liur"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb5",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "4",
+        "empat",
+        "4 bahagian",
+        "empat bahagian"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: uses the plate guide to work out the space for vegetables and fruit.",
+        "source": "PJPK Tahun 4: Kecergasan, keselamatan dan pemakanan sihat (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "used_quarter",
+          "match": [
+            "2",
+            "dua"
+          ],
+          "hint": "Itu ruang untuk satu suku sahaja. Sayur dan buah mendapat ruang yang lebih besar."
+        },
+        {
+          "misconceptionId": "used_all",
+          "match": [
+            "8",
+            "lapan"
+          ],
+          "hint": "Itu jumlah semua ruang pada pinggan. Kumpulan lain juga memerlukan ruang."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Kira jumlah semua ruang dahulu. Kemudian cari separuh daripadanya."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb5_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Aisyah membuat poster pinggan sihat dengan 12 keping kertas yang sama besar. Mengikut panduan \"suku-suku separuh\", berapa keping untuk gambar sayur dan buah? Taip nombor sahaja."
+          },
+          "acceptedAnswers": [
+            "6",
+            "enam",
+            "6 keping",
+            "enam keping"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "used_quarter",
+              "match": [
+                "3",
+                "tiga"
+              ]
+            },
+            {
+              "misconceptionId": "used_all",
+              "match": [
+                "12",
+                "dua belas"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb5_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Model pinggan Ali diperbuat daripada 20 blok yang sama saiz. Blok hijau mewakili sayur dan buah. Mengikut panduan \"suku-suku separuh\", berapa blok hijau yang diperlukan? Taip nombor sahaja."
+          },
+          "acceptedAnswers": [
+            "10",
+            "sepuluh",
+            "10 blok",
+            "sepuluh blok"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "used_quarter",
+              "match": [
+                "5",
+                "lima"
+              ]
+            },
+            {
+              "misconceptionId": "used_all",
+              "match": [
+                "20",
+                "dua puluh"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb6",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Menutup lauk dengan tudung saji"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: protects food from dirt before it is eaten.",
+        "source": "PJPK Tahun 4: Kecergasan, keselamatan dan pemakanan sihat (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "no_protect",
+          "match": [
+            "Membiarkan lauk terbuka di atas meja"
+          ],
+          "hint": "Langkah untuk menjaga kebersihan makanan itu belum dibuat."
+        },
+        {
+          "misconceptionId": "dirty_contact",
+          "match": [
+            "Menyimpan lauk di atas lantai",
+            "Menutup lauk dengan baju kotor"
+          ],
+          "hint": "Makanan itu akan terkena sesuatu yang tidak bersih."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Bagi setiap pilihan, tanya: adakah makanan itu akan menjadi lebih bersih, atau mungkin terkena kotoran?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb6_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling baru membeli epal di pasar dan mahu memakannya. Apakah yang patut dibuatnya?",
+            "options": [
+              "Terus menggigit epal itu",
+              "Membasuh epal itu dengan air bersih",
+              "Mengelap epal itu pada bajunya",
+              "Mengelap epal itu dengan kain lantai"
+            ]
+          },
+          "acceptedAnswers": [
+            "Membasuh epal itu dengan air bersih"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "no_protect",
+              "match": [
+                "Terus menggigit epal itu"
+              ]
+            },
+            {
+              "misconceptionId": "dirty_contact",
+              "match": [
+                "Mengelap epal itu pada bajunya",
+                "Mengelap epal itu dengan kain lantai"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb6_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ayah baru memotong ayam mentah. Ali pula hendak memotong timun untuk dimakan mentah. Papan pemotong manakah yang patut digunakan oleh Ali?",
+            "options": [
+              "Papan yang baru digunakan oleh ayah",
+              "Papan lain yang bersih",
+              "Papan ayah yang dilap dengan tisu",
+              "Papan yang terletak di atas lantai"
+            ]
+          },
+          "acceptedAnswers": [
+            "Papan lain yang bersih"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "no_protect",
+              "match": [
+                "Papan yang baru digunakan oleh ayah"
+              ]
+            },
+            {
+              "misconceptionId": "dirty_contact",
+              "match": [
+                "Papan ayah yang dilap dengan tisu",
+                "Papan yang terletak di atas lantai"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch1",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "Regangan dahulu; bekal nasi, ikan dan sawi"
+      ],
+      "tutorNote": {
+        "rationale": "Stretch: checks a safety choice and the food groups in one plan.",
+        "source": "PJPK Tahun 4: Kecergasan, keselamatan dan pemakanan sihat (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "unsafe",
+          "match": [
+            "Terus memecut; bekal nasi, ikan dan sawi",
+            "Terus memecut; bekal nasi, mi dan roti"
+          ],
+          "hint": "Semak bahagian pertama pilihan itu. Badan belum dilindungi atau belum bersedia."
+        },
+        {
+          "misconceptionId": "one_group",
+          "match": [
+            "Regangan dahulu; bekal nasi, mi dan roti"
+          ],
+          "hint": "Bahagian pertama selamat, tetapi semak makanannya. Ada kumpulan yang tertinggal."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Buang pilihan yang tidak selamat. Kemudian buang pilihan yang tidak lengkap makanannya."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling mahu berbasikal dengan selamat, kemudian makan hidangan yang lengkap kumpulannya. Pilih rancangan yang betul.",
+            "options": [
+              "Pakai topi keledar; makan roti, telur dan betik",
+              "Tanpa topi keledar; makan roti, telur dan betik",
+              "Pakai topi keledar; makan roti, biskut dan mi",
+              "Tanpa topi keledar; makan roti, biskut dan mi"
+            ]
+          },
+          "acceptedAnswers": [
+            "Pakai topi keledar; makan roti, telur dan betik"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "unsafe",
+              "match": [
+                "Tanpa topi keledar; makan roti, telur dan betik",
+                "Tanpa topi keledar; makan roti, biskut dan mi"
+              ]
+            },
+            {
+              "misconceptionId": "one_group",
+              "match": [
+                "Pakai topi keledar; makan roti, biskut dan mi"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Keluarga Ali akan bermain bola dan berkelah. Mereka mahu tempat yang selamat dan makanan daripada semua kumpulan. Manakah pilihan yang sesuai?",
+            "options": [
+              "Main di tepi jalan; makan ayam, ikan dan telur",
+              "Main di tepi jalan; makan nasi, ayam dan kobis",
+              "Main di padang; makan ayam, ikan dan telur",
+              "Main di padang; makan nasi, ayam dan kobis"
+            ]
+          },
+          "acceptedAnswers": [
+            "Main di padang; makan nasi, ayam dan kobis"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "unsafe",
+              "match": [
+                "Main di tepi jalan; makan ayam, ikan dan telur",
+                "Main di tepi jalan; makan nasi, ayam dan kobis"
+              ]
+            },
+            {
+              "misconceptionId": "one_group",
+              "match": [
+                "Main di padang; makan ayam, ikan dan telur"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch2",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "7",
+        "tujuh",
+        "7 petak",
+        "tujuh petak"
+      ],
+      "tutorNote": {
+        "rationale": "Stretch: uses the plate guide backwards, from the vegetable space to a quarter.",
+        "source": "PJPK Tahun 4: Kecergasan, keselamatan dan pemakanan sihat (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "same_as_veg",
+          "match": [
+            "14",
+            "empat belas"
+          ],
+          "hint": "Itu ruang untuk sayur dan buah. Ruang untuk satu suku lebih kecil daripada itu."
+        },
+        {
+          "misconceptionId": "doubled",
+          "match": [
+            "28",
+            "dua puluh lapan"
+          ],
+          "hint": "Kamu sudah mencari jumlah semua petak. Soalan bertanya tentang satu suku sahaja."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Nasi dan lauk berkongsi ruang yang sama besar dengan ruang sayur dan buah. Bahagikan ruang itu sama rata."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch2_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Siva melukis pinggan \"suku-suku separuh\" pada kertas grid. Ruang sayur dan buah ialah 18 petak. Berapa petak perlu diwarnakan untuk ikan? Taip nombor sahaja."
+          },
+          "acceptedAnswers": [
+            "9",
+            "sembilan",
+            "9 petak",
+            "sembilan petak"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "same_as_veg",
+              "match": [
+                "18",
+                "lapan belas"
+              ]
+            },
+            {
+              "misconceptionId": "doubled",
+              "match": [
+                "36",
+                "tiga puluh enam"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch2_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Kelas Ali menyusun jubin menjadi pinggan \"suku-suku separuh\". Sebanyak 22 petak jubin mewakili sayur dan buah. Berapa petak jubin mewakili roti? Taip nombor sahaja."
+          },
+          "acceptedAnswers": [
+            "11",
+            "sebelas",
+            "11 petak",
+            "sebelas petak"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "same_as_veg",
+              "match": [
+                "22",
+                "dua puluh dua"
+              ]
+            },
+            {
+              "misconceptionId": "doubled",
+              "match": [
+                "44",
+                "empat puluh empat"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch3",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "Beritahu guru, cuci tangan, makan roti"
+      ],
+      "tutorNote": {
+        "rationale": "Stretch: deals with an injury first, then with clean hands before eating.",
+        "source": "PJPK Tahun 4: Kecergasan, keselamatan dan pemakanan sihat (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "ignore_hurt",
+          "match": [
+            "Makan roti, cuci tangan, beritahu guru",
+            "Cuci tangan, sambung bermain, makan roti"
+          ],
+          "hint": "Rasa sakit itu belum diuruskan dahulu. Orang dewasa perlu tahu dengan segera."
+        },
+        {
+          "misconceptionId": "dirty_eat",
+          "match": [
+            "Beritahu guru, makan roti, cuci tangan"
+          ],
+          "hint": "Semak keadaan tangan pada masa makanan itu dipegang."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Uruskan rasa sakit dahulu. Selepas itu, semak kebersihan sebelum memegang makanan."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling pening semasa latihan tarian di sekolah. Tangannya berdebu kerana menyentuh lantai. Ada jambu batu di atas meja. Apakah susunan tindakan yang betul?",
+            "options": [
+              "Rehat dan beritahu guru, makan jambu, cuci tangan",
+              "Makan jambu, cuci tangan, terus menari",
+              "Rehat dan beritahu guru, cuci tangan, makan jambu"
+            ]
+          },
+          "acceptedAnswers": [
+            "Rehat dan beritahu guru, cuci tangan, makan jambu"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "ignore_hurt",
+              "match": [
+                "Makan jambu, cuci tangan, terus menari"
+              ]
+            },
+            {
+              "misconceptionId": "dirty_eat",
+              "match": [
+                "Rehat dan beritahu guru, makan jambu, cuci tangan"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Lutut Ali sakit selepas jatuh di taman. Tangannya penuh pasir. Adiknya memberikan sekeping kuih. Pilih susunan yang betul.",
+            "options": [
+              "Panggil ayah, cuci tangan, makan kuih",
+              "Panggil ayah, makan kuih, cuci tangan",
+              "Cuci tangan, makan kuih, terus berlari",
+              "Makan kuih, terus berlari, cuci tangan"
+            ]
+          },
+          "acceptedAnswers": [
+            "Panggil ayah, cuci tangan, makan kuih"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "ignore_hurt",
+              "match": [
+                "Cuci tangan, makan kuih, terus berlari",
+                "Makan kuih, terus berlari, cuci tangan"
+              ]
+            },
+            {
+              "misconceptionId": "dirty_eat",
+              "match": [
+                "Panggil ayah, makan kuih, cuci tangan"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz1",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "Berlari anak dengan perlahan"
+      ],
+      "tutorNote": {
+        "rationale": "Quiz A: slows the body down little by little after hard activity.",
+        "source": "PJPK Tahun 4: Kecergasan, keselamatan dan pemakanan sihat (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "sudden",
+          "match": [
+            "Terus berbaring di atas trek"
+          ],
+          "hint": "Badan tiba-tiba tidak bergerak. Cari cara yang memperlahankan badan sedikit demi sedikit."
+        },
+        {
+          "misconceptionId": "keep_hard",
+          "match": [
+            "Memecut satu pusingan lagi"
+          ],
+          "hint": "Gerakan itu masih kuat, jadi badan belum mula tenang."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Cari gerakan yang masih ada, tetapi lebih ringan daripada aktiviti tadi."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah baru tamat berenang dengan pantas di kolam. Bagaimanakah dia patut menamatkan latihannya?",
+            "options": [
+              "Berenang santai seketika",
+              "Berenang lebih laju lagi",
+              "Terus duduk di bangku"
+            ]
+          },
+          "acceptedAnswers": [
+            "Berenang santai seketika"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "sudden",
+              "match": [
+                "Terus duduk di bangku"
+              ]
+            },
+            {
+              "misconceptionId": "keep_hard",
+              "match": [
+                "Berenang lebih laju lagi"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Lagu rancak dalam kelas senam robik sudah hampir tamat. Apakah gerakan akhir yang sesuai untuk Mei Ling?",
+            "options": [
+              "Melompat dengan lebih tinggi",
+              "Menghayun tangan dengan lembut",
+              "Terus duduk kaku di lantai"
+            ]
+          },
+          "acceptedAnswers": [
+            "Menghayun tangan dengan lembut"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "sudden",
+              "match": [
+                "Terus duduk kaku di lantai"
+              ]
+            },
+            {
+              "misconceptionId": "keep_hard",
+              "match": [
+                "Melompat dengan lebih tinggi"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz2",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "Kumpulan sayur dan buah"
+      ],
+      "tutorNote": {
+        "rationale": "Quiz B: compares a real plate with the plate guide.",
+        "source": "PJPK Tahun 4: Kecergasan, keselamatan dan pemakanan sihat (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "has_enough",
+          "match": [
+            "Kumpulan nasi dan roti",
+            "Kumpulan ikan dan ayam"
+          ],
+          "hint": "Kumpulan itu sudah mendapat ruang yang cukup mengikut panduan."
+        },
+        {
+          "misconceptionId": "no_change",
+          "match": [
+            "Tiada, pinggan itu sudah seimbang"
+          ],
+          "hint": "Semak sekali lagi. Ada kumpulan yang ruangnya belum mengikut panduan."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Tulis ruang bagi setiap kumpulan pada pinggan itu. Kemudian semak satu demi satu dengan panduan."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Separuh pinggan Aisyah berisi sayur dan buah. Separuh lagi berisi mi sahaja. Kumpulan manakah yang perlu ditambah?",
+            "options": [
+              "Kumpulan ikan dan ayam",
+              "Kumpulan nasi dan roti",
+              "Kumpulan sayur dan buah",
+              "Tiada, pinggan itu sudah seimbang"
+            ]
+          },
+          "acceptedAnswers": [
+            "Kumpulan ikan dan ayam"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "has_enough",
+              "match": [
+                "Kumpulan nasi dan roti",
+                "Kumpulan sayur dan buah"
+              ]
+            },
+            {
+              "misconceptionId": "no_change",
+              "match": [
+                "Tiada, pinggan itu sudah seimbang"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Separuh pinggan Ali berisi kobis dan betik. Separuh lagi berisi telur dan tauhu sahaja. Kumpulan manakah yang tertinggal?",
+            "options": [
+              "Kumpulan sayur dan buah",
+              "Kumpulan nasi dan roti",
+              "Kumpulan ikan dan ayam",
+              "Tiada, pinggan itu sudah seimbang"
+            ]
+          },
+          "acceptedAnswers": [
+            "Kumpulan nasi dan roti"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "has_enough",
+              "match": [
+                "Kumpulan sayur dan buah",
+                "Kumpulan ikan dan ayam"
+              ]
+            },
+            {
+              "misconceptionId": "no_change",
+              "match": [
+                "Tiada, pinggan itu sudah seimbang"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz3",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "Masuk ke dalam bangunan sekolah"
+      ],
+      "tutorNote": {
+        "rationale": "Quiz A: moves to a safe place when the weather becomes dangerous.",
+        "source": "PJPK Tahun 4: Kecergasan, keselamatan dan pemakanan sihat (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "under_tree",
+          "match": [
+            "Berteduh di bawah pokok besar"
+          ],
+          "hint": "Pokok yang tinggi boleh disambar kilat, jadi tempat itu tidak selamat."
+        },
+        {
+          "misconceptionId": "stay_open",
+          "match": [
+            "Berdiri di tengah padang",
+            "Bermain hingga hujan turun"
+          ],
+          "hint": "Kamu masih berada di luar, di tempat yang boleh disambar kilat."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Tanya: adakah tempat itu terbuka? Adakah pokok atau air berhampiran? Cari perlindungan yang kukuh."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali sedang berenang di kolam terbuka apabila guruh kedengaran. Apakah tindakan yang selamat?",
+            "options": [
+              "Berenang di bahagian cetek",
+              "Berdiri di bawah pokok kelapa",
+              "Duduk di tepi kolam",
+              "Keluar dan masuk ke bangunan"
+            ]
+          },
+          "acceptedAnswers": [
+            "Keluar dan masuk ke bangunan"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "under_tree",
+              "match": [
+                "Berdiri di bawah pokok kelapa"
+              ]
+            },
+            {
+              "misconceptionId": "stay_open",
+              "match": [
+                "Berenang di bahagian cetek",
+                "Duduk di tepi kolam"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling dan ayahnya berjoging di taman. Langit gelap dan kilat mula memancar. Ke manakah mereka patut pergi?",
+            "options": [
+              "Ke dalam dewan berhampiran",
+              "Ke bawah pokok yang rendang",
+              "Ke bangku di tepi tasik",
+              "Ke kawasan rumput yang lapang"
+            ]
+          },
+          "acceptedAnswers": [
+            "Ke dalam dewan berhampiran"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "under_tree",
+              "match": [
+                "Ke bawah pokok yang rendang"
+              ]
+            },
+            {
+              "misconceptionId": "stay_open",
+              "match": [
+                "Ke bangku di tepi tasik",
+                "Ke kawasan rumput yang lapang"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz4",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "Mengambil kuih dengan penyepit bersih"
+      ],
+      "tutorNote": {
+        "rationale": "Quiz B: keeps food and cutlery clean in everyday situations.",
+        "source": "PJPK Tahun 4: Kecergasan, keselamatan dan pemakanan sihat (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "dirty_touch",
+          "match": [
+            "Memegang kuih dengan tangan itu",
+            "Meletakkan kuih di atas duit"
+          ],
+          "hint": "Semak apa yang menyentuh makanan atau alat makan itu. Adakah benda itu bersih?"
+        },
+        {
+          "misconceptionId": "breath",
+          "match": [
+            "Meniup kuih supaya cepat sejuk"
+          ],
+          "hint": "Udara dan titisan dari mulut boleh terkena makanan atau alat makan itu."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Ikut perjalanan makanan itu. Adakah ia terkena tangan, pakaian, lantai atau mulut?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Sudu Ali jatuh ke lantai kantin semasa dia hendak makan. Apakah yang patut dibuatnya?",
+            "options": [
+              "Mengelap sudu itu pada bajunya",
+              "Meminta sudu lain yang bersih",
+              "Meniup habuk pada sudu itu",
+              "Terus makan dengan sudu itu"
+            ]
+          },
+          "acceptedAnswers": [
+            "Meminta sudu lain yang bersih"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "dirty_touch",
+              "match": [
+                "Mengelap sudu itu pada bajunya",
+                "Terus makan dengan sudu itu"
+              ]
+            },
+            {
+              "misconceptionId": "breath",
+              "match": [
+                "Meniup habuk pada sudu itu"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling sedang menghidangkan makanan. Tiba-tiba dia hendak bersin. Apakah tindakan yang bersih?",
+            "options": [
+              "Bersin ke arah meja hidangan",
+              "Bersin ke tangan, lalu terus menghidang",
+              "Menahan mulut dengan kain lap kotor",
+              "Berpaling dan bersin ke dalam tisu"
+            ]
+          },
+          "acceptedAnswers": [
+            "Berpaling dan bersin ke dalam tisu"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "dirty_touch",
+              "match": [
+                "Bersin ke tangan, lalu terus menghidang",
+                "Menahan mulut dengan kain lap kotor"
+              ]
+            },
+            {
+              "misconceptionId": "breath",
+              "match": [
+                "Bersin ke arah meja hidangan"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "tb1",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "open_reflection"
+      ],
+      "tutorNote": {
+        "rationale": "Teach-back: child explains safe exercise and a balanced plate in own words.",
+        "source": "PJPK Tahun 4: Kecergasan, keselamatan dan pemakanan sihat (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Tiada jawapan yang salah. Tulis dua atau tiga ayat dan beri satu contoh untuk setiap bahagian."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "tb1_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Bayangkan kamu guru PJ untuk satu hari. Apakah yang kamu akan ajar tentang senaman yang selamat dan hidangan yang seimbang?",
+            "clarification": "Dalam bahasa mudah: ceritakan apa yang kamu buat pada awal dan akhir senaman. Kemudian namakan makanan yang kamu akan letakkan di atas pinggan kamu."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "tb1_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Seorang rakan baru menyertai pasukan kamu. Ceritakan kepadanya cara menjaga badan semasa bersukan dan cara memilih makanan yang pelbagai.",
+            "clarification": "Dalam bahasa mudah: ceritakan apa yang kamu buat pada awal dan akhir senaman. Kemudian namakan makanan yang kamu akan letakkan di atas pinggan kamu."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "rv1",
+      "tag": "retention",
+      "acceptedAnswers": [
+        "Tugas utama roti: memberi tenaga. Mula: gerakan ringan."
+      ],
+      "tutorNote": {
+        "rationale": "Retention: recalls the job of a food group and a safe exercise rule together.",
+        "source": "PJPK Tahun 4: Kecergasan, keselamatan dan pemakanan sihat (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "safety_error",
+          "match": [
+            "Tugas utama roti: memberi tenaga. Mula: lari pecut."
+          ],
+          "hint": "Bahagian makanan sudah betul. Semak semula bahagian tentang senaman."
+        },
+        {
+          "misconceptionId": "food_error",
+          "match": [
+            "Tugas utama sawi: memberi tenaga. Mula: gerakan ringan.",
+            "Tugas utama sawi: memberi tenaga. Mula: lari pecut."
+          ],
+          "hint": "Semak bahagian makanan dahulu. Tugas utama itu milik kumpulan lain."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Setiap catatan ada dua bahagian. Kedua-dua bahagian mesti betul."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "rv1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling membuat kad imbas tentang makanan dan senaman. Kad manakah yang betul?",
+            "options": [
+              "Tugas utama ikan: membantu tumbesaran. Akhir: lompat tinggi.",
+              "Tugas utama mi: membantu tumbesaran. Akhir: gerakan perlahan.",
+              "Tugas utama ikan: membantu tumbesaran. Akhir: gerakan perlahan."
+            ]
+          },
+          "acceptedAnswers": [
+            "Tugas utama ikan: membantu tumbesaran. Akhir: gerakan perlahan."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "safety_error",
+              "match": [
+                "Tugas utama ikan: membantu tumbesaran. Akhir: lompat tinggi."
+              ]
+            },
+            {
+              "misconceptionId": "food_error",
+              "match": [
+                "Tugas utama mi: membantu tumbesaran. Akhir: gerakan perlahan."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "rv1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali menampal dua peringatan pada papan kenyataan kelas. Manakah pasangan peringatan yang betul?",
+            "options": [
+              "Buah membekalkan vitamin. Jika sakit, beritahu guru.",
+              "Buah membekalkan vitamin. Jika sakit, terus bermain.",
+              "Buah tidak membekalkan vitamin. Jika sakit, beritahu guru.",
+              "Buah tidak membekalkan vitamin. Jika sakit, terus bermain."
+            ]
+          },
+          "acceptedAnswers": [
+            "Buah membekalkan vitamin. Jika sakit, beritahu guru."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "safety_error",
+              "match": [
+                "Buah membekalkan vitamin. Jika sakit, terus bermain."
+              ]
+            },
+            {
+              "misconceptionId": "food_error",
+              "match": [
+                "Buah tidak membekalkan vitamin. Jika sakit, beritahu guru.",
+                "Buah tidak membekalkan vitamin. Jika sakit, terus bermain."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

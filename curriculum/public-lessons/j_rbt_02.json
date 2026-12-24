@@ -1,0 +1,512 @@
+{
+  "lessonId": "j_rbt_02",
+  "version": 1,
+  "curriculum": "KSSR Semakan",
+  "edition": "KSSR Semakan Reka Bentuk dan Teknologi Tahun 4",
+  "yearLevel": "Standard 4",
+  "subject": "RBT",
+  "language": "en",
+  "spCode": "KSSR Semakan RBT Tahun 4 (SP not confirmed)",
+  "textbookRef": "RBT Tahun 4 Unit 2: Pengenalan Reka Bentuk – bentuk asas dan gabungan (not confirmed for 2027)",
+  "title": "RBT Year 4: Basic Shapes, Solid Forms and Combining Them in a Product",
+  "ui": {
+    "textSize": "large",
+    "motion": "system"
+  },
+  "widgets": [
+    {
+      "id": "science-process",
+      "params": {
+        "steps": [
+          "Look at the whole object",
+          "Split it into simple parts",
+          "Name the form of each part",
+          "Check the job of each part",
+          "Join the parts and try it"
+        ]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "wu1",
+      "role": "diagnostic",
+      "preStep": "The side of a flat shape can be straight or curved. Trace it with your finger to feel which one it is.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Which flat shape has only straight sides?",
+        "options": [
+          "Circle",
+          "Semicircle",
+          "Rectangle",
+          "Oval"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Warm-up: remember what you already know.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "wu2",
+      "role": "diagnostic",
+      "preStep": "A corner is the point where two straight sides meet. Put your finger on a corner to start, then count until you come back to it.",
+      "prompt": {
+        "kind": "text",
+        "text": "Ali looks at a square floor tile. How many corners does it have? Type only the number.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Warm-up: remember what you already know.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "wu3",
+      "role": "diagnostic",
+      "preStep": "A flat shape (2D) has length and width only. A solid form (3D) has height too, so it takes up space.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Which one is a solid form (3D), not a flat shape?",
+        "options": [
+          "A circle drawn in a book",
+          "A photo of a box",
+          "The shadow of a ball",
+          "A matchbox"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Warm-up: remember what you already know.",
+          "params": {
+            "scene": "library"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa1",
+      "role": "practice",
+      "preStep": "The idea: A flat shape (2D) has length and width, like a drawing on paper. We describe it by its sides and corners. A solid form (3D) has height too, so you can hold it and turn it around. We describe it by its flat faces, its curved surfaces and its corners.\n\nWhy it matters: Designers look at an object and see simple shapes and forms in it. Then they can draw it and build it.\n\nExample 1: Half of a round pizza. Step 1: Trace the edge. Part of it is curved, and part of it is straight. Step 2: Match it to a shape you know. A flat shape like this is a semicircle.\n\nExample 2: A round cake. Step 1: Touch the top and the bottom. Both are flat. Step 2: Touch the side. It is curved all the way round. A form like this is a cylinder. If you draw around the bottom of the cake, you get a circle.\n\nExample 3: An ice cream cone. Step 1: Look at the open end. It is round. Step 2: Look at the side. It gets narrower until it ends in a point. This form is a cone.\n\nWatch out: Do not mix up a face and the whole form. The bottom of the cake is a circle, but the cake is not a circle. Say \"face\" for one flat part and \"form\" for the whole object.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Mei Ling lays a cereal box on its back and draws around it. Which flat shape does she get?",
+        "options": [
+          "Circle",
+          "Triangle",
+          "Rectangle",
+          "Pentagon"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: use the Quick Rule one step at a time.",
+          "params": {
+            "scene": "workshop-blueprint"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa2",
+      "role": "practice",
+      "preStep": "Tip: read the clue about the surfaces first. Are they all flat, all curved, or some of each?",
+      "prompt": {
+        "kind": "choice",
+        "text": "All the faces of this form are flat squares of the same size. Which solid form is it?",
+        "options": [
+          "Cone",
+          "Cube",
+          "Cylinder",
+          "Sphere"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: use the Quick Rule one step at a time.",
+          "params": {
+            "scene": "mini-builder"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa3",
+      "role": "practice",
+      "preStep": "Tip: a face can hide underneath or behind. Turn the object in your mind and count every flat face.",
+      "prompt": {
+        "kind": "text",
+        "text": "Siva wants to put a sticker on every flat face of a closed shoebox. How many stickers does he need? Type only the number.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: use the Quick Rule one step at a time.",
+          "params": {
+            "scene": "workshop-blueprint"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa4",
+      "role": "practice",
+      "preStep": "Tip: first look for flat faces. Next look for a curved surface. Then check if the form ends in a point.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Which object has the form of a cylinder?",
+        "options": [
+          "A dice",
+          "A drinks can",
+          "A marble",
+          "A party hat"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: use the Quick Rule one step at a time.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa5",
+      "role": "practice",
+      "preStep": "Tip: a flat shape and a solid form can look alike in a picture. Ask which one has height.",
+      "prompt": {
+        "kind": "choice",
+        "text": "How is a cube different from a square?",
+        "options": [
+          "The cube is flat and the square is solid.",
+          "The cube is solid and the square is flat.",
+          "The cube has a curved surface.",
+          "The square has more corners."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: use the Quick Rule one step at a time.",
+          "params": {
+            "scene": "library"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa6",
+      "role": "practice",
+      "preStep": "Tip: work out the corners of each cut-out, then add them. Look carefully at any cut-out with a curved edge.",
+      "prompt": {
+        "kind": "text",
+        "text": "Siva cuts out a square, a triangle and a circle for a model. He puts a sticky dot on every corner. How many dots does he use? Type only the number.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: use the Quick Rule one step at a time.",
+          "params": {
+            "scene": "workshop-blueprint"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb1",
+      "role": "practice",
+      "preStep": "The idea: Most products are simple forms joined together. Each form is there to do a job. A flat face lets a part stay still. A curved surface lets a part roll. A hollow form with an opening can hold things.\n\nWhy it matters: When you can split a product into forms, you can sketch it, prepare the right pieces and build it.\n\nExample 1: A model water tank on legs. Step 1: Look at one part at a time. The tank has round ends and a curved side, so it is a cylinder. Each leg is like a long, thin box, so it is a cuboid. Step 2: Check the jobs. The tank is hollow, so it can hold water. The legs have flat feet, so the model stays up.\n\nExample 2: Reading a sketch of a model fence. Step 1: Read the labels in order: \"16 short cuboids (posts)\", then \"2 long cuboids (rails)\". Step 2: Make a list and add: 16 + 2 = 18. So the builder prepares 18 parts before joining them.\n\nExample 3: Choosing a doorstop. Step 1: What is the job? It must stay still under a door. Step 2: Try each form in your mind. A ball rolls away. A wooden wedge has a flat bottom that grips the floor, so the wedge does the job.\n\nWatch out: Do not choose a form only because it looks nice. Picture which part of it touches the table, and ask if it can do its job.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Aisyah builds a toy rocket. It has a long round body and a pointed top. Which two forms should she join?",
+        "options": [
+          "A cylinder and a sphere",
+          "A cube and a cone",
+          "A cylinder and a cone",
+          "A cube and a sphere"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: use the new idea step by step.",
+          "params": {
+            "scene": "mini-builder"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb2",
+      "role": "practice",
+      "preStep": "Tip: write the number for each part of the sketch in a list. Then add the list.",
+      "prompt": {
+        "kind": "text",
+        "text": "Ali's sketch of a model playground has these labels: 2 cuboids (benches), 4 cylinders (posts), 3 cubes (steps). How many solid forms must he make altogether? Type only the number.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: use the new idea step by step.",
+          "params": {
+            "scene": "workshop-blueprint"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb3",
+      "role": "practice",
+      "preStep": "Tip: name the job first. Then picture pushing each form along the floor. What does it do?",
+      "prompt": {
+        "kind": "choice",
+        "text": "Siva has a box for the body of a toy trolley. The trolley must roll along the floor. What should he fix under the box?",
+        "options": [
+          "Four small cubes",
+          "Four small pyramids",
+          "Four short cylinders",
+          "Four small cuboids"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: use the new idea step by step.",
+          "params": {
+            "scene": "canteen"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb4",
+      "role": "practice",
+      "preStep": "Tip: the same form can be steady one way and wobbly another way. Look at the part that touches the surface below.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Mei Ling puts a cone on top of her model tower. How should the cone sit so that it does not roll or topple?",
+        "options": [
+          "On its pointed tip",
+          "On its flat face",
+          "On its curved surface"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: use the new idea step by step.",
+          "params": {
+            "scene": "mini-builder"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb5",
+      "role": "practice",
+      "preStep": "Tip: a height label gives the height of one part only. Picture the parts on top of each other.",
+      "prompt": {
+        "kind": "text",
+        "text": "Siva's sketch shows a cuboid labelled 6 cm high. On top of it stands a cylinder labelled 9 cm high. How tall is the whole product in cm? Type only the number.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: use the new idea step by step.",
+          "params": {
+            "scene": "workshop-blueprint"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb6",
+      "role": "practice",
+      "preStep": "Tip: to hold something, a form needs an empty space inside and a way in.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Aisyah wants a desk tidy with one place for long pens and another place for paper clips. Which combination works?",
+        "options": [
+          "Sealed tubes joined to a sealed box",
+          "Open tubes joined to an open box",
+          "Solid cylinders joined to a solid cube",
+          "Solid cones joined to a solid cuboid"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: use the new idea step by step.",
+          "params": {
+            "scene": "library"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch1",
+      "role": "stretch",
+      "preStep": "Quick Rule: find the part you need in the sketch of a single product first. Then think about how many products there are.",
+      "prompt": {
+        "kind": "text",
+        "text": "The sketch of a toy table shows 1 cuboid and 4 cylinders. A group makes 3 tables. How many cylinders must they prepare? Type only the number.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Challenge: put both parts of the chapter together.",
+          "params": {
+            "scene": "workshop-blueprint"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch2",
+      "role": "stretch",
+      "preStep": "Quick Rule: designers draw an object from above and from the side. Both drawings must fit the same object.",
+      "prompt": {
+        "kind": "choice",
+        "text": "A sketch shows a circle when you look from above and a rectangle when you look from the side. Which standing object is it?",
+        "options": [
+          "A tennis ball",
+          "A pointed clown hat",
+          "A soup tin",
+          "A cereal box"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Challenge: put both parts of the chapter together.",
+          "params": {
+            "scene": "mini-builder"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch3",
+      "role": "stretch",
+      "preStep": "Quick Rule: find out why the part fails. Then check that the new form fixes that exact problem.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Ali's cart has cubes for wheels. It scrapes along and does not roll. Which change fixes it?",
+        "options": [
+          "Use bigger cubes, because they are heavier.",
+          "Use cylinders, because a curved surface rolls.",
+          "Use pyramids, because a point turns easily.",
+          "Use smaller cubes, because they are lighter."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Challenge: put both parts of the chapter together.",
+          "params": {
+            "scene": "workshop-blueprint"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz1",
+      "role": "transfer",
+      "preStep": "Quick Rule: when things are stacked, look at the top and the bottom of each one.",
+      "prompt": {
+        "kind": "choice",
+        "text": "The canteen worker wants to stack full food containers, one on top of another. Which containers stack safely?",
+        "options": [
+          "Boxes with dome lids",
+          "Ball-shaped jars",
+          "Boxes with flat lids",
+          "Bottles with pointed caps"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Chapter quiz: show what you learned today.",
+          "params": {
+            "scene": "canteen"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz2",
+      "role": "transfer",
+      "preStep": "Quick Rule: find the full height of the stacked model first. Then compare it with the space.",
+      "prompt": {
+        "kind": "text",
+        "text": "A shelf space is 30 cm high. Aisyah puts in a model: a cuboid 14 cm high with a cylinder 11 cm high on top. How many cm of space are left above it? Type only the number.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Chapter quiz: show what you learned today.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz3",
+      "role": "transfer",
+      "preStep": "Quick Rule: to cover a form with paper, think of each surface as its own piece. Picture that piece lying flat on the table.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Aisyah covers a closed milk tin with coloured paper: the top, the bottom and once around the side. Which pieces should she cut?",
+        "options": [
+          "Two circles and one rectangle",
+          "One circle and two rectangles",
+          "Two circles and one triangle",
+          "Three circles"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Chapter quiz: show what you learned today.",
+          "params": {
+            "scene": "mini-builder"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz4",
+      "role": "transfer",
+      "preStep": "Quick Rule: list the two jobs of the product. Check each choice against both jobs, one job at a time.",
+      "prompt": {
+        "kind": "choice",
+        "text": "A model bus shelter must stand still, and rain must run off its roof. Which design does both jobs?",
+        "options": [
+          "A ball with a pyramid roof",
+          "A cuboid with a level roof",
+          "A cuboid with a pyramid roof",
+          "A ball with a level roof"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Chapter quiz: show what you learned today.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "tb1",
+      "role": "transfer",
+      "preStep": "Teach-back: think of one object you know well. Which simple shapes and forms can you find in it?",
+      "prompt": {
+        "kind": "reflection",
+        "text": "Explain in your own words how to choose and join simple forms to make a useful product.",
+        "clarification": "Write 2 or 3 sentences. Name at least two forms and say what job each one does.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Teach-back: imagine you are teaching a younger friend what you learned today.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "rv1",
+      "role": "retention",
+      "preStep": "Think about what you can feel when you hold the form, and what it does on a table.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Which sentence about a cylinder is correct?",
+        "options": [
+          "It is a flat shape.",
+          "It has flat faces only.",
+          "It can stand and it can roll.",
+          "It has a pointed tip."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Review: remember both parts of the chapter.",
+          "params": {
+            "scene": "mini-builder"
+          }
+        }
+      }
+    }
+  ]
+}

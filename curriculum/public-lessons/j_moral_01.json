@@ -1,0 +1,955 @@
+{
+  "lessonId": "j_moral_01",
+  "version": 1,
+  "curriculum": "KSSR Semakan",
+  "edition": "KSSR Semakan Pendidikan Moral Tahun 4",
+  "yearLevel": "Standard 4",
+  "subject": "Pendidikan Moral",
+  "language": "ms",
+  "spCode": "KSSR Semakan PM Tahun 4 (SP belum disahkan)",
+  "textbookRef": "Pendidikan Moral Tahun 4: Saya dan Jiran – baik hati dan bertanggungjawab (unit belum disahkan)",
+  "title": "Pendidikan Moral Tahun 4: Baik Hati dan Bertanggungjawab terhadap Jiran",
+  "ui": {
+    "textSize": "large",
+    "motion": "system"
+  },
+  "widgets": [
+    {
+      "id": "sentence-character-card",
+      "params": {
+        "language": "ms",
+        "segments": [
+          "Lihat keadaan jiran",
+          "Fikir: apa keperluannya? Selamatkah?",
+          "Buat dengan kata yang manis",
+          "Tepati janji dan jaga tempat bersama"
+        ]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "wu1",
+      "role": "diagnostic",
+      "preStep": "Jiran ialah orang yang tinggal berhampiran dengan kita. Tidak kira sama ada mereka muda atau tua, mereka tetap jiran kita.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Siapakah jiran Ali?",
+        "options": [
+          "Guru yang tinggal di pekan lain",
+          "Keluarga di rumah sebelah",
+          "Sepupu yang tinggal di negeri lain",
+          "Pelancong yang singgah sehari"
+        ],
+        "support": {
+          "audioText": "Siapakah jiran Ali?",
+          "englishGuide": "Who is Ali's neighbour?",
+          "glossary": [
+            {
+              "term": "jiran",
+              "en": "neighbour"
+            },
+            {
+              "term": "tinggal",
+              "en": "to live (in a place)"
+            },
+            {
+              "term": "negeri",
+              "en": "state"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Pemanas minda: ingat apa yang kamu sudah tahu.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "wu2",
+      "role": "diagnostic",
+      "preStep": "Kata yang sopan membuat orang berasa dihargai. Kata yang tidak sopan boleh menyakiti hati.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Mei Ling berjumpa jirannya pada waktu pagi. Manakah kata yang sopan?",
+        "options": [
+          "Hei, pergi ke tepi!",
+          "Apa pandang-pandang?",
+          "Selamat pagi, mak cik!",
+          "Saya malas hendak menegur mak cik."
+        ],
+        "support": {
+          "audioText": "Mei Ling berjumpa jirannya pada waktu pagi. Manakah kata yang sopan?",
+          "englishGuide": "Mei Ling meets her neighbour in the morning. What are polite words to say?",
+          "glossary": [
+            {
+              "term": "berjumpa",
+              "en": "to meet"
+            },
+            {
+              "term": "jiran",
+              "en": "neighbour"
+            },
+            {
+              "term": "sopan",
+              "en": "polite"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Pemanas minda: ingat apa yang kamu sudah tahu.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "wu3",
+      "role": "diagnostic",
+      "preStep": "Dua perkataan yang bertentangan maksudnya dipanggil perkataan berlawan. Contohnya, panas dan sejuk.",
+      "prompt": {
+        "kind": "text",
+        "text": "Jiran sedang berehat, jadi keadaan perlu senyap. Apakah perkataan yang berlawan dengan \"senyap\"? Taip satu perkataan yang bermula dengan huruf b.",
+        "support": {
+          "audioText": "Jiran sedang berehat, jadi keadaan perlu senyap. Apakah perkataan yang berlawan dengan \"senyap\"? Taip satu perkataan yang bermula dengan huruf b.",
+          "englishGuide": "A neighbour is resting, so the place needs to be quiet. What is the opposite of \"senyap\" (quiet)? Type one Malay word that begins with the letter b.",
+          "glossary": [
+            {
+              "term": "berehat",
+              "en": "to rest"
+            },
+            {
+              "term": "senyap",
+              "en": "quiet"
+            },
+            {
+              "term": "berlawan",
+              "en": "opposite"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Pemanas minda: ingat apa yang kamu sudah tahu.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa1",
+      "role": "practice",
+      "preStep": "Idea: Baik hati bermaksud kita mengambil berat akan orang lain. Terhadap jiran, kita mengikut tiga langkah: LIHAT, FIKIR, BUAT. Lihat keadaan jiran. Fikir apa yang diperlukannya dan sama ada cara kita selamat. Kemudian buat dengan kata yang manis, tanpa mengharapkan balasan.\n\nKenapa penting: Jiran tinggal dekat dengan kita. Apabila jiran saling mengambil berat, semua orang berasa selamat dan gembira.\n\nContoh 1: Jiran Aisyah mendukung bayi dan cuba membuka pintu pagar. Langkah 1, lihat: kedua-dua tangannya penuh. Langkah 2, fikir: pagar perlu dibuka, dan kerja itu selamat. Langkah 3, buat: Aisyah membuka pagar sambil tersenyum.\n\nContoh 2: Siva ternampak kaca pecah di hadapan rumah jiran. Langkah 1, lihat: jiran boleh terpijak kaca. Langkah 2, fikir: kaca itu tajam, jadi Siva tidak menyentuhnya. Langkah 3, buat: Siva memanggil bapanya.\n\nContoh 3: Adik jiran malu kerana tersilap semasa menyanyi. Mei Ling tidak ketawa. Dia berkata, \"Suara kamu jelas. Cuba nyanyi sekali lagi.\" Adik itu tersenyum semula.\n\nAwas: Niat yang baik masih memerlukan cara yang selamat. Jangan ikut orang yang tidak dikenali. Jika kamu tidak pasti, tanya ibu bapa dahulu.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Jiran yang dikenali oleh Ali, seorang nenek, membawa tiga beg yang berat ke pagar rumahnya. Dia berhenti banyak kali. Apakah yang patut dilakukan oleh Ali?",
+        "options": [
+          "Berpura-pura tidak nampak nenek itu",
+          "Menawarkan diri untuk membawa beg",
+          "Menunggu sehingga nenek itu terjatuh",
+          "Meminta upah sebelum membawa beg"
+        ],
+        "support": {
+          "audioText": "Jiran yang dikenali oleh Ali, seorang nenek, membawa tiga beg yang berat ke pagar rumahnya. Dia berhenti banyak kali. Apakah yang patut dilakukan oleh Ali?",
+          "englishGuide": "Ali's neighbour, a grandmother he knows, is carrying three heavy bags to her gate. She stops many times. What should Ali do?",
+          "glossary": [
+            {
+              "term": "dikenali",
+              "en": "known (to him)"
+            },
+            {
+              "term": "berat",
+              "en": "heavy"
+            },
+            {
+              "term": "berhenti",
+              "en": "to stop"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian A: mengambil berat akan jiran.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa2",
+      "role": "practice",
+      "preStep": "Sebelum membantu, tanya: \"Bolehkah saya atau orang lain tercedera?\" Jika boleh, jangan buat sendiri. Dapatkan orang dewasa.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Bola jiran tersangkut di atas bumbung. Manakah cara yang selamat untuk Siva membantu?",
+        "options": [
+          "Memberitahu ayah tentang bola itu",
+          "Memanjat tembok untuk naik ke bumbung",
+          "Membaling batu ke arah bola itu",
+          "Menyuruh adik memanjat ke bumbung"
+        ],
+        "support": {
+          "audioText": "Bola jiran tersangkut di atas bumbung. Manakah cara yang selamat untuk Siva membantu?",
+          "englishGuide": "The neighbour's ball is stuck on the roof. Which is a safe way for Siva to help?",
+          "glossary": [
+            {
+              "term": "tersangkut",
+              "en": "stuck"
+            },
+            {
+              "term": "bumbung",
+              "en": "roof"
+            },
+            {
+              "term": "selamat",
+              "en": "safe"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian A: mengambil berat akan jiran.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa3",
+      "role": "practice",
+      "preStep": "Apabila jiran sedih, tunjukkan bahawa kamu faham perasaannya. Kemudian beri kata yang memberi semangat.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Lukisan jiran Mei Ling terkoyak. Jiran itu sedih. Apakah yang patut dikatakan oleh Mei Ling?",
+        "options": [
+          "Diamlah. Saya tidak mahu dengar.",
+          "Sayangnya! Mari saya bantu kamu menampalnya.",
+          "Lukisan kamu memang tidak cantik pun.",
+          "Padan muka kamu kerana cuai."
+        ],
+        "support": {
+          "audioText": "Lukisan jiran Mei Ling terkoyak. Jiran itu sedih. Apakah yang patut dikatakan oleh Mei Ling?",
+          "englishGuide": "The neighbour's drawing is torn and she is sad. What should Mei Ling say?",
+          "glossary": [
+            {
+              "term": "lukisan",
+              "en": "drawing"
+            },
+            {
+              "term": "terkoyak",
+              "en": "torn"
+            },
+            {
+              "term": "sedih",
+              "en": "sad"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian A: mengambil berat akan jiran.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa4",
+      "role": "practice",
+      "preStep": "Pilih ucapan yang sesuai dengan keadaan. Lihat dahulu: adakah orang itu menerima sesuatu, berjaya atau meminta sesuatu?",
+      "prompt": {
+        "kind": "text",
+        "text": "Jiran memberi Ali sebiji betik. Ali gembira menerimanya. Apakah ucapan sopan yang patut disebut oleh Ali? Taip dua perkataan. Perkataan pertama bermula dengan huruf t dan perkataan kedua bermula dengan huruf k.",
+        "support": {
+          "audioText": "Jiran memberi Ali sebiji betik. Ali gembira menerimanya. Apakah ucapan sopan yang patut disebut oleh Ali? Taip dua perkataan. Perkataan pertama bermula dengan huruf t dan perkataan kedua bermula dengan huruf k.",
+          "englishGuide": "A neighbour gives Ali a papaya. Ali is happy to receive it. What polite words should Ali say? Type two Malay words. The first begins with t and the second begins with k.",
+          "glossary": [
+            {
+              "term": "memberi",
+              "en": "to give"
+            },
+            {
+              "term": "betik",
+              "en": "papaya"
+            },
+            {
+              "term": "menerima",
+              "en": "to receive"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian A: mengambil berat akan jiran.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa5",
+      "role": "practice",
+      "preStep": "Bantuan yang baik sesuai dengan keperluan jiran. Tanya: \"Apakah yang sukar baginya sekarang?\" Jangan tambah kesusahannya.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Jiran Ali demam dan perlu berehat. Ali dan ibunya mahu membantu. Manakah perbuatan yang sesuai dengan keperluan jiran itu?",
+        "options": [
+          "Menghantar bubur kepadanya",
+          "Mengajaknya berlari di taman",
+          "Memasang lagu kuat di tepi rumahnya",
+          "Berbual di rumahnya hingga larut malam"
+        ],
+        "support": {
+          "audioText": "Jiran Ali demam dan perlu berehat. Ali dan ibunya mahu membantu. Manakah perbuatan yang sesuai dengan keperluan jiran itu?",
+          "englishGuide": "Ali's neighbour has a fever and needs rest. Ali and his mother want to help. Which act fits the neighbour's need?",
+          "glossary": [
+            {
+              "term": "demam",
+              "en": "fever"
+            },
+            {
+              "term": "berehat",
+              "en": "to rest"
+            },
+            {
+              "term": "keperluan",
+              "en": "need"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian A: mengambil berat akan jiran.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa6",
+      "role": "practice",
+      "preStep": "Membantu itu baik, tetapi keselamatan kamu didahulukan. Orang dewasa yang tidak dikenali patut meminta bantuan daripada orang dewasa lain.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Aisyah seorang diri di luar rumah. Seseorang yang tidak dikenali memintanya masuk ke sebuah rumah untuk mengangkat kotak. Apakah yang patut dilakukan oleh Aisyah?",
+        "options": [
+          "Masuk kerana kita mesti membantu semua orang",
+          "Masuk sebentar dan cepat-cepat keluar",
+          "Menolak dan segera memberitahu ibu",
+          "Masuk bersama-sama adiknya"
+        ],
+        "support": {
+          "audioText": "Aisyah seorang diri di luar rumah. Seseorang yang tidak dikenali memintanya masuk ke sebuah rumah untuk mengangkat kotak. Apakah yang patut dilakukan oleh Aisyah?",
+          "englishGuide": "Aisyah is alone. A person she does not know asks her to go into a house to carry a box. What should Aisyah do?",
+          "glossary": [
+            {
+              "term": "seorang diri",
+              "en": "alone"
+            },
+            {
+              "term": "tidak dikenali",
+              "en": "not known; a stranger"
+            },
+            {
+              "term": "mengangkat",
+              "en": "to carry"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian A: mengambil berat akan jiran.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb1",
+      "role": "practice",
+      "preStep": "Idea: Bertanggungjawab bermaksud kita melakukan perkara yang patut kita lakukan, walaupun tiada orang melihat. Terhadap jiran, tanya tiga soalan. Pertama, adakah saya sudah berjanji? Kedua, adakah perbuatan saya mengganggu jiran? Ketiga, adakah sesuatu yang rosak kerana saya?\n\nKenapa penting: Jiran akan percaya kepada kita. Kawasan rumah juga menjadi selesa untuk semua orang.\n\nContoh 1: Mei Ling berjanji mengajar adik jiran membaca selepas makan tengah hari. Langkah 1: Dia menulis janji itu pada kalendar. Langkah 2: Dia menyediakan buku lebih awal. Langkah 3: Dia datang pada masanya.\n\nContoh 2: Siva mencuci kereta bersama bapanya. Air terpercik ke atas surat khabar jiran. Langkah 1: Siva berterus terang kepada jiran. Langkah 2: Dia memohon maaf. Langkah 3: Dia memberi jiran surat khabar yang kering.\n\nContoh 3: Aisyah melukis di meja batu di taman. Cat terkena meja itu. Meja itu milik semua orang, jadi dia mengelapnya sebelum balik.\n\nAwas: Jangan menuding jari kepada orang lain apabila kamu tersilap. Jika sesuatu itu berbahaya, jangan cuba membetulkannya sendiri. Beritahu ibu bapa.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Siva berjanji menyiram pokok jiran setiap petang sehingga jiran pulang daripada bercuti. Hari ini rakannya mengajaknya bermain. Apakah yang patut dilakukan oleh Siva?",
+        "options": [
+          "Menyiram pokok dahulu, kemudian bermain",
+          "Terus bermain dan membiarkan pokok itu kering",
+          "Berhenti menyiram kerana sudah penat dengan janji itu",
+          "Berkata pokok itu sudah disiram, sedangkan belum"
+        ],
+        "support": {
+          "audioText": "Siva berjanji menyiram pokok jiran setiap petang sehingga jiran pulang daripada bercuti. Hari ini rakannya mengajaknya bermain. Apakah yang patut dilakukan oleh Siva?",
+          "englishGuide": "Siva promised to water his neighbour's plants every evening until the neighbour is back from holiday. Today a friend invites him to play. What should Siva do?",
+          "glossary": [
+            {
+              "term": "berjanji",
+              "en": "to promise"
+            },
+            {
+              "term": "menyiram",
+              "en": "to water (plants)"
+            },
+            {
+              "term": "mengajak",
+              "en": "to invite"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian B: menjalankan tugas terhadap jiran.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb2",
+      "role": "practice",
+      "preStep": "Barang yang dipinjam milik orang lain. Jika barang itu rosak semasa kita menggunakannya, kita berterus terang dan membetulkan keadaan.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Mei Ling meminjam buku cerita jiran. Satu halaman terkoyak semasa dia membacanya. Apakah yang patut dilakukan oleh Mei Ling?",
+        "options": [
+          "Memulangkan buku itu tanpa berkata apa-apa",
+          "Menyimpan buku itu supaya jiran tidak tahu",
+          "Memberitahu jiran dan menampal halaman itu",
+          "Berkata adiknya yang mengoyakkan buku itu"
+        ],
+        "support": {
+          "audioText": "Mei Ling meminjam buku cerita jiran. Satu halaman terkoyak semasa dia membacanya. Apakah yang patut dilakukan oleh Mei Ling?",
+          "englishGuide": "Mei Ling borrows a story book from her neighbour. One page is torn while she is reading it. What should Mei Ling do?",
+          "glossary": [
+            {
+              "term": "meminjam",
+              "en": "to borrow"
+            },
+            {
+              "term": "halaman",
+              "en": "page"
+            },
+            {
+              "term": "terkoyak",
+              "en": "torn"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian B: menjalankan tugas terhadap jiran.",
+          "params": {
+            "scene": "library"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb3",
+      "role": "practice",
+      "preStep": "Bunyi dari rumah kita boleh sampai ke rumah jiran. Fikirkan masa, tempat dan kekuatan bunyi itu.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Sekarang pukul 11 malam. Ali mahu berlatih gendang. Dinding rumahnya bersambung dengan rumah jiran. Apakah yang patut dilakukan oleh Ali?",
+        "options": [
+          "Berlatih sehingga jiran merungut",
+          "Berlatih pada petang esok",
+          "Berlatih dengan kuat selama sepuluh minit",
+          "Berlatih dengan semua tingkap terbuka"
+        ],
+        "support": {
+          "audioText": "Sekarang pukul 11 malam. Ali mahu berlatih gendang. Dinding rumahnya bersambung dengan rumah jiran. Apakah yang patut dilakukan oleh Ali?",
+          "englishGuide": "It is now 11 at night. Ali wants to practise the drums. His neighbour's house shares a wall with his house. What should Ali do?",
+          "glossary": [
+            {
+              "term": "berlatih",
+              "en": "to practise"
+            },
+            {
+              "term": "gendang",
+              "en": "drum"
+            },
+            {
+              "term": "dinding",
+              "en": "wall"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian B: menjalankan tugas terhadap jiran.",
+          "params": {
+            "scene": "clock-club"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb4",
+      "role": "practice",
+      "preStep": "Janji memulangkan barang mesti ditepati pada harinya. Mula mengira pada hari selepas barang itu dipinjam.",
+      "prompt": {
+        "kind": "text",
+        "text": "Ali meminjam buku jiran pada hari Isnin. Dia berjanji memulangkannya tiga hari kemudian. Pada hari apakah Ali mesti memulangkan buku itu? Taip nama hari dalam bahasa Melayu.",
+        "support": {
+          "audioText": "Ali meminjam buku jiran pada hari Isnin. Dia berjanji memulangkannya tiga hari kemudian. Pada hari apakah Ali mesti memulangkan buku itu? Taip nama hari dalam bahasa Melayu.",
+          "englishGuide": "Ali borrows a neighbour's book on Monday. He promises to return it three days later. On which day must Ali return the book? Type the Malay name of the day.",
+          "glossary": [
+            {
+              "term": "meminjam",
+              "en": "to borrow"
+            },
+            {
+              "term": "memulangkan",
+              "en": "to return (something)"
+            },
+            {
+              "term": "Isnin",
+              "en": "Monday"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian B: menjalankan tugas terhadap jiran.",
+          "params": {
+            "scene": "clock-club"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb5",
+      "role": "practice",
+      "preStep": "Tempat yang dikongsi mesti ditinggalkan dalam keadaan baik. Sampah kita ialah tugas kita, bukan tugas orang lain.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Mei Ling makan biskut di taman permainan. Tong sampah di situ sudah penuh. Apakah yang patut dilakukan oleh Mei Ling dengan bungkusan biskutnya?",
+        "options": [
+          "Meninggalkannya untuk tukang sapu",
+          "Meletakkannya di atas tanah di tepi tong",
+          "Menyorokkannya di bawah papan gelongsor",
+          "Membawanya balik dan membuangnya di rumah"
+        ],
+        "support": {
+          "audioText": "Mei Ling makan biskut di taman permainan. Tong sampah di situ sudah penuh. Apakah yang patut dilakukan oleh Mei Ling dengan bungkusan biskutnya?",
+          "englishGuide": "Mei Ling eats biscuits at the playground. The rubbish bin there is already full. What should she do with the biscuit wrapper?",
+          "glossary": [
+            {
+              "term": "taman permainan",
+              "en": "playground"
+            },
+            {
+              "term": "tong sampah",
+              "en": "rubbish bin"
+            },
+            {
+              "term": "bungkusan",
+              "en": "wrapper"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian B: menjalankan tugas terhadap jiran.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb6",
+      "role": "practice",
+      "preStep": "Kita tidak boleh menggunakan atau mengambil milik jiran begitu sahaja. Tuan punya perlu bersetuju dahulu.",
+      "prompt": {
+        "kind": "text",
+        "text": "Siva mahu menggunakan basikal jirannya. Apakah yang mesti diminta oleh Siva daripada jirannya dahulu? Taip satu perkataan yang bermula dengan huruf i.",
+        "support": {
+          "audioText": "Siva mahu menggunakan basikal jirannya. Apakah yang mesti diminta oleh Siva daripada jirannya dahulu? Taip satu perkataan yang bermula dengan huruf i.",
+          "englishGuide": "Siva wants to use his neighbour's bicycle. What must Siva ask his neighbour for first? Type one Malay word that begins with the letter i.",
+          "glossary": [
+            {
+              "term": "menggunakan",
+              "en": "to use"
+            },
+            {
+              "term": "basikal",
+              "en": "bicycle"
+            },
+            {
+              "term": "meminta",
+              "en": "to ask for"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian B: menjalankan tugas terhadap jiran.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch1",
+      "role": "stretch",
+      "preStep": "Lihat setiap orang satu demi satu. Tanya: adakah dia menunaikan tugas atau janjinya, atau adakah dia mengambil berat akan perasaan dan keperluan orang lain?",
+      "prompt": {
+        "kind": "choice",
+        "text": "Ali memberi air sejuk kepada jiran yang penat, walaupun tidak disuruh. Siva memulangkan buku jiran pada hari yang dijanjikan. Manakah padanan nilai yang betul?",
+        "options": [
+          "Ali: bertanggungjawab; Siva: baik hati",
+          "Ali: baik hati; Siva: bertanggungjawab",
+          "Ali: berani; Siva: baik hati",
+          "Ali: adil; Siva: berani"
+        ],
+        "support": {
+          "audioText": "Ali memberi air sejuk kepada jiran yang penat, walaupun tidak disuruh. Siva memulangkan buku jiran pada hari yang dijanjikan. Manakah padanan nilai yang betul?",
+          "englishGuide": "Ali gives cold water to a tired neighbour, although nobody told him to. Siva returns a neighbour's book on the day he promised. Which pair of values is correct?",
+          "glossary": [
+            {
+              "term": "penat",
+              "en": "tired"
+            },
+            {
+              "term": "dijanjikan",
+              "en": "promised"
+            },
+            {
+              "term": "padanan",
+              "en": "match; pair"
+            },
+            {
+              "term": "nilai",
+              "en": "value"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Cabaran: gabungkan Bahagian A dan Bahagian B.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch2",
+      "role": "stretch",
+      "preStep": "Apabila ada bahaya di kawasan jiran, kita tidak diam. Kita juga tidak membetulkannya sendiri. Fikirkan siapa yang patut tahu.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Selepas hujan lebat, Aisyah ternampak wayar elektrik terkulai di laluan berhampiran rumah jiran. Apakah yang patut dilakukan oleh Aisyah?",
+        "options": [
+          "Mengalihkan wayar itu dengan sebatang kayu",
+          "Berdiri di sebelah wayar untuk menjaganya",
+          "Berundur dan segera memberitahu ibu",
+          "Balik sahaja kerana itu bukan rumahnya"
+        ],
+        "support": {
+          "audioText": "Selepas hujan lebat, Aisyah ternampak wayar elektrik terkulai di laluan berhampiran rumah jiran. Apakah yang patut dilakukan oleh Aisyah?",
+          "englishGuide": "After heavy rain, Aisyah sees an electric wire lying on the path near her neighbour's house. What should Aisyah do?",
+          "glossary": [
+            {
+              "term": "wayar",
+              "en": "wire"
+            },
+            {
+              "term": "terkulai",
+              "en": "hanging down; fallen limp"
+            },
+            {
+              "term": "laluan",
+              "en": "path"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Cabaran: gabungkan Bahagian A dan Bahagian B.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch3",
+      "role": "stretch",
+      "preStep": "Kadang-kadang janji tidak dapat ditunaikan pada masanya kerana sebab yang kukuh. Fikirkan keselamatan, dan fikirkan juga orang yang menunggu.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Siva berjanji menghantar buku ke rumah jiran pada pukul 5 petang. Pada pukul 5, hujan lebat turun dan ada kilat. Apakah yang patut dilakukan oleh Siva?",
+        "options": [
+          "Berlari ke rumah jiran semasa ada kilat",
+          "Menelefon jiran dan menghantar buku selepas ribut",
+          "Tidak memberitahu jiran apa-apa",
+          "Berkata buku itu sudah dihantar tadi"
+        ],
+        "support": {
+          "audioText": "Siva berjanji menghantar buku ke rumah jiran pada pukul 5 petang. Pada pukul 5, hujan lebat turun dan ada kilat. Apakah yang patut dilakukan oleh Siva?",
+          "englishGuide": "Siva promised to bring a book to his neighbour at 5 o'clock. At 5 o'clock there is heavy rain with lightning. What should Siva do?",
+          "glossary": [
+            {
+              "term": "berjanji",
+              "en": "to promise"
+            },
+            {
+              "term": "kilat",
+              "en": "lightning"
+            },
+            {
+              "term": "hujan lebat",
+              "en": "heavy rain"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Cabaran: gabungkan Bahagian A dan Bahagian B.",
+          "params": {
+            "scene": "clock-club"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz1",
+      "role": "transfer",
+      "preStep": "Banyak kerja di kawasan rumah menjadi ringan apabila semua jiran turut serta. Ingat nama aktiviti itu.",
+      "prompt": {
+        "kind": "text",
+        "text": "Semua jiran di taman Ali menyapu daun dan mengecat pagar bersama-sama tanpa bayaran. Apakah nama aktiviti ini? Taip dua perkataan yang bermula dengan huruf g dan huruf r.",
+        "support": {
+          "audioText": "Semua jiran di taman Ali menyapu daun dan mengecat pagar bersama-sama tanpa bayaran. Apakah nama aktiviti ini? Taip dua perkataan yang bermula dengan huruf g dan huruf r.",
+          "englishGuide": "All the neighbours in Ali's area sweep leaves and paint the fence together, without pay. What is this activity called? Type two Malay words that begin with the letters g and r.",
+          "glossary": [
+            {
+              "term": "bersama-sama",
+              "en": "together"
+            },
+            {
+              "term": "mengecat",
+              "en": "to paint"
+            },
+            {
+              "term": "bayaran",
+              "en": "payment"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Kuiz: gunakan ilmu ini dalam situasi harian.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz2",
+      "role": "transfer",
+      "preStep": "Laluan yang dikongsi mesti selamat dan lapang supaya semua jiran dapat lalu, termasuk warga emas dan bayi dalam kereta sorong.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Siva balik ke rumah pangsanya dengan basikal. Laluan di hadapan rumah sempit dan dikongsi. Di manakah Siva patut meletakkan basikalnya?",
+        "options": [
+          "Di tengah laluan, sebentar sahaja",
+          "Di hadapan pintu kecemasan",
+          "Di tempat letak basikal",
+          "Di hadapan pintu rumah jiran"
+        ],
+        "support": {
+          "audioText": "Siva balik ke rumah pangsanya dengan basikal. Laluan di hadapan rumah sempit dan dikongsi. Di manakah Siva patut meletakkan basikalnya?",
+          "englishGuide": "Siva comes home to his flat by bicycle. The path in front of the houses is narrow and shared. Where should Siva put his bicycle?",
+          "glossary": [
+            {
+              "term": "rumah pangsa",
+              "en": "flat"
+            },
+            {
+              "term": "sempit",
+              "en": "narrow"
+            },
+            {
+              "term": "dikongsi",
+              "en": "shared"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Kuiz: gunakan ilmu ini dalam situasi harian.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz3",
+      "role": "transfer",
+      "preStep": "Kemudahan yang dikongsi perlu dijaga oleh semua jiran. Baca petunjuk tentang bentuk dan kegunaannya, kemudian namakannya.",
+      "prompt": {
+        "kind": "text",
+        "text": "Rumah pangsa Mei Ling ada 15 tingkat. Semua jiran berkongsi sebuah bilik kecil yang bergerak naik dan turun apabila butang ditekan. Mereka tidak boleh menconteng dindingnya. Apakah nama kemudahan ini? Taip satu perkataan yang bermula dengan huruf l.",
+        "support": {
+          "audioText": "Rumah pangsa Mei Ling ada 15 tingkat. Semua jiran berkongsi sebuah bilik kecil yang bergerak naik dan turun apabila butang ditekan. Mereka tidak boleh menconteng dindingnya. Apakah nama kemudahan ini? Taip satu perkataan yang bermula dengan huruf l.",
+          "englishGuide": "Mei Ling's flat has 15 floors. All the neighbours share a small room that moves up and down when a button is pressed. They must not scribble on its walls. What is this facility called? Type one Malay word that begins with l.",
+          "glossary": [
+            {
+              "term": "kemudahan",
+              "en": "facility"
+            },
+            {
+              "term": "butang",
+              "en": "button"
+            },
+            {
+              "term": "menconteng",
+              "en": "to scribble on; to vandalise"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Kuiz: gunakan ilmu ini dalam situasi harian.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz4",
+      "role": "transfer",
+      "preStep": "Jiran baharu mungkin berasa malu atau keliru. Lihat, fikir, kemudian tunjukkan bahawa dia diterima.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Ali dan rakan-rakan bermain di taman. Seorang jiran baharu hanya memerhati dari tepi dan nampak mahu turut serta. Apakah yang patut dilakukan oleh Ali?",
+        "options": [
+          "Terus bermain tanpa menegurnya",
+          "Berbisik dan ketawa sambil melihatnya",
+          "Menyuruhnya bermain di tempat lain",
+          "Mengajaknya bermain bersama-sama"
+        ],
+        "support": {
+          "audioText": "Ali dan rakan-rakan bermain di taman. Seorang jiran baharu hanya memerhati dari tepi dan nampak mahu turut serta. Apakah yang patut dilakukan oleh Ali?",
+          "englishGuide": "Ali and his friends are playing at the playground. A new neighbour only watches from the side and looks like he wants to join. What should Ali do?",
+          "glossary": [
+            {
+              "term": "jiran baharu",
+              "en": "new neighbour"
+            },
+            {
+              "term": "memerhati",
+              "en": "to watch"
+            },
+            {
+              "term": "turut serta",
+              "en": "to join in"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Kuiz: gunakan ilmu ini dalam situasi harian.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "tb1",
+      "role": "transfer",
+      "preStep": "Bayangkan kamu sedang mengajar adik kamu. Gunakan contoh kamu sendiri.",
+      "prompt": {
+        "kind": "reflection",
+        "text": "Terangkan dengan perkataan sendiri bagaimana kamu boleh menjadi jiran yang baik hati dan jiran yang bertanggungjawab.",
+        "clarification": "Dalam bahasa mudah: beri satu contoh kamu membantu jiran dengan cara yang selamat. Kemudian beri satu contoh kamu menjaga janji, barang, bunyi atau tempat yang dikongsi.",
+        "support": {
+          "audioText": "Terangkan dengan perkataan sendiri bagaimana kamu boleh menjadi jiran yang baik hati dan jiran yang bertanggungjawab.",
+          "englishGuide": "Explain in your own words how you can be a kind neighbour and a responsible neighbour.",
+          "glossary": [
+            {
+              "term": "terangkan",
+              "en": "explain"
+            },
+            {
+              "term": "baik hati",
+              "en": "kind"
+            },
+            {
+              "term": "bertanggungjawab",
+              "en": "responsible"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Ajar semula: terangkan dengan perkataan kamu sendiri.",
+          "params": {
+            "scene": "library"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "rv1",
+      "role": "retention",
+      "preStep": "Ingat dua perkara: jaga perasaan jiran, dan betulkan kesilapan sendiri.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Ali menendang bola lalu tingkap jiran retak. Jiran itu terkejut. Apakah yang patut dilakukan oleh Ali?",
+        "options": [
+          "Berlari balik sebelum jiran keluar",
+          "Berkata rakannya yang menendang bola",
+          "Meminta maaf dan memberitahu ibu bapanya",
+          "Ketawa kerana jiran itu terkejut"
+        ],
+        "support": {
+          "audioText": "Ali menendang bola lalu tingkap jiran retak. Jiran itu terkejut. Apakah yang patut dilakukan oleh Ali?",
+          "englishGuide": "Ali kicks a ball and it cracks his neighbour's window. The neighbour is startled. What should Ali do?",
+          "glossary": [
+            {
+              "term": "menendang",
+              "en": "to kick"
+            },
+            {
+              "term": "retak",
+              "en": "cracked"
+            },
+            {
+              "term": "terkejut",
+              "en": "startled"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Ulang kaji: ingat semula kedua-dua bahagian.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    }
+  ]
+}

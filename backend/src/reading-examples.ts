@@ -195,6 +195,102 @@ export const LESSON_EXAMPLES:Record<string,LessonExampleSet>={
       }
     ]
   },
+  j_rbt_02:{
+    shortTopic:'Shapes, Forms & Combining Them',
+    cards:[
+      {
+        angle:'Flat or Solid?',
+        readCue:'Ask: does it have height, or only length and width?',
+        readExample:'A page with a hexagon on it is a drawing. A honeycomb is a real object with height.',
+        pictureCue:'Picture a round cake and the ring it leaves on the plate.',
+        pictureExample:'🎂 The cake is a solid form. The ring on the plate is a flat shape.',
+        tellCue:'Say it in one simple sentence.',
+        tellExample:'"I check for height before I say if it is flat or solid."'
+      },
+      {
+        angle:'Feel the Surface',
+        readCue:'Touch each part in your mind. Is it flat or does it bend round?',
+        readExample:'A round cake has a level top and bottom, and its side bends all the way round.',
+        pictureCue:'Picture your palm on different parts of an object.',
+        pictureExample:'✋ Your whole palm rests on a flat face, but it has to bend on a curved surface.',
+        tellCue:'Say it in one simple sentence.',
+        tellExample:'"I touch every part before I name the form."'
+      },
+      {
+        angle:'Every Part Has a Job',
+        readCue:'Split the product into parts. Ask what each part must do.',
+        readExample:'In a model water tank, the hollow part holds water and the legs keep it up.',
+        pictureCue:'Picture a doorstop under a door.',
+        pictureExample:'🚪 A wooden wedge stays under the door, but a ball would not.',
+        tellCue:'Say it in one simple sentence.',
+        tellExample:'"I choose each form for the job it must do."'
+      }
+    ]
+  },
+  j_moral_01:{
+    shortTopic:'Saya dan Jiran',
+    cards:[
+      {
+        angle:'Lihat, Fikir, Buat',
+        readCue:'Look at the neighbour first. What is hard for them right now?',
+        readExample:'Jiran mendukung bayi. Tangannya penuh. → Aisyah membuka pintu pagar.',
+        pictureCue:'Picture three signs in a row: an eye, a thinking face and a hand.',
+        pictureExample:'👀 Lihat → 🤔 fikir → 🤝 buat. Three small steps for a caring neighbour.',
+        tellCue:'Say it in one simple sentence.',
+        tellExample:'"I look at what my neighbour needs before I act."'
+      },
+      {
+        angle:'Selamat Dahulu',
+        readCue:'Before you act, ask: can anyone get hurt?',
+        readExample:'Ada kaca pecah di hadapan rumah jiran. → Siva tidak menyentuhnya. Dia memanggil bapanya.',
+        pictureCue:'Picture a traffic light before every good deed.',
+        pictureExample:'🚦 Red: danger, get a grown-up. Green: safe, go ahead.',
+        tellCue:'Say it in one simple sentence.',
+        tellExample:'"If it is dangerous, I get a grown-up."'
+      },
+      {
+        angle:'Janji dan Tempat Bersama',
+        readCue:'Ask: did I promise something? Will others use this place after me?',
+        readExample:'Mei Ling menulis janjinya pada kalendar supaya dia tidak lupa.',
+        pictureCue:'Picture a calendar with a star on the day of your promise.',
+        pictureExample:'📅 A star on the calendar helps you to remember what you said.',
+        tellCue:'Say it in one simple sentence.',
+        tellExample:'"I do what I said I would do, and I leave shared places nice for others."'
+      }
+    ]
+  },
+  j_pjpk_01:{
+    shortTopic:'Senaman Selamat & Makanan Seimbang',
+    cards:[
+      {
+        angle:'Awal dan Akhir Senaman',
+        readCue:'Ask: is my body ready to start, and is it calm at the end?',
+        readExample:'Farid mengangkat lutut, bermain sepak takraw, kemudian menggoyangkan kaki sambil bernafas dengan tenang.',
+        pictureCue:'Picture a hill: walk up gently, reach the top, then come down gently.',
+        pictureExample:'⛰️ Gentle start, busy middle, calm end.',
+        tellCue:'Say the three parts of safe exercise in your own words.',
+        tellExample:'"I start gently, then I play, and I slow down at the end."'
+      },
+      {
+        angle:'Semak Dahulu',
+        readCue:'Check what you wear, where you play and what you will drink.',
+        readExample:'Lina menyemak kawasan permainan. Tiada kaca, lubang atau kenderaan di situ.',
+        pictureCue:'Picture a checklist beside the playground.',
+        pictureExample:'📋 Clothes, place, drink: tick each one before you play.',
+        tellCue:'Tell someone how you check a place before you play.',
+        tellExample:'"I look for sharp things, holes and cars before I start."'
+      },
+      {
+        angle:'Pinggan yang Pelbagai',
+        readCue:'Ask what job each food does. Then see if a job is missing.',
+        readExample:'Spageti dibuat daripada gandum, jadi tugas utamanya memberikan tenaga.',
+        pictureCue:'Picture a line across the middle of a plate, then share one side between two foods.',
+        pictureExample:'🍽️ One side: kailan and watermelon. Other side: rice and tofu.',
+        tellCue:'Explain why one kind of food is not enough.',
+        tellExample:'"Each food group has its own job, so I need different kinds of food."'
+      }
+    ]
+  },
   j_sci_01:{
     shortTopic:'Observing vs Guessing',
     cards:[
@@ -608,6 +704,38 @@ export const LESSON_EXAMPLES:Record<string,LessonExampleSet>={
         pictureExample:'⏪ "Ago" always points to the past → use "cooked".',
         tellCue:'Explain the rule in one sentence.',
         tellExample:'"Words like ago or last week signal that the verb needs past tense."'
+      }
+    ]
+  },
+  s_eng_02:{
+    shortTopic:'Story Tenses & Hidden Clues',
+    cards:[
+      {
+        angle:'Background or Event?',
+        readCue:'Ask which action was already in progress and which one was short.',
+        readExample:'I was walking past the market when I saw a snake.',
+        pictureCue:'Picture a long road with one sudden surprise on it.',
+        pictureExample:'🐍 Long road = background action. Snake = short event.',
+        tellCue:'Explain the rule in one sentence.',
+        tellExample:'"The longer action takes was or were with -ing, and the short event takes the Past Simple."'
+      },
+      {
+        angle:'Be a Text Detective',
+        readCue:'Collect the actions in the text before you name a feeling.',
+        readExample:'"Farah marched out and slammed the door." → She was angry.',
+        pictureCue:'Picture a detective with a magnifying glass over the page.',
+        pictureExample:'🔍 Marched + slammed = two clues for one feeling.',
+        tellCue:'Say how you prove an answer.',
+        tellExample:'"I point to the words in the text that prove my idea."'
+      },
+      {
+        angle:'Proof or Guess?',
+        readCue:'Test each idea: does the text support it, go against it, or say nothing?',
+        readExample:'"Farah hated the food" → no food in the text, so it is only a guess.',
+        pictureCue:'Picture two boxes with the labels Proof and Guess.',
+        pictureExample:'📦 Clue in the text → Proof box. No clue → Guess box.',
+        tellCue:'Say why a guess is not enough.',
+        tellExample:'"An idea can sound true, but without a clue in the text it is only a guess."'
       }
     ]
   },

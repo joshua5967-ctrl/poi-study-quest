@@ -1,0 +1,959 @@
+{
+  "lessonId": "j_pjpk_01",
+  "version": 1,
+  "curriculum": "KSSR Semakan",
+  "edition": "KSSR Semakan PJPK Tahun 4",
+  "yearLevel": "Standard 4",
+  "subject": "PJPK",
+  "language": "ms",
+  "spCode": "KSSR Semakan PJPK Tahun 4 (SP belum disahkan)",
+  "textbookRef": "PJPK Tahun 4: Kecergasan, keselamatan dan pemakanan sihat (unit belum disahkan)",
+  "title": "PJPK Tahun 4: Bersenam dengan Selamat dan Makanan Seimbang",
+  "ui": {
+    "textSize": "large",
+    "motion": "system"
+  },
+  "widgets": [
+    {
+      "id": "sentence-character-card",
+      "params": {
+        "language": "ms",
+        "segments": [
+          "Awal: gerakkan badan dengan ringan",
+          "Tempat: lapang, kering, jauh dari kenderaan",
+          "Akhir: perlahankan gerakan",
+          "Pinggan: makanan daripada pelbagai kumpulan"
+        ]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "wu1",
+      "role": "diagnostic",
+      "preStep": "Pakaian untuk bersukan perlu selesa, muat dan tidak mengganggu pergerakan. Bayangkan kamu sedang berlari ketika memakainya.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Aisyah akan berlari di padang pada waktu PJ. Apakah yang sesuai dipakai pada kakinya?",
+        "options": [
+          "Stoking sahaja",
+          "Kasut sukan",
+          "Selipar yang longgar",
+          "Kasut bertumit tinggi"
+        ],
+        "support": {
+          "audioText": "Aisyah akan berlari di padang pada waktu PJ. Apakah yang sesuai dipakai pada kakinya?",
+          "englishGuide": "Aisyah will run on the field during PE. What is suitable to wear on her feet?",
+          "glossary": [
+            {
+              "term": "padang",
+              "en": "field"
+            },
+            {
+              "term": "sesuai",
+              "en": "suitable"
+            },
+            {
+              "term": "dipakai",
+              "en": "worn"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Pemanas minda: ingat apa yang kamu sudah tahu.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "wu2",
+      "role": "diagnostic",
+      "preStep": "Air sahaja tidak selalu dapat menanggalkan minyak dan kotoran. Bayangkan benda yang ada di tepi sinki di rumah kamu.",
+      "prompt": {
+        "kind": "text",
+        "text": "Tangan Siva berlumpur selepas berkebun. Selain air, benda berbuih apakah yang perlu digosok pada tangannya supaya bersih? Taip satu perkataan.",
+        "support": {
+          "audioText": "Tangan Siva berlumpur selepas berkebun. Selain air, benda berbuih apakah yang perlu digosok pada tangannya supaya bersih? Taip satu perkataan.",
+          "englishGuide": "Siva's hands are muddy after gardening. Besides water, what foamy thing must be rubbed on his hands to clean them? Type one word.",
+          "glossary": [
+            {
+              "term": "berlumpur",
+              "en": "muddy"
+            },
+            {
+              "term": "selain",
+              "en": "besides"
+            },
+            {
+              "term": "berbuih",
+              "en": "foamy"
+            },
+            {
+              "term": "digosok",
+              "en": "rubbed"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Pemanas minda: ingat apa yang kamu sudah tahu.",
+          "params": {
+            "scene": "canteen"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "wu3",
+      "role": "diagnostic",
+      "preStep": "Sayur dan buah dipetik daripada tumbuhan. Bayangkan rupa setiap makanan sebelum dimasak.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Mei Ling membantu ibunya membeli barang di pasar. Manakah sayur?",
+        "options": [
+          "Telur",
+          "Beras",
+          "Ikan",
+          "Bayam"
+        ],
+        "support": {
+          "audioText": "Mei Ling membantu ibunya membeli barang di pasar. Manakah sayur?",
+          "englishGuide": "Mei Ling helps her mother buy things at the market. Which one is a vegetable?",
+          "glossary": [
+            {
+              "term": "membantu",
+              "en": "to help"
+            },
+            {
+              "term": "pasar",
+              "en": "market"
+            },
+            {
+              "term": "sayur",
+              "en": "vegetable"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Pemanas minda: ingat apa yang kamu sudah tahu.",
+          "params": {
+            "scene": "canteen"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa1",
+      "role": "practice",
+      "preStep": "Idea: Senaman yang selamat ada tiga bahagian. Mula-mula, kita memanaskan badan dengan gerakan ringan supaya badan bersedia. Kemudian, kita melakukan aktiviti utama. Akhir sekali, kita menyejukkan badan dengan memperlahankan gerakan supaya badan tenang semula.\n\nKenapa penting: Badan yang belum bersedia lebih mudah cedera. Pakaian dan tempat yang sesuai juga membantu mengelakkan kemalangan. Kita perlu minum kerana badan kehilangan air apabila berpeluh.\n\nContoh 1: Farid hendak bermain sepak takraw. Langkah 1: Dia mengangkat lutut dan memusingkan buku lali. Langkah 2: Dia bermain dengan pasukannya. Langkah 3: Dia menggoyangkan kaki dan bernafas dengan tenang.\n\nContoh 2: Lina hendak bermain galah panjang. Langkah 1: Dia memakai kasut yang muat. Langkah 2: Dia menyemak kawasan permainan. Tiada kaca, lubang atau kenderaan di situ. Langkah 3: Dia meletakkan botol minumannya di tempat yang mudah dicapai.\n\nContoh 3: Bahu Farid sakit ketika dia bermain. Dia tidak menyembunyikan rasa sakit itu. Dia berehat dan memberitahu orang dewasa.\n\nAwas: Jangan tergesa-gesa. Ramai murid terlupa bahagian awal dan bahagian akhir kerana terlalu seronok bermain.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Ali sudah bersiap di padang. Sebentar lagi dia akan berlumba lari. Apakah yang patut dibuatnya dahulu?",
+        "options": [
+          "Memecut sekuat hati",
+          "Duduk diam di garisan mula",
+          "Berjoging perlahan-lahan",
+          "Berbaring di tepi padang"
+        ],
+        "support": {
+          "audioText": "Ali sudah bersiap di padang. Sebentar lagi dia akan berlumba lari. Apakah yang patut dibuatnya dahulu?",
+          "englishGuide": "Ali is ready on the field. Soon he will run in a race. What should he do first?",
+          "glossary": [
+            {
+              "term": "bersiap",
+              "en": "to get ready"
+            },
+            {
+              "term": "berlumba lari",
+              "en": "to run a race"
+            },
+            {
+              "term": "dahulu",
+              "en": "first"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian A: bersenam dan bermain dengan selamat.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa2",
+      "role": "practice",
+      "preStep": "Semak bahagian awal dan bahagian akhir. Kedua-duanya mesti ringan. Aktiviti yang paling kuat berada di tengah-tengah.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Siva akan bermain bola keranjang. Dia mahu badannya bersedia dahulu dan tenang semula pada akhirnya. Manakah urutan yang betul?",
+        "options": [
+          "Perlawanan → regangan ringan → jalan perlahan",
+          "Regangan ringan → perlawanan → jalan perlahan",
+          "Regangan ringan → jalan perlahan → perlawanan"
+        ],
+        "support": {
+          "audioText": "Siva akan bermain bola keranjang. Dia mahu badannya bersedia dahulu dan tenang semula pada akhirnya. Manakah urutan yang betul?",
+          "englishGuide": "Siva will play basketball. He wants his body to get ready first and to calm down again at the end. Which order is correct?",
+          "glossary": [
+            {
+              "term": "bola keranjang",
+              "en": "basketball"
+            },
+            {
+              "term": "tenang",
+              "en": "calm"
+            },
+            {
+              "term": "urutan",
+              "en": "order"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian A: bersenam dan bermain dengan selamat.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa3",
+      "role": "practice",
+      "preStep": "Sebelum bermain, lihat permukaan tempat itu. Permukaan yang basah, berminyak atau berlumut boleh membuat kita jatuh.",
+      "prompt": {
+        "kind": "text",
+        "text": "Hujan baru reda dan gelanggang masih basah. Kaki Ali mudah tergelincir kerana permukaan gelanggang itu ____. Taip satu perkataan yang bermula dengan \"li\".",
+        "support": {
+          "audioText": "Hujan baru reda dan gelanggang masih basah. Kaki Ali mudah tergelincir kerana permukaan gelanggang itu ____. Taip satu perkataan yang bermula dengan \"li\".",
+          "englishGuide": "The rain has just eased and the court is still wet. Ali's feet slide easily because the surface of the court is ____. Type one word that starts with \"li\".",
+          "glossary": [
+            {
+              "term": "gelanggang",
+              "en": "court"
+            },
+            {
+              "term": "tergelincir",
+              "en": "to slip and lose your footing"
+            },
+            {
+              "term": "permukaan",
+              "en": "surface"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian A: bersenam dan bermain dengan selamat.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa4",
+      "role": "practice",
+      "preStep": "Tempat bermain perlu lapang, kering dan jauh dari kenderaan. Semak juga benda keras atau tajam di sekelilingnya.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Ali dan Siva mahu bermain bola sepak. Manakah tempat yang selamat?",
+        "options": [
+          "Tempat letak kereta",
+          "Tepi jalan raya",
+          "Tangga rumah pangsa",
+          "Padang permainan"
+        ],
+        "support": {
+          "audioText": "Ali dan Siva mahu bermain bola sepak. Manakah tempat yang selamat?",
+          "englishGuide": "Ali and Siva want to play football. Which place is safe?",
+          "glossary": [
+            {
+              "term": "tempat",
+              "en": "place"
+            },
+            {
+              "term": "selamat",
+              "en": "safe"
+            },
+            {
+              "term": "bola sepak",
+              "en": "football"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian A: bersenam dan bermain dengan selamat.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa5",
+      "role": "practice",
+      "preStep": "Rasa sakit atau pening ialah tanda daripada badan. Jangan sembunyikan tanda itu dan jangan paksa badan kamu.",
+      "prompt": {
+        "kind": "text",
+        "text": "Kaki Siva tiba-tiba sakit semasa berlari. \"Siva mesti ____ berlari, kemudian berehat dan memberitahu guru.\" Taip satu perkataan yang bermula dengan huruf b.",
+        "support": {
+          "audioText": "Kaki Siva tiba-tiba sakit semasa berlari. \"Siva mesti ____ berlari, kemudian berehat dan memberitahu guru.\" Taip satu perkataan yang bermula dengan huruf b.",
+          "englishGuide": "Siva's leg suddenly hurts while he is running. \"Siva must ____ running, then rest and tell the teacher.\" Type one word that starts with the letter b.",
+          "glossary": [
+            {
+              "term": "tiba-tiba",
+              "en": "suddenly"
+            },
+            {
+              "term": "mesti",
+              "en": "must"
+            },
+            {
+              "term": "memberitahu",
+              "en": "to tell"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian A: bersenam dan bermain dengan selamat.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa6",
+      "role": "practice",
+      "preStep": "Badan kehilangan air apabila kita berpeluh. Rasa haus ialah tanda bahawa badan memerlukan air.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Cuaca panas dan Aisyah berpeluh ketika bermain bola jaring. Apakah yang patut dibuatnya?",
+        "options": [
+          "Membasahkan baju tanpa minum",
+          "Minum air pada waktu rehat",
+          "Menahan haus hingga pulang",
+          "Terus bermain walaupun haus"
+        ],
+        "support": {
+          "audioText": "Cuaca panas dan Aisyah berpeluh ketika bermain bola jaring. Apakah yang patut dibuatnya?",
+          "englishGuide": "The weather is hot and Aisyah is sweating while playing netball. What should she do?",
+          "glossary": [
+            {
+              "term": "cuaca",
+              "en": "weather"
+            },
+            {
+              "term": "berpeluh",
+              "en": "to sweat"
+            },
+            {
+              "term": "bola jaring",
+              "en": "netball"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian A: bersenam dan bermain dengan selamat.",
+          "params": {
+            "scene": "canteen"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb1",
+      "role": "practice",
+      "preStep": "Idea: Makanan ada beberapa kumpulan. Setiap kumpulan ada tugas utama. Karbohidrat, seperti nasi dan roti, memberikan tenaga. Protein, seperti ayam, telur, tauhu dan kacang, membantu badan membesar. Sayur dan buah pula ada vitamin, mineral dan serat untuk menjaga kesihatan. Untuk pinggan seimbang, ingat \"suku-suku separuh\": satu suku nasi atau roti, satu suku lauk seperti ayam atau tauhu, dan separuh lagi sayur dan buah.\n\nKenapa penting: Tiada satu kumpulan pun yang dapat melakukan semua tugas. Badan kamu memerlukan makanan yang pelbagai.\n\nContoh 1: Raju makan spageti. Langkah 1: Spageti dibuat daripada gandum. Langkah 2: Jadi, spageti sekumpulan dengan roti. Langkah 3: Tugas utama kumpulan itu ialah memberikan tenaga.\n\nContoh 2: Lina menyediakan pinggan. Langkah 1: Dia membayangkan satu garisan di tengah pinggan. Sebelah pinggan diisi dengan kailan dan tembikai. Langkah 2: Sebelah lagi dikongsi sama rata oleh nasi dan tauhu.\n\nContoh 3: Raju membuat sandwic. Dia mengelap meja, mencuci tangan dan menggunakan pisau yang bersih. Makanan yang seimbang mesti bersih juga.\n\nAwas: Nasi dan mi nampak berbeza, tetapi kedua-duanya sekumpulan. Jika pinggan ada nasi dan mi sahaja, pinggan itu belum seimbang.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Mei Ling akan menyertai hari sukan. Manakah makanan daripada kumpulan yang tugas utamanya memberikan tenaga?",
+        "options": [
+          "Tauhu",
+          "Bihun",
+          "Kangkung",
+          "Ayam"
+        ],
+        "support": {
+          "audioText": "Mei Ling akan menyertai hari sukan. Manakah makanan daripada kumpulan yang tugas utamanya memberikan tenaga?",
+          "englishGuide": "Mei Ling will join sports day. Which food is from the group whose main job is to give energy?",
+          "glossary": [
+            {
+              "term": "menyertai",
+              "en": "to join"
+            },
+            {
+              "term": "kumpulan",
+              "en": "group"
+            },
+            {
+              "term": "tugas utama",
+              "en": "main job"
+            },
+            {
+              "term": "tenaga",
+              "en": "energy"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian B: makanan seimbang dan bersih.",
+          "params": {
+            "scene": "canteen"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb2",
+      "role": "practice",
+      "preStep": "Setiap kumpulan makanan ada nama. Cari persamaan antara makanan dalam soalan, kemudian ingat nama kumpulannya.",
+      "prompt": {
+        "kind": "text",
+        "text": "Nasi, roti dan mi berada dalam kumpulan makanan yang sama. Apakah nama kumpulan itu? Taip satu perkataan yang bermula dengan \"kar\".",
+        "support": {
+          "audioText": "Nasi, roti dan mi berada dalam kumpulan makanan yang sama. Apakah nama kumpulan itu? Taip satu perkataan yang bermula dengan \"kar\".",
+          "englishGuide": "Rice, bread and noodles are in the same food group. What is the name of the group? Type one word that starts with \"kar\".",
+          "glossary": [
+            {
+              "term": "kumpulan makanan",
+              "en": "food group"
+            },
+            {
+              "term": "sama",
+              "en": "same"
+            },
+            {
+              "term": "bermula dengan",
+              "en": "starts with"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian B: makanan seimbang dan bersih.",
+          "params": {
+            "scene": "canteen"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb3",
+      "role": "practice",
+      "preStep": "Semak setiap makanan yang sudah ada. Makanan yang nampak berbeza mungkin daripada kumpulan yang sama.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Bekal Ali ada nasi putih dan ayam panggang. Apakah yang patut ditambah supaya semua kumpulan makanan ada?",
+        "options": [
+          "Sekeping roti",
+          "Semangkuk mi",
+          "Hirisan timun",
+          "Sepotong ikan"
+        ],
+        "support": {
+          "audioText": "Bekal Ali ada nasi putih dan ayam panggang. Apakah yang patut ditambah supaya semua kumpulan makanan ada?",
+          "englishGuide": "Ali's packed meal has plain rice and grilled chicken. What should be added so that all the food groups are there?",
+          "glossary": [
+            {
+              "term": "bekal",
+              "en": "packed meal"
+            },
+            {
+              "term": "ditambah",
+              "en": "added"
+            },
+            {
+              "term": "panggang",
+              "en": "grilled"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian B: makanan seimbang dan bersih.",
+          "params": {
+            "scene": "canteen"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb4",
+      "role": "practice",
+      "preStep": "Sesuatu yang nampak bersih mungkin masih kotor. Ada benda hidup yang tidak dapat dilihat dengan mata kita.",
+      "prompt": {
+        "kind": "text",
+        "text": "Tangan Ali nampak bersih. Namun, ada benda hidup yang terlalu kecil untuk dilihat pada tangannya. Benda itu boleh menyebabkan sakit perut. Apakah namanya? Taip satu perkataan.",
+        "support": {
+          "audioText": "Tangan Ali nampak bersih. Namun, ada benda hidup yang terlalu kecil untuk dilihat pada tangannya. Benda itu boleh menyebabkan sakit perut. Apakah namanya? Taip satu perkataan.",
+          "englishGuide": "Ali's hands look clean. But there are living things on his hands that are too small to see. They can cause a stomach ache. What are they called? Type one word.",
+          "glossary": [
+            {
+              "term": "nampak bersih",
+              "en": "looks clean"
+            },
+            {
+              "term": "benda hidup",
+              "en": "living thing"
+            },
+            {
+              "term": "menyebabkan",
+              "en": "to cause"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian B: makanan seimbang dan bersih.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb5",
+      "role": "practice",
+      "preStep": "Dalam \"suku-suku separuh\", sayur dan buah mendapat ruang separuh pinggan. Bahagikan jumlah ruang itu kepada dua bahagian yang sama banyak.",
+      "prompt": {
+        "kind": "text",
+        "text": "Siva melukis sebuah pinggan dan membahagikannya kepada 8 bahagian yang sama besar. Mengikut panduan \"suku-suku separuh\", berapa bahagian untuk sayur dan buah? Taip nombor sahaja.",
+        "support": {
+          "audioText": "Siva melukis sebuah pinggan dan membahagikannya kepada 8 bahagian yang sama besar. Mengikut panduan \"suku-suku separuh\", berapa bahagian untuk sayur dan buah? Taip nombor sahaja.",
+          "englishGuide": "Siva draws a plate and divides it into 8 equal parts. Following the \"quarter-quarter-half\" guide, how many parts are for vegetables and fruit? Type only the number.",
+          "glossary": [
+            {
+              "term": "membahagikan",
+              "en": "to divide"
+            },
+            {
+              "term": "sama besar",
+              "en": "equal in size"
+            },
+            {
+              "term": "panduan",
+              "en": "guide"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian B: makanan seimbang dan bersih.",
+          "params": {
+            "scene": "canteen"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb6",
+      "role": "practice",
+      "preStep": "Makanan boleh menjadi kotor daripada udara, tangan, pakaian atau alat dapur. Fikirkan apa yang akan menyentuh makanan itu.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Ibu sudah memasak lauk, tetapi waktu makan belum tiba. Apakah yang patut dibuat oleh Siva?",
+        "options": [
+          "Membiarkan lauk terbuka di atas meja",
+          "Menyimpan lauk di atas lantai",
+          "Menutup lauk dengan baju kotor",
+          "Menutup lauk dengan tudung saji"
+        ],
+        "support": {
+          "audioText": "Ibu sudah memasak lauk, tetapi waktu makan belum tiba. Apakah yang patut dibuat oleh Siva?",
+          "englishGuide": "Mother has cooked the dishes, but it is not mealtime yet. What should Siva do?",
+          "glossary": [
+            {
+              "term": "lauk",
+              "en": "dishes eaten with rice"
+            },
+            {
+              "term": "waktu makan",
+              "en": "mealtime"
+            },
+            {
+              "term": "belum tiba",
+              "en": "has not come yet"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian B: makanan seimbang dan bersih.",
+          "params": {
+            "scene": "canteen"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch1",
+      "role": "stretch",
+      "preStep": "Setiap pilihan ada dua bahagian. Semak keselamatan dahulu, kemudian semak sama ada semua kumpulan makanan ada.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Esok Siva akan berlari di hari sukan. Dia mahu badannya selamat dan bekalnya ada semua kumpulan makanan. Manakah rancangan yang betul?",
+        "options": [
+          "Terus memecut; bekal nasi, ikan dan sawi",
+          "Regangan dahulu; bekal nasi, mi dan roti",
+          "Regangan dahulu; bekal nasi, ikan dan sawi",
+          "Terus memecut; bekal nasi, mi dan roti"
+        ],
+        "support": {
+          "audioText": "Esok Siva akan berlari di hari sukan. Dia mahu badannya selamat dan bekalnya ada semua kumpulan makanan. Manakah rancangan yang betul?",
+          "englishGuide": "Tomorrow Siva will run on sports day. He wants his body to be safe and his packed meal to have all the food groups. Which plan is correct?",
+          "glossary": [
+            {
+              "term": "hari sukan",
+              "en": "sports day"
+            },
+            {
+              "term": "rancangan",
+              "en": "plan"
+            },
+            {
+              "term": "bekal",
+              "en": "packed meal"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Cabaran: gabungkan Bahagian A dan Bahagian B.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch2",
+      "role": "stretch",
+      "preStep": "Dalam \"suku-suku separuh\", dua ruang suku itu sama besar. Jika digabungkan, kedua-duanya sama besar dengan ruang sayur dan buah.",
+      "prompt": {
+        "kind": "text",
+        "text": "Pinggan pada poster Aisyah dibahagi kepada petak yang sama besar, mengikut \"suku-suku separuh\". Sayur dan buah memenuhi 14 petak. Berapa petak untuk nasi? Taip nombor sahaja.",
+        "support": {
+          "audioText": "Pinggan pada poster Aisyah dibahagi kepada petak yang sama besar, mengikut \"suku-suku separuh\". Sayur dan buah memenuhi 14 petak. Berapa petak untuk nasi? Taip nombor sahaja.",
+          "englishGuide": "The plate on Aisyah's poster is divided into equal squares, following \"quarter-quarter-half\". Vegetables and fruit fill 14 squares. How many squares are for rice? Type only the number.",
+          "glossary": [
+            {
+              "term": "petak",
+              "en": "square"
+            },
+            {
+              "term": "memenuhi",
+              "en": "to fill"
+            },
+            {
+              "term": "mengikut",
+              "en": "following"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Cabaran: gabungkan Bahagian A dan Bahagian B.",
+          "params": {
+            "scene": "canteen"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch3",
+      "role": "stretch",
+      "preStep": "Ada dua perkara untuk disemak: badan yang sakit dan tangan yang kotor. Fikirkan perkara yang tidak boleh ditangguhkan.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Siva terjatuh di padang dan sikunya sakit. Tangannya berlumpur. Kawannya menghulurkan roti. Manakah urutan tindakan yang betul?",
+        "options": [
+          "Makan roti, cuci tangan, beritahu guru",
+          "Beritahu guru, cuci tangan, makan roti",
+          "Beritahu guru, makan roti, cuci tangan",
+          "Cuci tangan, sambung bermain, makan roti"
+        ],
+        "support": {
+          "audioText": "Siva terjatuh di padang dan sikunya sakit. Tangannya berlumpur. Kawannya menghulurkan roti. Manakah urutan tindakan yang betul?",
+          "englishGuide": "Siva falls on the field and his elbow hurts. His hands are muddy. His friend offers him bread. Which order of actions is correct?",
+          "glossary": [
+            {
+              "term": "siku",
+              "en": "elbow"
+            },
+            {
+              "term": "berlumpur",
+              "en": "muddy"
+            },
+            {
+              "term": "menghulurkan",
+              "en": "to hold out, to offer"
+            },
+            {
+              "term": "tindakan",
+              "en": "action"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Cabaran: gabungkan Bahagian A dan Bahagian B.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz1",
+      "role": "transfer",
+      "preStep": "Badan yang bergerak pantas memerlukan masa untuk tenang semula. Fikirkan bahagian akhir senaman.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Ali baru melintasi garisan penamat selepas memecut. Apakah yang patut dibuatnya sekarang?",
+        "options": [
+          "Terus berbaring di atas trek",
+          "Memecut satu pusingan lagi",
+          "Berlari anak dengan perlahan"
+        ],
+        "support": {
+          "audioText": "Ali baru melintasi garisan penamat selepas memecut. Apakah yang patut dibuatnya sekarang?",
+          "englishGuide": "Ali has just crossed the finishing line after sprinting. What should he do now?",
+          "glossary": [
+            {
+              "term": "melintasi",
+              "en": "to cross"
+            },
+            {
+              "term": "garisan penamat",
+              "en": "finishing line"
+            },
+            {
+              "term": "memecut",
+              "en": "to sprint"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Kuiz: gunakan ilmu ini dalam situasi harian.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz2",
+      "role": "transfer",
+      "preStep": "Bayangkan pinggan itu. Bandingkan ruang setiap kumpulan dengan panduan \"suku-suku separuh\".",
+      "prompt": {
+        "kind": "choice",
+        "text": "Separuh pinggan Siva berisi nasi. Satu suku berisi ikan dan satu suku lagi berisi sawi. Kumpulan manakah perlu diberi ruang yang lebih besar?",
+        "options": [
+          "Kumpulan nasi dan roti",
+          "Kumpulan ikan dan ayam",
+          "Kumpulan sayur dan buah",
+          "Tiada, pinggan itu sudah seimbang"
+        ],
+        "support": {
+          "audioText": "Separuh pinggan Siva berisi nasi. Satu suku berisi ikan dan satu suku lagi berisi sawi. Kumpulan manakah perlu diberi ruang yang lebih besar?",
+          "englishGuide": "Half of Siva's plate has rice. One quarter has fish and another quarter has mustard greens. Which group needs a bigger space?",
+          "glossary": [
+            {
+              "term": "separuh",
+              "en": "half"
+            },
+            {
+              "term": "satu suku",
+              "en": "one quarter"
+            },
+            {
+              "term": "ruang",
+              "en": "space"
+            },
+            {
+              "term": "sawi",
+              "en": "mustard greens"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Kuiz: gunakan ilmu ini dalam situasi harian.",
+          "params": {
+            "scene": "canteen"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz3",
+      "role": "transfer",
+      "preStep": "Tempat yang selamat boleh berubah menjadi bahaya apabila cuaca berubah. Kilat boleh menyambar pokok, padang terbuka dan air.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Siva sedang bermain bola di padang. Tiba-tiba ada kilat dan guruh. Apakah yang patut dibuatnya?",
+        "options": [
+          "Berteduh di bawah pokok besar",
+          "Masuk ke dalam bangunan sekolah",
+          "Berdiri di tengah padang",
+          "Bermain hingga hujan turun"
+        ],
+        "support": {
+          "audioText": "Siva sedang bermain bola di padang. Tiba-tiba ada kilat dan guruh. Apakah yang patut dibuatnya?",
+          "englishGuide": "Siva is playing ball on the field. Suddenly there is lightning and thunder. What should he do?",
+          "glossary": [
+            {
+              "term": "tiba-tiba",
+              "en": "suddenly"
+            },
+            {
+              "term": "kilat",
+              "en": "lightning"
+            },
+            {
+              "term": "guruh",
+              "en": "thunder"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Kuiz: gunakan ilmu ini dalam situasi harian.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz4",
+      "role": "transfer",
+      "preStep": "Makanan yang akan dimakan perlu dijauhkan daripada tangan kotor, benda kotor, batuk dan bersin.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Aisyah menjual kuih pada Hari Kantin. Dia baru menerima wang daripada pembeli. Bagaimanakah dia patut memberikan kuih itu?",
+        "options": [
+          "Memegang kuih dengan tangan itu",
+          "Meniup kuih supaya cepat sejuk",
+          "Mengambil kuih dengan penyepit bersih",
+          "Meletakkan kuih di atas duit"
+        ],
+        "support": {
+          "audioText": "Aisyah menjual kuih pada Hari Kantin. Dia baru menerima wang daripada pembeli. Bagaimanakah dia patut memberikan kuih itu?",
+          "englishGuide": "Aisyah sells kuih on Canteen Day. She has just taken money from a buyer. How should she give the kuih?",
+          "glossary": [
+            {
+              "term": "menjual",
+              "en": "to sell"
+            },
+            {
+              "term": "pembeli",
+              "en": "buyer"
+            },
+            {
+              "term": "menerima",
+              "en": "to receive"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Kuiz: gunakan ilmu ini dalam situasi harian.",
+          "params": {
+            "scene": "canteen"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "tb1",
+      "role": "transfer",
+      "preStep": "Bayangkan kamu sedang mengajar adik kamu. Gunakan contoh sukan dan makanan yang kamu suka.",
+      "prompt": {
+        "kind": "reflection",
+        "text": "Terangkan dengan perkataan sendiri cara bersenam dengan selamat dan cara menyediakan pinggan makanan yang seimbang.",
+        "clarification": "Dalam bahasa mudah: ceritakan apa yang kamu buat pada awal dan akhir senaman. Kemudian namakan makanan yang kamu akan letakkan di atas pinggan kamu.",
+        "support": {
+          "audioText": "Terangkan dengan perkataan sendiri cara bersenam dengan selamat dan cara menyediakan pinggan makanan yang seimbang.",
+          "englishGuide": "Explain in your own words how to exercise safely and how to prepare a balanced plate of food.",
+          "glossary": [
+            {
+              "term": "perkataan sendiri",
+              "en": "your own words"
+            },
+            {
+              "term": "bersenam",
+              "en": "to exercise"
+            },
+            {
+              "term": "seimbang",
+              "en": "balanced"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Ajar semula: terangkan dengan perkataan kamu sendiri.",
+          "params": {
+            "scene": "library"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "rv1",
+      "role": "retention",
+      "preStep": "Ulang kaji: ingat tugas utama setiap kumpulan makanan dan peraturan untuk senaman yang selamat.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Siva menulis nota ulang kaji PJPK. Manakah nota yang betul?",
+        "options": [
+          "Tugas utama sawi: memberi tenaga. Mula: gerakan ringan.",
+          "Tugas utama roti: memberi tenaga. Mula: gerakan ringan.",
+          "Tugas utama roti: memberi tenaga. Mula: lari pecut.",
+          "Tugas utama sawi: memberi tenaga. Mula: lari pecut."
+        ],
+        "support": {
+          "audioText": "Siva menulis nota ulang kaji PJPK. Manakah nota yang betul?",
+          "englishGuide": "Siva writes PJPK revision notes. Which note is correct?",
+          "glossary": [
+            {
+              "term": "nota",
+              "en": "notes"
+            },
+            {
+              "term": "ulang kaji",
+              "en": "revision"
+            },
+            {
+              "term": "betul",
+              "en": "correct"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Ulang kaji: ingat semula senaman dan makanan.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    }
+  ]
+}

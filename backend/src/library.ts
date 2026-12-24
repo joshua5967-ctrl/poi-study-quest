@@ -355,6 +355,96 @@ const ENTRIES: TextbookEntry[] = [
     ],
     keywords: ['rbt', 'workshop', 'safety', 'apron', 'first aid', 'design', 'sketch', 'prototype', 'cardboard', 'budget']
   },
+  {
+    id: 'lib_j_rbt_02',
+    yearLevel: 'Standard 4',
+    subject: 'RBT',
+    curriculum: 'KSSR Semakan',
+    textbookRef: 'RBT Tahun 4 Unit 2: Pengenalan Reka Bentuk – bentuk asas dan gabungan (not confirmed for 2027)',
+    chapter: 'Unit 2: Basic Shapes, Solid Forms and Combining Them',
+    pages: 'belum disahkan',
+    lessonIds: ['j_rbt_02'],
+    summary: 'Tell flat shapes from solid forms, find them in everyday objects, and join simple forms into a product in which every part does its job.',
+    keyPoints: [
+      'A flat shape (2D) has length and width. A solid form (3D) has height too.',
+      'Describe a flat shape by its sides and corners. Describe a solid form by its flat faces, curved surfaces and corners.',
+      'To understand a product, look at one part at a time and name the form of that part.',
+      'Ask what job a part does. Then look at its surfaces: can they do that job?'
+    ],
+    examples: [
+      'A round cake is like a cylinder, and its bottom is a circle.',
+      'A model water tank: a hollow cylinder holds the water, and thin legs keep it up.'
+    ],
+    glossary: [
+      { term: 'flat shape (2D)', en: 'a shape with length and width only' },
+      { term: 'solid form (3D)', en: 'a form with length, width and height' },
+      { term: 'face', en: 'a flat part on the outside of a solid form' },
+      { term: 'curved surface', en: 'an outside part that bends round' },
+      { term: 'hollow', en: 'with empty space inside' },
+      { term: 'combine', en: 'to join parts together' }
+    ],
+    keywords: ['rbt', 'flat shape', 'solid form', 'face', 'curved surface', 'corner', 'combine', 'hollow']
+  },
+  {
+    id: 'lib_j_moral_01',
+    yearLevel: 'Standard 4',
+    subject: 'Pendidikan Moral',
+    curriculum: 'KSSR Semakan',
+    textbookRef: 'Pendidikan Moral Tahun 4: Saya dan Jiran – baik hati dan bertanggungjawab (unit belum disahkan)',
+    chapter: 'Saya dan Jiran',
+    pages: 'belum disahkan',
+    lessonIds: ['j_moral_01'],
+    summary: 'Belajar mengambil berat akan jiran dengan cara yang selamat dan sesuai. Belajar juga menepati janji, menjaga barang orang dan menghormati tempat yang dikongsi.',
+    keyPoints: [
+      'Lihat, fikir, buat: perhatikan keadaan jiran, fikirkan keperluannya, kemudian bertindak.',
+      'Bantuan mesti selamat. Kerja yang berbahaya ialah kerja orang dewasa.',
+      'Fikir sebelum berjanji. Selepas berjanji, tunaikan janji itu walaupun tiada orang melihat.',
+      'Jika tersilap, bercakap benar dan betulkan keadaan. Jangan menuding jari kepada orang lain.'
+    ],
+    examples: [
+      'Jiran mendukung bayi, jadi Aisyah membuka pintu pagar untuknya.',
+      'Aisyah mengelap cat pada meja batu di taman sebelum balik.'
+    ],
+    glossary: [
+      { term: 'jiran', en: 'neighbour' },
+      { term: 'keperluan', en: 'need' },
+      { term: 'janji', en: 'promise' },
+      { term: 'berterus terang', en: 'to be honest; to tell the truth' },
+      { term: 'dikongsi', en: 'shared' },
+      { term: 'mengambil berat', en: 'to care about' }
+    ],
+    keywords: ['pendidikan moral', 'jiran', 'nilai murni', 'janji', 'keperluan', 'keselamatan', 'tempat dikongsi']
+  },
+  {
+    id: 'lib_j_pjpk_01',
+    yearLevel: 'Standard 4',
+    subject: 'PJPK',
+    curriculum: 'KSSR Semakan',
+    textbookRef: 'PJPK Tahun 4: Kecergasan, keselamatan dan pemakanan sihat (unit belum disahkan)',
+    chapter: 'Bersenam dengan Selamat dan Makanan Seimbang',
+    pages: 'belum disahkan',
+    lessonIds: ['j_pjpk_01'],
+    summary: 'Cara menyediakan badan untuk bersenam, menjaga keselamatan semasa bermain, dan memilih makanan yang pelbagai serta bersih.',
+    keyPoints: [
+      'Memanaskan badan menyediakan badan untuk bergerak. Menyejukkan badan membantu badan tenang semula.',
+      'Semak tiga perkara sebelum bermain: pakaian, tempat dan minuman.',
+      'Setiap kumpulan makanan ada tugas utama, jadi badan memerlukan makanan yang pelbagai.',
+      'Panduan "suku-suku separuh" membantu kita membahagikan ruang pada pinggan.'
+    ],
+    examples: [
+      'Farid mengangkat lutut sebelum bermain sepak takraw.',
+      'Pinggan Lina: kailan dan tembikai di sebelah kiri; nasi dan tauhu di sebelah kanan.'
+    ],
+    glossary: [
+      { term: 'memanaskan badan', en: 'to warm up' },
+      { term: 'menyejukkan badan', en: 'to cool down' },
+      { term: 'tenaga', en: 'energy' },
+      { term: 'tumbesaran', en: 'growth' },
+      { term: 'seimbang', en: 'balanced' },
+      { term: 'suku-suku separuh', en: 'quarter, quarter, half (a plate guide)' }
+    ],
+    keywords: ['pjpk', 'senaman', 'keselamatan', 'memanaskan badan', 'menyejukkan badan', 'makanan seimbang', 'suku-suku separuh', 'kebersihan']
+  },
 
   // ===== JOSEPH: TINGKATAN 1 (KP2027) =====
   {
@@ -759,6 +849,36 @@ const ENTRIES: TextbookEntry[] = [
       'He wore a thick jacket because the room was cold. (Reason)'
     ],
     keywords: ['english', 'tense', 'past simple', 'although', 'because', 'so', 'agreement', 'many', 'much', 'summary', 'context clues']
+  },
+  {
+    id: 'lib_s_eng_02',
+    yearLevel: 'Tingkatan 1',
+    subject: 'English',
+    curriculum: 'KP2027',
+    textbookRef: 'Form 1 English Textbook Unit 2: storytelling and reading inference (KP2027, not confirmed)',
+    chapter: 'Unit 2: Telling a Story & Reading Between the Lines',
+    pages: 'belum disahkan',
+    lessonIds: ['s_eng_02'],
+    summary: 'Use two past tenses to tell a story, talk about what people were able to do in the past, and find what a writer means but does not say.',
+    keyPoints: [
+      'Past Continuous (was or were + -ing) gives the background: a longer action in progress.',
+      'Past Simple gives the event: a short, complete action that moves the story on.',
+      'For past ability, use the past form of "can" and keep the next verb plain.',
+      'An inference needs proof: point to the words in the text that support your idea.'
+    ],
+    examples: [
+      'I was walking past the market when I saw a snake. (background, then event)',
+      '"Farah marched out and slammed the door." The clues show that she was angry.'
+    ],
+    glossary: [
+      { term: 'background action', en: 'an action already in progress when something else happens' },
+      { term: 'event', en: 'a short, complete action in a story' },
+      { term: 'infer', en: 'to work out something the writer does not say' },
+      { term: 'clue', en: 'a word or detail that helps you prove an idea' },
+      { term: 'purpose', en: 'the reason why a writer writes a text' },
+      { term: 'ability', en: 'what a person is able to do' }
+    ],
+    keywords: ['english', 'past continuous', 'past simple', 'when', 'while', 'storytelling', 'inference', 'clues']
   }
 ]
 

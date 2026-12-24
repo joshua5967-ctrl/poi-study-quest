@@ -47,8 +47,8 @@ export function validatePair(l,p) {
 }
 export function pilots() {
   const names=[
-    'j_math_01','j_math_02','j_zh_01','j_zh_02','j_sci_01','j_sci_02','j_eng_01','j_eng_02','j_sej_01','j_bm_01','j_bm_02','j_rbt_01','j_life_sat_01','j_life_sun_01',
-    's_math_01','s_math_02','s_bm_01','s_bm_02','s_zh_01','s_zh_02','s_sci_01','s_sci_02','s_geo_01','s_geo_02','s_sej_01','s_sej_02','s_rbt_01','s_ask_01','s_eng_01','s_life_sat_01','s_life_sun_01'
+    'j_math_01','j_math_02','j_zh_01','j_zh_02','j_sci_01','j_sci_02','j_eng_01','j_eng_02','j_sej_01','j_bm_01','j_bm_02','j_rbt_01','j_rbt_02','j_moral_01','j_pjpk_01','j_life_sat_01','j_life_sun_01',
+    's_math_01','s_math_02','s_bm_01','s_bm_02','s_zh_01','s_zh_02','s_sci_01','s_sci_02','s_geo_01','s_geo_02','s_sej_01','s_sej_02','s_rbt_01','s_ask_01','s_eng_01','s_eng_02','s_life_sat_01','s_life_sun_01'
   ]
   for(const dir of ['public-lessons','private-assessments']){
     const files=readdirSync(new URL(dir+'/',base))

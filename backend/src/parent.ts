@@ -1,6 +1,7 @@
 import {digest,equal,fail,json,now,random,shape,sign,stmt} from './core.ts'
 import type {Env,Row} from './core.ts'
 import {ensureMilestones,getGameState,getTotalXp,streakBonusPct} from './game.ts'
+import {isSecondarySubject} from './schedule.ts'
 
 const parentCookie=(r:Request)=>r.headers.get('Cookie')?.match(/(?:^|;\s*)__Host-poi-parent=([0-9]+\.[a-f0-9]{16}\.[a-f0-9]{64})(?:;|$)/)?.[1]??''
 
@@ -127,7 +128,7 @@ export async function parentOverview(env:Env,r:Request){
       skillId:String(l.skill_id),
       subject:String(pub.subject||''),
       title:String(pub.title||''),
-      tier:lid.includes('_life_')?'Open Reflection':(pub.secondary?'Secondary MCQ':(lid.includes('_zh_')?'Prime + Verbal/Writing':'Prime')),
+      tier:lid.includes('_life_')?'Open Reflection':(isSecondarySubject(String(pub.subject||''))?'Secondary MCQ':(lid.includes('_zh_')?'Prime + Verbal/Writing':'Prime')),
       questions:qList.length
     }
   })

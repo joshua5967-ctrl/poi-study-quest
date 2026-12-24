@@ -1,0 +1,2488 @@
+{
+  "lessonId": "j_moral_01",
+  "version": 1,
+  "language": "ms",
+  "skillId": "kssr_y4_moral_jiran_baik_hati_tanggungjawab",
+  "prerequisite": {
+    "foundationCard": "Jiran ialah orang yang tinggal berhampiran dengan kita. Kita mengambil berat akan perasaan dan keperluan mereka dengan cara yang selamat. Kita juga menjaga janji, barang dan tempat yang dikongsi."
+  },
+  "mastery": {
+    "maxRescueCycles": 2,
+    "reviewDays": [
+      3,
+      7,
+      14
+    ],
+    "requireTransfer": true,
+    "xpPerIndependentCorrect": 25
+  },
+  "questions": [
+    {
+      "questionId": "wu1",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "Keluarga di rumah sebelah"
+      ],
+      "tutorNote": {
+        "rationale": "Warm-up: knows who counts as a neighbour (lives near the home).",
+        "source": "Pendidikan Moral Tahun 4: Saya dan Jiran – baik hati dan bertanggungjawab (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "kenal_sahaja",
+          "match": [
+            "Guru yang tinggal di pekan lain",
+            "Sepupu yang tinggal di negeri lain"
+          ],
+          "hint": "Kita mungkin mengenali orang itu. Akan tetapi, adakah rumahnya dekat dengan rumah kita?"
+        },
+        {
+          "misconceptionId": "bukan_penduduk",
+          "match": [
+            "Pelancong yang singgah sehari"
+          ],
+          "hint": "Orang itu hanya datang atau dilihat sekejap. Fikirkan siapa yang benar-benar tinggal berdekatan."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Bayangkan kawasan rumah itu. Siapakah yang tinggal di situ juga?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling tinggal di rumah pangsa. Siapakah jirannya?",
+            "options": [
+              "Kakak di tingkat atas",
+              "Datuk yang tinggal di kampung lain",
+              "Rakan sekelas yang tinggal di bandar lain",
+              "Pelakon yang dilihat di televisyen"
+            ]
+          },
+          "acceptedAnswers": [
+            "Kakak di tingkat atas"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "kenal_sahaja",
+              "match": [
+                "Datuk yang tinggal di kampung lain",
+                "Rakan sekelas yang tinggal di bandar lain"
+              ]
+            },
+            {
+              "misconceptionId": "bukan_penduduk",
+              "match": [
+                "Pelakon yang dilihat di televisyen"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva baru berpindah ke sebuah rumah teres. Siapakah jiran baharunya?",
+            "options": [
+              "Rakan lama di bandar asalnya",
+              "Ibu saudara yang tinggal di luar negara",
+              "Pasangan suami isteri di rumah hadapan",
+              "Pekerja yang datang membaiki paip"
+            ]
+          },
+          "acceptedAnswers": [
+            "Pasangan suami isteri di rumah hadapan"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "kenal_sahaja",
+              "match": [
+                "Rakan lama di bandar asalnya",
+                "Ibu saudara yang tinggal di luar negara"
+              ]
+            },
+            {
+              "misconceptionId": "bukan_penduduk",
+              "match": [
+                "Pekerja yang datang membaiki paip"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "wu2",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "Selamat pagi, mak cik!"
+      ],
+      "tutorNote": {
+        "rationale": "Warm-up: tells polite words from hurtful or unfriendly words.",
+        "source": "Pendidikan Moral Tahun 4: Saya dan Jiran – baik hati dan bertanggungjawab (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "kata_tidak_sopan",
+          "match": [
+            "Hei, pergi ke tepi!",
+            "Apa pandang-pandang?"
+          ],
+          "hint": "Bayangkan orang berkata begitu kepada kamu. Adakah hati kamu gembira?"
+        },
+        {
+          "misconceptionId": "kata_menolak",
+          "match": [
+            "Saya malas hendak menegur mak cik."
+          ],
+          "hint": "Kata itu membuat jiran berasa tidak diterima. Cari kata yang mesra."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Sebut setiap ayat dengan kuat. Ayat manakah yang membuat jiran tersenyum?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali bertembung dengan jirannya pada waktu petang. Manakah kata yang sopan?",
+            "options": [
+              "Apa khabar, pak cik?",
+              "Cepatlah, pak cik ini lambat!",
+              "Buruknya baju pak cik!",
+              "Saya tidak mahu bercakap dengan pak cik."
+            ]
+          },
+          "acceptedAnswers": [
+            "Apa khabar, pak cik?"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "kata_tidak_sopan",
+              "match": [
+                "Cepatlah, pak cik ini lambat!",
+                "Buruknya baju pak cik!"
+              ]
+            },
+            {
+              "misconceptionId": "kata_menolak",
+              "match": [
+                "Saya tidak mahu bercakap dengan pak cik."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Satu keluarga baru berpindah ke sebelah rumah Aisyah. Manakah kata yang sopan?",
+            "options": [
+              "Rumah kamu nampak buruk!",
+              "Selamat datang ke taman kami!",
+              "Kami tidak mahu jiran baharu.",
+              "Jangan bermain dengan kami."
+            ]
+          },
+          "acceptedAnswers": [
+            "Selamat datang ke taman kami!"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "kata_tidak_sopan",
+              "match": [
+                "Rumah kamu nampak buruk!"
+              ]
+            },
+            {
+              "misconceptionId": "kata_menolak",
+              "match": [
+                "Kami tidak mahu jiran baharu.",
+                "Jangan bermain dengan kami."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "wu3",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "bising",
+        "bingit"
+      ],
+      "tutorNote": {
+        "rationale": "Warm-up: opposites of words used to describe life among neighbours.",
+        "source": "Pendidikan Moral Tahun 4: Saya dan Jiran – baik hati dan bertanggungjawab (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "sama_maksud",
+          "match": [
+            "sunyi",
+            "senyap",
+            "diam"
+          ],
+          "hint": "Maksud perkataan itu sama atau hampir sama dengan perkataan dalam soalan. Cari maksud yang bertentangan."
+        },
+        {
+          "misconceptionId": "perkataan_lain",
+          "match": [
+            "besar",
+            "baik",
+            "bunyi"
+          ],
+          "hint": "Perkataan itu bukan lawannya. Tanya diri kamu: jika keadaannya bukan begitu, bagaimanakah keadaannya?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Fikirkan keadaan yang bertentangan. Kemudian semak huruf pertamanya."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu3_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Taman permainan perlu sentiasa bersih. Apakah perkataan yang berlawan dengan \"bersih\"? Taip satu perkataan yang bermula dengan huruf k."
+          },
+          "acceptedAnswers": [
+            "kotor"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "sama_maksud",
+              "match": [
+                "kemas",
+                "bersih"
+              ]
+            },
+            {
+              "misconceptionId": "perkataan_lain",
+              "match": [
+                "kecil",
+                "kosong"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu3_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Rumah jiran kita dekat dengan rumah kita. Apakah perkataan yang berlawan dengan \"dekat\"? Taip satu perkataan yang bermula dengan huruf j."
+          },
+          "acceptedAnswers": [
+            "jauh"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "sama_maksud",
+              "match": [
+                "hampir",
+                "dekat"
+              ]
+            },
+            {
+              "misconceptionId": "perkataan_lain",
+              "match": [
+                "jiran",
+                "jalan"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Menawarkan diri untuk membawa beg"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: notices a real need and helps at once without asking for a reward.",
+        "source": "Pendidikan Moral Tahun 4: Saya dan Jiran – baik hati dan bertanggungjawab (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "tak_endah",
+          "match": [
+            "Berpura-pura tidak nampak nenek itu",
+            "Menunggu sehingga nenek itu terjatuh"
+          ],
+          "hint": "Kita sudah nampak keperluannya. Adakah dia terbantu jika kita tidak berbuat apa-apa sekarang?"
+        },
+        {
+          "misconceptionId": "minta_balasan",
+          "match": [
+            "Meminta upah sebelum membawa beg"
+          ],
+          "hint": "Orang yang baik hati tidak menetapkan syarat atau bayaran sebelum membantu."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Guna tiga langkah: lihat keadaan jiran, fikir apa yang diperlukannya, kemudian buat dengan ikhlas."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Buku Siva jatuh bertaburan di hadapan rumah jirannya, Mei Ling. Apakah yang patut dilakukan oleh Mei Ling?",
+            "options": [
+              "Berjalan melintasi Siva tanpa menegurnya",
+              "Menunggu orang lain datang mengutipnya",
+              "Mengutip buku jika Siva memberinya gula-gula",
+              "Mengutip buku itu bersama-sama Siva"
+            ]
+          },
+          "acceptedAnswers": [
+            "Mengutip buku itu bersama-sama Siva"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "tak_endah",
+              "match": [
+                "Berjalan melintasi Siva tanpa menegurnya",
+                "Menunggu orang lain datang mengutipnya"
+              ]
+            },
+            {
+              "misconceptionId": "minta_balasan",
+              "match": [
+                "Mengutip buku jika Siva memberinya gula-gula"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Jiran baharu mencari kedai runcit dan nampak keliru. Aisyah dan ibunya tahu tempat itu. Apakah yang patut dilakukan oleh mereka?",
+            "options": [
+              "Diam dan terus berbual",
+              "Membiarkannya mencari sendiri",
+              "Menunjukkan arah ke kedai itu",
+              "Memberitahu arah selepas diberi wang"
+            ]
+          },
+          "acceptedAnswers": [
+            "Menunjukkan arah ke kedai itu"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "tak_endah",
+              "match": [
+                "Diam dan terus berbual",
+                "Membiarkannya mencari sendiri"
+              ]
+            },
+            {
+              "misconceptionId": "minta_balasan",
+              "match": [
+                "Memberitahu arah selepas diberi wang"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Memberitahu ayah tentang bola itu"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: chooses a safe way to help; dangerous jobs go to an adult.",
+        "source": "Pendidikan Moral Tahun 4: Saya dan Jiran – baik hati dan bertanggungjawab (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "bahaya_diri",
+          "match": [
+            "Memanjat tembok untuk naik ke bumbung"
+          ],
+          "hint": "Niat itu baik, tetapi kamu sendiri boleh tercedera. Siapakah yang lebih sesuai melakukan kerja itu?"
+        },
+        {
+          "misconceptionId": "bahaya_lain",
+          "match": [
+            "Membaling batu ke arah bola itu",
+            "Menyuruh adik memanjat ke bumbung"
+          ],
+          "hint": "Cara itu boleh mencederakan orang atau haiwan lain. Cari cara yang selamat untuk semua."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Bayangkan apa yang mungkin berlaku selepas setiap perbuatan. Pilih perbuatan yang tidak mencederakan sesiapa."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Anak kucing jiran terperangkap di dalam longkang yang dalam. Manakah cara yang selamat untuk Mei Ling membantu?",
+            "options": [
+              "Turun ke dalam longkang seorang diri",
+              "Menarik anak kucing dengan dawai tajam",
+              "Memanggil ibu ke tempat itu",
+              "Menyuruh rakan masuk ke dalam longkang"
+            ]
+          },
+          "acceptedAnswers": [
+            "Memanggil ibu ke tempat itu"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "bahaya_diri",
+              "match": [
+                "Turun ke dalam longkang seorang diri"
+              ]
+            },
+            {
+              "misconceptionId": "bahaya_lain",
+              "match": [
+                "Menarik anak kucing dengan dawai tajam",
+                "Menyuruh rakan masuk ke dalam longkang"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Kipas elektrik jiran rosak. Jiran itu bertanya kepada Ali, murid Tahun 4, sama ada dia boleh membantu. Manakah cara yang selamat?",
+            "options": [
+              "Membuka kipas itu sendiri",
+              "Mencadangkan kipas itu dihantar ke kedai",
+              "Memusing bilah kipas dengan jari",
+              "Menyuruh adik memasang wayar kipas"
+            ]
+          },
+          "acceptedAnswers": [
+            "Mencadangkan kipas itu dihantar ke kedai"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "bahaya_diri",
+              "match": [
+                "Membuka kipas itu sendiri",
+                "Memusing bilah kipas dengan jari"
+              ]
+            },
+            {
+              "misconceptionId": "bahaya_lain",
+              "match": [
+                "Menyuruh adik memasang wayar kipas"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa3",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Sayangnya! Mari saya bantu kamu menampalnya."
+      ],
+      "tutorNote": {
+        "rationale": "Part A: chooses kind words that show understanding of feelings.",
+        "source": "Pendidikan Moral Tahun 4: Saya dan Jiran – baik hati dan bertanggungjawab (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "tak_peduli",
+          "match": [
+            "Diamlah. Saya tidak mahu dengar."
+          ],
+          "hint": "Ayat itu menyuruh jiran berhenti berasa sedih, tetapi tidak menunjukkan kita faham perasaannya."
+        },
+        {
+          "misconceptionId": "sakit_hati",
+          "match": [
+            "Lukisan kamu memang tidak cantik pun.",
+            "Padan muka kamu kerana cuai."
+          ],
+          "hint": "Ayat itu mengejek atau menyalahkan jiran. Perasaannya akan bertambah sedih."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Letakkan diri kamu di tempat jiran. Ayat manakah yang membuat kamu berasa lebih tenang?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Jiran Ali kalah dalam perlumbaan basikal. Dia muram. Apakah yang patut dikatakan oleh Ali?",
+            "options": [
+              "Berhentilah bersedih. Bosan saya melihatnya.",
+              "Kamu memang lambat.",
+              "Saya sudah agak kamu akan kalah.",
+              "Kamu sudah berusaha. Jom kita berlatih lagi."
+            ]
+          },
+          "acceptedAnswers": [
+            "Kamu sudah berusaha. Jom kita berlatih lagi."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "tak_peduli",
+              "match": [
+                "Berhentilah bersedih. Bosan saya melihatnya."
+              ]
+            },
+            {
+              "misconceptionId": "sakit_hati",
+              "match": [
+                "Kamu memang lambat.",
+                "Saya sudah agak kamu akan kalah."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Tali layang-layang jiran Aisyah putus. Jiran itu hampir menangis. Apakah yang patut dikatakan oleh Aisyah?",
+            "options": [
+              "Saya faham kamu sedih. Mari kita cari tali baharu.",
+              "Jangan ganggu saya dengan cerita itu.",
+              "Layang-layang kamu memang buruk.",
+              "Kamu memang tidak pandai bermain."
+            ]
+          },
+          "acceptedAnswers": [
+            "Saya faham kamu sedih. Mari kita cari tali baharu."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "tak_peduli",
+              "match": [
+                "Jangan ganggu saya dengan cerita itu."
+              ]
+            },
+            {
+              "misconceptionId": "sakit_hati",
+              "match": [
+                "Layang-layang kamu memang buruk.",
+                "Kamu memang tidak pandai bermain."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa4",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "terima kasih",
+        "terimakasih",
+        "terima kasih!",
+        "terima kasih banyak",
+        "terima kasih mak cik",
+        "terima kasih, mak cik",
+        "terima kasih, pak cik",
+        "terima kasih pak cik",
+        "terima kasih jiran"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: knows the fixed polite words for receiving, congratulating and requesting.",
+        "source": "Pendidikan Moral Tahun 4: Saya dan Jiran – baik hati dan bertanggungjawab (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "salah_keadaan",
+          "match": [
+            "tahniah",
+            "tolong",
+            "sama-sama"
+          ],
+          "hint": "Ucapan itu untuk keadaan lain. Baca semula apa yang berlaku dalam cerita."
+        },
+        {
+          "misconceptionId": "bukan_ucapan",
+          "match": [
+            "tak kisah",
+            "betik",
+            "ok"
+          ],
+          "hint": "Itu belum menjadi ucapan yang sopan untuk keadaan ini. Fikirkan kata manis yang selalu diajar oleh ibu bapa."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Bayangkan kamu berada dalam cerita itu. Apakah kata sopan yang biasa kita dengar? Semak huruf pertamanya."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa4_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Jiran Mei Ling memenangi pertandingan melukis. Mei Ling mahu meraikan kejayaannya. Apakah ucapan yang sesuai? Taip satu perkataan yang bermula dengan huruf t."
+          },
+          "acceptedAnswers": [
+            "tahniah",
+            "tahniah!"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "salah_keadaan",
+              "match": [
+                "terima kasih",
+                "tolong"
+              ]
+            },
+            {
+              "misconceptionId": "bukan_ucapan",
+              "match": [
+                "teruk",
+                "tidak"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa4_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Siva mahu jirannya menghulurkan bola. Apakah kata sopan pada permulaan ayat ini: \"____ hulurkan bola itu kepada saya\"? Taip satu perkataan yang bermula dengan huruf t."
+          },
+          "acceptedAnswers": [
+            "tolong",
+            "tolonglah"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "salah_keadaan",
+              "match": [
+                "terima kasih",
+                "tahniah"
+              ]
+            },
+            {
+              "misconceptionId": "bukan_ucapan",
+              "match": [
+                "tarik",
+                "tendang"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa5",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Menghantar bubur kepadanya"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: matches the help to what the neighbour really needs.",
+        "source": "Pendidikan Moral Tahun 4: Saya dan Jiran – baik hati dan bertanggungjawab (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "tak_sesuai",
+          "match": [
+            "Mengajaknya berlari di taman"
+          ],
+          "hint": "Perbuatan itu tidak sesuai dengan keadaan jiran. Baca semula perkara yang sukar baginya."
+        },
+        {
+          "misconceptionId": "menyusahkan",
+          "match": [
+            "Memasang lagu kuat di tepi rumahnya",
+            "Berbual di rumahnya hingga larut malam"
+          ],
+          "hint": "Perbuatan itu menambah kesusahan jiran. Cari perbuatan yang memudahkannya."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Cari satu perkara yang sukar bagi jiran itu. Kemudian pilih perbuatan yang menjadikannya mudah."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa5_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Kaki jiran Siva terseliuh. Dia sukar berjalan dan meminta bantuan Siva. Manakah perbuatan yang sesuai dengan keperluannya?",
+            "options": [
+              "Mengajaknya bermain bola sepak",
+              "Menyuruhnya berjalan lebih cepat",
+              "Mengambilkan surat dari peti suratnya",
+              "Meletakkan basikal di hadapan pintunya"
+            ]
+          },
+          "acceptedAnswers": [
+            "Mengambilkan surat dari peti suratnya"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "tak_sesuai",
+              "match": [
+                "Mengajaknya bermain bola sepak",
+                "Menyuruhnya berjalan lebih cepat"
+              ]
+            },
+            {
+              "misconceptionId": "menyusahkan",
+              "match": [
+                "Meletakkan basikal di hadapan pintunya"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa5_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Jiran Mei Ling, seorang datuk, tidak nampak tulisan kecil. Dia meminta bantuan untuk membaca notis taman. Manakah perbuatan yang sesuai dengan keperluannya?",
+            "options": [
+              "Menyuruhnya membaca lebih cepat",
+              "Membacakan notis itu dengan jelas",
+              "Menyalin notis itu dengan huruf lebih kecil",
+              "Menyorokkan notis itu daripadanya"
+            ]
+          },
+          "acceptedAnswers": [
+            "Membacakan notis itu dengan jelas"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "tak_sesuai",
+              "match": [
+                "Menyuruhnya membaca lebih cepat",
+                "Menyalin notis itu dengan huruf lebih kecil"
+              ]
+            },
+            {
+              "misconceptionId": "menyusahkan",
+              "match": [
+                "Menyorokkan notis itu daripadanya"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa6",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Menolak dan segera memberitahu ibu"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: kindness has safe limits; refuses a stranger and tells a parent.",
+        "source": "Pendidikan Moral Tahun 4: Saya dan Jiran – baik hati dan bertanggungjawab (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "niat_baik",
+          "match": [
+            "Masuk kerana kita mesti membantu semua orang"
+          ],
+          "hint": "Niat membantu itu baik. Akan tetapi, adakah kamu tahu siapa orang itu dan sama ada kamu selamat?"
+        },
+        {
+          "misconceptionId": "rasa_selamat",
+          "match": [
+            "Masuk sebentar dan cepat-cepat keluar",
+            "Masuk bersama-sama adiknya"
+          ],
+          "hint": "Sekejap sahaja atau ditemani kanak-kanak lain masih tidak selamat. Fikirkan siapa yang patut tahu perkara ini."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Tanya dua soalan: adakah saya mengenali orang itu, dan adakah ibu bapa saya tahu?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa6_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Seorang pemandu yang tidak dikenali meminta Ali naik keretanya untuk menunjukkan jalan ke klinik. Apakah yang patut dilakukan oleh Ali?",
+            "options": [
+              "Tidak naik dan memberitahu ayah",
+              "Naik kerana pemandu itu memerlukan bantuan",
+              "Naik tetapi duduk di tempat duduk belakang",
+              "Naik jika rakannya turut serta"
+            ]
+          },
+          "acceptedAnswers": [
+            "Tidak naik dan memberitahu ayah"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "niat_baik",
+              "match": [
+                "Naik kerana pemandu itu memerlukan bantuan"
+              ]
+            },
+            {
+              "misconceptionId": "rasa_selamat",
+              "match": [
+                "Naik tetapi duduk di tempat duduk belakang",
+                "Naik jika rakannya turut serta"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa6_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling seorang diri di rumah. Seseorang yang tidak dikenali mahu masuk untuk minum air. Apakah yang patut dilakukan oleh Mei Ling?",
+            "options": [
+              "Membuka pintu kerana orang itu dahaga",
+              "Membenarkannya masuk selama lima minit sahaja",
+              "Memanggil rakannya, lalu membuka pintu",
+              "Tidak membuka pintu dan menelefon ibu"
+            ]
+          },
+          "acceptedAnswers": [
+            "Tidak membuka pintu dan menelefon ibu"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "niat_baik",
+              "match": [
+                "Membuka pintu kerana orang itu dahaga"
+              ]
+            },
+            {
+              "misconceptionId": "rasa_selamat",
+              "match": [
+                "Membenarkannya masuk selama lima minit sahaja",
+                "Memanggil rakannya, lalu membuka pintu"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Menyiram pokok dahulu, kemudian bermain"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: keeps a promise to a neighbour even when something fun comes up.",
+        "source": "Pendidikan Moral Tahun 4: Saya dan Jiran – baik hati dan bertanggungjawab (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "tak_tepati",
+          "match": [
+            "Terus bermain dan membiarkan pokok itu kering",
+            "Berhenti menyiram kerana sudah penat dengan janji itu"
+          ],
+          "hint": "Jiran bergantung pada janji itu. Adakah janji ditunaikan jika kita membuat pilihan itu?"
+        },
+        {
+          "misconceptionId": "berbohong",
+          "match": [
+            "Berkata pokok itu sudah disiram, sedangkan belum"
+          ],
+          "hint": "Pilihan itu tidak benar. Jiran tidak akan percaya kepada kita lagi."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Ingat semula janji yang dibuat. Pilih perbuatan yang menunaikannya dengan jujur."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah berjanji memberi ikan jiran makan setiap pagi. Pagi ini ada kartun kegemarannya. Apakah yang patut dilakukan oleh Aisyah?",
+            "options": [
+              "Menonton kartun dan melangkau hari ini",
+              "Menunggu jiran balik untuk memberi ikan makan",
+              "Berkata ikan sudah diberi makan, sedangkan belum",
+              "Memberi ikan makan sebelum menonton"
+            ]
+          },
+          "acceptedAnswers": [
+            "Memberi ikan makan sebelum menonton"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "tak_tepati",
+              "match": [
+                "Menonton kartun dan melangkau hari ini",
+                "Menunggu jiran balik untuk memberi ikan makan"
+              ]
+            },
+            {
+              "misconceptionId": "berbohong",
+              "match": [
+                "Berkata ikan sudah diberi makan, sedangkan belum"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali berjanji membantu jiran menyusun kerusi pada pukul 4 petang. Pada pukul 4, dia masih seronok bermain permainan video. Apakah yang patut dilakukan oleh Ali?",
+            "options": [
+              "Terus bermain sehingga semua kerusi siap disusun",
+              "Berhenti bermain dan pergi ke rumah jiran",
+              "Tidak pergi kerana permainannya belum tamat",
+              "Berkata dia sakit perut, sedangkan dia sihat"
+            ]
+          },
+          "acceptedAnswers": [
+            "Berhenti bermain dan pergi ke rumah jiran"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "tak_tepati",
+              "match": [
+                "Terus bermain sehingga semua kerusi siap disusun",
+                "Tidak pergi kerana permainannya belum tamat"
+              ]
+            },
+            {
+              "misconceptionId": "berbohong",
+              "match": [
+                "Berkata dia sakit perut, sedangkan dia sihat"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Memberitahu jiran dan menampal halaman itu"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: owns up and makes good when a borrowed item is damaged.",
+        "source": "Pendidikan Moral Tahun 4: Saya dan Jiran – baik hati dan bertanggungjawab (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "sembunyi",
+          "match": [
+            "Memulangkan buku itu tanpa berkata apa-apa",
+            "Menyimpan buku itu supaya jiran tidak tahu"
+          ],
+          "hint": "Jiran masih tidak tahu apa yang berlaku. Adakah itu berterus terang?"
+        },
+        {
+          "misconceptionId": "salahkan_orang",
+          "match": [
+            "Berkata adiknya yang mengoyakkan buku itu"
+          ],
+          "hint": "Pilihan itu meletakkan salah pada orang lain atau pada pemiliknya. Siapakah yang menggunakan barang itu?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Buat dua perkara: cakap benar, kemudian fikir cara membetulkan keadaan."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva meminjam pam basikal jiran. Pemegang pam itu patah semasa dia menggunakannya. Apakah yang patut dilakukan oleh Siva?",
+            "options": [
+              "Meletakkan pam itu di tepi pagar, lalu beredar",
+              "Mengaku dan menawarkan untuk membaikinya",
+              "Berkata jiran memberinya pam yang buruk",
+              "Menuduh rakannya mematahkan pam itu"
+            ]
+          },
+          "acceptedAnswers": [
+            "Mengaku dan menawarkan untuk membaikinya"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "sembunyi",
+              "match": [
+                "Meletakkan pam itu di tepi pagar, lalu beredar"
+              ]
+            },
+            {
+              "misconceptionId": "salahkan_orang",
+              "match": [
+                "Berkata jiran memberinya pam yang buruk",
+                "Menuduh rakannya mematahkan pam itu"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah meminjam payung jiran. Payung itu tertinggal di dalam bas dan hilang. Apakah yang patut dilakukan oleh Aisyah?",
+            "options": [
+              "Berdiam diri sehingga jiran terlupa",
+              "Mengelak daripada berjumpa jiran itu",
+              "Menyalahkan pemandu bas di hadapan jiran",
+              "Memberitahu jiran dan menggantikan payung itu"
+            ]
+          },
+          "acceptedAnswers": [
+            "Memberitahu jiran dan menggantikan payung itu"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "sembunyi",
+              "match": [
+                "Berdiam diri sehingga jiran terlupa",
+                "Mengelak daripada berjumpa jiran itu"
+              ]
+            },
+            {
+              "misconceptionId": "salahkan_orang",
+              "match": [
+                "Menyalahkan pemandu bas di hadapan jiran"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb3",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Berlatih pada petang esok"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: controls noise by changing the time, place or loudness.",
+        "source": "Pendidikan Moral Tahun 4: Saya dan Jiran – baik hati dan bertanggungjawab (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "tunggu_rungutan",
+          "match": [
+            "Berlatih sehingga jiran merungut"
+          ],
+          "hint": "Kita tidak patut menunggu jiran terganggu dahulu. Fikirkan perasaan jiran dari awal."
+        },
+        {
+          "misconceptionId": "bunyi_kuat",
+          "match": [
+            "Berlatih dengan kuat selama sepuluh minit",
+            "Berlatih dengan semua tingkap terbuka"
+          ],
+          "hint": "Bunyi itu masih kuat dan sampai kepada jiran. Bolehkah masa, tempat atau kekuatannya diubah?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Bayangkan kamu jiran yang sedang tidur. Perbuatan manakah yang tidak mengganggu kamu?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Keluarga Siva menonton bola sepak di rumah pada tengah malam. Pasukan mereka menjaringkan gol. Apakah yang patut dilakukan oleh mereka?",
+            "options": [
+              "Menjerit sehingga jiran mengetuk pintu",
+              "Bersorak kuat sekali sahaja",
+              "Memukul meja beramai-ramai",
+              "Bertepuk tangan dengan perlahan"
+            ]
+          },
+          "acceptedAnswers": [
+            "Bertepuk tangan dengan perlahan"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "tunggu_rungutan",
+              "match": [
+                "Menjerit sehingga jiran mengetuk pintu"
+              ]
+            },
+            {
+              "misconceptionId": "bunyi_kuat",
+              "match": [
+                "Bersorak kuat sekali sahaja",
+                "Memukul meja beramai-ramai"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Bayi jiran sedang tidur. Aisyah mahu melantunkan bola pada dinding rumah jiran itu. Apakah yang patut dilakukan oleh Aisyah?",
+            "options": [
+              "Bermain di padang permainan",
+              "Bermain di situ sehingga bayi itu menangis",
+              "Melantunkan bola di situ dengan lebih cepat",
+              "Melantunkan dua biji bola di situ"
+            ]
+          },
+          "acceptedAnswers": [
+            "Bermain di padang permainan"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "tunggu_rungutan",
+              "match": [
+                "Bermain di situ sehingga bayi itu menangis"
+              ]
+            },
+            {
+              "misconceptionId": "bunyi_kuat",
+              "match": [
+                "Melantunkan bola di situ dengan lebih cepat",
+                "Melantunkan dua biji bola di situ"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb4",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Khamis",
+        "hari Khamis",
+        "Kamis",
+        "hari Kamis"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: works out the promised day for returning a borrowed item.",
+        "source": "Pendidikan Moral Tahun 4: Saya dan Jiran – baik hati dan bertanggungjawab (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "kira_hari_pinjam",
+          "match": [
+            "Rabu",
+            "hari Rabu"
+          ],
+          "hint": "Kamu mungkin mengira hari barang itu dipinjam. Mula mengira pada hari esoknya."
+        },
+        {
+          "misconceptionId": "lebih_hari",
+          "match": [
+            "Jumaat",
+            "hari Jumaat"
+          ],
+          "hint": "Jiran sudah menunggu lebih lama daripada yang dijanjikan. Kira semula satu demi satu."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Sebut nama hari satu demi satu dan kira dengan jari. Berhenti apabila cukup bilangan hari yang dijanjikan."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb4_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Aisyah meminjam payung jiran pada hari Jumaat. Dia berjanji memulangkannya dua hari kemudian. Pada hari apakah Aisyah mesti memulangkan payung itu? Taip nama hari dalam bahasa Melayu."
+          },
+          "acceptedAnswers": [
+            "Ahad",
+            "hari Ahad",
+            "Minggu",
+            "hari Minggu"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "kira_hari_pinjam",
+              "match": [
+                "Sabtu",
+                "hari Sabtu"
+              ]
+            },
+            {
+              "misconceptionId": "lebih_hari",
+              "match": [
+                "Isnin",
+                "hari Isnin"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb4_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Siva meminjam pam basikal jiran pada hari Selasa. Dia berjanji memulangkannya empat hari kemudian. Pada hari apakah Siva mesti memulangkan pam itu? Taip nama hari dalam bahasa Melayu."
+          },
+          "acceptedAnswers": [
+            "Sabtu",
+            "hari Sabtu"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "kira_hari_pinjam",
+              "match": [
+                "Jumaat",
+                "hari Jumaat"
+              ]
+            },
+            {
+              "misconceptionId": "lebih_hari",
+              "match": [
+                "Ahad",
+                "hari Ahad"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb5",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Membawanya balik dan membuangnya di rumah"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: takes care of own rubbish in a shared place.",
+        "source": "Pendidikan Moral Tahun 4: Saya dan Jiran – baik hati dan bertanggungjawab (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "harap_orang_lain",
+          "match": [
+            "Meninggalkannya untuk tukang sapu"
+          ],
+          "hint": "Siapakah yang menghasilkan sampah itu? Jangan serahkan tugas itu kepada orang lain."
+        },
+        {
+          "misconceptionId": "salah_tempat",
+          "match": [
+            "Meletakkannya di atas tanah di tepi tong",
+            "Menyorokkannya di bawah papan gelongsor"
+          ],
+          "hint": "Sampah itu masih berada di tempat yang salah. Jiran lain akan terganggu."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Fikirkan tempat sampah itu akan berada selepas kamu balik. Adakah tempat itu betul?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb5_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva minum air kotak semasa berjalan di kawasan rumahnya. Dia tidak nampak tong sampah. Apakah yang patut dilakukan oleh Siva dengan kotak itu?",
+            "options": [
+              "Memberikannya kepada adik kecil jiran",
+              "Menyimpannya hingga berjumpa tong sampah",
+              "Memasukkannya ke dalam longkang",
+              "Meletakkannya di atas pagar rumah jiran"
+            ]
+          },
+          "acceptedAnswers": [
+            "Menyimpannya hingga berjumpa tong sampah"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "harap_orang_lain",
+              "match": [
+                "Memberikannya kepada adik kecil jiran"
+              ]
+            },
+            {
+              "misconceptionId": "salah_tempat",
+              "match": [
+                "Memasukkannya ke dalam longkang",
+                "Meletakkannya di atas pagar rumah jiran"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb5_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Keluarga Aisyah mengadakan jamuan di dewan taman. Pinggan kertas berselerak di atas lantai. Apakah yang patut dilakukan oleh mereka?",
+            "options": [
+              "Mengutip semua pinggan sebelum balik",
+              "Balik kerana jiran lain boleh mengemasnya",
+              "Menolak pinggan ke bawah kerusi",
+              "Mencampakkan pinggan ke luar tingkap"
+            ]
+          },
+          "acceptedAnswers": [
+            "Mengutip semua pinggan sebelum balik"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "harap_orang_lain",
+              "match": [
+                "Balik kerana jiran lain boleh mengemasnya"
+              ]
+            },
+            {
+              "misconceptionId": "salah_tempat",
+              "match": [
+                "Menolak pinggan ke bawah kerusi",
+                "Mencampakkan pinggan ke luar tingkap"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb6",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "izin",
+        "keizinan",
+        "kebenaran"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: asks the owner first before using, entering or taking.",
+        "source": "Pendidikan Moral Tahun 4: Saya dan Jiran – baik hati dan bertanggungjawab (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "ucapan_lain",
+          "match": [
+            "maaf",
+            "terima kasih"
+          ],
+          "hint": "Itu ucapan untuk keadaan lain. Cari perkataan yang bermaksud tuan punya sudah bersetuju."
+        },
+        {
+          "misconceptionId": "minta_benda",
+          "match": [
+            "basikal",
+            "duit"
+          ],
+          "hint": "Kita bukan meminta benda atau bayaran. Kita mahu tuan punya bersetuju."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Bayangkan kamu bertanya, \"Bolehkah saya?\" dan jiran menjawab, \"Boleh.\" Apakah yang sudah diberikan oleh jiran? Semak huruf pertamanya."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb6_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Bola Ali jatuh di halaman rumah jiran. Sebelum masuk ke halaman itu, apakah yang mesti diminta oleh Ali daripada jirannya? Taip satu perkataan yang bermula dengan huruf k."
+          },
+          "acceptedAnswers": [
+            "kebenaran",
+            "keizinan",
+            "izin"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "ucapan_lain",
+              "match": [
+                "maaf",
+                "kasihan"
+              ]
+            },
+            {
+              "misconceptionId": "minta_benda",
+              "match": [
+                "kunci",
+                "bola"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb6_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Pokok mangga jiran berbuah lebat. Mei Ling teringin memetik sebiji. Apakah yang mesti diminta oleh Mei Ling daripada tuan pokok itu dahulu? Taip satu perkataan yang bermula dengan huruf i."
+          },
+          "acceptedAnswers": [
+            "izin",
+            "keizinan",
+            "kebenaran"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "ucapan_lain",
+              "match": [
+                "maaf",
+                "terima kasih"
+              ]
+            },
+            {
+              "misconceptionId": "minta_benda",
+              "match": [
+                "mangga",
+                "buah"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch1",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "Ali: baik hati; Siva: bertanggungjawab"
+      ],
+      "tutorNote": {
+        "rationale": "Stretch: tells the two values of the chapter apart in one short story.",
+        "source": "Pendidikan Moral Tahun 4: Saya dan Jiran – baik hati dan bertanggungjawab (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "terbalik",
+          "match": [
+            "Ali: bertanggungjawab; Siva: baik hati"
+          ],
+          "hint": "Kamu hampir betul. Semak semula: siapakah yang menunaikan tugas atau janji, dan siapakah yang memenuhi keperluan orang lain?"
+        },
+        {
+          "misconceptionId": "nilai_lain",
+          "match": [
+            "Ali: berani; Siva: baik hati",
+            "Ali: adil; Siva: berani"
+          ],
+          "hint": "Sekurang-kurangnya satu nilai itu tiada dalam cerita. Cari bukti bagi setiap nilai dalam ayat."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Garis perbuatan setiap orang. Kemudian padankan setiap perbuatan dengan maksud nilai itu."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling mengutip semula sampahnya di taman permainan. Aisyah memujuk adik jiran yang menangis. Manakah padanan nilai yang betul?",
+            "options": [
+              "Mei Ling: baik hati; Aisyah: bertanggungjawab",
+              "Mei Ling: baik hati; Aisyah: adil",
+              "Mei Ling: berani; Aisyah: adil",
+              "Mei Ling: bertanggungjawab; Aisyah: baik hati"
+            ]
+          },
+          "acceptedAnswers": [
+            "Mei Ling: bertanggungjawab; Aisyah: baik hati"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "terbalik",
+              "match": [
+                "Mei Ling: baik hati; Aisyah: bertanggungjawab"
+              ]
+            },
+            {
+              "misconceptionId": "nilai_lain",
+              "match": [
+                "Mei Ling: baik hati; Aisyah: adil",
+                "Mei Ling: berani; Aisyah: adil"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah menghadiahkan lukisannya kepada jiran yang rindu akan cucunya. Ali menyapu laluan bersama kerana hari ini gilirannya. Manakah padanan nilai yang betul?",
+            "options": [
+              "Aisyah: baik hati; Ali: bertanggungjawab",
+              "Aisyah: bertanggungjawab; Ali: baik hati",
+              "Aisyah: berani; Ali: adil",
+              "Aisyah: adil; Ali: baik hati"
+            ]
+          },
+          "acceptedAnswers": [
+            "Aisyah: baik hati; Ali: bertanggungjawab"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "terbalik",
+              "match": [
+                "Aisyah: bertanggungjawab; Ali: baik hati"
+              ]
+            },
+            {
+              "misconceptionId": "nilai_lain",
+              "match": [
+                "Aisyah: berani; Ali: adil",
+                "Aisyah: adil; Ali: baik hati"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch2",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "Berundur dan segera memberitahu ibu"
+      ],
+      "tutorNote": {
+        "rationale": "Stretch: reports danger to an adult at once and stays away from it.",
+        "source": "Pendidikan Moral Tahun 4: Saya dan Jiran – baik hati dan bertanggungjawab (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "dekati_bahaya",
+          "match": [
+            "Mengalihkan wayar itu dengan sebatang kayu",
+            "Berdiri di sebelah wayar untuk menjaganya"
+          ],
+          "hint": "Perbuatan itu membawa kamu dekat dengan bahaya. Keselamatan kamu didahulukan."
+        },
+        {
+          "misconceptionId": "berdiam",
+          "match": [
+            "Balik sahaja kerana itu bukan rumahnya"
+          ],
+          "hint": "Jika semua orang berdiam diri atau menunggu, jiran boleh tercedera. Siapakah yang perlu tahu sekarang?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Dua perkara penting: jaga jarak yang selamat, dan pastikan orang yang sesuai tahu dengan cepat."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Penutup longkang di hadapan rumah jiran hilang. Longkang itu dalam. Apakah yang patut dilakukan oleh Siva?",
+            "options": [
+              "Memberitahu ayah dengan segera",
+              "Turun ke dalam longkang untuk mencari penutup",
+              "Melompat ke seberang untuk menguji lebarnya",
+              "Menunggu jiran menyedarinya sendiri"
+            ]
+          },
+          "acceptedAnswers": [
+            "Memberitahu ayah dengan segera"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "dekati_bahaya",
+              "match": [
+                "Turun ke dalam longkang untuk mencari penutup",
+                "Melompat ke seberang untuk menguji lebarnya"
+              ]
+            },
+            {
+              "misconceptionId": "berdiam",
+              "match": [
+                "Menunggu jiran menyedarinya sendiri"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling terhidu bau gas yang kuat dari dapur rumah jiran. Apakah yang patut dilakukan oleh Mei Ling?",
+            "options": [
+              "Masuk ke dapur itu untuk mencari punca bau",
+              "Keluar dari kawasan itu dan memanggil ibu bapa",
+              "Memasang lampu dapur untuk melihat dengan jelas",
+              "Menutup hidung dan terus bermain di situ"
+            ]
+          },
+          "acceptedAnswers": [
+            "Keluar dari kawasan itu dan memanggil ibu bapa"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "dekati_bahaya",
+              "match": [
+                "Masuk ke dapur itu untuk mencari punca bau",
+                "Memasang lampu dapur untuk melihat dengan jelas"
+              ]
+            },
+            {
+              "misconceptionId": "berdiam",
+              "match": [
+                "Menutup hidung dan terus bermain di situ"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch3",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "Menelefon jiran dan menghantar buku selepas ribut"
+      ],
+      "tutorNote": {
+        "rationale": "Stretch: when a promise cannot be kept for a good reason, tells the neighbour honestly and makes a new plan.",
+        "source": "Pendidikan Moral Tahun 4: Saya dan Jiran – baik hati dan bertanggungjawab (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "abai_diri",
+          "match": [
+            "Berlari ke rumah jiran semasa ada kilat"
+          ],
+          "hint": "Menepati janji itu baik, tetapi kesihatan dan keselamatan kamu juga penting. Adakah cara lain?"
+        },
+        {
+          "misconceptionId": "tidak_jujur",
+          "match": [
+            "Tidak memberitahu jiran apa-apa",
+            "Berkata buku itu sudah dihantar tadi"
+          ],
+          "hint": "Jiran akan tertunggu-tunggu atau mendapat cerita yang tidak benar. Apakah yang patut jiran tahu?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Cari pilihan yang menjaga dua perkara: kamu selamat, dan jiran tahu perkara sebenar."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali berjanji membantu jiran mengecat pasu pada petang ini. Tiba-tiba Ali demam panas. Apakah yang patut dilakukan oleh Ali?",
+            "options": [
+              "Pergi mengecat walaupun badannya sangat panas",
+              "Membiarkan jiran menunggu tanpa berita",
+              "Berkata dia tidak pernah berjanji begitu",
+              "Memaklumkan jiran dan memilih hari lain"
+            ]
+          },
+          "acceptedAnswers": [
+            "Memaklumkan jiran dan memilih hari lain"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "abai_diri",
+              "match": [
+                "Pergi mengecat walaupun badannya sangat panas"
+              ]
+            },
+            {
+              "misconceptionId": "tidak_jujur",
+              "match": [
+                "Membiarkan jiran menunggu tanpa berita",
+                "Berkata dia tidak pernah berjanji begitu"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling berjanji membantu jiran di kebun pada pagi esok. Malam ini ibunya berkata esok pagi mereka mesti ke klinik gigi. Apakah yang patut dilakukan oleh Mei Ling?",
+            "options": [
+              "Memberitahu jiran malam ini dan meminta masa baharu",
+              "Enggan ke klinik walaupun giginya sakit",
+              "Diam sahaja dan membiarkan jiran tertanya-tanya",
+              "Berkata kebun itu sudah siap dikemas"
+            ]
+          },
+          "acceptedAnswers": [
+            "Memberitahu jiran malam ini dan meminta masa baharu"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "abai_diri",
+              "match": [
+                "Enggan ke klinik walaupun giginya sakit"
+              ]
+            },
+            {
+              "misconceptionId": "tidak_jujur",
+              "match": [
+                "Diam sahaja dan membiarkan jiran tertanya-tanya",
+                "Berkata kebun itu sudah siap dikemas"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz1",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "gotong-royong",
+        "gotong royong",
+        "gotongroyong",
+        "gotong - royong",
+        "bergotong-royong",
+        "bergotong royong"
+      ],
+      "tutorNote": {
+        "rationale": "Quiz: names the shared community work that neighbours do together.",
+        "source": "Pendidikan Moral Tahun 4: Saya dan Jiran – baik hati dan bertanggungjawab (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "kerja_umum",
+          "match": [
+            "kerjasama",
+            "kerja sama",
+            "bekerjasama"
+          ],
+          "hint": "Perkataan itu hampir, tetapi bukan nama aktiviti yang diminta. Semak huruf pertama kedua-dua perkataan."
+        },
+        {
+          "misconceptionId": "aktiviti_lain",
+          "match": [
+            "riadah",
+            "berkelah"
+          ],
+          "hint": "Aktiviti itu untuk berseronok atau untuk seorang sahaja. Cari nama aktiviti jiran bekerja beramai-ramai."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Ingat aktiviti di sekolah atau di taman apabila semua orang datang membawa penyapu dan cangkul."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz1_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Penduduk rumah pangsa Aisyah turun beramai-ramai pada waktu pagi. Mereka membersihkan longkang dan menanam bunga tanpa upah. Apakah nama aktiviti ini? Taip dua perkataan yang bermula dengan huruf g dan huruf r."
+          },
+          "acceptedAnswers": [
+            "gotong-royong",
+            "gotong royong",
+            "gotongroyong",
+            "gotong - royong",
+            "bergotong-royong",
+            "bergotong royong"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "kerja_umum",
+              "match": [
+                "kerjasama",
+                "kerja sama",
+                "membersihkan"
+              ]
+            },
+            {
+              "misconceptionId": "aktiviti_lain",
+              "match": [
+                "berkebun",
+                "bersenam"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz1_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Dewan di kampung Siva perlu dibaiki. Jiran-jiran datang membantu secara sukarela. Ada yang mengecat dan ada yang mengangkat kayu. Apakah nama aktiviti ini? Taip dua perkataan yang bermula dengan huruf g dan huruf r."
+          },
+          "acceptedAnswers": [
+            "gotong-royong",
+            "gotong royong",
+            "gotongroyong",
+            "gotong - royong",
+            "bergotong-royong",
+            "bergotong royong"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "kerja_umum",
+              "match": [
+                "kerjasama",
+                "kerja sama",
+                "sukarela"
+              ]
+            },
+            {
+              "misconceptionId": "aktiviti_lain",
+              "match": [
+                "bermain",
+                "mesyuarat"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz2",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "Di tempat letak basikal"
+      ],
+      "tutorNote": {
+        "rationale": "Quiz: keeps shared paths clear and does not push the problem to a neighbour.",
+        "source": "Pendidikan Moral Tahun 4: Saya dan Jiran – baik hati dan bertanggungjawab (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "halang_laluan",
+          "match": [
+            "Di tengah laluan, sebentar sahaja",
+            "Di hadapan pintu kecemasan"
+          ],
+          "hint": "Barang itu masih menghalang laluan, walaupun sekejap. Bagaimanakah jika jiran perlu lalu dengan cepat?"
+        },
+        {
+          "misconceptionId": "ganggu_jiran",
+          "match": [
+            "Di hadapan pintu rumah jiran"
+          ],
+          "hint": "Pilihan itu memindahkan masalah kepada jiran. Barang itu milik siapa?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Bayangkan seorang nenek bertongkat lalu di situ. Adakah laluannya lapang dan selamat?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Keluarga Mei Ling membeli almari baharu. Kotaknya besar dan kosong. Apakah yang patut dilakukan oleh mereka dengan kotak itu?",
+            "options": [
+              "Menghantarnya ke pusat kitar semula",
+              "Membiarkannya di tengah laluan hingga esok",
+              "Menolaknya ke hadapan rumah jiran",
+              "Memasukkannya ke halaman rumah jiran"
+            ]
+          },
+          "acceptedAnswers": [
+            "Menghantarnya ke pusat kitar semula"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "halang_laluan",
+              "match": [
+                "Membiarkannya di tengah laluan hingga esok"
+              ]
+            },
+            {
+              "misconceptionId": "ganggu_jiran",
+              "match": [
+                "Menolaknya ke hadapan rumah jiran",
+                "Memasukkannya ke halaman rumah jiran"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Rak kasut keluarga Aisyah sudah penuh. Laluan di luar rumahnya dikongsi dengan jiran. Di manakah kasut yang lebih itu patut disimpan?",
+            "options": [
+              "Di tengah laluan, sehari dua sahaja",
+              "Di hadapan pintu kecemasan",
+              "Di atas rak kasut jiran tanpa bertanya",
+              "Di dalam rumah Aisyah"
+            ]
+          },
+          "acceptedAnswers": [
+            "Di dalam rumah Aisyah"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "halang_laluan",
+              "match": [
+                "Di tengah laluan, sehari dua sahaja",
+                "Di hadapan pintu kecemasan"
+              ]
+            },
+            {
+              "misconceptionId": "ganggu_jiran",
+              "match": [
+                "Di atas rak kasut jiran tanpa bertanya"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz3",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "lif",
+        "lift",
+        "sebuah lif"
+      ],
+      "tutorNote": {
+        "rationale": "Quiz: names a facility that neighbours share and must look after.",
+        "source": "Pendidikan Moral Tahun 4: Saya dan Jiran – baik hati dan bertanggungjawab (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "bahagian_lain",
+          "match": [
+            "lantai",
+            "lorong"
+          ],
+          "hint": "Itu bahagian lain bangunan. Baca semula cara jiran menggunakan kemudahan itu."
+        },
+        {
+          "misconceptionId": "kemudahan_lain",
+          "match": [
+            "laman",
+            "longkang"
+          ],
+          "hint": "Kemudahan itu tidak sesuai dengan petunjuk dalam cerita. Semak bentuk dan huruf pertamanya."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Bayangkan kamu balik ke rumah di tingkat atas sebuah bangunan. Apakah yang kamu lalui atau gunakan?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz3_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Bangunan rumah Ali ada empat tingkat. Jiran memijak binaan ini setapak demi setapak untuk naik ke tingkat atas. Barang tidak boleh diletakkan di situ kerana orang boleh tersadung. Apakah nama binaan ini? Taip satu perkataan yang bermula dengan huruf t."
+          },
+          "acceptedAnswers": [
+            "tangga",
+            "anak tangga"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "bahagian_lain",
+              "match": [
+                "tingkap",
+                "tiang",
+                "tingkat"
+              ]
+            },
+            {
+              "misconceptionId": "kemudahan_lain",
+              "match": [
+                "taman",
+                "tong"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz3_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Di setiap tingkat rumah pangsa Siva, ada laluan panjang di hadapan pintu-pintu rumah. Semua jiran berjalan di situ, jadi laluan itu tidak boleh dihalang. Apakah nama laluan ini? Taip satu perkataan yang bermula dengan huruf k."
+          },
+          "acceptedAnswers": [
+            "koridor",
+            "corridor"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "bahagian_lain",
+              "match": [
+                "kaki tingkat",
+                "katil"
+              ]
+            },
+            {
+              "misconceptionId": "kemudahan_lain",
+              "match": [
+                "kolam",
+                "kedai",
+                "kantin"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz4",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "Mengajaknya bermain bersama-sama"
+      ],
+      "tutorNote": {
+        "rationale": "Quiz: welcomes a new neighbour who feels left out or lost.",
+        "source": "Pendidikan Moral Tahun 4: Saya dan Jiran – baik hati dan bertanggungjawab (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "mengabaikan",
+          "match": [
+            "Terus bermain tanpa menegurnya"
+          ],
+          "hint": "Jiran itu masih bersendirian dan tidak dibantu. Adakah keperluannya sudah dipenuhi?"
+        },
+        {
+          "misconceptionId": "menyakiti",
+          "match": [
+            "Berbisik dan ketawa sambil melihatnya",
+            "Menyuruhnya bermain di tempat lain"
+          ],
+          "hint": "Perbuatan itu boleh membuat jiran berasa malu, sedih atau tertipu."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Ingat perasaan kamu semasa berada di tempat baharu. Apakah yang kamu harapkan daripada orang lain?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Di jamuan taman, seorang budak yang baru berpindah duduk seorang diri. Dia nampak malu. Apakah yang patut dilakukan oleh Siva?",
+            "options": [
+              "Melihatnya sekejap, kemudian beredar",
+              "Menegurnya dan duduk di sebelahnya",
+              "Membiarkannya bersendirian hingga jamuan tamat",
+              "Mentertawakannya kerana dia pemalu"
+            ]
+          },
+          "acceptedAnswers": [
+            "Menegurnya dan duduk di sebelahnya"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "mengabaikan",
+              "match": [
+                "Melihatnya sekejap, kemudian beredar",
+                "Membiarkannya bersendirian hingga jamuan tamat"
+              ]
+            },
+            {
+              "misconceptionId": "menyakiti",
+              "match": [
+                "Mentertawakannya kerana dia pemalu"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Jiran baharu Aisyah akan ke sekolah yang sama. Dia tidak tahu tempat menunggu bas sekolah. Apakah yang patut dilakukan oleh Aisyah?",
+            "options": [
+              "Berkata itu bukan masalahnya",
+              "Memberitahunya tempat yang salah untuk bergurau",
+              "Menunggu bas bersamanya di tempat yang betul",
+              "Mengejeknya kerana tidak tahu"
+            ]
+          },
+          "acceptedAnswers": [
+            "Menunggu bas bersamanya di tempat yang betul"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "mengabaikan",
+              "match": [
+                "Berkata itu bukan masalahnya"
+              ]
+            },
+            {
+              "misconceptionId": "menyakiti",
+              "match": [
+                "Memberitahunya tempat yang salah untuk bergurau",
+                "Mengejeknya kerana tidak tahu"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "tb1",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "open_reflection"
+      ],
+      "tutorNote": {
+        "rationale": "Teach-back: child explains kindness and responsibility towards neighbours in own words.",
+        "source": "Pendidikan Moral Tahun 4: Saya dan Jiran – baik hati dan bertanggungjawab (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Tiada jawapan salah. Terangkan dengan ayat kamu sendiri dan beri satu contoh."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "tb1_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Bayangkan kamu menulis poster untuk taman kamu. Apakah pesanan kamu tentang cara mengambil berat akan jiran dan cara menjalankan tugas terhadap jiran?",
+            "clarification": "Dalam bahasa mudah: beri satu contoh kamu membantu jiran dengan cara yang selamat. Kemudian beri satu contoh kamu menjaga janji, barang, bunyi atau tempat yang dikongsi."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "tb1_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Ceritakan kepada seorang rakan dua perkara yang akan kamu buat untuk jiran kamu. Terangkan sebab bagi setiap perkara.",
+            "clarification": "Dalam bahasa mudah: beri satu contoh kamu membantu jiran dengan cara yang selamat. Kemudian beri satu contoh kamu menjaga janji, barang, bunyi atau tempat yang dikongsi."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "rv1",
+      "tag": "retention",
+      "acceptedAnswers": [
+        "Meminta maaf dan memberitahu ibu bapanya"
+      ],
+      "tutorNote": {
+        "rationale": "Review: mixes care for feelings (Part A) with owning up and putting things right (Part B).",
+        "source": "Pendidikan Moral Tahun 4: Saya dan Jiran – baik hati dan bertanggungjawab (unit belum disahkan)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "elak_tugas",
+          "match": [
+            "Berlari balik sebelum jiran keluar",
+            "Berkata rakannya yang menendang bola"
+          ],
+          "hint": "Pilihan itu lari daripada kesilapan sendiri atau meletakkannya pada yang lain. Siapakah yang menyebabkannya?"
+        },
+        {
+          "misconceptionId": "tak_peka",
+          "match": [
+            "Ketawa kerana jiran itu terkejut"
+          ],
+          "hint": "Pilihan itu tidak menghiraukan perasaan jiran. Bayangkan barang itu milik kamu."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Cari pilihan yang menjaga perasaan jiran dan membetulkan keadaan."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "rv1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Basikal Mei Ling terlanggar pasu jiran hingga pecah. Jiran itu nampak sedih. Apakah yang patut dilakukan oleh Mei Ling?",
+            "options": [
+              "Memohon maaf dan menawarkan pasu ganti",
+              "Berkata kucing yang memecahkan pasu itu",
+              "Berkata pasu itu memang tidak cantik",
+              "Menyuruh jiran jangan bersedih kerana pasu itu murah"
+            ]
+          },
+          "acceptedAnswers": [
+            "Memohon maaf dan menawarkan pasu ganti"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "elak_tugas",
+              "match": [
+                "Berkata kucing yang memecahkan pasu itu"
+              ]
+            },
+            {
+              "misconceptionId": "tak_peka",
+              "match": [
+                "Berkata pasu itu memang tidak cantik",
+                "Menyuruh jiran jangan bersedih kerana pasu itu murah"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "rv1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva mengecat pagar rumahnya. Cat terpercik pada kasut jiran. Jiran itu nampak kecewa. Apakah yang patut dilakukan oleh Siva?",
+            "options": [
+              "Menyorokkan kasut itu di belakang pasu",
+              "Menyalahkan angin petang itu",
+              "Berkata kasut itu nampak lebih lawa sekarang",
+              "Mengaku silap dan membantu mencuci kasut itu"
+            ]
+          },
+          "acceptedAnswers": [
+            "Mengaku silap dan membantu mencuci kasut itu"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "elak_tugas",
+              "match": [
+                "Menyorokkan kasut itu di belakang pasu",
+                "Menyalahkan angin petang itu"
+              ]
+            },
+            {
+              "misconceptionId": "tak_peka",
+              "match": [
+                "Berkata kasut itu nampak lebih lawa sekarang"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

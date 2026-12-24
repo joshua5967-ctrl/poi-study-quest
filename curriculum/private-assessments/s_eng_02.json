@@ -1,0 +1,2304 @@
+{
+  "lessonId": "s_eng_02",
+  "version": 1,
+  "language": "en",
+  "skillId": "kp2027_t1_eng_narrative_tenses_inference",
+  "prerequisite": {
+    "foundationCard": "A story in the past has longer background actions and short events, and each kind has its own verb form. When you read, look for the clues that prove an idea. Drop any idea that the text goes against or never mentions."
+  },
+  "mastery": {
+    "maxRescueCycles": 2,
+    "reviewDays": [
+      3,
+      7,
+      14
+    ],
+    "requireTransfer": true,
+    "xpPerIndependentCorrect": 25
+  },
+  "questions": [
+    {
+      "questionId": "wu1",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "The twins were at the dentist yesterday."
+      ],
+      "tutorNote": {
+        "rationale": "Warm-up: past forms of \"be\", needed for the Past Continuous.",
+        "source": "Form 1 English Textbook Unit 2: storytelling and reading inference (KP2027, not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "number",
+          "match": [
+            "The twins was at the dentist yesterday."
+          ],
+          "hint": "The time is right, but count the people or things before the verb. Is it one, or more than one?"
+        },
+        {
+          "misconceptionId": "time",
+          "match": [
+            "The twins are at the dentist yesterday."
+          ],
+          "hint": "That verb talks about now. Look at the time words at the end of the sentence."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Check two things: the time words, and whether the subject is one or more than one."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which sentence about last weekend is correct?",
+            "options": [
+              "My uncle was in Ipoh last weekend.",
+              "My uncle were in Ipoh last weekend.",
+              "My uncle is in Ipoh last weekend."
+            ]
+          },
+          "acceptedAnswers": [
+            "My uncle was in Ipoh last weekend."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "number",
+              "match": [
+                "My uncle were in Ipoh last weekend."
+              ]
+            },
+            {
+              "misconceptionId": "time",
+              "match": [
+                "My uncle is in Ipoh last weekend."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Which sentence about last night is correct?",
+            "options": [
+              "The kittens was on the roof last night.",
+              "The kittens are on the roof last night.",
+              "The kittens were on the roof last night."
+            ]
+          },
+          "acceptedAnswers": [
+            "The kittens were on the roof last night."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "number",
+              "match": [
+                "The kittens was on the roof last night."
+              ]
+            },
+            {
+              "misconceptionId": "time",
+              "match": [
+                "The kittens are on the roof last night."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "wu2",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "sitting"
+      ],
+      "tutorNote": {
+        "rationale": "Warm-up: spelling of -ing forms.",
+        "source": "Form 1 English Textbook Unit 2: storytelling and reading inference (KP2027, not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "spelling",
+          "match": [
+            "siting",
+            "sittting"
+          ],
+          "hint": "You have the right idea, but check the spelling. Does the last letter double, or does a silent -e go away?"
+        },
+        {
+          "misconceptionId": "tense",
+          "match": [
+            "sat",
+            "sits"
+          ],
+          "hint": "That is a different form of the verb. This question wants the form that ends in -ing."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Say the verb slowly and look at its ending. Then use the spelling rule in the card."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu2_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Type the -ing form of the verb \"ride\". Type one word."
+          },
+          "acceptedAnswers": [
+            "riding"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "spelling",
+              "match": [
+                "rideing",
+                "ridding"
+              ]
+            },
+            {
+              "misconceptionId": "tense",
+              "match": [
+                "rode",
+                "rides"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu2_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Type the -ing form of the verb \"swim\". Type one word."
+          },
+          "acceptedAnswers": [
+            "swimming"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "spelling",
+              "match": [
+                "swiming",
+                "swimmimg"
+              ]
+            },
+            {
+              "misconceptionId": "tense",
+              "match": [
+                "swam",
+                "swims"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "wu3",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "Rainy"
+      ],
+      "tutorNote": {
+        "rationale": "Warm-up: one clue, one simple inference.",
+        "source": "Form 1 English Textbook Unit 2: storytelling and reading inference (KP2027, not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "against",
+          "match": [
+            "Dry and sunny",
+            "Dry and windy"
+          ],
+          "hint": "The action in the text does not fit that choice. Picture the person and ask why they did that."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Find the action in the text. When do people usually do that?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "\"Siva yawned, rubbed his eyes and put his head down on the desk.\" How did Siva feel?",
+            "options": [
+              "Wide awake",
+              "Sleepy",
+              "Full of energy"
+            ]
+          },
+          "acceptedAnswers": [
+            "Sleepy"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "against",
+              "match": [
+                "Wide awake",
+                "Full of energy"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "\"Aisyah blew on every spoonful of soup and took tiny, careful sips.\" What was the soup like?",
+            "options": [
+              "Burning hot",
+              "Ice cold",
+              "Nearly frozen"
+            ]
+          },
+          "acceptedAnswers": [
+            "Burning hot"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "against",
+              "match": [
+                "Ice cold",
+                "Nearly frozen"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "The drawing"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: sees that the Past Continuous action was already in progress.",
+        "source": "Form 1 English Textbook Unit 2: storytelling and reading inference (KP2027, not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "event",
+          "match": [
+            "The power cut"
+          ],
+          "hint": "That was the short event. It broke into something that was already in progress. Look for the verb with -ing."
+        },
+        {
+          "misconceptionId": "same",
+          "match": [
+            "Both began together"
+          ],
+          "hint": "The two verbs have different forms, so they do different jobs. One is the background and one is the event."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Find the verb with was or were and -ing. That action was already in progress."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "\"The phone rang while Siva was washing the car.\" Which of the two things began first?",
+            "options": [
+              "The phone call",
+              "Both began together",
+              "The car wash"
+            ]
+          },
+          "acceptedAnswers": [
+            "The car wash"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "event",
+              "match": [
+                "The phone call"
+              ]
+            },
+            {
+              "misconceptionId": "same",
+              "match": [
+                "Both began together"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "\"When Dad got home, we were playing carrom.\" Which of the two things began first?",
+            "options": [
+              "Dad's arrival",
+              "The carrom game",
+              "Both began together"
+            ]
+          },
+          "acceptedAnswers": [
+            "The carrom game"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "event",
+              "match": [
+                "Dad's arrival"
+              ]
+            },
+            {
+              "misconceptionId": "same",
+              "match": [
+                "Both began together"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "honked"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: Past Simple for the interrupting event.",
+        "source": "Form 1 English Textbook Unit 2: storytelling and reading inference (KP2027, not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "continuous",
+          "match": [
+            "was honking"
+          ],
+          "hint": "That form is for a longer action in progress. This action was short and complete."
+        },
+        {
+          "misconceptionId": "present",
+          "match": [
+            "honks"
+          ],
+          "hint": "The other verb shows that the story is in the past. Keep both verbs in the past."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "First find the background action. Then ask which form a short, complete past action needs."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Choose the verb for the short, complete action: \"Aisyah was reading in bed when a plate suddenly ____ on the kitchen floor.\"",
+            "options": [
+              "smashed",
+              "was smashing",
+              "smashes"
+            ]
+          },
+          "acceptedAnswers": [
+            "smashed"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "continuous",
+              "match": [
+                "was smashing"
+              ]
+            },
+            {
+              "misconceptionId": "present",
+              "match": [
+                "smashes"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Choose the verb for the short, complete action: \"The players were warming up when the coach ____ his whistle once.\"",
+            "options": [
+              "was blowing",
+              "blows",
+              "blew"
+            ]
+          },
+          "acceptedAnswers": [
+            "blew"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "continuous",
+              "match": [
+                "was blowing"
+              ]
+            },
+            {
+              "misconceptionId": "present",
+              "match": [
+                "blows"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa3",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "was watching"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: forms the Past Continuous with the right \"be\".",
+        "source": "Form 1 English Textbook Unit 2: storytelling and reading inference (KP2027, not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "be_form",
+          "match": [
+            "were watching",
+            "is watching",
+            "watching"
+          ],
+          "hint": "Check the first word. You need a past form of \"be\" that fits the subject: one person, or more than one?"
+        },
+        {
+          "misconceptionId": "simple",
+          "match": [
+            "watched",
+            "was watch",
+            "was watched"
+          ],
+          "hint": "The Past Continuous needs a past form of \"be\" and then the verb with -ing. Check both parts."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Build it in two steps: a past form of \"be\" that fits the subject, then the -ing form of the verb."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa3_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Use the Past Continuous form of the verb in brackets. Type two words: \"At midnight, two nurses (look) after the baby.\""
+          },
+          "acceptedAnswers": [
+            "were looking"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "be_form",
+              "match": [
+                "was looking",
+                "are looking",
+                "looking"
+              ]
+            },
+            {
+              "misconceptionId": "simple",
+              "match": [
+                "looked",
+                "were look",
+                "were looked"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa3_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Use the Past Continuous form of the verb in brackets. Type two words: \"At noon yesterday, my grandmother (fry) bananas.\""
+          },
+          "acceptedAnswers": [
+            "was frying"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "be_form",
+              "match": [
+                "were frying",
+                "is frying",
+                "frying"
+              ]
+            },
+            {
+              "misconceptionId": "simple",
+              "match": [
+                "fried",
+                "was fry",
+                "was fried"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa4",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Siva was cooking when the alarm rang."
+      ],
+      "tutorNote": {
+        "rationale": "Part A: matches tense choice to the order of events.",
+        "source": "Form 1 English Textbook Unit 2: storytelling and reading inference (KP2027, not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "later",
+          "match": [
+            "Siva cooked when the alarm rang.",
+            "Siva cooked as soon as the alarm rang."
+          ],
+          "hint": "In that sentence the second thing happened first, and the longer action came after it. You need an action that was already in progress."
+        },
+        {
+          "misconceptionId": "over",
+          "match": [
+            "Siva finished cooking before the alarm rang."
+          ],
+          "hint": "In that sentence the longer action was already over. You need an action that was still in progress."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "\"In the middle of\" means the action had started but was not finished. Which verb form shows that?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "The visitors arrived in the middle of Mei Ling's nap. Which sentence shows this?",
+            "options": [
+              "Mei Ling slept after they arrived.",
+              "Mei Ling was sleeping when they arrived.",
+              "Mei Ling went to bed when they arrived.",
+              "Mei Ling woke up before they arrived."
+            ]
+          },
+          "acceptedAnswers": [
+            "Mei Ling was sleeping when they arrived."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "later",
+              "match": [
+                "Mei Ling slept after they arrived.",
+                "Mei Ling went to bed when they arrived."
+              ]
+            },
+            {
+              "misconceptionId": "over",
+              "match": [
+                "Mei Ling woke up before they arrived."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "The rain started in the middle of our football game. Which sentence shows this?",
+            "options": [
+              "We were playing football when the rain started.",
+              "We played football after the rain started.",
+              "We played football as soon as the rain started.",
+              "We finished our football game before the rain started."
+            ]
+          },
+          "acceptedAnswers": [
+            "We were playing football when the rain started."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "later",
+              "match": [
+                "We played football after the rain started.",
+                "We played football as soon as the rain started."
+              ]
+            },
+            {
+              "misconceptionId": "over",
+              "match": [
+                "We finished our football game before the rain started."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa5",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "couldn't",
+        "couldn’t",
+        "could not"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: past ability, positive or negative, decided from context.",
+        "source": "Form 1 English Textbook Unit 2: storytelling and reading inference (KP2027, not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "meaning",
+          "match": [
+            "could"
+          ],
+          "hint": "The form is right, but check the meaning. Does the clue say the person had the ability, or not?"
+        },
+        {
+          "misconceptionId": "present",
+          "match": [
+            "can't",
+            "cannot",
+            "can"
+          ],
+          "hint": "That form talks about now. The story is in the past."
+        },
+        {
+          "misconceptionId": "spelling",
+          "match": [
+            "couldnt",
+            "could'nt"
+          ],
+          "hint": "Nearly right. Check the letters, and check the small mark if you used a short form."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Step 1: read the clue. Did the person have the ability? Step 2: change the word to its past form."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa5_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Type the past form of \"can\" or \"can't\". Use the clue to decide: \"Aisyah learnt to cycle early. At the age of four, she ____ cycle to the shop without help.\""
+          },
+          "acceptedAnswers": [
+            "could"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "meaning",
+              "match": [
+                "couldn't",
+                "could not"
+              ]
+            },
+            {
+              "misconceptionId": "present",
+              "match": [
+                "can",
+                "can't"
+              ]
+            },
+            {
+              "misconceptionId": "spelling",
+              "match": [
+                "coud",
+                "cold"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa5_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Type the past form of \"can\" or \"can't\". Use the clue to decide: \"Grandpa was very strong when he was young. He ____ carry two sacks of rice at once.\""
+          },
+          "acceptedAnswers": [
+            "could"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "meaning",
+              "match": [
+                "couldn't",
+                "could not"
+              ]
+            },
+            {
+              "misconceptionId": "present",
+              "match": [
+                "can",
+                "can't"
+              ]
+            },
+            {
+              "misconceptionId": "spelling",
+              "match": [
+                "coud",
+                "cold"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa6",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "was falling / knocked"
+      ],
+      "tutorNote": {
+        "rationale": "Part A: chooses both tenses in a short paragraph.",
+        "source": "Form 1 English Textbook Unit 2: storytelling and reading inference (KP2027, not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "swapped",
+          "match": [
+            "fell / was knocking"
+          ],
+          "hint": "The two jobs are the wrong way round. Which action was in progress, and which one was short and complete?"
+        },
+        {
+          "misconceptionId": "present",
+          "match": [
+            "was falling / knocks",
+            "is falling / knocked"
+          ],
+          "hint": "One verb in that pair talks about now. Every verb in this story belongs to the past."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Do one gap at a time. Cross out every pair that is wrong for the first gap, then check the second gap."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa6_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Choose the pair that fits the two gaps: \"At exactly 5 p.m., the juniors ____ for the school van. A minute later, the driver ____ once to say he was lost.\"",
+            "options": [
+              "waited / was phoning",
+              "were waiting / phones",
+              "were waiting / phoned",
+              "are waiting / phoned"
+            ]
+          },
+          "acceptedAnswers": [
+            "were waiting / phoned"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "swapped",
+              "match": [
+                "waited / was phoning"
+              ]
+            },
+            {
+              "misconceptionId": "present",
+              "match": [
+                "were waiting / phones",
+                "are waiting / phoned"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa6_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Choose the pair that fits the two gaps: \"I looked out of the window. Two boys ____ a kite, and both of them were laughing. Then the string suddenly ____, and the kite disappeared.\"",
+            "options": [
+              "flew / was snapping",
+              "were flying / snapped",
+              "were flying / snaps",
+              "are flying / snapped"
+            ]
+          },
+          "acceptedAnswers": [
+            "were flying / snapped"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "swapped",
+              "match": [
+                "flew / was snapping"
+              ]
+            },
+            {
+              "misconceptionId": "present",
+              "match": [
+                "were flying / snaps",
+                "are flying / snapped"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Thrilled"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: infers a feeling from actions.",
+        "source": "Form 1 English Textbook Unit 2: storytelling and reading inference (KP2027, not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "against",
+          "match": [
+            "Let down"
+          ],
+          "hint": "Look at what the person does with their body. Those actions go against that feeling."
+        },
+        {
+          "misconceptionId": "no_clue",
+          "match": [
+            "Jealous"
+          ],
+          "hint": "That feeling needs another person who has something better. Can you find that in the text?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "List two actions from the text. Then ask: when do people act like this?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "\"Aisyah checked her notes again, although she knew every line. Her hands were cold and her mouth was dry. When the pupil before her walked onto the stage, she took a deep breath and counted slowly to ten. Hers was the next speech.\" How did Aisyah feel?",
+            "options": [
+              "Nervous",
+              "Relaxed",
+              "Jealous"
+            ]
+          },
+          "acceptedAnswers": [
+            "Nervous"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "against",
+              "match": [
+                "Relaxed"
+              ]
+            },
+            {
+              "misconceptionId": "no_clue",
+              "match": [
+                "Jealous"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "\"Ali put the letter back in its envelope without a word. He took down the photo of the football camp from his wall and shut it in a drawer. At dinner he pushed his rice around the plate and did not finish it.\" How did Ali feel?",
+            "options": [
+              "Delighted",
+              "Jealous",
+              "Disappointed"
+            ]
+          },
+          "acceptedAnswers": [
+            "Disappointed"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "against",
+              "match": [
+                "Delighted"
+              ]
+            },
+            {
+              "misconceptionId": "no_clue",
+              "match": [
+                "Jealous"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "The library was not open."
+      ],
+      "tutorNote": {
+        "rationale": "Part B: infers a reason from details.",
+        "source": "Form 1 English Textbook Unit 2: storytelling and reading inference (KP2027, not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "against",
+          "match": [
+            "The library was full of people.",
+            "She had come without the books."
+          ],
+          "hint": "Read the text again. One detail in it goes against that reason, so it cannot be right."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Find the strange or important detail in the text. What does it tell you about the reason?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "\"Grandfather set off with his big umbrella, although the sky was bright blue. Aisyah laughed, but he only pointed at the ants. They were hurrying up the wall in a long line. 'They always know before we do,' he said. 'You will be glad of this on the way home.'\" Why did he take the umbrella?",
+            "options": [
+              "It was already pouring outside.",
+              "He expected wet weather later.",
+              "Aisyah had asked him to bring it."
+            ]
+          },
+          "acceptedAnswers": [
+            "He expected wet weather later."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "against",
+              "match": [
+                "It was already pouring outside.",
+                "Aisyah had asked him to bring it."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "\"Ali went straight to the back row and sat behind the tallest boy in the class. When the teacher looked round for someone to solve the sum on the board, he bent down to tie his shoelace. It was already tied.\" Why did Ali bend down?",
+            "options": [
+              "He did not want to be picked.",
+              "His shoelace had come undone.",
+              "He wanted to solve the sum first."
+            ]
+          },
+          "acceptedAnswers": [
+            "He did not want to be picked."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "against",
+              "match": [
+                "His shoelace had come undone.",
+                "He wanted to solve the sum first."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb3",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "The fruit"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: works out what a pronoun refers to.",
+        "source": "Form 1 English Textbook Unit 2: storytelling and reading inference (KP2027, not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "nearest",
+          "match": [
+            "The children"
+          ],
+          "hint": "Do not choose something only because it is mentioned nearby. Put it into the sentence. Does the action still make sense?"
+        },
+        {
+          "misconceptionId": "no_sense",
+          "match": [
+            "The dishes"
+          ],
+          "hint": "Check the story again. Does the text say that this action happened to that thing or person?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Go back and list the people and things. Test each one with the action in the sentence."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "\"Siva tied his puppy to the gate and went in to buy a drink. When he came out a minute later, the gate was open and the rope was lying on the ground. He ran up the road and shouted its name again and again.\" Whose name did he shout? Decide what \"its\" points to.",
+            "options": [
+              "The road's",
+              "The shopkeeper's",
+              "The young dog's"
+            ]
+          },
+          "acceptedAnswers": [
+            "The young dog's"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "nearest",
+              "match": [
+                "The road's"
+              ]
+            },
+            {
+              "misconceptionId": "no_sense",
+              "match": [
+                "The shopkeeper's"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "\"Aisyah's cousin posted her a parcel from Sabah. Inside it were three shells and a note. The shells went into a glass jar. Aisyah read the other thing twice, smiled and pinned it above her desk, next to the class timetable.\" What did she pin above her desk? Decide what \"it\" points to.",
+            "options": [
+              "The glass jar",
+              "The short letter",
+              "The timetable"
+            ]
+          },
+          "acceptedAnswers": [
+            "The short letter"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "nearest",
+              "match": [
+                "The glass jar"
+              ]
+            },
+            {
+              "misconceptionId": "no_sense",
+              "match": [
+                "The timetable"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb4",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Very hungry"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: meaning of a new word from context.",
+        "source": "Form 1 English Textbook Unit 2: storytelling and reading inference (KP2027, not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "against",
+          "match": [
+            "Too full to eat"
+          ],
+          "hint": "Look at what the people do next. Their actions show the opposite of that meaning."
+        },
+        {
+          "misconceptionId": "no_clue",
+          "match": [
+            "Badly lost"
+          ],
+          "hint": "Can you point to words in the text for that meaning? If not, it is only a guess."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Read the sentences after the hard word. They show what happened because of it."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "\"We asked the shopkeeper if he sold batteries. His reply was curt. 'No,' he said, and turned his back on us. He did not say sorry, and he did not tell us where else to try. Mum said we would not shop there again.\" What does \"curt\" mean here?",
+            "options": [
+              "Short and rude",
+              "Long and friendly",
+              "Hard to hear"
+            ]
+          },
+          "acceptedAnswers": [
+            "Short and rude"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "against",
+              "match": [
+                "Long and friendly"
+              ]
+            },
+            {
+              "misconceptionId": "no_clue",
+              "match": [
+                "Hard to hear"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "\"After the storm, the path down the hill was treacherous. Mei Ling slipped twice, and a large stone rolled away under Ali's foot. We held on to the rope, moved one step at a time and did not talk until we reached the bottom.\" What does \"treacherous\" mean here?",
+            "options": [
+              "Easy to walk on",
+              "Closed to visitors",
+              "Full of danger"
+            ]
+          },
+          "acceptedAnswers": [
+            "Full of danger"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "against",
+              "match": [
+                "Easy to walk on"
+              ]
+            },
+            {
+              "misconceptionId": "no_clue",
+              "match": [
+                "Closed to visitors"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb5",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "An animal had been inside."
+      ],
+      "tutorNote": {
+        "rationale": "Part B: infers an earlier event from what is left behind.",
+        "source": "Form 1 English Textbook Unit 2: storytelling and reading inference (KP2027, not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "one_clue",
+          "match": [
+            "The family had come home early.",
+            "The wind had blown the jug over."
+          ],
+          "hint": "That answer leaves a clue unexplained or goes against one. Look for that clue."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "List three clues from the text. Which answer explains all three?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb5_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "\"Siva reached the school field at five. Paper cups and ribbons covered the grass, and two men were rolling up the welcome banner. The last food van was driving away. He looked at the ticket in his hand and groaned.\" What had happened before this?",
+            "options": [
+              "The guests had not arrived yet.",
+              "The event had ended.",
+              "He had lost his ticket."
+            ]
+          },
+          "acceptedAnswers": [
+            "The event had ended."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "one_clue",
+              "match": [
+                "The guests had not arrived yet.",
+                "He had lost his ticket."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb5_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "\"Mei Ling's little brother sat very still, with his cap pulled down to his eyebrows. Short bits of black hair covered his shoulders and the floor. Dad was putting the scissors back in the drawer. 'Don't worry, it will grow again,' he said.\" What had happened before this?",
+            "options": [
+              "Dad had given him a haircut.",
+              "Dad had made him a new cap.",
+              "He had cut his finger."
+            ]
+          },
+          "acceptedAnswers": [
+            "Dad had given him a haircut."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "one_clue",
+              "match": [
+                "Dad had made him a new cap.",
+                "He had cut his finger."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb6",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "To get readers to change a habit"
+      ],
+      "tutorNote": {
+        "rationale": "Part B: infers the writer's purpose from language and content.",
+        "source": "Form 1 English Textbook Unit 2: storytelling and reading inference (KP2027, not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "other_type",
+          "match": [
+            "To explain how plastic bags are made",
+            "To entertain readers with a funny story"
+          ],
+          "hint": "If that were the purpose, the text would need different sentences. Can you find even one sentence that does that job?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Ask what the writer wants you to do or feel after the last sentence."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb6_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "\"Soak the green beans overnight and throw away the water. Boil them in fresh water until they are soft. Stir in the palm sugar and the coconut milk, and turn off the heat after five minutes. Serve the porridge warm or cold.\" What is the writer's main purpose?",
+            "options": [
+              "To persuade readers to eat less sugar",
+              "To tell readers what happened at a dinner",
+              "To show readers how to make a dish"
+            ]
+          },
+          "acceptedAnswers": [
+            "To show readers how to make a dish"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "other_type",
+              "match": [
+                "To persuade readers to eat less sugar",
+                "To tell readers what happened at a dinner"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb6_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "\"Our hamster thinks he is the boss of the house. At six every morning he rings his little bell until Dad stumbles in with breakfast. Last week we found him asleep in Dad's slipper. 'Good morning, sir,' said Dad, and went to work in his sandals.\" What is the writer's main purpose?",
+            "options": [
+              "To teach readers how to train a hamster",
+              "To make readers smile",
+              "To warn readers that hamsters are dangerous"
+            ]
+          },
+          "acceptedAnswers": [
+            "To make readers smile"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "other_type",
+              "match": [
+                "To teach readers how to train a hamster",
+                "To warn readers that hamsters are dangerous"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch1",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "spoke"
+      ],
+      "tutorNote": {
+        "rationale": "Stretch: finds and corrects the one wrong verb form.",
+        "source": "Form 1 English Textbook Unit 2: storytelling and reading inference (KP2027, not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_form",
+          "match": [
+            "speaks",
+            "speaked",
+            "spoken",
+            "speak"
+          ],
+          "hint": "You found the right verb. Now think about its job: it is a short, complete event in the past. Is its past form regular?"
+        },
+        {
+          "misconceptionId": "wrong_verb",
+          "match": [
+            "looked",
+            "looking",
+            "shows"
+          ],
+          "hint": "That verb is already doing its job well in the story. Test the other verbs one by one."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Check three verbs. Which one breaks the pattern of a past story with a background and an event?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch1_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "One verb in this story is in the wrong form. Type the correct form of that verb. Type one word: \"Aisyah was brushing her teeth when she was hearing a loud scream. She dropped the brush and ran downstairs.\""
+          },
+          "acceptedAnswers": [
+            "heard"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_form",
+              "match": [
+                "hears",
+                "heared",
+                "hearing",
+                "hear"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_verb",
+              "match": [
+                "brushed",
+                "brushing",
+                "drops"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch1_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "One verb in this story is in the wrong form. Type the correct form of that verb. Type one word: \"While the baker was taking out the bread, his hat falls into the flour. Everyone in the shop laughed.\""
+          },
+          "acceptedAnswers": [
+            "fell"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_form",
+              "match": [
+                "falls",
+                "falled",
+                "fallen",
+                "fall"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_verb",
+              "match": [
+                "took",
+                "taking",
+                "laughs"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch2",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "Mei Ling began before Mum opened the door."
+      ],
+      "tutorNote": {
+        "rationale": "Stretch: uses the tenses as evidence for the order of events.",
+        "source": "Form 1 English Textbook Unit 2: storytelling and reading inference (KP2027, not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "simple_early",
+          "match": [
+            "The boys had washed up before Mum got home."
+          ],
+          "hint": "Check the form of that verb in the text. It is Past Simple, so it is the next event, not something from before."
+        },
+        {
+          "misconceptionId": "cont_late",
+          "match": [
+            "Mei Ling waited for Mum and then began to tidy."
+          ],
+          "hint": "Check the form of that verb in the text. It has -ing, so the action was already in progress."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Take the two sentences one at a time. For each one, put the two actions in order."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "\"When the teacher walked in, the girls were singing. When she lifted her hand, the boys clapped.\" What do the tenses prove?",
+            "options": [
+              "The song began before the teacher walked in.",
+              "The boys were clapping before she lifted her hand.",
+              "The girls waited for the teacher and then sang."
+            ]
+          },
+          "acceptedAnswers": [
+            "The song began before the teacher walked in."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "simple_early",
+              "match": [
+                "The boys were clapping before she lifted her hand."
+              ]
+            },
+            {
+              "misconceptionId": "cont_late",
+              "match": [
+                "The girls waited for the teacher and then sang."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "\"When the whistle blew, the swimmers dived in. When I looked up, the coach was writing down their times.\" What do the tenses prove?",
+            "options": [
+              "The swimmers were in the pool before the whistle.",
+              "The coach started to write when I looked up.",
+              "The swimmers went in after the whistle."
+            ]
+          },
+          "acceptedAnswers": [
+            "The swimmers went in after the whistle."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "simple_early",
+              "match": [
+                "The swimmers were in the pool before the whistle."
+              ]
+            },
+            {
+              "misconceptionId": "cont_late",
+              "match": [
+                "The coach started to write when I looked up."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch3",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "The family pet knocked it over."
+      ],
+      "tutorNote": {
+        "rationale": "Stretch: combines Past Continuous alibis with physical clues.",
+        "source": "Form 1 English Textbook Unit 2: storytelling and reading inference (KP2027, not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "alibi",
+          "match": [
+            "Ali dropped it and ran outside.",
+            "Siva hit it with a drumstick."
+          ],
+          "hint": "Where was that person at that exact time? Check the was + -ing verb in the text."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Make a small table: who, where, doing what. Then look at the last clue again."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "\"At exactly 9 p.m., the last slice of chocolate cake disappeared from the kitchen. Dad was driving home from Melaka, and Mei Ling was talking to Grandma at the garden gate. Little Hana was hiding behind the kitchen curtain. There was chocolate on her chin.\" What do the clues show?",
+            "options": [
+              "Dad had it after his dinner.",
+              "The child behind the curtain ate it.",
+              "Mei Ling gave it to the birds."
+            ]
+          },
+          "acceptedAnswers": [
+            "The child behind the curtain ate it."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "alibi",
+              "match": [
+                "Dad had it after his dinner.",
+                "Mei Ling gave it to the birds."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "\"At exactly 2 a.m., the lights in the shop went on. The owner was sleeping at home, and the cleaner was working at a hospital across town. The new guard was standing next to the switch with a torch that did not work. 'It was too dark in here,' he said.\" What do the clues show?",
+            "options": [
+              "The guard switched them on.",
+              "The owner came back to work.",
+              "The cleaner pressed the switch."
+            ]
+          },
+          "acceptedAnswers": [
+            "The guard switched them on."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "alibi",
+              "match": [
+                "The owner came back to work.",
+                "The cleaner pressed the switch."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz1",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "were carrying"
+      ],
+      "tutorNote": {
+        "rationale": "Transfer: Past Continuous in a real-life report.",
+        "source": "Form 1 English Textbook Unit 2: storytelling and reading inference (KP2027, not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "be_form",
+          "match": [
+            "was carrying",
+            "are carrying",
+            "carrying"
+          ],
+          "hint": "Check the first word. You need a past form of \"be\" that fits the subject. Count the people."
+        },
+        {
+          "misconceptionId": "simple",
+          "match": [
+            "carried",
+            "were carry",
+            "were carried"
+          ],
+          "hint": "The action was still in progress. You need a past form of \"be\" and a correctly spelt -ing form."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Ask two questions: how many people are doing it, and how do we show an action in progress in the past?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz1_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Complete the fire report. The action in brackets was still in progress when the smoke appeared. Type two words: \"We saw smoke at 1.20 p.m. At that exact moment, the cook (chop) onions by the back door.\""
+          },
+          "acceptedAnswers": [
+            "was chopping"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "be_form",
+              "match": [
+                "were chopping",
+                "is chopping",
+                "chopping"
+              ]
+            },
+            {
+              "misconceptionId": "simple",
+              "match": [
+                "chopped",
+                "was choping",
+                "was chopped"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz1_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Complete the traffic report. The action in brackets was still in progress when the van hit the gate. Type two words: \"The van hit the gate at 7 a.m. At that exact moment, three workers (paint) the wall beside it.\""
+          },
+          "acceptedAnswers": [
+            "were painting"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "be_form",
+              "match": [
+                "was painting",
+                "are painting",
+                "painting"
+              ]
+            },
+            {
+              "misconceptionId": "simple",
+              "match": [
+                "painted",
+                "were paint",
+                "were painted"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz2",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "The match did not take place."
+      ],
+      "tutorNote": {
+        "rationale": "Transfer: infers the real answer from an indirect message.",
+        "source": "Form 1 English Textbook Unit 2: storytelling and reading inference (KP2027, not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "against",
+          "match": [
+            "His team lost the match badly.",
+            "His team arrived just in time."
+          ],
+          "hint": "Compare that choice with every fact in the message. One fact goes against it."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "The message does not answer the question directly. Take each fact and ask: is this good news or bad news?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling: \"Did you like the book?\" Siva: \"I switched off my lamp at two in the morning. At breakfast I read the last page again, and I have already asked the library for the next book in the series.\" What can you work out from Siva's message?",
+            "options": [
+              "He gave up before the end.",
+              "He found the book very dull.",
+              "He enjoyed the book a lot."
+            ]
+          },
+          "acceptedAnswers": [
+            "He enjoyed the book a lot."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "against",
+              "match": [
+                "He gave up before the end.",
+                "He found the book very dull."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aunt Rose: \"Is the new cafe good?\" Aisyah: \"We waited fifty minutes for our noodles. Then the waiter brought us soup, and it was cold. Mum says that next Friday she will cook at home.\" What can you work out from Aisyah's message?",
+            "options": [
+              "They plan to eat there next Friday.",
+              "They were not happy with the cafe.",
+              "They got their food quickly."
+            ]
+          },
+          "acceptedAnswers": [
+            "They were not happy with the cafe."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "against",
+              "match": [
+                "They plan to eat there next Friday.",
+                "They got their food quickly."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz3",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "couldn't read"
+      ],
+      "tutorNote": {
+        "rationale": "Transfer: past ability in a story, with the right verb form.",
+        "source": "Form 1 English Textbook Unit 2: storytelling and reading inference (KP2027, not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "meaning",
+          "match": [
+            "could read"
+          ],
+          "hint": "Read the clue again. Does it show that the person had the ability, or did something make it impossible?"
+        },
+        {
+          "misconceptionId": "form",
+          "match": [
+            "can't read",
+            "couldn't reading"
+          ],
+          "hint": "Check two things: the story is in the past, and the second verb must stay plain, with no ending."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "First decide yes or no from the clue. Then choose the past form with a plain verb after it."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Complete Grandpa's story: \"I grew up beside the sea. At the age of six I ____ all the way across the bay, and my friends called me Little Fish.\"",
+            "options": [
+              "could swim",
+              "couldn't swim",
+              "can swim",
+              "could swam"
+            ]
+          },
+          "acceptedAnswers": [
+            "could swim"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "meaning",
+              "match": [
+                "couldn't swim"
+              ]
+            },
+            {
+              "misconceptionId": "form",
+              "match": [
+                "can swim",
+                "could swam"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Complete Aisyah's message: \"Sorry! My phone was dead all weekend and the shop was shut. I ____ your photos until Monday, when Dad fixed it.\"",
+            "options": [
+              "could open",
+              "can't open",
+              "couldn't open",
+              "couldn't opened"
+            ]
+          },
+          "acceptedAnswers": [
+            "couldn't open"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "meaning",
+              "match": [
+                "could open"
+              ]
+            },
+            {
+              "misconceptionId": "form",
+              "match": [
+                "can't open",
+                "couldn't opened"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz4",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "stole"
+      ],
+      "tutorNote": {
+        "rationale": "Transfer: Past Simple for the event in a real-life email.",
+        "source": "Form 1 English Textbook Unit 2: storytelling and reading inference (KP2027, not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "form",
+          "match": [
+            "steals",
+            "stealing",
+            "stolen",
+            "steal"
+          ],
+          "hint": "That form does not fit a short, complete event in the past. Think about the Past Simple."
+        },
+        {
+          "misconceptionId": "spelling",
+          "match": [
+            "stealed",
+            "stoled"
+          ],
+          "hint": "You chose the right tense. Now check the spelling of this verb in the past."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "The first verb gives the background. The verb in brackets is the short event that broke into it."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz4_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Complete the email. Type the correct form of the verb in brackets. Type one word: \"I was walking past the stage when a stranger suddenly (give) me a free ticket and disappeared into the crowd.\""
+          },
+          "acceptedAnswers": [
+            "gave"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "form",
+              "match": [
+                "gives",
+                "giving",
+                "given",
+                "give"
+              ]
+            },
+            {
+              "misconceptionId": "spelling",
+              "match": [
+                "gived",
+                "gaved"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz4_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Complete the email. Type the correct form of the verb in brackets. Type one word: \"We were going up to the tenth floor when the lift suddenly (stop) and all the lights went off.\""
+          },
+          "acceptedAnswers": [
+            "stopped"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "form",
+              "match": [
+                "stops",
+                "stopping",
+                "stop"
+              ]
+            },
+            {
+              "misconceptionId": "spelling",
+              "match": [
+                "stoped",
+                "stoppped"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "tb1",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "open_reflection"
+      ],
+      "tutorNote": {
+        "rationale": "Teach-back: student explains narrative tenses and inference in own words.",
+        "source": "Form 1 English Textbook Unit 2: storytelling and reading inference (KP2027, not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "There is no wrong answer here. Start with one short story sentence of your own, and then say how you made it."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "tb1_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Your cousin mixes up the two past tenses and guesses the answers in reading tests. What advice would you give?",
+            "clarification": "In simple words: say how you choose between the two past tenses in a story, and how you use clues to find something the writer does not say. Give one example sentence of your own."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "tb1_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Imagine you are the teacher for five minutes. How would you teach the class about past tenses in stories and about hidden clues in a text?",
+            "clarification": "In simple words: say how you choose between the two past tenses in a story, and how you use clues to find something the writer does not say. Give one example sentence of your own."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "rv1",
+      "tag": "retention",
+      "acceptedAnswers": [
+        "He ran out of time."
+      ],
+      "tutorNote": {
+        "rationale": "Retention: mixes narrative tenses with inference.",
+        "source": "Form 1 English Textbook Unit 2: storytelling and reading inference (KP2027, not confirmed)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "against",
+          "match": [
+            "He finished the test early.",
+            "He started after the bell."
+          ],
+          "hint": "Put the actions in order, using the verb forms. Then check that choice against the last sentence."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "What was in progress, and what happened next? The last sentence gives you the strongest clue."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "rv1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "\"Aisyah was running along the platform when the train doors shut. The train pulled away. She put down her bag, sat on it and looked at the times on the board.\" What can you work out about Aisyah?",
+            "options": [
+              "She got on at the last second.",
+              "She missed the train.",
+              "She was leaving the station."
+            ]
+          },
+          "acceptedAnswers": [
+            "She missed the train."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "against",
+              "match": [
+                "She got on at the last second.",
+                "She was leaving the station."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "rv1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "\"Ali was playing a game on his phone when black smoke filled the kitchen. 'I only left the pan for five minutes!' he said. That evening the family had bread for dinner.\" What can you work out about the food in the pan?",
+            "options": [
+              "It was burnt.",
+              "It was still raw.",
+              "Ali was watching it closely."
+            ]
+          },
+          "acceptedAnswers": [
+            "It was burnt."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "against",
+              "match": [
+                "It was still raw.",
+                "Ali was watching it closely."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

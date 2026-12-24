@@ -1,0 +1,505 @@
+{
+  "lessonId": "s_eng_02",
+  "version": 1,
+  "curriculum": "KP2027",
+  "edition": "KP2027 Form 1 English",
+  "yearLevel": "Tingkatan 1",
+  "subject": "English",
+  "language": "en",
+  "spCode": "KP2027 BI Tingkatan 1 (SP not confirmed)",
+  "textbookRef": "Form 1 English Textbook Unit 2: storytelling and reading inference (KP2027, not confirmed)",
+  "title": "Form 1 English: Telling a Story and Reading Between the Lines",
+  "ui": {
+    "textSize": "normal",
+    "motion": "system"
+  },
+  "widgets": [
+    {
+      "id": "sentence-character-card",
+      "params": {
+        "language": "en",
+        "segments": [
+          "Background: an action in progress",
+          "Event: a short, complete action",
+          "Clue: words that prove an idea",
+          "Guess: an idea with no clue"
+        ]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "wu1",
+      "role": "diagnostic",
+      "preStep": "The verb \"be\" has two past forms. One is for one person or thing (he, she, it, and also I). The other is for more than one (we, they, and also you).",
+      "prompt": {
+        "kind": "choice",
+        "text": "Which sentence about yesterday is correct?",
+        "options": [
+          "The twins was at the dentist yesterday.",
+          "The twins were at the dentist yesterday.",
+          "The twins are at the dentist yesterday."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Warm-up: remember what you already know.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "wu2",
+      "role": "diagnostic",
+      "preStep": "Spelling the -ing form: many short verbs double the last letter (plan, planning). Verbs that end in a silent -e drop it (bake, baking).",
+      "prompt": {
+        "kind": "text",
+        "text": "Type the -ing form of the verb \"sit\". Type one word.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Warm-up: remember what you already know.",
+          "params": {
+            "scene": "library"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "wu3",
+      "role": "diagnostic",
+      "preStep": "A writer often gives a clue instead of telling you the fact. Look at what people do and ask what it shows.",
+      "prompt": {
+        "kind": "choice",
+        "text": "\"Mei Ling came in, shook her dripping umbrella and left her wet shoes by the door.\" What was it like outside?",
+        "options": [
+          "Dry and sunny",
+          "Dry and windy",
+          "Rainy"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Warm-up: remember what you already know.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa1",
+      "role": "practice",
+      "preStep": "The idea: A story in the past has two kinds of action. The Past Continuous (was or were + the -ing form) gives the background: a longer action that was already in progress. The Past Simple gives the event: a short, complete action that moves the story on. We often put \"when\" before the short event and \"while\" before the longer action.\n\nWhy it matters: The right tense lets your reader see the scene first and then feel the surprise.\n\nExample 1: \"I (walk) past the market when I (see) a snake.\" Step 1: Which action was longer? Walking, so write \"was walking\". Step 2: Which action was short and complete? Seeing the snake, so write \"saw\". Result: \"I was walking past the market when I saw a snake.\"\n\nExample 2: \"At exactly 6 a.m., the bakers (mix) the dough.\" Step 1: The clock time is a moment in the middle of the action. Step 2: \"Bakers\" is plural, so write \"were mixing\".\n\nExample 3: Past ability. For the past, \"can\" changes to \"could\" and \"can't\" changes to \"couldn't\". The next verb stays plain: \"At two, my cousin could count to ten, but he couldn't tie his laces.\"\n\nWatch out: Do not use the Past Continuous for short actions that follow one another. Write \"He opened the door, turned on the light and sat down.\"",
+      "prompt": {
+        "kind": "choice",
+        "text": "\"Mei Ling was drawing when the lights went out.\" Which of the two things began first?",
+        "options": [
+          "The drawing",
+          "The power cut",
+          "Both began together"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: use the Quick Rule one step at a time.",
+          "params": {
+            "scene": "timeline-scroll"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa2",
+      "role": "practice",
+      "preStep": "Tip: a short, complete action that breaks into the background takes the Past Simple. Words such as \"suddenly\" and \"once\" are clues.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Choose the verb for the short, complete action: \"Siva was cycling home when a driver suddenly ____ once behind him.\"",
+        "options": [
+          "was honking",
+          "honked",
+          "honks"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: use the Quick Rule one step at a time.",
+          "params": {
+            "scene": "timeline-scroll"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa3",
+      "role": "practice",
+      "preStep": "Tip: the Past Continuous has two parts. First choose the right past form of \"be\" for the subject. Then add the -ing form.",
+      "prompt": {
+        "kind": "text",
+        "text": "Use the Past Continuous form of the verb in brackets. Type two words: \"At exactly 8 p.m. last night, Ali (watch) a football match.\"",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: use the Quick Rule one step at a time.",
+          "params": {
+            "scene": "clock-club"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa4",
+      "role": "practice",
+      "preStep": "Tip: the tense can change the order of events. Ask yourself: was the first action already in progress, already over, or not started yet?",
+      "prompt": {
+        "kind": "choice",
+        "text": "The alarm rang in the middle of Siva's cooking. Which sentence shows this?",
+        "options": [
+          "Siva cooked when the alarm rang.",
+          "Siva cooked as soon as the alarm rang.",
+          "Siva was cooking when the alarm rang.",
+          "Siva finished cooking before the alarm rang."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: use the Quick Rule one step at a time.",
+          "params": {
+            "scene": "timeline-scroll"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa5",
+      "role": "practice",
+      "preStep": "Tip: to talk about ability in the past, change \"can\" or \"can't\" to its past form. Read the clue to decide if the person had the ability or not.",
+      "prompt": {
+        "kind": "text",
+        "text": "Type the past form of \"can\" or \"can't\". Use the clue to decide: \"It was very dark and we had no torch. We ____ see the path at all.\"",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: use the Quick Rule one step at a time.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa6",
+      "role": "practice",
+      "preStep": "Tip: in a short story, mark each verb first. Is it a background action in progress, or a short, complete event? Then check that all verbs stay in the past.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Choose the pair that fits the two gaps: \"It was almost midnight. Rain ____ outside, and everyone was asleep. Suddenly, somebody ____ on the front door three times.\"",
+        "options": [
+          "was falling / knocked",
+          "fell / was knocking",
+          "was falling / knocks",
+          "is falling / knocked"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: use the Quick Rule one step at a time.",
+          "params": {
+            "scene": "timeline-scroll"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb1",
+      "role": "practice",
+      "preStep": "The idea: To infer means to work out something the writer does not say. The answer is not written in the text, but the clues in the text prove it. We also call this \"reading between the lines\".\n\nWhy it matters: Good writers show you a scene and let you think. Tests ask about this too: how someone feels, why they did something, or what a small word points to.\n\nExample 1: \"Farah's chair scraped back. She marched out and slammed the door.\" Step 1: Collect the clues: marched, slammed. Step 2: Ask when people do this. They do it when they are angry. Step 3: Test other ideas. \"Farah was calm\" goes against the clues. \"Farah hated the food\" is only a guess, because the text has no food in it.\n\nExample 2: \"Farid bought his sister a balloon. It burst on the way home.\" What does \"It\" point to? Step 1: Look back at the people and things. Step 2: Try each one. A balloon can burst, but a sister cannot. So \"It\" points to the balloon.\n\nExample 3: \"The new bridge opened on Monday. It is two kilometres long.\" Why did the writer write this? It gives facts, so the purpose is to inform.\n\nWatch out: An answer can be true in real life and still be wrong here. Put your finger on the words that prove it. If you find no words, drop that answer.",
+      "prompt": {
+        "kind": "choice",
+        "text": "\"Siva read the list on the notice board twice. His name was third from the top. He punched the air, ran all the way to the canteen and told everyone at the table. He did not even notice that he had left his lunch box behind.\" How did Siva feel?",
+        "options": [
+          "Let down",
+          "Thrilled",
+          "Jealous"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: find the clue that proves the answer.",
+          "params": {
+            "scene": "library"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb2",
+      "role": "practice",
+      "preStep": "Tip: when a question asks \"why\", look at what the person saw or did just before. Then cross out every reason that the text goes against.",
+      "prompt": {
+        "kind": "choice",
+        "text": "\"Mei Ling walked up to the library and pushed the door. It did not move. Through the glass she could see that the lights were off and the chairs were on top of the tables. She looked at her watch, sighed and put the books back into her bag.\" Why did she put the books back into her bag?",
+        "options": [
+          "The library was full of people.",
+          "She had come without the books.",
+          "The library was not open."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: find the clue that proves the answer.",
+          "params": {
+            "scene": "library"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb3",
+      "role": "practice",
+      "preStep": "Tip: a small word such as \"it\", \"them\" or \"its\" points back to something. Put each choice in its place and read the sentence again. Which one makes sense with the rest of the story?",
+      "prompt": {
+        "kind": "choice",
+        "text": "\"The twins picked a basket of mangoes and took it to their grandmother's house. The old lady rinsed them under the tap, peeled them and put the slices on a blue plate. By four o'clock the plate was empty, and the twins were licking their fingers.\" What did the old lady rinse? Decide what \"them\" points to.",
+        "options": [
+          "The fruit",
+          "The children",
+          "The dishes"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: find the clue that proves the answer.",
+          "params": {
+            "scene": "library"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb4",
+      "role": "practice",
+      "preStep": "Tip: for a hard word, cover it and read the sentences around it. What do people do because of it? Choose the meaning that fits all those clues.",
+      "prompt": {
+        "kind": "choice",
+        "text": "\"Nobody had eaten since breakfast, and the walk had taken six hours. When we reached the camp at last, we were ravenous. Ali ate three plates of rice, and Siva finished the whole pot of soup. Then they looked round for more.\" What does \"ravenous\" mean here?",
+        "options": [
+          "Too full to eat",
+          "Very hungry",
+          "Badly lost"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: find the clue that proves the answer.",
+          "params": {
+            "scene": "library"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb5",
+      "role": "practice",
+      "preStep": "Tip: sometimes the story starts after the main event. Collect the clues that are left behind, like a detective. The answer must explain all of them.",
+      "prompt": {
+        "kind": "choice",
+        "text": "\"The kitchen window was open. Flour covered the table, and a line of small paw prints led across it, over a chair and back to the window sill. The milk jug lay on its side, licked clean. Everyone in the family had been out since morning.\" What had happened before this?",
+        "options": [
+          "The family had come home early.",
+          "The wind had blown the jug over.",
+          "An animal had been inside."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: find the clue that proves the answer.",
+          "params": {
+            "scene": "timeline-scroll"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb6",
+      "role": "practice",
+      "preStep": "Tip: to find the writer's purpose, look at how the text talks to you. Does it give steps, give reasons to do something, or tell a funny story?",
+      "prompt": {
+        "kind": "choice",
+        "text": "\"Every plastic bag you refuse is one bag less in our river. Last month our class pulled two hundred of them out of the mud. How many will you keep out this week? Put a cloth bag in your school bag today, and say 'No, thank you' at the shop.\" What is the writer's main purpose?",
+        "options": [
+          "To get readers to change a habit",
+          "To explain how plastic bags are made",
+          "To entertain readers with a funny story"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: find the clue that proves the answer.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch1",
+      "role": "stretch",
+      "preStep": "Challenge: test each verb in turn. Is it a background action in progress, or a short, complete event? Then ask if its form is right for that job.",
+      "prompt": {
+        "kind": "text",
+        "text": "One verb in this story is in the wrong form. Type the correct form of that verb. Type one word: \"At the station, Siva was looking for his ticket when a guard speaks to him. Siva showed the guard his empty pocket.\"",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Challenge: put both parts of the chapter together.",
+          "params": {
+            "scene": "timeline-scroll"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch2",
+      "role": "stretch",
+      "preStep": "Challenge: here the tenses are the clues. An -ing form with was or were was already in progress. A Past Simple verb after a \"when\" event comes next in the story.",
+      "prompt": {
+        "kind": "choice",
+        "text": "\"When Mum got home, the boys washed the dishes. When she opened the study door, Mei Ling was tidying the shelves.\" What do the tenses prove?",
+        "options": [
+          "The boys had washed up before Mum got home.",
+          "Mei Ling began before Mum opened the door.",
+          "Mei Ling waited for Mum and then began to tidy."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Challenge: put both parts of the chapter together.",
+          "params": {
+            "scene": "library"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch3",
+      "role": "stretch",
+      "preStep": "Challenge: use the Past Continuous verbs to see where everybody was at that moment. Then use the last clues to decide what must have happened.",
+      "prompt": {
+        "kind": "choice",
+        "text": "\"At exactly 4 p.m., something smashed in the living room. Ali was swimming at the town pool, and Siva was playing the drums in the garage. The cat was sitting beside the broken vase. Its paws were wet, and there were flowers and water all over the floor.\" What do the clues show?",
+        "options": [
+          "Ali dropped it and ran outside.",
+          "Siva hit it with a drumstick.",
+          "The family pet knocked it over."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Challenge: put both parts of the chapter together.",
+          "params": {
+            "scene": "clock-club"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz1",
+      "role": "transfer",
+      "preStep": "In a report, a clock time can catch an action that is still in progress. Remember the two parts of the verb, and check the subject.",
+      "prompt": {
+        "kind": "text",
+        "text": "Complete the school report. The action in brackets was still in progress when the bell rang. Type two words: \"The bell rang at 10.15 a.m. At that exact moment, two pupils (carry) a table down the stairs.\"",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Chapter quiz: show what you learned today.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz2",
+      "role": "transfer",
+      "preStep": "People do not always give a straight answer in a message. Look at the facts they give and work out the real answer.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Dad: \"How was the match?\" Ali: \"The bus broke down on the highway. By the time we got there, the other team was packing up its bags. Coach says we will meet them next month instead.\" What can you work out from Ali's message?",
+        "options": [
+          "The match did not take place.",
+          "His team lost the match badly.",
+          "His team arrived just in time."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Chapter quiz: show what you learned today.",
+          "params": {
+            "scene": "habit-loop"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz3",
+      "role": "transfer",
+      "preStep": "In a family story, read the clue about the past first. Did the person have the ability or not? After the past form of \"can\", the next verb stays plain.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Complete Grandma's story: \"When I was six, our house had no lamps, no candles and no torch. After sunset it was completely dark, so I ____ my books in the evening.\"",
+        "options": [
+          "could read",
+          "couldn't read",
+          "can't read",
+          "couldn't reading"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Chapter quiz: show what you learned today.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz4",
+      "role": "transfer",
+      "preStep": "In an email about a trip, the background comes first and then something happens. Think about how that short event is written, and check the spelling.",
+      "prompt": {
+        "kind": "text",
+        "text": "Complete the email. Type the correct form of the verb in brackets. Type one word: \"We were waiting for our lunch when a monkey suddenly (steal) Dad's cap and climbed up a tree with it.\"",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Chapter quiz: show what you learned today.",
+          "params": {
+            "scene": "habit-loop"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "tb1",
+      "role": "transfer",
+      "preStep": "Think about the whole chapter: background and events in a story, and clues that prove an answer.",
+      "prompt": {
+        "kind": "reflection",
+        "text": "Explain in your own words how to tell a story with two past tenses, and how to read between the lines.",
+        "clarification": "In simple words: say how you choose between the two past tenses in a story, and how you use clues to find something the writer does not say. Give one example sentence of your own.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Teach-back: explain it in your own words.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "rv1",
+      "role": "retention",
+      "preStep": "Review: use the verb forms to see what was in progress. Then use the other clues to work out what the writer does not say.",
+      "prompt": {
+        "kind": "choice",
+        "text": "\"When the bell rang, Siva was still writing. He looked at the clock and wrote faster. He was in the middle of a sentence when the teacher took the paper from his hand.\" What can you work out about Siva?",
+        "options": [
+          "He finished the test early.",
+          "He started after the bell.",
+          "He ran out of time."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Review: what do you still remember?",
+          "params": {
+            "scene": "timeline-scroll"
+          }
+        }
+      }
+    }
+  ]
+}

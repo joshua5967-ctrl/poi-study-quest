@@ -24,7 +24,7 @@
     "curriculum": {"enum": ["KSSR Semakan", "KP2027"]},
     "edition": {"$ref": "#/definitions/text"},
     "yearLevel": {"enum": ["Standard 4", "Tingkatan 1"]},
-    "subject": {"enum": ["Mathematics", "Science", "Chinese", "Bahasa Melayu", "Life Quest", "English", "Sejarah", "Geografi", "RBT", "ASK"]},
+    "subject": {"enum": ["Mathematics", "Science", "Chinese", "Bahasa Melayu", "Life Quest", "English", "Sejarah", "Geografi", "RBT", "ASK", "Pendidikan Moral", "PJPK"]},
     "language": {"enum": ["en", "ms", "zh"]},
     "spCode": {"$ref": "#/definitions/text"},
     "textbookRef": {"$ref": "#/definitions/text"},
@@ -58,7 +58,7 @@
       "properties": {
         "curriculum": {"const": "KSSR Semakan"},
         "yearLevel": {"const": "Standard 4"},
-        "subject": {"enum": ["Mathematics", "Science", "Chinese", "Bahasa Melayu", "Life Quest", "English", "Sejarah", "RBT"]}
+        "subject": {"enum": ["Mathematics", "Science", "Chinese", "Bahasa Melayu", "Life Quest", "English", "Sejarah", "RBT", "Pendidikan Moral", "PJPK"]}
       }
     },
     {
@@ -77,7 +77,7 @@
     {
       "oneOf": [
         {"properties": {"language": {"const": "en"}, "subject": {"enum": ["Mathematics", "Science", "Life Quest", "English", "RBT", "ASK"]}}},
-        {"properties": {"language": {"const": "ms"}, "subject": {"enum": ["Bahasa Melayu", "Sejarah", "Geografi"]}}},
+        {"properties": {"language": {"const": "ms"}, "subject": {"enum": ["Bahasa Melayu", "Sejarah", "Geografi", "Pendidikan Moral", "PJPK"]}}},
         {"properties": {"language": {"const": "zh"}, "subject": {"enum": ["Chinese"]}}}
       ]
     }
