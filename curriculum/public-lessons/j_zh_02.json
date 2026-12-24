@@ -73,7 +73,7 @@
           "kind": "context-scene",
           "caption": "Warm-up: remember what was learned before.",
           "params": {
-            "scene": "school"
+            "scene": "library"
           }
         }
       }
@@ -112,7 +112,7 @@
           "kind": "context-scene",
           "caption": "Warm-up: remember what was learned before.",
           "params": {
-            "scene": "canteen"
+            "scene": "compass-map"
           }
         }
       }

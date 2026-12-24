@@ -450,7 +450,7 @@
           "kind": "context-scene",
           "caption": "Bahagian B: guna Peraturan Ringkas langkah demi langkah.",
           "params": {
-            "scene": "workshop-blueprint"
+            "scene": "library"
           }
         }
       }

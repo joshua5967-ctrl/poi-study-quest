@@ -45,7 +45,7 @@
           "kind": "context-scene",
           "caption": "Warm-up: remember what you already know.",
           "params": {
-            "scene": "clock-club"
+            "scene": "classroom"
           }
         }
       }
@@ -120,7 +120,7 @@
           "kind": "context-scene",
           "caption": "Part A: use the Quick Rule one step at a time.",
           "params": {
-            "scene": "clock-club"
+            "scene": "library"
           }
         }
       }
@@ -142,7 +142,7 @@
           "kind": "context-scene",
           "caption": "Part A: use the Quick Rule one step at a time.",
           "params": {
-            "scene": "clock-club"
+            "scene": "library"
           }
         }
       }
@@ -201,7 +201,7 @@
           "kind": "context-scene",
           "caption": "Part A: use the Quick Rule one step at a time.",
           "params": {
-            "scene": "clock-club"
+            "scene": "canteen"
           }
         }
       }
@@ -353,7 +353,7 @@
           "kind": "context-scene",
           "caption": "Challenge: put both parts of the chapter together.",
           "params": {
-            "scene": "clock-club"
+            "scene": "classroom"
           }
         }
       }
@@ -413,7 +413,7 @@
           "kind": "context-scene",
           "caption": "Chapter quiz: show what you learned today.",
           "params": {
-            "scene": "clock-club"
+            "scene": "school"
           }
         }
       }

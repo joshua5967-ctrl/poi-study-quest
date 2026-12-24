@@ -243,7 +243,7 @@
           "kind": "context-scene",
           "caption": "Bahagian A: garisan yang melintang pada glob.",
           "params": {
-            "scene": "compass-map"
+            "scene": "library"
           }
         }
       }
@@ -468,7 +468,7 @@
           "kind": "context-scene",
           "caption": "Lakar peta dunia dan tandakan Meridian Pangkal.",
           "params": {
-            "scene": "compass-map"
+            "scene": "classroom"
           }
         }
       }
@@ -819,7 +819,7 @@
           "kind": "context-scene",
           "caption": "Kuiz bab: tunjukkan apa yang anda pelajari hari ini.",
           "params": {
-            "scene": "compass-map"
+            "scene": "school"
           }
         }
       }
