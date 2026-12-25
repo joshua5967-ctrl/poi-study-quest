@@ -99,6 +99,38 @@ export const LESSON_EXAMPLES:Record<string,LessonExampleSet>={
       }
     ]
   },
+  j_eng_03:{
+    shortTopic:'School Subjects & How Often',
+    cards:[
+      {
+        angle:'Favourite Subject',
+        readCue:'Find the subject. Then look for the reason.',
+        readExample:'My favourite subject is BM because I like reading stories.',
+        pictureCue:'Picture the lesson you like most.',
+        pictureExample:'📖 Hana holds a storybook and smiles.',
+        tellCue:'Say it in one simple sentence.',
+        tellExample:'"I name my subject, and then I tell you why I like it."'
+      },
+      {
+        angle:'Read the Timetable',
+        readCue:'Put your finger on the day. Read only that line.',
+        readExample:'Thursday: English, PE.',
+        pictureCue:'Picture a timetable on the wall.',
+        pictureExample:'🗓️ A finger slides along the line for Thursday.',
+        tellCue:'Tell a friend what you do.',
+        tellExample:'"I find the day first, and then I read the lessons next to it."'
+      },
+      {
+        angle:'Count, Then Speak',
+        readCue:'Count the days. Then look at the end of the sentence.',
+        readExample:'Hana borrows comics twice a week.',
+        pictureCue:'Picture a calendar with ticks.',
+        pictureExample:'✅ Monday and Thursday have a tick. The other days are empty.',
+        tellCue:'Say it in one simple sentence.',
+        tellExample:'"I count the ticks, and I put the counting words last."'
+      }
+    ]
+  },
   j_math_01:{
     shortTopic:'Equivalent Fractions',
     cards:[
@@ -160,6 +192,38 @@ export const LESSON_EXAMPLES:Record<string,LessonExampleSet>={
         pictureExample:'🍕 Parts from the wholes + the extra parts = the top number.',
         tellCue:'Say it in one simple sentence.',
         tellExample:'"I count all the parts, and the bottom number stays the same."'
+      }
+    ]
+  },
+  j_math_03:{
+    shortTopic:'Whole Numbers up to 100 000',
+    cards:[
+      {
+        angle:'Every Digit Has a Home',
+        readCue:'Name the places from the right: ones, tens, hundreds, thousands, ten thousands.',
+        readExample:'In 32 486, the 2 is in the thousands place.',
+        pictureCue:'Picture five houses in a row, one for each place.',
+        pictureExample:'🏠 A zero lives in a house too. It keeps the place, so the others do not move.',
+        tellCue:'Say it in one simple sentence.',
+        tellExample:'"The place of a digit tells me what it is worth."'
+      },
+      {
+        angle:'Find the Jump',
+        readCue:'Ask: do the numbers go up or down? Which place changes?',
+        readExample:'11 034, 11 134, 11 234: the hundreds digit goes up by one each time.',
+        pictureCue:'Picture a frog that jumps the same distance every time.',
+        pictureExample:'🐸 Same jump, same direction, every time.',
+        tellCue:'Say it in one simple sentence.',
+        tellExample:'"I find the direction first, and then the size of the jump."'
+      },
+      {
+        angle:'Stay or Go Up?',
+        readCue:'Find the place you round to. Look at one digit only: the one on its right.',
+        readExample:'82 563 to the nearest hundred: the 6 tells the 5 to go up.',
+        pictureCue:'Picture a number standing on a hill between two flat places.',
+        pictureExample:'⛰️ Less than halfway: roll back. Halfway or more: roll forward.',
+        tellCue:'Say it in one simple sentence.',
+        tellExample:'"The digit on the right tells me to stay or go up."'
       }
     ]
   },
@@ -355,6 +419,38 @@ export const LESSON_EXAMPLES:Record<string,LessonExampleSet>={
       }
     ]
   },
+  j_sci_03:{
+    shortTopic:'Fair Tests & Reading Data',
+    cards:[
+      {
+        angle:'Read the Numbers Only',
+        readCue:'Say what the numbers show. Do not add a reason or a guess.',
+        readExample:'Kites: Saturday 6, Sunday 13 → “There were more kites on Sunday.”',
+        pictureCue:'Picture two groups of kites in the sky.',
+        pictureExample:'🪁 A small group on Saturday, a big group on Sunday. That is all the numbers tell you!',
+        tellCue:'Say it in one simple sentence.',
+        tellExample:'"I say what the numbers show, and I do not guess why."'
+      },
+      {
+        angle:'Change, Measure, Keep',
+        readCue:'Find three things: what is changed, what is measured, what is kept the same.',
+        readExample:'Yeast test: change the yeast, measure the dough, keep the flour the same.',
+        pictureCue:'Picture three bowls of dough on one shelf.',
+        pictureExample:'🍞 Different spoons of yeast, the same flour, the same shelf.',
+        tellCue:'Say it in one simple sentence.',
+        tellExample:'"I change one thing, measure one thing and keep the rest the same."'
+      },
+      {
+        angle:'An Idea You Can Test',
+        readCue:'A hypothesis names what you change and what you measure.',
+        readExample:'“The more yeast in the dough, the higher it rises.”',
+        pictureCue:'Picture a bridge between two signs.',
+        pictureExample:'🌉 One sign says “yeast”, the other says “height”. The hypothesis is the bridge.',
+        tellCue:'Say it in one simple sentence.',
+        tellExample:'"A hypothesis is a statement that I can check with a test."'
+      }
+    ]
+  },
   j_sej_01:{
     shortTopic:'Fakta Sejarah (History Facts)',
     cards:[
@@ -384,6 +480,38 @@ export const LESSON_EXAMPLES:Record<string,LessonExampleSet>={
         pictureExample:'👣 Each step shows what happened first, next, and last.',
         tellCue:'Say it in one simple sentence.',
         tellExample:'"A timeline puts real past events in order from earliest to latest."'
+      }
+    ]
+  },
+  j_sej_02:{
+    shortTopic:'Saya dan Keluarga',
+    cards:[
+      {
+        angle:'Soalan, Rekod, Tarikh',
+        readCue:'Ask first: what do I want to know? Then find the record that keeps it.',
+        readExample:'Bila Siva mula belajar piano? → Resit pertama kelas piano → bulan Mac.',
+        pictureCue:'Picture a detective with a magnifying glass over a receipt.',
+        pictureExample:'🔍 Question → record → date. Three small steps for a history detective.',
+        tellCue:'Say it in one simple sentence.',
+        tellExample:'"I look for a record that answers my question."'
+      },
+      {
+        angle:'Sebelum dan Selepas',
+        readCue:'Look for the time words. The first sentence is not always the first event.',
+        readExample:'Kucing tiba di rumah → kucing beranak → anak kucing diberi kepada jiran.',
+        pictureCue:'Picture three train coaches. Each event sits in its own coach.',
+        pictureExample:'🚂 The earliest event sits in the first coach.',
+        tellCue:'Say it in one simple sentence.',
+        tellExample:'"I use sebelum and selepas to put events in order."'
+      },
+      {
+        angle:'Baca Salasilah',
+        readCue:'Start from the child. Go up to a parent, then sideways or up again.',
+        readExample:'Mei Ling → bapanya → kakak bapanya, Puan Lim. Mei Ling ialah anak saudara Puan Lim.',
+        pictureCue:'Picture a tree with a row of leaves for each generation.',
+        pictureExample:'🌳 One row, one generation. Brothers and sisters share a row.',
+        tellCue:'Say it in one simple sentence.',
+        tellExample:'"I follow the lines to see who is whose child."'
       }
     ]
   },

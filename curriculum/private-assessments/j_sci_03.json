@@ -1,0 +1,2698 @@
+{
+  "lessonId": "j_sci_03",
+  "version": 1,
+  "language": "en",
+  "skillId": "kssr_s4_sci_fair_tests_and_data_skills",
+  "prerequisite": {
+    "foundationCard": "Scientists find things out by looking carefully and by doing tests. They write down what they notice so that other people can check it. A good test is planned before it starts."
+  },
+  "mastery": {
+    "maxRescueCycles": 2,
+    "reviewDays": [
+      3,
+      7,
+      14
+    ],
+    "requireTransfer": true,
+    "xpPerIndependentCorrect": 25
+  },
+  "questions": [
+    {
+      "questionId": "wu1",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "Both run the same distance."
+      ],
+      "tutorNote": {
+        "rationale": "Knows from games that a fair contest gives both sides equal conditions.",
+        "source": "Science Year 4 SK (DLP) Unit 1: Scientific Skills, second part (contents page only; pages not checked)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "one_side_helped",
+          "match": [
+            "Ali starts one second earlier.",
+            "Siva carries both school bags."
+          ],
+          "hint": "That rule makes things easier or harder for only one side. A fair rule treats both sides alike."
+        },
+        {
+          "misconceptionId": "kind_not_fair",
+          "match": [
+            "The older boy runs a longer way."
+          ],
+          "hint": "That may sound kind, but the contest would not show who is really better. Look for a rule that treats both sides alike."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Try each rule in your mind. Does it treat both sides in the same way?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling and Aisyah use sponges to move water from pail to pail. They want to know who is quicker. Which rule makes the game fair?",
+            "options": [
+              "The younger girl moves less water.",
+              "Aisyah gets a head start.",
+              "Mei Ling gets a helper.",
+              "Both use sponges of equal size."
+            ]
+          },
+          "acceptedAnswers": [
+            "Both use sponges of equal size."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "one_side_helped",
+              "match": [
+                "Aisyah gets a head start.",
+                "Mei Ling gets a helper."
+              ]
+            },
+            {
+              "misconceptionId": "kind_not_fair",
+              "match": [
+                "The younger girl moves less water."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Two teams build towers to see which team can build higher. Which rule makes the contest fair?",
+            "options": [
+              "The smaller team gets more time.",
+              "One team may use glue.",
+              "Each team gets 20 equal blocks.",
+              "The team that is ahead must stop."
+            ]
+          },
+          "acceptedAnswers": [
+            "Each team gets 20 equal blocks."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "one_side_helped",
+              "match": [
+                "The smaller team gets more time.",
+                "One team may use glue."
+              ]
+            },
+            {
+              "misconceptionId": "kind_not_fair",
+              "match": [
+                "The team that is ahead must stop."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "wu2",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "9",
+        "nine",
+        "9 cars",
+        "nine cars",
+        "9 more",
+        "nine more",
+        "9 more cars",
+        "nine more cars"
+      ],
+      "tutorNote": {
+        "rationale": "Reads two numbers from a short list and compares them.",
+        "source": "Science Year 4 SK (DLP) Unit 1: Scientific Skills, second part (contents page only; pages not checked)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "added",
+          "match": [
+            "19"
+          ],
+          "hint": "You put the two amounts together. “How many more” asks for the gap between them."
+        },
+        {
+          "misconceptionId": "wrong_row",
+          "match": [
+            "14",
+            "5",
+            "3",
+            "11",
+            "2"
+          ],
+          "hint": "Check the names again. You may have used a number from a different row, or copied one number only."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Point to the two rows that the question names. Then find the gap between their numbers."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu2_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Mei Ling counts birds in a park. Mynas: 17. Crows: 6. Pigeons: 4. How many more mynas than crows does she count? Type only the number."
+          },
+          "acceptedAnswers": [
+            "11",
+            "eleven",
+            "11 mynas",
+            "eleven mynas",
+            "11 birds",
+            "eleven birds",
+            "11 more",
+            "eleven more",
+            "11 more mynas",
+            "eleven more mynas"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "added",
+              "match": [
+                "23"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_row",
+              "match": [
+                "17",
+                "6",
+                "4",
+                "13",
+                "2"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu2_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Siva sorts the shells he found. White: 15. Brown: 8. Pink: 2. How many more white shells than brown shells does he have? Type only the number."
+          },
+          "acceptedAnswers": [
+            "7",
+            "seven",
+            "7 shells",
+            "seven shells",
+            "7 white shells",
+            "seven white shells",
+            "7 more",
+            "seven more",
+            "7 more white shells",
+            "seven more white shells"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "added",
+              "match": [
+                "23"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_row",
+              "match": [
+                "15",
+                "8",
+                "2",
+                "13",
+                "6"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "wu3",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "A mosquito coil that is burning"
+      ],
+      "tutorNote": {
+        "rationale": "Notices that some things change in size or position while others stay the same.",
+        "source": "Science Year 4 SK (DLP) Unit 1: Scientific Skills, second part (contents page only; pages not checked)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "stays_same",
+          "match": [
+            "A glass marble in a tin",
+            "A steel spoon on a tray",
+            "A plastic ruler on a desk"
+          ],
+          "hint": "Nothing is happening to that thing, so it stays as it is. Look for a thing that something is happening to."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Picture each thing at the start and again at the end. For which one would the two pictures be different?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling watches four things for one minute. Which one gets bigger?",
+            "options": [
+              "A balloon that is being blown up",
+              "A brick that is lying on the ground",
+              "A coin that is in a purse",
+              "A pebble that is in a jar"
+            ]
+          },
+          "acceptedAnswers": [
+            "A balloon that is being blown up"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "stays_same",
+              "match": [
+                "A brick that is lying on the ground",
+                "A coin that is in a purse",
+                "A pebble that is in a jar"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva looks at four things from a bridge for ten minutes. Which one changes its position?",
+            "options": [
+              "A goal post on a field",
+              "A signboard on a pole",
+              "A bench under a tree",
+              "A boat sailing down a river"
+            ]
+          },
+          "acceptedAnswers": [
+            "A boat sailing down a river"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "stays_same",
+              "match": [
+                "A goal post on a field",
+                "A signboard on a pole",
+                "A bench under a tree"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "It moves farther from the station."
+      ],
+      "tutorNote": {
+        "rationale": "Uses times and measurements to tell how a position, size or shape changes with time.",
+        "source": "Science Year 4 SK (DLP) Unit 1: Scientific Skills, second part (contents page only; pages not checked)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "backwards",
+          "match": [
+            "It gets nearer to the station."
+          ],
+          "hint": "You looked for a change, which is right. Now read the notes again from the first time to the last time."
+        },
+        {
+          "misconceptionId": "no_change",
+          "match": [
+            "It stays in the same place."
+          ],
+          "hint": "Compare the first note with the last note. Are they really alike?"
+        },
+        {
+          "misconceptionId": "not_about_time",
+          "match": [
+            "It is made of red plastic."
+          ],
+          "hint": "That does not tell about a change. Use the times and what was noted at each time."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Read the notes in order of time. Ask what is different at the end."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling’s balloon has a tiny hole. She measures how wide it is. Morning: 30 cm. Noon: 22 cm. Evening: 15 cm. Which statement tells how its size changes with time?",
+            "options": [
+              "It becomes narrower.",
+              "It becomes wider.",
+              "It keeps the same width.",
+              "It is a round, blue balloon."
+            ]
+          },
+          "acceptedAnswers": [
+            "It becomes narrower."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "backwards",
+              "match": [
+                "It becomes wider."
+              ]
+            },
+            {
+              "misconceptionId": "no_change",
+              "match": [
+                "It keeps the same width."
+              ]
+            },
+            {
+              "misconceptionId": "not_about_time",
+              "match": [
+                "It is a round, blue balloon."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah draws the bright part of the Moon. Night 1: a thin curve. Night 5: half a circle. Night 12: a full circle. Which statement tells how the shape that she sees changes with time?",
+            "options": [
+              "The bright part gets thinner.",
+              "The bright part keeps its shape.",
+              "The Moon is very far away.",
+              "The bright part gets fuller."
+            ]
+          },
+          "acceptedAnswers": [
+            "The bright part gets fuller."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "backwards",
+              "match": [
+                "The bright part gets thinner."
+              ]
+            },
+            {
+              "misconceptionId": "no_change",
+              "match": [
+                "The bright part keeps its shape."
+              ]
+            },
+            {
+              "misconceptionId": "not_about_time",
+              "match": [
+                "The Moon is very far away."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "10",
+        "ten",
+        "10 cm",
+        "ten cm",
+        "10 centimetres",
+        "ten centimetres",
+        "10 centimeters",
+        "ten centimeters",
+        "10cm"
+      ],
+      "tutorNote": {
+        "rationale": "Uses the first and last readings to find a change over time.",
+        "source": "Science Year 4 SK (DLP) Unit 1: Scientific Skills, second part (contents page only; pages not checked)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "last_reading_only",
+          "match": [
+            "4",
+            "14"
+          ],
+          "hint": "You typed one of the readings. The question asks how much it changed."
+        },
+        {
+          "misconceptionId": "middle_reading",
+          "match": [
+            "3",
+            "7"
+          ],
+          "hint": "You used the reading from the middle. Check which two times the question names."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Find the reading at each of the two times in the question. Then find the difference."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa2_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "A tortoise walks away from a gate. It is 2 m from the gate at the start, 8 m away after 3 minutes and 14 m away after 5 minutes. How many metres farther from the gate is it after 5 minutes than at the start? Type only the number."
+          },
+          "acceptedAnswers": [
+            "12",
+            "twelve",
+            "12 m",
+            "twelve m",
+            "12 metres",
+            "twelve metres",
+            "12 meters",
+            "twelve meters",
+            "12m"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "last_reading_only",
+              "match": [
+                "14",
+                "2"
+              ]
+            },
+            {
+              "misconceptionId": "middle_reading",
+              "match": [
+                "6"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa2_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "A bottle has a tiny leak. The water is 20 cm deep at the start, 16 cm deep after 1 hour and 5 cm deep after 3 hours. How many cm has the water level dropped after 3 hours? Type only the number."
+          },
+          "acceptedAnswers": [
+            "15",
+            "fifteen",
+            "15 cm",
+            "fifteen cm",
+            "15 centimetres",
+            "fifteen centimetres",
+            "15 centimeters",
+            "fifteen centimeters",
+            "15cm"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "last_reading_only",
+              "match": [
+                "5",
+                "20"
+              ]
+            },
+            {
+              "misconceptionId": "middle_reading",
+              "match": [
+                "4",
+                "11"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa3",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Towel Q soaks up the most water."
+      ],
+      "tutorNote": {
+        "rationale": "Says what a small set of results shows, without adding anything.",
+        "source": "Science Year 4 SK (DLP) Unit 1: Scientific Skills, second part (contents page only; pages not checked)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "misread",
+          "match": [
+            "Towel P soaks up more than Towel R."
+          ],
+          "hint": "Read the numbers again and check what they measure. Do they really say that?"
+        },
+        {
+          "misconceptionId": "not_in_data",
+          "match": [
+            "Towel Q costs more than the others."
+          ],
+          "hint": "That may or may not be true, but nobody measured it here. Use only what is in the results."
+        },
+        {
+          "misconceptionId": "no_difference",
+          "match": [
+            "All the towels soak up equal amounts."
+          ],
+          "hint": "Compare the three numbers. Are they really alike?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "For each statement, find the numbers that prove it. If no number proves it, do not choose it."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva stirs equal spoons of sugar into equal cups of water. He times how long the sugar takes to dissolve. Cold water: 90 seconds. Warm water: 50 seconds. Hot water: 20 seconds. Which statement do the data show?",
+            "options": [
+              "Sugar dissolves slowest in hot water.",
+              "Sugar dissolves fastest in hot water.",
+              "Hot sugar water tastes the sweetest.",
+              "Sugar takes the same time in each cup."
+            ]
+          },
+          "acceptedAnswers": [
+            "Sugar dissolves fastest in hot water."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "misread",
+              "match": [
+                "Sugar dissolves slowest in hot water."
+              ]
+            },
+            {
+              "misconceptionId": "not_in_data",
+              "match": [
+                "Hot sugar water tastes the sweetest."
+              ]
+            },
+            {
+              "misconceptionId": "no_difference",
+              "match": [
+                "Sugar takes the same time in each cup."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling lets a ball roll down the same slide onto three surfaces. It rolls this far. Tiles: 200 cm. Mat: 120 cm. Grass: 60 cm. Which statement do the data show?",
+            "options": [
+              "The ball rolls a shorter way on grass than on tiles.",
+              "The ball rolls the shortest way on tiles.",
+              "The ball rolls equally far on every surface.",
+              "Children like to play on grass more than on tiles."
+            ]
+          },
+          "acceptedAnswers": [
+            "The ball rolls a shorter way on grass than on tiles."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "misread",
+              "match": [
+                "The ball rolls the shortest way on tiles."
+              ]
+            },
+            {
+              "misconceptionId": "not_in_data",
+              "match": [
+                "Children like to play on grass more than on tiles."
+              ]
+            },
+            {
+              "misconceptionId": "no_difference",
+              "match": [
+                "The ball rolls equally far on every surface."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa4",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Interpreting data"
+      ],
+      "tutorNote": {
+        "rationale": "Tells interpreting data apart from giving a cause and from telling the future.",
+        "source": "Science Year 4 SK (DLP) Unit 1: Scientific Skills, second part (contents page only; pages not checked)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "cause_mixup",
+          "match": [
+            "Inferring"
+          ],
+          "hint": "That skill gives a reason why something happened. Does the sentence give any reason?"
+        },
+        {
+          "misconceptionId": "time_mixup",
+          "match": [
+            "Predicting"
+          ],
+          "hint": "Check the time. Is the sentence about numbers that are already in the table, or about something not counted yet?"
+        },
+        {
+          "misconceptionId": "sorting_mixup",
+          "match": [
+            "Classifying"
+          ],
+          "hint": "That skill puts things into groups that share a feature. Does the sentence make any groups?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Ask three things. Does the sentence give a cause? Is it about the future? Or does it only tell what the table shows?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva’s table shows the visitors to his stall. Hour 1: 12. Hour 2: 20. Hour 3: 28. He says, “About 36 visitors will come in the next hour.” Choose the skill that he is using.",
+            "options": [
+              "Interpreting data",
+              "Predicting",
+              "Inferring",
+              "Classifying"
+            ]
+          },
+          "acceptedAnswers": [
+            "Predicting"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "cause_mixup",
+              "match": [
+                "Inferring"
+              ]
+            },
+            {
+              "misconceptionId": "time_mixup",
+              "match": [
+                "Interpreting data"
+              ]
+            },
+            {
+              "misconceptionId": "sorting_mixup",
+              "match": [
+                "Classifying"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling’s table shows the empty bottles that three classes collected. 4A: 30. 4B: 45. 4C: 38. She says, “Class 4B collected the most.” Choose the skill that she is using.",
+            "options": [
+              "Predicting",
+              "Interpreting data",
+              "Classifying",
+              "Inferring"
+            ]
+          },
+          "acceptedAnswers": [
+            "Interpreting data"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "cause_mixup",
+              "match": [
+                "Inferring"
+              ]
+            },
+            {
+              "misconceptionId": "time_mixup",
+              "match": [
+                "Predicting"
+              ]
+            },
+            {
+              "misconceptionId": "sorting_mixup",
+              "match": [
+                "Classifying"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa5",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "A strong magnet lifts ten or more clips when I hold it over them."
+      ],
+      "tutorNote": {
+        "rationale": "Picks the definition that tells what to do and what to observe.",
+        "source": "Science Year 4 SK (DLP) Unit 1: Scientific Skills, second part (contents page only; pages not checked)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "same_words",
+          "match": [
+            "A strong magnet is a magnet that has a lot of strength."
+          ],
+          "hint": "That sentence only says the same words again. It does not tell anyone how to check."
+        },
+        {
+          "misconceptionId": "opinion_or_use",
+          "match": [
+            "A strong magnet is a useful thing to have at home."
+          ],
+          "hint": "That tells what someone thinks of it or when it is useful. It does not tell how to check."
+        },
+        {
+          "misconceptionId": "where_from",
+          "match": [
+            "A strong magnet is a piece of metal from a factory."
+          ],
+          "hint": "That tells what it is or where it comes from. What could you do to test it, and what would you notice?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Could a friend follow the sentence and test the thing? Look for an action and a result."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa5_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling wants to define “a ripe mango” operationally. Which sentence should she write?",
+            "options": [
+              "A ripe mango feels soft when I press it gently.",
+              "A ripe mango is a mango that has become ripe.",
+              "A ripe mango is a fruit from a tall, leafy tree.",
+              "A ripe mango is the nicest fruit for dessert."
+            ]
+          },
+          "acceptedAnswers": [
+            "A ripe mango feels soft when I press it gently."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "same_words",
+              "match": [
+                "A ripe mango is a mango that has become ripe."
+              ]
+            },
+            {
+              "misconceptionId": "opinion_or_use",
+              "match": [
+                "A ripe mango is the nicest fruit for dessert."
+              ]
+            },
+            {
+              "misconceptionId": "where_from",
+              "match": [
+                "A ripe mango is a fruit from a tall, leafy tree."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa5_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva wants to define “a waterproof cloth” operationally. Which sentence should he write?",
+            "options": [
+              "A waterproof cloth is a cloth that is proof against water.",
+              "A waterproof cloth lets no drops through when I pour water on it.",
+              "A waterproof cloth is a good cloth for people who go camping.",
+              "A waterproof cloth is a cloth with a layer of plastic from a factory."
+            ]
+          },
+          "acceptedAnswers": [
+            "A waterproof cloth lets no drops through when I pour water on it."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "same_words",
+              "match": [
+                "A waterproof cloth is a cloth that is proof against water."
+              ]
+            },
+            {
+              "misconceptionId": "opinion_or_use",
+              "match": [
+                "A waterproof cloth is a good cloth for people who go camping."
+              ]
+            },
+            {
+              "misconceptionId": "where_from",
+              "match": [
+                "A waterproof cloth is a cloth with a layer of plastic from a factory."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa6",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "4",
+        "four",
+        "4 threads",
+        "four threads",
+        "4 strong threads",
+        "four strong threads"
+      ],
+      "tutorNote": {
+        "rationale": "Applies an operational definition to a set of results.",
+        "source": "Science Year 4 SK (DLP) Unit 1: Scientific Skills, second part (contents page only; pages not checked)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "counted_all",
+          "match": [
+            "6"
+          ],
+          "hint": "You counted every item. Only some of them pass the rule in the definition."
+        },
+        {
+          "misconceptionId": "wrong_side",
+          "match": [
+            "2",
+            "3",
+            "5"
+          ],
+          "hint": "Check the words “more than” in the rule. You may have counted the ones that fail, or missed one."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Put a tick beside each result that passes the rule. Then count the ticks."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa6_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "In Mei Ling’s test, “a loud toy” is a toy that she can hear from more than 20 m away. She can hear the toys from this far. Duck: 12 m. Car: 25 m. Drum: 38 m. Bear: 16 m. Train: 31 m. Robot: 27 m. Bell: 34 m. How many of them are loud toys? Type only the number."
+          },
+          "acceptedAnswers": [
+            "5",
+            "five",
+            "5 toys",
+            "five toys",
+            "5 loud toys",
+            "five loud toys"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "counted_all",
+              "match": [
+                "7"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_side",
+              "match": [
+                "2",
+                "4",
+                "6"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa6_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "In Siva’s test, “a good tape” is a tape that holds up a stone for more than 60 seconds. The tapes held it for this long. Tape P: 45 seconds. Tape Q: 90 seconds. Tape R: 30 seconds. Tape S: 75 seconds. Tape T: 58 seconds. Tape U: 82 seconds. Tape V: 66 seconds. How many of them are good tapes? Type only the number."
+          },
+          "acceptedAnswers": [
+            "4",
+            "four",
+            "4 tapes",
+            "four tapes",
+            "4 good tapes",
+            "four good tapes"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "counted_all",
+              "match": [
+                "7"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_side",
+              "match": [
+                "3",
+                "5",
+                "6"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "The height of the ramp"
+      ],
+      "tutorNote": {
+        "rationale": "Finds the variable that is changed on purpose.",
+        "source": "Science Year 4 SK (DLP) Unit 1: Scientific Skills, second part (contents page only; pages not checked)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "picked_result",
+          "match": [
+            "The distance the car rolls"
+          ],
+          "hint": "That is what happens in the test, or what is measured. It was not set by the pupil."
+        },
+        {
+          "misconceptionId": "picked_same",
+          "match": [
+            "The toy car that she uses",
+            "The floor that she uses"
+          ],
+          "hint": "That is alike in every turn. Look for something the pupil made different."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Ask: “What did the pupil make different on purpose each time?”"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali makes a small, a medium and a large parachute from the same plastic. He hangs the same toy on each one and times how long it takes to fall. Which one is the manipulated variable?",
+            "options": [
+              "The size of the parachute",
+              "The time it takes to fall",
+              "The kind of plastic",
+              "The toy that hangs on it"
+            ]
+          },
+          "acceptedAnswers": [
+            "The size of the parachute"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "picked_result",
+              "match": [
+                "The time it takes to fall"
+              ]
+            },
+            {
+              "misconceptionId": "picked_same",
+              "match": [
+                "The kind of plastic",
+                "The toy that hangs on it"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva sets a fan to speed 1, then 2, then 3 in front of the same paper windmill. He counts how many times the windmill turns in 10 seconds. Which one is the manipulated variable?",
+            "options": [
+              "The windmill that he uses",
+              "The number of turns",
+              "The time that he counts for",
+              "The speed of the fan"
+            ]
+          },
+          "acceptedAnswers": [
+            "The speed of the fan"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "picked_result",
+              "match": [
+                "The number of turns"
+              ]
+            },
+            {
+              "misconceptionId": "picked_same",
+              "match": [
+                "The windmill that he uses",
+                "The time that he counts for"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "How far the ball flies"
+      ],
+      "tutorNote": {
+        "rationale": "Finds the variable that is measured or observed.",
+        "source": "Science Year 4 SK (DLP) Unit 1: Scientific Skills, second part (contents page only; pages not checked)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "picked_change",
+          "match": [
+            "How far the spoon is pulled"
+          ],
+          "hint": "The pupil decided that before the test started. Look for what they found out from the test."
+        },
+        {
+          "misconceptionId": "picked_same",
+          "match": [
+            "The mass of the ball",
+            "The length of the spoon"
+          ],
+          "hint": "That is alike in every turn, so it cannot be a result."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Ask: “What did the pupil write down as the result?”"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah pours 100 ml of water into a cup of sand, a cup of garden soil and a cup of clay. Each cup has holes. She measures how much water drips out in 5 minutes. Which one is the responding variable?",
+            "options": [
+              "The type of soil",
+              "The water poured into the cup",
+              "The size of the cup",
+              "The water that drips out"
+            ]
+          },
+          "acceptedAnswers": [
+            "The water that drips out"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "picked_change",
+              "match": [
+                "The type of soil"
+              ]
+            },
+            {
+              "misconceptionId": "picked_same",
+              "match": [
+                "The water poured into the cup",
+                "The size of the cup"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali rubs a balloon on a woollen cloth 10 times, 20 times and then 30 times. Each time, he counts how many paper bits of one size it picks up. Which one is the responding variable?",
+            "options": [
+              "The number of paper bits it picks up",
+              "The number of rubs",
+              "The size of the paper bits",
+              "The balloon that he uses"
+            ]
+          },
+          "acceptedAnswers": [
+            "The number of paper bits it picks up"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "picked_change",
+              "match": [
+                "The number of rubs"
+              ]
+            },
+            {
+              "misconceptionId": "picked_same",
+              "match": [
+                "The size of the paper bits",
+                "The balloon that he uses"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb3",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "constant",
+        "constant variable",
+        "a constant variable",
+        "the constant variable",
+        "constants",
+        "controlled",
+        "controlled variable",
+        "a controlled variable",
+        "control",
+        "control variable",
+        "fixed",
+        "fixed variable",
+        "kept constant",
+        "dimalarkan"
+      ],
+      "tutorNote": {
+        "rationale": "Names the kind of variable in a described test.",
+        "source": "Science Year 4 SK (DLP) Unit 1: Scientific Skills, second part (contents page only; pages not checked)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "mixed_kinds",
+          "match": [
+            "manipulated",
+            "responding",
+            "independent",
+            "dependent"
+          ],
+          "hint": "That is another kind of variable. Did the pupil make this thing different on purpose, find it out as a result, or keep it the same every time?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Find this thing in the story. Did the pupil make it different on purpose, find it out as a result, or keep it the same every time?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb3_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Aisyah drops a fizzy tablet into cool water and another one into warm water. She times how long each one bubbles. In her test, what kind of variable is the bubbling time? Type one word."
+          },
+          "acceptedAnswers": [
+            "responding",
+            "responding variable",
+            "a responding variable",
+            "the responding variable",
+            "respond",
+            "response",
+            "response variable",
+            "dependent",
+            "dependent variable",
+            "the dependent variable",
+            "bergerak balas"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "mixed_kinds",
+              "match": [
+                "manipulated",
+                "constant",
+                "independent",
+                "controlled"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb3_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Siva covers a small LED light with one, two and then three sheets of thin paper. He checks how bright the wall behind them is. In his test, what kind of variable is the number of sheets? Type one word."
+          },
+          "acceptedAnswers": [
+            "manipulated",
+            "manipulated variable",
+            "a manipulated variable",
+            "the manipulated variable",
+            "manipulate",
+            "manipulating",
+            "manipulating variable",
+            "independent",
+            "independent variable",
+            "the independent variable",
+            "dimanipulasi",
+            "dimanipulasikan"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "mixed_kinds",
+              "match": [
+                "responding",
+                "constant",
+                "dependent",
+                "controlled"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb4",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Throw both planes indoors."
+      ],
+      "tutorNote": {
+        "rationale": "Repairs an unfair test by keeping the right thing the same.",
+        "source": "Science Year 4 SK (DLP) Unit 1: Scientific Skills, second part (contents page only; pages not checked)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "removes_test",
+          "match": [
+            "Make both planes the same shape."
+          ],
+          "hint": "Now the two things being compared are alike, so there is nothing left to find out."
+        },
+        {
+          "misconceptionId": "adds_difference",
+          "match": [
+            "Throw the wide plane harder."
+          ],
+          "hint": "That adds one more difference between the two turns. A fair test needs fewer differences."
+        },
+        {
+          "misconceptionId": "nothing_to_compare",
+          "match": [
+            "Throw only the narrow plane."
+          ],
+          "hint": "With only one of them tested, there is nothing to compare it with."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "List everything that is different between the two turns. Keep the one being tested, and remove the other."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling tests which soap makes more foam. She stirs Soap P in a full pail of water and Soap Q in a small cup of water. Which step makes her test fair?",
+            "options": [
+              "Use equal amounts of water.",
+              "Put Soap P in both containers.",
+              "Stir Soap Q for a longer time.",
+              "Test Soap P but not Soap Q."
+            ]
+          },
+          "acceptedAnswers": [
+            "Use equal amounts of water."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "removes_test",
+              "match": [
+                "Put Soap P in both containers."
+              ]
+            },
+            {
+              "misconceptionId": "adds_difference",
+              "match": [
+                "Stir Soap Q for a longer time."
+              ]
+            },
+            {
+              "misconceptionId": "nothing_to_compare",
+              "match": [
+                "Test Soap P but not Soap Q."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah tests if a wide or a narrow straw empties a cup faster. She drinks thin juice with the wide straw and a thick milkshake with the narrow one. Which step makes her test fair?",
+            "options": [
+              "Use two wide straws.",
+              "Drink the same juice with each straw.",
+              "Suck harder on the narrow straw.",
+              "Use the wide straw only."
+            ]
+          },
+          "acceptedAnswers": [
+            "Drink the same juice with each straw."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "removes_test",
+              "match": [
+                "Use two wide straws."
+              ]
+            },
+            {
+              "misconceptionId": "adds_difference",
+              "match": [
+                "Suck harder on the narrow straw."
+              ]
+            },
+            {
+              "misconceptionId": "nothing_to_compare",
+              "match": [
+                "Use the wide straw only."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb5",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "The more marbles in the cup, the deeper it sits."
+      ],
+      "tutorNote": {
+        "rationale": "Picks a testable statement that links the changed and the measured variable.",
+        "source": "Science Year 4 SK (DLP) Unit 1: Scientific Skills, second part (contents page only; pages not checked)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "question",
+          "match": [
+            "How deep will the cup sit in the water?"
+          ],
+          "hint": "That is a question. A hypothesis is a statement that a test can support or not support."
+        },
+        {
+          "misconceptionId": "description",
+          "match": [
+            "The cup is round and made of thin plastic."
+          ],
+          "hint": "That only describes a thing. It does not link what is changed to what is measured."
+        },
+        {
+          "misconceptionId": "instruction",
+          "match": [
+            "Put the marbles into the cup one at a time."
+          ],
+          "hint": "That tells someone what to do. It does not say what the pupil thinks the test will show."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Find what the pupil changes and what the pupil measures. Which sentence joins the two?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb5_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling will put more and more sheets of card between a magnet and some pins. She will count the pins that the magnet picks up. Which one is a hypothesis for her test?",
+            "options": [
+              "The magnet is red and shaped like the letter U.",
+              "Lay all the pins on the table before you start.",
+              "How many pins can the magnet pick up?",
+              "The more sheets of card, the fewer pins it picks up."
+            ]
+          },
+          "acceptedAnswers": [
+            "The more sheets of card, the fewer pins it picks up."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "question",
+              "match": [
+                "How many pins can the magnet pick up?"
+              ]
+            },
+            {
+              "misconceptionId": "description",
+              "match": [
+                "The magnet is red and shaped like the letter U."
+              ]
+            },
+            {
+              "misconceptionId": "instruction",
+              "match": [
+                "Lay all the pins on the table before you start."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb5_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah will hold a toy between a lamp and a wall. She will move only the toy, closer to the lamp each time, and measure its shadow. Which one is a hypothesis for her test?",
+            "options": [
+              "The closer the toy is to the lamp, the bigger its shadow.",
+              "Switch off the lights in the room before you measure the shadow.",
+              "Why does the toy make a dark shadow on the wall?",
+              "The lamp is small and has a bright white light."
+            ]
+          },
+          "acceptedAnswers": [
+            "The closer the toy is to the lamp, the bigger its shadow."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "question",
+              "match": [
+                "Why does the toy make a dark shadow on the wall?"
+              ]
+            },
+            {
+              "misconceptionId": "description",
+              "match": [
+                "The lamp is small and has a bright white light."
+              ]
+            },
+            {
+              "misconceptionId": "instruction",
+              "match": [
+                "Switch off the lights in the room before you measure the shadow."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb6",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Write a statement that he can test."
+      ],
+      "tutorNote": {
+        "rationale": "Puts the parts of an experiment in a sensible order.",
+        "source": "Science Year 4 SK (DLP) Unit 1: Scientific Skills, second part (contents page only; pages not checked)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "needs_results",
+          "match": [
+            "Draw a chart of his results.",
+            "Decide if his idea was right.",
+            "Tell the class what he found out."
+          ],
+          "hint": "That step needs something that the pupil does not have yet. What has been done so far?"
+        },
+        {
+          "misconceptionId": "already_past",
+          "match": [],
+          "hint": "That step belongs before the test. Check what has been done already."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Imagine you are this pupil. What do you already have, and what is missing?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb6_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling has a question and a hypothesis about how fast ice melts in different cups. She has not started her test. Which step should she do next?",
+            "options": [
+              "Choose the cups and decide what to measure.",
+              "Write a conclusion about the cups.",
+              "Fill in the melting times in her table.",
+              "Change her hypothesis to match her results."
+            ]
+          },
+          "acceptedAnswers": [
+            "Choose the cups and decide what to measure."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "needs_results",
+              "match": [
+                "Write a conclusion about the cups.",
+                "Fill in the melting times in her table.",
+                "Change her hypothesis to match her results."
+              ]
+            },
+            {
+              "misconceptionId": "already_past",
+              "match": []
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb6_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah has tested three glues and filled in all her results in a table. Which step should she do next?",
+            "options": [
+              "Choose which glues to test.",
+              "Write her first hypothesis.",
+              "Collect the paper and the glues.",
+              "Decide what her results tell her."
+            ]
+          },
+          "acceptedAnswers": [
+            "Decide what her results tell her."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "needs_results",
+              "match": []
+            },
+            {
+              "misconceptionId": "already_past",
+              "match": [
+                "Choose which glues to test.",
+                "Write her first hypothesis.",
+                "Collect the paper and the glues."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch1",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "P and R"
+      ],
+      "tutorNote": {
+        "rationale": "Finds two tests that differ only in the variable being tested.",
+        "source": "Science Year 4 SK (DLP) Unit 1: Scientific Skills, second part (contents page only; pages not checked)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_one_changes",
+          "match": [
+            "P and S",
+            "Q and R"
+          ],
+          "hint": "Only one thing is different in that pair, but it is not the thing the pupil wants to know about."
+        },
+        {
+          "misconceptionId": "two_change",
+          "match": [
+            "P and Q"
+          ],
+          "hint": "Two things are different in that pair. If the results differ, you cannot tell which one caused it."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Write the two parts of each test side by side. Which part should differ, and which part should match?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling wants to know if the colour of a cloth changes how warm it gets in the sun. Test P: black cotton. Test Q: white cotton. Test R: white wool. Test S: black silk. Which pair of tests should she compare?",
+            "options": [
+              "P and S",
+              "P and Q",
+              "R and S",
+              "Q and R"
+            ]
+          },
+          "acceptedAnswers": [
+            "P and Q"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_one_changes",
+              "match": [
+                "P and S",
+                "Q and R"
+              ]
+            },
+            {
+              "misconceptionId": "two_change",
+              "match": [
+                "R and S"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah wants to know if the type of floor changes how far a ball rolls. Test P: glass ball, tiles. Test Q: steel ball, carpet. Test R: steel ball, wooden floor. Test S: rubber ball, tiles. Which pair of tests should she compare?",
+            "options": [
+              "Q and R",
+              "P and S",
+              "P and Q",
+              "R and S"
+            ]
+          },
+          "acceptedAnswers": [
+            "Q and R"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_one_changes",
+              "match": [
+                "P and S"
+              ]
+            },
+            {
+              "misconceptionId": "two_change",
+              "match": [
+                "P and Q",
+                "R and S"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch2",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "The beans got heavier between the checks."
+      ],
+      "tutorNote": {
+        "rationale": "Separates interpreting data from inferring, predicting and defining operationally.",
+        "source": "Science Year 4 SK (DLP) Unit 1: Scientific Skills, second part (contents page only; pages not checked)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "gives_cause",
+          "match": [
+            "Water went into the beans through their skin."
+          ],
+          "hint": "That sentence explains why it happened. The numbers alone do not tell the cause."
+        },
+        {
+          "misconceptionId": "tells_future",
+          "match": [
+            "The beans will weigh 42 g after 12 hours."
+          ],
+          "hint": "That sentence is about something that has not been measured yet. Look at the time words."
+        },
+        {
+          "misconceptionId": "gives_meaning",
+          "match": [
+            "A soaked bean is one that I can squash with my fingers."
+          ],
+          "hint": "That sentence tells what a word means in the test. It does not say what the numbers show."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Cover the sentence and look at the numbers. Which sentence can you check with those numbers and nothing else?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling counts the birds at her bird feeder. Day 1: 4. Day 2: 9. Day 3: 15. Which sentence only interprets her data?",
+            "options": [
+              "The birds came because they were hungry.",
+              "A visitor is a bird that lands on the feeder.",
+              "More birds came on each new day.",
+              "More than 20 birds will come on Day 4."
+            ]
+          },
+          "acceptedAnswers": [
+            "More birds came on each new day."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "gives_cause",
+              "match": [
+                "The birds came because they were hungry."
+              ]
+            },
+            {
+              "misconceptionId": "tells_future",
+              "match": [
+                "More than 20 birds will come on Day 4."
+              ]
+            },
+            {
+              "misconceptionId": "gives_meaning",
+              "match": [
+                "A visitor is a bird that lands on the feeder."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali weighs a wet sponge that he left in the sun. 9 a.m.: 90 g. 10 a.m.: 60 g. 11 a.m.: 40 g. Which sentence only interprets his data?",
+            "options": [
+              "The sponge lost mass every hour.",
+              "The heat of the sun dried the water.",
+              "The sponge will weigh 30 g at noon.",
+              "A dry sponge is one that drips no water when I squeeze it."
+            ]
+          },
+          "acceptedAnswers": [
+            "The sponge lost mass every hour."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "gives_cause",
+              "match": [
+                "The heat of the sun dried the water."
+              ]
+            },
+            {
+              "misconceptionId": "tells_future",
+              "match": [
+                "The sponge will weigh 30 g at noon."
+              ]
+            },
+            {
+              "misconceptionId": "gives_meaning",
+              "match": [
+                "A dry sponge is one that drips no water when I squeeze it."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch3",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "It is not supported, as the longest string gave the fewest swings."
+      ],
+      "tutorNote": {
+        "rationale": "Compares results with a hypothesis and decides if they support it.",
+        "source": "Science Year 4 SK (DLP) Unit 1: Scientific Skills, second part (contents page only; pages not checked)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_decision",
+          "match": [
+            "It is supported, as the longest string gave the fewest swings."
+          ],
+          "hint": "You read the results well. Now compare them with the hypothesis. Do the two say the same thing?"
+        },
+        {
+          "misconceptionId": "misread_results",
+          "match": [
+            "It is supported, as the longest string gave the most swings."
+          ],
+          "hint": "Look at the results again. Find the last one and compare it with the first one."
+        },
+        {
+          "misconceptionId": "no_difference",
+          "match": [
+            "It is not supported, as every string gave the same number of swings."
+          ],
+          "hint": "Compare the numbers in the results. Are they really alike?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "First say in your own words what the results show. Then check if the hypothesis says the same."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali’s hypothesis is, “The thicker the cloth around a cup, the warmer the tea stays.” After 20 minutes his results are: thin cloth: 52 °C. Medium cloth: 58 °C. Thick cloth: 63 °C. Which statement about his hypothesis is correct?",
+            "options": [
+              "It is not supported, as the thickest cloth had the warmest tea.",
+              "It is supported, as the thickest cloth had the coolest tea.",
+              "It is not supported, as every cup of tea was equally warm.",
+              "It is supported, as the thickest cloth had the warmest tea."
+            ]
+          },
+          "acceptedAnswers": [
+            "It is supported, as the thickest cloth had the warmest tea."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_decision",
+              "match": [
+                "It is not supported, as the thickest cloth had the warmest tea."
+              ]
+            },
+            {
+              "misconceptionId": "misread_results",
+              "match": [
+                "It is supported, as the thickest cloth had the coolest tea."
+              ]
+            },
+            {
+              "misconceptionId": "no_difference",
+              "match": [
+                "It is not supported, as every cup of tea was equally warm."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva’s hypothesis is, “The more clips on a paper spinner, the longer it takes to fall.” His results are: 1 clip: 4 seconds. 2 clips: 3 seconds. 3 clips: 2 seconds. Which statement about his hypothesis is correct?",
+            "options": [
+              "It is not supported, as the spinner with most clips fell in the shortest time.",
+              "It is supported, as the spinner with most clips took the longest time.",
+              "It is supported, as the spinner with most clips fell in the shortest time.",
+              "It is not supported, as every spinner took the same time to fall."
+            ]
+          },
+          "acceptedAnswers": [
+            "It is not supported, as the spinner with most clips fell in the shortest time."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_decision",
+              "match": [
+                "It is supported, as the spinner with most clips fell in the shortest time."
+              ]
+            },
+            {
+              "misconceptionId": "misread_results",
+              "match": [
+                "It is supported, as the spinner with most clips took the longest time."
+              ]
+            },
+            {
+              "misconceptionId": "no_difference",
+              "match": [
+                "It is not supported, as every spinner took the same time to fall."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz1",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "Defining operationally"
+      ],
+      "tutorNote": {
+        "rationale": "Recognises a definition by action and observation in daily life.",
+        "source": "Science Year 4 SK (DLP) Unit 1: Scientific Skills, second part (contents page only; pages not checked)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "hypothesis_mixup",
+          "match": [
+            "Making a hypothesis"
+          ],
+          "hint": "That skill links something you change to something you measure. Does the speaker plan to change anything?"
+        },
+        {
+          "misconceptionId": "data_mixup",
+          "match": [
+            "Interpreting data"
+          ],
+          "hint": "That skill tells what a set of results shows. Did the speaker read out any results?"
+        },
+        {
+          "misconceptionId": "future_mixup",
+          "match": [
+            "Predicting"
+          ],
+          "hint": "That skill tells what will happen later. Is the speaker talking about the future?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Find the words that the speaker is explaining. What must someone do, and what would you see?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "A cook says, “In my kitchen, a cooked cake is one that leaves a stick clean when I push the stick in and pull it out.” Choose the skill that the cook is using.",
+            "options": [
+              "Defining operationally",
+              "Interpreting data",
+              "Predicting",
+              "Making a hypothesis"
+            ]
+          },
+          "acceptedAnswers": [
+            "Defining operationally"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "hypothesis_mixup",
+              "match": [
+                "Making a hypothesis"
+              ]
+            },
+            {
+              "misconceptionId": "data_mixup",
+              "match": [
+                "Interpreting data"
+              ]
+            },
+            {
+              "misconceptionId": "future_mixup",
+              "match": [
+                "Predicting"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "A football teacher says, “In this team, a fit player is one who can run around the field twice without stopping.” Choose the skill that the teacher is using.",
+            "options": [
+              "Making a hypothesis",
+              "Predicting",
+              "Interpreting data",
+              "Defining operationally"
+            ]
+          },
+          "acceptedAnswers": [
+            "Defining operationally"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "hypothesis_mixup",
+              "match": [
+                "Making a hypothesis"
+              ]
+            },
+            {
+              "misconceptionId": "data_mixup",
+              "match": [
+                "Interpreting data"
+              ]
+            },
+            {
+              "misconceptionId": "future_mixup",
+              "match": [
+                "Predicting"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz2",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "Wednesday",
+        "Wed",
+        "Wed.",
+        "on Wednesday",
+        "Rabu",
+        "Weds"
+      ],
+      "tutorNote": {
+        "rationale": "Matches readings to times and finds the highest or lowest one.",
+        "source": "Science Year 4 SK (DLP) Unit 1: Scientific Skills, second part (contents page only; pages not checked)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_day",
+          "match": [
+            "Tuesday",
+            "Thursday",
+            "Friday"
+          ],
+          "hint": "Check your counting. The first number belongs to the day the list starts on."
+        },
+        {
+          "misconceptionId": "wrong_end",
+          "match": [
+            "Monday"
+          ],
+          "hint": "Check which end you need: the biggest number or the smallest number. Do not stop at the first one in the list."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Find the number you need first. Then count along the days until you reach it."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz2_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Mei Ling counts the mosquitoes in a trap once a day, starting on Tuesday: 14, 11, 9, 3, 8. On which day were there the fewest mosquitoes? Type the name of the day."
+          },
+          "acceptedAnswers": [
+            "Friday",
+            "Fri",
+            "Fri.",
+            "on Friday",
+            "Jumaat"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_day",
+              "match": [
+                "Wednesday",
+                "Thursday",
+                "Saturday"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_end",
+              "match": [
+                "Tuesday"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz2_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Siva writes down how many minutes he waits for the town bus each day, starting on Sunday: 6, 9, 4, 8, 17. On which day did he wait the longest? Type the name of the day."
+          },
+          "acceptedAnswers": [
+            "Thursday",
+            "Thu",
+            "Thu.",
+            "on Thursday",
+            "Khamis",
+            "Thurs",
+            "Thur"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_day",
+              "match": [
+                "Wednesday",
+                "Friday",
+                "Monday"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_end",
+              "match": [
+                "Tuesday",
+                "Sunday"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz3",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "responding",
+        "responding variable",
+        "a responding variable",
+        "the responding variable",
+        "respond",
+        "response",
+        "response variable",
+        "dependent",
+        "dependent variable",
+        "the dependent variable",
+        "bergerak balas"
+      ],
+      "tutorNote": {
+        "rationale": "Names the kind of variable in an everyday test.",
+        "source": "Science Year 4 SK (DLP) Unit 1: Scientific Skills, second part (contents page only; pages not checked)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "mixed_kinds",
+          "match": [
+            "manipulated",
+            "constant",
+            "independent",
+            "controlled"
+          ],
+          "hint": "That is another kind of variable. Say what the person did with this thing: set it differently each time, checked it at the end, or kept it alike."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Retell the test in one sentence: “They changed … to find out … .” Where does this thing fit, or is it in neither part?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz3_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "A baker makes buns with a little sugar, some sugar and a lot of sugar. She asks people to give each bun marks for taste. In her test, what kind of variable is the amount of sugar? Type one word."
+          },
+          "acceptedAnswers": [
+            "manipulated",
+            "manipulated variable",
+            "a manipulated variable",
+            "the manipulated variable",
+            "manipulate",
+            "manipulating",
+            "manipulating variable",
+            "independent",
+            "independent variable",
+            "the independent variable",
+            "dimanipulasi",
+            "dimanipulasikan"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "mixed_kinds",
+              "match": [
+                "responding",
+                "constant",
+                "dependent",
+                "controlled"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz3_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "A painter tries three paints to see which one dries first. He brushes each paint on the same kind of wood. In his test, what kind of variable is the kind of wood? Type one word."
+          },
+          "acceptedAnswers": [
+            "constant",
+            "constant variable",
+            "a constant variable",
+            "the constant variable",
+            "constants",
+            "controlled",
+            "controlled variable",
+            "a controlled variable",
+            "control",
+            "control variable",
+            "fixed",
+            "fixed variable",
+            "kept constant",
+            "dimalarkan"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "mixed_kinds",
+              "match": [
+                "manipulated",
+                "responding",
+                "independent",
+                "dependent"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz4",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "Only one shirt was in hot water."
+      ],
+      "tutorNote": {
+        "rationale": "Finds the extra difference that makes an everyday test unfair.",
+        "source": "Science Year 4 SK (DLP) Unit 1: Scientific Skills, second part (contents page only; pages not checked)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "blames_tested_thing",
+          "match": [
+            "The two detergents were different."
+          ],
+          "hint": "That is the thing being tested, so it has to be different."
+        },
+        {
+          "misconceptionId": "blames_same_thing",
+          "match": [
+            "The shirts had the same stain."
+          ],
+          "hint": "That was alike for both, and this helps to make a test fair."
+        },
+        {
+          "misconceptionId": "blames_checking",
+          "match": [
+            "The shirts were checked after washing."
+          ],
+          "hint": "Checking the result is part of every test. It was done for both."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "List what was different between the two turns. Which difference should not be there?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva wants to know which of two pairs of shoes helps him run faster. He runs 100 m in the red shoes when he is fresh. Then he plays football for an hour and runs 100 m in the blue shoes. He times both runs. Which reason tells why the test is not fair?",
+            "options": [
+              "He was tired in only one of the runs.",
+              "The two pairs of shoes were different.",
+              "He ran the same distance both times.",
+              "He timed both of the runs."
+            ]
+          },
+          "acceptedAnswers": [
+            "He was tired in only one of the runs."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "blames_tested_thing",
+              "match": [
+                "The two pairs of shoes were different."
+              ]
+            },
+            {
+              "misconceptionId": "blames_same_thing",
+              "match": [
+                "He ran the same distance both times."
+              ]
+            },
+            {
+              "misconceptionId": "blames_checking",
+              "match": [
+                "He timed both of the runs."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah wants to know which of two flasks keeps soup hot longer. She fills Flask P to the top but puts only a little of the same hot soup into Flask Q. After an hour she measures both. Which reason tells why the test is not fair?",
+            "options": [
+              "The same hot soup went into both flasks.",
+              "She measured both flasks after an hour.",
+              "The two flasks were different.",
+              "The amounts of soup were different."
+            ]
+          },
+          "acceptedAnswers": [
+            "The amounts of soup were different."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "blames_tested_thing",
+              "match": [
+                "The two flasks were different."
+              ]
+            },
+            {
+              "misconceptionId": "blames_same_thing",
+              "match": [
+                "The same hot soup went into both flasks."
+              ]
+            },
+            {
+              "misconceptionId": "blames_checking",
+              "match": [
+                "She measured both flasks after an hour."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "tb1",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "open_reflection"
+      ],
+      "tutorNote": {
+        "rationale": "Teach-back: the child explains the chapter in their own words.",
+        "source": "Science Year 4 SK (DLP) Unit 1: Scientific Skills, second part (contents page only; pages not checked)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Great effort! Pretend you are helping a friend with a science project. Use one example from home or school."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "tb1_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Explain in your own words how reading a table of results is different from guessing what comes next.",
+            "clarification": "Make up a small table. Say one thing that it shows and one thing that it cannot tell you yet."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "tb1_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Explain in your own words what a good hypothesis needs.",
+            "clarification": "Give one example of your own. Say why someone could test it."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "rv1",
+      "tag": "retention",
+      "acceptedAnswers": [
+        "The data show that more ice cubes gave colder water."
+      ],
+      "tutorNote": {
+        "rationale": "Combines reading results with naming variables.",
+        "source": "Science Year 4 SK (DLP) Unit 1: Scientific Skills, second part (contents page only; pages not checked)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_variable",
+          "match": [
+            "The number of ice cubes is the responding variable.",
+            "The water temperature is the manipulated variable."
+          ],
+          "hint": "Check the name of the variable. Was that thing changed on purpose, measured, or kept the same?"
+        },
+        {
+          "misconceptionId": "misread_data",
+          "match": [
+            "The data show that more ice cubes gave warmer water."
+          ],
+          "hint": "Read the results in order, from the first to the last. Do they really go that way?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Find what was changed, what was measured and what the numbers show. Then check each statement."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "rv1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah blows 2, 4 and 6 breaths into three balloons of the same kind and measures how wide each one is. 2 breaths: 10 cm. 4 breaths: 15 cm. 6 breaths: 19 cm. Which statement is correct?",
+            "options": [
+              "The width of the balloon is a constant variable.",
+              "The data show that more breaths gave a narrower balloon.",
+              "The number of breaths is the manipulated variable.",
+              "The kind of balloon is the responding variable."
+            ]
+          },
+          "acceptedAnswers": [
+            "The number of breaths is the manipulated variable."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_variable",
+              "match": [
+                "The width of the balloon is a constant variable.",
+                "The kind of balloon is the responding variable."
+              ]
+            },
+            {
+              "misconceptionId": "misread_data",
+              "match": [
+                "The data show that more breaths gave a narrower balloon."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "rv1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali drops the same stone into wet sand from 20 cm, 40 cm and 60 cm. He measures how deep the hole is. 20 cm: 1 cm deep. 40 cm: 2 cm deep. 60 cm: 3 cm deep. Which statement is correct?",
+            "options": [
+              "The depth of the hole is the responding variable.",
+              "The height of the drop is a constant variable.",
+              "The stone that he uses is the manipulated variable.",
+              "The data show that higher drops made shallower holes."
+            ]
+          },
+          "acceptedAnswers": [
+            "The depth of the hole is the responding variable."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_variable",
+              "match": [
+                "The height of the drop is a constant variable.",
+                "The stone that he uses is the manipulated variable."
+              ]
+            },
+            {
+              "misconceptionId": "misread_data",
+              "match": [
+                "The data show that higher drops made shallower holes."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

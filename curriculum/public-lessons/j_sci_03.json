@@ -1,0 +1,518 @@
+{
+  "lessonId": "j_sci_03",
+  "version": 1,
+  "curriculum": "KSSR Semakan",
+  "edition": "KSSR Semakan 2017 DLP",
+  "yearLevel": "Standard 4",
+  "subject": "Science",
+  "language": "en",
+  "spCode": "KSSR Semakan Science Year 4 Unit 1 (SP not confirmed)",
+  "textbookRef": "Science Year 4 SK (DLP) Unit 1: Scientific Skills, second part (contents page only; pages not checked)",
+  "title": "Unit 1: Fair Tests and More Science Skills",
+  "ui": {
+    "textSize": "large",
+    "motion": "system"
+  },
+  "widgets": [
+    {
+      "id": "science-process",
+      "params": {
+        "steps": [
+          "See how things change with time",
+          "Say what the numbers show",
+          "Change one thing, measure another",
+          "Test your idea and check it"
+        ]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "wu1",
+      "role": "diagnostic",
+      "preStep": "A fair game gives nobody extra help. Think about what each player gets.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Ali and Siva race to find out who runs faster. Which rule makes the race fair?",
+        "options": [
+          "Ali starts one second earlier.",
+          "Both run the same distance.",
+          "Siva carries both school bags.",
+          "The older boy runs a longer way."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Warm-up: remember what you already know.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "wu2",
+      "role": "diagnostic",
+      "preStep": "A list of results has a name and a number for each thing. Find the two names in the question first.",
+      "prompt": {
+        "kind": "text",
+        "text": "Ali counts what passes his school gate. Cars: 14. Vans: 5. Lorries: 3. How many more cars than vans does he count? Type only the number.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Warm-up: remember what you already know.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "wu3",
+      "role": "diagnostic",
+      "preStep": "Some things change while you watch them. Other things stay just as they are.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Ali watches four things for one hour. Which one gets smaller?",
+        "options": [
+          "A glass marble in a tin",
+          "A steel spoon on a tray",
+          "A mosquito coil that is burning",
+          "A plastic ruler on a desk"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Warm-up: remember what you already know.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa1",
+      "role": "practice",
+      "preStep": "The idea: Some science skills help you make sense of what you see. A space-time relationship tells how a position, shape or size changes as time passes. Interpreting data means saying what the numbers in a table show. Defining operationally means telling what a word means in your test, by what you do and what you observe.\n\nWhy it matters: With these skills you can use your results, not just collect them.\n\nExample 1: Hana watches a ladybird on a window. At the start it is at the bottom. After 1 minute it is in the middle. After 2 minutes it is at the top. Step 1: What changes? Its position. Step 2: How? It is higher each time she looks.\n\nExample 2: Farid counts kites at the beach. Saturday: 6. Sunday: 13. Step 1: Compare the numbers. Step 2: Say only what they show: “There were more kites on Sunday.” That is interpreting data. “It was windier on Sunday” gives a reason, so it is inferring. “There will be more kites next week” is about the future, so it is predicting.\n\nExample 3: Kumar tests eggs. He writes, “A fresh egg is an egg that lies flat at the bottom when I put it in water.” What does he do? He puts the egg in water. What does he observe? Where it lies. So this defines a fresh egg operationally.\n\nWatch out: Do not add a reason or a guess when you interpret data. Say only what the numbers show.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Siva writes down where a toy train is. Start: at the station. After 2 seconds: 30 cm away. After 4 seconds: 60 cm away. Which statement tells how its position changes with time?",
+        "options": [
+          "It gets nearer to the station.",
+          "It moves farther from the station.",
+          "It stays in the same place.",
+          "It is made of red plastic."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: use the Quick Rule one step at a time.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa2",
+      "role": "practice",
+      "preStep": "Tip: to find a change over time, look at the first reading and the last reading. The one in the middle is not needed.",
+      "prompt": {
+        "kind": "text",
+        "text": "An ice lolly melts on a plate. It is 14 cm long at the start, 11 cm long after 4 minutes and 4 cm long after 8 minutes. How many cm shorter is it after 8 minutes than at the start? Type only the number.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: use the Quick Rule one step at a time.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa3",
+      "role": "practice",
+      "preStep": "Tip: check what was measured. A big number does not always mean “better” or “faster”.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Ali dips three paper towels in water. They soak up this much water. Towel P: 10 ml. Towel Q: 25 ml. Towel R: 15 ml. Which statement do the data show?",
+        "options": [
+          "Towel P soaks up more than Towel R.",
+          "Towel Q costs more than the others.",
+          "Towel Q soaks up the most water.",
+          "All the towels soak up equal amounts."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: use the Quick Rule one step at a time.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa4",
+      "role": "practice",
+      "preStep": "Tip: listen to what the sentence does with the numbers. Does it read them, explain a cause, or go past the last one?",
+      "prompt": {
+        "kind": "choice",
+        "text": "Aisyah’s table shows the umbrellas in the class basket. Day 1: 2. Day 2: 5. Day 3: 9. She says, “The number went up each day.” Choose the skill that she is using.",
+        "options": [
+          "Inferring",
+          "Predicting",
+          "Classifying",
+          "Interpreting data"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: use the Quick Rule one step at a time.",
+          "params": {
+            "scene": "teak-desk"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa5",
+      "role": "practice",
+      "preStep": "Tip: look for two parts in the sentence: something you do, and something you then see, feel, hear or measure.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Ali wants to define “a strong magnet” operationally. Which sentence should he write?",
+        "options": [
+          "A strong magnet is a magnet that has a lot of strength.",
+          "A strong magnet is a useful thing to have at home.",
+          "A strong magnet lifts ten or more clips when I hold it over them.",
+          "A strong magnet is a piece of metal from a factory."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: use the Quick Rule one step at a time.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa6",
+      "role": "practice",
+      "preStep": "Tip: first find the rule in the definition. Then check the results against it, item by item.",
+      "prompt": {
+        "kind": "text",
+        "text": "In Ali’s test, “a strong thread” is a thread that holds more than 500 g without breaking. Here is the most that each thread held. Red: 620 g. Blue: 480 g. Green: 550 g. Black: 390 g. White: 710 g. Pink: 530 g. How many of them are strong threads? Type only the number.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: use the Quick Rule one step at a time.",
+          "params": {
+            "scene": "teak-desk"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb1",
+      "role": "practice",
+      "preStep": "The idea: A variable is something that can change in a test. The manipulated variable is the one you change on purpose. The responding variable is the one you measure or observe. The constant variables are the ones you keep the same. A hypothesis is a statement you can test. It links what you change to what you measure.\n\nWhy it matters: If you change only one thing, you know what caused the result. That is a fair test.\n\nExample 1: Hana puts 1, 2 and 3 spoons of yeast into three balls of dough. After an hour she measures how high each one is. Step 1: What does she change? The amount of yeast. Step 2: What does she measure? The height of the dough. Step 3: What stays the same? The amounts of flour and water, and the warm shelf.\n\nExample 2: Hana writes a hypothesis before she starts: “The more yeast in the dough, the higher it rises.” Step 1: Does it name what she changes? Yes, the yeast. Step 2: Does it name what she measures? Yes, the height. So she can test it.\n\nExample 3: Farid asks if a longer ruler bends more. He makes a hypothesis, lists his variables, does the test, puts his results in a table, and then checks if they support his idea.\n\nWatch out: “How high will the dough rise?” is a question, not a hypothesis. And if Hana also put one dough in the fridge, two things would change, so the test would not be fair.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Mei Ling lets a toy car roll down a ramp that is 10 cm, 20 cm and then 30 cm high. She measures how far the car rolls on the same floor. Which one is the manipulated variable?",
+        "options": [
+          "The distance the car rolls",
+          "The toy car that she uses",
+          "The height of the ramp",
+          "The floor that she uses"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: use the new idea step by step.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb2",
+      "role": "practice",
+      "preStep": "Tip: look for the words “measures”, “counts” or “times”. What is written down as the result?",
+      "prompt": {
+        "kind": "choice",
+        "text": "Siva pulls a spoon back by 2 cm, 4 cm and 6 cm to flick a paper ball. He uses the same spoon and ball, and measures from the spoon to the spot where the ball lands. Which one is the responding variable?",
+        "options": [
+          "How far the spoon is pulled",
+          "How far the ball flies",
+          "The mass of the ball",
+          "The length of the spoon"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: use the new idea step by step.",
+          "params": {
+            "scene": "teak-desk"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb3",
+      "role": "practice",
+      "preStep": "Tip: ask what the pupil did with this thing in the test. Then give the first word of its science name.",
+      "prompt": {
+        "kind": "text",
+        "text": "Mei Ling tests which shape of paper boat carries the most coins. She makes every boat from the same kind of paper. In her test, what kind of variable is the kind of paper? Type one word.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: use the new idea step by step.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb4",
+      "role": "practice",
+      "preStep": "Tip: find the thing being tested. That may differ. Then look for a second difference that should not be there.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Siva tests which shape of paper plane flies farther. He throws the narrow plane indoors and the wide plane outside in the wind. Which step makes his test fair?",
+        "options": [
+          "Throw the wide plane harder.",
+          "Make both planes the same shape.",
+          "Throw both planes indoors.",
+          "Throw only the narrow plane."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: use the new idea step by step.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb5",
+      "role": "practice",
+      "preStep": "Tip: check for two things in the sentence: what is changed and what is measured. It must also be a statement.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Ali will put more and more marbles into a floating cup. He will measure how deep the cup sits in the water. Which one is a hypothesis for his test?",
+        "options": [
+          "How deep will the cup sit in the water?",
+          "The more marbles in the cup, the deeper it sits.",
+          "The cup is round and made of thin plastic.",
+          "Put the marbles into the cup one at a time."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: use the new idea step by step.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb6",
+      "role": "practice",
+      "preStep": "Tip: ask what is already done and what each step needs. You cannot use something that you do not have yet.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Ali asks, “Do bigger wheels make a cart roll farther?” He has done nothing else yet. Which step should he do first?",
+        "options": [
+          "Draw a chart of his results.",
+          "Decide if his idea was right.",
+          "Write a statement that he can test.",
+          "Tell the class what he found out."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: use the new idea step by step.",
+          "params": {
+            "scene": "teak-desk"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch1",
+      "role": "stretch",
+      "preStep": "First find what the pupil wants to know. Two tests make a fair pair when only that one thing is different.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Siva wants to know if the length of the string changes how clear a string telephone sounds. Test P: long string, paper cups. Test Q: short string, tin cans. Test R: short string, paper cups. Test S: long string, plastic cups. Which pair of tests should he compare?",
+        "options": [
+          "P and Q",
+          "P and S",
+          "Q and R",
+          "P and R"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Challenge: put both parts of the chapter together.",
+          "params": {
+            "scene": "teak-desk"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch2",
+      "role": "stretch",
+      "preStep": "Test each sentence. Does it give a cause, tell the future, explain what a word means, or only say what the numbers show?",
+      "prompt": {
+        "kind": "choice",
+        "text": "Siva soaks some beans and weighs them. Start: 20 g. After 4 hours: 31 g. After 8 hours: 38 g. Which sentence only interprets his data?",
+        "options": [
+          "The beans will weigh 42 g after 12 hours.",
+          "The beans got heavier between the checks.",
+          "Water went into the beans through their skin.",
+          "A soaked bean is one that I can squash with my fingers."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Challenge: put both parts of the chapter together.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch3",
+      "role": "stretch",
+      "preStep": "Supported or not, a hypothesis helps you learn. Read what it says, then look at the first and last results.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Mei Ling’s hypothesis is, “The longer the string, the more times the weight swings in 20 seconds.” Her results are: 20 cm string: 22 swings. 40 cm string: 16 swings. 60 cm string: 13 swings. Which statement about her hypothesis is correct?",
+        "options": [
+          "It is supported, as the longest string gave the fewest swings.",
+          "It is not supported, as the longest string gave the fewest swings.",
+          "It is supported, as the longest string gave the most swings.",
+          "It is not supported, as every string gave the same number of swings."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Challenge: put both parts of the chapter together.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz1",
+      "role": "transfer",
+      "preStep": "Quick Rule: listen for what the speaker’s words do. Do they give a meaning, link two variables, read numbers or tell the future?",
+      "prompt": {
+        "kind": "choice",
+        "text": "A swimming coach says, “In my class, a good floater is a child who lies on the water for 30 seconds without touching the floor.” Choose the skill that the coach is using.",
+        "options": [
+          "Predicting",
+          "Making a hypothesis",
+          "Defining operationally",
+          "Interpreting data"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Quiz: use the skill in a new situation.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz2",
+      "role": "transfer",
+      "preStep": "Quick Rule: match each number to its day before you compare. Write the names of the days above the numbers.",
+      "prompt": {
+        "kind": "text",
+        "text": "After heavy rain, Ali measures the water in a drain once a day, starting on Monday: 12 cm, 15 cm, 31 cm, 22 cm, 18 cm. On which day was the water deepest? Type the name of the day.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Quiz: use the skill in a new situation.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz3",
+      "role": "transfer",
+      "preStep": "Quick Rule: ask what the person did with this thing: make it different, find it out, or keep it the same.",
+      "prompt": {
+        "kind": "text",
+        "text": "Ali’s mother boils three eggs for 4, 7 and 10 minutes. Then she cuts them open and checks how firm each yolk is. In her test, what kind of variable is the firmness of the yolk? Type one word.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Quiz: use the skill in a new situation.",
+          "params": {
+            "scene": "teak-desk"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz4",
+      "role": "transfer",
+      "preStep": "Quick Rule: the thing being tested should be different. Look for another difference that spoils the test.",
+      "prompt": {
+        "kind": "choice",
+        "text": "A shop wants to show that Detergent P cleans better than Detergent Q. Two shirts have the same curry stain. One is washed with P in hot water. The other is washed with Q in cold water. Then both shirts are checked. Which reason tells why the test is not fair?",
+        "options": [
+          "The two detergents were different.",
+          "The shirts had the same stain.",
+          "Only one shirt was in hot water.",
+          "The shirts were checked after washing."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Quiz: use the skill in a new situation.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "tb1",
+      "role": "transfer",
+      "preStep": "Think of something you would like to test at home. What would you do first, and what would you do after that?",
+      "prompt": {
+        "kind": "reflection",
+        "text": "Explain in your own words how to plan a fair test.",
+        "clarification": "Choose something to test. Say what you would change, what you would measure and what you would keep the same.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Teach-back: explain it in your own words.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "rv1",
+      "role": "retention",
+      "preStep": "Remember: check two things about each statement. Does it name the variable correctly? Does it match the numbers?",
+      "prompt": {
+        "kind": "choice",
+        "text": "Siva puts 2, 4 and 6 ice cubes into equal cups of water. After 5 minutes he measures the water. 2 cubes: 20 °C. 4 cubes: 14 °C. 6 cubes: 9 °C. Which statement is correct?",
+        "options": [
+          "The number of ice cubes is the responding variable.",
+          "The data show that more ice cubes gave colder water.",
+          "The water temperature is the manipulated variable.",
+          "The data show that more ice cubes gave warmer water."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Review: what do you still remember?",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    }
+  ]
+}

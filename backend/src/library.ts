@@ -86,6 +86,36 @@ const ENTRIES: TextbookEntry[] = [
     keywords: ['mathematics', 'fractions', 'compare', 'denominator', 'improper fraction', 'mixed number']
   },
   {
+    id: 'lib_j_math_03',
+    yearLevel: 'Standard 4',
+    subject: 'Mathematics',
+    curriculum: 'KSSR Semakan',
+    textbookRef: 'Mathematics Year 4 SK (DLP) Unit 1: Numbers and Operations, first part (contents page only; pages not checked)',
+    chapter: 'Unit 1: Whole Numbers up to 100 000',
+    pages: 'belum disahkan',
+    lessonIds: ['j_math_03'],
+    summary: 'How to read, compare and arrange big numbers, spot even and odd numbers, follow number patterns, estimate and round off.',
+    keyPoints: [
+      'The place of a digit tells you what the digit is worth. A zero keeps an empty place.',
+      'To compare numbers, count the digits first. Then compare from the left, one place at a time.',
+      'The ones digit tells you if a number is even or odd. A pattern has a rule: its direction and the size of its jump.',
+      'To round off, look at the digit just to the right of the place. 5 or more: go up. Less than 5: stay.'
+    ],
+    examples: [
+      '83 021 is read as eighty-three thousand and twenty-one.',
+      '82 563 rounded off to the nearest hundred is 82 600.'
+    ],
+    glossary: [
+      { term: 'digit', en: 'any of the signs 0 to 9 that we use to write numbers' },
+      { term: 'place value', en: 'what a place is worth, such as tens or thousands' },
+      { term: 'ascending order', en: 'from the smallest to the greatest' },
+      { term: 'descending order', en: 'from the greatest to the smallest' },
+      { term: 'estimate', en: 'a sensible guess that uses something you know' },
+      { term: 'round off', en: 'to change a number to a close, easier number' }
+    ],
+    keywords: ['mathematics', 'whole numbers', 'place value', 'compare', 'even and odd', 'number patterns', 'estimate', 'round off']
+  },
+  {
     id: 'lib_j_sci_01',
     yearLevel: 'Standard 4',
     subject: 'Science',
@@ -135,6 +165,36 @@ const ENTRIES: TextbookEntry[] = [
       { term: 'response', en: 'what the body does about a change' }
     ],
     keywords: ['science', 'humans', 'breathing', 'inhale', 'exhale', 'excretion', 'defecation', 'stimulus', 'response']
+  },
+  {
+    id: 'lib_j_sci_03',
+    yearLevel: 'Standard 4',
+    subject: 'Science',
+    curriculum: 'KSSR Semakan',
+    textbookRef: 'Science Year 4 SK (DLP) Unit 1: Scientific Skills, second part (contents page only; pages not checked)',
+    chapter: 'Unit 1: Fair Tests and More Science Skills',
+    pages: 'belum disahkan',
+    lessonIds: ['j_sci_03'],
+    summary: 'How to describe changes over time, say what results show, define a word by a test, and plan a fair test with a hypothesis.',
+    keyPoints: [
+      'Space-time relationship: how a position, shape or size changes as time passes.',
+      'To interpret data is to say what the numbers show, with no reason and no guess about the future.',
+      'To define operationally is to say what you do and what you observe.',
+      'In a fair test, change one variable, measure another, and keep the rest the same.'
+    ],
+    examples: [
+      'Kites at the beach: Saturday 6, Sunday 13. The numbers show more kites on Sunday. “It was windier” would be an inference.',
+      'Yeast test → change the amount of yeast, measure the height of the dough, keep the flour and water the same.'
+    ],
+    glossary: [
+      { term: 'data', en: 'facts and numbers collected in a test' },
+      { term: 'variable', en: 'something that can change in a test' },
+      { term: 'manipulated variable', en: 'what you change on purpose' },
+      { term: 'responding variable', en: 'what you measure or observe' },
+      { term: 'constant variable', en: 'what you keep the same' },
+      { term: 'hypothesis', en: 'a statement you can test; it links what you change to what you measure' }
+    ],
+    keywords: ['science', 'fair test', 'variable', 'hypothesis', 'data', 'table', 'experiment', 'space-time']
   },
   {
     id: 'lib_j_zh_01',
@@ -248,6 +308,36 @@ const ENTRIES: TextbookEntry[] = [
     keywords: ['english', 'my week', 'days', 'time', 'questions', 'habits', 'duties', 'present simple']
   },
   {
+    id: 'lib_j_eng_03',
+    yearLevel: 'Standard 4',
+    subject: 'English',
+    curriculum: 'KSSR Semakan',
+    textbookRef: 'Get Smart Plus 4 Student\'s Book Module 2: My week (contents page only; pages not checked)',
+    chapter: 'Module 2: School Subjects and How Often',
+    pages: 'belum disahkan',
+    lessonIds: ['j_eng_03'],
+    summary: 'Talk about school subjects and say why you like them, read a small timetable, and ask and say how often things happen.',
+    keyPoints: [
+      'Name the subject first. Then give a reason with "because".',
+      'In a timetable, find the day and read only that line.',
+      '"How often" asks how many times. Count the days before you answer.',
+      'The counting words normally go at the end of the sentence.'
+    ],
+    examples: [
+      'My favourite subject is BM because I like reading stories.',
+      'The twins read comics every day.'
+    ],
+    glossary: [
+      { term: 'subject', en: 'something you learn about at school' },
+      { term: 'timetable', en: 'a list that shows the lessons on each day' },
+      { term: 'favourite', en: 'the one you like most' },
+      { term: 'once', en: '1 time' },
+      { term: 'twice', en: '2 times' },
+      { term: 'housework', en: 'jobs at home, such as mopping the floor' }
+    ],
+    keywords: ['english', 'my week', 'school subjects', 'timetable', 'favourite', 'how often', 'housework']
+  },
+  {
     id: 'lib_j_sej_01',
     yearLevel: 'Standard 4',
     subject: 'Sejarah',
@@ -275,6 +365,36 @@ const ENTRIES: TextbookEntry[] = [
       { term: 'sebab & akibat', en: 'cause & effect' }
     ],
     keywords: ['sejarah', 'sumber primer', 'sumber sekunder', 'arkeologi', 'lisan', 'bertulis', 'dekad', 'abad', 'alaf', 'kronologi', 'sebab', 'akibat']
+  },
+  {
+    id: 'lib_j_sej_02',
+    yearLevel: 'Standard 4',
+    subject: 'Sejarah',
+    curriculum: 'KSSR Semakan',
+    textbookRef: 'Buku Teks Sejarah Tahun 4 Unit 2: Saya dan Keluarga (halaman kandungan sahaja; isi belum disemak)',
+    chapter: 'Unit 2: Saya dan Keluarga',
+    pages: 'belum disahkan',
+    lessonIds: ['j_sej_02'],
+    summary: 'Belajar menggunakan rekod untuk menulis kisah hidup seseorang mengikut urutan. Belajar juga membaca hubungan dan generasi dalam salasilah keluarga, serta menyimpan sejarah keluarga.',
+    keyPoints: [
+      'Tentukan soalan dahulu, kemudian cari rekod yang menyimpan maklumat itu. Semak nama dan tarikhnya.',
+      'Cari kata "sebelum" dan "selepas" untuk menyusun peristiwa.',
+      'Keluarga asas ialah ibu bapa bersama anak-anak. Keluarga kembangan ada saudara lain yang tinggal bersama. Banyak lagi susunan keluarga yang lain.',
+      'Dalam salasilah, garisan ke bawah menunjukkan anak. Orang yang segenerasi berada pada baris yang sama.'
+    ],
+    examples: [
+      'Resit pertama kelas piano bertarikh bulan Mac, jadi Siva mula belajar piano pada bulan Mac.',
+      'Puan Lim ialah kakak bapa Mei Ling, jadi Mei Ling ialah anak saudara Puan Lim.'
+    ],
+    glossary: [
+      { term: 'rekod', en: 'record' },
+      { term: 'bukti', en: 'evidence' },
+      { term: 'salasilah', en: 'family tree' },
+      { term: 'generasi', en: 'generation' },
+      { term: 'keluarga asas', en: 'nuclear family' },
+      { term: 'keluarga kembangan', en: 'extended family' }
+    ],
+    keywords: ['sejarah', 'keluarga', 'rekod', 'bukti', 'salasilah', 'generasi', 'keluarga asas', 'keluarga kembangan']
   },
   {
     id: 'lib_j_bm_01',

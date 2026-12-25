@@ -1,0 +1,509 @@
+{
+  "lessonId": "j_math_03",
+  "version": 1,
+  "curriculum": "KSSR Semakan",
+  "edition": "KSSR Semakan 2017 DLP",
+  "yearLevel": "Standard 4",
+  "subject": "Mathematics",
+  "language": "en",
+  "spCode": "KSSR Semakan Mathematics Year 4 (SP not confirmed)",
+  "textbookRef": "Mathematics Year 4 SK (DLP) Unit 1: Numbers and Operations, first part (contents page only; pages not checked)",
+  "title": "Unit 1: Whole Numbers up to 100 000",
+  "ui": {
+    "textSize": "large",
+    "motion": "system"
+  },
+  "widgets": [
+    {
+      "id": "sentence-character-card",
+      "params": {
+        "language": "en",
+        "segments": [
+          "Ten thousands",
+          "Thousands",
+          "Hundreds",
+          "Tens",
+          "Ones"
+        ]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "wu1",
+      "role": "diagnostic",
+      "preStep": "In a four-digit number, the places from the left are thousands, hundreds, tens and ones.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Which one of these numbers has the digit 6 in the hundreds place?",
+        "options": [
+          "6 340",
+          "9 614",
+          "8 361"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Warm-up: remember what you already know.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "wu2",
+      "role": "diagnostic",
+      "preStep": "When a place is full and you count one more, it starts again and the place on its left goes up.",
+      "prompt": {
+        "kind": "text",
+        "text": "Ali counts on in tens: 6 970, 6 980, 6 990, ... What number comes next? Type it in digits.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Warm-up: remember what you already know.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "wu3",
+      "role": "diagnostic",
+      "preStep": "To compare numbers with the same number of digits, start from the left and compare one place at a time.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Which one of these numbers is the smallest?",
+        "options": [
+          "7 312",
+          "7 132",
+          "7 213"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Warm-up: remember what you already know.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa1",
+      "role": "practice",
+      "preStep": "The idea: Every digit in a number has a place. In a five-digit number, the places from the left are ten thousands, thousands, hundreds, tens and ones. The place tells you what the digit is worth.\n\nWhy it matters: Big numbers are on tickets, price tags and signs. If one digit is in the wrong place, the whole number changes.\n\nExample 1: Read 83 021. First, read the digits before the gap: eighty-three thousand. Next, read the digits after the gap: twenty-one. Together: eighty-three thousand and twenty-one.\n\nExample 2: What is the digit 2 worth in 32 486? Name the places from the right: ones, tens, hundreds, thousands. The 2 is in the thousands place, so it is worth two thousand.\n\nExample 3: Compare 38 460 and 38 260. Both have five digits. Start from the left. The ten thousands are the same and the thousands are the same. Now look at the hundreds. 4 hundreds is more than 2 hundreds, so 38 460 is greater. To put many numbers in order, compare them in the same way.\n\nWatch out: Count the digits first. A five-digit number is always greater than a four-digit number, even when its first digit is smaller. And never drop a zero. It keeps a place, even when you do not hear it.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Which answer shows 36 052 in words?",
+        "options": [
+          "Thirty-six thousand five hundred and two",
+          "Thirty-six thousand and fifty-two",
+          "Three thousand six hundred and fifty-two",
+          "Thirty-six thousand five hundred and twenty"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: use the Quick Rule one step at a time.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa2",
+      "role": "practice",
+      "preStep": "Tip: draw five boxes, one for each place. If a place is not named, put a zero in its box.",
+      "prompt": {
+        "kind": "text",
+        "text": "A number has 8 ten thousands, 1 thousand, 6 hundreds and 5 ones. Type the number in digits.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: use the Quick Rule one step at a time.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa3",
+      "role": "practice",
+      "preStep": "Tip: first find the place of the digit. Then say what the digit is worth in that place.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Look at the digit 7 in 57 318. Which answer tells its value?",
+        "options": [
+          "Seven",
+          "Seventy thousand",
+          "Seven thousand",
+          "Seven hundred"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: use the Quick Rule one step at a time.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa4",
+      "role": "practice",
+      "preStep": "Tip: count the digits first. If both numbers have five digits, compare from the left, one place at a time.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Which statement about two numbers is correct?",
+        "options": [
+          "9 875 is greater than 10 234.",
+          "64 281 is greater than 64 218.",
+          "30 500 is smaller than 30 050."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: use the Quick Rule one step at a time.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa5",
+      "role": "practice",
+      "preStep": "Tip: the first place on the left is worth the most. Decide which card should stand there, then fill the next place.",
+      "prompt": {
+        "kind": "text",
+        "text": "Ali has the number cards 4, 9, 0, 2 and 7. He uses every card once. What is the greatest five-digit number he can make? Type it in digits.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: use the Quick Rule one step at a time.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa6",
+      "role": "practice",
+      "preStep": "Tip: check the number of digits first. Then compare the numbers that start in the same way, place by place.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Ali writes four numbers in ascending order, with the smallest first. Which order is correct?",
+        "options": [
+          "31 002, 28 450, 28 045, 9 870",
+          "28 045, 28 450, 31 002, 9 870",
+          "9 870, 28 450, 28 045, 31 002",
+          "9 870, 28 045, 28 450, 31 002"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: use the Quick Rule one step at a time.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb1",
+      "role": "practice",
+      "preStep": "The idea: Look at the ones digit to see if a number is even or odd. It is even if it ends in 0, 2, 4, 6 or 8. If not, it is odd. A number pattern changes by the same amount each time.\n\nWhy it matters: Patterns help you know what comes next. Estimating and rounding off help you talk about big numbers quickly.\n\nExample 1: Look at 11 034, 11 134, 11 234, 11 334. The numbers go up. Only the hundreds digit changes, and it goes up by one each time. So the rule is: add 1 hundred.\n\nExample 2: Round off 82 563 to the nearest hundred. First, find the hundreds digit: 5. Next, look at the digit on its right: 6. It is 5 or more, so the 5 goes up to 6. Every digit after it becomes 0. The answer is 82 600. If the digit on the right is less than 5, the place you round to stays the same.\n\nExample 3: To estimate, use something you know. A full jar has 840 beads. A jar that is a little less than full has a little less than 840 beads.\n\nWatch out: Round off only once. Look at one digit only: the one just to the right of the place you round to.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Which set is made up of even numbers only?",
+        "options": [
+          "24 681, 46 803, 82 465",
+          "13 578, 27 910, 95 634",
+          "35 790, 71 352, 60 247"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: use the new idea step by step.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb2",
+      "role": "practice",
+      "preStep": "Tip: compare two numbers that are side by side. Which digit changes, and what is its place?",
+      "prompt": {
+        "kind": "text",
+        "text": "The same number is added each time: 23 150, 23 350, 23 550, 23 750. What number is added? Type only the number.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: use the new idea step by step.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb3",
+      "role": "practice",
+      "preStep": "Tip: check two things: do the numbers go up or down, and which place changes?",
+      "prompt": {
+        "kind": "choice",
+        "text": "Which set of numbers goes down by 1 000 each time?",
+        "options": [
+          "58 240, 59 240, 60 240, 61 240",
+          "61 240, 61 140, 61 040, 60 940",
+          "61 240, 60 240, 59 240, 58 240",
+          "61 240, 51 240, 41 240, 31 240"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: use the new idea step by step.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb4",
+      "role": "practice",
+      "preStep": "Tip: find the jump first. If a place is already zero, you must take one from the place on its left.",
+      "prompt": {
+        "kind": "text",
+        "text": "The same number is taken away each time: 60 200, 60 100, 60 000, ?. Type the missing number in digits.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: use the new idea step by step.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb5",
+      "role": "practice",
+      "preStep": "Tip: start from the amount you know. Decide if the other amount is less or more, and about how much.",
+      "prompt": {
+        "kind": "choice",
+        "text": "A full water tank holds 25 000 litres. Another tank of the same size is only about half full. Which answer is a sensible estimate of the water in it?",
+        "options": [
+          "1 250 litres",
+          "12 500 litres",
+          "24 000 litres",
+          "50 000 litres"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: use the new idea step by step.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb6",
+      "role": "practice",
+      "preStep": "Tip: underline the digit in the place you round to. Then look at only one digit: the one just to its right.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Which answer shows 47 812 rounded off to the nearest ten thousand?",
+        "options": [
+          "40 000",
+          "48 000",
+          "47 800",
+          "50 000"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: use the new idea step by step.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch1",
+      "role": "stretch",
+      "preStep": "Tip: the last digit decides if a number is even or odd. Choose the last card wisely, then use place value for the rest.",
+      "prompt": {
+        "kind": "text",
+        "text": "Use each of the cards 3, 6, 1, 8 and 5 once. What is the greatest EVEN number you can make? Type it in digits.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Challenge: put both parts of the chapter together.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch2",
+      "role": "stretch",
+      "preStep": "Tip: two clues must both fit. Test each number with one clue first, then test the numbers that are left.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Ali thinks of an odd number. Rounded off to the nearest ten thousand, it is 40 000. Which one of these is his number?",
+        "options": [
+          "34 981",
+          "38 640",
+          "35 217",
+          "45 003"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Challenge: put both parts of the chapter together.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch3",
+      "role": "stretch",
+      "preStep": "Tip: write the next few numbers of the pattern. Then test every sentence with your list.",
+      "prompt": {
+        "kind": "choice",
+        "text": "A pattern starts at 18 400 and goes up by 1 000 each time. Which statement is correct?",
+        "options": [
+          "Some numbers in it are odd.",
+          "All the numbers in it are even.",
+          "The first digit is always 1.",
+          "The number 23 500 is in it."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Challenge: put both parts of the chapter together.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz1",
+      "role": "transfer",
+      "preStep": "Quick Rule: read the part before the gap as thousands. Then check every zero in the part after the gap.",
+      "prompt": {
+        "kind": "choice",
+        "text": "A stadium shows the number of visitors in digits and in words. Which pair matches?",
+        "options": [
+          "41 070 = forty-one thousand and seven",
+          "8 602 = eighty thousand six hundred and two",
+          "20 315 = twenty thousand three hundred and fifteen"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Chapter quiz: show what you learned today.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz2",
+      "role": "transfer",
+      "preStep": "Quick Rule: find the place named in the question. The digit just to its right decides: stay or go up.",
+      "prompt": {
+        "kind": "text",
+        "text": "A total of 28 941 people watched a football match. Round off the number to the nearest ten thousand. Type your answer in digits.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Chapter quiz: show what you learned today.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz3",
+      "role": "transfer",
+      "preStep": "Quick Rule: count the digits, then compare from the left. Check again which end of the order comes first.",
+      "prompt": {
+        "kind": "choice",
+        "text": "A food fair counts its visitors: Friday 45 090, Saturday 45 900, Sunday 9 945. Which order goes from the most visitors to the fewest?",
+        "options": [
+          "Sunday, Friday, Saturday",
+          "Sunday, Saturday, Friday",
+          "Saturday, Friday, Sunday",
+          "Friday, Saturday, Sunday"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Chapter quiz: show what you learned today.",
+          "params": {
+            "scene": "canteen"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz4",
+      "role": "transfer",
+      "preStep": "Quick Rule: decide if the numbers go up or down. Then find the size of each jump.",
+      "prompt": {
+        "kind": "choice",
+        "text": "A tank shows this much water, in litres, every hour: 88 640, 88 340, 88 040, 87 740. Which rule fits the pattern?",
+        "options": [
+          "Add 300 each time.",
+          "Take away 30 each time.",
+          "Take away 3 000 each time.",
+          "Take away 300 each time."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Chapter quiz: show what you learned today.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "tb1",
+      "role": "transfer",
+      "preStep": "Think about the steps you used today. What did you look at first, and why?",
+      "prompt": {
+        "kind": "reflection",
+        "text": "Explain in your own words how to find out which of two big numbers is greater.",
+        "clarification": "Choose two numbers of your own. Say what you check first, and what you do when the first digits are the same.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Teach-back: explain it in your own words.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "rv1",
+      "role": "retention",
+      "preStep": "Remember: the ones digit shows even or odd, and the place of a digit shows its value.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Which statement about 87 305 is correct?",
+        "options": [
+          "The digit 7 is worth 700.",
+          "It is an even number.",
+          "It rounds off to 90 000 (nearest ten thousand).",
+          "It is smaller than 9 999."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Review: what do you still remember?",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    }
+  ]
+}

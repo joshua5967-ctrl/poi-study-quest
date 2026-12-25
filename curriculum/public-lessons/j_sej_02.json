@@ -1,0 +1,954 @@
+{
+  "lessonId": "j_sej_02",
+  "version": 1,
+  "curriculum": "KSSR Semakan",
+  "edition": "KSSR Semakan Sejarah Tahun 4",
+  "yearLevel": "Standard 4",
+  "subject": "Sejarah",
+  "language": "ms",
+  "spCode": "KSSR Semakan SEJ Tahun 4 Unit 2 (SP not confirmed)",
+  "textbookRef": "Buku Teks Sejarah Tahun 4 Unit 2: Saya dan Keluarga (halaman kandungan sahaja; isi belum disemak)",
+  "title": "Sejarah Tahun 4 Unit 2: Saya dan Keluarga",
+  "ui": {
+    "textSize": "large",
+    "motion": "system"
+  },
+  "widgets": [
+    {
+      "id": "sentence-character-card",
+      "params": {
+        "language": "ms",
+        "segments": [
+          "Apakah yang mahu diketahui?",
+          "Cari rekod dan semak tarikh",
+          "Susun peristiwa",
+          "Baca hubungan: siapa anak siapa?"
+        ]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "wu1",
+      "role": "diagnostic",
+      "preStep": "Untuk menyusun peristiwa, fikirkan umur seseorang semasa setiap peristiwa itu berlaku.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Manakah berlaku paling awal dalam hidup Ali?",
+        "options": [
+          "Belajar merangkak",
+          "Masuk Tahun 1",
+          "Masuk tadika"
+        ],
+        "support": {
+          "audioText": "Manakah berlaku paling awal dalam hidup Ali?",
+          "englishGuide": "Which one happened earliest in Ali's life?",
+          "glossary": [
+            {
+              "term": "peristiwa",
+              "en": "event"
+            },
+            {
+              "term": "paling awal",
+              "en": "earliest"
+            },
+            {
+              "term": "tadika",
+              "en": "kindergarten"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Pemanas minda: ingat apa yang kamu sudah tahu.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "wu2",
+      "role": "diagnostic",
+      "preStep": "Istilah seperti sulung, bongsu dan tunggal menerangkan kedudukan seorang anak dalam kalangan adik-beradiknya.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Aisyah ialah anak sulung. Apakah maksud \"anak sulung\"?",
+        "options": [
+          "Anak yang lahir paling akhir",
+          "Anak yang lahir paling awal",
+          "Anak tanpa adik-beradik",
+          "Anak yang paling tinggi"
+        ],
+        "support": {
+          "audioText": "Aisyah ialah anak sulung. Apakah maksud \"anak sulung\"?",
+          "englishGuide": "Aisyah is the \"anak sulung\". What does \"anak sulung\" mean?",
+          "glossary": [
+            {
+              "term": "istilah",
+              "en": "term"
+            },
+            {
+              "term": "adik-beradik",
+              "en": "siblings"
+            },
+            {
+              "term": "lahir",
+              "en": "to be born"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Pemanas minda: ingat apa yang kamu sudah tahu.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "wu3",
+      "role": "diagnostic",
+      "preStep": "Baca ayat hubungan perlahan-lahan. Mula dengan kanak-kanak itu, pergi kepada ibu atau bapanya, kemudian pergi satu langkah lagi.",
+      "prompt": {
+        "kind": "text",
+        "text": "Ibu kepada bapa Siva ialah ____ Siva. Taip satu perkataan yang bermula dengan huruf n.",
+        "support": {
+          "audioText": "Ibu kepada bapa Siva ialah ____ Siva. Taip satu perkataan yang bermula dengan huruf n.",
+          "englishGuide": "The mother of Siva's father is Siva's ____. Type one Malay word that begins with the letter n.",
+          "glossary": [
+            {
+              "term": "kepada",
+              "en": "of / to"
+            },
+            {
+              "term": "bapa",
+              "en": "father"
+            },
+            {
+              "term": "huruf",
+              "en": "letter"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Pemanas minda: ingat apa yang kamu sudah tahu.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa1",
+      "role": "practice",
+      "preStep": "Idea: Kisah hidup seseorang ialah sejarah juga. Rekod ialah bahan yang menyimpan maklumat, seperti sijil, kad, gambar, surat dan buku catatan. Setiap rekod menjawab soalan yang berlainan.\n\nKenapa penting: Kita mudah terlupa. Rekod membantu kita menulis kisah hidup dengan betul dan menunjukkan buktinya.\n\nContoh 1: Siva mahu tahu bila dia mula belajar piano. Langkah 1: Apakah soalannya? Bila. Langkah 2: Rekod apakah yang ada tarikh? Resit yuran kelas piano. Langkah 3: Baca tarikhnya. Resit pertama bertarikh bulan Mac, jadi dia bermula pada bulan Mac.\n\nContoh 2: Mei Ling menyusun tiga peristiwa. Kucingnya beranak selepas kucing itu tiba di rumah. Seekor anak kucing diberi kepada jiran kemudian. Langkah 1: Cari kata \"selepas\" dan \"kemudian\". Langkah 2: Susun. Kucing tiba, kucing beranak, anak kucing diberi.\n\nContoh 3: Ali berkata dia pernah naik kereta api ke Kelantan. Langkah 1: Cari rekod yang ada namanya. Langkah 2: Semak tarikh dan tempat. Tiket itu tertulis namanya dan Kelantan, jadi tiket itu menyokong kata-katanya.\n\nAwas: Jangan guna rekod milik orang lain. Rekod diri juga maklumat peribadi, jadi jangan tunjukkan nombor kad pengenalan atau alamat kepada orang yang tidak dikenali.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Ali mahu tahu tarikh lahirnya yang tepat. Rekod manakah boleh menjawab soalan ini?",
+        "options": [
+          "Gambar hari sukan",
+          "Sijil pertandingan mewarna",
+          "Sijil kelahiran",
+          "Jadual waktu kelas"
+        ],
+        "support": {
+          "audioText": "Ali mahu tahu tarikh lahirnya yang tepat. Rekod manakah boleh menjawab soalan ini?",
+          "englishGuide": "Ali wants to know the exact date he was born. Which record can answer this?",
+          "glossary": [
+            {
+              "term": "rekod",
+              "en": "record"
+            },
+            {
+              "term": "tepat",
+              "en": "exact"
+            },
+            {
+              "term": "jadual waktu",
+              "en": "timetable"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian A: rekod dan kisah hidup.",
+          "params": {
+            "scene": "teak-desk"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa2",
+      "role": "practice",
+      "preStep": "Bayangkan kad, buku atau sijil itu di hadapan kamu. Tanya: untuk apakah rekod ini dibuat?",
+      "prompt": {
+        "kind": "choice",
+        "text": "Siva membaca kad MyKid miliknya. Maklumat manakah ada pada kad itu?",
+        "options": [
+          "Makanan kegemarannya",
+          "Markah ujiannya",
+          "Nama rakan baiknya",
+          "Nama penuhnya"
+        ],
+        "support": {
+          "audioText": "Siva membaca kad MyKid miliknya. Maklumat manakah ada pada kad itu?",
+          "englishGuide": "Siva is reading his MyKid card. Which information is on the card?",
+          "glossary": [
+            {
+              "term": "maklumat",
+              "en": "information"
+            },
+            {
+              "term": "kad",
+              "en": "card"
+            },
+            {
+              "term": "kegemaran",
+              "en": "favourite"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian A: rekod dan kisah hidup.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa3",
+      "role": "practice",
+      "preStep": "Tahun lahir ialah titik mula. Pada tahun lahir, umur ialah sifar. Kira ke hadapan setahun demi setahun.",
+      "prompt": {
+        "kind": "text",
+        "text": "Aisyah lahir pada tahun 2017. Dia menerima basikal pada hari dia genap berumur 5 tahun. Tahun berapakah dia menerima basikal itu? Taip tahun sahaja.",
+        "support": {
+          "audioText": "Aisyah lahir pada tahun 2017. Dia menerima basikal pada hari dia genap berumur 5 tahun. Tahun berapakah dia menerima basikal itu? Taip tahun sahaja.",
+          "englishGuide": "Aisyah was born in 2017. She got a bicycle on the day she turned 5. In which year did she get the bicycle? Type the year only.",
+          "glossary": [
+            {
+              "term": "lahir",
+              "en": "born"
+            },
+            {
+              "term": "genap berumur",
+              "en": "to turn (an age)"
+            },
+            {
+              "term": "menerima",
+              "en": "to receive"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian A: rekod dan kisah hidup.",
+          "params": {
+            "scene": "teak-desk"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa4",
+      "role": "practice",
+      "preStep": "Cari kata \"sebelum\" dan \"selepas\". Ayat yang ditulis dahulu tidak semestinya peristiwa yang berlaku dahulu.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Siva menyertai pertandingan renang selepas masuk tadika. Dia belajar berenang sebelum masuk tadika. Apakah urutan yang betul, bermula dengan yang paling awal?",
+        "options": [
+          "Berenang → tadika → pertandingan",
+          "Pertandingan → tadika → berenang",
+          "Tadika → berenang → pertandingan",
+          "Berenang → pertandingan → tadika"
+        ],
+        "support": {
+          "audioText": "Siva menyertai pertandingan renang selepas masuk tadika. Dia belajar berenang sebelum masuk tadika. Apakah urutan yang betul, bermula dengan yang paling awal?",
+          "englishGuide": "Siva joined a swimming competition after starting kindergarten. He learned to swim before starting kindergarten. What is the correct order, from the earliest?",
+          "glossary": [
+            {
+              "term": "urutan",
+              "en": "order"
+            },
+            {
+              "term": "sebelum",
+              "en": "before"
+            },
+            {
+              "term": "selepas",
+              "en": "after"
+            },
+            {
+              "term": "pertandingan",
+              "en": "competition"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian A: rekod dan kisah hidup.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa5",
+      "role": "practice",
+      "preStep": "Bukti yang kuat mesti tentang orang itu sendiri dan tentang perkara yang dikatakannya. Semak nama, tarikh dan tempat.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Siva berkata, \"Saya pernah memenangi pertandingan melukis.\" Bukti manakah menyokong kata-katanya?",
+        "options": [
+          "Kotak pensel warna Siva",
+          "Sijil pemenang atas nama Siva",
+          "Sijil pemenang milik kakaknya",
+          "Lukisan tanpa nama dan tarikh"
+        ],
+        "support": {
+          "audioText": "Siva berkata, \"Saya pernah memenangi pertandingan melukis.\" Bukti manakah menyokong kata-katanya?",
+          "englishGuide": "Siva said, \"I once won a drawing competition.\" Which evidence supports what he said?",
+          "glossary": [
+            {
+              "term": "bukti",
+              "en": "evidence"
+            },
+            {
+              "term": "menyokong",
+              "en": "to support"
+            },
+            {
+              "term": "pertandingan",
+              "en": "competition"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian A: rekod dan kisah hidup.",
+          "params": {
+            "scene": "teak-desk"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa6",
+      "role": "practice",
+      "preStep": "Ingatan boleh tersilap, walaupun kita berasa yakin. Apabila ingatan dan rekod berbeza, bandingkan sebab kita mempercayai setiap satu.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Ali ingat dia melawat zoo pada bulan Jun. Tarikh pada tiket masuknya ialah bulan September. Bulan manakah patut ditulisnya dalam kisah hidupnya?",
+        "options": [
+          "Jun, kerana dia sendiri pergi ke situ",
+          "Jun, kerana dia berasa sangat yakin",
+          "September, mengikut tarikh tiket",
+          "Ogos, kerana bulan itu di tengah"
+        ],
+        "support": {
+          "audioText": "Ali ingat dia melawat zoo pada bulan Jun. Tarikh pada tiket masuknya ialah bulan September. Bulan manakah patut ditulisnya dalam kisah hidupnya?",
+          "englishGuide": "Ali remembers visiting the zoo in June. The date on the entrance ticket is in September. Which month should he write in his life story?",
+          "glossary": [
+            {
+              "term": "ingat",
+              "en": "to remember"
+            },
+            {
+              "term": "tarikh",
+              "en": "date"
+            },
+            {
+              "term": "kisah hidup",
+              "en": "life story"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian A: rekod dan kisah hidup.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb1",
+      "role": "practice",
+      "preStep": "Idea: Keluarga asas ialah ibu bapa bersama anak-anak mereka. Keluarga kembangan ialah keluarga asas yang tinggal bersama saudara lain. Ini hanya nama bagi susunan keluarga. Ada banyak susunan lain juga, dan semuanya keluarga.\n\nKenapa penting: Apabila kita tahu hubungan antara ahli keluarga, kita boleh membaca salasilah. Salasilah ialah carta atau catatan yang menunjukkan siapa anak siapa.\n\nContoh 1: Ali tinggal bersama ibu, bapa, abang dan isteri abangnya. Langkah 1: Cari ibu bapa dan anak-anak. Langkah 2: Cari saudara lain. Isteri abangnya ialah kakak ipar, jadi ini keluarga kembangan.\n\nContoh 2: Puan Lim ialah kakak kepada bapa Mei Ling. Apakah hubungan Mei Ling dengan Puan Lim? Langkah 1: Mula dengan Mei Ling. Langkah 2: Naik kepada bapanya. Langkah 3: Pergi ke sisi, kepada kakak bapanya. Bagi Puan Lim, Mei Ling ialah anak saudara.\n\nContoh 3: Encik Daud dan abangnya berada dalam generasi yang sama. Anak-anak mereka ialah generasi yang berikutnya. Generasi berubah apabila kita bergerak daripada ibu bapa kepada anak.\n\nAwas: Jangan bergantung pada panggilan sahaja. Setiap keluarga boleh menggunakan panggilan yang berbeza, seperti Mak Long atau Mak Ngah. Baca hubungannya: siapa anak siapa, dan siapa adik-beradik siapa.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Mei Ling tinggal bersama ibu, bapa dan abangnya. Keluarga ini dipanggil keluarga kembangan jika ____ turut tinggal bersama mereka.",
+        "options": [
+          "adik baharunya",
+          "rakan sekelasnya",
+          "jiran sebelahnya",
+          "neneknya"
+        ],
+        "support": {
+          "audioText": "Mei Ling tinggal bersama ibu, bapa dan abangnya. Keluarga ini dipanggil keluarga kembangan jika ____ turut tinggal bersama mereka.",
+          "englishGuide": "Mei Ling lives with her mother, father and older brother. This family is called a \"keluarga kembangan\" if ____ also lives with them.",
+          "glossary": [
+            {
+              "term": "tinggal bersama",
+              "en": "to live with"
+            },
+            {
+              "term": "turut",
+              "en": "also"
+            },
+            {
+              "term": "dipanggil",
+              "en": "is called"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian B: keluarga dan salasilah.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb2",
+      "role": "practice",
+      "preStep": "Jenis keluarga bukan tentang ramai atau sedikit. Tanya hubungan mereka: siapa ibu bapa, siapa anak, siapa saudara lain?",
+      "prompt": {
+        "kind": "choice",
+        "text": "Manakah keluarga kembangan?",
+        "options": [
+          "Ibu, bapa, Siva dan datuknya",
+          "Ibu, bapa, Siva dan empat orang adiknya",
+          "Ibu, bapa dan Siva",
+          "Siva dan rakan-rakannya di asrama"
+        ],
+        "support": {
+          "audioText": "Manakah keluarga kembangan?",
+          "englishGuide": "Which one is a \"keluarga kembangan\"?",
+          "glossary": [
+            {
+              "term": "ahli",
+              "en": "member"
+            },
+            {
+              "term": "asrama",
+              "en": "hostel"
+            },
+            {
+              "term": "orang",
+              "en": "person (also used for counting people)"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian B: keluarga dan salasilah.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb3",
+      "role": "practice",
+      "preStep": "Adik-beradik berada dalam generasi yang sama. Kira peringkat, bukan bilangan orang.",
+      "prompt": {
+        "kind": "text",
+        "text": "Di rumah Siva ada nenek, ibu, Siva dan adiknya. Berapakah generasi yang ada di rumah itu? Taip nombor sahaja.",
+        "support": {
+          "audioText": "Di rumah Siva ada nenek, ibu, Siva dan adiknya. Berapakah generasi yang ada di rumah itu? Taip nombor sahaja.",
+          "englishGuide": "In Siva's house there are his grandmother, his mother, Siva and his younger sibling. How many generations are there? Type the number only.",
+          "glossary": [
+            {
+              "term": "generasi",
+              "en": "generation"
+            },
+            {
+              "term": "peringkat",
+              "en": "level"
+            },
+            {
+              "term": "nombor",
+              "en": "number"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian B: keluarga dan salasilah.",
+          "params": {
+            "scene": "teak-desk"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb4",
+      "role": "practice",
+      "preStep": "Lukis garisan pendek dari ibu bapa ke bawah kepada anak. Berapa kali kamu turun? Siapakah orang di bawah itu bagi orang di atas?",
+      "prompt": {
+        "kind": "text",
+        "text": "Encik Osman ialah bapa kepada Puan Salmah. Puan Salmah ialah ibu kepada Ali. Ali ialah ____ kepada Encik Osman. Taip satu perkataan.",
+        "support": {
+          "audioText": "Encik Osman ialah bapa kepada Puan Salmah. Puan Salmah ialah ibu kepada Ali. Ali ialah ____ kepada Encik Osman. Taip satu perkataan.",
+          "englishGuide": "Encik Osman is the father of Puan Salmah. Puan Salmah is the mother of Ali. Ali is the ____ of Encik Osman. Type one Malay word.",
+          "glossary": [
+            {
+              "term": "Encik",
+              "en": "Mr"
+            },
+            {
+              "term": "Puan",
+              "en": "Mrs / Madam"
+            },
+            {
+              "term": "kepada",
+              "en": "of / to"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian B: keluarga dan salasilah.",
+          "params": {
+            "scene": "library"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb5",
+      "role": "practice",
+      "preStep": "Naik satu langkah kepada ibu bapa, pergi ke sisi kepada adik-beradik mereka, kemudian turun kepada anak.",
+      "prompt": {
+        "kind": "text",
+        "text": "Bapa Ali dan ibu Aisyah ialah adik-beradik. Apakah hubungan antara Ali dengan Aisyah? Taip satu perkataan yang bermula dengan \"se\".",
+        "support": {
+          "audioText": "Bapa Ali dan ibu Aisyah ialah adik-beradik. Apakah hubungan antara Ali dengan Aisyah? Taip satu perkataan yang bermula dengan \"se\".",
+          "englishGuide": "Ali's father and Aisyah's mother are siblings. How are Ali and Aisyah related? Type one Malay word that begins with \"se\".",
+          "glossary": [
+            {
+              "term": "hubungan",
+              "en": "relationship"
+            },
+            {
+              "term": "adik-beradik",
+              "en": "siblings"
+            },
+            {
+              "term": "bermula dengan",
+              "en": "begins with"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian B: keluarga dan salasilah.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb6",
+      "role": "practice",
+      "preStep": "Soalan yang boleh dijawab dengan \"ya\" atau \"tidak\" memberi maklumat yang sedikit. Tanya dengan sopan dan dengar dengan sabar.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Aisyah mahu menulis tentang zaman persekolahan neneknya. Soalan manakah membantu neneknya bercerita panjang tentang zaman itu?",
+        "options": [
+          "Adakah nenek pernah bersekolah?",
+          "Bagaimanakah nenek pergi ke sekolah dahulu?",
+          "Sukakah nenek akan sekolah dahulu?",
+          "Apakah yang mahu dimasak oleh nenek esok?"
+        ],
+        "support": {
+          "audioText": "Aisyah mahu menulis tentang zaman persekolahan neneknya. Soalan manakah membantu neneknya bercerita panjang tentang zaman itu?",
+          "englishGuide": "Aisyah wants to write about her grandmother's school days. Which question helps her grandmother tell a long story about that time?",
+          "glossary": [
+            {
+              "term": "zaman",
+              "en": "period; days"
+            },
+            {
+              "term": "bercerita",
+              "en": "to tell a story"
+            },
+            {
+              "term": "pernah",
+              "en": "ever; once"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Bahagian B: keluarga dan salasilah.",
+          "params": {
+            "scene": "teak-desk"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch1",
+      "role": "stretch",
+      "preStep": "Baca catatan dari belakang ke hadapan. Mula dengan kanak-kanak itu, naik kepada ibu atau bapanya, kemudian bergerak lagi.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Di belakang sekeping gambar lama tertulis: \"Ali bersama abang kepada ibunya.\" Siapakah lelaki itu kepada Ali?",
+        "options": [
+          "Abangnya",
+          "Datuknya",
+          "Bapa saudaranya",
+          "Sepupunya"
+        ],
+        "support": {
+          "audioText": "Di belakang sekeping gambar lama tertulis: \"Ali bersama abang kepada ibunya.\" Siapakah lelaki itu kepada Ali?",
+          "englishGuide": "On the back of an old photo is written: \"Ali with his mother's older brother\". How is that man related to Ali?",
+          "glossary": [
+            {
+              "term": "catatan",
+              "en": "note"
+            },
+            {
+              "term": "tertulis",
+              "en": "written"
+            },
+            {
+              "term": "lelaki",
+              "en": "man; male"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Cabaran: gabungkan Bahagian A dan Bahagian B.",
+          "params": {
+            "scene": "teak-desk"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch2",
+      "role": "stretch",
+      "preStep": "Gambar tanpa tarikh masih boleh disusun. Fikirkan siapa yang lahir lebih dahulu dalam keluarga itu.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Siva menemui tiga gambar tanpa tarikh. K: Siva semasa bayi. L: Nenek Siva semasa bayi. M: Ibu Siva semasa bayi. Apakah susunan yang betul, bermula dengan yang paling lama?",
+        "options": [
+          "K → M → L",
+          "K → L → M",
+          "M → L → K",
+          "L → M → K"
+        ],
+        "support": {
+          "audioText": "Siva menemui tiga gambar tanpa tarikh. K: Siva semasa bayi. L: Nenek Siva semasa bayi. M: Ibu Siva semasa bayi. Apakah susunan yang betul, bermula dengan yang paling lama?",
+          "englishGuide": "Siva finds three photos with no dates. K: Siva as a baby with his mother. L: his grandmother as a baby. M: his mother as a baby. What is the correct order, from the earliest?",
+          "glossary": [
+            {
+              "term": "tanpa",
+              "en": "without"
+            },
+            {
+              "term": "sekeping",
+              "en": "a piece of (photo)"
+            },
+            {
+              "term": "susunan",
+              "en": "order"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Cabaran: gabungkan Bahagian A dan Bahagian B.",
+          "params": {
+            "scene": "teak-desk"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch3",
+      "role": "stretch",
+      "preStep": "Satu rekod hanya membuktikan apa yang benar-benar tercatat atau yang pasti benar daripadanya. Jangan tambah cerita.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Salasilah mencatat: \"Encik Wong ialah bapa kepada Puan Lee. Puan Lee ialah ibu kepada Mei Ling.\" Pernyataan manakah dibuktikan oleh rekod ini?",
+        "options": [
+          "Encik Wong ialah datuk Mei Ling",
+          "Encik Wong tinggal bersama Mei Ling",
+          "Encik Wong pandai bercerita",
+          "Encik Wong ialah ahli keluarga paling tua"
+        ],
+        "support": {
+          "audioText": "Salasilah mencatat: \"Encik Wong ialah bapa kepada Puan Lee. Puan Lee ialah ibu kepada Mei Ling.\" Pernyataan manakah dibuktikan oleh rekod ini?",
+          "englishGuide": "A family tree says: \"Encik Wong is the father of Puan Lee. Puan Lee is the mother of Mei Ling.\" Which statement is proved by this record?",
+          "glossary": [
+            {
+              "term": "salasilah",
+              "en": "family tree"
+            },
+            {
+              "term": "dibuktikan",
+              "en": "proved"
+            },
+            {
+              "term": "pernyataan",
+              "en": "statement"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Cabaran: gabungkan Bahagian A dan Bahagian B.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz1",
+      "role": "transfer",
+      "preStep": "Untuk menunjukkan perubahan, kita perlu membandingkan masa yang berlainan bagi orang yang sama.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Dalam pameran kelas, Siva mahu menunjukkan bahawa dia bertambah tinggi sejak Tahun 1. Bahan manakah dapat menunjukkan perubahan itu?",
+        "options": [
+          "Catatan tingginya pada hari ini",
+          "Catatan tingginya setiap tahun",
+          "Catatan tinggi abangnya",
+          "Kasut sukannya yang baharu"
+        ],
+        "support": {
+          "audioText": "Dalam pameran kelas, Siva mahu menunjukkan bahawa dia bertambah tinggi sejak Tahun 1. Bahan manakah dapat menunjukkan perubahan itu?",
+          "englishGuide": "Siva wants to show at a class exhibition that he has grown taller since Year 1. Which item can show this change?",
+          "glossary": [
+            {
+              "term": "pameran",
+              "en": "exhibition"
+            },
+            {
+              "term": "perubahan",
+              "en": "change"
+            },
+            {
+              "term": "bahan",
+              "en": "item; material"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Kuiz: gunakan ilmu ini dalam situasi harian.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz2",
+      "role": "transfer",
+      "preStep": "Lukis tiga baris: orang yang paling tua, anak-anaknya, kemudian anak kepada anak-anaknya. Kira baris yang ditanya sahaja.",
+      "prompt": {
+        "kind": "text",
+        "text": "Puan Halimah ada dua orang anak, iaitu Encik Zaki dan Puan Lina. Encik Zaki ada tiga orang anak. Puan Lina ada dua orang anak. Berapakah bilangan cucu Puan Halimah? Taip nombor sahaja.",
+        "support": {
+          "audioText": "Puan Halimah ada dua orang anak, iaitu Encik Zaki dan Puan Lina. Encik Zaki ada tiga orang anak. Puan Lina ada dua orang anak. Berapakah bilangan cucu Puan Halimah? Taip nombor sahaja.",
+          "englishGuide": "Puan Halimah has two children, Encik Zaki and Puan Lina. Encik Zaki has three children. Puan Lina has two children. How many grandchildren does Puan Halimah have? Type the number only.",
+          "glossary": [
+            {
+              "term": "iaitu",
+              "en": "namely"
+            },
+            {
+              "term": "berapakah",
+              "en": "how many"
+            },
+            {
+              "term": "nombor",
+              "en": "number"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Kuiz: gunakan ilmu ini dalam situasi harian.",
+          "params": {
+            "scene": "teak-desk"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz3",
+      "role": "transfer",
+      "preStep": "Bahan lama mudah rosak. Fikirkan apa yang akan berlaku kepada kertas itu selepas beberapa tahun.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Siva menemui gambar lama keluarganya yang mula pudar. Bagaimanakah dia boleh menjaganya?",
+        "options": [
+          "Jemur di bawah cahaya matahari",
+          "Lap dengan kain yang basah",
+          "Simpan di dalam album yang kering",
+          "Tampal dengan gam pada dinding"
+        ],
+        "support": {
+          "audioText": "Siva menemui gambar lama keluarganya yang mula pudar. Bagaimanakah dia boleh menjaganya?",
+          "englishGuide": "Siva finds an old family photo that is starting to fade. How can he look after it?",
+          "glossary": [
+            {
+              "term": "pudar",
+              "en": "to fade"
+            },
+            {
+              "term": "menjaga",
+              "en": "to look after"
+            },
+            {
+              "term": "tahan lama",
+              "en": "to last long"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Kuiz: gunakan ilmu ini dalam situasi harian.",
+          "params": {
+            "scene": "teak-desk"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz4",
+      "role": "transfer",
+      "preStep": "Catatan gambar yang lengkap menjawab tiga soalan: siapa, di mana dan bila.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Ali menulis catatan di belakang gambar keluarga. Catatan manakah memberitahu siapa, di mana dan bila?",
+        "options": [
+          "Datuk dan ibu sedang tersenyum",
+          "Di Kuantan pada tahun 1988",
+          "Gambar yang sangat cantik",
+          "Datuk dan ibu, Kuantan, 1988"
+        ],
+        "support": {
+          "audioText": "Ali menulis catatan di belakang gambar keluarga. Catatan manakah memberitahu siapa, di mana dan bila?",
+          "englishGuide": "Ali writes a note on the back of a family photo. Which note tells us who, where and when?",
+          "glossary": [
+            {
+              "term": "catatan",
+              "en": "note"
+            },
+            {
+              "term": "di mana",
+              "en": "where"
+            },
+            {
+              "term": "bila",
+              "en": "when"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Kuiz: gunakan ilmu ini dalam situasi harian.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "tb1",
+      "role": "transfer",
+      "preStep": "Bayangkan kamu sedang mengajar rakan yang belum pernah melihat salasilah. Gunakan keluarga rekaan, bukan keluarga kamu sendiri.",
+      "prompt": {
+        "kind": "reflection",
+        "text": "Terangkan dengan perkataan sendiri cara membina salasilah bagi sebuah keluarga rekaan, dan cara menyemak bahawa maklumatnya betul.",
+        "clarification": "Dalam bahasa mudah: reka satu keluarga, misalnya keluarga dalam buku cerita. Terangkan siapa yang ditulis dahulu dan cara menyambung garisan. Kemudian sebut satu rekod yang boleh dijadikan bukti. Jangan tulis maklumat keluarga kamu sendiri.",
+        "support": {
+          "audioText": "Terangkan dengan perkataan sendiri cara membina salasilah bagi sebuah keluarga rekaan, dan cara menyemak bahawa maklumatnya betul.",
+          "englishGuide": "Explain in your own words how to build a family tree for a made-up family, and how to check that the information is correct.",
+          "glossary": [
+            {
+              "term": "terangkan",
+              "en": "explain"
+            },
+            {
+              "term": "salasilah",
+              "en": "family tree"
+            },
+            {
+              "term": "keluarga rekaan",
+              "en": "made-up family"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Ajar semula: terangkan dengan perkataan kamu sendiri.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "rv1",
+      "role": "retention",
+      "preStep": "Ingat semula cara mendapatkan maklumat, dan cara memastikan maklumat itu betul.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Mei Ling mahu menulis sejarah keluarganya dengan betul. Apakah yang patut dibuatnya?",
+        "options": [
+          "Bertanya kepada saudara yang lebih tua dan menyemak rekod",
+          "Mencipta cerita supaya lebih menarik dibaca",
+          "Menyalin salasilah daripada buku cerita",
+          "Menulis semua yang diingatnya tanpa semakan"
+        ],
+        "support": {
+          "audioText": "Mei Ling mahu menulis sejarah keluarganya dengan betul. Apakah yang patut dibuatnya?",
+          "englishGuide": "Mei Ling wants to write a true history of her family. What should she do?",
+          "glossary": [
+            {
+              "term": "sejarah keluarga",
+              "en": "family history"
+            },
+            {
+              "term": "betul",
+              "en": "correct"
+            },
+            {
+              "term": "semak",
+              "en": "to check"
+            }
+          ]
+        },
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Ulang kaji: ingat semula kedua-dua bahagian.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    }
+  ]
+}

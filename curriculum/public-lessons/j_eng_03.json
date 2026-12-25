@@ -1,0 +1,513 @@
+{
+  "lessonId": "j_eng_03",
+  "version": 1,
+  "curriculum": "KSSR Semakan",
+  "edition": "KSSR Semakan CEFR Get Smart Plus 4",
+  "yearLevel": "Standard 4",
+  "subject": "English",
+  "language": "en",
+  "spCode": "KSSR Semakan BI Year 4 (SP not confirmed)",
+  "textbookRef": "Get Smart Plus 4 Student's Book Module 2: My week (contents page only; pages not checked)",
+  "title": "Module 2: School Subjects and How Often",
+  "ui": {
+    "textSize": "large",
+    "motion": "system"
+  },
+  "widgets": [
+    {
+      "id": "sentence-character-card",
+      "params": {
+        "language": "en",
+        "segments": [
+          "favourite subject",
+          "because + reason",
+          "How often …?",
+          "… a week"
+        ]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "wu1",
+      "role": "diagnostic",
+      "preStep": "A school subject is something you learn about in lessons, such as PE or Bahasa Melayu.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Which word names a school subject?",
+        "options": [
+          "Classroom",
+          "Art",
+          "Teacher",
+          "Monday"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Warm-up: remember what you already know.",
+          "params": {
+            "scene": "teak-desk"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "wu2",
+      "role": "diagnostic",
+      "preStep": "Think about what pupils do in a lesson. The action words tell you which subject it is.",
+      "prompt": {
+        "kind": "text",
+        "text": "In this lesson, we add, subtract, multiply and divide. Which school subject is it? Type its name.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Warm-up: remember what you already know.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "wu3",
+      "role": "diagnostic",
+      "preStep": "The days of the week always come in the same order. When you count from a day to a later day, count the first day and the last day too.",
+      "prompt": {
+        "kind": "text",
+        "text": "A book fair is open from Monday to Friday. On how many days is it open? Type a number.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Warm-up: remember what you already know.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa1",
+      "role": "practice",
+      "preStep": "The idea: School subjects are the things we learn in lessons. To ask about a friend's top choice, say \"What's your favourite subject?\" The answer names a subject. A good answer also gives a reason with \"because\".\n\nWhy it matters: This is an easy way to start talking to a new classmate, and a reason keeps the talk going.\n\nExample 1: Farid asks Hana, \"What's your favourite subject?\" Step 1: The question wants a subject, so Hana names it: \"My favourite subject is BM.\" Step 2: She adds a reason: \"because I like reading stories.\" Now she has a full answer: \"My favourite subject is BM because I like reading stories.\"\n\nExample 2: Read Kumar's timetable. \"Monday: BM, RBT. Thursday: English, PE.\" When does Kumar have RBT? Step 1: Find RBT. Step 2: Go back to the start of that line. The line begins with Monday, so Kumar has RBT on Monday.\n\nExample 3: What does Kumar have on Thursday? Step 1: Find the day first. Step 2: Read only that line. He has English and PE.\n\nWatch out: Listen to what the question wants. If a friend asks for your favourite subject, do not answer with a day, a teacher or just \"yes\".",
+      "prompt": {
+        "kind": "choice",
+        "text": "Siva asks a friend, \"What's your favourite subject?\" Which answer fits his question?",
+        "options": [
+          "It's on Tuesday, in the lab.",
+          "It's Miss Lim. She is kind.",
+          "It's Science. I love magnets.",
+          "Yes, I do. I like it a lot."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: use the Quick Rule one step at a time.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa2",
+      "role": "practice",
+      "preStep": "Tip: close your eyes and picture the lesson. What do the pupils hold? Where are they?",
+      "prompt": {
+        "kind": "choice",
+        "text": "What do pupils do in an Art lesson?",
+        "options": [
+          "They add and subtract numbers.",
+          "They run races on the field.",
+          "They learn how plants grow.",
+          "They draw and paint."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: use the Quick Rule one step at a time.",
+          "params": {
+            "scene": "teak-desk"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa3",
+      "role": "practice",
+      "preStep": "Tip: a reason answers the question \"Why?\" Look for the joining word that brings a reason.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Aisyah wants to say why Science is her favourite subject. Which sentence gives a reason?",
+        "options": [
+          "I like it on Monday and Friday.",
+          "I like it because we do experiments.",
+          "I like it, but I have homework.",
+          "I like it and I like Art too."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: use the Quick Rule one step at a time.",
+          "params": {
+            "scene": "library"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa4",
+      "role": "practice",
+      "preStep": "Tip: you stop saying \"I\" and talk about one other person. What happens to the end of the verb?",
+      "prompt": {
+        "kind": "text",
+        "text": "Ali says, \"I like Music.\" Tell a friend about Ali: \"Ali ____ Music.\" Use the same verb. Type one word.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: use the Quick Rule one step at a time.",
+          "params": {
+            "scene": "canteen"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa5",
+      "role": "practice",
+      "preStep": "Tip: each line starts with a day. Put your finger on the day and read only that line.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Siva's timetable. Monday: Maths, Art. Tuesday: Science, PE. Wednesday: English, Music. Which sentence is true?",
+        "options": [
+          "He has Art on Tuesday.",
+          "He has Music on Tuesday.",
+          "He has PE on Tuesday.",
+          "He has Science on Monday."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: use the Quick Rule one step at a time.",
+          "params": {
+            "scene": "teak-desk"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pa6",
+      "role": "practice",
+      "preStep": "Tip: there are two clues. The day gives you a few subjects, and the hobby tells you which of them it is.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Ali's timetable. Monday: Maths, Music. Tuesday: Art, BM. Wednesday: PE, Science. Ali says, \"My favourite subject is on Tuesday. I love painting.\" Which sentence is true?",
+        "options": [
+          "His favourite subject is BM.",
+          "His favourite subject is Art.",
+          "His favourite subject is Music.",
+          "His favourite subject is Science."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part A: use the Quick Rule one step at a time.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb1",
+      "role": "practice",
+      "preStep": "The idea: \"How often\" asks how many times something happens. Make the question like this: How often + do or does + who + plain verb. For the answer, count the days. 1 time is \"once\" and 2 times is \"twice\". After that, say the number and \"times\", as in \"three times\". Then add \"a week\".\n\nWhy it matters: You can tell friends about your lessons, your hobbies and your housework.\n\nExample 1: Hana borrows comics on Monday and Thursday. Step 1: Count the days: there are 2. Step 2: Put the counting words at the end: \"Hana borrows comics twice a week.\" \"Two times a week\" is also correct.\n\nExample 2: Now make the question about Hana. Step 1: Hana is one person, so use \"does\". Step 2: Keep the verb plain: \"How often does Hana borrow comics?\"\n\nExample 3: Kumar drinks milk on all 7 days, so he drinks it \"every day\". He goes to school from Monday to Friday only, so that is \"every school day\".\n\nWatch out: Do not put the counting words between the verb and the thing. \"Hana borrows twice a week comics\" is wrong. Say what Hana does first, and then say how often.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Mei Ling wants to know about Ali's PE lessons. Which question is correct?",
+        "options": [
+          "How often Ali has PE?",
+          "How often does Ali has PE?",
+          "How often do Ali have PE?",
+          "How often does Ali have PE?"
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: use the new idea step by step.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb2",
+      "role": "practice",
+      "preStep": "Tip: read all the school days. Count only the days with the right subject, then turn the number into counting words.",
+      "prompt": {
+        "kind": "text",
+        "text": "Siva's school week. Monday: PE. Tuesday: Art. Wednesday: Music. Thursday: PE. Friday: Maths. Finish the sentence: \"Siva has PE ____ a week.\" Type the missing word or words. Use letters, not numbers.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: use the new idea step by step.",
+          "params": {
+            "scene": "teak-desk"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb3",
+      "role": "practice",
+      "preStep": "Tip: say who, then the action, then the thing. Leave the counting words until last.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Ali tells his aunt about his Art lessons. Which sentence is correct?",
+        "options": [
+          "I have twice a week Art.",
+          "I have Art twice a week.",
+          "I twice a week have Art.",
+          "I have Art a week twice."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: use the new idea step by step.",
+          "params": {
+            "scene": "library"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb4",
+      "role": "practice",
+      "preStep": "Tip: check the weekend first. Does the action happen on Saturday and Sunday too?",
+      "prompt": {
+        "kind": "choice",
+        "text": "Mei Ling has English lessons from Monday to Friday. She has no lessons on Saturday and Sunday. Which sentence is true?",
+        "options": [
+          "She has English lessons every day, even on Sunday.",
+          "She has English lessons four times a week.",
+          "She has English lessons only on Monday.",
+          "She has English lessons every school day."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: use the new idea step by step.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb5",
+      "role": "practice",
+      "preStep": "Tip: ask \"Who?\", then \"Does what?\", then \"How often?\" Type every part, and do not add new words.",
+      "prompt": {
+        "kind": "text",
+        "text": "Put the parts in order: [twice a week] [lunch] [Aisyah] [cooks]. Type the whole sentence.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: use the new idea step by step.",
+          "params": {
+            "scene": "habit-loop"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "pb6",
+      "role": "practice",
+      "preStep": "Tip: \"has to\" means it is this person's job. \"Doesn't have to\" means it is not. Find the name first, then count the days.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Housework list for each week. Ali: set the table on Monday and Thursday. Aisyah: water the garden on Sunday. Which sentence is true?",
+        "options": [
+          "Ali has to set the table twice a week.",
+          "Ali doesn't have to set the table.",
+          "Aisyah has to water the garden twice a week.",
+          "Ali has to set the table once a week."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Part B: use the new idea step by step.",
+          "params": {
+            "scene": "library"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch1",
+      "role": "stretch",
+      "preStep": "Check two things in each choice: is the question built correctly, and does the answer match the timetable?",
+      "prompt": {
+        "kind": "choice",
+        "text": "Siva's school week. Monday: Art, PE. Tuesday: Maths, BM. Wednesday: PE, Music. Thursday: BM, Science. Friday: Maths, PE. In which choice are the question and the answer both correct?",
+        "options": [
+          "How often does Siva have Art? Twice a week.",
+          "How often does Siva has BM? Twice a week.",
+          "How often does Siva have PE? Three times a week.",
+          "How often do Siva have Music? Once a week."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Challenge: put both parts of the chapter together.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch2",
+      "role": "stretch",
+      "preStep": "The answer is given, and you make the question. Choose the helper that fits the person. What does it do to the main verb?",
+      "prompt": {
+        "kind": "text",
+        "text": "Read the answer: \"Siva has Science three times a week.\" Write the question for it. Start with \"How often\". Type the whole question.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Challenge: put both parts of the chapter together.",
+          "params": {
+            "scene": "komsas-poem"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "ch3",
+      "role": "stretch",
+      "preStep": "First find the days with the favourite subject. Then test each sentence: check the days and the counting words.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Mei Ling's favourite subject is Music. Monday: Music, Maths. Tuesday: BM, PE. Wednesday: Science, Music. Thursday: BM, Art. Friday: English, PE. She has to bring her recorder only on days with Music. Which sentence is true?",
+        "options": [
+          "She has to bring it on Tuesday.",
+          "She has to bring it twice a week.",
+          "She doesn't have to bring it on Monday.",
+          "She has to bring it once a week."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Challenge: put both parts of the chapter together.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz1",
+      "role": "transfer",
+      "preStep": "Quick Rule: find the name of the group on the notice, count its days, then check the sentence.",
+      "prompt": {
+        "kind": "choice",
+        "text": "A notice at a sports centre says: \"Every week: Swimming class: Tuesday and Saturday. Chess class: Sunday. Dance class: Monday, Wednesday and Friday.\" Which sentence is true?",
+        "options": [
+          "The swimming class meets three times a week.",
+          "The dance class meets every day.",
+          "The chess class meets once a week.",
+          "The chess class meets on Saturday."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Chapter quiz: show what you learned today.",
+          "params": {
+            "scene": "canteen"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz2",
+      "role": "transfer",
+      "preStep": "Quick Rule: count the day names, then write the counting words that go before \"a week\".",
+      "prompt": {
+        "kind": "text",
+        "text": "Mei Ling writes, \"Every week I ride my bicycle on Monday, Tuesday, Thursday and Sunday.\" Tell her coach: \"Mei Ling rides her bicycle ____ a week.\" Type the missing words.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Chapter quiz: show what you learned today.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz3",
+      "role": "transfer",
+      "preStep": "Quick Rule: \"How often\" wants to know how many times. A good answer also matches the facts.",
+      "prompt": {
+        "kind": "choice",
+        "text": "A new classmate asks, \"How often do we have PE?\" The class has PE on Tuesday only. Which answer is correct?",
+        "options": [
+          "Yes, we do. It is fun.",
+          "We have it with Mr Raj, in the hall.",
+          "We have it three times a week.",
+          "We have it once a week."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Chapter quiz: show what you learned today.",
+          "params": {
+            "scene": "school"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "qz4",
+      "role": "transfer",
+      "preStep": "Quick Rule: read the message, then go back and check each sentence with the words in the message.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Raju writes: \"My favourite subject is Science because I love animals. I have Science on Monday, Wednesday and Thursday. Every week I have to do Science homework on Thursday only.\" Which sentence is true?",
+        "options": [
+          "He has to do Science homework once a week.",
+          "He has Science lessons twice a week.",
+          "He doesn't have to do Science homework.",
+          "He likes Science because it is easy."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Chapter quiz: show what you learned today.",
+          "params": {
+            "scene": "komsas-poem"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "tb1",
+      "role": "transfer",
+      "preStep": "Think about the whole chapter: subjects, reasons, timetables and how many times things happen.",
+      "prompt": {
+        "kind": "reflection",
+        "text": "Explain in your own words how to tell a new friend about your favourite subject and how often you have it.",
+        "clarification": "Name the subject and give a reason. Then count the days on your timetable and say how many times a week you have it.",
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Teach-back: explain it in your own words.",
+          "params": {
+            "scene": "classroom"
+          }
+        }
+      }
+    },
+    {
+      "questionId": "rv1",
+      "role": "retention",
+      "preStep": "Remember: count the days, check the verb, and check where the counting words go.",
+      "prompt": {
+        "kind": "choice",
+        "text": "Aisyah's favourite subject is History. Every week she has it on Tuesday and Friday only. Which sentence is true and correct?",
+        "options": [
+          "She has twice a week History.",
+          "She has History twice a week.",
+          "She has History once a week.",
+          "She have History twice a week."
+        ],
+        "visual": {
+          "kind": "context-scene",
+          "caption": "Review: what do you still remember?",
+          "params": {
+            "scene": "library"
+          }
+        }
+      }
+    }
+  ]
+}

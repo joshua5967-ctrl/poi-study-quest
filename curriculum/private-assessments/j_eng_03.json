@@ -1,0 +1,2816 @@
+{
+  "lessonId": "j_eng_03",
+  "version": 1,
+  "language": "en",
+  "skillId": "kssr_y4_eng_module2_subjects_how_often",
+  "prerequisite": {
+    "foundationCard": "Read a timetable slowly, line by line, and match each day with its lessons. To say how often something happens, touch and count the days before you write. Then read your whole sentence aloud and check the order of the words."
+  },
+  "mastery": {
+    "maxRescueCycles": 2,
+    "reviewDays": [
+      3,
+      7,
+      14
+    ],
+    "requireTransfer": true,
+    "xpPerIndependentCorrect": 25
+  },
+  "questions": [
+    {
+      "questionId": "wu1",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "Art"
+      ],
+      "tutorNote": {
+        "rationale": "Checks that the child can tell a school subject from a person, a place or a day.",
+        "source": "Get Smart Plus 4 Student's Book Module 2: My week (contents page only; pages not checked)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "a_place",
+          "match": [
+            "Classroom"
+          ],
+          "hint": "That is a place at school. A subject is something you learn about, not somewhere you go."
+        },
+        {
+          "misconceptionId": "a_person",
+          "match": [
+            "Teacher"
+          ],
+          "hint": "That is a person at school. A subject is something you learn about."
+        },
+        {
+          "misconceptionId": "a_day",
+          "match": [
+            "Monday"
+          ],
+          "hint": "That is a day of the week. Lessons happen on it, but nobody studies it as a subject."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Say to yourself: \"Today I have a lesson in ...\" Which choice can finish it?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah makes a list of the subjects she learns at school. Which one can go on her list?",
+            "options": [
+              "Tuesday",
+              "Canteen",
+              "Headmaster",
+              "History"
+            ]
+          },
+          "acceptedAnswers": [
+            "History"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "a_place",
+              "match": [
+                "Canteen"
+              ]
+            },
+            {
+              "misconceptionId": "a_person",
+              "match": [
+                "Headmaster"
+              ]
+            },
+            {
+              "misconceptionId": "a_day",
+              "match": [
+                "Tuesday"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva makes a card for each of his school subjects. Which name can he write on a card?",
+            "options": [
+              "Moral Education",
+              "Class Monitor",
+              "Football Field",
+              "Saturday"
+            ]
+          },
+          "acceptedAnswers": [
+            "Moral Education"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "a_place",
+              "match": [
+                "Football Field"
+              ]
+            },
+            {
+              "misconceptionId": "a_person",
+              "match": [
+                "Class Monitor"
+              ]
+            },
+            {
+              "misconceptionId": "a_day",
+              "match": [
+                "Saturday"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "wu2",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "Maths",
+        "Math",
+        "Mathematics",
+        "Matematik",
+        "Mathematics.",
+        "Math.",
+        "Maths.",
+        "Maths class",
+        "Maths lesson",
+        "it is Maths",
+        "it's Maths",
+        "it’s Maths"
+      ],
+      "tutorNote": {
+        "rationale": "Checks that the child knows the English names of common school subjects.",
+        "source": "Get Smart Plus 4 Student's Book Module 2: My week (contents page only; pages not checked)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "other_subject",
+          "match": [
+            "Science",
+            "Art",
+            "English"
+          ],
+          "hint": "That is a school subject, but pupils do different things in it. Read the action words again."
+        },
+        {
+          "misconceptionId": "not_subject",
+          "match": [
+            "numbers",
+            "calculator"
+          ],
+          "hint": "That is something from the lesson. We want the name of the subject on your timetable."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Picture the lesson. What are the pupils doing, and what is on their desks?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu2_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "In this lesson, we sing songs and learn to play the recorder. Which school subject is it? Type its name."
+          },
+          "acceptedAnswers": [
+            "Music",
+            "Music Education",
+            "Muzik",
+            "Pendidikan Muzik",
+            "Music Education.",
+            "Music.",
+            "Music class",
+            "Music lesson",
+            "it is Music",
+            "it's Music",
+            "it’s Music"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "other_subject",
+              "match": [
+                "Art",
+                "PE",
+                "English"
+              ]
+            },
+            {
+              "misconceptionId": "not_subject",
+              "match": [
+                "singing",
+                "recorder"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu2_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "In this lesson, we do experiments and learn about plants, animals and magnets. Which school subject is it? Type its name."
+          },
+          "acceptedAnswers": [
+            "Science",
+            "Sains",
+            "Science subject",
+            "Science.",
+            "Science class",
+            "Science lesson",
+            "it is Science",
+            "it's Science",
+            "it’s Science"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "other_subject",
+              "match": [
+                "Maths",
+                "Art",
+                "History"
+              ]
+            },
+            {
+              "misconceptionId": "not_subject",
+              "match": [
+                "experiments",
+                "magnets"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "wu3",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "5",
+        "five",
+        "5 days",
+        "five days",
+        "5.",
+        "five.",
+        "on five days",
+        "on 5 days",
+        "five days a week",
+        "5 days a week"
+      ],
+      "tutorNote": {
+        "rationale": "Checks that the child can count the days from one day to another, which the chapter needs later.",
+        "source": "Get Smart Plus 4 Student's Book Module 2: My week (contents page only; pages not checked)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "missed_ends",
+          "match": [
+            "4",
+            "four",
+            "3"
+          ],
+          "hint": "Some days are missing. Did you count the first day and the last day as well?"
+        },
+        {
+          "misconceptionId": "whole_week",
+          "match": [
+            "7",
+            "seven"
+          ],
+          "hint": "That is a whole week. Stop at the last day in the question."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Say the days aloud from the first day to the last day, and put up a finger for each."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu3_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Mei Ling stays with her aunt from Tuesday to Friday. On how many days is she there? Type a number."
+          },
+          "acceptedAnswers": [
+            "4",
+            "four",
+            "4 days",
+            "four days",
+            "4.",
+            "four.",
+            "on four days",
+            "on 4 days",
+            "four days a week",
+            "4 days a week"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "missed_ends",
+              "match": [
+                "3",
+                "three",
+                "2"
+              ]
+            },
+            {
+              "misconceptionId": "whole_week",
+              "match": [
+                "7",
+                "seven"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu3_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "A sports camp runs from Monday to Saturday. On how many days can Ali go to it? Type a number."
+          },
+          "acceptedAnswers": [
+            "6",
+            "six",
+            "6 days",
+            "six days",
+            "6.",
+            "six.",
+            "on six days",
+            "on 6 days",
+            "six days a week",
+            "6 days a week"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "missed_ends",
+              "match": [
+                "5",
+                "five",
+                "4"
+              ]
+            },
+            {
+              "misconceptionId": "whole_week",
+              "match": [
+                "7",
+                "seven"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "It's Science. I love magnets."
+      ],
+      "tutorNote": {
+        "rationale": "Matches an answer to a question about a favourite subject.",
+        "source": "Get Smart Plus 4 Student's Book Module 2: My week (contents page only; pages not checked)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "gave_day",
+          "match": [
+            "It's on Tuesday, in the lab."
+          ],
+          "hint": "That answer tells when a lesson is. The question wants the name of something you learn."
+        },
+        {
+          "misconceptionId": "gave_person",
+          "match": [
+            "It's Miss Lim. She is kind."
+          ],
+          "hint": "That answer is about a person. The question wants the name of something you learn."
+        },
+        {
+          "misconceptionId": "gave_yes",
+          "match": [
+            "Yes, I do. I like it a lot."
+          ],
+          "hint": "\"Yes\" does not fit here. The friend still does not know which lesson you mean."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Look at the question again. Does it want a day, a person or something you learn?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling asks a new pupil, \"Which subject do you like best?\" Which answer fits her question?",
+            "options": [
+              "I like Music best.",
+              "Yes, I like it very much.",
+              "Mr Tan is our teacher.",
+              "We have it on Thursday."
+            ]
+          },
+          "acceptedAnswers": [
+            "I like Music best."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "gave_day",
+              "match": [
+                "We have it on Thursday."
+              ]
+            },
+            {
+              "misconceptionId": "gave_person",
+              "match": [
+                "Mr Tan is our teacher."
+              ]
+            },
+            {
+              "misconceptionId": "gave_yes",
+              "match": [
+                "Yes, I like it very much."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah asks Ali, \"What subject do you love most?\" Which answer fits her question?",
+            "options": [
+              "On Monday, in the art room.",
+              "Art. I paint at home too.",
+              "Yes, I love it so much.",
+              "My teacher, Mrs Devi."
+            ]
+          },
+          "acceptedAnswers": [
+            "Art. I paint at home too."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "gave_day",
+              "match": [
+                "On Monday, in the art room."
+              ]
+            },
+            {
+              "misconceptionId": "gave_person",
+              "match": [
+                "My teacher, Mrs Devi."
+              ]
+            },
+            {
+              "misconceptionId": "gave_yes",
+              "match": [
+                "Yes, I love it so much."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "They draw and paint."
+      ],
+      "tutorNote": {
+        "rationale": "Links a school subject to what pupils do in it.",
+        "source": "Get Smart Plus 4 Student's Book Module 2: My week (contents page only; pages not checked)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "number_lesson",
+          "match": [
+            "They add and subtract numbers."
+          ],
+          "hint": "That is what pupils do in a lesson about numbers. This subject is different."
+        },
+        {
+          "misconceptionId": "nature_lesson",
+          "match": [
+            "They learn how plants grow."
+          ],
+          "hint": "That happens in a lesson about living things and how things work. This subject is different."
+        },
+        {
+          "misconceptionId": "fun_lesson",
+          "match": [
+            "They run races on the field."
+          ],
+          "hint": "That is a fun lesson, but it has another name on the timetable."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Say the name of the subject, then ask: what do we need for this lesson?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "What do pupils do in a PE lesson?",
+            "options": [
+              "They work out sums.",
+              "They warm up and play team games.",
+              "They mix colours with a brush.",
+              "They learn what animals eat."
+            ]
+          },
+          "acceptedAnswers": [
+            "They warm up and play team games."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "number_lesson",
+              "match": [
+                "They work out sums."
+              ]
+            },
+            {
+              "misconceptionId": "nature_lesson",
+              "match": [
+                "They learn what animals eat."
+              ]
+            },
+            {
+              "misconceptionId": "fun_lesson",
+              "match": [
+                "They mix colours with a brush."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "What do pupils do in a History lesson?",
+            "options": [
+              "They sing and clap to a beat.",
+              "They test magnets.",
+              "They learn about life long ago.",
+              "They measure lines with a ruler and add them up."
+            ]
+          },
+          "acceptedAnswers": [
+            "They learn about life long ago."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "number_lesson",
+              "match": [
+                "They measure lines with a ruler and add them up."
+              ]
+            },
+            {
+              "misconceptionId": "nature_lesson",
+              "match": [
+                "They test magnets."
+              ]
+            },
+            {
+              "misconceptionId": "fun_lesson",
+              "match": [
+                "They sing and clap to a beat."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa3",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "I like it because we do experiments."
+      ],
+      "tutorNote": {
+        "rationale": "Gives a reason with \"because\".",
+        "source": "Get Smart Plus 4 Student's Book Module 2: My week (contents page only; pages not checked)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "gave_time",
+          "match": [
+            "I like it on Monday and Friday."
+          ],
+          "hint": "That sentence tells when. It does not tell why."
+        },
+        {
+          "misconceptionId": "gave_but",
+          "match": [
+            "I like it, but I have homework."
+          ],
+          "hint": "\"But\" brings something not so nice. It does not tell why you like the subject."
+        },
+        {
+          "misconceptionId": "gave_more",
+          "match": [
+            "I like it and I like Art too."
+          ],
+          "hint": "\"And\" only adds more news. Ask \"Why?\" and see if the sentence answers you."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Ask \"Why?\" after \"I like it\". Which sentence answers you?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali wants to say why PE is his favourite subject. Which sentence gives a reason?",
+            "options": [
+              "I like it, but it makes me tired.",
+              "I like it and I like Music.",
+              "I like it after lunch.",
+              "I like it because we play outside."
+            ]
+          },
+          "acceptedAnswers": [
+            "I like it because we play outside."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "gave_time",
+              "match": [
+                "I like it after lunch."
+              ]
+            },
+            {
+              "misconceptionId": "gave_but",
+              "match": [
+                "I like it, but it makes me tired."
+              ]
+            },
+            {
+              "misconceptionId": "gave_more",
+              "match": [
+                "I like it and I like Music."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva tells his mother why Maths is his favourite subject. Which sentence gives a reason?",
+            "options": [
+              "I like it because I love puzzles.",
+              "I like it every morning.",
+              "I like it, but some sums are hard.",
+              "I like it and I like RBT."
+            ]
+          },
+          "acceptedAnswers": [
+            "I like it because I love puzzles."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "gave_time",
+              "match": [
+                "I like it every morning."
+              ]
+            },
+            {
+              "misconceptionId": "gave_but",
+              "match": [
+                "I like it, but some sums are hard."
+              ]
+            },
+            {
+              "misconceptionId": "gave_more",
+              "match": [
+                "I like it and I like RBT."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa4",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "likes",
+        "likes.",
+        "likes Music",
+        "likes Music.",
+        "Ali likes Music",
+        "Ali likes Music.",
+        "he likes Music",
+        "he likes Music."
+      ],
+      "tutorNote": {
+        "rationale": "Changes the verb when telling a friend what one other person likes.",
+        "source": "Get Smart Plus 4 Student's Book Module 2: My week (contents page only; pages not checked)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "copied_verb",
+          "match": [
+            "like"
+          ],
+          "hint": "You copied the verb. Now the sentence is about one other person, so the end of the verb changes."
+        },
+        {
+          "misconceptionId": "other_form",
+          "match": [
+            "is like",
+            "liked",
+            "liking"
+          ],
+          "hint": "This is a feeling that is true now and every week. Use one word only, and do not use \"is\" or an -ed or -ing ending."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Read the sentence aloud with \"he\" or \"she\". How does the verb end?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa4_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Mei Ling says, \"I love Art.\" Tell your mother about Mei Ling: \"She ____ Art.\" Use the same verb. Type one word."
+          },
+          "acceptedAnswers": [
+            "loves",
+            "loves.",
+            "loves Art",
+            "loves Art.",
+            "She loves Art",
+            "She loves Art.",
+            "Mei Ling loves Art",
+            "Mei Ling loves Art."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "copied_verb",
+              "match": [
+                "love"
+              ]
+            },
+            {
+              "misconceptionId": "other_form",
+              "match": [
+                "is love",
+                "loved",
+                "loving"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa4_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Siva says, \"I enjoy PE.\" Tell your teacher about Siva: \"He ____ PE.\" Use the same verb. Type one word."
+          },
+          "acceptedAnswers": [
+            "enjoys",
+            "enjoys.",
+            "enjoys PE",
+            "enjoys PE.",
+            "He enjoys PE",
+            "He enjoys PE.",
+            "Siva enjoys PE",
+            "Siva enjoys PE."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "copied_verb",
+              "match": [
+                "enjoy"
+              ]
+            },
+            {
+              "misconceptionId": "other_form",
+              "match": [
+                "is enjoy",
+                "enjoyed",
+                "enjoying"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa5",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "He has PE on Tuesday."
+      ],
+      "tutorNote": {
+        "rationale": "Reads a small timetable line by line.",
+        "source": "Get Smart Plus 4 Student's Book Module 2: My week (contents page only; pages not checked)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "line_above",
+          "match": [
+            "He has Art on Tuesday."
+          ],
+          "hint": "That subject is in an earlier line. Find the day in the sentence, then read only that line."
+        },
+        {
+          "misconceptionId": "line_below",
+          "match": [
+            "He has Music on Tuesday.",
+            "He has Science on Monday."
+          ],
+          "hint": "That subject is in a later line. Find the day in the sentence, then read only that line."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Take the sentences in turn. Find the day, then look for the subject in the same line."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa5_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah's timetable. Monday: English, RBT. Tuesday: Art, Maths. Wednesday: PE, History. Which sentence is true?",
+            "options": [
+              "She has History on Wednesday.",
+              "She has RBT on Tuesday.",
+              "She has PE on Tuesday.",
+              "She has Art on Wednesday."
+            ]
+          },
+          "acceptedAnswers": [
+            "She has History on Wednesday."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "line_above",
+              "match": [
+                "She has RBT on Tuesday.",
+                "She has Art on Wednesday."
+              ]
+            },
+            {
+              "misconceptionId": "line_below",
+              "match": [
+                "She has PE on Tuesday."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa5_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling's timetable. Wednesday: Science, Music. Thursday: BM, PE. Friday: Maths, Art. Which sentence is true?",
+            "options": [
+              "She has Music on Thursday.",
+              "She has BM on Friday.",
+              "She has Art on Thursday.",
+              "She has BM on Thursday."
+            ]
+          },
+          "acceptedAnswers": [
+            "She has BM on Thursday."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "line_above",
+              "match": [
+                "She has Music on Thursday.",
+                "She has BM on Friday."
+              ]
+            },
+            {
+              "misconceptionId": "line_below",
+              "match": [
+                "She has Art on Thursday."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa6",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "His favourite subject is Art."
+      ],
+      "tutorNote": {
+        "rationale": "Uses a timetable and a clue about likes to find a favourite subject.",
+        "source": "Get Smart Plus 4 Student's Book Module 2: My week (contents page only; pages not checked)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "day_only",
+          "match": [
+            "His favourite subject is BM."
+          ],
+          "hint": "The day is right, but the other clue does not fit. Read what the child loves doing."
+        },
+        {
+          "misconceptionId": "wrong_line",
+          "match": [
+            "His favourite subject is Music.",
+            "His favourite subject is Science."
+          ],
+          "hint": "That subject is on another day. Start with the day in the speech."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Find the day in the speech. Read that line, then use the clue about what the child loves."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa6_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah's timetable. Monday: BM, PE. Tuesday: Music, English. Wednesday: Maths, Art. Aisyah says, \"My favourite subject is on Monday. I love running and jumping.\" Which sentence is true?",
+            "options": [
+              "Her favourite subject is Music.",
+              "Her favourite subject is Maths.",
+              "Her favourite subject is PE.",
+              "Her favourite subject is BM."
+            ]
+          },
+          "acceptedAnswers": [
+            "Her favourite subject is PE."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "day_only",
+              "match": [
+                "Her favourite subject is BM."
+              ]
+            },
+            {
+              "misconceptionId": "wrong_line",
+              "match": [
+                "Her favourite subject is Music.",
+                "Her favourite subject is Maths."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa6_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva's timetable. Wednesday: Art, Maths. Thursday: History, Science. Friday: English, PE. Siva says, \"My favourite subject is on Thursday. I love doing experiments.\" Which sentence is true?",
+            "options": [
+              "His favourite subject is Science.",
+              "His favourite subject is PE.",
+              "His favourite subject is History.",
+              "His favourite subject is Maths."
+            ]
+          },
+          "acceptedAnswers": [
+            "His favourite subject is Science."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "day_only",
+              "match": [
+                "His favourite subject is History."
+              ]
+            },
+            {
+              "misconceptionId": "wrong_line",
+              "match": [
+                "His favourite subject is PE.",
+                "His favourite subject is Maths."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "How often does Ali have PE?"
+      ],
+      "tutorNote": {
+        "rationale": "Forms a question with \"How often\" and do or does.",
+        "source": "Get Smart Plus 4 Student's Book Module 2: My week (contents page only; pages not checked)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "no_helper",
+          "match": [
+            "How often Ali has PE?"
+          ],
+          "hint": "A small helper word is missing. It goes just before the person."
+        },
+        {
+          "misconceptionId": "after_helper",
+          "match": [
+            "How often does Ali has PE?"
+          ],
+          "hint": "The helper is fine. Now look at the last verb. After a helper, it stays plain."
+        },
+        {
+          "misconceptionId": "wrong_helper",
+          "match": [
+            "How often do Ali have PE?"
+          ],
+          "hint": "Count the people in the question: just a single person, or more? Then check the helper."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Check the parts in order: the question words, the helper, the person, the plain verb."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva asks Aisyah about her cousins' Art lessons. Which question is correct?",
+            "options": [
+              "How often do your cousins have Art?",
+              "How often does your cousins have Art?",
+              "How often your cousins have Art?",
+              "How often do your cousins has Art?"
+            ]
+          },
+          "acceptedAnswers": [
+            "How often do your cousins have Art?"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "no_helper",
+              "match": [
+                "How often your cousins have Art?"
+              ]
+            },
+            {
+              "misconceptionId": "after_helper",
+              "match": [
+                "How often do your cousins has Art?"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_helper",
+              "match": [
+                "How often does your cousins have Art?"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali asks Mei Ling about her brother's swimming. Which question is correct?",
+            "options": [
+              "How often do your brother swim?",
+              "How often does your brother swim?",
+              "How often does your brother swims?",
+              "How often your brother swims?"
+            ]
+          },
+          "acceptedAnswers": [
+            "How often does your brother swim?"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "no_helper",
+              "match": [
+                "How often your brother swims?"
+              ]
+            },
+            {
+              "misconceptionId": "after_helper",
+              "match": [
+                "How often does your brother swims?"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_helper",
+              "match": [
+                "How often do your brother swim?"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "twice",
+        "two times",
+        "two days",
+        "twice a week",
+        "two times a week",
+        "two days a week",
+        "twice.",
+        "two times.",
+        "twice a week.",
+        "Siva has PE twice a week",
+        "Siva has PE twice a week.",
+        "Siva has PE two times a week",
+        "Siva has PE two times a week."
+      ],
+      "tutorNote": {
+        "rationale": "Counts lessons in a full school week and says how often.",
+        "source": "Get Smart Plus 4 Student's Book Module 2: My week (contents page only; pages not checked)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "number_only",
+          "match": [
+            "two",
+            "two time"
+          ],
+          "hint": "The counting is right. Now say how many times, not only the number. Check the ending of the last word too."
+        },
+        {
+          "misconceptionId": "used_digits",
+          "match": [
+            "2",
+            "2 times"
+          ],
+          "hint": "Read the last part of the question again. It asks for letters."
+        },
+        {
+          "misconceptionId": "miscount",
+          "match": [
+            "once",
+            "three times"
+          ],
+          "hint": "Count again. Touch each day and nod only when you see the subject in the sentence."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Read the week from Monday to Friday. Count the days that have the subject in the sentence."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb2_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Aisyah's school week. Monday: Maths. Tuesday: English. Wednesday: Art. Thursday: Maths. Friday: English. Finish the sentence: \"Aisyah has Art ____ a week.\" Type the missing word or words. Use letters, not numbers."
+          },
+          "acceptedAnswers": [
+            "once",
+            "one time",
+            "one day",
+            "once a week",
+            "one time a week",
+            "one day a week",
+            "once.",
+            "only once",
+            "just once",
+            "once a week.",
+            "Aisyah has Art once a week",
+            "Aisyah has Art once a week.",
+            "Aisyah has Art one time a week"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "number_only",
+              "match": [
+                "one",
+                "one times"
+              ]
+            },
+            {
+              "misconceptionId": "used_digits",
+              "match": [
+                "1",
+                "1 time"
+              ]
+            },
+            {
+              "misconceptionId": "miscount",
+              "match": [
+                "twice",
+                "two times"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb2_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Mei Ling's school week. Monday: BM. Tuesday: Science. Wednesday: BM. Thursday: Art. Friday: BM. Finish the sentence: \"Mei Ling has BM ____ a week.\" Type the missing word or words. Use letters, not numbers."
+          },
+          "acceptedAnswers": [
+            "three times",
+            "three days",
+            "thrice",
+            "three times a week",
+            "three days a week",
+            "thrice a week",
+            "three times.",
+            "three times a week.",
+            "Mei Ling has BM three times a week",
+            "Mei Ling has BM three times a week."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "number_only",
+              "match": [
+                "three",
+                "three time"
+              ]
+            },
+            {
+              "misconceptionId": "used_digits",
+              "match": [
+                "3",
+                "3 times"
+              ]
+            },
+            {
+              "misconceptionId": "miscount",
+              "match": [
+                "twice",
+                "two times",
+                "four times"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb3",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "I have Art twice a week."
+      ],
+      "tutorNote": {
+        "rationale": "Puts the counting phrase at the end of the sentence.",
+        "source": "Get Smart Plus 4 Student's Book Module 2: My week (contents page only; pages not checked)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "before_thing",
+          "match": [
+            "I have twice a week Art."
+          ],
+          "hint": "The counting words are in the middle, between the action and the thing. Keep those two together."
+        },
+        {
+          "misconceptionId": "before_verb",
+          "match": [
+            "I twice a week have Art."
+          ],
+          "hint": "The counting words come too early. Say the action and the thing first."
+        },
+        {
+          "misconceptionId": "phrase_order",
+          "match": [
+            "I have Art a week twice."
+          ],
+          "hint": "The place is right, but the counting words are the wrong way round. How many times comes before \"a week\"."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Find the action and the thing. Are they side by side? What comes last?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah tells her neighbour about her hobby. Which sentence is correct?",
+            "options": [
+              "I once a week bake bread.",
+              "I bake bread a week once.",
+              "I bake bread once a week.",
+              "I bake once a week bread."
+            ]
+          },
+          "acceptedAnswers": [
+            "I bake bread once a week."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "before_thing",
+              "match": [
+                "I bake once a week bread."
+              ]
+            },
+            {
+              "misconceptionId": "before_verb",
+              "match": [
+                "I once a week bake bread."
+              ]
+            },
+            {
+              "misconceptionId": "phrase_order",
+              "match": [
+                "I bake bread a week once."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva and Ali tell the headmaster about their class duty. Which sentence is correct?",
+            "options": [
+              "We sweep the hall three times a week.",
+              "We sweep three times a week the hall.",
+              "We sweep the hall a week three times.",
+              "We three times a week sweep the hall."
+            ]
+          },
+          "acceptedAnswers": [
+            "We sweep the hall three times a week."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "before_thing",
+              "match": [
+                "We sweep three times a week the hall."
+              ]
+            },
+            {
+              "misconceptionId": "before_verb",
+              "match": [
+                "We three times a week sweep the hall."
+              ]
+            },
+            {
+              "misconceptionId": "phrase_order",
+              "match": [
+                "We sweep the hall a week three times."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb4",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "She has English lessons every school day."
+      ],
+      "tutorNote": {
+        "rationale": "Decides between every day of the week and school days only.",
+        "source": "Get Smart Plus 4 Student's Book Module 2: My week (contents page only; pages not checked)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "weekend_mix",
+          "match": [
+            "She has English lessons every day, even on Sunday."
+          ],
+          "hint": "Look at the weekend again. Does it happen on Saturday and Sunday, or not?"
+        },
+        {
+          "misconceptionId": "too_few",
+          "match": [
+            "She has English lessons four times a week.",
+            "She has English lessons only on Monday."
+          ],
+          "hint": "That is not enough days. Count the days in the text on your fingers."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Write the days from Monday to Sunday and tick each day when it happens. Then look at your ticks."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva feeds his cat on school days and at the weekend too. He never misses a day. Which sentence is true?",
+            "options": [
+              "He feeds it only on school days.",
+              "He feeds it every day.",
+              "He feeds it once a week.",
+              "He feeds it only at the weekend."
+            ]
+          },
+          "acceptedAnswers": [
+            "He feeds it every day."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "weekend_mix",
+              "match": [
+                "He feeds it only on school days."
+              ]
+            },
+            {
+              "misconceptionId": "too_few",
+              "match": [
+                "He feeds it once a week.",
+                "He feeds it only at the weekend."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali's class cleans the fish tank once a day from Monday to Friday, but not at the weekend. Which sentence is true?",
+            "options": [
+              "They clean it five times a week.",
+              "They clean it seven times a week.",
+              "They clean it twice a week.",
+              "They clean it only on Friday."
+            ]
+          },
+          "acceptedAnswers": [
+            "They clean it five times a week."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "weekend_mix",
+              "match": [
+                "They clean it seven times a week."
+              ]
+            },
+            {
+              "misconceptionId": "too_few",
+              "match": [
+                "They clean it twice a week.",
+                "They clean it only on Friday."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb5",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Aisyah cooks lunch twice a week.",
+        "Aisyah cooks lunch twice a week",
+        "Twice a week, Aisyah cooks lunch.",
+        "Twice a week, Aisyah cooks lunch",
+        "Twice a week Aisyah cooks lunch.",
+        "Twice a week Aisyah cooks lunch"
+      ],
+      "tutorNote": {
+        "rationale": "Builds a whole sentence with the counting phrase in the right place.",
+        "source": "Get Smart Plus 4 Student's Book Module 2: My week (contents page only; pages not checked)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "before_thing",
+          "match": [
+            "Aisyah cooks twice a week lunch.",
+            "Aisyah cooks twice a week lunch"
+          ],
+          "hint": "The counting words are between the action and the thing. Keep those two together."
+        },
+        {
+          "misconceptionId": "before_verb",
+          "match": [
+            "Aisyah twice a week cooks lunch.",
+            "Aisyah twice a week cooks lunch"
+          ],
+          "hint": "The counting words come too early, just after the name. Say the action and the thing first."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Start with the person. Then say the action and the thing. Which part is left? Check your spelling too."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb5_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Put the parts in order: [the car] [once a week] [washes] [Mr Tan]. Type the whole sentence."
+          },
+          "acceptedAnswers": [
+            "Mr Tan washes the car once a week.",
+            "Mr Tan washes the car once a week",
+            "Once a week, Mr Tan washes the car.",
+            "Once a week, Mr Tan washes the car",
+            "Once a week Mr Tan washes the car.",
+            "Once a week Mr Tan washes the car"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "before_thing",
+              "match": [
+                "Mr Tan washes once a week the car.",
+                "Mr Tan washes once a week the car"
+              ]
+            },
+            {
+              "misconceptionId": "before_verb",
+              "match": [
+                "Mr Tan once a week washes the car.",
+                "Mr Tan once a week washes the car"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb5_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Put the parts in order: [three times a week] [play] [badminton] [Siva and Ali]. Type the whole sentence."
+          },
+          "acceptedAnswers": [
+            "Siva and Ali play badminton three times a week.",
+            "Siva and Ali play badminton three times a week",
+            "Three times a week, Siva and Ali play badminton.",
+            "Three times a week, Siva and Ali play badminton",
+            "Three times a week Siva and Ali play badminton.",
+            "Three times a week Siva and Ali play badminton"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "before_thing",
+              "match": [
+                "Siva and Ali play three times a week badminton.",
+                "Siva and Ali play three times a week badminton"
+              ]
+            },
+            {
+              "misconceptionId": "before_verb",
+              "match": [
+                "Siva and Ali three times a week play badminton.",
+                "Siva and Ali three times a week play badminton"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb6",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Ali has to set the table twice a week."
+      ],
+      "tutorNote": {
+        "rationale": "Joins how often with has to and doesn't have to, using a housework list.",
+        "source": "Get Smart Plus 4 Student's Book Module 2: My week (contents page only; pages not checked)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_count",
+          "match": [
+            "Aisyah has to water the garden twice a week.",
+            "Ali has to set the table once a week."
+          ],
+          "hint": "The job belongs to that child, but the counting is wrong. Count the days next to the name."
+        },
+        {
+          "misconceptionId": "wrong_duty",
+          "match": [
+            "Ali doesn't have to set the table."
+          ],
+          "hint": "That sentence says it is not the child's job. Look for the name on the list again."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Test each sentence in two steps. Whose job is it? On how many days?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb6_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Housework list for each week. Siva: fold the clothes on Saturday. Mei Ling: feed the rabbits on Monday, Wednesday and Friday. Each child does only the jobs next to their name. Which sentence is true?",
+            "options": [
+              "Mei Ling has to feed the rabbits once a week.",
+              "Siva has to fold the clothes twice a week.",
+              "Siva doesn't have to feed the rabbits.",
+              "Mei Ling doesn't have to feed the rabbits."
+            ]
+          },
+          "acceptedAnswers": [
+            "Siva doesn't have to feed the rabbits."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_count",
+              "match": [
+                "Mei Ling has to feed the rabbits once a week.",
+                "Siva has to fold the clothes twice a week."
+              ]
+            },
+            {
+              "misconceptionId": "wrong_duty",
+              "match": [
+                "Mei Ling doesn't have to feed the rabbits."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb6_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Housework list for each week. Aisyah: dry the plates on Tuesday. Siva: take out the rubbish on Monday, Wednesday and Saturday. Which sentence is true?",
+            "options": [
+              "Siva doesn't have to take out the rubbish.",
+              "Siva has to take out the rubbish three times a week.",
+              "Aisyah has to dry the plates three times a week.",
+              "Siva has to take out the rubbish once a week."
+            ]
+          },
+          "acceptedAnswers": [
+            "Siva has to take out the rubbish three times a week."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_count",
+              "match": [
+                "Aisyah has to dry the plates three times a week.",
+                "Siva has to take out the rubbish once a week."
+              ]
+            },
+            {
+              "misconceptionId": "wrong_duty",
+              "match": [
+                "Siva doesn't have to take out the rubbish."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch1",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "How often does Siva have PE? Three times a week."
+      ],
+      "tutorNote": {
+        "rationale": "Checks a \"How often\" question and its answer against a full timetable.",
+        "source": "Get Smart Plus 4 Student's Book Module 2: My week (contents page only; pages not checked)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_count",
+          "match": [
+            "How often does Siva have Art? Twice a week."
+          ],
+          "hint": "The question is fine, but the answer does not match the timetable. Count that subject again."
+        },
+        {
+          "misconceptionId": "question_form",
+          "match": [
+            "How often does Siva has BM? Twice a week.",
+            "How often do Siva have Music? Once a week."
+          ],
+          "hint": "The counting is right, but the question has a mistake. Check the helper and the verb after the name."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "First cross out the questions with a grammar mistake. Then count the subject in the ones that are left."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah's school week. Monday: BM, Art. Tuesday: English, Maths. Wednesday: Art, Science. Thursday: Music, English. Friday: BM, PE. In which choice are the question and the answer both correct?",
+            "options": [
+              "How often Aisyah has PE? Once a week.",
+              "How often does Aisyah have Art? Twice a week.",
+              "How often does Aisyah have Music? Three times a week.",
+              "How often does Aisyah has Science? Once a week."
+            ]
+          },
+          "acceptedAnswers": [
+            "How often does Aisyah have Art? Twice a week."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_count",
+              "match": [
+                "How often does Aisyah have Music? Three times a week."
+              ]
+            },
+            {
+              "misconceptionId": "question_form",
+              "match": [
+                "How often Aisyah has PE? Once a week.",
+                "How often does Aisyah has Science? Once a week."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "The twins' school week. Monday: Maths, PE. Tuesday: Science, BM. Wednesday: Maths, Art. Thursday: BM, PE. Friday: Maths, History. In which choice are the question and the answer both correct?",
+            "options": [
+              "How often do the twins have Maths? Twice a week.",
+              "How often does the twins have PE? Twice a week.",
+              "How often do the twins has Art? Once a week.",
+              "How often do the twins have History? Once a week."
+            ]
+          },
+          "acceptedAnswers": [
+            "How often do the twins have History? Once a week."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_count",
+              "match": [
+                "How often do the twins have Maths? Twice a week."
+              ]
+            },
+            {
+              "misconceptionId": "question_form",
+              "match": [
+                "How often does the twins have PE? Twice a week.",
+                "How often do the twins has Art? Once a week."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch2",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "How often does Siva have Science?",
+        "How often does Siva have Science",
+        "How often does Siva have Science.",
+        "How often does Siva have Science a week?",
+        "How often does Siva have Science a week",
+        "How often does Siva have Science every week?",
+        "How often does Siva have Science every week",
+        "How often does Siva have Science each week?",
+        "How often does Siva have Science in a week?",
+        "How often does he have Science?",
+        "How often does he have Science",
+        "How often does he have Science.",
+        "How often does he have Science a week?",
+        "How often does he have Science a week",
+        "How often does he have Science every week?",
+        "How often does he have Science every week",
+        "How often does he have Science each week?",
+        "How often does he have Science in a week?",
+        "How often does Siva have Science lessons?",
+        "How often does Siva have Science lessons"
+      ],
+      "tutorNote": {
+        "rationale": "Writes the \"How often\" question for a given answer.",
+        "source": "Get Smart Plus 4 Student's Book Module 2: My week (contents page only; pages not checked)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "no_helper",
+          "match": [
+            "How often Siva has Science?",
+            "How often Siva has Science"
+          ],
+          "hint": "A helper word is missing. It goes after \"How often\" and before the person."
+        },
+        {
+          "misconceptionId": "kept_ending",
+          "match": [
+            "How often does Siva has Science?",
+            "How often does Siva has Science"
+          ],
+          "hint": "You have a helper. Now the main verb must go back to its plain form."
+        },
+        {
+          "misconceptionId": "wrong_helper",
+          "match": [
+            "How often do Siva have Science?",
+            "How often do Siva have Science"
+          ],
+          "hint": "The order is good. Check that the helper fits: is it about a single person, or more?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Use this order: How often, helper, person, plain verb, thing. Leave out the counting words from the answer."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch2_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Read the answer: \"Aisyah plays netball twice a week.\" Write the question for it. Start with \"How often\". Type the whole question."
+          },
+          "acceptedAnswers": [
+            "How often does Aisyah play netball?",
+            "How often does Aisyah play netball",
+            "How often does Aisyah play netball.",
+            "How often does Aisyah play netball a week?",
+            "How often does Aisyah play netball a week",
+            "How often does Aisyah play netball every week?",
+            "How often does Aisyah play netball every week",
+            "How often does Aisyah play netball each week?",
+            "How often does Aisyah play netball in a week?",
+            "How often does she play netball?",
+            "How often does she play netball",
+            "How often does she play netball.",
+            "How often does she play netball a week?",
+            "How often does she play netball a week",
+            "How often does she play netball every week?",
+            "How often does she play netball every week",
+            "How often does she play netball each week?",
+            "How often does she play netball in a week?"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "no_helper",
+              "match": [
+                "How often Aisyah plays netball?",
+                "How often Aisyah plays netball"
+              ]
+            },
+            {
+              "misconceptionId": "kept_ending",
+              "match": [
+                "How often does Aisyah plays netball?",
+                "How often does Aisyah plays netball"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_helper",
+              "match": [
+                "How often do Aisyah play netball?",
+                "How often do Aisyah play netball"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch2_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Read the answer: \"The boys tidy the shelf once a week.\" Write the question for it. Start with \"How often\". Type the whole question."
+          },
+          "acceptedAnswers": [
+            "How often do the boys tidy the shelf?",
+            "How often do the boys tidy the shelf",
+            "How often do the boys tidy the shelf.",
+            "How often do the boys tidy the shelf a week?",
+            "How often do the boys tidy the shelf a week",
+            "How often do the boys tidy the shelf every week?",
+            "How often do the boys tidy the shelf every week",
+            "How often do the boys tidy the shelf each week?",
+            "How often do the boys tidy the shelf in a week?",
+            "How often do they tidy the shelf?",
+            "How often do they tidy the shelf",
+            "How often do they tidy the shelf.",
+            "How often do they tidy the shelf a week?",
+            "How often do they tidy the shelf a week",
+            "How often do they tidy the shelf every week?",
+            "How often do they tidy the shelf every week",
+            "How often do they tidy the shelf each week?",
+            "How often do they tidy the shelf in a week?"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "no_helper",
+              "match": [
+                "How often the boys tidy the shelf?",
+                "How often the boys tidy the shelf"
+              ]
+            },
+            {
+              "misconceptionId": "kept_ending",
+              "match": [
+                "How often do the boys tidies the shelf?",
+                "How often do the boys tidies the shelf"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_helper",
+              "match": [
+                "How often does the boys tidy the shelf?",
+                "How often does the boys tidy the shelf"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch3",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "She has to bring it twice a week."
+      ],
+      "tutorNote": {
+        "rationale": "Uses a timetable to work out a duty and how often it happens.",
+        "source": "Get Smart Plus 4 Student's Book Module 2: My week (contents page only; pages not checked)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_count",
+          "match": [
+            "She has to bring it once a week."
+          ],
+          "hint": "Count again. Look for the favourite subject in every line of the week."
+        },
+        {
+          "misconceptionId": "wrong_day",
+          "match": [
+            "She has to bring it on Tuesday.",
+            "She doesn't have to bring it on Monday."
+          ],
+          "hint": "Check the line for that day. Is the favourite subject there? Then decide if the child has the duty."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Make a short list of the days with the favourite subject. Test each sentence with your list."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali's favourite subject is PE. Monday: Maths, Art. Tuesday: PE, BM. Wednesday: English, PE. Thursday: Science, Maths. Friday: PE, Music. He has to wear sports shoes only on days with PE. Which sentence is true?",
+            "options": [
+              "He has to wear them twice a week.",
+              "He has to wear them on Monday.",
+              "He doesn't have to wear them on Friday.",
+              "He doesn't have to wear them on Thursday."
+            ]
+          },
+          "acceptedAnswers": [
+            "He doesn't have to wear them on Thursday."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_count",
+              "match": [
+                "He has to wear them twice a week."
+              ]
+            },
+            {
+              "misconceptionId": "wrong_day",
+              "match": [
+                "He has to wear them on Monday.",
+                "He doesn't have to wear them on Friday."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah's favourite subject is Art. Monday: Science, BM. Tuesday: Maths, English. Wednesday: PE, BM. Thursday: Art, Music. Friday: English, Maths. She has to bring her paints only on days with Art. Which sentence is true?",
+            "options": [
+              "She has to bring them once a week.",
+              "She doesn't have to bring them on Thursday.",
+              "She has to bring them twice a week.",
+              "She has to bring them on Tuesday."
+            ]
+          },
+          "acceptedAnswers": [
+            "She has to bring them once a week."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_count",
+              "match": [
+                "She has to bring them twice a week."
+              ]
+            },
+            {
+              "misconceptionId": "wrong_day",
+              "match": [
+                "She doesn't have to bring them on Thursday.",
+                "She has to bring them on Tuesday."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz1",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "The chess class meets once a week."
+      ],
+      "tutorNote": {
+        "rationale": "Reads a notice and says how often each group meets.",
+        "source": "Get Smart Plus 4 Student's Book Module 2: My week (contents page only; pages not checked)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_count",
+          "match": [
+            "The swimming class meets three times a week.",
+            "The dance class meets every day."
+          ],
+          "hint": "Find that group on the notice again and count its days."
+        },
+        {
+          "misconceptionId": "wrong_day",
+          "match": [
+            "The chess class meets on Saturday."
+          ],
+          "hint": "That day belongs to another group. Read only the days after the name of the group."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Read the notice group by group. Say each name and count its days."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "A notice at a community hall says: \"Every week: Drama club: Monday, Tuesday and Thursday. Drawing club: Saturday. Puzzle club: Wednesday and Sunday.\" Which sentence is true?",
+            "options": [
+              "The puzzle club meets twice a week.",
+              "The drama club meets twice a week.",
+              "The puzzle club meets on Monday.",
+              "The drawing club meets every day."
+            ]
+          },
+          "acceptedAnswers": [
+            "The puzzle club meets twice a week."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_count",
+              "match": [
+                "The drama club meets twice a week.",
+                "The drawing club meets every day."
+              ]
+            },
+            {
+              "misconceptionId": "wrong_day",
+              "match": [
+                "The puzzle club meets on Monday."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "A notice at a park says: \"Every week: Skating club: Sunday and Thursday. Running club: Tuesday, Friday and Saturday. Garden club: Wednesday.\" Which sentence is true?",
+            "options": [
+              "The garden club meets on Friday.",
+              "The skating club meets once a week.",
+              "The garden club meets twice a week.",
+              "The running club meets three times a week."
+            ]
+          },
+          "acceptedAnswers": [
+            "The running club meets three times a week."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_count",
+              "match": [
+                "The skating club meets once a week.",
+                "The garden club meets twice a week."
+              ]
+            },
+            {
+              "misconceptionId": "wrong_day",
+              "match": [
+                "The garden club meets on Friday."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz2",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "four times",
+        "4 times",
+        "four days",
+        "4 days",
+        "four times a week",
+        "4 times a week",
+        "four days a week",
+        "4 days a week",
+        "four times.",
+        "4 times.",
+        "four times a week.",
+        "Mei Ling rides her bicycle four times a week",
+        "Mei Ling rides her bicycle four times a week.",
+        "Mei Ling rides her bicycle 4 times a week",
+        "Mei Ling rides her bicycle four days a week"
+      ],
+      "tutorNote": {
+        "rationale": "Counts days in a real-life text and completes a sentence about how often.",
+        "source": "Get Smart Plus 4 Student's Book Module 2: My week (contents page only; pages not checked)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "number_only",
+          "match": [
+            "four",
+            "4",
+            "four time"
+          ],
+          "hint": "You have the number. Add the word that shows it happens again and again, and check its ending."
+        },
+        {
+          "misconceptionId": "miscount",
+          "match": [
+            "three times",
+            "3 times",
+            "five times"
+          ],
+          "hint": "Count the day names again. Touch each of them and count aloud."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Touch each day name and count. Then say how many times."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz2_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Ali tells the doctor, \"Every week I run on Monday, Wednesday, Friday, Saturday and Sunday.\" The doctor writes: \"Ali runs ____ a week.\" Type the missing words."
+          },
+          "acceptedAnswers": [
+            "five times",
+            "5 times",
+            "five days",
+            "5 days",
+            "five times a week",
+            "5 times a week",
+            "five days a week",
+            "5 days a week",
+            "five times.",
+            "5 times.",
+            "five times a week.",
+            "Ali runs five times a week",
+            "Ali runs five times a week.",
+            "Ali runs 5 times a week",
+            "Ali runs five days a week"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "number_only",
+              "match": [
+                "five",
+                "5",
+                "five time"
+              ]
+            },
+            {
+              "misconceptionId": "miscount",
+              "match": [
+                "four times",
+                "4 times",
+                "six times"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz2_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Near Siva's house, a stall sells noodles on Monday, Tuesday, Wednesday, Thursday, Friday and Saturday every week. Siva tells his uncle: \"The stall sells noodles ____ a week.\" Type the missing words."
+          },
+          "acceptedAnswers": [
+            "six times",
+            "6 times",
+            "six days",
+            "6 days",
+            "six times a week",
+            "6 times a week",
+            "six days a week",
+            "6 days a week",
+            "six times.",
+            "6 times.",
+            "six times a week.",
+            "The stall sells noodles six times a week",
+            "The stall sells noodles six times a week.",
+            "The stall sells noodles 6 times a week",
+            "The stall sells noodles six days a week"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "number_only",
+              "match": [
+                "six",
+                "6",
+                "six time"
+              ]
+            },
+            {
+              "misconceptionId": "miscount",
+              "match": [
+                "five times",
+                "5 times",
+                "seven times"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz3",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "We have it once a week."
+      ],
+      "tutorNote": {
+        "rationale": "Chooses a reply that answers \"How often\" and matches the facts.",
+        "source": "Get Smart Plus 4 Student's Book Module 2: My week (contents page only; pages not checked)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_count",
+          "match": [
+            "We have it three times a week."
+          ],
+          "hint": "That answer tells how many times, but it does not match the days. Count them again."
+        },
+        {
+          "misconceptionId": "other_question",
+          "match": [
+            "Yes, we do. It is fun.",
+            "We have it with Mr Raj, in the hall."
+          ],
+          "hint": "That does not tell how many times. The friend still does not know how often."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Cross out the answers that do not say how many times. Then count the days."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah's uncle asks, \"How often do you have Music?\" Aisyah has Music on Monday and Friday only. Which answer is correct?",
+            "options": [
+              "I have it every school day.",
+              "I have it twice a week.",
+              "Yes, I do. I like it.",
+              "I have it with Mrs Lee."
+            ]
+          },
+          "acceptedAnswers": [
+            "I have it twice a week."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_count",
+              "match": [
+                "I have it every school day."
+              ]
+            },
+            {
+              "misconceptionId": "other_question",
+              "match": [
+                "Yes, I do. I like it.",
+                "I have it with Mrs Lee."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "A visitor asks Siva, \"How often do you help in the school garden?\" Siva helps there on Monday, Tuesday and Thursday only. Which answer is correct?",
+            "options": [
+              "I help there three times a week.",
+              "I help there once a week.",
+              "I help there with my friends.",
+              "Yes, I do. I grow beans."
+            ]
+          },
+          "acceptedAnswers": [
+            "I help there three times a week."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_count",
+              "match": [
+                "I help there once a week."
+              ]
+            },
+            {
+              "misconceptionId": "other_question",
+              "match": [
+                "I help there with my friends.",
+                "Yes, I do. I grow beans."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz4",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "He has to do Science homework once a week."
+      ],
+      "tutorNote": {
+        "rationale": "Reads a short message about a favourite subject, lessons and duties.",
+        "source": "Get Smart Plus 4 Student's Book Module 2: My week (contents page only; pages not checked)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_count",
+          "match": [
+            "He has Science lessons twice a week."
+          ],
+          "hint": "Check how often the lessons are. Find the subject in the message and count again."
+        },
+        {
+          "misconceptionId": "wrong_fact",
+          "match": [
+            "He doesn't have to do Science homework.",
+            "He likes Science because it is easy."
+          ],
+          "hint": "The message says something different. Find the words about the reason or the duty and read them again."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Take the sentences in turn. Find the part of the message that talks about the same thing."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Nina writes: \"My favourite subject is Art because I love bright colours. Every week I have Art on Tuesday and Friday. I don't have to wear my uniform on Friday.\" Which sentence is true?",
+            "options": [
+              "She has Art lessons once a week.",
+              "She likes Art because her teacher is funny.",
+              "She doesn't have to wear her uniform on Friday.",
+              "She has to wear her uniform on Friday."
+            ]
+          },
+          "acceptedAnswers": [
+            "She doesn't have to wear her uniform on Friday."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_count",
+              "match": [
+                "She has Art lessons once a week."
+              ]
+            },
+            {
+              "misconceptionId": "wrong_fact",
+              "match": [
+                "She likes Art because her teacher is funny.",
+                "She has to wear her uniform on Friday."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Danial writes: \"My favourite subject is Maths because I love puzzles. I have Maths every school day. Every week I have to help at my father's stall on Saturday and Sunday.\" Which sentence is true?",
+            "options": [
+              "He doesn't have to help at the stall.",
+              "He has to help at the stall twice a week.",
+              "He has Maths lessons three times a week.",
+              "He likes Maths because the lessons are short."
+            ]
+          },
+          "acceptedAnswers": [
+            "He has to help at the stall twice a week."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_count",
+              "match": [
+                "He has Maths lessons three times a week."
+              ]
+            },
+            {
+              "misconceptionId": "wrong_fact",
+              "match": [
+                "He doesn't have to help at the stall.",
+                "He likes Maths because the lessons are short."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "tb1",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "open_reflection"
+      ],
+      "tutorNote": {
+        "rationale": "Teach-back: the child explains the chapter in their own words.",
+        "source": "Get Smart Plus 4 Student's Book Module 2: My week (contents page only; pages not checked)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Great effort! Pretend you are helping a younger pupil. Use your own timetable as an example."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "tb1_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Explain in your own words how to use a timetable to say how often you have a subject.",
+            "clarification": "Tell what you look for first and what you count. Then say where the counting words go in your sentence. Give your own example."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "tb1_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Explain in your own words how to ask a friend how often they do their housework.",
+            "clarification": "Tell how the question starts and which helper you need. Then make up an answer that your friend can give."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "rv1",
+      "tag": "retention",
+      "acceptedAnswers": [
+        "She has History twice a week."
+      ],
+      "tutorNote": {
+        "rationale": "Review of counting lessons, verb form and word order together.",
+        "source": "Get Smart Plus 4 Student's Book Module 2: My week (contents page only; pages not checked)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "word_order",
+          "match": [
+            "She has twice a week History."
+          ],
+          "hint": "The words are right, but the order is not. Keep the verb and the subject name together."
+        },
+        {
+          "misconceptionId": "verb_form",
+          "match": [
+            "She have History twice a week."
+          ],
+          "hint": "Look at the verb. Does it fit the person or people at the start?"
+        },
+        {
+          "misconceptionId": "wrong_count",
+          "match": [
+            "She has History once a week."
+          ],
+          "hint": "The grammar is fine, but the counting is not. Look at the days again."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Count the days first. Then read each sentence aloud, from the first word to the last."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "rv1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva loves Music lessons. Every week he has Music on Wednesday only. Which sentence is true and correct?",
+            "options": [
+              "He have Music once a week.",
+              "He has Music twice a week.",
+              "He has Music once a week.",
+              "He has once a week Music."
+            ]
+          },
+          "acceptedAnswers": [
+            "He has Music once a week."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "word_order",
+              "match": [
+                "He has once a week Music."
+              ]
+            },
+            {
+              "misconceptionId": "verb_form",
+              "match": [
+                "He have Music once a week."
+              ]
+            },
+            {
+              "misconceptionId": "wrong_count",
+              "match": [
+                "He has Music twice a week."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "rv1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali and Mei Ling enjoy Science. Every week they have it on Monday, Thursday and Friday only. Which sentence is true and correct?",
+            "options": [
+              "They have Science three times a week.",
+              "They have three times a week Science.",
+              "They has Science three times a week.",
+              "They have Science twice a week."
+            ]
+          },
+          "acceptedAnswers": [
+            "They have Science three times a week."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "word_order",
+              "match": [
+                "They have three times a week Science."
+              ]
+            },
+            {
+              "misconceptionId": "verb_form",
+              "match": [
+                "They has Science three times a week."
+              ]
+            },
+            {
+              "misconceptionId": "wrong_count",
+              "match": [
+                "They have Science twice a week."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

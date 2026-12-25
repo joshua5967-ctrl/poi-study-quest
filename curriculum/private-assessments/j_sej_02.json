@@ -1,0 +1,2565 @@
+{
+  "lessonId": "j_sej_02",
+  "version": 1,
+  "language": "ms",
+  "skillId": "kssr_y4_sej_unit2_saya_dan_keluarga",
+  "prerequisite": {
+    "foundationCard": "Kisah hidup kita dan keluarga kita juga sebahagian daripada sejarah. Kita menulisnya dengan maklumat yang boleh disemak. Kita juga bertanya dengan sopan dan menjaga bahan lama dengan cermat."
+  },
+  "mastery": {
+    "maxRescueCycles": 2,
+    "reviewDays": [
+      3,
+      7,
+      14
+    ],
+    "requireTransfer": true,
+    "xpPerIndependentCorrect": 25
+  },
+  "questions": [
+    {
+      "questionId": "wu1",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "Belajar merangkak"
+      ],
+      "tutorNote": {
+        "rationale": "Warm-up: puts everyday life events in time order.",
+        "source": "Buku Teks Sejarah Tahun 4 Unit 2: Saya dan Keluarga (halaman kandungan sahaja; isi belum disemak)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "terbalik",
+          "match": [
+            "Masuk Tahun 1"
+          ],
+          "hint": "Kamu memilih hujung urutan yang satu lagi. Baca semula: soalan meminta yang paling awal atau yang paling akhir?"
+        },
+        {
+          "misconceptionId": "tengah",
+          "match": [
+            "Masuk tadika"
+          ],
+          "hint": "Peristiwa itu berada di tengah-tengah. Bandingkan umur bagi setiap pilihan."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Tulis anggaran umur di sebelah setiap peristiwa. Kemudian bandingkan."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Manakah berlaku paling akhir dalam hidup Aisyah?",
+            "options": [
+              "Naik ke Tahun 4",
+              "Gigi susu pertama tumbuh",
+              "Belajar bercakap"
+            ]
+          },
+          "acceptedAnswers": [
+            "Naik ke Tahun 4"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "terbalik",
+              "match": [
+                "Gigi susu pertama tumbuh"
+              ]
+            },
+            {
+              "misconceptionId": "tengah",
+              "match": [
+                "Belajar bercakap"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva menyusun kisah hidupnya. Peristiwa manakah berlaku sebelum yang lain?",
+            "options": [
+              "Belajar membaca",
+              "Belajar berjalan",
+              "Dilahirkan di hospital"
+            ]
+          },
+          "acceptedAnswers": [
+            "Dilahirkan di hospital"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "terbalik",
+              "match": [
+                "Belajar membaca"
+              ]
+            },
+            {
+              "misconceptionId": "tengah",
+              "match": [
+                "Belajar berjalan"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "wu2",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "Anak yang lahir paling awal"
+      ],
+      "tutorNote": {
+        "rationale": "Warm-up: words for a child's place among siblings.",
+        "source": "Buku Teks Sejarah Tahun 4 Unit 2: Saya dan Keluarga (halaman kandungan sahaja; isi belum disemak)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "istilah_tertukar",
+          "match": [
+            "Anak yang lahir paling akhir",
+            "Anak tanpa adik-beradik"
+          ],
+          "hint": "Maksud itu milik istilah yang lain. Ingat beza antara sulung, bongsu dan tunggal."
+        },
+        {
+          "misconceptionId": "ciri_lain",
+          "match": [
+            "Anak yang paling tinggi"
+          ],
+          "hint": "Istilah ini bukan tentang ukuran badan atau sifat seseorang. Istilah ini tentang kelahiran dan adik-beradik."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Fikirkan bila anak itu lahir, dan sama ada dia ada adik-beradik."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva ialah anak bongsu. Apakah maksud \"anak bongsu\"?",
+            "options": [
+              "Anak yang lahir paling akhir",
+              "Anak yang lahir paling awal",
+              "Anak tanpa adik-beradik",
+              "Anak yang paling rendah"
+            ]
+          },
+          "acceptedAnswers": [
+            "Anak yang lahir paling akhir"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "istilah_tertukar",
+              "match": [
+                "Anak yang lahir paling awal",
+                "Anak tanpa adik-beradik"
+              ]
+            },
+            {
+              "misconceptionId": "ciri_lain",
+              "match": [
+                "Anak yang paling rendah"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali ialah anak tunggal. Apakah maksud \"anak tunggal\"?",
+            "options": [
+              "Anak yang lahir selepas abangnya",
+              "Anak yang lahir sebelum adiknya",
+              "Anak yang paling pendiam",
+              "Anak tanpa adik-beradik"
+            ]
+          },
+          "acceptedAnswers": [
+            "Anak tanpa adik-beradik"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "istilah_tertukar",
+              "match": [
+                "Anak yang lahir selepas abangnya",
+                "Anak yang lahir sebelum adiknya"
+              ]
+            },
+            {
+              "misconceptionId": "ciri_lain",
+              "match": [
+                "Anak yang paling pendiam"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "wu3",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "nenek",
+        "nek",
+        "nenda",
+        "neneknya",
+        "nenek Siva"
+      ],
+      "tutorNote": {
+        "rationale": "Warm-up: names a parent of a parent. First letter given because families use different names (opah, tok, atuk, wan).",
+        "source": "Buku Teks Sejarah Tahun 4 Unit 2: Saya dan Keluarga (halaman kandungan sahaja; isi belum disemak)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "satu_langkah",
+          "match": [
+            "ibu",
+            "emak"
+          ],
+          "hint": "Kamu berhenti terlalu awal. Orang itu ialah ibu atau bapa kepada ibu bapa kanak-kanak itu."
+        },
+        {
+          "misconceptionId": "jantina_atau_saudara",
+          "match": [
+            "datuk",
+            "ibu saudara",
+            "mak cik"
+          ],
+          "hint": "Semak dua perkara: orang itu lelaki atau perempuan? Adakah dia adik-beradik kepada ibu bapa, atau ibu bapa mereka?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Lukis garisan dari kanak-kanak itu ke atas, dua kali. Siapakah di hujungnya?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu3_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Bapa kepada ibu Mei Ling ialah ____ Mei Ling. Taip satu perkataan yang bermula dengan huruf d."
+          },
+          "acceptedAnswers": [
+            "datuk",
+            "datok",
+            "dato",
+            "dato'",
+            "datuknya",
+            "datuk Mei Ling"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "satu_langkah",
+              "match": [
+                "bapa",
+                "ayah"
+              ]
+            },
+            {
+              "misconceptionId": "jantina_atau_saudara",
+              "match": [
+                "nenek",
+                "bapa saudara",
+                "pak cik"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu3_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Ibu Ali juga ada ibu. Orang itu ialah ____ Ali. Taip satu perkataan yang bermula dengan huruf n."
+          },
+          "acceptedAnswers": [
+            "nenek",
+            "nek",
+            "nenda",
+            "neneknya",
+            "nenek Ali"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "satu_langkah",
+              "match": [
+                "ibu",
+                "emak"
+              ]
+            },
+            {
+              "misconceptionId": "jantina_atau_saudara",
+              "match": [
+                "datuk",
+                "ibu saudara",
+                "mak cik"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Sijil kelahiran"
+      ],
+      "tutorNote": {
+        "rationale": "Matches a question about a person to the record that holds that information.",
+        "source": "Buku Teks Sejarah Tahun 4 Unit 2: Saya dan Keluarga (halaman kandungan sahaja; isi belum disemak)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "rekod_lain",
+          "match": [
+            "Gambar hari sukan",
+            "Sijil pertandingan mewarna"
+          ],
+          "hint": "Bahan itu memang menyimpan maklumat, tetapi untuk soalan yang lain. Apakah yang biasanya dicatat padanya?"
+        },
+        {
+          "misconceptionId": "bukan_rekod_diri",
+          "match": [
+            "Jadual waktu kelas"
+          ],
+          "hint": "Bahan itu tidak menyimpan kisah hidup seseorang. Cari bahan yang mencatat tentang diri kanak-kanak itu."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Gariskan apa yang mahu diketahui. Kemudian tanya: bahan manakah menyimpan maklumat itu?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling mahu melihat rupanya semasa bayi. Bahan manakah boleh menunjukkannya?",
+            "options": [
+              "Sijil kelahiran",
+              "Gambar lama",
+              "Buku laporan sekolah",
+              "Jadual waktu kelas"
+            ]
+          },
+          "acceptedAnswers": [
+            "Gambar lama"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "rekod_lain",
+              "match": [
+                "Sijil kelahiran",
+                "Buku laporan sekolah"
+              ]
+            },
+            {
+              "misconceptionId": "bukan_rekod_diri",
+              "match": [
+                "Jadual waktu kelas"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva mahu tahu markah peperiksaannya tahun lepas. Rekod manakah patut dibukanya?",
+            "options": [
+              "Buku laporan sekolah",
+              "Sijil kelahiran",
+              "Gambar lama",
+              "Buku cerita"
+            ]
+          },
+          "acceptedAnswers": [
+            "Buku laporan sekolah"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "rekod_lain",
+              "match": [
+                "Sijil kelahiran",
+                "Gambar lama"
+              ]
+            },
+            {
+              "misconceptionId": "bukan_rekod_diri",
+              "match": [
+                "Buku cerita"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Nama penuhnya"
+      ],
+      "tutorNote": {
+        "rationale": "Knows what kind of information a personal record does and does not hold.",
+        "source": "Buku Teks Sejarah Tahun 4 Unit 2: Saya dan Keluarga (halaman kandungan sahaja; isi belum disemak)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "minat_diri",
+          "match": [
+            "Makanan kegemarannya"
+          ],
+          "hint": "Itu tentang minat atau perasaan. Rekod seperti ini biasanya mencatat perkara yang boleh disemak."
+        },
+        {
+          "misconceptionId": "rekod_berlainan",
+          "match": [
+            "Markah ujiannya",
+            "Nama rakan baiknya"
+          ],
+          "hint": "Maklumat itu mungkin ada pada bahan lain. Fikirkan tujuan rekod dalam soalan ini."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Siapakah yang membuat rekod ini, dan untuk apa? Maklumat yang dicatat mesti sesuai dengan tujuan itu."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah membuka buku rekod kesihatannya. Maklumat manakah ada di dalamnya?",
+            "options": [
+              "Warna kegemarannya",
+              "Nama guru kelasnya",
+              "Berat badannya",
+              "Senarai mainannya"
+            ]
+          },
+          "acceptedAnswers": [
+            "Berat badannya"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "minat_diri",
+              "match": [
+                "Warna kegemarannya"
+              ]
+            },
+            {
+              "misconceptionId": "rekod_berlainan",
+              "match": [
+                "Nama guru kelasnya",
+                "Senarai mainannya"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali melihat sijil pertandingan berenang miliknya. Maklumat manakah ada pada sijil itu?",
+            "options": [
+              "Perasaannya pada hari itu",
+              "Acara yang disertainya",
+              "Nama jiran di rumahnya",
+              "Jumlah wang simpanannya"
+            ]
+          },
+          "acceptedAnswers": [
+            "Acara yang disertainya"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "minat_diri",
+              "match": [
+                "Perasaannya pada hari itu"
+              ]
+            },
+            {
+              "misconceptionId": "rekod_berlainan",
+              "match": [
+                "Nama jiran di rumahnya",
+                "Jumlah wang simpanannya"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa3",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "2022",
+        "tahun 2022",
+        "dua ribu dua puluh dua",
+        "tahun dua ribu dua puluh dua"
+      ],
+      "tutorNote": {
+        "rationale": "Uses a birth year and an age to place an event in a life story.",
+        "source": "Buku Teks Sejarah Tahun 4 Unit 2: Saya dan Keluarga (halaman kandungan sahaja; isi belum disemak)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "kira_ke_belakang",
+          "match": [
+            "2012"
+          ],
+          "hint": "Kamu mengira ke belakang. Peristiwa ini berlaku selepas kanak-kanak itu lahir."
+        },
+        {
+          "misconceptionId": "salin_tahun_lahir",
+          "match": [
+            "2017"
+          ],
+          "hint": "Itu tahun lahirnya. Pada tahun itu dia masih bayi."
+        },
+        {
+          "misconceptionId": "kurang_setahun",
+          "match": [
+            "2021"
+          ],
+          "hint": "Hampir tepat. Tahun lahir tidak dikira sebagai umur satu tahun. Kira semula."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Tulis tahun lahir, kemudian tambah umurnya."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa3_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Siva lahir pada tahun 2016. Dia mula belajar silat pada hari dia genap berumur 7 tahun. Tahun berapakah dia mula belajar silat? Taip tahun sahaja."
+          },
+          "acceptedAnswers": [
+            "2023",
+            "tahun 2023",
+            "dua ribu dua puluh tiga",
+            "tahun dua ribu dua puluh tiga"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "kira_ke_belakang",
+              "match": [
+                "2009"
+              ]
+            },
+            {
+              "misconceptionId": "salin_tahun_lahir",
+              "match": [
+                "2016"
+              ]
+            },
+            {
+              "misconceptionId": "kurang_setahun",
+              "match": [
+                "2022"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa3_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Mei Ling lahir pada tahun 2018. Keluarganya berpindah rumah pada hari dia genap berumur 6 tahun. Tahun berapakah mereka berpindah? Taip tahun sahaja."
+          },
+          "acceptedAnswers": [
+            "2024",
+            "tahun 2024",
+            "dua ribu dua puluh empat",
+            "tahun dua ribu dua puluh empat"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "kira_ke_belakang",
+              "match": [
+                "2012"
+              ]
+            },
+            {
+              "misconceptionId": "salin_tahun_lahir",
+              "match": [
+                "2018"
+              ]
+            },
+            {
+              "misconceptionId": "kurang_setahun",
+              "match": [
+                "2023"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa4",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Berenang → tadika → pertandingan"
+      ],
+      "tutorNote": {
+        "rationale": "Orders life events from the clue words \"sebelum\" and \"selepas\", without dates.",
+        "source": "Buku Teks Sejarah Tahun 4 Unit 2: Saya dan Keluarga (halaman kandungan sahaja; isi belum disemak)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "ikut_ayat",
+          "match": [
+            "Pertandingan → tadika → berenang"
+          ],
+          "hint": "Kamu mengikut susunan ayat. Lihat semula kata \"sebelum\" dan \"selepas\"."
+        },
+        {
+          "misconceptionId": "satu_petunjuk",
+          "match": [
+            "Tadika → berenang → pertandingan",
+            "Berenang → pertandingan → tadika"
+          ],
+          "hint": "Satu petunjuk sudah betul, tetapi satu lagi belum. Semak kedua-dua ayat."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Letakkan peristiwa yang disebut dalam kedua-dua ayat di tengah. Kemudian letakkan yang lain di kiri atau di kanannya."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah mendapat adik selepas dia mula bersekolah. Keluarganya berpindah sebelum dia mula bersekolah. Susun peristiwa ini daripada yang paling awal.",
+            "options": [
+              "Dapat adik → bersekolah → berpindah",
+              "Bersekolah → berpindah → dapat adik",
+              "Berpindah → dapat adik → bersekolah",
+              "Berpindah → bersekolah → dapat adik"
+            ]
+          },
+          "acceptedAnswers": [
+            "Berpindah → bersekolah → dapat adik"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "ikut_ayat",
+              "match": [
+                "Dapat adik → bersekolah → berpindah"
+              ]
+            },
+            {
+              "misconceptionId": "satu_petunjuk",
+              "match": [
+                "Bersekolah → berpindah → dapat adik",
+                "Berpindah → dapat adik → bersekolah"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali membeli gitar selepas menyertai kelab muzik. Dia menonton konsert sekolah sebelum menyertai kelab itu. Manakah urutan yang betul dari awal hingga akhir?",
+            "options": [
+              "Gitar → kelab → konsert",
+              "Kelab → konsert → gitar",
+              "Konsert → kelab → gitar",
+              "Konsert → gitar → kelab"
+            ]
+          },
+          "acceptedAnswers": [
+            "Konsert → kelab → gitar"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "ikut_ayat",
+              "match": [
+                "Gitar → kelab → konsert"
+              ]
+            },
+            {
+              "misconceptionId": "satu_petunjuk",
+              "match": [
+                "Kelab → konsert → gitar",
+                "Konsert → gitar → kelab"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa5",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Sijil pemenang atas nama Siva"
+      ],
+      "tutorNote": {
+        "rationale": "Chooses a record that really supports a claim about a person.",
+        "source": "Buku Teks Sejarah Tahun 4 Unit 2: Saya dan Keluarga (halaman kandungan sahaja; isi belum disemak)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "topik_sama_sahaja",
+          "match": [
+            "Kotak pensel warna Siva"
+          ],
+          "hint": "Bahan itu mempunyai topik yang sama, tetapi tidak menunjukkan apa yang berlaku kepada kanak-kanak itu."
+        },
+        {
+          "misconceptionId": "bukan_miliknya",
+          "match": [
+            "Sijil pemenang milik kakaknya",
+            "Lukisan tanpa nama dan tarikh"
+          ],
+          "hint": "Semak pemiliknya. Bahan itu tentang orang lain, atau kita tidak tahu tentang siapa."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Tanya dua soalan: adakah bahan ini tentang dia? Adakah bahan ini tentang perkara yang dikatakannya?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa5_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah berkata, \"Keluarga saya pernah tinggal di Melaka.\" Bahan manakah menyokong kata-katanya?",
+            "options": [
+              "Surat lama ke rumah mereka di Melaka",
+              "Peta negeri Melaka yang dibeli di kedai",
+              "Buku cerita tentang Melaka",
+              "Gambar rakannya bercuti di Melaka"
+            ]
+          },
+          "acceptedAnswers": [
+            "Surat lama ke rumah mereka di Melaka"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "topik_sama_sahaja",
+              "match": [
+                "Peta negeri Melaka yang dibeli di kedai",
+                "Buku cerita tentang Melaka"
+              ]
+            },
+            {
+              "misconceptionId": "bukan_miliknya",
+              "match": [
+                "Gambar rakannya bercuti di Melaka"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa5_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali berkata, \"Saya menyertai perkhemahan sekolah tahun lepas.\" Apakah bukti yang menyokongnya?",
+            "options": [
+              "Khemah yang dijual di kedai",
+              "Poster tentang cara berkhemah",
+              "Gambar abangnya di tapak khemah",
+              "Gambar Ali di tapak khemah itu"
+            ]
+          },
+          "acceptedAnswers": [
+            "Gambar Ali di tapak khemah itu"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "topik_sama_sahaja",
+              "match": [
+                "Khemah yang dijual di kedai",
+                "Poster tentang cara berkhemah"
+              ]
+            },
+            {
+              "misconceptionId": "bukan_miliknya",
+              "match": [
+                "Gambar abangnya di tapak khemah"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa6",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "September, mengikut tarikh tiket"
+      ],
+      "tutorNote": {
+        "rationale": "Prefers a dated record over memory when the two disagree.",
+        "source": "Buku Teks Sejarah Tahun 4 Unit 2: Saya dan Keluarga (halaman kandungan sahaja; isi belum disemak)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "percaya_ingatan",
+          "match": [
+            "Jun, kerana dia sendiri pergi ke situ",
+            "Jun, kerana dia berasa sangat yakin"
+          ],
+          "hint": "Berasa yakin atau berada di situ belum cukup. Orang yang jujur pun boleh tersilap ingat."
+        },
+        {
+          "misconceptionId": "campur_atau_teka",
+          "match": [
+            "Ogos, kerana bulan itu di tengah"
+          ],
+          "hint": "Jawapan itu tidak dipilih berdasarkan bukti. Sejarah tidak ditulis dengan meneka atau mencampurkan maklumat."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Antara dua maklumat itu, yang manakah boleh dilihat dan disemak oleh orang lain?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa6_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Kakak Siva berkata Siva pernah dirawat di hospital di Kluang. Surat hospital itu mencatat Segamat. Tempat manakah patut ditulis oleh Siva?",
+            "options": [
+              "Kluang, kerana kakaknya lebih tua",
+              "Segamat, mengikut catatan surat itu",
+              "Kluang, kerana kakaknya sangat yakin",
+              "Kluang dan Segamat, supaya adil"
+            ]
+          },
+          "acceptedAnswers": [
+            "Segamat, mengikut catatan surat itu"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "percaya_ingatan",
+              "match": [
+                "Kluang, kerana kakaknya lebih tua",
+                "Kluang, kerana kakaknya sangat yakin"
+              ]
+            },
+            {
+              "misconceptionId": "campur_atau_teka",
+              "match": [
+                "Kluang dan Segamat, supaya adil"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa6_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling fikir dia memenangi acara lumba lari. Sijilnya mencatat acara lompat jauh. Apakah catatan yang betul untuk buku skrapnya?",
+            "options": [
+              "Lompat jauh, seperti pada sijil",
+              "Lumba lari, kerana dia yang bertanding",
+              "Lumba lari, kerana dia masih ingat",
+              "Mana-mana acara yang disukainya"
+            ]
+          },
+          "acceptedAnswers": [
+            "Lompat jauh, seperti pada sijil"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "percaya_ingatan",
+              "match": [
+                "Lumba lari, kerana dia yang bertanding",
+                "Lumba lari, kerana dia masih ingat"
+              ]
+            },
+            {
+              "misconceptionId": "campur_atau_teka",
+              "match": [
+                "Mana-mana acara yang disukainya"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "neneknya"
+      ],
+      "tutorNote": {
+        "rationale": "Applies the meaning of keluarga kembangan: a relative beyond parents and children lives with them.",
+        "source": "Buku Teks Sejarah Tahun 4 Unit 2: Saya dan Keluarga (halaman kandungan sahaja; isi belum disemak)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "masih_anak",
+          "match": [
+            "adik baharunya"
+          ],
+          "hint": "Orang itu ialah anak kepada ibu bapa yang sama. Adakah susunan keluarga berubah?"
+        },
+        {
+          "misconceptionId": "bukan_saudara",
+          "match": [
+            "rakan sekelasnya",
+            "jiran sebelahnya"
+          ],
+          "hint": "Orang itu bukan saudara dalam keluarga itu, walaupun dia rapat dengan mereka."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Cari seorang saudara yang bukan ibu, bapa atau anak dalam rumah itu."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali tinggal bersama ibu, bapa dan kakaknya. Siapakah yang tinggal bersama mereka jika keluarga ini ialah keluarga kembangan?",
+            "options": [
+              "Adik lelakinya",
+              "Guru pianonya",
+              "Ibu saudaranya",
+              "Kawan bapanya"
+            ]
+          },
+          "acceptedAnswers": [
+            "Ibu saudaranya"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "masih_anak",
+              "match": [
+                "Adik lelakinya"
+              ]
+            },
+            {
+              "misconceptionId": "bukan_saudara",
+              "match": [
+                "Guru pianonya",
+                "Kawan bapanya"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Rumah Siva didiami oleh ibu, bapa, Siva dan adiknya. Jika ____ berpindah masuk, keluarga itu menjadi keluarga kembangan.",
+            "options": [
+              "bayi baharu ibunya",
+              "datuknya",
+              "jurulatih bolanya",
+              "penyewa bilik"
+            ]
+          },
+          "acceptedAnswers": [
+            "datuknya"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "masih_anak",
+              "match": [
+                "bayi baharu ibunya"
+              ]
+            },
+            {
+              "misconceptionId": "bukan_saudara",
+              "match": [
+                "jurulatih bolanya",
+                "penyewa bilik"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Ibu, bapa, Siva dan datuknya"
+      ],
+      "tutorNote": {
+        "rationale": "Sorts households by relationship, not by size.",
+        "source": "Buku Teks Sejarah Tahun 4 Unit 2: Saya dan Keluarga (halaman kandungan sahaja; isi belum disemak)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "kira_bilangan",
+          "match": [
+            "Ibu, bapa, Siva dan empat orang adiknya"
+          ],
+          "hint": "Bilangan orang tidak menentukan jenis keluarga. Lihat hubungan setiap ahli."
+        },
+        {
+          "misconceptionId": "tidak_semak_hubungan",
+          "match": [
+            "Ibu, bapa dan Siva",
+            "Siva dan rakan-rakannya di asrama"
+          ],
+          "hint": "Semak setiap orang dalam senarai itu. Siapakah ibu bapa, siapakah anak, dan adakah saudara lain?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Tandakan ibu bapa dan anak-anak dahulu. Kemudian lihat sama ada masih ada orang lain."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Manakah keluarga asas?",
+            "options": [
+              "Ibu, bapa, Aisyah dan neneknya",
+              "Ibu, bapa, Aisyah dan kakak iparnya",
+              "Ibu, bapa, Aisyah dan bapa saudaranya",
+              "Ibu, bapa dan lima orang anak"
+            ]
+          },
+          "acceptedAnswers": [
+            "Ibu, bapa dan lima orang anak"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "kira_bilangan",
+              "match": [
+                "Ibu, bapa, Aisyah dan neneknya"
+              ]
+            },
+            {
+              "misconceptionId": "tidak_semak_hubungan",
+              "match": [
+                "Ibu, bapa, Aisyah dan kakak iparnya",
+                "Ibu, bapa, Aisyah dan bapa saudaranya"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Empat kumpulan ini tinggal serumah. Kumpulan manakah ialah keluarga kembangan?",
+            "options": [
+              "Ibu, bapa, Mei Ling dan tiga orang abangnya",
+              "Ibu, bapa, Mei Ling dan kakaknya",
+              "Ibu, bapa, Mei Ling dan ibu saudaranya",
+              "Mei Ling dan ahli pasukan bolanya"
+            ]
+          },
+          "acceptedAnswers": [
+            "Ibu, bapa, Mei Ling dan ibu saudaranya"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "kira_bilangan",
+              "match": [
+                "Ibu, bapa, Mei Ling dan tiga orang abangnya"
+              ]
+            },
+            {
+              "misconceptionId": "tidak_semak_hubungan",
+              "match": [
+                "Ibu, bapa, Mei Ling dan kakaknya",
+                "Mei Ling dan ahli pasukan bolanya"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb3",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "3",
+        "tiga",
+        "tiga generasi"
+      ],
+      "tutorNote": {
+        "rationale": "Counts generations (levels), not people. One-parent and larger households used without comment.",
+        "source": "Buku Teks Sejarah Tahun 4 Unit 2: Saya dan Keluarga (halaman kandungan sahaja; isi belum disemak)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "kira_orang",
+          "match": [
+            "4",
+            "empat"
+          ],
+          "hint": "Kamu mengira semua orang. Letakkan adik-beradik pada baris yang sama, kemudian kira baris."
+        },
+        {
+          "misconceptionId": "tertinggal_atau_terlebih",
+          "match": [
+            "2",
+            "dua",
+            "1"
+          ],
+          "hint": "Semak semula setiap baris. Mula dengan orang yang paling tua dan turun kepada anak-anak."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Lukis satu baris bagi setiap peringkat. Berapakah baris yang kamu dapat?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb3_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Mei Ling, abangnya, kakaknya dan bapa mereka makan bersama. Berapakah generasi yang ada di meja itu? Taip nombor sahaja."
+          },
+          "acceptedAnswers": [
+            "2",
+            "dua",
+            "dua generasi"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "kira_orang",
+              "match": [
+                "4",
+                "empat"
+              ]
+            },
+            {
+              "misconceptionId": "tertinggal_atau_terlebih",
+              "match": [
+                "3",
+                "tiga",
+                "1"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb3_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Dalam sekeping gambar ada moyang, datuk, bapa, Aisyah dan adiknya. Berapakah generasi yang ada dalam gambar itu? Taip nombor sahaja."
+          },
+          "acceptedAnswers": [
+            "4",
+            "empat",
+            "empat generasi"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "kira_orang",
+              "match": [
+                "5",
+                "lima"
+              ]
+            },
+            {
+              "misconceptionId": "tertinggal_atau_terlebih",
+              "match": [
+                "3",
+                "tiga",
+                "2"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb4",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "cucu",
+        "cucunda",
+        "cucu lelaki",
+        "cucunya"
+      ],
+      "tutorNote": {
+        "rationale": "Reads a two-step family line downwards.",
+        "source": "Buku Teks Sejarah Tahun 4 Unit 2: Saya dan Keluarga (halaman kandungan sahaja; isi belum disemak)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "satu_langkah",
+          "match": [
+            "anak"
+          ],
+          "hint": "Itu hubungan bagi satu langkah sahaja. Di sini ada seorang lagi di antara mereka."
+        },
+        {
+          "misconceptionId": "arah_ke_sisi",
+          "match": [
+            "anak saudara",
+            "sepupu"
+          ],
+          "hint": "Hubungan itu melibatkan adik-beradik. Dalam ayat ini, kita bergerak terus ke bawah."
+        },
+        {
+          "misconceptionId": "arah_terbalik",
+          "match": [
+            "datuk"
+          ],
+          "hint": "Kamu menamakan orang yang lebih tua. Soalan bertanya tentang kanak-kanak itu."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Baca ayat satu demi satu dan lukis salasilahnya. Kemudian namakan orang yang paling bawah."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb4_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Puan Devi ialah ibu kepada Encik Kumar. Encik Kumar ialah bapa kepada Siva. Siva ialah ____ kepada Puan Devi. Taip satu perkataan."
+          },
+          "acceptedAnswers": [
+            "cucu",
+            "cucunda",
+            "cucu lelaki",
+            "cucunya"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "satu_langkah",
+              "match": [
+                "anak"
+              ]
+            },
+            {
+              "misconceptionId": "arah_ke_sisi",
+              "match": [
+                "anak saudara",
+                "sepupu"
+              ]
+            },
+            {
+              "misconceptionId": "arah_terbalik",
+              "match": [
+                "nenek"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb4_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Mei Ling dijaga oleh Encik Wong. Encik Wong ialah bapa kepada ibu Mei Ling. Mei Ling ialah ____ kepada Encik Wong. Taip satu perkataan."
+          },
+          "acceptedAnswers": [
+            "cucu",
+            "cucunda",
+            "cucu perempuan",
+            "cucunya"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "satu_langkah",
+              "match": [
+                "anak"
+              ]
+            },
+            {
+              "misconceptionId": "arah_ke_sisi",
+              "match": [
+                "anak saudara",
+                "sepupu"
+              ]
+            },
+            {
+              "misconceptionId": "arah_terbalik",
+              "match": [
+                "datuk"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb5",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "sepupu",
+        "saudara sepupu",
+        "sepupunya",
+        "sepupu sekali",
+        "sepupu Ali",
+        "sepupu Aisyah"
+      ],
+      "tutorNote": {
+        "rationale": "Names the relation between children of siblings.",
+        "source": "Buku Teks Sejarah Tahun 4 Unit 2: Saya dan Keluarga (halaman kandungan sahaja; isi belum disemak)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "satu_keluarga_asas",
+          "match": [
+            "adik-beradik",
+            "adik",
+            "kakak"
+          ],
+          "hint": "Mereka tidak mempunyai ibu bapa yang sama. Yang beradik ialah ibu bapa mereka."
+        },
+        {
+          "misconceptionId": "lain_generasi",
+          "match": [
+            "anak saudara",
+            "ibu saudara"
+          ],
+          "hint": "Panggilan itu untuk orang daripada generasi yang berbeza. Kanak-kanak ini berada pada baris yang sama."
+        },
+        {
+          "misconceptionId": "terlalu_umum",
+          "match": [
+            "saudara"
+          ],
+          "hint": "Perkataan itu boleh digunakan untuk ramai orang dalam keluarga. Lihat huruf permulaan yang diberi."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Lukis dua orang adik-beradik, kemudian lukis anak bagi setiap seorang."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb5_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Siva mempunyai seorang bapa saudara. Anak kepada bapa saudara itu ialah ____ Siva. Taip satu perkataan yang bermula dengan \"se\"."
+          },
+          "acceptedAnswers": [
+            "sepupu",
+            "saudara sepupu",
+            "sepupunya",
+            "sepupu sekali",
+            "sepupu Siva"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "satu_keluarga_asas",
+              "match": [
+                "adik-beradik",
+                "adik",
+                "abang"
+              ]
+            },
+            {
+              "misconceptionId": "lain_generasi",
+              "match": [
+                "anak saudara",
+                "bapa saudara"
+              ]
+            },
+            {
+              "misconceptionId": "terlalu_umum",
+              "match": [
+                "saudara"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb5_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Kakak kepada ibu Mei Ling ada seorang anak perempuan. Anak itu ialah ____ kepada Mei Ling. Taip satu perkataan yang bermula dengan \"se\"."
+          },
+          "acceptedAnswers": [
+            "sepupu",
+            "saudara sepupu",
+            "sepupunya",
+            "sepupu sekali",
+            "sepupu Mei Ling"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "satu_keluarga_asas",
+              "match": [
+                "adik-beradik",
+                "adik",
+                "kakak"
+              ]
+            },
+            {
+              "misconceptionId": "lain_generasi",
+              "match": [
+                "anak saudara",
+                "ibu saudara"
+              ]
+            },
+            {
+              "misconceptionId": "terlalu_umum",
+              "match": [
+                "saudara"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb6",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Bagaimanakah nenek pergi ke sekolah dahulu?"
+      ],
+      "tutorNote": {
+        "rationale": "Chooses an open question about the past when asking older relatives.",
+        "source": "Buku Teks Sejarah Tahun 4 Unit 2: Saya dan Keluarga (halaman kandungan sahaja; isi belum disemak)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "jawapan_pendek",
+          "match": [
+            "Adakah nenek pernah bersekolah?",
+            "Sukakah nenek akan sekolah dahulu?"
+          ],
+          "hint": "Soalan itu boleh dijawab dengan \"ya\" atau \"tidak\" sahaja. Cari soalan yang meminta penerangan."
+        },
+        {
+          "misconceptionId": "bukan_zaman_dahulu",
+          "match": [
+            "Apakah yang mahu dimasak oleh nenek esok?"
+          ],
+          "hint": "Soalan itu tentang masa kini atau masa depan. Kita mahu tahu tentang masa lalu."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Bayangkan jawapannya. Soalan manakah menghasilkan cerita panjang tentang masa lalu?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb6_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali mahu tahu tentang pekerjaan lama datuknya. Soalan manakah menghasilkan cerita yang panjang?",
+            "options": [
+              "Apakah tugas datuk setiap hari dahulu?",
+              "Adakah datuk pernah bekerja di pejabat?",
+              "Penatkah datuk semasa bekerja dahulu?",
+              "Ke manakah datuk akan pergi petang ini?"
+            ]
+          },
+          "acceptedAnswers": [
+            "Apakah tugas datuk setiap hari dahulu?"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "jawapan_pendek",
+              "match": [
+                "Adakah datuk pernah bekerja di pejabat?",
+                "Penatkah datuk semasa bekerja dahulu?"
+              ]
+            },
+            {
+              "misconceptionId": "bukan_zaman_dahulu",
+              "match": [
+                "Ke manakah datuk akan pergi petang ini?"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb6_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva mahu tahu cara ibu angkatnya menyambut perayaan semasa kecil. Soalan manakah memberinya cerita yang lengkap?",
+            "options": [
+              "Adakah ibu suka akan perayaan dahulu?",
+              "Pernahkah ibu balik ke kampung dahulu?",
+              "Apakah kuih yang akan kita beli esok?",
+              "Bagaimanakah ibu menyambut perayaan dahulu?"
+            ]
+          },
+          "acceptedAnswers": [
+            "Bagaimanakah ibu menyambut perayaan dahulu?"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "jawapan_pendek",
+              "match": [
+                "Adakah ibu suka akan perayaan dahulu?",
+                "Pernahkah ibu balik ke kampung dahulu?"
+              ]
+            },
+            {
+              "misconceptionId": "bukan_zaman_dahulu",
+              "match": [
+                "Apakah kuih yang akan kita beli esok?"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch1",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "Bapa saudaranya"
+      ],
+      "tutorNote": {
+        "rationale": "Uses a note on a photo (record) to work out a family relationship.",
+        "source": "Buku Teks Sejarah Tahun 4 Unit 2: Saya dan Keluarga (halaman kandungan sahaja; isi belum disemak)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "baca_satu_perkataan",
+          "match": [
+            "Abangnya"
+          ],
+          "hint": "Kamu mengambil satu perkataan sahaja daripada catatan. Orang itu berkaitan dengan siapa sebenarnya?"
+        },
+        {
+          "misconceptionId": "generasi_salah",
+          "match": [
+            "Datuknya",
+            "Sepupunya"
+          ],
+          "hint": "Semak barisnya. Adakah orang itu segenerasi dengan kanak-kanak itu, dengan ibu bapanya, atau dengan orang lain?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Lukis salasilah kecil daripada catatan itu. Letakkan ibu atau bapa dahulu."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Dalam album ada catatan: \"Aisyah didukung oleh adik perempuan bapanya.\" Siapakah yang mendukung Aisyah?",
+            "options": [
+              "Adiknya",
+              "Ibu saudaranya",
+              "Neneknya",
+              "Sepupunya"
+            ]
+          },
+          "acceptedAnswers": [
+            "Ibu saudaranya"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "baca_satu_perkataan",
+              "match": [
+                "Adiknya"
+              ]
+            },
+            {
+              "misconceptionId": "generasi_salah",
+              "match": [
+                "Neneknya",
+                "Sepupunya"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Pada sampul surat lama tertulis: \"Untuk Siva, daripada anak kakak ibunya.\" Siapakah yang menulis surat itu kepada Siva?",
+            "options": [
+              "Sepupunya",
+              "Kakaknya",
+              "Anak saudaranya",
+              "Ibu saudaranya"
+            ]
+          },
+          "acceptedAnswers": [
+            "Sepupunya"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "baca_satu_perkataan",
+              "match": [
+                "Kakaknya"
+              ]
+            },
+            {
+              "misconceptionId": "generasi_salah",
+              "match": [
+                "Anak saudaranya",
+                "Ibu saudaranya"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch2",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "L → M → K"
+      ],
+      "tutorNote": {
+        "rationale": "Uses generations as evidence to order undated photos.",
+        "source": "Buku Teks Sejarah Tahun 4 Unit 2: Saya dan Keluarga (halaman kandungan sahaja; isi belum disemak)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "terbalik",
+          "match": [
+            "K → M → L"
+          ],
+          "hint": "Susunan itu bermula dengan yang paling baharu. Soalan meminta yang paling lama dahulu."
+        },
+        {
+          "misconceptionId": "tidak_guna_generasi",
+          "match": [
+            "K → L → M",
+            "M → L → K"
+          ],
+          "hint": "Jangan ikut huruf atau meneka. Tanya: siapakah yang perlu lahir dahulu sebelum orang lain boleh lahir?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Tulis generasi di sebelah setiap gambar. Orang yang lebih tua menjadi kanak-kanak lebih dahulu."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah mempunyai tiga gambar hari pertama sekolah. K: Bapa Aisyah. L: Aisyah. M: Datuk Aisyah, iaitu bapa kepada bapanya. Susun gambar daripada yang paling lama.",
+            "options": [
+              "L → K → M",
+              "K → L → M",
+              "M → K → L",
+              "K → M → L"
+            ]
+          },
+          "acceptedAnswers": [
+            "M → K → L"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "terbalik",
+              "match": [
+                "L → K → M"
+              ]
+            },
+            {
+              "misconceptionId": "tidak_guna_generasi",
+              "match": [
+                "K → L → M",
+                "K → M → L"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali membuka album lama. K: Ali belajar berjalan. L: Bapa Ali belajar berjalan. M: Moyang Ali belajar berjalan. Manakah susunan yang betul, dari yang paling lama?",
+            "options": [
+              "K → L → M",
+              "M → L → K",
+              "L → M → K",
+              "M → K → L"
+            ]
+          },
+          "acceptedAnswers": [
+            "M → L → K"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "terbalik",
+              "match": [
+                "K → L → M"
+              ]
+            },
+            {
+              "misconceptionId": "tidak_guna_generasi",
+              "match": [
+                "L → M → K",
+                "M → K → L"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch3",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "Encik Wong ialah datuk Mei Ling"
+      ],
+      "tutorNote": {
+        "rationale": "Separates what a family record proves from what is only guessed.",
+        "source": "Buku Teks Sejarah Tahun 4 Unit 2: Saya dan Keluarga (halaman kandungan sahaja; isi belum disemak)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "tambah_cerita",
+          "match": [
+            "Encik Wong tinggal bersama Mei Ling",
+            "Encik Wong pandai bercerita"
+          ],
+          "hint": "Perkara itu mungkin benar, tetapi rekod ini tidak memberitahu kita tentangnya."
+        },
+        {
+          "misconceptionId": "besarkan_fakta",
+          "match": [
+            "Encik Wong ialah ahli keluarga paling tua"
+          ],
+          "hint": "Itu melebihi apa yang tercatat. Semak kata seperti \"paling\" atau \"setiap\"."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Tunjuk perkataan dalam rekod yang membuktikan pilihan kamu. Jika tiada, pilih yang lain."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Di belakang gambar tertulis: \"Siva dan sepupunya di pasar malam, 2024.\" Apakah yang dibuktikan oleh catatan itu?",
+            "options": [
+              "Siva membeli mainan di situ",
+              "Sepupu Siva lebih tua daripadanya",
+              "Siva ke pasar malam setiap minggu",
+              "Siva pernah ke pasar malam"
+            ]
+          },
+          "acceptedAnswers": [
+            "Siva pernah ke pasar malam"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "tambah_cerita",
+              "match": [
+                "Siva membeli mainan di situ",
+                "Sepupu Siva lebih tua daripadanya"
+              ]
+            },
+            {
+              "misconceptionId": "besarkan_fakta",
+              "match": [
+                "Siva ke pasar malam setiap minggu"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Buku skrap mencatat: \"Aisyah dan ibu saudaranya menanam pokok mangga, 2025.\" Pernyataan manakah pasti benar berdasarkan catatan ini?",
+            "options": [
+              "Pokok mangga itu sudah berbuah",
+              "Mereka tinggal di rumah yang sama",
+              "Aisyah pernah menanam pokok",
+              "Aisyah menanam pokok setiap hari"
+            ]
+          },
+          "acceptedAnswers": [
+            "Aisyah pernah menanam pokok"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "tambah_cerita",
+              "match": [
+                "Pokok mangga itu sudah berbuah",
+                "Mereka tinggal di rumah yang sama"
+              ]
+            },
+            {
+              "misconceptionId": "besarkan_fakta",
+              "match": [
+                "Aisyah menanam pokok setiap hari"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz1",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "Catatan tingginya setiap tahun"
+      ],
+      "tutorNote": {
+        "rationale": "Picks records from several times to show change in a person's life.",
+        "source": "Buku Teks Sejarah Tahun 4 Unit 2: Saya dan Keluarga (halaman kandungan sahaja; isi belum disemak)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "satu_masa_sahaja",
+          "match": [
+            "Catatan tingginya pada hari ini"
+          ],
+          "hint": "Bahan itu dari satu masa sahaja. Dengan apakah kita hendak membandingkannya?"
+        },
+        {
+          "misconceptionId": "bukan_bukti_dirinya",
+          "match": [
+            "Catatan tinggi abangnya",
+            "Kasut sukannya yang baharu"
+          ],
+          "hint": "Bahan itu tentang orang lain, atau tidak menunjukkan perubahan yang dimaksudkan."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Tanya: bolehkah bahan ini menunjukkan keadaan dahulu dan keadaan sekarang?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali mahu menunjukkan bahawa tulisannya semakin kemas sejak Tahun 1. Apakah yang patut dipamerkannya?",
+            "options": [
+              "Buku latihannya yang lama dan yang baharu",
+              "Buku latihannya bagi minggu ini sahaja",
+              "Buku latihan milik kakaknya",
+              "Pensel yang digunakannya"
+            ]
+          },
+          "acceptedAnswers": [
+            "Buku latihannya yang lama dan yang baharu"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "satu_masa_sahaja",
+              "match": [
+                "Buku latihannya bagi minggu ini sahaja"
+              ]
+            },
+            {
+              "misconceptionId": "bukan_bukti_dirinya",
+              "match": [
+                "Buku latihan milik kakaknya",
+                "Pensel yang digunakannya"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling mahu menunjukkan bahawa lariannya semakin pantas. Rekod manakah sesuai?",
+            "options": [
+              "Masa lariannya semalam sahaja",
+              "Masa larian rakan sepasukannya",
+              "Gambar kasut lariannya",
+              "Masa lariannya setiap bulan"
+            ]
+          },
+          "acceptedAnswers": [
+            "Masa lariannya setiap bulan"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "satu_masa_sahaja",
+              "match": [
+                "Masa lariannya semalam sahaja"
+              ]
+            },
+            {
+              "misconceptionId": "bukan_bukti_dirinya",
+              "match": [
+                "Masa larian rakan sepasukannya",
+                "Gambar kasut lariannya"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz2",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "5",
+        "lima",
+        "5 orang",
+        "lima orang",
+        "5 cucu",
+        "lima cucu",
+        "5 orang cucu",
+        "lima orang cucu"
+      ],
+      "tutorNote": {
+        "rationale": "Reads a small family tree in words and counts one generation.",
+        "source": "Buku Teks Sejarah Tahun 4 Unit 2: Saya dan Keluarga (halaman kandungan sahaja; isi belum disemak)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "kira_dua_generasi",
+          "match": [
+            "7",
+            "tujuh"
+          ],
+          "hint": "Kamu memasukkan generasi di tengah. Kira hanya generasi yang ditanya."
+        },
+        {
+          "misconceptionId": "kira_satu_cabang",
+          "match": [
+            "2",
+            "3",
+            "dua",
+            "tiga"
+          ],
+          "hint": "Kamu mengira sebahagian sahaja daripada salasilah itu. Pastikan kamu mengira baris yang betul, daripada semua cabang."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Lukis salasilah itu. Bulatkan generasi yang ditanya, kemudian kira."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz2_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Encik Raman ada dua orang anak, iaitu Puan Mala dan Encik Suresh. Puan Mala ada empat orang anak. Encik Suresh ada dua orang anak. Berapakah bilangan cucu Encik Raman? Taip nombor sahaja."
+          },
+          "acceptedAnswers": [
+            "6",
+            "enam",
+            "6 orang",
+            "enam orang",
+            "6 cucu",
+            "enam cucu",
+            "6 orang cucu",
+            "enam orang cucu"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "kira_dua_generasi",
+              "match": [
+                "8",
+                "lapan"
+              ]
+            },
+            {
+              "misconceptionId": "kira_satu_cabang",
+              "match": [
+                "4",
+                "2",
+                "empat",
+                "dua"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz2_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Puan Tan ada tiga orang anak. Anak sulungnya ada tiga orang anak. Anak keduanya ada seorang anak. Anak bongsunya ada tiga orang anak. Berapakah bilangan cucu Puan Tan? Taip nombor sahaja."
+          },
+          "acceptedAnswers": [
+            "7",
+            "tujuh",
+            "7 orang",
+            "tujuh orang",
+            "7 cucu",
+            "tujuh cucu",
+            "7 orang cucu",
+            "tujuh orang cucu"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "kira_dua_generasi",
+              "match": [
+                "10",
+                "sepuluh"
+              ]
+            },
+            {
+              "misconceptionId": "kira_satu_cabang",
+              "match": [
+                "3",
+                "4",
+                "tiga",
+                "empat"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz3",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "Simpan di dalam album yang kering"
+      ],
+      "tutorNote": {
+        "rationale": "Looks after old family photos and papers safely.",
+        "source": "Buku Teks Sejarah Tahun 4 Unit 2: Saya dan Keluarga (halaman kandungan sahaja; isi belum disemak)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "cahaya_atau_air",
+          "match": [
+            "Jemur di bawah cahaya matahari",
+            "Lap dengan kain yang basah"
+          ],
+          "hint": "Air dan cahaya matahari yang kuat boleh merosakkan bahan lama."
+        },
+        {
+          "misconceptionId": "rosak_kerana_tangan",
+          "match": [
+            "Tampal dengan gam pada dinding"
+          ],
+          "hint": "Perbuatan itu mengubah atau mengoyakkan bahan asal. Fikirkan cara yang tidak mengubahnya."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Pilih cara yang mengekalkan bahan asal dalam keadaan yang sama."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali diberi surat lama yang ditulis oleh moyangnya. Kertasnya sudah nipis. Apakah yang patut dibuat oleh Ali supaya surat itu tahan lama?",
+            "options": [
+              "Cuci kotorannya dengan air sabun",
+              "Letakkan di dalam fail yang bersih",
+              "Lipat kecil dan bawa di dalam poket",
+              "Tebalkan tulisannya dengan pen baharu"
+            ]
+          },
+          "acceptedAnswers": [
+            "Letakkan di dalam fail yang bersih"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "cahaya_atau_air",
+              "match": [
+                "Cuci kotorannya dengan air sabun"
+              ]
+            },
+            {
+              "misconceptionId": "rosak_kerana_tangan",
+              "match": [
+                "Lipat kecil dan bawa di dalam poket",
+                "Tebalkan tulisannya dengan pen baharu"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling mahu berkongsi gambar lama keluarganya dalam pameran, tetapi gambar asal mesti selamat. Cara manakah sesuai?",
+            "options": [
+              "Pamerkan salinan gambar itu",
+              "Pamerkan yang asal di tepi tingkap yang panas",
+              "Gunting gambar asal supaya muat",
+              "Tulis nama pada muka gambar asal"
+            ]
+          },
+          "acceptedAnswers": [
+            "Pamerkan salinan gambar itu"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "cahaya_atau_air",
+              "match": [
+                "Pamerkan yang asal di tepi tingkap yang panas"
+              ]
+            },
+            {
+              "misconceptionId": "rosak_kerana_tangan",
+              "match": [
+                "Gunting gambar asal supaya muat",
+                "Tulis nama pada muka gambar asal"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz4",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "Datuk dan ibu, Kuantan, 1988"
+      ],
+      "tutorNote": {
+        "rationale": "Labels a family photo with who, where and when so later generations can use it.",
+        "source": "Buku Teks Sejarah Tahun 4 Unit 2: Saya dan Keluarga (halaman kandungan sahaja; isi belum disemak)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "kurang_maklumat",
+          "match": [
+            "Datuk dan ibu sedang tersenyum",
+            "Di Kuantan pada tahun 1988"
+          ],
+          "hint": "Catatan itu belum lengkap. Semak satu demi satu: siapa, di mana, bila."
+        },
+        {
+          "misconceptionId": "pendapat_sahaja",
+          "match": [
+            "Gambar yang sangat cantik"
+          ],
+          "hint": "Catatan itu memberi pendapat tentang gambar. Orang yang membacanya nanti masih tidak tahu kisahnya."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Tandakan setiap catatan bagi tiga soalan itu. Yang manakah mendapat semua tanda?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah melabel gambar lama supaya ahli keluarganya kelak faham. Label manakah lengkap dengan orang, tempat dan tahun?",
+            "options": [
+              "Nenek menjual kuih, 1979",
+              "Nenek menjual kuih di Muar",
+              "Nenek di Muar, 1979",
+              "Kuih ini nampak sangat sedap"
+            ]
+          },
+          "acceptedAnswers": [
+            "Nenek di Muar, 1979"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "kurang_maklumat",
+              "match": [
+                "Nenek menjual kuih, 1979",
+                "Nenek menjual kuih di Muar"
+              ]
+            },
+            {
+              "misconceptionId": "pendapat_sahaja",
+              "match": [
+                "Kuih ini nampak sangat sedap"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling menyediakan kapsyen untuk album keluarga. Kapsyen manakah menjawab ketiga-tiga soalan: siapa, di mana, bila?",
+            "options": [
+              "Bapa memancing di Kuala Selangor",
+              "Bapa memancing, Kuala Selangor, 1995",
+              "Memancing, Kuala Selangor, 1995",
+              "Hari memancing yang paling seronok"
+            ]
+          },
+          "acceptedAnswers": [
+            "Bapa memancing, Kuala Selangor, 1995"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "kurang_maklumat",
+              "match": [
+                "Bapa memancing di Kuala Selangor",
+                "Memancing, Kuala Selangor, 1995"
+              ]
+            },
+            {
+              "misconceptionId": "pendapat_sahaja",
+              "match": [
+                "Hari memancing yang paling seronok"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "tb1",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "open_reflection"
+      ],
+      "tutorNote": {
+        "rationale": "Teach-back: child explains building a family tree for an invented family and checking facts with records.",
+        "source": "Buku Teks Sejarah Tahun 4 Unit 2: Saya dan Keluarga (halaman kandungan sahaja; isi belum disemak)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Tiada jawapan salah. Mula dengan satu orang dalam keluarga rekaan itu, kemudian tambah orang lain."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "tb1_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Bayangkan kamu pembantu di muzium kanak-kanak. Terangkan kepada pelawat cara membaca salasilah sebuah keluarga rekaan dan rekod yang menyokongnya.",
+            "clarification": "Dalam bahasa mudah: reka satu keluarga, misalnya keluarga dalam buku cerita. Terangkan siapa yang ditulis dahulu dan cara menyambung garisan. Kemudian sebut satu rekod yang boleh dijadikan bukti. Jangan tulis maklumat keluarga kamu sendiri."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "tb1_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Seorang rakan mahu menulis cerita tentang keluarga rekaan. Beritahunya langkah untuk melukis salasilah keluarga itu dan memilih bukti bagi kisah mereka.",
+            "clarification": "Dalam bahasa mudah: reka satu keluarga, misalnya keluarga dalam buku cerita. Terangkan siapa yang ditulis dahulu dan cara menyambung garisan. Kemudian sebut satu rekod yang boleh dijadikan bukti. Jangan tulis maklumat keluarga kamu sendiri."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "rv1",
+      "tag": "retention",
+      "acceptedAnswers": [
+        "Bertanya kepada saudara yang lebih tua dan menyemak rekod"
+      ],
+      "tutorNote": {
+        "rationale": "Review: combines asking relatives and checking records.",
+        "source": "Buku Teks Sejarah Tahun 4 Unit 2: Saya dan Keluarga (halaman kandungan sahaja; isi belum disemak)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "reka_atau_teka",
+          "match": [
+            "Mencipta cerita supaya lebih menarik dibaca",
+            "Menyalin salasilah daripada buku cerita"
+          ],
+          "hint": "Maklumat itu direka atau diteka. Sejarah perlu berdasarkan perkara yang benar-benar berlaku."
+        },
+        {
+          "misconceptionId": "tidak_menyemak",
+          "match": [
+            "Menulis semua yang diingatnya tanpa semakan"
+          ],
+          "hint": "Kamu berhenti sebelum mendapat maklumat yang pasti. Apakah yang boleh dibuat untuk memastikannya?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Fikirkan siapa yang tahu, dan apa yang boleh membuktikannya."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "rv1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Dua orang bapa saudara Ali memberi tahun yang berbeza tentang perpindahan keluarga mereka. Apakah yang patut dibuat oleh Ali?",
+            "options": [
+              "Memilih tahun di tengah-tengah",
+              "Mengikut orang yang bercakap dahulu",
+              "Mengikut orang yang lebih yakin",
+              "Mencari surat atau gambar bertarikh"
+            ]
+          },
+          "acceptedAnswers": [
+            "Mencari surat atau gambar bertarikh"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "reka_atau_teka",
+              "match": [
+                "Memilih tahun di tengah-tengah"
+              ]
+            },
+            {
+              "misconceptionId": "tidak_menyemak",
+              "match": [
+                "Mengikut orang yang bercakap dahulu",
+                "Mengikut orang yang lebih yakin"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "rv1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Nama seorang adik datuk tiada dalam salasilah keluarga Siva. Bagaimanakah Siva boleh melengkapkannya?",
+            "options": [
+              "Menulis nama yang sedap didengar",
+              "Menulis nama jiran datuknya",
+              "Bertanya kepada datuknya",
+              "Membiarkan orang itu tanpa dicari"
+            ]
+          },
+          "acceptedAnswers": [
+            "Bertanya kepada datuknya"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "reka_atau_teka",
+              "match": [
+                "Menulis nama yang sedap didengar",
+                "Menulis nama jiran datuknya"
+              ]
+            },
+            {
+              "misconceptionId": "tidak_menyemak",
+              "match": [
+                "Membiarkan orang itu tanpa dicari"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2609 @@
+{
+  "lessonId": "j_math_03",
+  "version": 1,
+  "language": "en",
+  "skillId": "kssr_s4_math_whole_numbers_100000",
+  "prerequisite": {
+    "foundationCard": "The place of a digit tells you what the digit is worth. To compare numbers, count the digits first, and then start from the left. The last digit tells you if a number is even or odd."
+  },
+  "mastery": {
+    "maxRescueCycles": 2,
+    "reviewDays": [
+      3,
+      7,
+      14
+    ],
+    "requireTransfer": true,
+    "xpPerIndependentCorrect": 25
+  },
+  "questions": [
+    {
+      "questionId": "wu1",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "9 614"
+      ],
+      "tutorNote": {
+        "rationale": "Recalls the places in a four-digit number.",
+        "source": "Mathematics Year 4 SK (DLP) Unit 1: Numbers and Operations, first part (contents page only; pages not checked)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "place_left",
+          "match": [
+            "6 340"
+          ],
+          "hint": "You picked a number with that digit one place too far to the left. Name each place from the right: ones, tens, hundreds, thousands."
+        },
+        {
+          "misconceptionId": "place_right",
+          "match": [
+            "8 361"
+          ],
+          "hint": "You picked a number with that digit one place too far to the right. Name each place from the left: thousands, hundreds, tens, ones."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Point to each digit and say the name of its place. Stop at the place in the question."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling looks for a number card with the digit 8 in the tens place. Which one should she pick?",
+            "options": [
+              "7 581",
+              "4 837",
+              "7 218"
+            ]
+          },
+          "acceptedAnswers": [
+            "7 581"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "place_left",
+              "match": [
+                "4 837"
+              ]
+            },
+            {
+              "misconceptionId": "place_right",
+              "match": [
+                "7 218"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva needs a ticket with the digit 4 in the hundreds place. Which one of these tickets is it?",
+            "options": [
+              "4 605",
+              "8 143",
+              "7 492"
+            ]
+          },
+          "acceptedAnswers": [
+            "7 492"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "place_left",
+              "match": [
+                "4 605"
+              ]
+            },
+            {
+              "misconceptionId": "place_right",
+              "match": [
+                "8 143"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "wu2",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "7000",
+        "7 000",
+        "7,000"
+      ],
+      "tutorNote": {
+        "rationale": "Recalls counting on across a full thousand, which is needed for number patterns.",
+        "source": "Mathematics Year 4 SK (DLP) Unit 1: Numbers and Operations, first part (contents page only; pages not checked)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "no_carry",
+          "match": [
+            "6000",
+            "6 000",
+            "6,000",
+            "69100",
+            "69 100",
+            "69,100"
+          ],
+          "hint": "Some digits are full. What must happen to the digit on their left when you count on?"
+        },
+        {
+          "misconceptionId": "wrong_step",
+          "match": [
+            "6991",
+            "6 991",
+            "6,991",
+            "7090",
+            "7 090",
+            "7,090"
+          ],
+          "hint": "Check how much you count on each time: ones, tens or hundreds. The jump must stay the same."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Look at the digits that are already full. They cannot go any higher, so the place on their left must change."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu2_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "A counter goes up by ones: 8 997, 8 998, 8 999, ... What will it show next? Type the number in digits."
+          },
+          "acceptedAnswers": [
+            "9000",
+            "9 000",
+            "9,000"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "no_carry",
+              "match": [
+                "8000",
+                "8 000",
+                "8,000",
+                "89910",
+                "89 910",
+                "89,910"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_step",
+              "match": [
+                "9009",
+                "9 009",
+                "9,009",
+                "9099",
+                "9 099",
+                "9,099"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu2_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Aisyah counts on in tens from 670. She says 670, 680, 690, ... Type the next number she says, in digits."
+          },
+          "acceptedAnswers": [
+            "700"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "no_carry",
+              "match": [
+                "600",
+                "6100",
+                "6 100",
+                "6,100"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_step",
+              "match": [
+                "691",
+                "790"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "wu3",
+      "tag": "diagnostic",
+      "acceptedAnswers": [
+        "7 132"
+      ],
+      "tutorNote": {
+        "rationale": "Recalls comparing four-digit numbers.",
+        "source": "Mathematics Year 4 SK (DLP) Unit 1: Numbers and Operations, first part (contents page only; pages not checked)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "opposite_end",
+          "match": [
+            "7 312"
+          ],
+          "hint": "That number is at the opposite end. Read the question again and check which end it asks for."
+        },
+        {
+          "misconceptionId": "middle",
+          "match": [
+            "7 213"
+          ],
+          "hint": "That number is in the middle. If the first digits are the same, compare the next place carefully."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Write the numbers one under another. Compare the thousands first, then the hundreds, then the tens."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "wu3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Three teams play a quiz. Which one of these scores is the highest?",
+            "options": [
+              "9 460",
+              "9 604",
+              "9 640"
+            ]
+          },
+          "acceptedAnswers": [
+            "9 640"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "opposite_end",
+              "match": [
+                "9 460"
+              ]
+            },
+            {
+              "misconceptionId": "middle",
+              "match": [
+                "9 604"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "wu3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling counts her steps on three days. Which answer is the lowest number of steps?",
+            "options": [
+              "7 089",
+              "7 809",
+              "7 908"
+            ]
+          },
+          "acceptedAnswers": [
+            "7 089"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "opposite_end",
+              "match": [
+                "7 908"
+              ]
+            },
+            {
+              "misconceptionId": "middle",
+              "match": [
+                "7 809"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Thirty-six thousand and fifty-two"
+      ],
+      "tutorNote": {
+        "rationale": "Reads a five-digit number with a zero inside it.",
+        "source": "Mathematics Year 4 SK (DLP) Unit 1: Numbers and Operations, first part (contents page only; pages not checked)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "zero_slip",
+          "match": [
+            "Thirty-six thousand five hundred and two",
+            "Thirty-six thousand five hundred and twenty"
+          ],
+          "hint": "Look at the zero again. Read the digits after the gap slowly and name the place of each one."
+        },
+        {
+          "misconceptionId": "lost_thousands",
+          "match": [
+            "Three thousand six hundred and fifty-two"
+          ],
+          "hint": "Look at the two digits before the gap. Together they tell how many thousands there are."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Split the number at the gap. Read the part before it as thousands, then read the part after it."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling reads the number 70 408 aloud. Which answer shows what she should say?",
+            "options": [
+              "Seventy thousand and forty-eight",
+              "Seven thousand four hundred and eight",
+              "Seventy thousand four hundred and eighty",
+              "Seventy thousand four hundred and eight"
+            ]
+          },
+          "acceptedAnswers": [
+            "Seventy thousand four hundred and eight"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "zero_slip",
+              "match": [
+                "Seventy thousand and forty-eight",
+                "Seventy thousand four hundred and eighty"
+              ]
+            },
+            {
+              "misconceptionId": "lost_thousands",
+              "match": [
+                "Seven thousand four hundred and eight"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "A form shows the number 52 019. Which answer is the same number in words?",
+            "options": [
+              "Fifty-two thousand and nineteen",
+              "Fifty-two thousand one hundred and nine",
+              "Five thousand two hundred and nineteen",
+              "Fifty-two thousand one hundred and ninety"
+            ]
+          },
+          "acceptedAnswers": [
+            "Fifty-two thousand and nineteen"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "zero_slip",
+              "match": [
+                "Fifty-two thousand one hundred and nine",
+                "Fifty-two thousand one hundred and ninety"
+              ]
+            },
+            {
+              "misconceptionId": "lost_thousands",
+              "match": [
+                "Five thousand two hundred and nineteen"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "81605",
+        "81 605",
+        "81,605"
+      ],
+      "tutorNote": {
+        "rationale": "Builds a five-digit number from its place values, with zeros as place holders.",
+        "source": "Mathematics Year 4 SK (DLP) Unit 1: Numbers and Operations, first part (contents page only; pages not checked)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "dropped_zero",
+          "match": [
+            "8165",
+            "8 165",
+            "8,165"
+          ],
+          "hint": "A place is missing from your number. Count your digits: there should be five."
+        },
+        {
+          "misconceptionId": "zero_wrong_place",
+          "match": [
+            "81650",
+            "81 650",
+            "81,650",
+            "81065",
+            "81 065",
+            "81,065",
+            "80165",
+            "80 165",
+            "80,165"
+          ],
+          "hint": "Your number has a zero in the wrong box. Check which place is not named in the question."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Draw five boxes: ten thousands, thousands, hundreds, tens, ones. Fill in one box at a time."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa2_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Siva puts these place-value cards together: 2 ten thousands, 7 thousands, 4 tens and 9 ones. What number does he make? Type it in digits."
+          },
+          "acceptedAnswers": [
+            "27049",
+            "27 049",
+            "27,049"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "dropped_zero",
+              "match": [
+                "2749",
+                "2 749",
+                "2,749"
+              ]
+            },
+            {
+              "misconceptionId": "zero_wrong_place",
+              "match": [
+                "27409",
+                "27 409",
+                "27,409",
+                "27490",
+                "27 490",
+                "27,490",
+                "20749",
+                "20 749",
+                "20,749"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa2_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Aisyah thinks of a number. It is made of 9 ten thousands, 3 hundreds and 6 tens, and nothing else. Type her number in digits."
+          },
+          "acceptedAnswers": [
+            "90360",
+            "90 360",
+            "90,360"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "dropped_zero",
+              "match": [
+                "936",
+                "9360",
+                "9 360",
+                "9,360"
+              ]
+            },
+            {
+              "misconceptionId": "zero_wrong_place",
+              "match": [
+                "93600",
+                "93 600",
+                "93,600",
+                "90036",
+                "90 036",
+                "90,036",
+                "90306",
+                "90 306",
+                "90,306"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa3",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "Seven thousand"
+      ],
+      "tutorNote": {
+        "rationale": "Finds the value of a digit from its place.",
+        "source": "Mathematics Year 4 SK (DLP) Unit 1: Numbers and Operations, first part (contents page only; pages not checked)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "digit_only",
+          "match": [
+            "Seven"
+          ],
+          "hint": "You gave only the digit. Its value depends on the place where it stands."
+        },
+        {
+          "misconceptionId": "wrong_place",
+          "match": [
+            "Seventy thousand",
+            "Seven hundred"
+          ],
+          "hint": "Check the place again. Start at the ones and move left, naming every place."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Cover the digits on the left of it. How many digits come after it? That tells you its place."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "The number on a lorry is 43 926. Which answer shows what the digit 4 is worth?",
+            "options": [
+              "Forty thousand",
+              "Four",
+              "Four thousand",
+              "Four hundred"
+            ]
+          },
+          "acceptedAnswers": [
+            "Forty thousand"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "digit_only",
+              "match": [
+                "Four"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_place",
+              "match": [
+                "Four thousand",
+                "Four hundred"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali writes 21 965 on the board and circles the digit 9. Which answer is the value of the circled digit?",
+            "options": [
+              "Nine thousand",
+              "Ninety",
+              "Nine",
+              "Nine hundred"
+            ]
+          },
+          "acceptedAnswers": [
+            "Nine hundred"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "digit_only",
+              "match": [
+                "Nine"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_place",
+              "match": [
+                "Nine thousand",
+                "Ninety"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa4",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "64 281 is greater than 64 218."
+      ],
+      "tutorNote": {
+        "rationale": "Compares two numbers by the number of digits, then place by place.",
+        "source": "Mathematics Year 4 SK (DLP) Unit 1: Numbers and Operations, first part (contents page only; pages not checked)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "first_digit_only",
+          "match": [
+            "9 875 is greater than 10 234."
+          ],
+          "hint": "You looked only at the first digits. Count how many digits each number has first."
+        },
+        {
+          "misconceptionId": "place_slip",
+          "match": [
+            "30 500 is smaller than 30 050."
+          ],
+          "hint": "The first digits match, so move right. Stop at the first place where the digits are different, and compare them again."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Test each sentence by itself. Write the two numbers one under the other, with the ones lined up."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva writes three sentences in his maths book. Which sentence is true?",
+            "options": [
+              "73 049 is smaller than 73 409.",
+              "51 770 is smaller than 51 707.",
+              "8 960 is greater than 12 003."
+            ]
+          },
+          "acceptedAnswers": [
+            "73 049 is smaller than 73 409."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "first_digit_only",
+              "match": [
+                "8 960 is greater than 12 003."
+              ]
+            },
+            {
+              "misconceptionId": "place_slip",
+              "match": [
+                "51 770 is smaller than 51 707."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling checks three answers, and only one is right. Which statement should get a tick?",
+            "options": [
+              "11 200 is smaller than 7 650.",
+              "28 340 is greater than 28 430.",
+              "40 612 is greater than 40 261."
+            ]
+          },
+          "acceptedAnswers": [
+            "40 612 is greater than 40 261."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "first_digit_only",
+              "match": [
+                "11 200 is smaller than 7 650."
+              ]
+            },
+            {
+              "misconceptionId": "place_slip",
+              "match": [
+                "28 340 is greater than 28 430."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa5",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "97420",
+        "97 420",
+        "97,420"
+      ],
+      "tutorNote": {
+        "rationale": "Uses place value to make the greatest or smallest number from given digits.",
+        "source": "Mathematics Year 4 SK (DLP) Unit 1: Numbers and Operations, first part (contents page only; pages not checked)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "opposite_order",
+          "match": [
+            "20479",
+            "20 479",
+            "20,479",
+            "02479",
+            "02 479",
+            "02,479"
+          ],
+          "hint": "You made the number at the opposite end. Read again: does the question ask for the greatest or the smallest?"
+        },
+        {
+          "misconceptionId": "end_swapped",
+          "match": [
+            "97402",
+            "97 402",
+            "97,402"
+          ],
+          "hint": "The start is good. Now check the last two cards. Are they in the right order?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Put the cards in order of size first. Then fill the places from the left."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa5_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Mei Ling uses each of the digits 1, 6, 3, 8 and 5 once. What is the smallest five-digit number she can make? Type it in digits."
+          },
+          "acceptedAnswers": [
+            "13568",
+            "13 568",
+            "13,568"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "opposite_order",
+              "match": [
+                "86531",
+                "86 531",
+                "86,531"
+              ]
+            },
+            {
+              "misconceptionId": "end_swapped",
+              "match": [
+                "13586",
+                "13 586",
+                "13,586"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa5_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "In a game, the greatest number wins. Aisyah must use all her cards once: 5, 2, 8, 6 and 3. Type her winning number in digits."
+          },
+          "acceptedAnswers": [
+            "86532",
+            "86 532",
+            "86,532"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "opposite_order",
+              "match": [
+                "23568",
+                "23 568",
+                "23,568"
+              ]
+            },
+            {
+              "misconceptionId": "end_swapped",
+              "match": [
+                "86523",
+                "86 523",
+                "86,523"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pa6",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "9 870, 28 045, 28 450, 31 002"
+      ],
+      "tutorNote": {
+        "rationale": "Puts numbers up to 100 000 in ascending or descending order.",
+        "source": "Mathematics Year 4 SK (DLP) Unit 1: Numbers and Operations, first part (contents page only; pages not checked)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_way",
+          "match": [
+            "31 002, 28 450, 28 045, 9 870"
+          ],
+          "hint": "Your numbers are in order, but they go the wrong way. Read again which number must come first."
+        },
+        {
+          "misconceptionId": "first_digit_only",
+          "match": [
+            "28 045, 28 450, 31 002, 9 870"
+          ],
+          "hint": "One number has fewer digits than the others. Think about where it belongs."
+        },
+        {
+          "misconceptionId": "place_slip",
+          "match": [
+            "9 870, 28 450, 28 045, 31 002"
+          ],
+          "hint": "Two of the numbers look alike. Compare their hundreds digits again."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Find the number that must come first. Cross it out, then look for the next one."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pa6_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva lines up four number cards in descending order, with the greatest first. Which order is right?",
+            "options": [
+              "9 765, 60 310, 60 130, 52 900",
+              "60 310, 60 130, 52 900, 9 765",
+              "9 765, 52 900, 60 130, 60 310",
+              "60 130, 60 310, 52 900, 9 765"
+            ]
+          },
+          "acceptedAnswers": [
+            "60 310, 60 130, 52 900, 9 765"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_way",
+              "match": [
+                "9 765, 52 900, 60 130, 60 310"
+              ]
+            },
+            {
+              "misconceptionId": "first_digit_only",
+              "match": [
+                "9 765, 60 310, 60 130, 52 900"
+              ]
+            },
+            {
+              "misconceptionId": "place_slip",
+              "match": [
+                "60 130, 60 310, 52 900, 9 765"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pa6_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling sorts four raffle ticket numbers from the least to the greatest. Which order should she use?",
+            "options": [
+              "9 988, 14 206, 14 602, 43 900",
+              "9 988, 14 602, 14 206, 43 900",
+              "43 900, 14 602, 14 206, 9 988",
+              "14 206, 14 602, 43 900, 9 988"
+            ]
+          },
+          "acceptedAnswers": [
+            "9 988, 14 206, 14 602, 43 900"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_way",
+              "match": [
+                "43 900, 14 602, 14 206, 9 988"
+              ]
+            },
+            {
+              "misconceptionId": "first_digit_only",
+              "match": [
+                "14 206, 14 602, 43 900, 9 988"
+              ]
+            },
+            {
+              "misconceptionId": "place_slip",
+              "match": [
+                "9 988, 14 602, 14 206, 43 900"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb1",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "13 578, 27 910, 95 634"
+      ],
+      "tutorNote": {
+        "rationale": "Sorts five-digit numbers into even and odd by the ones digit.",
+        "source": "Mathematics Year 4 SK (DLP) Unit 1: Numbers and Operations, first part (contents page only; pages not checked)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "first_digit",
+          "match": [
+            "24 681, 46 803, 82 465"
+          ],
+          "hint": "You looked at the first digit of each number. Which digit really tells you if a number is even or odd?"
+        },
+        {
+          "misconceptionId": "one_wrong",
+          "match": [
+            "35 790, 71 352, 60 247"
+          ],
+          "hint": "Most of that set fits, but one number does not. Check the last digit of every number."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Underline the ones digit of every number. Then check the underlined digits."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali collects cards with odd numbers and does not want any other kind. Which set should he keep?",
+            "options": [
+              "52 419, 61 733, 17 538",
+              "13 570, 79 352, 35 714",
+              "24 683, 80 627, 46 201"
+            ]
+          },
+          "acceptedAnswers": [
+            "24 683, 80 627, 46 201"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "first_digit",
+              "match": [
+                "13 570, 79 352, 35 714"
+              ]
+            },
+            {
+              "misconceptionId": "one_wrong",
+              "match": [
+                "52 419, 61 733, 17 538"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "All the tickets in a red box have even numbers. Which set of tickets could come from the red box?",
+            "options": [
+              "71 336, 59 052, 33 790",
+              "48 263, 20 885, 64 027",
+              "90 124, 43 718, 26 841"
+            ]
+          },
+          "acceptedAnswers": [
+            "71 336, 59 052, 33 790"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "first_digit",
+              "match": [
+                "48 263, 20 885, 64 027"
+              ]
+            },
+            {
+              "misconceptionId": "one_wrong",
+              "match": [
+                "90 124, 43 718, 26 841"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb2",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "200",
+        "+200",
+        "two hundred"
+      ],
+      "tutorNote": {
+        "rationale": "Finds the constant step in a number pattern.",
+        "source": "Mathematics Year 4 SK (DLP) Unit 1: Numbers and Operations, first part (contents page only; pages not checked)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_place",
+          "match": [
+            "2",
+            "20",
+            "2000",
+            "2 000",
+            "2,000"
+          ],
+          "hint": "You found the digit that changes. Now name its place again to see how big each jump is."
+        },
+        {
+          "misconceptionId": "counted_ones",
+          "match": [
+            "100"
+          ],
+          "hint": "The digit in that place does not change by one. Count the jump from the first number to the second."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Put the first two numbers one under the other. Find the place that changes and how much it changes by."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb2_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Siva writes a pattern by adding the same number each time: 40 215, 40 265, 40 315, 40 365. Type the number he adds."
+          },
+          "acceptedAnswers": [
+            "50",
+            "+50",
+            "fifty"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_place",
+              "match": [
+                "5",
+                "500",
+                "5000",
+                "5 000",
+                "5,000"
+              ]
+            },
+            {
+              "misconceptionId": "counted_ones",
+              "match": [
+                "10"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb2_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "A pattern goes down. The same number is taken away each time: 78 900, 78 500, 78 100, 77 700. What number is taken away? Type only the number."
+          },
+          "acceptedAnswers": [
+            "400",
+            "-400",
+            "four hundred"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_place",
+              "match": [
+                "4",
+                "40",
+                "4000",
+                "4 000",
+                "4,000"
+              ]
+            },
+            {
+              "misconceptionId": "counted_ones",
+              "match": [
+                "100"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb3",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "61 240, 60 240, 59 240, 58 240"
+      ],
+      "tutorNote": {
+        "rationale": "Recognises a pattern from its rule: direction and size of the step.",
+        "source": "Mathematics Year 4 SK (DLP) Unit 1: Numbers and Operations, first part (contents page only; pages not checked)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_way",
+          "match": [
+            "58 240, 59 240, 60 240, 61 240"
+          ],
+          "hint": "The jumps have the right size, but check the direction. Do the numbers go up or down?"
+        },
+        {
+          "misconceptionId": "wrong_size",
+          "match": [
+            "61 240, 61 140, 61 040, 60 940",
+            "61 240, 51 240, 41 240, 31 240"
+          ],
+          "hint": "The direction is right, but the wrong place changes. Check how big each jump is."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Look at the first two numbers in each set. Find the direction, then the size of the jump."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "A machine adds 500 each time and prints the new number. Which set of numbers could it print?",
+            "options": [
+              "27 130, 27 630, 28 130, 28 630",
+              "28 630, 28 130, 27 630, 27 130",
+              "27 130, 27 180, 27 230, 27 280",
+              "27 130, 32 130, 37 130, 42 130"
+            ]
+          },
+          "acceptedAnswers": [
+            "27 130, 27 630, 28 130, 28 630"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_way",
+              "match": [
+                "28 630, 28 130, 27 630, 27 130"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_size",
+              "match": [
+                "27 130, 27 180, 27 230, 27 280",
+                "27 130, 32 130, 37 130, 42 130"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "In a game, Ali loses 10 000 points in every round. Which set could be his scores, in order?",
+            "options": [
+              "94 706, 93 706, 92 706, 91 706",
+              "64 706, 74 706, 84 706, 94 706",
+              "94 706, 94 606, 94 506, 94 406",
+              "94 706, 84 706, 74 706, 64 706"
+            ]
+          },
+          "acceptedAnswers": [
+            "94 706, 84 706, 74 706, 64 706"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_way",
+              "match": [
+                "64 706, 74 706, 84 706, 94 706"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_size",
+              "match": [
+                "94 706, 93 706, 92 706, 91 706",
+                "94 706, 94 606, 94 506, 94 406"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb4",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "59900",
+        "59 900",
+        "59,900"
+      ],
+      "tutorNote": {
+        "rationale": "Continues a pattern downwards across zeros.",
+        "source": "Mathematics Year 4 SK (DLP) Unit 1: Numbers and Operations, first part (contents page only; pages not checked)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "left_not_changed",
+          "match": [
+            "60900",
+            "60 900",
+            "60,900"
+          ],
+          "hint": "You changed the zeros, but the digits on their left must change too. Will your number be smaller than the last one?"
+        },
+        {
+          "misconceptionId": "wrong_step",
+          "match": [
+            "59000",
+            "59 000",
+            "59,000",
+            "59990",
+            "59 990",
+            "59,990",
+            "50000",
+            "50 000",
+            "50,000"
+          ],
+          "hint": "Your number is smaller, but the jump is not the same as before. Check the size of each jump again."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Say the pattern aloud and count back one more jump of the same size."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb4_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Mei Ling counts back in equal jumps: 80 020, 80 010, 80 000, ... What number comes next? Type it in digits."
+          },
+          "acceptedAnswers": [
+            "79990",
+            "79 990",
+            "79,990"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "left_not_changed",
+              "match": [
+                "80990",
+                "80 990",
+                "80,990"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_step",
+              "match": [
+                "79900",
+                "79 900",
+                "79,900",
+                "79000",
+                "79 000",
+                "79,000",
+                "79999",
+                "79 999",
+                "79,999"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb4_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "A countdown clock shows 90 002, then 90 001, then 90 000. It goes down by the same amount each time. What does it show next? Type it in digits."
+          },
+          "acceptedAnswers": [
+            "89999",
+            "89 999",
+            "89,999"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "left_not_changed",
+              "match": [
+                "90999",
+                "90 999",
+                "90,999"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_step",
+              "match": [
+                "89000",
+                "89 000",
+                "89,000",
+                "89990",
+                "89 990",
+                "89,990",
+                "80000",
+                "80 000",
+                "80,000"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb5",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "12 500 litres"
+      ],
+      "tutorNote": {
+        "rationale": "Estimates a quantity from a reference quantity.",
+        "source": "Mathematics Year 4 SK (DLP) Unit 1: Numbers and Operations, first part (contents page only; pages not checked)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "too_small",
+          "match": [
+            "1 250 litres"
+          ],
+          "hint": "That is far too small. Picture the amount you know next to the other amount."
+        },
+        {
+          "misconceptionId": "too_big",
+          "match": [
+            "24 000 litres",
+            "50 000 litres"
+          ],
+          "hint": "Read again how the other amount compares with the one you know. Your choice is too big for that."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Draw two bars, one for the known amount and one for the other amount. Compare their lengths."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb5_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "One pile has 21 150 bricks. A second pile looks about twice as big. Which answer is a sensible estimate for the second pile?",
+            "options": [
+              "4 230 bricks",
+              "22 000 bricks",
+              "42 300 bricks",
+              "99 000 bricks"
+            ]
+          },
+          "acceptedAnswers": [
+            "42 300 bricks"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "too_small",
+              "match": [
+                "4 230 bricks",
+                "22 000 bricks"
+              ]
+            },
+            {
+              "misconceptionId": "too_big",
+              "match": [
+                "99 000 bricks"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb5_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "A stadium has 62 000 seats. Today only about a quarter of the seats are taken. Which answer is a sensible estimate of the people there?",
+            "options": [
+              "15 500 people",
+              "1 550 people",
+              "45 000 people",
+              "61 000 people"
+            ]
+          },
+          "acceptedAnswers": [
+            "15 500 people"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "too_small",
+              "match": [
+                "1 550 people"
+              ]
+            },
+            {
+              "misconceptionId": "too_big",
+              "match": [
+                "45 000 people",
+                "61 000 people"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "pb6",
+      "tag": "practice",
+      "acceptedAnswers": [
+        "50 000"
+      ],
+      "tutorNote": {
+        "rationale": "Rounds off to the nearest thousand and ten thousand.",
+        "source": "Mathematics Year 4 SK (DLP) Unit 1: Numbers and Operations, first part (contents page only; pages not checked)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_direction",
+          "match": [
+            "40 000"
+          ],
+          "hint": "You found the right place. Now check the digit just to its right again. Should your underlined digit stay or go up?"
+        },
+        {
+          "misconceptionId": "wrong_place",
+          "match": [
+            "48 000",
+            "47 800"
+          ],
+          "hint": "You rounded off to a different place. Read the name of the place in the question again."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Find the place, look one digit to the right, then decide: stay or go up. The digits after it become zero."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "pb6_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah rounds off 62 718 to the nearest thousand. Which answer should she write?",
+            "options": [
+              "62 000",
+              "63 000",
+              "62 700",
+              "60 000"
+            ]
+          },
+          "acceptedAnswers": [
+            "63 000"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_direction",
+              "match": [
+                "62 000"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_place",
+              "match": [
+                "62 700",
+                "60 000"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "pb6_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "A farmer has 84 390 seeds. He rounds off the number to the nearest ten thousand. Which answer is right?",
+            "options": [
+              "80 000",
+              "90 000",
+              "84 000",
+              "84 400"
+            ]
+          },
+          "acceptedAnswers": [
+            "80 000"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_direction",
+              "match": [
+                "90 000"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_place",
+              "match": [
+                "84 000",
+                "84 400"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch1",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "85316",
+        "85 316",
+        "85,316"
+      ],
+      "tutorNote": {
+        "rationale": "Combines even and odd with making the greatest or smallest number.",
+        "source": "Mathematics Year 4 SK (DLP) Unit 1: Numbers and Operations, first part (contents page only; pages not checked)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "parity_missed",
+          "match": [
+            "86531",
+            "86 531",
+            "86,531"
+          ],
+          "hint": "Your number is the right size, but check its last digit. Is it the kind of number the question asks for?"
+        },
+        {
+          "misconceptionId": "wrong_last_card",
+          "match": [
+            "65318",
+            "65 318",
+            "65,318"
+          ],
+          "hint": "Your last digit is the right kind, but another last digit lets you put a better card in the first place."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "List the cards that can stand at the end. Try each one, then arrange the other cards."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch1_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "Siva uses each of the digits 1, 3, 4, 6 and 8 once. What is the smallest ODD number he can make? Type it in digits."
+          },
+          "acceptedAnswers": [
+            "14683",
+            "14 683",
+            "14,683"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "parity_missed",
+              "match": [
+                "13468",
+                "13 468",
+                "13,468"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_last_card",
+              "match": [
+                "34681",
+                "34 681",
+                "34,681"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch1_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "Mei Ling has the cards 9, 7, 4, 2 and 6. She uses every card once. What is the greatest ODD number she can make? Type it in digits."
+          },
+          "acceptedAnswers": [
+            "96427",
+            "96 427",
+            "96,427"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "parity_missed",
+              "match": [
+                "97642",
+                "97 642",
+                "97,642"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_last_card",
+              "match": [
+                "76429",
+                "76 429",
+                "76,429"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch2",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "35 217"
+      ],
+      "tutorNote": {
+        "rationale": "Combines rounding off with even and odd numbers.",
+        "source": "Mathematics Year 4 SK (DLP) Unit 1: Numbers and Operations, first part (contents page only; pages not checked)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "rounds_elsewhere",
+          "match": [
+            "34 981",
+            "45 003"
+          ],
+          "hint": "The last digit fits, but round off that number again. Does it go to the number in the question?"
+        },
+        {
+          "misconceptionId": "parity_missed",
+          "match": [
+            "38 640"
+          ],
+          "hint": "It rounds off correctly, but check the other clue: even or odd."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Make two ticks for each number: one for rounding off, one for even or odd. The answer needs both."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch2_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "A locker number is even. Rounded off to the nearest ten thousand, it is 60 000. Which one of these is the locker number?",
+            "options": [
+              "64 108",
+              "65 236",
+              "58 905",
+              "54 770"
+            ]
+          },
+          "acceptedAnswers": [
+            "64 108"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "rounds_elsewhere",
+              "match": [
+                "65 236",
+                "54 770"
+              ]
+            },
+            {
+              "misconceptionId": "parity_missed",
+              "match": [
+                "58 905"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch2_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah needs an odd number that becomes 28 000 when it is rounded off to the nearest thousand. Which answer fits?",
+            "options": [
+              "28 130",
+              "28 563",
+              "27 481",
+              "27 649"
+            ]
+          },
+          "acceptedAnswers": [
+            "27 649"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "rounds_elsewhere",
+              "match": [
+                "28 563",
+                "27 481"
+              ]
+            },
+            {
+              "misconceptionId": "parity_missed",
+              "match": [
+                "28 130"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "ch3",
+      "tag": "stretch",
+      "acceptedAnswers": [
+        "All the numbers in it are even."
+      ],
+      "tutorNote": {
+        "rationale": "Combines a number pattern with place value and even and odd numbers.",
+        "source": "Mathematics Year 4 SK (DLP) Unit 1: Numbers and Operations, first part (contents page only; pages not checked)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "parity_slip",
+          "match": [
+            "Some numbers in it are odd."
+          ],
+          "hint": "Look at the ones digit in every number of your list. Does this rule ever change it?"
+        },
+        {
+          "misconceptionId": "digit_slip",
+          "match": [
+            "The first digit is always 1."
+          ],
+          "hint": "Write more numbers of the pattern. Watch the digit on the far left as you go on."
+        },
+        {
+          "misconceptionId": "not_in_pattern",
+          "match": [
+            "The number 23 500 is in it."
+          ],
+          "hint": "Compare that number with your list. Some of its digits should stay the same as in the starting number."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Write at least six numbers of the pattern. Mark the digits that change and the digits that stay."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "ch3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva starts at 93 215 and takes away 1 000 each time, ten times. Which statement about his numbers is true?",
+            "options": [
+              "The first digit is always 9.",
+              "The number 90 315 is one of them.",
+              "Some of them are even.",
+              "All of them are odd."
+            ]
+          },
+          "acceptedAnswers": [
+            "All of them are odd."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "parity_slip",
+              "match": [
+                "Some of them are even."
+              ]
+            },
+            {
+              "misconceptionId": "digit_slip",
+              "match": [
+                "The first digit is always 9."
+              ]
+            },
+            {
+              "misconceptionId": "not_in_pattern",
+              "match": [
+                "The number 90 315 is one of them."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "ch3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Mei Ling starts at 35 046 and adds 10 000 again and again, until she reaches 95 046. Which statement about her numbers is right?",
+            "options": [
+              "The last four digits never change.",
+              "The first digit never changes.",
+              "Some of them are odd.",
+              "The number 65 146 is one of them."
+            ]
+          },
+          "acceptedAnswers": [
+            "The last four digits never change."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "parity_slip",
+              "match": [
+                "Some of them are odd."
+              ]
+            },
+            {
+              "misconceptionId": "digit_slip",
+              "match": [
+                "The first digit never changes."
+              ]
+            },
+            {
+              "misconceptionId": "not_in_pattern",
+              "match": [
+                "The number 65 146 is one of them."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz1",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "20 315 = twenty thousand three hundred and fifteen"
+      ],
+      "tutorNote": {
+        "rationale": "Matches digits and words in a real-life setting.",
+        "source": "Mathematics Year 4 SK (DLP) Unit 1: Numbers and Operations, first part (contents page only; pages not checked)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "zero_slip",
+          "match": [
+            "41 070 = forty-one thousand and seven"
+          ],
+          "hint": "Check the zeros after the gap. Does each digit stand in the place that the words say?"
+        },
+        {
+          "misconceptionId": "lost_thousands",
+          "match": [
+            "8 602 = eighty thousand six hundred and two"
+          ],
+          "hint": "Check the part before the gap. Do the words tell the same number of thousands?"
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Cover the words. Read the digits aloud yourself, then uncover the words and compare."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "A clerk writes each amount in digits and in words. Which pair has no mistake?",
+            "options": [
+              "63 004 = sixty-three thousand and four",
+              "15 090 = fifteen thousand nine hundred",
+              "72 500 = seven thousand two hundred and fifty"
+            ]
+          },
+          "acceptedAnswers": [
+            "63 004 = sixty-three thousand and four"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "zero_slip",
+              "match": [
+                "15 090 = fifteen thousand nine hundred"
+              ]
+            },
+            {
+              "misconceptionId": "lost_thousands",
+              "match": [
+                "72 500 = seven thousand two hundred and fifty"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Aisyah matches number cards with word cards. Which pair belongs together?",
+            "options": [
+              "30 018 = thirty thousand one hundred and eight",
+              "91 240 = ninety-one thousand two hundred and forty",
+              "5 700 = fifty thousand seven hundred"
+            ]
+          },
+          "acceptedAnswers": [
+            "91 240 = ninety-one thousand two hundred and forty"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "zero_slip",
+              "match": [
+                "30 018 = thirty thousand one hundred and eight"
+              ]
+            },
+            {
+              "misconceptionId": "lost_thousands",
+              "match": [
+                "5 700 = fifty thousand seven hundred"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz2",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "30000",
+        "30 000",
+        "30,000"
+      ],
+      "tutorNote": {
+        "rationale": "Rounds off a number in a real-life setting.",
+        "source": "Mathematics Year 4 SK (DLP) Unit 1: Numbers and Operations, first part (contents page only; pages not checked)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_direction",
+          "match": [
+            "20000",
+            "20 000",
+            "20,000"
+          ],
+          "hint": "You used the right place. Now look at the digit just to its right again. Does it tell you to stay or go up?"
+        },
+        {
+          "misconceptionId": "wrong_place",
+          "match": [
+            "29000",
+            "29 000",
+            "29,000",
+            "28900",
+            "28 900",
+            "28,900"
+          ],
+          "hint": "You rounded off to a different place. Read the name of the place in the question again."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Underline the digit in the named place. Look one digit to the right, decide, then write zeros."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz2_v1",
+          "prompt": {
+            "kind": "text",
+            "text": "A lake has 73 208 fish. What is this number when it is rounded off to the nearest ten thousand? Type your answer in digits."
+          },
+          "acceptedAnswers": [
+            "70000",
+            "70 000",
+            "70,000"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_direction",
+              "match": [
+                "80000",
+                "80 000",
+                "80,000"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_place",
+              "match": [
+                "73000",
+                "73 000",
+                "73,000",
+                "73200",
+                "73 200",
+                "73,200"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz2_v2",
+          "prompt": {
+            "kind": "text",
+            "text": "A factory packed 19 704 biscuit tins. Round off this number to the nearest thousand. Type your answer in digits."
+          },
+          "acceptedAnswers": [
+            "20000",
+            "20 000",
+            "20,000"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_direction",
+              "match": [
+                "19000",
+                "19 000",
+                "19,000"
+              ]
+            },
+            {
+              "misconceptionId": "wrong_place",
+              "match": [
+                "19700",
+                "19 700",
+                "19,700",
+                "10000",
+                "10 000",
+                "10,000"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz3",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "Saturday, Friday, Sunday"
+      ],
+      "tutorNote": {
+        "rationale": "Arranges numbers from a real-life situation in order.",
+        "source": "Mathematics Year 4 SK (DLP) Unit 1: Numbers and Operations, first part (contents page only; pages not checked)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_way",
+          "match": [
+            "Sunday, Friday, Saturday"
+          ],
+          "hint": "Your order goes the wrong way. Read the question again to see what must come first."
+        },
+        {
+          "misconceptionId": "first_digit_only",
+          "match": [
+            "Sunday, Saturday, Friday"
+          ],
+          "hint": "One of the numbers has fewer digits than the others. Think about where it belongs."
+        },
+        {
+          "misconceptionId": "place_slip",
+          "match": [
+            "Friday, Saturday, Sunday"
+          ],
+          "hint": "Two of the numbers look alike. Compare them again from the left, one place at a time."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Write the three numbers one under the other, with the ones lined up. Then compare from the left."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz3_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Three teams collect points: Red 70 152, Blue 8 721, Green 70 215. Which order goes from the fewest points to the most?",
+            "options": [
+              "Blue, Red, Green",
+              "Green, Red, Blue",
+              "Red, Green, Blue",
+              "Blue, Green, Red"
+            ]
+          },
+          "acceptedAnswers": [
+            "Blue, Red, Green"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_way",
+              "match": [
+                "Green, Red, Blue"
+              ]
+            },
+            {
+              "misconceptionId": "first_digit_only",
+              "match": [
+                "Red, Green, Blue"
+              ]
+            },
+            {
+              "misconceptionId": "place_slip",
+              "match": [
+                "Blue, Green, Red"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz3_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "An egg farm sells 31 640 eggs in March, 9 870 in April and 31 460 in May. Which order shows the months from the most eggs to the fewest?",
+            "options": [
+              "April, May, March",
+              "May, March, April",
+              "April, March, May",
+              "March, May, April"
+            ]
+          },
+          "acceptedAnswers": [
+            "March, May, April"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_way",
+              "match": [
+                "April, May, March"
+              ]
+            },
+            {
+              "misconceptionId": "first_digit_only",
+              "match": [
+                "April, March, May"
+              ]
+            },
+            {
+              "misconceptionId": "place_slip",
+              "match": [
+                "May, March, April"
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "qz4",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "Take away 300 each time."
+      ],
+      "tutorNote": {
+        "rationale": "Finds the rule of a pattern in a real-life setting.",
+        "source": "Mathematics Year 4 SK (DLP) Unit 1: Numbers and Operations, first part (contents page only; pages not checked)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "wrong_way",
+          "match": [
+            "Add 300 each time."
+          ],
+          "hint": "The size of the jump is right, but do the numbers go up or down?"
+        },
+        {
+          "misconceptionId": "wrong_size",
+          "match": [
+            "Take away 30 each time.",
+            "Take away 3 000 each time."
+          ],
+          "hint": "The direction is right. Now line up the first two numbers and check the size of the jump."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Compare the first number with the second. Is it more or less? By how much?"
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "qz4_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "The views of a cooking video at the end of each day are 14 250, 21 250, 28 250 and 35 250. Which rule describes the change?",
+            "options": [
+              "Take away 7 000 each time.",
+              "Add 7 000 each time.",
+              "Add 700 each time.",
+              "Add 70 000 each time."
+            ]
+          },
+          "acceptedAnswers": [
+            "Add 7 000 each time."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_way",
+              "match": [
+                "Take away 7 000 each time."
+              ]
+            },
+            {
+              "misconceptionId": "wrong_size",
+              "match": [
+                "Add 700 each time.",
+                "Add 70 000 each time."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "qz4_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "A shop writes down how many bottles are left each week: 93 800, 84 800, 75 800, 66 800. Which rule tells what happens?",
+            "options": [
+              "Take away 9 000 each time.",
+              "Take away 900 each time.",
+              "Add 9 000 each time.",
+              "Take away 90 each time."
+            ]
+          },
+          "acceptedAnswers": [
+            "Take away 9 000 each time."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "wrong_way",
+              "match": [
+                "Add 9 000 each time."
+              ]
+            },
+            {
+              "misconceptionId": "wrong_size",
+              "match": [
+                "Take away 900 each time.",
+                "Take away 90 each time."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "tb1",
+      "tag": "transfer",
+      "acceptedAnswers": [
+        "open_reflection"
+      ],
+      "tutorNote": {
+        "rationale": "Teach-back: the child explains the chapter in their own words.",
+        "source": "Mathematics Year 4 SK (DLP) Unit 1: Numbers and Operations, first part (contents page only; pages not checked)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Great effort! Pretend you are teaching a younger child. Choose your own numbers and say each step in order."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "tb1_v1",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Explain in your own words how to round off a five-digit number.",
+            "clarification": "Choose your own number and the place you round to. Say which digit you look at and how it helps you decide."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "tb1_v2",
+          "prompt": {
+            "kind": "reflection",
+            "text": "Explain in your own words how to find the rule of a number pattern.",
+            "clarification": "Make a short pattern of your own. Say how you know if it goes up or down, and how you find the size of the jump."
+          },
+          "acceptedAnswers": [
+            "open_reflection"
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "questionId": "rv1",
+      "tag": "retention",
+      "acceptedAnswers": [
+        "It rounds off to 90 000 (nearest ten thousand)."
+      ],
+      "tutorNote": {
+        "rationale": "Review: mixes place value, comparing, even and odd, and rounding off.",
+        "source": "Mathematics Year 4 SK (DLP) Unit 1: Numbers and Operations, first part (contents page only; pages not checked)"
+      },
+      "rescueCards": [
+        {
+          "misconceptionId": "place_slip",
+          "match": [
+            "The digit 7 is worth 700."
+          ],
+          "hint": "Name the place of that digit again. Start at the ones and move left."
+        },
+        {
+          "misconceptionId": "parity_slip",
+          "match": [
+            "It is an even number."
+          ],
+          "hint": "Look at the last digit of the number again. What does it tell you?"
+        },
+        {
+          "misconceptionId": "compare_slip",
+          "match": [
+            "It is smaller than 9 999."
+          ],
+          "hint": "Compare the two numbers again. Count the digits first, then start from the left."
+        },
+        {
+          "misconceptionId": "default",
+          "match": [],
+          "hint": "Test each sentence by itself. Cross out the ones that are wrong."
+        }
+      ],
+      "retryVariants": [
+        {
+          "variantId": "rv1_v1",
+          "prompt": {
+            "kind": "choice",
+            "text": "Ali writes four notes about the number 57 946. Which statement is true?",
+            "options": [
+              "It is an odd number.",
+              "It is greater than 58 000.",
+              "The digit 9 is worth 9 000.",
+              "It rounds off to 60 000 (nearest ten thousand)."
+            ]
+          },
+          "acceptedAnswers": [
+            "It rounds off to 60 000 (nearest ten thousand)."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "place_slip",
+              "match": [
+                "The digit 9 is worth 9 000."
+              ]
+            },
+            {
+              "misconceptionId": "parity_slip",
+              "match": [
+                "It is an odd number."
+              ]
+            },
+            {
+              "misconceptionId": "compare_slip",
+              "match": [
+                "It is greater than 58 000."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        },
+        {
+          "variantId": "rv1_v2",
+          "prompt": {
+            "kind": "choice",
+            "text": "Siva describes the number 41 628 to his friend. Which statement is right?",
+            "options": [
+              "It rounds off to 40 000 (nearest ten thousand).",
+              "The digit 6 is worth 60.",
+              "It is smaller than 9 870.",
+              "It is an odd number."
+            ]
+          },
+          "acceptedAnswers": [
+            "It rounds off to 40 000 (nearest ten thousand)."
+          ],
+          "misconceptions": [
+            {
+              "misconceptionId": "place_slip",
+              "match": [
+                "The digit 6 is worth 60."
+              ]
+            },
+            {
+              "misconceptionId": "parity_slip",
+              "match": [
+                "It is an odd number."
+              ]
+            },
+            {
+              "misconceptionId": "compare_slip",
+              "match": [
+                "It is smaller than 9 870."
+              ]
+            },
+            {
+              "misconceptionId": "default",
+              "match": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

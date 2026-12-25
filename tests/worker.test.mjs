@@ -128,7 +128,7 @@ test('internal sync requires service scope, no browser origin or cookie',async t
   assert.equal((await call({Authorization:'Bearer incorrect'})).status,401)
   assert.deepEqual(await (await call()).json(),{claimed:0,sent:0,deferred:0})
 })
-test('all 2424 rendered prompts use only the selected fields and options',async()=>{
+test('all 2712 rendered prompts use only the selected fields and options',async()=>{
   let count=0
   const secret=crypto.randomUUID()
   for(const {l,p} of pairs) for(const base of l.questions) {
@@ -153,7 +153,7 @@ test('all 2424 rendered prompts use only the selected fields and options',async(
       count++
     }
   }
-  assert.equal(count,2424) // R25: +96 questions × 3 versions (four lessons)
+  assert.equal(count,2712) // R27: +96 questions × 3 versions (four lessons)
 })
 test('expiry, stale account tab, and replay after a lost receipt',async t=>{
   const {api,login,sql,env,passTb}=fixture(t)
@@ -367,7 +367,7 @@ test('F-06: SYNC_TOKEN requires >= 32 chars and runtime grading enforces reviewe
   const res=await grade(q,answer(q,false),time)
   assert.equal(res.correct,false)
 })
-test('Phase 2A: all 808 pilot prompts include visuals and BM/Chinese prompts include leak-free support',async()=>{
+test('Phase 2A: all 904 pilot prompts include visuals and BM/Chinese prompts include leak-free support',async()=>{
   const secret=crypto.randomUUID()
   let visuals=0, langSupport=0
   for(const {l,p} of pairs) for(const base of l.questions) {
@@ -384,8 +384,8 @@ test('Phase 2A: all 808 pilot prompts include visuals and BM/Chinese prompts inc
       langSupport++
     }
   }
-  assert.equal(visuals,808)
-  assert.equal(langSupport,360)
+  assert.equal(visuals,904)
+  assert.equal(langSupport,384)
 })
 test('Phase 2B: adaptive stretch unlocks at >=75% first-try accuracy, skips below 75%, and returns blocks',async t=>{
   // Phase 2B: adaptive stretch unlocks at >=75% first-try accuracy, skips below 75%, and returns blocks
@@ -452,7 +452,7 @@ test('Phase 2B: adaptive stretch unlocks at >=75% first-try accuracy, skips belo
     assert.equal((await work(day2)).role,'transfer')
   }
 })
-test('Demo preview endpoint is disabled by default, requires parent auth when enabled, returns 808 shuffled public questions, and leaks zero private fields',async t=>{
+test('Demo preview endpoint is disabled by default, requires parent auth when enabled, returns 904 shuffled public questions, and leaks zero private fields',async t=>{
   const {api,env}=fixture(t)
   env.PARENT_PASSCODE='112233'
   await api('demo/lessons',undefined,404)
@@ -466,9 +466,9 @@ test('Demo preview endpoint is disabled by default, requires parent auth when en
   const demoResp=await worker.fetch(new Request(origin+'/api/demo/lessons',{headers:{Cookie:pCookie}}),env)
   assert.equal(demoResp.status,200)
   const res=await demoResp.json()
-  assert.equal(res.lessons.length,35)
+  assert.equal(res.lessons.length,39)
   const totalQs=res.lessons.reduce((sum,l)=>sum+l.questions.length,0)
-  assert.equal(totalQs,808)
+  assert.equal(totalQs,904)
   let choiceCount=0, movedCount=0
   for(const l of res.lessons){
     // R16: grouped by role; a chapter has 3 warm-ups, 12 practice, 3 challenges, 5 quiz/teach-back, 1 review (Life Quest 2/8/3/2/1)
@@ -592,7 +592,7 @@ test('Upgrade 3E: Private Textbook Library requires auth, scopes by yearLevel, l
   assert.equal(johnLib.yearLevel,'Standard 4')
   assert.match(johnLib.vaultUrl,/drive\.google\.com\/drive\/folders\//)
   assert.ok(johnLib.entries.every(e=>e.yearLevel==='Standard 4'))
-  for(const lid of ['j_math_01','j_sci_01','j_zh_01','j_eng_01','j_sej_01','j_bm_01','j_rbt_01','j_bm_02','j_sci_02','j_zh_02','j_math_02','j_eng_02']){
+  for(const lid of ['j_math_01','j_sci_01','j_zh_01','j_eng_01','j_sej_01','j_bm_01','j_rbt_01','j_bm_02','j_sci_02','j_zh_02','j_math_02','j_eng_02','j_math_03','j_sci_03','j_eng_03','j_sej_02']){
     assert.ok(johnLib.entries.some(e=>e.lessonIds.includes(lid)),`Missing library chapter for ${lid}`)
   }
   // Joseph gets Tingkatan 1 chapters + Joseph Drive vault only
@@ -2157,7 +2157,7 @@ test('R16 tutor steps: every Part A / Part B tutor card is a full explanation an
       cards++
     }
   }
-  assert.equal(cards,70)
+  assert.equal(cards,78)
 })
 test('R17 tutor before practice: each part opens with its tutor step, and old practice comes after Part B',async t=>{
   // Data: in every lesson the practice served first is pa1 (Part A tutor), Part B starts at pb1 after all of Part A,
@@ -2626,9 +2626,11 @@ const R23=['j_math_02','j_eng_02','s_math_02','s_geo_02']
 const R24=['s_bm_02']
 // R25: Wednesday's RBT chapter 2, Thursday's English chapter 2, and the first Pendidikan Moral and PJPK lessons.
 const R25=['j_rbt_02','s_eng_02','j_moral_01','j_pjpk_01']
+// R27: John's next chapters in Maths, Science, English and Sejarah.
+const R27=['j_math_03','j_sci_03','j_eng_03','j_sej_02']
 test('R22/R23 no choice question of the chapter 2 lessons, base or retry, can be turned into a typed one',()=>{
   // English and Geografi are secondary subjects: the app never turns their choice questions into typed ones.
-  for(const id of [...R22,...R23,...R24,...R25].filter(id=>!isSecondarySubject(pairs.find(x=>x.l.lessonId===id).l.subject))){
+  for(const id of [...R22,...R23,...R24,...R25,...R27].filter(id=>!isSecondarySubject(pairs.find(x=>x.l.lessonId===id).l.subject))){
     const {l,p}=pairs.find(x=>x.l.lessonId===id)
     for(const q of l.questions) for(const pr of [q.prompt,...p.questions.find(k=>k.questionId===q.questionId).retryVariants.map(v=>v.prompt)])
       assert.equal(isFitbEligible(pr),false,`${id} ${q.questionId}: ${pr.text}`)
@@ -2821,7 +2823,44 @@ Object.assign(R22_TYPED,{
     qz2:[[['71','71°','71°T'],['53','9','62']],[['116','116 darjah'],['132','8']],[['53','53°B'],['43','48']]],
   },
 })
-for(const id of [...R22,...R23,...R24,...R25]) test(`R22 typed answers in ${id}: fair forms are right on the base question and every retry, wrong ones stay wrong`,async t=>{
+// R27 typed answers: [right forms, wrong forms] for the base question and each retry.
+Object.assign(R22_TYPED,{
+  j_math_03:{
+    wu2:[[["7000","7 000","7,000"],["6 000","6 9100","6 991","7 090"]],[["9000","9 000","9,000"],["8 000","8 9910","9 009","9 099"]],[["700"],["600","6100","691","790"]]],
+    pa2:[[["81605","81 605","81,605"],["8 165","81 650","81 065","80 165"]],[["27049","27 049","27,049"],["2 749","27 409","27 490","20 749"]],[["90360","90 360","90,360"],["936","9 360","93 600","90 036"]]],
+    pa5:[[["97420","97 420","97,420"],["20 479","02479","97 402"]],[["13568","13 568","13,568"],["86 531","13 586"]],[["86532","86 532","86,532"],["23 568","86 523"]]],
+    pb2:[[["200","+200","two hundred"],["2","20","2 000","100"]],[["50","+50","fifty"],["5","500","5 000","10"]],[["400","-400","four hundred"],["4","40","4 000","100"]]],
+    pb4:[[["59900","59 900","59,900"],["60 900","59 000","59 990","50 000"]],[["79990","79 990","79,990"],["80 990","79 900","79 000","79 999"]],[["89999","89 999","89,999"],["90 999","89 000","89 990","80 000"]]],
+    ch1:[[["85316","85 316","85,316"],["86 531","65 318"]],[["14683","14 683","14,683"],["13 468","34 681"]],[["96427","96 427","96,427"],["97 642","76 429"]]],
+    qz2:[[["30000","30 000","30,000"],["20 000","29 000","28 900"]],[["70000","70 000","70,000"],["80 000","73 000","73 200"]],[["20000","20 000","20,000"],["19 000","19 700","10 000"]]],
+  },
+  j_sci_03:{
+    wu2:[[["9","nine","9 cars"],["19","14","5"]],[["11","eleven","11 birds"],["23","17","6"]],[["7","seven","7 shells"],["23","15","8"]]],
+    pa2:[[["10","ten","10 cm","10cm"],["4","14","3","7"]],[["12","twelve","12 m","12 metres"],["14","2","6"]],[["15","fifteen","15 cm"],["5","20","4"]]],
+    pa6:[[["4","four","4 threads"],["6","2","3"]],[["5","five","5 toys"],["7","2","4"]],[["4","four","4 tapes"],["7","3","5"]]],
+    pb3:[[["constant","constant variable","controlled","fixed"],["manipulated","responding","paper"]],[["responding","responding variable","dependent"],["manipulated","constant","time"]],[["manipulated","manipulated variable","independent"],["responding","constant","brightness"]]],
+    qz2:[[["Wednesday","wed","on Wednesday"],["Monday","Tuesday","31"]],[["Friday","fri","on Friday"],["Tuesday","Thursday","3"]],[["Thursday","thu","thurs"],["Sunday","Wednesday","17"]]],
+    qz3:[[["responding","responding variable","dependent"],["manipulated","constant","yolk"]],[["manipulated","manipulated variable","independent"],["responding","constant","sugar"]],[["constant","constant variable","controlled"],["manipulated","responding","wood"]]],
+  },
+  j_eng_03:{
+    wu2:[[["Maths","Math","Mathematics","Matematik","Mathematics.","Math."],["Science","Art","English","numbers"]],[["Music","Music Education","Muzik","Pendidikan Muzik","Music Education.","Music."],["Art","PE","English","singing"]],[["Science","Sains","Science subject","Science.","Science class","Science lesson"],["Maths","Art","History","experiments"]]],
+    wu3:[[["5","five","5 days","five days","5.","five."],["4","four","3","7"]],[["4","four","4 days","four days","4.","four."],["3","three","2","7"]],[["6","six","6 days","six days","6.","six."],["5","five","4","7"]]],
+    pa4:[[["likes","likes.","likes Music","likes Music.","Ali likes Music","Ali likes Music."],["like","is like","liked","liking"]],[["loves","loves.","loves Art","loves Art.","She loves Art","She loves Art."],["love","is love","loved","loving"]],[["enjoys","enjoys.","enjoys PE","enjoys PE.","He enjoys PE","He enjoys PE."],["enjoy","is enjoy","enjoyed","enjoying"]]],
+    pb2:[[["twice","two times","two days","twice a week","two times a week","two days a week"],["two","two time","2","2 times"]],[["once","one time","one day","once a week","one time a week","one day a week"],["one","one times","1","1 time"]],[["three times","three days","thrice","three times a week","three days a week","thrice a week"],["three","three time","3","3 times"]]],
+    pb5:[[["Aisyah cooks lunch twice a week.","Aisyah cooks lunch twice a week","Twice a week, Aisyah cooks lunch.","Twice a week, Aisyah cooks lunch","Twice a week Aisyah cooks lunch.","Twice a week Aisyah cooks lunch"],["Aisyah cooks twice a week lunch.","Aisyah cooks twice a week lunch","Aisyah twice a week cooks lunch.","Aisyah twice a week cooks lunch"]],[["Mr Tan washes the car once a week.","Mr Tan washes the car once a week","Once a week, Mr Tan washes the car.","Once a week, Mr Tan washes the car","Once a week Mr Tan washes the car.","Once a week Mr Tan washes the car"],["Mr Tan washes once a week the car.","Mr Tan washes once a week the car","Mr Tan once a week washes the car.","Mr Tan once a week washes the car"]],[["Siva and Ali play badminton three times a week.","Siva and Ali play badminton three times a week","Three times a week, Siva and Ali play badminton.","Three times a week, Siva and Ali play badminton","Three times a week Siva and Ali play badminton.","Three times a week Siva and Ali play badminton"],["Siva and Ali play three times a week badminton.","Siva and Ali play three times a week badminton","Siva and Ali three times a week play badminton.","Siva and Ali three times a week play badminton"]]],
+    ch2:[[["How often does Siva have Science?","How often does Siva have Science","How often does Siva have Science.","How often does Siva have Science a week?","How often does Siva have Science a week","How often does Siva have Science every week?"],["How often Siva has Science?","How often Siva has Science","How often does Siva has Science?","How often does Siva has Science"]],[["How often does Aisyah play netball?","How often does Aisyah play netball","How often does Aisyah play netball.","How often does Aisyah play netball a week?","How often does Aisyah play netball a week","How often does Aisyah play netball every week?"],["How often Aisyah plays netball?","How often Aisyah plays netball","How often does Aisyah plays netball?","How often does Aisyah plays netball"]],[["How often do the boys tidy the shelf?","How often do the boys tidy the shelf","How often do the boys tidy the shelf.","How often do the boys tidy the shelf a week?","How often do the boys tidy the shelf a week","How often do the boys tidy the shelf every week?"],["How often the boys tidy the shelf?","How often the boys tidy the shelf","How often do the boys tidies the shelf?","How often do the boys tidies the shelf"]]],
+    qz2:[[["four times","4 times","four days","4 days","four times a week","4 times a week"],["four","4","four time","three times"]],[["five times","5 times","five days","5 days","five times a week","5 times a week"],["five","5","five time","four times"]],[["six times","6 times","six days","6 days","six times a week","6 times a week"],["six","6","six time","five times"]]],
+  },
+  j_sej_02:{
+    wu3:[[["nenek","nek","nenda","neneknya","nenek Siva"],["ibu","emak","datuk","ibu saudara"]],[["datuk","datok","dato","dato'","datuknya","datuk Mei Ling"],["bapa","ayah","nenek","bapa saudara"]],[["nenek","nek","nenda","neneknya","nenek Ali"],["ibu","emak","datuk","ibu saudara"]]],
+    pa3:[[["2022","tahun 2022","dua ribu dua puluh dua","tahun dua ribu dua puluh dua"],["2012","2017","2021"]],[["2023","tahun 2023","dua ribu dua puluh tiga","tahun dua ribu dua puluh tiga"],["2009","2016","2022"]],[["2024","tahun 2024","dua ribu dua puluh empat","tahun dua ribu dua puluh empat"],["2012","2018","2023"]]],
+    pb3:[[["3","tiga","tiga generasi"],["4","empat","2","dua"]],[["2","dua","dua generasi"],["4","empat","3","tiga"]],[["4","empat","empat generasi"],["5","lima","3","tiga"]]],
+    pb4:[[["cucu","cucunda","cucu lelaki","cucunya"],["anak","anak saudara","sepupu","datuk"]],[["cucu","cucunda","cucu lelaki","cucunya"],["anak","anak saudara","sepupu","nenek"]],[["cucu","cucunda","cucu perempuan","cucunya"],["anak","anak saudara","sepupu","datuk"]]],
+    pb5:[[["sepupu","saudara sepupu","sepupunya","sepupu sekali","sepupu Ali"],["adik-beradik","adik","kakak","anak saudara","sepupu Siva"]],[["sepupu","saudara sepupu","sepupunya","sepupu sekali","sepupu Siva"],["adik-beradik","adik","abang","anak saudara","sepupu Ali"]],[["sepupu","saudara sepupu","sepupunya","sepupu sekali","sepupu Mei Ling"],["adik-beradik","adik","kakak","anak saudara","sepupu Siva"]]],
+    qz2:[[["5","lima","5 orang","lima orang","5 cucu","lima cucu"],["7","tujuh","2","3"]],[["6","enam","6 orang","enam orang","6 cucu","enam cucu"],["8","lapan","4","2"]],[["7","tujuh","7 orang","tujuh orang","7 cucu","tujuh cucu"],["10","sepuluh","3","4"]]],
+  },
+})
+for(const id of [...R22,...R23,...R24,...R25,...R27]) test(`R22 typed answers in ${id}: fair forms are right on the base question and every retry, wrong ones stay wrong`,async t=>{
   const {sql,env,get,passTb}=fixture(t)
   const who=id.startsWith('j_')?'john':'joseph', me=()=>get('SELECT * FROM students WHERE login_name=?',who)
   const time=Math.floor(Date.parse('2026-12-31T02:00:00Z')/1000), sid=me().student_id
@@ -2898,7 +2937,7 @@ test('R23 every choice has one right option by value, a hint of its own for each
     return m?Number(m[1]??0)+Number(m[2])/Number(m[3]):/^-?\d+(\.\d+)?$/.test(o.trim())?Number(o):o.trim().toLowerCase()
   }
   let n=0
-  for(const id of [...R23,...R24,...R25]){
+  for(const id of [...R23,...R24,...R25,...R27]){
     const {l,p}=pairs.find(x=>x.l.lessonId===id), texts=[]
     for(const q of l.questions){
       const k=p.questions.find(x=>x.questionId===q.questionId)
@@ -3148,6 +3187,7 @@ test('R25 the Friday booster can pick Moral and PJPK, and their reviews come bac
 for(const who of ['john','joseph']) for(const friday of [true,false]) test(`R25 ${who} Wed 30 and Thu 31 December, Friday ${friday?'finished':'skipped'}: the new lessons wait for their day and are served in full`,async t=>{
   const {env,sql,get,passTb}=fixture(t), st=()=>get('SELECT * FROM students WHERE login_name=?',who), at=d=>Math.floor(Date.parse(`2026-12-${d}T02:00:00Z`)/1000)
   for(const id of [...R22,...R23,...R24,...R25,'s_sej_02']) sql.prepare('UPDATE lesson_versions SET published_at=? WHERE lesson_id=?').run(at(26),id)
+  for(const id of R27) sql.prepare('UPDATE lesson_versions SET published_at=? WHERE lesson_id=?').run(4e9,id) // not live yet
   const days={}
   for(const d of friday?[21,22,23,24,25,26,27,28,29,30,31]:[21,22,23,24,26,27,28,29,30,31]){
     const seen=days[d]=[];let it
@@ -3200,7 +3240,7 @@ const pictureFaults=l=>{
 test('R26 no picture in the Round 25 lessons or any lesson from chapter 2 on shows the answer or goes against the question',async()=>{
   // Chapter 1 lessons are live already. Their pictures are logged for after launch, so they are not checked here.
   const ids=pairs.map(x=>x.l.lessonId).filter(id=>R25.includes(id) || Number(id.split('_').at(-1))>=2)
-  assert.equal(ids.length,15)
+  assert.equal(ids.length,19)
   assert.deepEqual(ids.flatMap(id=>pictureFaults(pairs.find(x=>x.l.lessonId===id).l)),[])
   // The check itself finds each picture the two reviews reported.
   for(const [id,q,scene] of [['j_rbt_02','pa1','workshop-blueprint'],['j_pjpk_01','qz3','school'],['s_eng_02','pa3','clock-club'],['s_eng_02','ch3','clock-club'],['j_moral_01','pb3','clock-club'],['j_moral_01','ch3','clock-club'],
@@ -3222,4 +3262,60 @@ test('R25 j_moral_01 pa2: the fan option is correct Malay everywhere',()=>{
   assert.ok(v.prompt.options.includes('Memusingkan bilah kipas dengan jari'))
   assert.ok(v.misconceptions.some(m=>m.match.includes('Memusingkan bilah kipas dengan jari')))
   assert.doesNotMatch(JSON.stringify(p),/Memusing bilah/)
+})
+
+// R27: the week of 4 January, with Rounds 22-25 live from Saturday 26 December and Round 27 from Saturday 2 January.
+for(const missed of [[],[28,29,30,32]]) test(`R27 John in the week of 4 January, ${missed.length?'Monday to Wednesday and Friday before it missed':'everything before it finished'}: earlier chapters come first, the new ones on their own day and in full`,async t=>{
+  const {env,sql,get,passTb}=fixture(t), john=()=>get("SELECT * FROM students WHERE login_name='john'"), at=d=>Math.floor(Date.UTC(2026,11,d,2)/1000)
+  for(const id of [...R22,...R23,...R24,...R25,'s_sej_02']) sql.prepare('UPDATE lesson_versions SET published_at=? WHERE lesson_id=?').run(at(26),id)
+  for(const id of R27) sql.prepare('UPDATE lesson_versions SET published_at=? WHERE lesson_id=?').run(at(33),id)
+  const days={}
+  for(let d=21;d<=48;d++){
+    if(missed.includes(d)) continue
+    const seen=days[d]=[];let it
+    while((it=(await daily(env,john(),at(d))).item)){
+      assert.ok(seen.length<200,'the day ends')
+      seen.push({lesson:it.lesson.lessonId,q:it.questionId,role:it.role});passTb(it)
+      if(it.prompt.kind==='choice') await lockMode(env.DB,john(),{instanceId:it.instanceId,mode:'mtpc'}).catch(()=>lockMode(env.DB,john(),{instanceId:it.instanceId,mode:'fitb'}))
+      assert.equal((await submit(env,john(),body(it,answer(it)),at(d))).correct,true,`${it.lesson.lessonId} ${it.questionId}`)
+    }
+  }
+  const fresh=(d,id)=>new Set(days[d].filter(x=>x.lesson===id&&x.role!=='retention').map(x=>x.q)).size
+  const on=id=>Object.keys(days).map(Number).filter(d=>fresh(d,id))
+  // Every chapter that goes live on 26 December is still served in full.
+  for(const id of [...R22,...R23,...R24,...R25].filter(id=>id.startsWith('j_'))) assert.equal(on(id).reduce((n,d)=>n+fresh(d,id),0),23,`${id} in full`)
+  // A new chapter only opens on a later day than the last work on the chapter before it.
+  for(const [id,before] of [['j_math_03','j_math_02'],['j_sci_03','j_sci_02'],['j_eng_03','j_eng_02'],['j_sej_02','j_sej_01']]){
+    assert.equal(on(id).reduce((n,d)=>n+fresh(d,id),0),23,`${id} in full`)
+    assert.ok(Math.min(...on(id))>Math.max(...on(before)),`${id} waits for ${before}`)
+  }
+  if(!missed.length) assert.deepEqual(Object.fromEntries(R27.map(id=>[id,on(id)])),{j_math_03:[35],j_sci_03:[37],j_eng_03:[35],j_sej_02:[36]},'Monday 4, Wednesday 6, Monday 4 and Tuesday 5 January')
+  console.log(`# R27 John ${missed.length?'after missed days':'on time'}: 4-8 Jan = ${[35,36,37,38,39].map(d=>days[d].length).join(', ')} questions`)
+})
+test('R27 j_math_03: every number answer is worked out again by the test',()=>{
+  const {l,p}=pairs.find(x=>x.l.lessonId==='j_math_03'), num=s=>Number(s.replace(/ /g,'')), nums=s=>(s.match(/\d{1,3}(?: \d{3})+|\d+/g)??[]).map(num)
+  const all=q=>{const k=p.questions.find(x=>x.questionId===q);return [{prompt:l.questions.find(x=>x.questionId===q).prompt,acceptedAnswers:k.acceptedAnswers},...k.retryVariants]}
+  const only=(q,rule)=>all(q).forEach((v,i)=>assert.deepEqual(v.prompt.options.filter(o=>rule(o,v.prompt.text)),[v.acceptedAnswers[0]],`${q} try ${i+1}`))
+  const same=(q,rule)=>all(q).forEach((v,i)=>assert.equal(num(v.acceptedAnswers[0]),rule(v.prompt.text),`${q} try ${i+1}`))
+  const round=(n,text)=>{const to=/nearest ten thousand/.test(text)?10000:1000;return Math.round(n/to)*to}
+  const next=t=>{const n=nums(t);return n[2]+(n[2]-n[1])}
+  const odd=t=>/\bodd\b/i.test(t)
+  // Greatest or smallest number from five cards, by trying every order.
+  const orders=a=>a.length?a.flatMap((x,i)=>orders(a.filter((_,j)=>j!==i)).map(r=>[x,...r])):[[]]
+  const make=t=>{const n=orders(nums(t).slice(0,5)).filter(o=>o[0]).map(o=>Number(o.join(''))).filter(n=>/EVEN/.test(t)?n%2===0:/ODD/.test(t)?n%2===1:true);return /smallest/.test(t)?Math.min(...n):Math.max(...n)}
+  same('pa5',make);same('ch1',make)
+  same('pb4',next)
+  same('pb2',t=>{const n=nums(t);return Math.abs(n[1]-n[0])})
+  same('qz2',t=>round(nums(t)[0],t))
+  only('pa4',o=>{const [a,b]=nums(o);return /greater/.test(o)?a>b:a<b})
+  only('pb1',(o,t)=>nums(o.replace(/,/g,';')).every(n=>n%2===(odd(t)?1:0)))
+  only('pb6',(o,t)=>num(o)===round(nums(t)[0],t))
+  only('ch2',(o,t)=>num(o)%2===(odd(t)?1:0)&&round(num(o),t)===nums(t)[0])
+})
+test('R27 j_sej_02 never asks about the pupil\'s own family, and a cousin answer must name the right child',()=>{
+  const {l,p}=pairs.find(x=>x.l.lessonId==='j_sej_02')
+  for(const q of l.questions) for(const v of [q,...p.questions.find(k=>k.questionId===q.questionId).retryVariants])
+    assert.doesNotMatch(v.prompt.text,/\b(?:keluarga|ibu|bapa|ayah|datuk|nenek|rumah|adik|abang|kakak|saudara)(?:[ -](?:bapa|saudara|beradik))? (?:kamu|anda)\b/i,`${q.questionId} asks about the pupil`)
+  const k=p.questions.find(x=>x.questionId==='pb5'), texts=[l.questions.find(x=>x.questionId==='pb5').prompt.text,...k.retryVariants.map(v=>v.prompt.text)]
+  ;[k,...k.retryVariants].forEach((v,i)=>v.acceptedAnswers.filter(a=>/^sepupu (?!sekali)/.test(a)).forEach(a=>assert.ok(texts[i].includes(a.slice(7)),`pb5 try ${i+1}: ${a}`)))
 })
