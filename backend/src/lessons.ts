@@ -1,6 +1,6 @@
 import {day,fail,now,sign,stmt} from './core.ts'
 import type {Env,Row,Student} from './core.ts'
-import {ensureMilestones,getGameState,getLessonMtpcStats,getTotalXp,isSoftLaunchNoLossWeek,streakBonusPct} from './game.ts'
+import {ensureMilestones,getGameState,getLessonMtpcStats,getTotalXp,isFreshStartWeek,isSoftLaunchNoLossWeek,streakBonusPct,xpRules} from './game.ts'
 import {isSecondarySubject,modeFor,subjectPriority,todaySchedule} from './schedule.ts'
 import {allAcceptedTerms,containsForbiddenAnswer,safeRetryHint} from './answer-guard.ts'
 
@@ -337,7 +337,7 @@ export async function daily(env:Env,s:Student,t=now()){
 export async function summary(db:D1Database,s:Student,t=now()){
   const id=s.student_id,start=t-(t+28800)%86400
   const [counts,skills]=await db.batch([
-    stmt(db,`SELECT COALESCE(SUM(delta),0) ledgerXp,COUNT(*) FILTER(WHERE submitted_at>=?) attemptsToday,
+    stmt(db,`SELECT COUNT(*) FILTER(WHERE submitted_at>=?) attemptsToday,
       COUNT(*) FILTER(WHERE submitted_at>=? AND correct=1) correctToday,
       (SELECT COUNT(*) FROM review_schedule WHERE student_id=? AND completed_at IS NULL AND due_at<=?) reviewsDue
       FROM attempts JOIN xp_ledger USING(attempt_id,student_id) WHERE student_id=?`,start,start,id,t,id),
@@ -347,7 +347,7 @@ export async function summary(db:D1Database,s:Student,t=now()){
       WHERE ${active} GROUP BY l.skill_id ORDER BY l.skill_id`,id,id,t,s.year_level)
   ])
   const [xpTotal,gs,milestones]=await Promise.all([
-    getTotalXp(db,id),
+    getTotalXp(db,id,t),
     getGameState(db,id,t),
     ensureMilestones(db,id,s.year_level,t)
   ])
@@ -360,9 +360,11 @@ export async function summary(db:D1Database,s:Student,t=now()){
     reviewsDue:base.reviewsDue,
     streak:gs.streak,
     bestStreak:gs.bestStreak,
-    nextStreakBonusPct:streakBonusPct(gs.streak+1),
+    nextStreakBonusPct:streakBonusPct(gs.streak+1,t),
     fraudWarningsUsed:gs.fraudWarningsUsed,
     softLaunchNoLoss:isSoftLaunchNoLossWeek(t),
+    xpRules:xpRules(t),
+    xpFreshStart:isFreshStartWeek(t),
     milestones:milestones.map(m=>({
       tier:Number(m.tier),
       tierName:String(m.tier_name),

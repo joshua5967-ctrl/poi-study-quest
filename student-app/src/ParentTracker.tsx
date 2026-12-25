@@ -37,6 +37,7 @@ type Overview={
   attempts:AttemptRow[]
   milestones?:MilestoneRow[]
   gameStates?:Record<string,GameState>
+  xpCountsFrom?:number
   integritySignals?:IntegritySignal[]
   adjustments?:XpAdjustment[]
   liveStates?:Record<string,LiveState>
@@ -226,11 +227,11 @@ export function ParentTracker(){
       const first=atts.filter(a=>a.cycle===0)
       const firstOk=first.filter(a=>a.correct).length
       const acc=first.length?Math.round((firstOk/first.length)*100):null
-      const xp=atts.reduce((s,a)=>s+a.xp,0)
+      const xp=atts.reduce((s,a)=>s+(a.ts>=(data?.xpCountsFrom??0)?a.xp:0),0)
       const state=masteryMap.get(u.student+':'+u.skillId)?.state??'new'
       return {...u,atts:atts.length,acc,xp,state}
     })
-  },[filteredUnits,filteredAttempts,masteryMap])
+  },[filteredUnits,filteredAttempts,masteryMap,data])
 
   const kpis=useMemo(()=>{
     const first=filteredAttempts.filter(a=>a.cycle===0)
@@ -699,7 +700,7 @@ export function ParentTracker(){
           <div className="bg-[#fffdf6] border border-[#d6e2d8] rounded-2xl p-4 shadow-sm">
             <div className="text-xs font-bold uppercase text-[#58786c]">Net Total XP</div>
             <div className="text-3xl font-extrabold text-[#d98a2b] mt-1">{kpis.xp.toLocaleString()}</div>
-            <div className="text-xs text-[#58786c] mt-1">{kpis.attempts} live attempts</div>
+            <div className="text-xs text-[#58786c] mt-1">{kpis.attempts} live attempts{data?.xpCountsFrom?' · XP counted since 28 Dec':''}</div>
           </div>
           <div className="bg-[#fffdf6] border border-[#d6e2d8] rounded-2xl p-4 shadow-sm col-span-2 md:col-span-1">
             <div className="text-xs font-bold uppercase text-[#58786c]">Overdue Reviews</div>
@@ -746,7 +747,7 @@ export function ParentTracker(){
                   <th className="py-2 px-3">Tier</th>
                   <th className="py-2 px-3">Mastery</th>
                   <th className="py-2 px-3 text-right">1st-Try</th>
-                  <th className="py-2 pl-3 text-right">XP</th>
+                  <th className="py-2 pl-3 text-right">{data?.xpCountsFrom?'XP since 28 Dec':'XP'}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#ebf2ee]">

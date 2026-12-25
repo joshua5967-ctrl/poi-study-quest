@@ -1,3 +1,4 @@
+import type {XpRules} from './xpText'
 import type {LessonUI,WidgetReference} from '../animation-widgets/widget-interfaces'
 export type GlossaryItem={term:string,pinyin?:string,en:string}
 export type PromptSupport={pinyin?:string,audioText?:string,englishGuide?:string,glossary?:GlossaryItem[]}
@@ -29,7 +30,7 @@ export type Item={
 export type Summary={
   xpTotal:number,attemptsToday:number,correctToday:number,reviewsDue:number,day:string,
   streak?:number,bestStreak?:number,nextStreakBonusPct?:number,fraudWarningsUsed?:number,
-  softLaunchNoLoss?:boolean,
+  softLaunchNoLoss?:boolean,xpRules?:XpRules,xpFreshStart?:boolean,
   milestones?:Milestone[],
   skills:{skillId:string,mastery:string,nextDueAt:number|null}[]
 }

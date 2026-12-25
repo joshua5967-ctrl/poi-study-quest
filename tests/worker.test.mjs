@@ -7,6 +7,7 @@ import worker from '../backend/src/index.ts'
 import {daily,item as render,shuffleSeed} from '../backend/src/lessons.ts'
 import {submit} from '../backend/src/grading.ts'
 import {levenshtein1,lockMode} from '../backend/src/game.ts'
+import * as game from '../backend/src/game.ts'
 import {weekParity,isFitbEligible,isSecondarySubject} from '../backend/src/schedule.ts'
 import {sync} from '../backend/src/sync.ts'
 import {pilots,validatePair} from '../validation/validate-curriculum.mjs'
@@ -261,7 +262,7 @@ for(const miss of [false,true]) test('anchored 3/7/14 reviews, failed review='+m
       assert.equal((await grade(item,wrong(item),time)).mastery,'needs_review')
       const retry=await work(time)
       const guided=await grade(retry,answer(retry),time)
-      assert.equal(guided.xpDelta,25)
+      assert.equal(guided.xpDelta,5) // day 7 is Monday 28 Dec: new XP rules
       assert.equal(guided.mastery,'needs_review')
       assert.equal(get('SELECT COUNT(*) n FROM review_schedule WHERE completed_at IS NULL').n,0)
       const next=await work(time)
@@ -3273,7 +3274,7 @@ test('hidden list: a question already locked as typed by the older version shows
     assert.equal(JSON.parse(await (await lockMode(env.DB,me(),{instanceId:id,mode:'fitb'})).text()).mode,'mtpc')
     const wrongPick=seen.item.prompt.options.find(o=>o!==answer(seen.item)), sent={attemptId:crypto.randomUUID(),instanceId:id,answer:wrongPick}
     const got=await submit(env,me(),sent,MONDAY)
-    assert.equal(got.mode,'mtpc');assert.equal(got.xpDelta,[-5,-10,0][cycle],`try ${cycle+1} loses only the Multiple Choice XP`)
+    assert.equal(got.mode,'mtpc');assert.equal(got.xpDelta,[-5,0,0][cycle],`try ${cycle+1} loses only the Multiple Choice XP`)
     assert.equal(get('SELECT mode FROM instance_modes WHERE instance_id=?',id).mode,'mtpc')
     if(cycle<2){
       assert.equal(got.next.item.prompt.options.length,4,'the next try shows its list')
@@ -3296,7 +3297,7 @@ test('hidden list: a retry is checked on its own text, even when the first try w
     assert.equal(again.lockedMode,'mtpc');assert.equal(again.item.prompt.options.length,4)
     assert.equal(again.mtpcUsed,0,'a retry does not use up a Multiple Choice pick')
     const done=await submit(env,me(),{attemptId:crypto.randomUUID(),instanceId:retry.instanceId,answer:answer(retry)},THURSDAY)
-    assert.equal(done.correct,true);assert.equal(done.mode,'mtpc');assert.equal(done.xpDelta,cycle===1?10:0)
+    assert.equal(done.correct,true);assert.equal(done.mode,'mtpc');assert.equal(done.xpDelta,cycle===1?2:0)
   }
 })
 test('hidden list: a question that can be typed keeps Fill in the Blank and never sends its list',async t=>{
@@ -3398,4 +3399,161 @@ test('fair typed answers: other right forms are accepted and wrong ones stay wro
 test('fair typed answers: a different number or sign is never called a spelling slip',()=>{
   for(const [a,b] of [['36 cm','32 cm'],['9 cm','-9 cm'],['16 m','-16 m'],['-1 m','-9 m'],['about 20','about 30']]) assert.equal(levenshtein1(a,b),false,`${a} / ${b}`)
   for(const [a,b] of [['stopwach','stopwatch'],['32 cmm','32 cm'],['inferrence','inference']]) assert.equal(levenshtein1(a,b),true,`${a} / ${b}`)
+})
+
+// XP rules from Monday 28 Dec 2026, 00:00 Malaysia time, and the fresh start at the same moment.
+const RESET=1798387200, LAST_OLD=RESET-1
+const SEVEN_YEARS_ON=RESET+7*365*86400
+// Moves the clock the app itself reads (student page, parent page, login).
+function clockAt(t,sec){
+  const Before=globalThis.Date, offset=sec*1000-Before.now()
+  globalThis.Date=class extends Before{constructor(...a){a.length?super(...a):super(Before.now()+offset)} static now(){return Before.now()+offset}}
+  t.after(()=>{globalThis.Date=Before})
+  return ()=>{globalThis.Date=Before}
+}
+// Questions whose three tries can all be answered either way: typed, or from the list.
+const askable=pairs.filter(x=>['s_eng_01','s_bm_01'].includes(x.l.lessonId)).flatMap(x=>x.l.questions.filter(q=>q.role!=='retention' &&
+  prompts(x).filter(y=>y.q===q).every(y=>y.prompt.kind==='choice' && isFitbEligible(y.prompt))).map(q=>[x.l.lessonId,q.questionId]))
+const joseph=f=>f.get("SELECT * FROM students WHERE login_name='joseph'")
+const setStreak=(f,streak,best,at)=>f.sql.prepare("INSERT INTO student_game_state VALUES(?,?,?,'',0,?) ON CONFLICT(student_id) DO UPDATE SET streak=excluded.streak,best_streak=excluded.best_streak,updated_at=excluded.updated_at").run(joseph(f).student_id,streak,best,at)
+async function ask(f,[lesson,qid],mode,time){
+  f.sql.prepare('UPDATE lesson_versions SET retired_at=NULL WHERE lesson_id=?').run(lesson)
+  const id=openQuestion(f,'joseph',lesson,qid,time,{saved:mode}), got=await daily(f.env,joseph(f),time)
+  assert.deepEqual([got.item.instanceId,got.lockedMode],[id,mode],`${lesson} ${qid} is open as ${mode}`)
+  return got.item
+}
+const reply=(f,item,ok,time)=>submit(f.env,joseph(f),body(item,ok?answer(item):item.prompt.options?.find(o=>o!==answer(item))??'987654'),time)
+const outboxTotals=f=>f.sql.prepare("SELECT payload_json FROM sheets_sync_outbox WHERE destination='Parent Tracker 2027' ORDER BY row_id").all().map(r=>JSON.parse(r.payload_json)[4])
+async function pages(t,f,time){
+  const back=clockAt(t,time)
+  f.env.PARENT_PASSCODE='made-up-1234'
+  await f.login('joseph')
+  const student=await f.api('dashboard/summary')
+  const call=async(route,cookie,b)=>worker.fetch(new Request(origin+'/api/'+route,{method:b?'POST':'GET',headers:{Origin:origin,Cookie:cookie,'Content-Type':'application/json'},body:b?JSON.stringify(b):undefined}),f.env)
+  const cookie=(await call('parent/login','',{passcode:'made-up-1234'})).headers.get('Set-Cookie').split(';')[0]
+  const parent=await (await call('parent/overview',cookie)).json()
+  back()
+  return {student,parent,adjust:async(b,at)=>{const undo=clockAt(t,at);const r=await (await call('parent/penalty',cookie,b)).json();undo();return r}}
+}
+
+test('XP rules: typed and Multiple Choice amounts, old rules to the last second and new rules from the first',async t=>{
+  assert.equal(new Date((RESET+28800)*1000).toISOString(),'2026-12-28T00:00:00.000Z','midnight in Malaysia')
+  for(const [time,mode,first,second,miss] of [
+    [LAST_OLD,'fitb',40,25,[0,0,0]],[LAST_OLD,'mtpc',20,10,[0,0,0]],
+    [RESET,'fitb',20,5,[-10,0,0]],[RESET,'mtpc',10,2,[-5,0,0]],
+    [SEVEN_YEARS_ON,'fitb',20,5,[-10,0,0]],[SEVEN_YEARS_ON,'mtpc',10,2,[-5,0,0]]
+  ]){
+    const f=fixture(t), why=`${mode} at ${time-RESET}`
+    assert.equal((await reply(f,await ask(f,askable[0],mode,time),true,time)).xpDelta,first,`${why}: first try right`)
+    const miss1=await reply(f,await ask(f,askable[1],mode,time),false,time)
+    assert.equal(miss1.xpDelta,miss[0],`${why}: first miss`)
+    assert.equal((await reply(f,miss1.next.item,true,time)).xpDelta,second,`${why}: second try right`)
+    let got=await reply(f,await ask(f,askable[2],mode,time),false,time)
+    for(const n of [1,2]){got=await reply(f,got.next.item,false,time);assert.equal(got.xpDelta,miss[n],`${why}: miss ${n+1}`)}
+    let last=await reply(f,await ask(f,askable[3],mode,time),false,time)
+    last=await reply(f,last.next.item,false,time)
+    assert.equal((await reply(f,last.next.item,true,time)).xpDelta,0,`${why}: third try right`)
+    assert.equal(f.get("SELECT COUNT(*) n FROM xp_adjustments WHERE category='wrong_penalty'").n,miss[0]?3:0,`${why}: only first misses cost XP`)
+  }
+})
+test('XP rules: a question missed on Sunday night and answered on Monday follows the new amounts',async t=>{
+  const f=fixture(t), miss=await reply(f,await ask(f,askable[0],'fitb',LAST_OLD),false,LAST_OLD)
+  assert.equal(miss.xpDelta,0)
+  assert.equal((await reply(f,miss.next.item,true,RESET)).xpDelta,5)
+})
+test('XP rules: the streak bonus starts at the 10th in a row and stops at +20%',async t=>{
+  // A real run of right answers, one question after another.
+  assert.ok(askable.length>=12,`${askable.length} questions`)
+  const f=fixture(t), seen=[]
+  for(const qid of askable.slice(0,12)){const r=await reply(f,await ask(f,qid,'fitb',RESET+60),true,RESET+60);seen.push([r.streak,r.streakBonusPct,r.xpDelta])}
+  assert.deepEqual(seen,[...Array.from({length:9},(_,i)=>[i+1,0,20]),[10,10,22],[11,20,24],[12,20,24]])
+  for(const [before,pct,typed,choice] of [[2,0,20,10],[3,0,20,10],[7,0,20,10],[8,0,20,10],[9,10,22,11],[10,20,24,12],[11,20,24,12],[49,20,24,12]]) for(const [mode,xp] of [['fitb',typed],['mtpc',choice]]){
+    const g=fixture(t); setStreak(g,before,before,RESET+1)
+    const r=await reply(g,await ask(g,askable[0],mode,RESET+60),true,RESET+60)
+    assert.deepEqual([r.streak,r.streakBonusPct,r.xpDelta],[before+1,pct,xp],`${mode} number ${before+1}`)
+  }
+  // Up to the last second the old steps stay: 4th +10% ... 8th and beyond +50%.
+  for(const [before,pct] of [[2,0],[3,10],[4,20],[6,40],[7,50],[20,50]]){
+    const g=fixture(t); setStreak(g,before,before,LAST_OLD-60)
+    const r=await reply(g,await ask(g,askable[0],'fitb',LAST_OLD),true,LAST_OLD)
+    assert.deepEqual([r.streakBonusPct,r.xpDelta],[pct,40*(100+pct)/100],`old rules, number ${before+1}`)
+  }
+})
+test('fresh start: totals and streaks begin at 0, every old row stays, and all three totals agree',async t=>{
+  const f=fixture(t), id=joseph(f).student_id
+  for(const qid of askable.slice(0,6)) await reply(f,await ask(f,qid,'fitb',LAST_OLD),true,LAST_OLD)
+  f.sql.prepare("INSERT INTO xp_adjustments VALUES('old-bonus',?,500,'Old bonus','parent_bonus',?)").run(id,LAST_OLD)
+  const sunday=await pages(t,f,LAST_OLD-5)
+  const earned=40*3+44+48+52+500
+  assert.deepEqual([sunday.student.xpTotal,sunday.student.streak,sunday.student.bestStreak],[earned,6,6])
+  assert.deepEqual([sunday.parent.gameStates.joseph.xpTotal,sunday.parent.xpCountsFrom],[earned,0])
+  assert.equal(outboxTotals(f).at(-1),earned-500)
+  const kept=()=>JSON.stringify(['xp_ledger','xp_adjustments','attempts','skill_mastery','review_schedule','question_instances','sheets_sync_outbox','student_game_state'].map(x=>f.sql.prepare('SELECT * FROM '+x).all()))
+  const before=kept()
+  const monday=await pages(t,f,RESET)
+  assert.equal(kept(),before,'looking at the pages changes nothing')
+  assert.deepEqual([monday.student.xpTotal,monday.student.streak,monday.student.bestStreak,monday.student.nextStreakBonusPct],[0,0,0,0])
+  const p=monday.parent.gameStates.joseph
+  assert.deepEqual([p.xpTotal,p.streak,p.bestStreak,p.nextStreakBonusPct,monday.parent.xpCountsFrom],[0,0,0,0,RESET])
+  assert.deepEqual(monday.student.skills,sunday.student.skills,'skills are kept')
+  assert.ok(monday.student.milestones.every(m=>m.claimedAt===null && monday.student.xpTotal<m.targetXp),'no prize shows as reached')
+  assert.equal(monday.parent.attempts.length,6,'past answers still show')
+  // The first new answer counts from 0, and a question paid last week is not paid again.
+  const paidAgain=await reply(f,await ask(f,askable[0],'fitb',RESET+10),true,RESET+10)
+  assert.deepEqual([paidAgain.xpDelta,paidAgain.streak],[0,1])
+  assert.equal((await reply(f,await ask(f,askable[6],'fitb',RESET+20),true,RESET+20)).xpDelta,20)
+  assert.deepEqual(outboxTotals(f).slice(-2),[0,20])
+  const later=await pages(t,f,RESET+30)
+  assert.deepEqual([later.student.xpTotal,later.parent.gameStates.joseph.xpTotal],[20,20])
+  assert.deepEqual([later.student.streak,later.student.bestStreak,later.parent.gameStates.joseph.bestStreak],[2,2,2])
+  // A parent bonus after the fresh start counts as usual.
+  assert.equal((await later.adjust({studentId:id,delta:100,reason:'Kind to brother',kind:'parent_bonus'},RESET+40)).xpTotal,120)
+  assert.equal((await reply(f,await ask(f,askable[7],'mtpc',RESET+50),false,RESET+50)).xpDelta,-5)
+  assert.equal(outboxTotals(f).at(-1),115)
+  assert.equal(f.get('SELECT SUM(delta) n FROM xp_ledger WHERE awarded_at<?',RESET).n,earned-500,'the old rows are still there')
+})
+test('fresh start: a fair-play alert or penalty on Monday does not bring the old streak back',async t=>{
+  const f=fixture(t), id=joseph(f).student_id, instanceId=openQuestion(f,'joseph',...askable[0],LAST_OLD-100)
+  setStreak(f,9,30,LAST_OLD)
+  await game.reportFraud(f.env.DB,joseph(f),{instanceId,signal:'tab_switch'},RESET+5)
+  let gs=await game.getGameState(f.env.DB,id,RESET+6)
+  assert.deepEqual([gs.streak,gs.bestStreak,gs.fraudWarningsUsed],[0,0,1])
+  // A streak earned after the fresh start is not touched by an alert.
+  setStreak(f,4,5,RESET+10)
+  await game.reportFraud(f.env.DB,joseph(f),{instanceId,signal:'tab_switch'},RESET+20)
+  gs=await game.getGameState(f.env.DB,id,RESET+21)
+  assert.deepEqual([gs.streak,gs.bestStreak],[4,5])
+  setStreak(f,9,30,LAST_OLD)
+  const page=await pages(t,f,RESET+25)
+  await page.adjust({studentId:id,delta:-10,reason:'Test penalty',kind:'fraud_penalty'},RESET+30)
+  gs=await game.getGameState(f.env.DB,id,RESET+31)
+  assert.deepEqual([gs.streak,gs.bestStreak],[0,0])
+  // Before the fresh start an alert leaves the streak alone, as today.
+  setStreak(f,9,30,LAST_OLD-50)
+  await game.reportFraud(f.env.DB,joseph(f),{instanceId,signal:'tab_switch'},LAST_OLD-5)
+  gs=await game.getGameState(f.env.DB,id,LAST_OLD)
+  assert.deepEqual([gs.streak,gs.bestStreak],[9,30])
+})
+test('fresh start: the text a pupil sees matches the rules in force that day',async t=>{
+  const text=await import('../student-app/src/xpText.ts')
+  const f=fixture(t), day=async at=>(await pages(t,f,at)).student
+  const sun=await day(LAST_OLD-5), mon=await day(RESET), nextWeek=await day(RESET+7*86400)
+  assert.deepEqual([sun.softLaunchNoLoss,sun.xpFreshStart],[true,false])
+  assert.deepEqual([mon.softLaunchNoLoss,mon.xpFreshStart,nextWeek.xpFreshStart],[false,true,false])
+  assert.match(text.FRESH_START_LINE,/from 0 .*28 December.*lessons.*kept/)
+  const lines=(s,week1)=>[text.rulesChip(s.xpRules.fitb),text.rulesChip(s.xpRules.mtpc),text.modeChoiceLine(s.xpRules.fitb),text.modeChoiceLine(s.xpRules.mtpc),text.streakSteps(s.xpRules),
+    ...['fitb','mtpc'].flatMap(m=>[0,1,2].map(c=>text.lockedLine(m,s.xpRules[m],c,week1).replace('🔒 Locked Mode: ','')))]
+  assert.deepEqual(lines(sun,true),['1st +40 / 0 XP loss · 2nd +25 / 0 XP loss','1st +20 / 0 XP loss · 2nd +10 / 0 XP loss',
+    '1st try: +40 XP / 0 XP loss · 2nd try: +25 / 0 XP loss','1st try: +20 XP / 0 XP loss · 2nd try: +10 / 0 XP loss','4th in a row = +10% … 8th+ = +50%',
+    'Fill-in-the-Blank (+40 XP · 0 XP loss Week 1)','Fill-in-the-Blank (+25 XP · 0 XP loss Week 1)','Fill-in-the-Blank (last try · no XP to win or lose)',
+    'Multiple Choice (+20 XP · 0 XP loss Week 1)','Multiple Choice (+10 XP · 0 XP loss Week 1)','Multiple Choice (last try · no XP to win or lose)'])
+  assert.deepEqual(lines(mon,false),['1st +20 / −10 · 2nd +5 / 0 XP loss','1st +10 / −5 · 2nd +2 / 0 XP loss',
+    '1st try: +20 XP / −10 XP · 2nd try: +5 / 0 XP loss','1st try: +10 XP / −5 XP · 2nd try: +2 / 0 XP loss','10th in a row = +10% · 11th+ = +20%',
+    'Fill-in-the-Blank (+20 / −10 XP)','Fill-in-the-Blank (+5 XP · 0 XP loss)','Fill-in-the-Blank (last try · no XP to win or lose)',
+    'Multiple Choice (+10 / −5 XP)','Multiple Choice (+2 XP · 0 XP loss)','Multiple Choice (last try · no XP to win or lose)'])
+  // No screen may carry its own copy of a changed amount.
+  for(const file of ['main','Progress','DemoPreview','SmartReadingGuide','ParentTracker','TechSupportModal']){
+    const src=readFileSync(new URL(`../student-app/src/${file}.tsx`,import.meta.url),'utf8')
+    assert.doesNotMatch(src,/\+(40|20|5|2)( XP| \/|\b(?=[^%]{0,12}XP))|[−-](15|10|5) XP|8th\+|3\+ unlocks/,file)
+  }
 })

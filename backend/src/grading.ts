@@ -2,7 +2,7 @@ import {day,equal,fail,now,shape,sign,stmt} from './core.ts'
 import type {Env,Row,Student} from './core.ts'
 import {allAcceptedTerms,checkFitbEquivalence,coachLifeQuest,coachWrongAnswer,safeRetryHint} from './ai.ts'
 import {containsForbiddenAnswer,lessonAcceptedTerms,safeFoundationText} from './answer-guard.ts'
-import {getGameState,isSoftLaunchNoLossWeek,levenshtein1,streakBonusPct,streakMultiplier} from './game.ts'
+import {TOTAL_XP_SQL,getGameState,isSoftLaunchNoLossWeek,levenshtein1,streakBonusPct,xpRules,xpSince} from './game.ts'
 import {guard,issue,item,material,shuffleSeed} from './lessons.ts'
 import {isFitbEligible,isSecondarySubject,modeFor} from './schedule.ts'
 import {norm} from './json.ts'
@@ -188,29 +188,28 @@ export async function submit(env:Env,s:Student,b:Row,t=now()){
   const noLoss=isSoftLaunchNoLossWeek(t)
   if(!isReflection && lockedMode){
     const gs=await getGameState(db,id,t)
+    const amounts=xpRules(t)[lockedMode]
     let nextStreak=gs.streak
     let nextBest=gs.bestStreak
     if(cycle===0 && correct){
       nextStreak=gs.streak+1
       nextBest=Math.max(nextBest,nextStreak)
-      const baseXp=lockedMode==='fitb'?40:20
-      const mult=streakMultiplier(nextStreak)
-      ledgerDelta=!paid?Math.round(baseXp*mult):0
+      streakBonusOut=streakBonusPct(nextStreak,t)
+      ledgerDelta=!paid?Math.round(amounts.first*(100+streakBonusOut)/100):0
       xpDelta=ledgerDelta
-      streakBonusOut=streakBonusPct(nextStreak)
     }else if(cycle===0 && !correct){
       nextStreak=0
-      adjDelta=noLoss?0:(lockedMode==='fitb'?-10:-5)
+      adjDelta=0-amounts.firstLoss
       xpDelta=adjDelta
       streakBonusOut=0
     }else if(cycle===1 && correct){
       nextStreak=0
-      ledgerDelta=!paid?(lockedMode==='fitb'?25:10):0
+      ledgerDelta=!paid?amounts.second:0
       xpDelta=ledgerDelta
       streakBonusOut=0
     }else if(cycle===1 && !correct){
       nextStreak=0
-      adjDelta=noLoss?0:(lockedMode==='fitb'?-15:-10)
+      adjDelta=0-amounts.secondLoss
       xpDelta=adjDelta
       streakBonusOut=0
     }else{
@@ -307,8 +306,8 @@ export async function submit(env:Env,s:Student,b:Row,t=now()){
     :[attemptId,id,t,row.lesson_id,row.version,row.question_id,cycle,correct,xpDelta]
   actions.push(
     stmt(db,`INSERT INTO sheets_sync_outbox(attempt_id,destination,payload_json,available_at)
-      SELECT ?,'Parent Tracker 2027',json_array(?,?,?,?,MAX(0,COALESCE((SELECT SUM(delta) FROM xp_ledger WHERE student_id=?),0)+COALESCE((SELECT SUM(delta) FROM xp_adjustments WHERE student_id=?),0)),COALESCE((SELECT MIN(due_at) FROM review_schedule WHERE student_id=? AND skill_id=? AND completed_at IS NULL),'')),?`,
-      attemptId,id,t,skillId,mastery,id,id,id,skillId,t),
+      SELECT ?,'Parent Tracker 2027',json_array(?,?,?,?,${TOTAL_XP_SQL},COALESCE((SELECT MIN(due_at) FROM review_schedule WHERE student_id=? AND skill_id=? AND completed_at IS NULL),'')),?`,
+      attemptId,id,t,skillId,mastery,id,xpSince(t),id,xpSince(t),id,skillId,t),
     stmt(db,"INSERT INTO sheets_sync_outbox(attempt_id,destination,payload_json,available_at) VALUES(?,'Attempt Archive 2027',?,?)",attemptId,JSON.stringify(archiveRow),t)
   )
   await db.batch(actions)
