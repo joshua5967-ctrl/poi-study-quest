@@ -23,8 +23,10 @@ export function isSecondarySubject(subject:string):boolean{
   return SECONDARY_SUBJECTS.has(subject)
 }
 
-const MCQ_ONLY_STEM=/\b(which (one|statement|sentence|option|answer|pair|group|set|order|step|method|action|rule|reason|example|diagram|graph)|not equal|not a|not an|not true|except|choose the|select the|pilih (ayat|pernyataan|jawapan|urutan|langkah|cara)|manakah|yang manakah|bukan)\b/i
-const MCQ_ONLY_ZH=/哪一(个|句|项|种)/
+// A question that can only be answered by looking at its list ("Which of these ...") is multiple choice only.
+// student-app/src/main.tsx keeps a copy of these rules; a test checks that the two are the same.
+const MCQ_ONLY_STEM=/\b(which (of|fraction|amount|part|one|statement|sentence|option|answer|pair|group|set|order|step|method|action|rule|reason|example|diagram|graph)|not equal|not a|not an|not true|except|choose the|select the|pilih (ayat|pernyataan|jawapan|urutan|langkah|cara)|manakah|yang manakah|(yang|antara) berikut|bukan)\b/i
+const MCQ_ONLY_ZH=/哪一(个|句|项|种)|哪(个|些)|(以下|下面|下列)/
 
 export function isFitbEligible(prompt:{kind?:string,text?:string,options?:string[]} | null | undefined):boolean{
   if(!prompt || prompt.kind!=='choice' || !Array.isArray(prompt.options) || prompt.options.length===0) return false
@@ -37,6 +39,13 @@ export function isFitbEligible(prompt:{kind?:string,text?:string,options?:string
     if(/[\u4e00-\u9fff]/.test(s) && s.replace(/\s+/g,'').length>=8) return false
   }
   return true
+}
+
+/** The mode a question really runs in. One that needs its list is never typed, even when an older app version or the
+ * first try saved it as Fill in the Blank. */
+export function modeFor(prompt:{kind?:string,text?:string,options?:string[]} | null | undefined,saved:unknown):'fitb'|'mtpc'|null{
+  if(saved!=='fitb') return saved==='mtpc'?'mtpc':null
+  return prompt?.kind==='choice' && !isFitbEligible(prompt)?'mtpc':'fitb'
 }
 
 export function weekParity(t:number){

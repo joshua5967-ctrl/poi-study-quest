@@ -31,7 +31,7 @@ const pairs=pilots(false)
 const HIDE_MORAL_PJPK="UPDATE lesson_versions SET retired_at=1 WHERE lesson_id IN ('j_moral_01','j_pjpk_01')"
 const setup=await seed({john:'synthetic',joseph:'synthetic'})
 const origin='https://test.invalid'
-function fixture(t){
+function fixture(t,typedMaths=false){
   const sql=new DatabaseSync(':memory:')
   t.after(()=>sql.close())
   sql.exec('PRAGMA foreign_keys = ON')
@@ -39,6 +39,10 @@ function fixture(t){
   sql.exec(setup)
   // seed.mjs stamps lessons with SQLite unixepoch() (real wall clock); pin it before the test clock
   sql.prepare('UPDATE lesson_versions SET published_at=?').run(TEST_PUBLISHED_AT)
+  // Typed-answer tests use John's first fraction questions. Those need their list in the real lesson (hidden-list fix),
+  // so these tests reword them into ones that can be typed, such as "Simplify 2/4?".
+  if(typedMaths) for(const col of ['public_json','private_json']) for(const [a,b] of [['Which fraction is equal to','Simplify'],['Which of these fractions is','Find the fraction that is'],['Which amount','What amount'],['Which part','What part']])
+    sql.prepare(`UPDATE lesson_versions SET ${col}=replace(${col},?,?) WHERE lesson_id='j_math_01'`).run(a,b)
   const get=(q,...a)=>sql.prepare(q).get(...a)
   const DB={
     prepare(q){
@@ -615,7 +619,7 @@ test('Upgrade 3E: Private Textbook Library requires auth, scopes by yearLevel, l
 })
 
 test('Upgrade 4: FITB/MTPC scoring, streak multiplier (+10%..+50% cap), typo grace, 1-warning fraud gate, and Mom reward box',async t=>{
-  const {api,login,env,sql,passTb}=fixture(t)
+  const {api,login,env,sql,passTb}=fixture(t,true)
   env.PARENT_PASSCODE='445566'
   const student=n=>sql.prepare('SELECT * FROM students WHERE login_name=?').get(n)
   const answerFor=(lessonId,questionId,cycle=0)=>{
@@ -1139,7 +1143,7 @@ test('P0-06 regression: Safe Skip on a due retention review defers the broken re
 test('Phase 1B Audit Regressions (P0-A, P0-B, P0-C): server-side Teach-Back & retry lock enforcement, zero j_math_01 answer leak, atomic Teach-Back XP',async t=>{
   // P0-A + P0-B: Pin to j_math_01
   {
-    const {api,login,sql}=fixture(t)
+    const {api,login,sql}=fixture(t,true)
     sql.exec("UPDATE lesson_versions SET retired_at=1 WHERE lesson_id!='j_math_01'")
     await login('john')
     const d0=await api('session/daily',{})
@@ -1188,7 +1192,7 @@ test('Phase 1B Audit Regressions (P0-A, P0-B, P0-C): server-side Teach-Back & re
 
   // P0-C: Legacy random-ID reading_teachbacks row with xp_awarded=10 prevents double XP award
   {
-    const {api,login,sql}=fixture(t)
+    const {api,login,sql}=fixture(t,true)
     sql.exec("UPDATE lesson_versions SET retired_at=1 WHERE lesson_id!='j_math_01'")
     await login('john')
     const john=sql.prepare("SELECT student_id FROM students WHERE login_name='john'").get()
@@ -1301,7 +1305,7 @@ test('R4 P0-B regression: retry coaching never reveals a correct answer on stati
   assert.ok(safeRetryHint(undefined,['1/2']).length>0)
 
   // 3. End to end with NO Gemini key (static/fallback path) on cycle-0 AND cycle-1 retries, with poisoned hints.
-  const {sql,env,work,grade}=fixture(t)
+  const {sql,env,work,grade}=fixture(t,true)
   assert.equal(env.GEMINI_API_KEY,undefined)
   sql.exec("UPDATE lesson_versions SET retired_at=1 WHERE lesson_id!='j_math_01'")
   const poison=row=>{
@@ -1331,7 +1335,7 @@ test('R4 P0-B regression: retry coaching never reveals a correct answer on stati
 
   // 4. With a (mocked) Gemini key: a leaky Gemini hint AND a leaky reviewed hint both fall back safely.
   {
-    const f2=fixture(t)
+    const f2=fixture(t,true)
     f2.sql.exec("UPDATE lesson_versions SET retired_at=1 WHERE lesson_id!='j_math_01'")
     for(const row of f2.sql.prepare("SELECT lesson_id,version,private_json FROM lesson_versions WHERE lesson_id='j_math_01'").all()){
       const p=JSON.parse(row.private_json)
@@ -1455,7 +1459,7 @@ test('R4 fix-up regression: stored receipts, cycle>0 Gemini help, retry preStep/
   // 1. A receipt written by OLDER code already holds a leaky hint + retry preStep/widgets:
   //    reload (session/daily) and replay (same attemptId) must both serve sanitized content.
   {
-    const {sql,env,get,work,passTb}=fixture(t)
+    const {sql,env,get,work,passTb}=fixture(t,true)
     sql.exec("UPDATE lesson_versions SET retired_at=1 WHERE lesson_id!='j_math_01'")
     const john=()=>get("SELECT * FROM students WHERE login_name='john'") // fresh revision each call
     const first=await work(time)
@@ -1485,7 +1489,7 @@ test('R4 fix-up regression: stored receipts, cycle>0 Gemini help, retry preStep/
 
   // 2. Gemini Tutor help on a cycle-1 retry must not name a LATER cycle's answer.
   {
-    const {api,login,sql,env}=fixture(t)
+    const {api,login,sql,env}=fixture(t,true)
     sql.exec("UPDATE lesson_versions SET retired_at=1 WHERE lesson_id!='j_math_01'")
     for(const row of sql.prepare("SELECT lesson_id,version,private_json FROM lesson_versions WHERE lesson_id='j_math_01'").all()){
       const p=JSON.parse(row.private_json)
@@ -1557,7 +1561,7 @@ test('R5 regression: foundation card, Tech Help, guard rewrites, locked-FITB ret
 
   // 1. Foundation card after the last failed retry: submit AND replay never reveal any answer in the lesson.
   {
-    const {sql,env,get,work,passTb}=fixture(t)
+    const {sql,env,get,work,passTb}=fixture(t,true)
     sql.exec("UPDATE lesson_versions SET retired_at=1 WHERE lesson_id!='j_eng_01'")
     const john=()=>get("SELECT * FROM students WHERE login_name='john'")
     const priv=JSON.parse(get("SELECT private_json p FROM lesson_versions WHERE lesson_id='j_eng_01'").p)
@@ -1587,7 +1591,7 @@ test('R5 regression: foundation card, Tech Help, guard rewrites, locked-FITB ret
 
   // 2. Gemini Tech Help reply that names the current question's answer is filtered (response level).
   {
-    const {api,login,sql,env}=fixture(t)
+    const {api,login,sql,env}=fixture(t,true)
     sql.exec("UPDATE lesson_versions SET retired_at=1 WHERE lesson_id!='j_math_01'")
     await login('john')
     const d=await api('session/daily',{})
@@ -1607,7 +1611,7 @@ test('R5 regression: foundation card, Tech Help, guard rewrites, locked-FITB ret
   }
   assert.equal(containsForbiddenAnswer('Keep the part count on top. Divide both counts by the same factor.',['1/2']),false)
   {
-    const {api,login,sql,env}=fixture(t)
+    const {api,login,sql,env}=fixture(t,true)
     sql.exec("UPDATE lesson_versions SET retired_at=1 WHERE lesson_id!='j_math_01'")
     await login('john')
     const d=await api('session/daily',{})
@@ -1621,7 +1625,7 @@ test('R5 regression: foundation card, Tech Help, guard rewrites, locked-FITB ret
 
   // 4. A retry locked to Fill-in-the-Blank never ships the option list (submit, reload, replay).
   {
-    const {sql,env,get,work,passTb}=fixture(t)
+    const {sql,env,get,work,passTb}=fixture(t,true)
     sql.exec("UPDATE lesson_versions SET retired_at=1 WHERE lesson_id!='j_math_01'")
     const john=()=>get("SELECT * FROM students WHERE login_name='john'")
     const first=await work(time)
@@ -1642,7 +1646,7 @@ test('R5 regression: foundation card, Tech Help, guard rewrites, locked-FITB ret
     const replay=await submit(env,john(),b,time)
     assert.equal(replay.next.item.prompt.options,undefined,'FITB retry on replay must not send options')
     // An MTPC (multiple-choice) retry still gets its options.
-    const f2=fixture(t)
+    const f2=fixture(t,true)
     f2.sql.exec("UPDATE lesson_versions SET retired_at=1 WHERE lesson_id!='j_math_01'")
     const j2=()=>f2.get("SELECT * FROM students WHERE login_name='john'")
     const q2=await f2.work(time); f2.passTb(q2)
@@ -1783,7 +1787,7 @@ test('R6 regression: example formats, guard rewrites, Tech Help without a questi
 
   // 3. Tech Help with no question context fails safe: Gemini's free text is never shown (P2-1).
   {
-    const {api,login,env}=fixture(t)
+    const {api,login,env}=fixture(t,true)
     await login('john')
     env.GEMINI_API_KEY='synthetic-test-key'
     const leak='No worries! The answer is 1/2, just type it in.'
@@ -1797,7 +1801,7 @@ test('R6 regression: example formats, guard rewrites, Tech Help without a questi
 
   // 4. Fixed tutor text (fallback and the 2-hint cap message) passes the answer gate (P2-5).
   {
-    const {api,login,sql,env,get}=fixture(t)
+    const {api,login,sql,env,get}=fixture(t,true)
     sql.exec("UPDATE lesson_versions SET retired_at=1 WHERE lesson_id!='j_math_01'")
     await login('john')
     const d=await api('session/daily',{})
@@ -1820,7 +1824,7 @@ test('R6 regression: example formats, guard rewrites, Tech Help without a questi
 
   // 5. A retry whose FITB mode is inherited from the question before it: reload and replay agree with grading (P2-3).
   {
-    const {sql,env,get,work,passTb}=fixture(t)
+    const {sql,env,get,work,passTb}=fixture(t,true)
     sql.exec("UPDATE lesson_versions SET retired_at=1 WHERE lesson_id!='j_math_01'")
     const john=()=>get("SELECT * FROM students WHERE login_name='john'")
     const first=await work(time)
@@ -2195,7 +2199,7 @@ test(`R17 Chinese accepts the standard word ${word} (${qid}, cycle ${cycle})`,as
 // R18: a third miss on one question no longer ends the lesson for the day.
 test('R18 third miss: lesson goes on, the question returns once later today, then waits for another day',async t=>{
   const {containsForbiddenAnswer,lessonAcceptedTerms}=await import('../backend/src/answer-guard.ts')
-  const {sql,env,get,work,grade}=fixture(t)
+  const {sql,env,get,work,grade}=fixture(t,true)
   sql.exec("UPDATE lesson_versions SET retired_at=1 WHERE lesson_id!='j_math_01'")
   const priv=JSON.parse(get("SELECT private_json p FROM lesson_versions WHERE lesson_id='j_math_01'").p)
   const terms=lessonAcceptedTerms(priv)
@@ -2254,7 +2258,7 @@ test('R18 third miss: lesson goes on, the question returns once later today, the
 
 test('R18 third-miss explanation never names an answer of any question in the lesson',async t=>{
   const {containsForbiddenAnswer,lessonAcceptedTerms}=await import('../backend/src/answer-guard.ts')
-  const {sql,get,work,grade}=fixture(t)
+  const {sql,get,work,grade}=fixture(t,true)
   sql.exec("UPDATE lesson_versions SET retired_at=1 WHERE lesson_id!='j_math_01'")
   const time=Math.floor(Date.parse('2026-12-21T02:00:00Z')/1000)
   const first=await work(time)
@@ -2272,7 +2276,7 @@ test('R18 third-miss explanation never names an answer of any question in the le
 })
 
 test('R18 transfer questions already answered today are not served again after a later slip',async t=>{
-  const {sql,get,work,grade}=fixture(t)
+  const {sql,get,work,grade}=fixture(t,true)
   sql.exec("UPDATE lesson_versions SET retired_at=1 WHERE lesson_id!='j_math_01'")
   const time=Math.floor(Date.parse('2026-12-21T02:00:00Z')/1000)
   const transferOk=new Set()
@@ -3318,4 +3322,95 @@ test('R27 j_sej_02 never asks about the pupil\'s own family, and a cousin answer
     assert.doesNotMatch(v.prompt.text,/\b(?:keluarga|ibu|bapa|ayah|datuk|nenek|rumah|adik|abang|kakak|saudara)(?:[ -](?:bapa|saudara|beradik))? (?:kamu|anda)\b/i,`${q.questionId} asks about the pupil`)
   const k=p.questions.find(x=>x.questionId==='pb5'), texts=[l.questions.find(x=>x.questionId==='pb5').prompt.text,...k.retryVariants.map(v=>v.prompt.text)]
   ;[k,...k.retryVariants].forEach((v,i)=>v.acceptedAnswers.filter(a=>/^sepupu (?!sekali)/.test(a)).forEach(a=>assert.ok(texts[i].includes(a.slice(7)),`pb5 try ${i+1}: ${a}`)))
+})
+
+// Hidden-list fix: a question that needs its list ("Which of these ...") always shows it.
+const prompts=({l,p})=>l.questions.flatMap(q=>[q.prompt,...p.questions.find(k=>k.questionId===q.questionId).retryVariants.map(v=>v.prompt)].map((prompt,cycle)=>({l,p,q,prompt,cycle})))
+const typedPrompts=pairs.filter(x=>!isSecondarySubject(x.l.subject)).flatMap(prompts).filter(x=>x.prompt.kind==='choice')
+const NEEDS_LIST=[['s_math_01','wu2'],['j_math_01','q1_diag'],['j_math_01','pb1'],['j_math_01','pb2'],['j_math_01','pb4'],['j_math_01','qz2']]
+const show=(x,mode)=>render({public_json:JSON.stringify(x.l),private_json:JSON.stringify(x.p),instance_id:'i',cycle:x.cycle,question_id:x.q.questionId,expires_at:100},null,'0123456789abcdef'.repeat(4),mode).prompt
+// Opens one question for a pupil, as if the app had served it. `saved` is the mode an older version stored.
+function openQuestion({sql,get},who,lessonId,questionId,time,{cycle=0,saved}={}){
+  const st=get('SELECT * FROM students WHERE login_name=?',who), l=get('SELECT * FROM lesson_versions WHERE lesson_id=?',lessonId)
+  const {p}=pairs.find(x=>x.l.lessonId===lessonId), key=p.questions.find(k=>k.questionId===questionId), ids=[]
+  sql.prepare('UPDATE lesson_versions SET retired_at=1 WHERE lesson_id!=?').run(lessonId)
+  sql.prepare("INSERT INTO reading_teachbacks VALUES(?,?,?,?,?,?,?,'pass','ok',0,?)").run('tb-'+crypto.randomUUID(),st.student_id,lessonId,crypto.randomUUID(),'Mathematics','Title','My own summary',time)
+  for(let c=0;c<=cycle;c++){
+    const id=crypto.randomUUID()
+    sql.prepare('INSERT INTO question_instances VALUES (?,?,?,?,?,?,?,?,?,NULL,?,?,?)').run(id,st.student_id,lessonId,l.version,l.skill_id,questionId,c?key.retryVariants[c-1].variantId:null,c,ids.at(-1)??null,time-60,time+86400,c<cycle?time-30:null)
+    ids.push(id)
+  }
+  if(saved) sql.prepare('INSERT INTO instance_modes(instance_id,student_id,mode,typo_used,locked_at) VALUES(?,?,?,0,?)').run(ids.at(-1),st.student_id,saved,time)
+  return ids.at(-1)
+}
+const MONDAY=Math.floor(Date.parse('2026-12-28T02:00:00Z')/1000), THURSDAY=Math.floor(Date.parse('2026-12-31T02:00:00Z')/1000)
+
+test('hidden list: a question that needs its list always shows it and is never locked as Fill in the Blank',async t=>{
+  for(const [lesson,qid] of NEEDS_LIST){
+    const all=typedPrompts.filter(x=>x.l.lessonId===lesson && x.q.questionId===qid)
+    assert.equal(all.length,3,`${lesson} ${qid}`)
+    for(const x of all){
+      assert.equal(isFitbEligible(x.prompt),false,`${lesson} ${qid} try ${x.cycle+1}`)
+      assert.deepEqual([...show(x,'fitb').options].sort(),[...x.prompt.options].sort(),`${lesson} ${qid} try ${x.cycle+1} shows its list`)
+    }
+    const f=fixture(t), who=lesson.startsWith('j_')?'john':'joseph', id=openQuestion(f,who,lesson,qid,Math.floor(Date.now()/1000))
+    await f.login(who)
+    assert.equal((await f.api('attempt/mode',{instanceId:id,mode:'fitb'})).mode,'mtpc',`${lesson} ${qid} cannot be locked as typed`)
+  }
+})
+test('hidden list: a question already locked as typed by the older version shows its list on reload and replay, and is scored as a choice',async t=>{
+  for(const cycle of [0,1,2]){
+    const f=fixture(t), {env,get}=f, me=()=>get("SELECT * FROM students WHERE login_name='joseph'")
+    const id=openQuestion(f,'joseph','s_math_01','wu2',MONDAY,{cycle,saved:'fitb'})
+    const seen=await daily(env,me(),MONDAY)
+    assert.equal(seen.item.instanceId,id);assert.equal(seen.lockedMode,'mtpc');assert.equal(seen.item.prompt.options?.length,4,`try ${cycle+1} shows its list`)
+    assert.equal(JSON.parse(await (await lockMode(env.DB,me(),{instanceId:id,mode:'fitb'})).text()).mode,'mtpc')
+    const wrongPick=seen.item.prompt.options.find(o=>o!==answer(seen.item)), sent={attemptId:crypto.randomUUID(),instanceId:id,answer:wrongPick}
+    const got=await submit(env,me(),sent,MONDAY)
+    assert.equal(got.mode,'mtpc');assert.equal(got.xpDelta,[-5,-10,0][cycle],`try ${cycle+1} loses only the Multiple Choice XP`)
+    assert.equal(get('SELECT mode FROM instance_modes WHERE instance_id=?',id).mode,'mtpc')
+    if(cycle<2){
+      assert.equal(got.next.item.prompt.options.length,4,'the next try shows its list')
+      assert.equal(get('SELECT mode FROM instance_modes WHERE instance_id=?',got.next.item.instanceId).mode,'mtpc')
+      assert.equal((await submit(env,me(),sent,MONDAY)).next.item.prompt.options.length,4,'so does a replay')
+    }
+  }
+})
+test('hidden list: a retry is checked on its own text, even when the first try was typed',async t=>{
+  for(const [qid,cycle] of [['pb2',1],['pb2',2],['ch3',1]]){
+    const f=fixture(t), {env,get,sql}=f, me=()=>get("SELECT * FROM students WHERE login_name='john'")
+    const first=openQuestion(f,'john','j_zh_01',qid,THURSDAY,{cycle:cycle-1,saved:'fitb'})
+    // For pb2 try 3 the second try was saved as typed by the older version.
+    const before=(await daily(env,me(),THURSDAY)).item
+    const got=await submit(env,me(),{attemptId:crypto.randomUUID(),instanceId:first,answer:before.prompt.options?.find(o=>o!==answer(before))??'不知道呢'},THURSDAY)
+    assert.equal(got.correct,false)
+    const retry=got.next.item, x=typedPrompts.find(x=>x.l.lessonId==='j_zh_01'&&x.q.questionId===qid&&x.cycle===cycle)
+    assert.deepEqual([...retry.prompt.options].sort(),[...x.prompt.options].sort(),`${qid} try ${cycle+1} shows its list`)
+    const again=await daily(env,me(),THURSDAY)
+    assert.equal(again.lockedMode,'mtpc');assert.equal(again.item.prompt.options.length,4)
+    assert.equal(again.mtpcUsed,0,'a retry does not use up a Multiple Choice pick')
+    const done=await submit(env,me(),{attemptId:crypto.randomUUID(),instanceId:retry.instanceId,answer:answer(retry)},THURSDAY)
+    assert.equal(done.correct,true);assert.equal(done.mode,'mtpc');assert.equal(done.xpDelta,cycle===1?10:0)
+  }
+})
+test('hidden list: a question that can be typed keeps Fill in the Blank and never sends its list',async t=>{
+  const typed=typedPrompts.filter(x=>isFitbEligible(x.prompt))
+  assert.ok(typed.length>=90,`${typed.length} questions can still be typed`)
+  for(const x of typed) assert.equal('options' in show(x,'fitb'),false,`${x.l.lessonId} ${x.q.questionId} try ${x.cycle+1}`)
+  const f=fixture(t), {env,get}=f, me=()=>get("SELECT * FROM students WHERE login_name='joseph'")
+  const id=openQuestion(f,'joseph','s_math_01','qz2',MONDAY,{saved:'fitb'}), seen=await daily(env,me(),MONDAY)
+  assert.equal(seen.lockedMode,'fitb');assert.equal('options' in seen.item.prompt,false)
+  const got=await submit(env,me(),{attemptId:crypto.randomUUID(),instanceId:id,answer:'500'},MONDAY)
+  assert.equal(got.mode,'fitb');assert.equal(got.xpDelta,-10);assert.equal('options' in got.next.item.prompt,false)
+})
+test('hidden list: every question that can be typed was checked by hand, and the app and server use the same rule',()=>{
+  // "Which ..." is only safe to type when the noun has one answer that needs no list. A new noun must be read and added here.
+  const SAFE=/\bwhich (body part|tool|sense|skill|two skills|instrument)\b/gi
+  const PICK=/\bwhich\b|\bthese\b|\bthe following\b|\bbelow\b(?! sea level)|berikut|di bawah|以下|下面|下列|哪(一)?(个|些|句|项|种)/i
+  assert.deepEqual(typedPrompts.filter(x=>isFitbEligible(x.prompt) && PICK.test(x.prompt.text.replace(SAFE,''))).map(x=>`${x.l.lessonId} ${x.q.questionId} try ${x.cycle+1}: ${x.prompt.text}`),[])
+  const rule=file=>{
+    const s=readFileSync(new URL(file,import.meta.url),'utf8').replace(/\r/g,'')
+    return [...['MCQ_ONLY_STEM','MCQ_ONLY_ZH'].map(n=>s.match(new RegExp(`const ${n}=(.*)`))[1]),s.match(/function isFitbEligible\([\s\S]*?\n\}/)[0]]
+  }
+  assert.deepEqual(rule('../student-app/src/main.tsx'),rule('../backend/src/schedule.ts'))
 })

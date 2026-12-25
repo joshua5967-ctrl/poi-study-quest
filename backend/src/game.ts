@@ -1,6 +1,6 @@
 import {day,fail,json,now,shape,stmt} from './core.ts'
 import type {Row,Student} from './core.ts'
-import {isFitbEligible,isSecondarySubject} from './schedule.ts'
+import {isFitbEligible,isSecondarySubject,modeFor} from './schedule.ts'
 
 export function isSoftLaunchNoLossWeek(t=now()):boolean{
   const d=day(t)
@@ -110,9 +110,10 @@ export async function getLessonMtpcStats(db:D1Database,studentId:string,lessonId
     }
   }
   const mtpcCap=Math.max(1,Math.floor(eligibleIds.size/2))
+  // First tries only: a retry that has to show its list must not use up one of the pupil's own Multiple Choice picks.
   const rows=(await stmt(db,`SELECT DISTINCT i.question_id FROM instance_modes m
     JOIN question_instances i USING(instance_id)
-    WHERE m.student_id=? AND i.lesson_id=? AND m.mode='mtpc'`,studentId,lessonId).all<Row>()).results
+    WHERE m.student_id=? AND i.lesson_id=? AND m.mode='mtpc' AND i.cycle=0`,studentId,lessonId).all<Row>()).results
   let mtpcUsed=0
   for(const r of rows){
     if(eligibleIds.has(String(r.question_id))) mtpcUsed++
@@ -130,8 +131,6 @@ export async function lockMode(db:D1Database,s:Student,b:Row,t=now()){
   if(!inst || inst.closed_at!==null) fail(404,'NOT_FOUND')
   const pub=JSON.parse(String(inst.public_json)) as Row
   const {mtpcUsed,mtpcCap}=await getLessonMtpcStats(db,s.student_id,String(inst.lesson_id),pub)
-  const existing=await stmt(db,'SELECT mode FROM instance_modes WHERE instance_id=?',instanceId).first<Row>()
-  if(existing) return json({instanceId,mode:String(existing.mode),locked:true,alreadyLocked:true,mtpcUsed,mtpcCap})
 
   const baseQ=(pub.questions as Row[]).find(x=>x.questionId===inst.question_id)
   const priv=JSON.parse(String(inst.private_json)) as Row
@@ -139,6 +138,8 @@ export async function lockMode(db:D1Database,s:Student,b:Row,t=now()){
   const srcPrompt=Number(inst.cycle)>0 && keyQ?.retryVariants?.[Number(inst.cycle)-1]?.prompt
     ?keyQ.retryVariants[Number(inst.cycle)-1].prompt
     :baseQ?.prompt
+  const existing=await stmt(db,'SELECT mode FROM instance_modes WHERE instance_id=?',instanceId).first<Row>()
+  if(existing) return json({instanceId,mode:modeFor(srcPrompt,existing.mode),locked:true,alreadyLocked:true,mtpcUsed,mtpcCap})
   const secondary=isSecondarySubject(String(pub.subject??''))
   const fitbOk=isFitbEligible(srcPrompt)
 
@@ -250,6 +251,7 @@ export async function updateLiveState(db:D1Database,s:Student,b:Row,t=now()){
         const rv=keyQ?.retryVariants?.[Number(inst.cycle)-1]?.prompt as Row|undefined
         if(rv) srcPrompt=rv
       }
+      mode=modeFor(srcPrompt,mode)??''
       questionText=String(srcPrompt?.text??'')
       if(Array.isArray(srcPrompt?.options)) optionsJson=JSON.stringify(srcPrompt.options)
     }
