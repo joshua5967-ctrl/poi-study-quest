@@ -375,18 +375,22 @@ const ENTRIES: TextbookEntry[] = [
     chapter: 'Unit 2: Saya dan Keluarga',
     pages: 'belum disahkan',
     lessonIds: ['j_sej_02'],
-    summary: 'Belajar menggunakan rekod untuk menulis kisah hidup seseorang mengikut urutan. Belajar juga membaca hubungan dan generasi dalam salasilah keluarga, serta menyimpan sejarah keluarga.',
+    summary: 'Belajar mengisi biodata diri dan menggunakan rekod untuk menulis kisah hidup seseorang mengikut urutan. Belajar juga membaca hubungan dan generasi dalam salasilah, serta memahami peranan ahli keluarga.',
     keyPoints: [
       'Tentukan soalan dahulu, kemudian cari rekod yang menyimpan maklumat itu. Semak nama dan tarikhnya.',
+      'Biodata diri ialah catatan ringkas tentang seseorang: nama penuh, tarikh lahir, tempat lahir dan jantina. Semak setiap maklumat dengan rekod rasmi.',
       'Cari kata "sebelum" dan "selepas" untuk menyusun peristiwa.',
       'Keluarga asas ialah ibu bapa bersama anak-anak. Keluarga kembangan ada saudara lain yang tinggal bersama. Banyak lagi susunan keluarga yang lain.',
-      'Dalam salasilah, garisan ke bawah menunjukkan anak. Orang yang segenerasi berada pada baris yang sama.'
+      'Dalam salasilah, garisan ke bawah menunjukkan anak. Orang yang segenerasi berada pada baris yang sama.',
+      'Peranan ialah tugas seseorang dalam keluarga. Bapa, ibu dan anak boleh berkongsi tugas, dan setiap keluarga membahagikannya dengan cara sendiri.'
     ],
     examples: [
       'Resit pertama kelas piano bertarikh bulan Mac, jadi Siva mula belajar piano pada bulan Mac.',
       'Puan Lim ialah kakak bapa Mei Ling, jadi Mei Ling ialah anak saudara Puan Lim.'
     ],
     glossary: [
+      { term: 'biodata diri', en: 'personal profile' },
+      { term: 'peranan', en: 'role; duty' },
       { term: 'rekod', en: 'record' },
       { term: 'bukti', en: 'evidence' },
       { term: 'salasilah', en: 'family tree' },
@@ -394,7 +398,7 @@ const ENTRIES: TextbookEntry[] = [
       { term: 'keluarga asas', en: 'nuclear family' },
       { term: 'keluarga kembangan', en: 'extended family' }
     ],
-    keywords: ['sejarah', 'keluarga', 'rekod', 'bukti', 'salasilah', 'generasi', 'keluarga asas', 'keluarga kembangan']
+    keywords: ['sejarah', 'biodata', 'peranan', 'keluarga', 'rekod', 'bukti', 'salasilah', 'generasi', 'keluarga asas', 'keluarga kembangan']
   },
   {
     id: 'lib_j_bm_01',

@@ -34,14 +34,14 @@
       "preStep": "Untuk menyusun peristiwa, fikirkan umur seseorang semasa setiap peristiwa itu berlaku.",
       "prompt": {
         "kind": "choice",
-        "text": "Manakah berlaku paling awal dalam hidup Ali?",
+        "text": "Manakah yang berlaku paling awal dalam hidup Ali?",
         "options": [
           "Belajar merangkak",
           "Masuk Tahun 1",
           "Masuk tadika"
         ],
         "support": {
-          "audioText": "Manakah berlaku paling awal dalam hidup Ali?",
+          "audioText": "Manakah yang berlaku paling awal dalam hidup Ali?",
           "englishGuide": "Which one happened earliest in Ali's life?",
           "glossary": [
             {
@@ -144,7 +144,7 @@
     {
       "questionId": "pa1",
       "role": "practice",
-      "preStep": "Idea: Kisah hidup seseorang ialah sejarah juga. Rekod ialah bahan yang menyimpan maklumat, seperti sijil, kad, gambar, surat dan buku catatan. Setiap rekod menjawab soalan yang berlainan.\n\nKenapa penting: Kita mudah terlupa. Rekod membantu kita menulis kisah hidup dengan betul dan menunjukkan buktinya.\n\nContoh 1: Siva mahu tahu bila dia mula belajar piano. Langkah 1: Apakah soalannya? Bila. Langkah 2: Rekod apakah yang ada tarikh? Resit yuran kelas piano. Langkah 3: Baca tarikhnya. Resit pertama bertarikh bulan Mac, jadi dia bermula pada bulan Mac.\n\nContoh 2: Mei Ling menyusun tiga peristiwa. Kucingnya beranak selepas kucing itu tiba di rumah. Seekor anak kucing diberi kepada jiran kemudian. Langkah 1: Cari kata \"selepas\" dan \"kemudian\". Langkah 2: Susun. Kucing tiba, kucing beranak, anak kucing diberi.\n\nContoh 3: Ali berkata dia pernah naik kereta api ke Kelantan. Langkah 1: Cari rekod yang ada namanya. Langkah 2: Semak tarikh dan tempat. Tiket itu tertulis namanya dan Kelantan, jadi tiket itu menyokong kata-katanya.\n\nAwas: Jangan guna rekod milik orang lain. Rekod diri juga maklumat peribadi, jadi jangan tunjukkan nombor kad pengenalan atau alamat kepada orang yang tidak dikenali.",
+      "preStep": "Idea: Kisah hidup seseorang ialah sejarah juga. Rekod ialah bahan yang menyimpan maklumat, seperti sijil, kad, gambar, surat dan buku catatan. Setiap rekod menjawab soalan yang berlainan. Biodata diri ialah catatan ringkas tentang seseorang: nama penuh, tarikh lahir, tempat lahir dan jantina. Biodata mesti sama dengan rekod rasmi.\n\nKenapa penting: Kita mudah terlupa. Rekod membantu kita menulis kisah hidup dengan betul dan menunjukkan buktinya.\n\nContoh 1: Siva mahu tahu bila dia mula belajar piano. Langkah 1: Apakah soalannya? Bila. Langkah 2: Rekod apakah yang ada tarikh? Resit yuran kelas piano. Langkah 3: Baca tarikhnya. Resit pertama bertarikh bulan Mac, jadi dia bermula pada bulan Mac.\n\nContoh 2: Mei Ling menyusun tiga peristiwa. Kucingnya beranak selepas kucing itu tiba di rumah. Seekor anak kucing diberikan kepada jiran kemudian. Langkah 1: Cari kata \"selepas\" dan \"kemudian\". Langkah 2: Susun. Kucing tiba, kucing beranak, anak kucing diberikan.\n\nContoh 3: Ali berkata dia pernah naik kereta api ke Kelantan. Langkah 1: Cari rekod yang ada namanya. Langkah 2: Semak tarikh dan tempat. Pada tiket itu tertulis namanya dan Kelantan, jadi tiket itu menyokong kata-katanya.\n\nAwas: Jangan guna rekod milik orang lain. Rekod diri juga maklumat peribadi, jadi jangan tunjukkan nombor kad pengenalan atau alamat kepada orang yang tidak dikenali.",
       "prompt": {
         "kind": "choice",
         "text": "Ali mahu tahu tarikh lahirnya yang tepat. Rekod manakah boleh menjawab soalan ini?",
@@ -184,31 +184,31 @@
     {
       "questionId": "pa2",
       "role": "practice",
-      "preStep": "Bayangkan kad, buku atau sijil itu di hadapan kamu. Tanya: untuk apakah rekod ini dibuat?",
+      "preStep": "Setiap bahagian biodata meminta satu jenis maklumat sahaja. Baca nama bahagian itu dahulu.",
       "prompt": {
         "kind": "choice",
-        "text": "Siva membaca kad MyKid miliknya. Maklumat manakah ada pada kad itu?",
+        "text": "Ali mengisi biodata dirinya. Maklumat manakah sesuai untuk bahagian \"Tempat lahir\"?",
         "options": [
-          "Makanan kegemarannya",
-          "Markah ujiannya",
-          "Nama rakan baiknya",
-          "Nama penuhnya"
+          "15 Mei 2017",
+          "Jauh dari sini",
+          "Kluang, Johor",
+          "Lelaki"
         ],
         "support": {
-          "audioText": "Siva membaca kad MyKid miliknya. Maklumat manakah ada pada kad itu?",
-          "englishGuide": "Siva is reading his MyKid card. Which information is on the card?",
+          "audioText": "Ali mengisi biodata dirinya. Maklumat manakah sesuai untuk bahagian \"Tempat lahir\"?",
+          "englishGuide": "Ali is filling in his personal profile. Which information fits the part \"Place of birth\"?",
           "glossary": [
+            {
+              "term": "biodata diri",
+              "en": "personal profile"
+            },
             {
               "term": "maklumat",
               "en": "information"
             },
             {
-              "term": "kad",
-              "en": "card"
-            },
-            {
-              "term": "kegemaran",
-              "en": "favourite"
+              "term": "bahagian",
+              "en": "part"
             }
           ]
         },
@@ -342,31 +342,31 @@
     {
       "questionId": "pa6",
       "role": "practice",
-      "preStep": "Ingatan boleh tersilap, walaupun kita berasa yakin. Apabila ingatan dan rekod berbeza, bandingkan sebab kita mempercayai setiap satu.",
+      "preStep": "Biodata yang baik mesti betul. Fikirkan apa yang perlu dibuat apabila dua maklumat tidak sama.",
       "prompt": {
         "kind": "choice",
-        "text": "Ali ingat dia melawat zoo pada bulan Jun. Tarikh pada tiket masuknya ialah bulan September. Bulan manakah patut ditulisnya dalam kisah hidupnya?",
+        "text": "Biodata Ali mencatat tarikh lahir 5 Mei 2017. Sijil kelahirannya mencatat 15 Mei 2017. Apakah yang patut dibuat oleh Ali?",
         "options": [
-          "Jun, kerana dia sendiri pergi ke situ",
-          "Jun, kerana dia berasa sangat yakin",
-          "September, mengikut tarikh tiket",
-          "Ogos, kerana bulan itu di tengah"
+          "Mengubah tarikh pada sijil dengan pen",
+          "Memilih tarikh yang lebih disukainya",
+          "Membetulkan biodatanya mengikut sijil",
+          "Membiarkan dua tarikh yang berbeza"
         ],
         "support": {
-          "audioText": "Ali ingat dia melawat zoo pada bulan Jun. Tarikh pada tiket masuknya ialah bulan September. Bulan manakah patut ditulisnya dalam kisah hidupnya?",
-          "englishGuide": "Ali remembers visiting the zoo in June. The date on the entrance ticket is in September. Which month should he write in his life story?",
+          "audioText": "Biodata Ali mencatat tarikh lahir 5 Mei 2017. Sijil kelahirannya mencatat 15 Mei 2017. Apakah yang patut dibuat oleh Ali?",
+          "englishGuide": "Ali's profile says he was born on 5 May 2017. His birth certificate says 15 May 2017. What should Ali do?",
           "glossary": [
             {
-              "term": "ingat",
-              "en": "to remember"
+              "term": "biodata",
+              "en": "personal profile"
             },
             {
-              "term": "tarikh",
-              "en": "date"
+              "term": "mencatat",
+              "en": "to record; to state"
             },
             {
-              "term": "kisah hidup",
-              "en": "life story"
+              "term": "membetulkan",
+              "en": "to correct"
             }
           ]
         },
@@ -382,7 +382,7 @@
     {
       "questionId": "pb1",
       "role": "practice",
-      "preStep": "Idea: Keluarga asas ialah ibu bapa bersama anak-anak mereka. Keluarga kembangan ialah keluarga asas yang tinggal bersama saudara lain. Ini hanya nama bagi susunan keluarga. Ada banyak susunan lain juga, dan semuanya keluarga.\n\nKenapa penting: Apabila kita tahu hubungan antara ahli keluarga, kita boleh membaca salasilah. Salasilah ialah carta atau catatan yang menunjukkan siapa anak siapa.\n\nContoh 1: Ali tinggal bersama ibu, bapa, abang dan isteri abangnya. Langkah 1: Cari ibu bapa dan anak-anak. Langkah 2: Cari saudara lain. Isteri abangnya ialah kakak ipar, jadi ini keluarga kembangan.\n\nContoh 2: Puan Lim ialah kakak kepada bapa Mei Ling. Apakah hubungan Mei Ling dengan Puan Lim? Langkah 1: Mula dengan Mei Ling. Langkah 2: Naik kepada bapanya. Langkah 3: Pergi ke sisi, kepada kakak bapanya. Bagi Puan Lim, Mei Ling ialah anak saudara.\n\nContoh 3: Encik Daud dan abangnya berada dalam generasi yang sama. Anak-anak mereka ialah generasi yang berikutnya. Generasi berubah apabila kita bergerak daripada ibu bapa kepada anak.\n\nAwas: Jangan bergantung pada panggilan sahaja. Setiap keluarga boleh menggunakan panggilan yang berbeza, seperti Mak Long atau Mak Ngah. Baca hubungannya: siapa anak siapa, dan siapa adik-beradik siapa.",
+      "preStep": "Idea: Keluarga asas ialah ibu bapa bersama anak-anak mereka. Keluarga kembangan ialah keluarga asas yang tinggal bersama saudara lain. Ada banyak susunan lain juga, dan semuanya keluarga. Peranan ialah tugas seseorang dalam keluarga. Contohnya, bapa atau ibu boleh menjaga bayi, bekerja atau mengemas rumah. Setiap keluarga membahagikan tugas dengan cara sendiri.\n\nKenapa penting: Apabila kita tahu hubungan antara ahli keluarga, kita boleh membaca salasilah. Salasilah ialah carta atau catatan yang menunjukkan siapa anak siapa.\n\nContoh 1: Ali tinggal bersama ibu, bapa, abang dan isteri abangnya. Langkah 1: Cari ibu bapa dan anak-anak. Langkah 2: Cari saudara lain. Isteri abangnya ialah kakak ipar, jadi ini keluarga kembangan.\n\nContoh 2: Puan Lim ialah kakak kepada bapa Mei Ling. Apakah hubungan Mei Ling dengan Puan Lim? Langkah 1: Mula dengan Mei Ling. Langkah 2: Naik kepada bapanya. Langkah 3: Pergi ke sisi, kepada kakak bapanya. Bagi Puan Lim, Mei Ling ialah anak saudara.\n\nContoh 3: Encik Daud dan abangnya berada dalam generasi yang sama. Anak-anak mereka ialah generasi yang berikutnya. Generasi berubah apabila kita bergerak daripada ibu bapa kepada anak.\n\nAwas: Jangan bergantung pada panggilan sahaja. Setiap keluarga boleh menggunakan panggilan yang berbeza, seperti Mak Long atau Mak Ngah. Baca hubungannya: siapa anak siapa, dan siapa adik-beradik siapa.",
       "prompt": {
         "kind": "choice",
         "text": "Mei Ling tinggal bersama ibu, bapa dan abangnya. Keluarga ini dipanggil keluarga kembangan jika ____ turut tinggal bersama mereka.",
@@ -496,7 +496,7 @@
     {
       "questionId": "pb4",
       "role": "practice",
-      "preStep": "Lukis garisan pendek dari ibu bapa ke bawah kepada anak. Berapa kali kamu turun? Siapakah orang di bawah itu bagi orang di atas?",
+      "preStep": "Lukis garisan pendek daripada ibu bapa ke bawah kepada anak. Berapa kali kamu turun? Siapakah orang di bawah itu bagi orang di atas?",
       "prompt": {
         "kind": "text",
         "text": "Encik Osman ialah bapa kepada Puan Salmah. Puan Salmah ialah ibu kepada Ali. Ali ialah ____ kepada Encik Osman. Taip satu perkataan.",
@@ -564,31 +564,31 @@
     {
       "questionId": "pb6",
       "role": "practice",
-      "preStep": "Soalan yang boleh dijawab dengan \"ya\" atau \"tidak\" memberi maklumat yang sedikit. Tanya dengan sopan dan dengar dengan sabar.",
+      "preStep": "Setiap ahli keluarga boleh membantu mengikut umur dan kemampuannya. Fikirkan kerja yang selamat untuk kanak-kanak.",
       "prompt": {
         "kind": "choice",
-        "text": "Aisyah mahu menulis tentang zaman persekolahan neneknya. Soalan manakah membantu neneknya bercerita panjang tentang zaman itu?",
+        "text": "Bapa dan ibu Siva sibuk menyediakan makan malam. Peranan manakah sesuai untuk Siva?",
         "options": [
-          "Adakah nenek pernah bersekolah?",
-          "Bagaimanakah nenek pergi ke sekolah dahulu?",
-          "Sukakah nenek akan sekolah dahulu?",
-          "Apakah yang mahu dimasak oleh nenek esok?"
+          "Memotong daging dengan pisau tajam",
+          "Menyusun pinggan di atas meja",
+          "Menunggu sambil bermain permainan video",
+          "Menyuruh adiknya membuat semua kerja"
         ],
         "support": {
-          "audioText": "Aisyah mahu menulis tentang zaman persekolahan neneknya. Soalan manakah membantu neneknya bercerita panjang tentang zaman itu?",
-          "englishGuide": "Aisyah wants to write about her grandmother's school days. Which question helps her grandmother tell a long story about that time?",
+          "audioText": "Bapa dan ibu Siva sibuk menyediakan makan malam. Peranan manakah sesuai untuk Siva?",
+          "englishGuide": "Siva's father and mother are busy cooking dinner. Which role suits Siva?",
           "glossary": [
             {
-              "term": "zaman",
-              "en": "period; days"
+              "term": "peranan",
+              "en": "role"
             },
             {
-              "term": "bercerita",
-              "en": "to tell a story"
+              "term": "menyediakan",
+              "en": "to prepare"
             },
             {
-              "term": "pernah",
-              "en": "ever; once"
+              "term": "sesuai",
+              "en": "suitable"
             }
           ]
         },
@@ -656,7 +656,7 @@
         ],
         "support": {
           "audioText": "Siva menemui tiga gambar tanpa tarikh. K: Siva semasa bayi. L: Nenek Siva semasa bayi. M: Ibu Siva semasa bayi. Apakah susunan yang betul, bermula dengan yang paling lama?",
-          "englishGuide": "Siva finds three photos with no dates. K: Siva as a baby with his mother. L: his grandmother as a baby. M: his mother as a baby. What is the correct order, from the earliest?",
+          "englishGuide": "Siva finds three photos with no dates. K: Siva as a baby. L: his grandmother as a baby. M: his mother as a baby. What is the correct order, from the earliest?",
           "glossary": [
             {
               "term": "tanpa",
@@ -798,31 +798,31 @@
     {
       "questionId": "qz3",
       "role": "transfer",
-      "preStep": "Bahan lama mudah rosak. Fikirkan apa yang akan berlaku kepada kertas itu selepas beberapa tahun.",
+      "preStep": "Baca nama dahulu, kemudian baca tugas di sebelahnya. Jangan teka tugas berdasarkan siapa orangnya.",
       "prompt": {
         "kind": "choice",
-        "text": "Siva menemui gambar lama keluarganya yang mula pudar. Bagaimanakah dia boleh menjaganya?",
+        "text": "Jadual tugas keluarga Siva: Bapa memasak. Ibu membasuh kereta. Kakak menyiram pokok. Siva mengemas meja. Pernyataan manakah benar?",
         "options": [
-          "Jemur di bawah cahaya matahari",
-          "Lap dengan kain yang basah",
-          "Simpan di dalam album yang kering",
-          "Tampal dengan gam pada dinding"
+          "Hanya ibu yang membuat kerja rumah",
+          "Setiap orang dalam jadual itu ada tugas",
+          "Kakak ditugaskan untuk memasak",
+          "Siva tidak perlu membuat apa-apa"
         ],
         "support": {
-          "audioText": "Siva menemui gambar lama keluarganya yang mula pudar. Bagaimanakah dia boleh menjaganya?",
-          "englishGuide": "Siva finds an old family photo that is starting to fade. How can he look after it?",
+          "audioText": "Jadual tugas keluarga Siva: Bapa memasak. Ibu membasuh kereta. Kakak menyiram pokok. Siva mengemas meja. Pernyataan manakah benar?",
+          "englishGuide": "Siva's family duty list says: Father cooks. Mother washes the car. Older sister waters the plants. Siva tidies the table. Which statement is true?",
           "glossary": [
             {
-              "term": "pudar",
-              "en": "to fade"
+              "term": "jadual tugas",
+              "en": "duty list"
             },
             {
-              "term": "menjaga",
-              "en": "to look after"
+              "term": "mengemas",
+              "en": "to tidy"
             },
             {
-              "term": "tahan lama",
-              "en": "to last long"
+              "term": "pernyataan",
+              "en": "statement"
             }
           ]
         },
@@ -838,31 +838,31 @@
     {
       "questionId": "qz4",
       "role": "transfer",
-      "preStep": "Catatan gambar yang lengkap menjawab tiga soalan: siapa, di mana dan bila.",
+      "preStep": "Gariskan nama, tarikh, tempat dan kedudukan dalam keluarga. Kemudian uji setiap pernyataan.",
       "prompt": {
         "kind": "choice",
-        "text": "Ali menulis catatan di belakang gambar keluarga. Catatan manakah memberitahu siapa, di mana dan bila?",
+        "text": "Dalam majlis sekolah, pengacara membaca biodata ini: \"Nurul binti Karim, lahir di Muar pada 3 Julai 2016, anak kedua daripada empat beradik.\" Pernyataan manakah benar tentang Nurul?",
         "options": [
-          "Datuk dan ibu sedang tersenyum",
-          "Di Kuantan pada tahun 1988",
-          "Gambar yang sangat cantik",
-          "Datuk dan ibu, Kuantan, 1988"
+          "Dia ialah anak sulung",
+          "Dia lahir pada bulan Jun",
+          "Dia mempunyai abang atau kakak",
+          "Dia lahir di Melaka"
         ],
         "support": {
-          "audioText": "Ali menulis catatan di belakang gambar keluarga. Catatan manakah memberitahu siapa, di mana dan bila?",
-          "englishGuide": "Ali writes a note on the back of a family photo. Which note tells us who, where and when?",
+          "audioText": "Dalam majlis sekolah, pengacara membaca biodata ini: \"Nurul binti Karim, lahir di Muar pada 3 Julai 2016, anak kedua daripada empat beradik.\" Pernyataan manakah benar tentang Nurul?",
+          "englishGuide": "At a school event the host reads this profile: \"Nurul binti Karim, born in Muar on 3 July 2016, second of four children.\" Which statement about Nurul is true?",
           "glossary": [
             {
-              "term": "catatan",
-              "en": "note"
+              "term": "biodata",
+              "en": "personal profile"
             },
             {
-              "term": "di mana",
-              "en": "where"
+              "term": "sulung",
+              "en": "eldest"
             },
             {
-              "term": "bila",
-              "en": "when"
+              "term": "beradik",
+              "en": "brothers and sisters"
             }
           ]
         },

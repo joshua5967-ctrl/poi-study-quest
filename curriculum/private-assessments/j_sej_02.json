@@ -53,7 +53,7 @@
           "variantId": "wu1_v1",
           "prompt": {
             "kind": "choice",
-            "text": "Manakah berlaku paling akhir dalam hidup Aisyah?",
+            "text": "Manakah yang berlaku paling akhir dalam hidup Aisyah?",
             "options": [
               "Naik ke Tahun 4",
               "Gigi susu pertama tumbuh",
@@ -86,7 +86,7 @@
           "variantId": "wu1_v2",
           "prompt": {
             "kind": "choice",
-            "text": "Siva menyusun kisah hidupnya. Peristiwa manakah berlaku sebelum yang lain?",
+            "text": "Siva menyusun kisah hidupnya. Peristiwa manakah yang berlaku sebelum yang lain?",
             "options": [
               "Belajar membaca",
               "Belajar berjalan",
@@ -257,7 +257,7 @@
         {
           "misconceptionId": "default",
           "match": [],
-          "hint": "Lukis garisan dari kanak-kanak itu ke atas, dua kali. Siapakah di hujungnya?"
+          "hint": "Lukis garisan daripada kanak-kanak itu ke atas, dua kali. Siapakah di hujungnya?"
         }
       ],
       "retryVariants": [
@@ -443,32 +443,32 @@
       "questionId": "pa2",
       "tag": "practice",
       "acceptedAnswers": [
-        "Nama penuhnya"
+        "Kluang, Johor"
       ],
       "tutorNote": {
-        "rationale": "Knows what kind of information a personal record does and does not hold.",
+        "rationale": "Matches each part of a personal profile (biodata diri) with the right kind of information.",
         "source": "Buku Teks Sejarah Tahun 4 Unit 2: Saya dan Keluarga (halaman kandungan sahaja; isi belum disemak)"
       },
       "rescueCards": [
         {
-          "misconceptionId": "minat_diri",
+          "misconceptionId": "bahagian_lain",
           "match": [
-            "Makanan kegemarannya"
+            "15 Mei 2017",
+            "Lelaki"
           ],
-          "hint": "Itu tentang minat atau perasaan. Rekod seperti ini biasanya mencatat perkara yang boleh disemak."
+          "hint": "Itu juga maklumat biodata, tetapi untuk bahagian yang lain. Apakah yang diminta oleh nama bahagian itu?"
         },
         {
-          "misconceptionId": "rekod_berlainan",
+          "misconceptionId": "tidak_lengkap",
           "match": [
-            "Markah ujiannya",
-            "Nama rakan baiknya"
+            "Jauh dari sini"
           ],
-          "hint": "Maklumat itu mungkin ada pada bahan lain. Fikirkan tujuan rekod dalam soalan ini."
+          "hint": "Maklumat itu terlalu umum, atau hanya panggilan. Biodata memerlukan maklumat yang lengkap dan tepat."
         },
         {
           "misconceptionId": "default",
           "match": [],
-          "hint": "Siapakah yang membuat rekod ini, dan untuk apa? Maklumat yang dicatat mesti sesuai dengan tujuan itu."
+          "hint": "Baca nama bahagian itu semula. Adakah bahagian itu meminta nama, tempat, tarikh atau perkara lain?"
         }
       ],
       "retryVariants": [
@@ -476,29 +476,29 @@
           "variantId": "pa2_v1",
           "prompt": {
             "kind": "choice",
-            "text": "Aisyah membuka buku rekod kesihatannya. Maklumat manakah ada di dalamnya?",
+            "text": "Aisyah mengisi biodata dirinya. Apakah yang patut ditulis pada bahagian \"Tarikh lahir\"?",
             "options": [
-              "Warna kegemarannya",
-              "Nama guru kelasnya",
-              "Berat badannya",
-              "Senarai mainannya"
+              "Ipoh, Perak",
+              "9 Mac 2017",
+              "Pada waktu pagi",
+              "Perempuan"
             ]
           },
           "acceptedAnswers": [
-            "Berat badannya"
+            "9 Mac 2017"
           ],
           "misconceptions": [
             {
-              "misconceptionId": "minat_diri",
+              "misconceptionId": "bahagian_lain",
               "match": [
-                "Warna kegemarannya"
+                "Ipoh, Perak",
+                "Perempuan"
               ]
             },
             {
-              "misconceptionId": "rekod_berlainan",
+              "misconceptionId": "tidak_lengkap",
               "match": [
-                "Nama guru kelasnya",
-                "Senarai mainannya"
+                "Pada waktu pagi"
               ]
             },
             {
@@ -511,29 +511,29 @@
           "variantId": "pa2_v2",
           "prompt": {
             "kind": "choice",
-            "text": "Ali melihat sijil pertandingan berenang miliknya. Maklumat manakah ada pada sijil itu?",
+            "text": "Mei Ling mengisi borang biodata untuk kelab renang. Maklumat manakah sesuai untuk bahagian \"Nama penuh\"?",
             "options": [
-              "Perasaannya pada hari itu",
-              "Acara yang disertainya",
-              "Nama jiran di rumahnya",
-              "Jumlah wang simpanannya"
+              "Perempuan",
+              "Kuantan, Pahang",
+              "Adik Mei",
+              "Lim Mei Ling"
             ]
           },
           "acceptedAnswers": [
-            "Acara yang disertainya"
+            "Lim Mei Ling"
           ],
           "misconceptions": [
             {
-              "misconceptionId": "minat_diri",
+              "misconceptionId": "bahagian_lain",
               "match": [
-                "Perasaannya pada hari itu"
+                "Perempuan",
+                "Kuantan, Pahang"
               ]
             },
             {
-              "misconceptionId": "rekod_berlainan",
+              "misconceptionId": "tidak_lengkap",
               "match": [
-                "Nama jiran di rumahnya",
-                "Jumlah wang simpanannya"
+                "Adik Mei"
               ]
             },
             {
@@ -806,14 +806,14 @@
             "kind": "choice",
             "text": "Aisyah berkata, \"Keluarga saya pernah tinggal di Melaka.\" Bahan manakah menyokong kata-katanya?",
             "options": [
-              "Surat lama ke rumah mereka di Melaka",
+              "Surat lama yang dihantar ke rumah mereka di Melaka",
               "Peta negeri Melaka yang dibeli di kedai",
               "Buku cerita tentang Melaka",
               "Gambar rakannya bercuti di Melaka"
             ]
           },
           "acceptedAnswers": [
-            "Surat lama ke rumah mereka di Melaka"
+            "Surat lama yang dihantar ke rumah mereka di Melaka"
           ],
           "misconceptions": [
             {
@@ -876,32 +876,32 @@
       "questionId": "pa6",
       "tag": "practice",
       "acceptedAnswers": [
-        "September, mengikut tarikh tiket"
+        "Membetulkan biodatanya mengikut sijil"
       ],
       "tutorNote": {
-        "rationale": "Prefers a dated record over memory when the two disagree.",
+        "rationale": "Checks a personal profile (biodata diri) against an official record and corrects the profile.",
         "source": "Buku Teks Sejarah Tahun 4 Unit 2: Saya dan Keluarga (halaman kandungan sahaja; isi belum disemak)"
       },
       "rescueCards": [
         {
-          "misconceptionId": "percaya_ingatan",
+          "misconceptionId": "tidak_ikut_rekod",
           "match": [
-            "Jun, kerana dia sendiri pergi ke situ",
-            "Jun, kerana dia berasa sangat yakin"
+            "Memilih tarikh yang lebih disukainya"
           ],
-          "hint": "Berasa yakin atau berada di situ belum cukup. Orang yang jujur pun boleh tersilap ingat."
+          "hint": "Maklumat itu diteka, diingat atau dipilih sahaja. Adakah bahan rasmi yang menyokongnya?"
         },
         {
-          "misconceptionId": "campur_atau_teka",
+          "misconceptionId": "ubah_atau_biar",
           "match": [
-            "Ogos, kerana bulan itu di tengah"
+            "Mengubah tarikh pada sijil dengan pen",
+            "Membiarkan dua tarikh yang berbeza"
           ],
-          "hint": "Jawapan itu tidak dipilih berdasarkan bukti. Sejarah tidak ditulis dengan meneka atau mencampurkan maklumat."
+          "hint": "Rekod rasmi tidak boleh diubah sendiri. Dua maklumat yang berbeza juga tidak boleh dibiarkan begitu sahaja."
         },
         {
           "misconceptionId": "default",
           "match": [],
-          "hint": "Antara dua maklumat itu, yang manakah boleh dilihat dan disemak oleh orang lain?"
+          "hint": "Tanya: maklumat yang manakah boleh disemak oleh orang lain?"
         }
       ],
       "retryVariants": [
@@ -909,29 +909,29 @@
           "variantId": "pa6_v1",
           "prompt": {
             "kind": "choice",
-            "text": "Kakak Siva berkata Siva pernah dirawat di hospital di Kluang. Surat hospital itu mencatat Segamat. Tempat manakah patut ditulis oleh Siva?",
+            "text": "Aisyah ingat dia lahir di Taiping. Sijil kelahirannya mencatat Ipoh. Tempat lahir manakah patut ditulis dalam biodatanya?",
             "options": [
-              "Kluang, kerana kakaknya lebih tua",
-              "Segamat, mengikut catatan surat itu",
-              "Kluang, kerana kakaknya sangat yakin",
-              "Kluang dan Segamat, supaya adil"
+              "Taiping, kerana dia berasa yakin",
+              "Ipoh, seperti catatan pada sijil",
+              "Taiping dan Ipoh, supaya adil",
+              "Mana-mana bandar yang lebih besar"
             ]
           },
           "acceptedAnswers": [
-            "Segamat, mengikut catatan surat itu"
+            "Ipoh, seperti catatan pada sijil"
           ],
           "misconceptions": [
             {
-              "misconceptionId": "percaya_ingatan",
+              "misconceptionId": "tidak_ikut_rekod",
               "match": [
-                "Kluang, kerana kakaknya lebih tua",
-                "Kluang, kerana kakaknya sangat yakin"
+                "Taiping, kerana dia berasa yakin",
+                "Mana-mana bandar yang lebih besar"
               ]
             },
             {
-              "misconceptionId": "campur_atau_teka",
+              "misconceptionId": "ubah_atau_biar",
               "match": [
-                "Kluang dan Segamat, supaya adil"
+                "Taiping dan Ipoh, supaya adil"
               ]
             },
             {
@@ -944,29 +944,29 @@
           "variantId": "pa6_v2",
           "prompt": {
             "kind": "choice",
-            "text": "Mei Ling fikir dia memenangi acara lumba lari. Sijilnya mencatat acara lompat jauh. Apakah catatan yang betul untuk buku skrapnya?",
+            "text": "Siva tidak pasti ejaan nama penuhnya dalam biodata. Bagaimanakah dia patut menyemaknya?",
             "options": [
-              "Lompat jauh, seperti pada sijil",
-              "Lumba lari, kerana dia yang bertanding",
-              "Lumba lari, kerana dia masih ingat",
-              "Mana-mana acara yang disukainya"
+              "Meneka ejaan yang paling biasa",
+              "Meniru ejaan nama seorang pelakon",
+              "Membiarkan ejaan itu tanpa disemak",
+              "Membandingkannya dengan kad MyKid"
             ]
           },
           "acceptedAnswers": [
-            "Lompat jauh, seperti pada sijil"
+            "Membandingkannya dengan kad MyKid"
           ],
           "misconceptions": [
             {
-              "misconceptionId": "percaya_ingatan",
+              "misconceptionId": "tidak_ikut_rekod",
               "match": [
-                "Lumba lari, kerana dia yang bertanding",
-                "Lumba lari, kerana dia masih ingat"
+                "Meneka ejaan yang paling biasa",
+                "Meniru ejaan nama seorang pelakon"
               ]
             },
             {
-              "misconceptionId": "campur_atau_teka",
+              "misconceptionId": "ubah_atau_biar",
               "match": [
-                "Mana-mana acara yang disukainya"
+                "Membiarkan ejaan itu tanpa disemak"
               ]
             },
             {
@@ -1548,32 +1548,32 @@
       "questionId": "pb6",
       "tag": "practice",
       "acceptedAnswers": [
-        "Bagaimanakah nenek pergi ke sekolah dahulu?"
+        "Menyusun pinggan di atas meja"
       ],
       "tutorNote": {
-        "rationale": "Chooses an open question about the past when asking older relatives.",
+        "rationale": "Chooses a helpful and safe role (peranan) for a child in a family.",
         "source": "Buku Teks Sejarah Tahun 4 Unit 2: Saya dan Keluarga (halaman kandungan sahaja; isi belum disemak)"
       },
       "rescueCards": [
         {
-          "misconceptionId": "jawapan_pendek",
+          "misconceptionId": "tidak_membantu",
           "match": [
-            "Adakah nenek pernah bersekolah?",
-            "Sukakah nenek akan sekolah dahulu?"
+            "Menunggu sambil bermain permainan video",
+            "Menyuruh adiknya membuat semua kerja"
           ],
-          "hint": "Soalan itu boleh dijawab dengan \"ya\" atau \"tidak\" sahaja. Cari soalan yang meminta penerangan."
+          "hint": "Pilihan itu tidak meringankan kerja keluarga. Cari sesuatu yang benar-benar membantu."
         },
         {
-          "misconceptionId": "bukan_zaman_dahulu",
+          "misconceptionId": "tidak_selamat",
           "match": [
-            "Apakah yang mahu dimasak oleh nenek esok?"
+            "Memotong daging dengan pisau tajam"
           ],
-          "hint": "Soalan itu tentang masa kini atau masa depan. Kita mahu tahu tentang masa lalu."
+          "hint": "Kerja itu berbahaya atau terlalu sukar untuk kanak-kanak. Cari kerja yang selamat."
         },
         {
           "misconceptionId": "default",
           "match": [],
-          "hint": "Bayangkan jawapannya. Soalan manakah menghasilkan cerita panjang tentang masa lalu?"
+          "hint": "Tanya dua soalan: adakah kerja itu selamat? Adakah kerja itu membantu orang lain?"
         }
       ],
       "retryVariants": [
@@ -1581,29 +1581,29 @@
           "variantId": "pb6_v1",
           "prompt": {
             "kind": "choice",
-            "text": "Ali mahu tahu tentang pekerjaan lama datuknya. Soalan manakah menghasilkan cerita yang panjang?",
+            "text": "Kaki datuk Aisyah sakit dan dia berjalan perlahan. Apakah peranan yang sesuai untuk Aisyah?",
             "options": [
-              "Apakah tugas datuk setiap hari dahulu?",
-              "Adakah datuk pernah bekerja di pejabat?",
-              "Penatkah datuk semasa bekerja dahulu?",
-              "Ke manakah datuk akan pergi petang ini?"
+              "Memandu kereta untuk datuknya",
+              "Berjalan jauh di hadapan datuknya",
+              "Memimpin tangan datuknya",
+              "Menyuruh datuknya berjalan cepat"
             ]
           },
           "acceptedAnswers": [
-            "Apakah tugas datuk setiap hari dahulu?"
+            "Memimpin tangan datuknya"
           ],
           "misconceptions": [
             {
-              "misconceptionId": "jawapan_pendek",
+              "misconceptionId": "tidak_membantu",
               "match": [
-                "Adakah datuk pernah bekerja di pejabat?",
-                "Penatkah datuk semasa bekerja dahulu?"
+                "Berjalan jauh di hadapan datuknya",
+                "Menyuruh datuknya berjalan cepat"
               ]
             },
             {
-              "misconceptionId": "bukan_zaman_dahulu",
+              "misconceptionId": "tidak_selamat",
               "match": [
-                "Ke manakah datuk akan pergi petang ini?"
+                "Memandu kereta untuk datuknya"
               ]
             },
             {
@@ -1616,29 +1616,29 @@
           "variantId": "pb6_v2",
           "prompt": {
             "kind": "choice",
-            "text": "Siva mahu tahu cara ibu angkatnya menyambut perayaan semasa kecil. Soalan manakah memberinya cerita yang lengkap?",
+            "text": "Bakul di rumah Ali penuh dengan pakaian bersih yang sudah kering. Tugas manakah sesuai untuk Ali?",
             "options": [
-              "Adakah ibu suka akan perayaan dahulu?",
-              "Pernahkah ibu balik ke kampung dahulu?",
-              "Apakah kuih yang akan kita beli esok?",
-              "Bagaimanakah ibu menyambut perayaan dahulu?"
+              "Melipat pakaian itu bersama abangnya",
+              "Membaiki wayar seterika yang rosak",
+              "Mencampakkan pakaian itu ke lantai",
+              "Menunggu orang lain melipatnya"
             ]
           },
           "acceptedAnswers": [
-            "Bagaimanakah ibu menyambut perayaan dahulu?"
+            "Melipat pakaian itu bersama abangnya"
           ],
           "misconceptions": [
             {
-              "misconceptionId": "jawapan_pendek",
+              "misconceptionId": "tidak_membantu",
               "match": [
-                "Adakah ibu suka akan perayaan dahulu?",
-                "Pernahkah ibu balik ke kampung dahulu?"
+                "Mencampakkan pakaian itu ke lantai",
+                "Menunggu orang lain melipatnya"
               ]
             },
             {
-              "misconceptionId": "bukan_zaman_dahulu",
+              "misconceptionId": "tidak_selamat",
               "match": [
-                "Apakah kuih yang akan kita beli esok?"
+                "Membaiki wayar seterika yang rosak"
               ]
             },
             {
@@ -1826,7 +1826,7 @@
           "variantId": "ch2_v2",
           "prompt": {
             "kind": "choice",
-            "text": "Ali membuka album lama. K: Ali belajar berjalan. L: Bapa Ali belajar berjalan. M: Moyang Ali belajar berjalan. Manakah susunan yang betul, dari yang paling lama?",
+            "text": "Ali membuka album lama. K: Ali belajar berjalan. L: Bapa Ali belajar berjalan. M: Moyang Ali belajar berjalan. Manakah susunan yang betul, daripada yang paling lama?",
             "options": [
               "K → L → M",
               "M → L → K",
@@ -1888,7 +1888,7 @@
         {
           "misconceptionId": "default",
           "match": [],
-          "hint": "Tunjuk perkataan dalam rekod yang membuktikan pilihan kamu. Jika tiada, pilih yang lain."
+          "hint": "Tunjukkan perkataan dalam rekod yang membuktikan pilihan kamu. Jika tiada, pilih yang lain."
         }
       ],
       "retryVariants": [
@@ -2196,32 +2196,32 @@
       "questionId": "qz3",
       "tag": "transfer",
       "acceptedAnswers": [
-        "Simpan di dalam album yang kering"
+        "Setiap orang dalam jadual itu ada tugas"
       ],
       "tutorNote": {
-        "rationale": "Looks after old family photos and papers safely.",
+        "rationale": "Reads a family duty list and sees that roles are shared; no role belongs only to a mother or a father.",
         "source": "Buku Teks Sejarah Tahun 4 Unit 2: Saya dan Keluarga (halaman kandungan sahaja; isi belum disemak)"
       },
       "rescueCards": [
         {
-          "misconceptionId": "cahaya_atau_air",
+          "misconceptionId": "seorang_sahaja",
           "match": [
-            "Jemur di bawah cahaya matahari",
-            "Lap dengan kain yang basah"
+            "Hanya ibu yang membuat kerja rumah"
           ],
-          "hint": "Air dan cahaya matahari yang kuat boleh merosakkan bahan lama."
+          "hint": "Kira nama yang mempunyai tugas. Adakah pernyataan itu sepadan dengan bilangannya?"
         },
         {
-          "misconceptionId": "rosak_kerana_tangan",
+          "misconceptionId": "salah_baca",
           "match": [
-            "Tampal dengan gam pada dinding"
+            "Kakak ditugaskan untuk memasak",
+            "Siva tidak perlu membuat apa-apa"
           ],
-          "hint": "Perbuatan itu mengubah atau mengoyakkan bahan asal. Fikirkan cara yang tidak mengubahnya."
+          "hint": "Cari nama itu dan baca tugas di sebelahnya sekali lagi. Pernyataan itu tidak sepadan."
         },
         {
           "misconceptionId": "default",
           "match": [],
-          "hint": "Pilih cara yang mengekalkan bahan asal dalam keadaan yang sama."
+          "hint": "Semak setiap pernyataan dengan catatan itu, satu demi satu."
         }
       ],
       "retryVariants": [
@@ -2229,29 +2229,29 @@
           "variantId": "qz3_v1",
           "prompt": {
             "kind": "choice",
-            "text": "Ali diberi surat lama yang ditulis oleh moyangnya. Kertasnya sudah nipis. Apakah yang patut dibuat oleh Ali supaya surat itu tahan lama?",
+            "text": "Dalam keluarga Aisyah, ibu bekerja di klinik dan bapa bekerja di kilang. Moyang membacakan cerita kepada adik. Pernyataan manakah benar?",
             "options": [
-              "Cuci kotorannya dengan air sabun",
-              "Letakkan di dalam fail yang bersih",
-              "Lipat kecil dan bawa di dalam poket",
-              "Tebalkan tulisannya dengan pen baharu"
+              "Hanya bapa yang mencari pendapatan",
+              "Moyang bekerja di klinik",
+              "Ibu dan bapa mencari pendapatan",
+              "Adik membacakan cerita kepada moyang"
             ]
           },
           "acceptedAnswers": [
-            "Letakkan di dalam fail yang bersih"
+            "Ibu dan bapa mencari pendapatan"
           ],
           "misconceptions": [
             {
-              "misconceptionId": "cahaya_atau_air",
+              "misconceptionId": "seorang_sahaja",
               "match": [
-                "Cuci kotorannya dengan air sabun"
+                "Hanya bapa yang mencari pendapatan"
               ]
             },
             {
-              "misconceptionId": "rosak_kerana_tangan",
+              "misconceptionId": "salah_baca",
               "match": [
-                "Lipat kecil dan bawa di dalam poket",
-                "Tebalkan tulisannya dengan pen baharu"
+                "Moyang bekerja di klinik",
+                "Adik membacakan cerita kepada moyang"
               ]
             },
             {
@@ -2264,29 +2264,29 @@
           "variantId": "qz3_v2",
           "prompt": {
             "kind": "choice",
-            "text": "Mei Ling mahu berkongsi gambar lama keluarganya dalam pameran, tetapi gambar asal mesti selamat. Cara manakah sesuai?",
+            "text": "Ali tinggal bersama ibu dan abangnya. Ibu membayar bil. Abang menyediakan sarapan. Ali membuang sampah. Pernyataan manakah benar?",
             "options": [
-              "Pamerkan salinan gambar itu",
-              "Pamerkan yang asal di tepi tingkap yang panas",
-              "Gunting gambar asal supaya muat",
-              "Tulis nama pada muka gambar asal"
+              "Ali membayar bil rumah",
+              "Ibu membuat semua tugas seorang diri",
+              "Abang membuang sampah",
+              "Tugas di rumah itu dikongsi bersama"
             ]
           },
           "acceptedAnswers": [
-            "Pamerkan salinan gambar itu"
+            "Tugas di rumah itu dikongsi bersama"
           ],
           "misconceptions": [
             {
-              "misconceptionId": "cahaya_atau_air",
+              "misconceptionId": "seorang_sahaja",
               "match": [
-                "Pamerkan yang asal di tepi tingkap yang panas"
+                "Ibu membuat semua tugas seorang diri"
               ]
             },
             {
-              "misconceptionId": "rosak_kerana_tangan",
+              "misconceptionId": "salah_baca",
               "match": [
-                "Gunting gambar asal supaya muat",
-                "Tulis nama pada muka gambar asal"
+                "Ali membayar bil rumah",
+                "Abang membuang sampah"
               ]
             },
             {
@@ -2301,32 +2301,32 @@
       "questionId": "qz4",
       "tag": "transfer",
       "acceptedAnswers": [
-        "Datuk dan ibu, Kuantan, 1988"
+        "Dia mempunyai abang atau kakak"
       ],
       "tutorNote": {
-        "rationale": "Labels a family photo with who, where and when so later generations can use it.",
+        "rationale": "Reads a short personal profile (biodata diri) in a new situation and works out what must be true.",
         "source": "Buku Teks Sejarah Tahun 4 Unit 2: Saya dan Keluarga (halaman kandungan sahaja; isi belum disemak)"
       },
       "rescueCards": [
         {
-          "misconceptionId": "kurang_maklumat",
+          "misconceptionId": "kedudukan_anak",
           "match": [
-            "Datuk dan ibu sedang tersenyum",
-            "Di Kuantan pada tahun 1988"
+            "Dia ialah anak sulung"
           ],
-          "hint": "Catatan itu belum lengkap. Semak satu demi satu: siapa, di mana, bila."
+          "hint": "Semak kedudukannya dalam kalangan adik-beradik. Siapakah yang lahir sebelum atau selepasnya?"
         },
         {
-          "misconceptionId": "pendapat_sahaja",
+          "misconceptionId": "salah_fakta",
           "match": [
-            "Gambar yang sangat cantik"
+            "Dia lahir pada bulan Jun",
+            "Dia lahir di Melaka"
           ],
-          "hint": "Catatan itu memberi pendapat tentang gambar. Orang yang membacanya nanti masih tidak tahu kisahnya."
+          "hint": "Baca semula tarikh dan tempat dalam biodata itu. Pernyataan itu tidak sepadan."
         },
         {
           "misconceptionId": "default",
           "match": [],
-          "hint": "Tandakan setiap catatan bagi tiga soalan itu. Yang manakah mendapat semua tanda?"
+          "hint": "Ambil setiap pernyataan dan cari bahagian biodata yang membuktikannya."
         }
       ],
       "retryVariants": [
@@ -2334,29 +2334,29 @@
           "variantId": "qz4_v1",
           "prompt": {
             "kind": "choice",
-            "text": "Aisyah melabel gambar lama supaya ahli keluarganya kelak faham. Label manakah lengkap dengan orang, tempat dan tahun?",
+            "text": "Papan kenyataan kelab catur memaparkan biodata ini: \"Kavin a/l Mani, lahir di Klang pada 8 Ogos 2016, anak sulung daripada tiga beradik.\" Pernyataan manakah benar tentang Kavin?",
             "options": [
-              "Nenek menjual kuih, 1979",
-              "Nenek menjual kuih di Muar",
-              "Nenek di Muar, 1979",
-              "Kuih ini nampak sangat sedap"
+              "Dia mempunyai adik",
+              "Dia ialah anak bongsu",
+              "Dia lahir di Seremban",
+              "Dia lahir pada bulan Julai"
             ]
           },
           "acceptedAnswers": [
-            "Nenek di Muar, 1979"
+            "Dia mempunyai adik"
           ],
           "misconceptions": [
             {
-              "misconceptionId": "kurang_maklumat",
+              "misconceptionId": "kedudukan_anak",
               "match": [
-                "Nenek menjual kuih, 1979",
-                "Nenek menjual kuih di Muar"
+                "Dia ialah anak bongsu"
               ]
             },
             {
-              "misconceptionId": "pendapat_sahaja",
+              "misconceptionId": "salah_fakta",
               "match": [
-                "Kuih ini nampak sangat sedap"
+                "Dia lahir di Seremban",
+                "Dia lahir pada bulan Julai"
               ]
             },
             {
@@ -2369,29 +2369,29 @@
           "variantId": "qz4_v2",
           "prompt": {
             "kind": "choice",
-            "text": "Mei Ling menyediakan kapsyen untuk album keluarga. Kapsyen manakah menjawab ketiga-tiga soalan: siapa, di mana, bila?",
+            "text": "Buku program konsert mencatat: \"Tan Jia Wen, lahir di Miri pada 20 Januari 2016, anak tunggal.\" Pernyataan manakah benar tentang Jia Wen?",
             "options": [
-              "Bapa memancing di Kuala Selangor",
-              "Bapa memancing, Kuala Selangor, 1995",
-              "Memancing, Kuala Selangor, 1995",
-              "Hari memancing yang paling seronok"
+              "Dia lahir di Kuching",
+              "Dia tiada abang, kakak atau adik",
+              "Dia lahir pada bulan Februari",
+              "Dia mempunyai seorang adik"
             ]
           },
           "acceptedAnswers": [
-            "Bapa memancing, Kuala Selangor, 1995"
+            "Dia tiada abang, kakak atau adik"
           ],
           "misconceptions": [
             {
-              "misconceptionId": "kurang_maklumat",
+              "misconceptionId": "kedudukan_anak",
               "match": [
-                "Bapa memancing di Kuala Selangor",
-                "Memancing, Kuala Selangor, 1995"
+                "Dia mempunyai seorang adik"
               ]
             },
             {
-              "misconceptionId": "pendapat_sahaja",
+              "misconceptionId": "salah_fakta",
               "match": [
-                "Hari memancing yang paling seronok"
+                "Dia lahir di Kuching",
+                "Dia lahir pada bulan Februari"
               ]
             },
             {

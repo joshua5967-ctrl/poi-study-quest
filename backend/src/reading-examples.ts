@@ -498,7 +498,7 @@ export const LESSON_EXAMPLES:Record<string,LessonExampleSet>={
       {
         angle:'Sebelum dan Selepas',
         readCue:'Look for the time words. The first sentence is not always the first event.',
-        readExample:'Kucing tiba di rumah → kucing beranak → anak kucing diberi kepada jiran.',
+        readExample:'Kucing tiba di rumah → kucing beranak → anak kucing diberikan kepada jiran.',
         pictureCue:'Picture three train coaches. Each event sits in its own coach.',
         pictureExample:'🚂 The earliest event sits in the first coach.',
         tellCue:'Say it in one simple sentence.',

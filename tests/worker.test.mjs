@@ -3414,3 +3414,20 @@ test('hidden list: every question that can be typed was checked by hand, and the
   }
   assert.deepEqual(rule('../student-app/src/main.tsx'),rule('../backend/src/schedule.ts'))
 })
+test('R27 j_sej_02 teaches and asks about biodata diri and family roles, and never gives a role to one parent only',async()=>{
+  const {libraryFor}=await import('../backend/src/library.ts')
+  const {l,p}=pairs.find(x=>x.l.lessonId==='j_sej_02'), page=JSON.stringify(libraryFor('Standard 4').entries.find(e=>e.lessonIds.includes('j_sej_02')))
+  assert.equal(l.questions.length,24)
+  for(const [topic,teach,ask,least] of [['biodata diri',/Biodata diri ialah/,/biodata/i,3],['peranan',/Peranan ialah/,/peranan|tugas|bekerja/i,2]]){
+    const asked=l.questions.filter(q=>[q.prompt,...p.questions.find(k=>k.questionId===q.questionId).retryVariants.map(v=>v.prompt)].every(x=>ask.test([x.text,...x.options??[]].join(' '))||topic==='biodata diri'&&/lahir/.test(x.text)))
+    assert.ok(asked.length>=least,`${topic}: ${asked.length} questions`)
+    const taught=l.questions.findIndex(q=>teach.test(q.preStep))
+    assert.ok(taught>=0 && taught<l.questions.indexOf(asked[0]),`${topic} is taught before it is asked`)
+    assert.match(page,teach,`${topic} is on the library page`)
+  }
+  // "Only the mother/father does ..." may appear as a wrong choice, never as an answer or in the teaching text.
+  const taught=[page,...l.questions.map(q=>q.preStep),...p.questions.flatMap(k=>[k,...k.retryVariants]).flatMap(v=>v.acceptedAnswers)].join('\n')
+  assert.doesNotMatch(taught,/hanya (?:ibu|bapa|emak|ayah)|(?:ibu|bapa|emak|ayah) sahaja/i)
+  // The English help must not add facts that the Malay question does not give.
+  assert.doesNotMatch(l.questions.find(q=>q.questionId==='ch2').prompt.support.englishGuide,/with his mother/)
+})
