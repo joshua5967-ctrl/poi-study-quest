@@ -51,6 +51,9 @@ export function levenshtein1(a:string,b:string):boolean{
   if(Math.abs(a.length-b.length)>1) return false
   if(a.length<4 || b.length<4) return false
   if(/^[0-9.,/\-+\s]+$/.test(a) || /^[0-9.,/\-+\s]+$/.test(b)) return false
+  // A different number or sign is a wrong answer, not a spelling slip ("36 cm" for "32 cm", "9 m" for "-9 m").
+  const numbers=(v:string)=>(v.match(/[-+]?\d+/g)??[]).join(' ')
+  if(numbers(a)!==numbers(b)) return false
   let i=0,j=0,edits=0
   while(i<a.length && j<b.length){
     if(a[i]===b[j]){i++;j++;continue}

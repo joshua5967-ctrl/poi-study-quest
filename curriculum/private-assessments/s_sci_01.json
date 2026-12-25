@@ -482,7 +482,8 @@
       "questionId": "wu2",
       "tag": "diagnostic",
       "acceptedAnswers": [
-        "Measuring cylinder"
+        "Measuring cylinder",
+        "Graduated cylinder"
       ],
       "tutorNote": {
         "rationale": "Warm-up: recalls measuring instruments needed to record the responding variable in an investigation.",
@@ -518,7 +519,9 @@
             ]
           },
           "acceptedAnswers": [
-            "Stopwatch"
+            "Stopwatch",
+            "Stop watch",
+            "Stop-watch"
           ],
           "misconceptions": [
             {
@@ -548,7 +551,9 @@
             ]
           },
           "acceptedAnswers": [
-            "Beam balance"
+            "Beam balance",
+            "Balance",
+            "Electronic balance"
           ],
           "misconceptions": [
             {

@@ -17,7 +17,7 @@ import './style.css'
 
 const demo=import.meta.env.DEV && import.meta.env.VITE_DEMO==='true'
 const SECONDARY_SUBJECTS=new Set(['English','Sejarah','Geografi','RBT','ASK','Pendidikan Moral','PJPK'])
-const MCQ_ONLY_STEM=/\b(which (of|fraction|amount|part|one|statement|sentence|option|answer|pair|group|set|order|step|method|action|rule|reason|example|diagram|graph)|not equal|not a|not an|not true|except|choose the|select the|pilih (ayat|pernyataan|jawapan|urutan|langkah|cara)|manakah|yang manakah|(yang|antara) berikut|bukan)\b/i
+const MCQ_ONLY_STEM=/\b(which (of|fraction|amount|part|one|statement|sentence|option|answer|pair|group|set|order|step|method|action|rule|reason|example|diagram|graph)|not equal|not a|not an|not true|except|choose the|select the|pilih (ayat|pernyataan|jawapan|urutan|langkah|cara)|manakah|yang manakah|(yang|antara) berikut|apakah nilai|bukan)\b/i
 const MCQ_ONLY_ZH=/哪一(个|句|项|种)|哪(个|些)|(以下|下面|下列)/
 
 function isSecondarySubject(subject:string):boolean{

@@ -117,7 +117,12 @@
       "questionId": "q3_trans",
       "tag": "transfer",
       "acceptedAnswers": [
-        "-9 m"
+        "-9 m",
+        "-9",
+        "negative 9",
+        "-9m",
+        "-9 metres",
+        "-9 meters"
       ],
       "tutorNote": {
         "rationale": "Applies multi-step directed number addition and subtraction to a real-world elevation problem.",
@@ -153,7 +158,14 @@
             ]
           },
           "acceptedAnswers": [
-            "-7 C"
+            "-7 C",
+            "-7",
+            "negative 7",
+            "-7C",
+            "-7 °C",
+            "-7°C",
+            "-7 degrees",
+            "-7 degrees Celsius"
           ],
           "misconceptions": [
             {
@@ -183,7 +195,12 @@
             ]
           },
           "acceptedAnswers": [
-            "-16 m"
+            "-16 m",
+            "-16",
+            "negative 16",
+            "-16m",
+            "-16 metres",
+            "-16 meters"
           ],
           "misconceptions": [
             {
@@ -1750,7 +1767,13 @@
       "questionId": "qz2",
       "tag": "transfer",
       "acceptedAnswers": [
-        "19"
+        "19",
+        "19 C",
+        "19C",
+        "19 °C",
+        "19°C",
+        "19 degrees",
+        "19 degrees Celsius"
       ],
       "tutorNote": {
         "rationale": "Wrap-up: finds the difference between a negative and a positive integer in a weather context.",
@@ -1792,7 +1815,11 @@
             ]
           },
           "acceptedAnswers": [
-            "17"
+            "17",
+            "17 m",
+            "17m",
+            "17 metres",
+            "17 meters"
           ],
           "misconceptions": [
             {
@@ -1827,7 +1854,13 @@
             ]
           },
           "acceptedAnswers": [
-            "24"
+            "24",
+            "24 C",
+            "24C",
+            "24 °C",
+            "24°C",
+            "24 degrees",
+            "24 degrees Celsius"
           ],
           "misconceptions": [
             {

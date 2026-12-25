@@ -142,6 +142,11 @@
           "simplified": "朋友",
           "traditional": "朋友",
           "reviewed": true
+        },
+        {
+          "simplified": "pengyou",
+          "traditional": "peng you",
+          "reviewed": true
         }
       ],
       "tutorNote": {
@@ -182,6 +187,31 @@
               "simplified": "老师",
               "traditional": "老師",
               "reviewed": true
+            },
+            {
+              "simplified": "朋友",
+              "traditional": "朋友",
+              "reviewed": true
+            },
+            {
+              "simplified": "同学",
+              "traditional": "同學",
+              "reviewed": true
+            },
+            {
+              "simplified": "laoshi",
+              "traditional": "lao shi",
+              "reviewed": true
+            },
+            {
+              "simplified": "pengyou",
+              "traditional": "peng you",
+              "reviewed": true
+            },
+            {
+              "simplified": "tongxue",
+              "traditional": "tong xue",
+              "reviewed": true
             }
           ],
           "misconceptions": [
@@ -215,6 +245,11 @@
             {
               "simplified": "图书馆",
               "traditional": "圖書館",
+              "reviewed": true
+            },
+            {
+              "simplified": "tushuguan",
+              "traditional": "tu shu guan",
               "reviewed": true
             }
           ],
@@ -350,6 +385,21 @@
           "simplified": "课室",
           "traditional": "課室",
           "reviewed": true
+        },
+        {
+          "simplified": "教室",
+          "traditional": "教室",
+          "reviewed": true
+        },
+        {
+          "simplified": "keshi",
+          "traditional": "ke shi",
+          "reviewed": true
+        },
+        {
+          "simplified": "jiaoshi",
+          "traditional": "jiao shi",
+          "reviewed": true
         }
       ],
       "tutorNote": {
@@ -390,6 +440,11 @@
               "simplified": "图书馆",
               "traditional": "圖書館",
               "reviewed": true
+            },
+            {
+              "simplified": "tushuguan",
+              "traditional": "tu shu guan",
+              "reviewed": true
             }
           ],
           "misconceptions": [
@@ -423,6 +478,21 @@
             {
               "simplified": "书包",
               "traditional": "書包",
+              "reviewed": true
+            },
+            {
+              "simplified": "背包",
+              "traditional": "背包",
+              "reviewed": true
+            },
+            {
+              "simplified": "shubao",
+              "traditional": "shu bao",
+              "reviewed": true
+            },
+            {
+              "simplified": "beibao",
+              "traditional": "bei bao",
               "reviewed": true
             }
           ],
@@ -1173,6 +1243,21 @@
           "simplified": "办公室",
           "traditional": "辦公室",
           "reviewed": true
+        },
+        {
+          "simplified": "校长室",
+          "traditional": "校長室",
+          "reviewed": true
+        },
+        {
+          "simplified": "bangongshi",
+          "traditional": "ban gong shi",
+          "reviewed": true
+        },
+        {
+          "simplified": "xiaozhangshi",
+          "traditional": "xiao zhang shi",
+          "reviewed": true
         }
       ],
       "tutorNote": {
@@ -1213,6 +1298,31 @@
               "simplified": "食堂",
               "traditional": "食堂",
               "reviewed": true
+            },
+            {
+              "simplified": "小卖部",
+              "traditional": "小賣部",
+              "reviewed": true
+            },
+            {
+              "simplified": "贩卖部",
+              "traditional": "販賣部",
+              "reviewed": true
+            },
+            {
+              "simplified": "shitang",
+              "traditional": "shi tang",
+              "reviewed": true
+            },
+            {
+              "simplified": "xiaomaibu",
+              "traditional": "xiao mai bu",
+              "reviewed": true
+            },
+            {
+              "simplified": "fanmaibu",
+              "traditional": "fan mai bu",
+              "reviewed": true
             }
           ],
           "misconceptions": [
@@ -1246,6 +1356,21 @@
             {
               "simplified": "操场",
               "traditional": "操場",
+              "reviewed": true
+            },
+            {
+              "simplified": "运动场",
+              "traditional": "運動場",
+              "reviewed": true
+            },
+            {
+              "simplified": "caochang",
+              "traditional": "cao chang",
+              "reviewed": true
+            },
+            {
+              "simplified": "yundongchang",
+              "traditional": "yun dong chang",
               "reviewed": true
             }
           ],
@@ -1374,6 +1499,21 @@
         {
           "simplified": "椅子",
           "traditional": "椅子",
+          "reviewed": true
+        },
+        {
+          "simplified": "凳子",
+          "traditional": "凳子",
+          "reviewed": true
+        },
+        {
+          "simplified": "yizi",
+          "traditional": "yi zi",
+          "reviewed": true
+        },
+        {
+          "simplified": "dengzi",
+          "traditional": "deng zi",
           "reviewed": true
         }
       ],
@@ -1598,6 +1738,21 @@
           "simplified": "雨伞",
           "traditional": "雨傘",
           "reviewed": true
+        },
+        {
+          "simplified": "伞",
+          "traditional": "傘",
+          "reviewed": true
+        },
+        {
+          "simplified": "yusan",
+          "traditional": "yu san",
+          "reviewed": true
+        },
+        {
+          "simplified": "san",
+          "traditional": "san",
+          "reviewed": true
         }
       ],
       "tutorNote": {
@@ -1638,6 +1793,11 @@
               "simplified": "牙刷",
               "traditional": "牙刷",
               "reviewed": true
+            },
+            {
+              "simplified": "yashua",
+              "traditional": "ya shua",
+              "reviewed": true
             }
           ],
           "misconceptions": [
@@ -1671,6 +1831,21 @@
             {
               "simplified": "水壶",
               "traditional": "水壺",
+              "reviewed": true
+            },
+            {
+              "simplified": "水瓶",
+              "traditional": "水瓶",
+              "reviewed": true
+            },
+            {
+              "simplified": "shuihu",
+              "traditional": "shui hu",
+              "reviewed": true
+            },
+            {
+              "simplified": "shuiping",
+              "traditional": "shui ping",
               "reviewed": true
             }
           ],
@@ -2111,6 +2286,21 @@
           "simplified": "课室",
           "traditional": "課室",
           "reviewed": true
+        },
+        {
+          "simplified": "教室",
+          "traditional": "教室",
+          "reviewed": true
+        },
+        {
+          "simplified": "keshi",
+          "traditional": "ke shi",
+          "reviewed": true
+        },
+        {
+          "simplified": "jiaoshi",
+          "traditional": "jiao shi",
+          "reviewed": true
         }
       ],
       "tutorNote": {
@@ -2185,6 +2375,21 @@
               "simplified": "书包",
               "traditional": "書包",
               "reviewed": true
+            },
+            {
+              "simplified": "背包",
+              "traditional": "背包",
+              "reviewed": true
+            },
+            {
+              "simplified": "shubao",
+              "traditional": "shu bao",
+              "reviewed": true
+            },
+            {
+              "simplified": "beibao",
+              "traditional": "bei bao",
+              "reviewed": true
             }
           ],
           "misconceptions": [
@@ -2211,6 +2416,31 @@
         {
           "simplified": "食堂",
           "traditional": "食堂",
+          "reviewed": true
+        },
+        {
+          "simplified": "小卖部",
+          "traditional": "小賣部",
+          "reviewed": true
+        },
+        {
+          "simplified": "贩卖部",
+          "traditional": "販賣部",
+          "reviewed": true
+        },
+        {
+          "simplified": "shitang",
+          "traditional": "shi tang",
+          "reviewed": true
+        },
+        {
+          "simplified": "xiaomaibu",
+          "traditional": "xiao mai bu",
+          "reviewed": true
+        },
+        {
+          "simplified": "fanmaibu",
+          "traditional": "fan mai bu",
           "reviewed": true
         }
       ],
@@ -2252,6 +2482,21 @@
               "simplified": "办公室",
               "traditional": "辦公室",
               "reviewed": true
+            },
+            {
+              "simplified": "校长室",
+              "traditional": "校長室",
+              "reviewed": true
+            },
+            {
+              "simplified": "bangongshi",
+              "traditional": "ban gong shi",
+              "reviewed": true
+            },
+            {
+              "simplified": "xiaozhangshi",
+              "traditional": "xiao zhang shi",
+              "reviewed": true
             }
           ],
           "misconceptions": [
@@ -2285,6 +2530,11 @@
             {
               "simplified": "图书馆",
               "traditional": "圖書館",
+              "reviewed": true
+            },
+            {
+              "simplified": "tushuguan",
+              "traditional": "tu shu guan",
               "reviewed": true
             }
           ],
@@ -2460,6 +2710,21 @@
           "simplified": "操场",
           "traditional": "操場",
           "reviewed": true
+        },
+        {
+          "simplified": "运动场",
+          "traditional": "運動場",
+          "reviewed": true
+        },
+        {
+          "simplified": "caochang",
+          "traditional": "cao chang",
+          "reviewed": true
+        },
+        {
+          "simplified": "yundongchang",
+          "traditional": "yun dong chang",
+          "reviewed": true
         }
       ],
       "tutorNote": {
@@ -2500,6 +2765,41 @@
               "simplified": "铅笔",
               "traditional": "鉛筆",
               "reviewed": true
+            },
+            {
+              "simplified": "笔",
+              "traditional": "筆",
+              "reviewed": true
+            },
+            {
+              "simplified": "原子笔",
+              "traditional": "原子筆",
+              "reviewed": true
+            },
+            {
+              "simplified": "圆珠笔",
+              "traditional": "圓珠筆",
+              "reviewed": true
+            },
+            {
+              "simplified": "qianbi",
+              "traditional": "qian bi",
+              "reviewed": true
+            },
+            {
+              "simplified": "bi",
+              "traditional": "bi",
+              "reviewed": true
+            },
+            {
+              "simplified": "yuanzibi",
+              "traditional": "yuan zi bi",
+              "reviewed": true
+            },
+            {
+              "simplified": "yuanzhubi",
+              "traditional": "yuan zhu bi",
+              "reviewed": true
             }
           ],
           "misconceptions": [
@@ -2533,6 +2833,21 @@
             {
               "simplified": "杯子",
               "traditional": "杯子",
+              "reviewed": true
+            },
+            {
+              "simplified": "水杯",
+              "traditional": "水杯",
+              "reviewed": true
+            },
+            {
+              "simplified": "beizi",
+              "traditional": "bei zi",
+              "reviewed": true
+            },
+            {
+              "simplified": "shuibei",
+              "traditional": "shui bei",
               "reviewed": true
             }
           ],
