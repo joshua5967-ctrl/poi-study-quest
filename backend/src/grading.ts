@@ -4,7 +4,7 @@ import {allAcceptedTerms,checkFitbEquivalence,coachLifeQuest,coachWrongAnswer,sa
 import {containsForbiddenAnswer,lessonAcceptedTerms,safeFoundationText} from './answer-guard.ts'
 import {getGameState,isSoftLaunchNoLossWeek,levenshtein1,streakBonusPct,streakMultiplier} from './game.ts'
 import {guard,issue,item,material,shuffleSeed} from './lessons.ts'
-import {isFitbEligible,isSecondarySubject} from './schedule.ts'
+import {isFitbEligible,isSecondarySubject,modeFor} from './schedule.ts'
 import {norm} from './json.ts'
 
 /** Only typing differences: full-width forms, pinyin tone marks, spaces, apostrophes/hyphens, end punctuation. */
@@ -90,7 +90,7 @@ export async function submit(env:Env,s:Student,b:Row,t=now()){
   const pub=JSON.parse(String(row.public_json)) as Row
   const modeRow=await stmt(db,'SELECT mode,typo_used FROM instance_modes WHERE instance_id=?',instanceId).first<Row>()
     ?? (row.previous_instance_id?await stmt(db,'SELECT mode,0 AS typo_used FROM instance_modes WHERE instance_id=?',row.previous_instance_id).first<Row>():null)
-  let lockedMode:('fitb'|'mtpc'|null)=modeRow?(modeRow.mode==='fitb'?'fitb':'mtpc'):null
+  let lockedMode:('fitb'|'mtpc'|null)=modeFor(prompt,modeRow?.mode)
   let autoLockNeeded=false
 
   if(!isReflection && !lockedMode){
@@ -180,6 +180,11 @@ export async function submit(env:Env,s:Student,b:Row,t=now()){
     actions.push(stmt(db,'INSERT OR IGNORE INTO instance_modes(instance_id,student_id,mode,typo_used,locked_at) VALUES(?,?,?,0,?)',instanceId,id,lockedMode,t))
   }
 
+  // Saved as typed by the older rule, but answered from its list: keep the record in step with how it was scored.
+  if(lockedMode==='mtpc' && modeRow?.mode==='fitb'){
+    actions.push(stmt(db,"UPDATE instance_modes SET mode='mtpc' WHERE instance_id=?",instanceId))
+  }
+
   const noLoss=isSoftLaunchNoLossWeek(t)
   if(!isReflection && lockedMode){
     const gs=await getGameState(db,id,t)
@@ -242,8 +247,10 @@ export async function submit(env:Env,s:Student,b:Row,t=now()){
     const retry=issue(db,id,row,key,t,review,row)
     actions.push(retry.insert)
     actions.push(stmt(db,'INSERT OR IGNORE INTO quiz_locks(instance_id,student_id,locked_at) VALUES(?,?,?)',retry.row.instance_id,id,t))
-    if(lockedMode){
-      actions.push(stmt(db,'INSERT OR IGNORE INTO instance_modes(instance_id,student_id,mode,typo_used,locked_at) VALUES(?,?,?,0,?)',retry.row.instance_id,id,lockedMode,t))
+    // The retry keeps the mode of the first try, unless its own question needs its list.
+    const retryMode=modeFor(key.retryVariants[cycle].prompt,lockedMode)
+    if(retryMode){
+      actions.push(stmt(db,'INSERT OR IGNORE INTO instance_modes(instance_id,student_id,mode,typo_used,locked_at) VALUES(?,?,?,0,?)',retry.row.instance_id,id,retryMode,t))
     }
     // P0-B: every retry path (Gemini, static/no-key, later cycles, reflection) passes through safeRetryHint
     // against ALL accepted answers for this question (base + every retry variant).
@@ -251,7 +258,7 @@ export async function submit(env:Env,s:Student,b:Row,t=now()){
     const coachedHint=(cycle===0 && !isReflection && env.GEMINI_API_KEY)
       ?await coachWrongAnswer(env,{yearLevel:s.year_level,subject:String(pub.subject??''),language:String(pub.language??'en'),question:String(prompt.text??''),studentAnswer:answer.trim(),defaultHint:String(card?.hint??''),acceptedAnswers:forbiddenAnswers})
       :safeRetryHint(card?.hint,forbiddenAnswers)
-    const retryItem=item(retry.row,coachedHint,await shuffleSeed(env.ATTEMPT_SECRET,retry.row.instance_id),lockedMode)
+    const retryItem=item(retry.row,coachedHint,await shuffleSeed(env.ATTEMPT_SECRET,retry.row.instance_id),retryMode)
     if(base.role==='diagnostic' && !isReflection){
       retryItem.preStep=''
       retryItem.lesson={...retryItem.lesson,widgets:[]}

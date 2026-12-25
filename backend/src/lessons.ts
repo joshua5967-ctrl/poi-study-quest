@@ -1,7 +1,7 @@
 import {day,fail,now,sign,stmt} from './core.ts'
 import type {Env,Row,Student} from './core.ts'
 import {ensureMilestones,getGameState,getLessonMtpcStats,getTotalXp,isSoftLaunchNoLossWeek,streakBonusPct} from './game.ts'
-import {isSecondarySubject,subjectPriority,todaySchedule} from './schedule.ts'
+import {isSecondarySubject,modeFor,subjectPriority,todaySchedule} from './schedule.ts'
 import {allAcceptedTerms,containsForbiddenAnswer,safeRetryHint} from './answer-guard.ts'
 
 export const shuffleSeed=(secret:string,instanceId:string)=>sign(secret,'shuffle:'+instanceId)
@@ -54,7 +54,8 @@ export function item(row:Row,hint:string|null,seedHex:string,lockedMode?:string|
   // same order while preventing client-side inversion from instanceId.
   const choices:string[]=options?shuffleOptions(options,seedHex):[]
   // R5: a question locked to Fill-in-the-Blank never ships its option list (it holds the correct answer).
-  const promptOut:Record<string,unknown>=kind==='choice' && lockedMode!=='fitb'?{kind,text,options:choices}:{kind,text}
+  // A question that cannot be answered without its list is never typed, so it always ships it (see modeFor).
+  const promptOut:Record<string,unknown>=kind==='choice' && modeFor(srcPrompt,lockedMode)!=='fitb'?{kind,text,options:choices}:{kind,text}
   // R5: on retries, extra prompt fields are checked against EVERY accepted answer and dropped when they reveal one.
   const retryTerms=Number(row.cycle)>0?allAcceptedTerms(key):[]
   const reveals=(v:unknown)=>retryTerms.length>0 && v!=null && containsForbiddenAnswer(typeof v==='string'?v:JSON.stringify(v),retryTerms)
@@ -271,7 +272,7 @@ export async function daily(env:Env,s:Student,t=now()){
   const blocks=buildBlocks(scoped,history,t,skipped)
 
   async function enrichMeta(instRow:Row){
-    const pub=JSON.parse(String(instRow.public_json)) as Row
+    const pub=JSON.parse(String(instRow.public_json)) as Row, {base,variant}=material(instRow)
     const [mRow,qLockRow,hRow,tbRow,stats]=await Promise.all([
       // R6 P2-3: same rule as grading — the question's own mode, else the mode inherited from the question it retries.
       stmt(db,'SELECT COALESCE((SELECT mode FROM instance_modes WHERE instance_id=?),(SELECT mode FROM instance_modes WHERE instance_id=?)) AS mode',instRow.instance_id,instRow.previous_instance_id??null).first<Row>().then(r=>r?.mode?r:null),
@@ -281,7 +282,7 @@ export async function daily(env:Env,s:Student,t=now()){
       getLessonMtpcStats(db,id,String(instRow.lesson_id),pub)
     ])
     return {
-      lockedMode:mRow?(mRow.mode==='fitb'?'fitb':'mtpc'):null,
+      lockedMode:modeFor(variant?.prompt??base.prompt,mRow?.mode),
       quizLocked:!!qLockRow || !!mRow,
       teachbackPassed:!!tbRow,
       mtpcUsed:stats.mtpcUsed,
