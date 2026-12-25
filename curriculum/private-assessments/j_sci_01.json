@@ -4,7 +4,7 @@
   "language": "en",
   "skillId": "kssr_s4_sci_process_skills",
   "prerequisite": {
-    "foundationCard": "Scientists use five senses to observe facts, inferences to explain why, and predictions to forecast what comes next."
+    "foundationCard": "Scientists use their five senses to collect clues. Then they explain why something happened, or say what is likely to come next."
   },
   "mastery": {
     "maxRescueCycles": 2,
@@ -126,7 +126,9 @@
       "questionId": "q3_trans",
       "tag": "transfer",
       "acceptedAnswers": [
-        "Predicting"
+        "Predicting",
+        "Prediction",
+        "Predict"
       ],
       "tutorNote": {
         "rationale": "Transfers pattern recognition from a data table into identifying the Predicting skill.",
@@ -140,12 +142,12 @@
             "Observing",
             "Classifying"
           ],
-          "hint": "Check whether the outcome was measured or is still in the future."
+          "hint": "Check whether the outcome has already happened or is still in the future."
         },
         {
           "misconceptionId": "default",
           "match": [],
-          "hint": "Check whether the outcome was measured or is still in the future."
+          "hint": "Check whether the outcome has already happened or is still in the future."
         }
       ],
       "retryVariants": [
@@ -162,7 +164,9 @@
             ]
           },
           "acceptedAnswers": [
-            "Predicting"
+            "Predicting",
+            "Prediction",
+            "Predict"
           ],
           "misconceptions": [
             {
@@ -192,7 +196,9 @@
             ]
           },
           "acceptedAnswers": [
-            "Predicting"
+            "Predicting",
+            "Prediction",
+            "Predict"
           ],
           "misconceptions": [
             {
@@ -516,7 +522,8 @@
             ]
           },
           "acceptedAnswers": [
-            "Ears"
+            "Ears",
+            "Ear"
           ],
           "misconceptions": [
             {
@@ -583,12 +590,12 @@
             "Stopwatch",
             "Beam balance"
           ],
-          "hint": "Decide what is being measured first: length, hotness, time or mass. Then pick the tool made for it."
+          "hint": "Decide what you need to find out first: length, hotness, time or mass. Then pick the tool made for it."
         },
         {
           "misconceptionId": "default",
           "match": [],
-          "hint": "Decide what is being measured first: length, hotness, time or mass. Then pick the tool made for it."
+          "hint": "Decide what you need to find out first: length, hotness, time or mass. Then pick the tool made for it."
         }
       ],
       "retryVariants": [
@@ -635,7 +642,9 @@
             ]
           },
           "acceptedAnswers": [
-            "Stopwatch"
+            "Stopwatch",
+            "Stop watch",
+            "Stop-watch"
           ],
           "misconceptions": [
             {
@@ -763,7 +772,9 @@
       "questionId": "pa2",
       "tag": "practice",
       "acceptedAnswers": [
-        "Touch"
+        "Touch",
+        "Touching",
+        "Sense of touch"
       ],
       "tutorNote": {
         "rationale": "Links each observation to the sense used to make it.",
@@ -799,7 +810,9 @@
             ]
           },
           "acceptedAnswers": [
-            "Hearing"
+            "Hearing",
+            "Hear",
+            "Sense of hearing"
           ],
           "misconceptions": [
             {
@@ -829,7 +842,9 @@
             ]
           },
           "acceptedAnswers": [
-            "Taste"
+            "Taste",
+            "Tasting",
+            "Sense of taste"
           ],
           "misconceptions": [
             {
@@ -877,7 +892,7 @@
         {
           "misconceptionId": "default",
           "match": [],
-          "hint": "An inference explains the clue. Ask: what could have caused this?"
+          "hint": "You need a reason for the clue. Ask: what could have caused this?"
         }
       ],
       "retryVariants": [
@@ -957,7 +972,9 @@
       "questionId": "pa4",
       "tag": "practice",
       "acceptedAnswers": [
-        "Inferring"
+        "Inferring",
+        "Inference",
+        "Infer"
       ],
       "tutorNote": {
         "rationale": "Names the skill being used: separates observing from inferring in one short statement.",
@@ -999,7 +1016,9 @@
             ]
           },
           "acceptedAnswers": [
-            "Inferring"
+            "Inferring",
+            "Inference",
+            "Infer"
           ],
           "misconceptions": [
             {
@@ -1034,7 +1053,9 @@
             ]
           },
           "acceptedAnswers": [
-            "Observing"
+            "Observing",
+            "Observation",
+            "Observe"
           ],
           "misconceptions": [
             {
@@ -1169,7 +1190,11 @@
       "acceptedAnswers": [
         "32",
         "thirty-two",
-        "thirty two"
+        "thirty two",
+        "32 cm",
+        "32cm",
+        "32 centimetres",
+        "32 centimeters"
       ],
       "tutorNote": {
         "rationale": "Uses a steady number pattern to make a prediction.",
@@ -1207,7 +1232,11 @@
           "acceptedAnswers": [
             "35",
             "thirty-five",
-            "thirty five"
+            "thirty five",
+            "35 litres",
+            "35 liters",
+            "35 l",
+            "35l"
           ],
           "misconceptions": [
             {
@@ -1237,7 +1266,13 @@
           },
           "acceptedAnswers": [
             "60",
-            "sixty"
+            "sixty",
+            "60 C",
+            "60C",
+            "60 °C",
+            "60°C",
+            "60 degrees",
+            "60 degrees Celsius"
           ],
           "misconceptions": [
             {
@@ -1371,7 +1406,11 @@
       "tag": "practice",
       "acceptedAnswers": [
         "10",
-        "ten"
+        "ten",
+        "10 cm",
+        "10cm",
+        "10 centimetres",
+        "10 centimeters"
       ],
       "tutorNote": {
         "rationale": "Extends prediction to a halving/doubling pattern instead of a fixed step.",
@@ -1407,7 +1446,8 @@
           },
           "acceptedAnswers": [
             "8",
-            "eight"
+            "eight",
+            "8 squares"
           ],
           "misconceptions": [
             {
@@ -1436,7 +1476,11 @@
           },
           "acceptedAnswers": [
             "6",
-            "six"
+            "six",
+            "6 cm",
+            "6cm",
+            "6 centimetres",
+            "6 centimeters"
           ],
           "misconceptions": [
             {
@@ -1746,7 +1790,16 @@
       "questionId": "q7_prac",
       "tag": "practice",
       "acceptedAnswers": [
-        "About 30 C"
+        "About 30 C",
+        "30 C",
+        "30C",
+        "30 °C",
+        "30°C",
+        "30 degrees",
+        "30 degrees Celsius",
+        "about 30°C",
+        "30",
+        "about 30"
       ],
       "tutorNote": {
         "rationale": "Uses numerical pattern recognition to make a quantitative prediction.",
@@ -1782,7 +1835,13 @@
             ]
           },
           "acceptedAnswers": [
-            "About 9 cm"
+            "About 9 cm",
+            "9 cm",
+            "9cm",
+            "9 centimetres",
+            "9 centimeters",
+            "9",
+            "about 9"
           ],
           "misconceptions": [
             {
@@ -1812,7 +1871,13 @@
             ]
           },
           "acceptedAnswers": [
-            "About 300 ml"
+            "About 300 ml",
+            "300 ml",
+            "300ml",
+            "300 millilitres",
+            "300 milliliters",
+            "300",
+            "about 300"
           ],
           "misconceptions": [
             {
@@ -2047,7 +2112,13 @@
       "acceptedAnswers": [
         "31",
         "thirty-one",
-        "thirty one"
+        "thirty one",
+        "31 C",
+        "31C",
+        "31 °C",
+        "31°C",
+        "31 degrees",
+        "31 degrees Celsius"
       ],
       "tutorNote": {
         "rationale": "Applies prediction from a data pattern to a real-life temperature record.",
@@ -2084,7 +2155,11 @@
           },
           "acceptedAnswers": [
             "12",
-            "twelve"
+            "twelve",
+            "12 cm",
+            "12cm",
+            "12 centimetres",
+            "12 centimeters"
           ],
           "misconceptions": [
             {
@@ -2114,7 +2189,9 @@
           },
           "acceptedAnswers": [
             "20",
-            "twenty"
+            "twenty",
+            "20 fruits",
+            "20 durians"
           ],
           "misconceptions": [
             {
@@ -2142,7 +2219,9 @@
       "questionId": "qz4",
       "tag": "transfer",
       "acceptedAnswers": [
-        "Predicting"
+        "Predicting",
+        "Prediction",
+        "Predict"
       ],
       "tutorNote": {
         "rationale": "Transfers naming the science process skills to jobs people do in real life.",
@@ -2184,7 +2263,9 @@
             ]
           },
           "acceptedAnswers": [
-            "Inferring"
+            "Inferring",
+            "Inference",
+            "Infer"
           ],
           "misconceptions": [
             {
@@ -2219,7 +2300,9 @@
             ]
           },
           "acceptedAnswers": [
-            "Measuring"
+            "Measuring",
+            "Measurement",
+            "Measure"
           ],
           "misconceptions": [
             {

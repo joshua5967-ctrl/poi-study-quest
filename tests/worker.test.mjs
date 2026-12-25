@@ -6,7 +6,7 @@ import {seed} from '../backend/database/seed.mjs'
 import worker from '../backend/src/index.ts'
 import {daily,item as render,shuffleSeed} from '../backend/src/lessons.ts'
 import {submit} from '../backend/src/grading.ts'
-import {lockMode} from '../backend/src/game.ts'
+import {levenshtein1,lockMode} from '../backend/src/game.ts'
 import {weekParity,isFitbEligible,isSecondarySubject} from '../backend/src/schedule.ts'
 import {sync} from '../backend/src/sync.ts'
 import {pilots,validatePair} from '../validation/validate-curriculum.mjs'
@@ -1736,6 +1736,8 @@ test('R6 regression: example formats, guard rewrites, Tech Help without a questi
       'j_math_01:q9_stretch:1:prompt.text','j_math_01:q9_stretch:2:prompt.text',
       's_math_01:q3_trans:2:prompt.text','s_math_01:q7_prac:1:prompt.text','s_math_01:q7_prac:2:prompt.text',
       's_math_01:q8_stretch:1:prompt.text','s_math_01:q8_stretch:2:prompt.text','s_math_01:q9_stretch:1:prompt.text',
+      // 笔 is an accepted answer, and it is also inside 笔记 (notes) in the question: "要用什么写笔记？"
+      'j_zh_01:qz4:1:prompt.text','j_zh_01:qz4:1:support.audioText',
       's_ask_01:q4_prac:1:prompt.text','s_ask_01:q4_prac:2:prompt.text','s_eng_01:q5_prac:1:prompt.text','s_eng_01:q5_prac:2:prompt.text'
       // R14: j_sej_01 q7_str and s_geo_01 q1_diag / q5_prac retries were rewritten and must now pass with no exception.
     ])
@@ -3317,4 +3319,83 @@ test('hidden list: every question that can be typed was checked by hand, and the
     return [...['MCQ_ONLY_STEM','MCQ_ONLY_ZH'].map(n=>s.match(new RegExp(`const ${n}=(.*)`))[1]),s.match(/function isFitbEligible\([\s\S]*?\n\}/)[0]]
   }
   assert.deepEqual(rule('../student-app/src/main.tsx'),rule('../backend/src/schedule.ts'))
+})
+
+// Fair typed answers (fix B): [lesson, question, try, right forms, wrong forms].
+const FAIR=[
+  ['s_math_01','q3_trans',0,['-9','-9m','-9 metres'],['9 m','-1 m','-15']],
+  ['s_math_01','q3_trans',1,['-7','-7°C','negative 7'],['7 C','-1 C','-13']],
+  ['s_math_01','q3_trans',2,['-16','-16m'],['16 m','-6 m','-24']],
+  ['s_math_01','qz2',0,['19 °C','19 degrees'],['-19','5 C','18 C']],
+  ['s_math_01','qz2',1,['17 m','17m','17 metres'],['11 m','-17 m','17 cm']],
+  ['s_math_01','qz2',2,['24 C','24 degrees Celsius'],['6 C','-24','25 C']],
+  ['j_sci_01','q7_prac',0,['30 C','30°C','30','about 30'],['70 C','About 40 C','30 cm']],
+  ['j_sci_01','q7_prac',1,['9 cm','9cm','9'],['6 cm','About 8 cm']],
+  ['j_sci_01','q7_prac',2,['300 ml','300ml','300'],['150 ml','About 400 ml']],
+  ['j_sci_01','pb2',0,['32 cm','32cm','32 centimetres'],['36 cm','28 cm','32 m']],
+  ['j_sci_01','pb2',1,['35 litres','35 l'],['40 litres','30 litres']],
+  ['j_sci_01','pb2',2,['60 C','60°C','60 degrees'],['50 C','70 C']],
+  ['j_sci_01','pb4',0,['10 cm','10cm'],['0 cm','20 cm']],
+  ['j_sci_01','pb4',1,['8 squares'],['6 squares','4 squares']],
+  ['j_sci_01','pb4',2,['6 cm'],['0 cm','8 cm']],
+  ['j_sci_01','qz3',0,['31 C','31°C'],['29 C','33 C']],
+  ['j_sci_01','qz3',1,['12 cm'],['9 cm','15 cm']],
+  ['j_sci_01','qz3',2,['20 fruits'],['15 fruits','25 fruits']],
+  ...[0,1,2].map(i=>['j_sci_01','q3_trans',i,['prediction','predict'],['inference','measure','observation']]),
+  ['j_sci_01','pa4',0,['inference','infer'],['observation','prediction']],
+  ['j_sci_01','pa4',1,['inference'],['observe','predict']],
+  ['j_sci_01','pa4',2,['observation','observe'],['inference','prediction']],
+  ['j_sci_01','qz4',0,['prediction'],['inference','observe']],
+  ['j_sci_01','qz4',1,['inference'],['prediction','measure']],
+  ['j_sci_01','qz4',2,['measure','measurement'],['prediction','classify']],
+  ['j_sci_01','wu2',1,['ear','Ears'],['eye','nose']],
+  ['j_sci_01','wu3',2,['stop watch','stop-watch'],['ruler','watch']],
+  ['j_sci_01','pa2',0,['touching','sense of touch'],['seeing','hearing']],
+  ['j_sci_01','pa2',1,['hear','sense of hearing'],['touching','sight']],
+  ['j_sci_01','pa2',2,['tasting','sense of taste'],['smelling','touch']],
+  ['s_sci_01','wu2',0,['graduated cylinder'],['beaker','cylinder']],
+  ['s_sci_01','wu2',1,['stop watch'],['metre rule']],
+  ['s_sci_01','wu2',2,['balance','electronic balance'],['ruler','metre rule']],
+  ['s_bm_01','q6_prac',1,['sejak','dari'],['daripada','pada','di']],
+  ['s_bm_01','qz2',0,['kepada'],['untuk','ke']],
+  ['j_zh_01','q8_stretch',0,['教室','jiao shi','kè shì'],['食堂','朋友']],
+  ['j_zh_01','q8_stretch',1,['tú shū guǎn'],['教室']],
+  ['j_zh_01','q8_stretch',2,['背包','shu bao'],['课室']],
+  ['j_zh_01','ch3',0,['教室','jiaoshi'],['操场']],
+  ['j_zh_01','ch3',2,['背包'],['椅子']],
+  ['j_zh_01','q3_trans',0,['peng you'],['老师','黑板']],
+  ['j_zh_01','q3_trans',1,['朋友','同学','同學','lǎo shī'],['书包','黑板']],
+  ['j_zh_01','q3_trans',2,['tu shu guan'],['朋友']],
+  ['j_zh_01','pa4',0,['校长室','ban gong shi'],['操场']],
+  ['j_zh_01','pa4',1,['小卖部','贩卖部','shi tang'],['礼堂']],
+  ['j_zh_01','pa4',2,['运动场','cao chang'],['办公室']],
+  ['j_zh_01','pb2',0,['凳子','yi zi'],['黑板']],
+  ['j_zh_01','pb4',0,['伞','傘','yu san'],['牙刷']],
+  ['j_zh_01','pb4',1,['ya shua'],['雨伞']],
+  ['j_zh_01','pb4',2,['水瓶','shui hu'],['黑板']],
+  ['j_zh_01','qz2',0,['小卖部','shi tang'],['图书馆']],
+  ['j_zh_01','qz2',1,['校长室'],['食堂']],
+  ['j_zh_01','qz2',2,['tu shu guan'],['操场']],
+  ['j_zh_01','qz4',0,['运动场'],['厕所']],
+  ['j_zh_01','qz4',1,['笔','原子笔','qian bi'],['杯子']],
+  ['j_zh_01','qz4',2,['水杯','bei zi'],['铅笔']]
+]
+test('fair typed answers: other right forms are accepted and wrong ones stay wrong, on the first try and on retries',async t=>{
+  const failed=[]
+  for(const [lesson,qid,cycle,right,bad] of FAIR){
+    const f=fixture(t), who=lesson.startsWith('j_')?'john':'joseph', me=()=>f.get('SELECT * FROM students WHERE login_name=?',who)
+    const id=openQuestion(f,who,lesson,qid,MONDAY,{cycle,saved:'fitb'})
+    for(const [value,want] of [...bad.map(v=>[v,false]),...right.map(v=>[v,true])]){
+      f.sql.exec('SAVEPOINT one')
+      const db=f.env.DB, plain={...f.env,DB:{prepare:db.prepare.bind(db),batch:async list=>list.map(x=>x.execute())}}
+      const got=await submit(plain,me(),{attemptId:crypto.randomUUID(),instanceId:id,answer:value},MONDAY)
+      f.sql.exec('ROLLBACK TO one;RELEASE one')
+      if(got.correct!==want || (!want && /^[-+]?\d/.test(value) && got.typoWarning && value!=='17 cm' && value!=='32 m')) failed.push(`${lesson} ${qid} try ${cycle+1}: "${value}" gave ${got.typoWarning?'a typo warning':got.correct}`)
+    }
+  }
+  assert.deepEqual(failed,[])
+})
+test('fair typed answers: a different number or sign is never called a spelling slip',()=>{
+  for(const [a,b] of [['36 cm','32 cm'],['9 cm','-9 cm'],['16 m','-16 m'],['-1 m','-9 m'],['about 20','about 30']]) assert.equal(levenshtein1(a,b),false,`${a} / ${b}`)
+  for(const [a,b] of [['stopwach','stopwatch'],['32 cmm','32 cm'],['inferrence','inference']]) assert.equal(levenshtein1(a,b),true,`${a} / ${b}`)
 })
