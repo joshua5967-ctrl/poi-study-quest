@@ -25,7 +25,7 @@ export function isSecondarySubject(subject:string):boolean{
 
 // A question that can only be answered by looking at its list ("Which of these ...") is multiple choice only.
 // student-app/src/main.tsx keeps a copy of these rules; a test checks that the two are the same.
-const MCQ_ONLY_STEM=/\b(which (of|fraction|amount|part|one|statement|sentence|option|answer|pair|group|set|order|step|method|action|rule|reason|example|diagram|graph)|not equal|not a|not an|not true|except|choose the|select the|pilih (ayat|pernyataan|jawapan|urutan|langkah|cara)|manakah|yang manakah|(yang|antara) berikut|bukan)\b/i
+const MCQ_ONLY_STEM=/\b(which (of|fraction|amount|part|one|statement|sentence|option|answer|pair|group|set|order|step|method|action|rule|reason|example|diagram|graph)|not equal|not a|not an|not true|except|choose the|select the|pilih (ayat|pernyataan|jawapan|urutan|langkah|cara)|manakah|yang manakah|(yang|antara) berikut|apakah nilai|bukan)\b/i
 const MCQ_ONLY_ZH=/哪一(个|句|项|种)|哪(个|些)|(以下|下面|下列)/
 
 export function isFitbEligible(prompt:{kind?:string,text?:string,options?:string[]} | null | undefined):boolean{

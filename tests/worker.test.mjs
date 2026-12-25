@@ -3231,7 +3231,7 @@ test('R25 j_moral_01 pa2: the fan option is correct Malay everywhere',()=>{
 // Hidden-list fix: a question that needs its list ("Which of these ...") always shows it.
 const prompts=({l,p})=>l.questions.flatMap(q=>[q.prompt,...p.questions.find(k=>k.questionId===q.questionId).retryVariants.map(v=>v.prompt)].map((prompt,cycle)=>({l,p,q,prompt,cycle})))
 const typedPrompts=pairs.filter(x=>!isSecondarySubject(x.l.subject)).flatMap(prompts).filter(x=>x.prompt.kind==='choice')
-const NEEDS_LIST=[['s_math_01','wu2'],['j_math_01','q1_diag'],['j_math_01','pb1'],['j_math_01','pb2'],['j_math_01','pb4'],['j_math_01','qz2']]
+const NEEDS_LIST=[['s_bm_01','pb1'],['s_bm_01','pb2'],['s_bm_01','qz3'],['s_math_01','wu2'],['j_math_01','q1_diag'],['j_math_01','pb1'],['j_math_01','pb2'],['j_math_01','pb4'],['j_math_01','qz2']]
 const show=(x,mode)=>render({public_json:JSON.stringify(x.l),private_json:JSON.stringify(x.p),instance_id:'i',cycle:x.cycle,question_id:x.q.questionId,expires_at:100},null,'0123456789abcdef'.repeat(4),mode).prompt
 // Opens one question for a pupil, as if the app had served it. `saved` is the mode an older version stored.
 function openQuestion({sql,get},who,lessonId,questionId,time,{cycle=0,saved}={}){
