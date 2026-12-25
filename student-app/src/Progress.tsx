@@ -28,8 +28,8 @@ export function Progress({summary:s,history}:{summary:Summary,history:Summary[]}
       <div className="flex justify-between items-center"><h2>Level {1+Math.floor(s.xpTotal/100)}</h2><strong>{s.xpTotal.toLocaleString()} XP</strong></div>
       <progress value={s.xpTotal%100} max="100" aria-label="Progress to next level"/>
       <div className="streak-row">
-        <span className={'streak-pill'+(streak>=3?' hot':'')}>
-          🔥 Streak: <b>{streak}</b> {nextBonus>0?`(Next: +${nextBonus}%)`:'(3+ unlocks bonus)'}
+        <span className={'streak-pill'+(streak>=(s.xpRules?.streakFrom??4)-1?' hot':'')}>
+          🔥 Streak: <b>{streak}</b> {nextBonus>0?`(Next: +${nextBonus}%)`:s.xpRules?`(bonus from ${s.xpRules.streakFrom} in a row)`:''}
         </span>
         <span className="streak-best">Best: {bestStreak}</span>
       </div>

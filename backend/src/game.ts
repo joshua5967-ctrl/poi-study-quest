@@ -7,6 +7,28 @@ export function isSoftLaunchNoLossWeek(t=now()):boolean{
   return d>='2026-12-21' && d<='2026-12-27'
 }
 
+// Fresh start: Monday 28 Dec 2026, 00:00 Malaysia time. From this moment the new XP amounts apply, and only XP and
+// streaks dated from this moment count. Older rows are never changed or deleted: they still show that a question was paid.
+export const XP_RESET_AT=1798387200
+
+// Totals and streaks count from here (0 = everything, before the fresh start).
+export function xpSince(t:number):number{
+  return t>=XP_RESET_AT?XP_RESET_AT:0
+}
+
+// The XP rules in force at `t`. The app writes its rules text from these same numbers.
+export function xpRules(t:number){
+  const fresh=t>=XP_RESET_AT, noLoss=isSoftLaunchNoLossWeek(t)
+  return fresh
+    ?{fitb:{first:20,second:5,firstLoss:10,secondLoss:0},mtpc:{first:10,second:2,firstLoss:5,secondLoss:0},streakFrom:10,streakTopPct:20}
+    :{fitb:{first:40,second:25,firstLoss:noLoss?0:10,secondLoss:noLoss?0:15},mtpc:{first:20,second:10,firstLoss:noLoss?0:5,secondLoss:noLoss?0:10},streakFrom:4,streakTopPct:50}
+}
+
+// The "XP starts fresh" line is shown during the first week, 28 Dec to 3 Jan.
+export function isFreshStartWeek(t:number):boolean{
+  return t>=XP_RESET_AT && t<XP_RESET_AT+7*86400
+}
+
 export const DEFAULT_MILESTONES_JOHN=[
   {tier:1,tierName:'Starter Spark',targetXp:800,rewardText:'??? Mystery Reward (Revealed by Mom & Dad)'},
   {tier:2,tierName:'Steady Climber',targetXp:1600,rewardText:'??? Mystery Reward (Revealed by Mom & Dad)'},
@@ -27,13 +49,10 @@ export const DEFAULT_MILESTONES_JOSEPH=[
   {tier:7,tierName:'2027 Grand Scholar',targetXp:44000,rewardText:'??? Mystery Grand Reward (Revealed by Mom & Dad)'}
 ]
 
-export function streakMultiplier(streakAfter:number):number{
-  if(streakAfter<=3) return 1.0
-  return Math.min(1.5,Number((1.0+0.1*(streakAfter-3)).toFixed(1)))
-}
-
-export function streakBonusPct(streakAfter:number):number{
-  return Math.round((streakMultiplier(streakAfter)-1)*100)
+// +10% on the first bonus answer, then +10% more for each one after it, up to the top.
+export function streakBonusPct(streakAfter:number,t:number):number{
+  const {streakFrom,streakTopPct}=xpRules(t)
+  return streakAfter<streakFrom?0:Math.min(streakTopPct,10*(streakAfter-streakFrom+1))
 }
 
 export function isoWeek(epochSec:number):string{
@@ -80,22 +99,27 @@ export async function ensureMilestones(db:D1Database,studentId:string,yearLevel:
 
 export async function getGameState(db:D1Database,studentId:string,t=now()){
   const week=isoWeek(t)
-  const row=await stmt(db,'SELECT streak,best_streak,fraud_warn_week,fraud_warnings_used FROM student_game_state WHERE student_id=?',studentId).first<Row>()
+  const row=await stmt(db,'SELECT streak,best_streak,fraud_warn_week,fraud_warnings_used,updated_at FROM student_game_state WHERE student_id=?',studentId).first<Row>()
   if(!row) return {streak:0,bestStreak:0,fraudWarnWeek:week,fraudWarningsUsed:0}
   const sameWeek=row.fraud_warn_week===week
+  const old=Number(row.updated_at)<xpSince(t)
   return {
-    streak:Number(row.streak)||0,
-    bestStreak:Number(row.best_streak)||0,
+    streak:old?0:Number(row.streak)||0,
+    bestStreak:old?0:Number(row.best_streak)||0,
     fraudWarnWeek:week,
     fraudWarningsUsed:sameWeek?(Number(row.fraud_warnings_used)||0):0
   }
 }
 
-export async function getTotalXp(db:D1Database,studentId:string):Promise<number>{
-  const row=await stmt(db,`SELECT MAX(0,
-    COALESCE((SELECT SUM(delta) FROM xp_ledger WHERE student_id=?),0) +
-    COALESCE((SELECT SUM(delta) FROM xp_adjustments WHERE student_id=?),0)
-  ) AS total`,studentId,studentId).first<Row>()
+// The one XP total: used by the student page, the parent page and the Parent Tracker sheet.
+// Bind student, xpSince, student, xpSince.
+export const TOTAL_XP_SQL=`MAX(0,
+    COALESCE((SELECT SUM(delta) FROM xp_ledger WHERE student_id=? AND awarded_at>=?),0) +
+    COALESCE((SELECT SUM(delta) FROM xp_adjustments WHERE student_id=? AND created_at>=?),0))`
+
+export async function getTotalXp(db:D1Database,studentId:string,t:number):Promise<number>{
+  const since=xpSince(t)
+  const row=await stmt(db,`SELECT ${TOTAL_XP_SQL} AS total`,studentId,since,studentId,since).first<Row>()
   return Number(row?.total)||0
 }
 
@@ -206,8 +230,10 @@ export async function reportFraud(db:D1Database,s:Student,b:Row,t=now()){
   await db.batch([
     stmt(db,'INSERT INTO integrity_signals VALUES(?,?,?,?,?)',(gs.fraudWarningsUsed===0?'fwarn-':'frev-')+crypto.randomUUID(),s.student_id,instanceId,codePrefix+signal,t),
     stmt(db,`INSERT INTO student_game_state(student_id,streak,best_streak,fraud_warn_week,fraud_warnings_used,updated_at)
-      VALUES(?,?,?,?,?,?) ON CONFLICT(student_id) DO UPDATE SET fraud_warn_week=excluded.fraud_warn_week,fraud_warnings_used=excluded.fraud_warnings_used,updated_at=excluded.updated_at`,
-      s.student_id,gs.streak,gs.bestStreak,gs.fraudWarnWeek,nextCount,t)
+      VALUES(?,?,?,?,?,?) ON CONFLICT(student_id) DO UPDATE SET fraud_warn_week=excluded.fraud_warn_week,fraud_warnings_used=excluded.fraud_warnings_used,updated_at=excluded.updated_at,
+        streak=CASE WHEN student_game_state.updated_at<? THEN 0 ELSE student_game_state.streak END,
+        best_streak=CASE WHEN student_game_state.updated_at<? THEN 0 ELSE student_game_state.best_streak END`,
+      s.student_id,gs.streak,gs.bestStreak,gs.fraudWarnWeek,nextCount,t,xpSince(t),xpSince(t))
   ])
   if(gs.fraudWarningsUsed===0){
     return json({

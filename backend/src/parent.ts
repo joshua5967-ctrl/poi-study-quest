@@ -1,6 +1,6 @@
 import {digest,equal,fail,json,now,random,shape,sign,stmt} from './core.ts'
 import type {Env,Row} from './core.ts'
-import {ensureMilestones,getGameState,getTotalXp,streakBonusPct} from './game.ts'
+import {ensureMilestones,getGameState,getTotalXp,streakBonusPct,xpSince} from './game.ts'
 import {isSecondarySubject} from './schedule.ts'
 
 const parentCookie=(r:Request)=>r.headers.get('Cookie')?.match(/(?:^|;\s*)__Host-poi-parent=([0-9]+\.[a-f0-9]{16}\.[a-f0-9]{64})(?:;|$)/)?.[1]??''
@@ -88,7 +88,7 @@ export async function parentOverview(env:Env,r:Request){
     const [ms,gs,xpTotal]=await Promise.all([
       ensureMilestones(db,st.studentId,st.yearLevel,t),
       getGameState(db,st.studentId,t),
-      getTotalXp(db,st.studentId)
+      getTotalXp(db,st.studentId,t)
     ])
     for(const m of ms){
       milestones.push({
@@ -106,7 +106,7 @@ export async function parentOverview(env:Env,r:Request){
       xpTotal,
       streak:gs.streak,
       bestStreak:gs.bestStreak,
-      nextStreakBonusPct:streakBonusPct(gs.streak+1),
+      nextStreakBonusPct:streakBonusPct(gs.streak+1,t),
       fraudWarningsUsed:gs.fraudWarningsUsed
     }
   }
@@ -269,6 +269,7 @@ export async function parentOverview(env:Env,r:Request){
     attempts,
     milestones,
     gameStates,
+    xpCountsFrom:xpSince(t),
     integritySignals,
     adjustments,
     liveStates,
@@ -335,10 +336,11 @@ export async function parentAdjustXp(env:Env,r:Request,b:Row){
   if(kind==='fraud_penalty' && delta<0){
     const gs=await getGameState(env.DB,studentId,t)
     ops.push(stmt(env.DB,`INSERT INTO student_game_state(student_id,streak,best_streak,fraud_warn_week,fraud_warnings_used,updated_at)
-      VALUES(?,0,?,?,?,?) ON CONFLICT(student_id) DO UPDATE SET streak=0,updated_at=excluded.updated_at`,
-      studentId,gs.bestStreak,gs.fraudWarnWeek,gs.fraudWarningsUsed,t))
+      VALUES(?,0,?,?,?,?) ON CONFLICT(student_id) DO UPDATE SET streak=0,updated_at=excluded.updated_at,
+        best_streak=CASE WHEN student_game_state.updated_at<? THEN 0 ELSE student_game_state.best_streak END`,
+      studentId,gs.bestStreak,gs.fraudWarnWeek,gs.fraudWarningsUsed,t,xpSince(t)))
   }
   await env.DB.batch(ops)
-  const xpTotal=await getTotalXp(env.DB,studentId)
+  const xpTotal=await getTotalXp(env.DB,studentId,t)
   return json({adjusted:true,studentId,delta,xpTotal})
 }

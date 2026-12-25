@@ -3,6 +3,8 @@ import {createRoot} from 'react-dom/client'
 import {motion,useReducedMotion} from 'motion/react'
 import {api,ApiError,list,load,matches,save,settle} from './data'
 import type {Attempt,BlockProgress,Item,Receipt,ScheduleSummary,Summary} from './data'
+import {FRESH_START_LINE,lockedLine,modeChoiceLine,rulesChip,streakSteps} from './xpText'
+import type {XpRules} from './xpText'
 import {Clock,Progress} from './Progress'
 import {Widget} from './Widgets'
 import {QuestionVisual} from './QuestionVisual'
@@ -170,19 +172,23 @@ function GameRulesBar({summary}:{summary?:Summary}){
   const streak=summary?.streak??0
   const nextBonus=summary?.nextStreakBonusPct??0
   const noLoss=!!summary?.softLaunchNoLoss
-  return <details className="rules-bar" aria-label="XP and Fair Play Rules">
+  const rules=summary?.xpRules
+  return <>
+    {summary?.xpFreshStart && <p className="notice feedback-ok" role="note" lang="en">{FRESH_START_LINE}</p>}
+    <details className="rules-bar" aria-label="XP and Fair Play Rules">
     <summary className="rules-head">
       <span className="rules-title">🎮 XP &amp; Fair-Play Rules <span className="rules-toggle-hint">(Tap to view)</span></span>
-      <span className="rules-streak">{noLoss?'🌱 Week 1 No-Loss · ':''}🔥 Streak: {streak} {nextBonus>0?`(Next 1st-try: +${nextBonus}%)`:'(4th = +10% … 8th+ = +50%)'}</span>
+      <span className="rules-streak">{noLoss?'🌱 Week 1 No-Loss · ':''}🔥 Streak: {streak} {nextBonus>0?`(Next 1st-try: +${nextBonus}%)`:rules?`(${streakSteps(rules)})`:''}</span>
     </summary>
     <div className="rules-grid">
       {noLoss && <span className="rules-chip">🌱 Week 1 Soft Launch (21–27 Dec): 0 XP lost on wrong answers while learning the app!</span>}
-      <span className="rules-chip">{noLoss?'✍️ FITB: 1st +40 / 0 XP loss · 2nd +25 / 0 XP loss (1 typo free)':'✍️ FITB: 1st +40 / −10 · 2nd +25 / −15 (1 typo free)'}</span>
-      <span className="rules-chip">{noLoss?'🔘 MTPC: 1st +20 / 0 XP loss · 2nd +10 / 0 XP loss (50% cap Block 1)':'🔘 MTPC: 1st +20 / −5 · 2nd +10 / −10 (50% cap Block 1)'}</span>
+      {rules && <span className="rules-chip">✍️ FITB: {rulesChip(rules.fitb)} (1 typo free)</span>}
+      {rules && <span className="rules-chip">🔘 MTPC: {rulesChip(rules.mtpc)} (50% cap Block 1)</span>}
       <span className="rules-chip">💭 Sat–Sun Life Quest: +25 XP (+38 XP Spot-On +50%)</span>
       <span className="rules-chip warn">⚠️ Fair Play: Alerts logged for Mum &amp; Dad review before any penalty</span>
     </div>
   </details>
+  </>
 }
 
 function DailyPlanBar({blocks,schedule,activeLessonId}:{blocks:BlockProgress[],schedule?:ScheduleSummary,activeLessonId?:string}){
@@ -444,6 +450,19 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
   }
   useEffect(()=>{
     void refresh()
+    // A tablet left open past midnight: fetch the new day's rules and total, so the screen never shows yesterday's numbers.
+    const deviceDay=()=>new Date(Date.now()+28800000).toISOString().slice(0,10)
+    let shownDay=deviceDay()
+    const newDay=()=>{
+      const today=deviceDay()
+      if(document.hidden || today===shownDay) return
+      api<Summary>('dashboard/summary',undefined,id,controller.current.signal).then(fresh=>{
+        setSummary(fresh)
+        if(fresh.day===today) shownDay=today
+      }).catch(()=>{})
+    }
+    const dayTimer=window.setInterval(newDay,60000)
+    document.addEventListener('visibilitychange',newDay)
     const reconnect=()=>{if(retry.current && Date.now()>=retryAfter.current) void refresh()}
     const onWinError=(ev:ErrorEvent)=>{
       if(!ev.message) return
@@ -462,6 +481,8 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
     return ()=>{
       controller.current.abort()
       clearTimeout(timer.current)
+      clearInterval(dayTimer)
+      document.removeEventListener('visibilitychange',newDay)
       window.removeEventListener('online',reconnect)
       window.removeEventListener('error',onWinError)
       window.removeEventListener('unhandledrejection',onRejection)
@@ -546,6 +567,7 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
             quizLockedServer={!!quizLockedByInst[item.instanceId]}
             teachbackPassedServer={!!teachbackByLesson[item.lesson.lessonId]}
             noLossWeek={!!summary?.softLaunchNoLoss}
+            xpRules={summary?.xpRules}
             isSecondaryBlock={isSecondaryBlock}
             mtpcUsed={mtpcByLesson[item.lesson.lessonId]??0}
             mtpcCapServer={mtpcCapByLesson[item.lesson.lessonId]}
@@ -569,9 +591,9 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
   </main>
 }
 
-function Lesson({item,answer,change,send,busy,lockedMode,quizLockedServer,teachbackPassedServer,noLossWeek,isSecondaryBlock,mtpcUsed,mtpcCapServer,tutorUsedServer,blockTotal,onLockMode,onLockQuiz,onStageLockChange,onFraudSignal,onAskTutor,onTeachback,onReadingExample,onLiveSync,onOpenLibrary}:{
+function Lesson({item,answer,change,send,busy,lockedMode,quizLockedServer,teachbackPassedServer,noLossWeek,xpRules,isSecondaryBlock,mtpcUsed,mtpcCapServer,tutorUsedServer,blockTotal,onLockMode,onLockQuiz,onStageLockChange,onFraudSignal,onAskTutor,onTeachback,onReadingExample,onLiveSync,onOpenLibrary}:{
   item:Item,answer:string,change:(s:string)=>void,send:()=>void,busy:boolean,
-  lockedMode:'fitb'|'mtpc'|null,quizLockedServer:boolean,teachbackPassedServer:boolean,noLossWeek:boolean,isSecondaryBlock:boolean,mtpcUsed:number,mtpcCapServer?:number,tutorUsedServer:number,blockTotal:number,
+  lockedMode:'fitb'|'mtpc'|null,quizLockedServer:boolean,teachbackPassedServer:boolean,noLossWeek:boolean,xpRules?:XpRules,isSecondaryBlock:boolean,mtpcUsed:number,mtpcCapServer?:number,tutorUsedServer:number,blockTotal:number,
   onLockMode:(mode:'fitb'|'mtpc')=>Promise<'fitb'|'mtpc'|null>,
   onLockQuiz:()=>Promise<{ok:boolean,error?:string}>,
   onStageLockChange:(locked:boolean)=>void,
@@ -832,21 +854,21 @@ function Lesson({item,answer,change,send,busy,lockedMode,quizLockedServer,teachb
         {waitingForModeChoice?<div className="mode-gate" lang="en">
           <div>
             <strong>Choose your answer mode (locked once chosen — no switching!)</strong>
-            <p className="m-0 text-sm text-[#4f6f62]">Higher challenge = double XP! {mtpcCapped?'Multiple Choice 50% cap reached for this block — type your answer for +40 XP!':`MTPC used in block: ${mtpcUsed}/${mtpcCap}`}</p>
+            <p className="m-0 text-sm text-[#4f6f62]">Higher challenge = double XP! {mtpcCapped?'Multiple Choice 50% cap reached for this block — type your answer'+(xpRules?` for +${xpRules.fitb.first} XP!`:'!'):`MTPC used in block: ${mtpcUsed}/${mtpcCap}`}</p>
           </div>
           <div className="mode-grid">
             <button type="button" className="mode-choice-btn" disabled={locking || busy} onClick={()=>void chooseMode('fitb')}>
               <strong>✍️ Fill in the Blank (FITB)</strong>
-              <span>{noLossWeek?'1st try: +40 XP / 0 XP loss · 2nd try: +25 / 0 XP loss':'1st try: +40 XP / −10 XP · 2nd try: +25 / −15'}</span>
+              <span>{xpRules?modeChoiceLine(xpRules.fitb):''}</span>
             </button>
             <button type="button" className="mode-choice-btn" disabled={locking || busy || mtpcCapped} onClick={()=>void chooseMode('mtpc')}>
               <strong>🔘 Multiple Choice (MTPC)</strong>
-              <span>{mtpcCapped?'50% block cap reached':noLossWeek?'1st try: +20 XP / 0 XP loss · 2nd try: +10 / 0 XP loss':'1st try: +20 XP / −5 XP · 2nd try: +10 / −10'}</span>
+              <span>{mtpcCapped?'50% block cap reached':xpRules?modeChoiceLine(xpRules.mtpc):''}</span>
             </button>
           </div>
         </div>:<>
           {!isReflection && effectiveMode && <div className="mode-locked-pill" lang="en">
-            {effectiveMode==='fitb'?(noLossWeek?'🔒 Locked Mode: Fill-in-the-Blank (+40 XP · 0 XP loss Week 1)':'🔒 Locked Mode: Fill-in-the-Blank (+40 / −10 XP)'):(noLossWeek?'🔒 Locked Mode: Multiple Choice (+20 XP · 0 XP loss Week 1)':'🔒 Locked Mode: Multiple Choice (+20 / −5 XP)')}
+            {lockedLine(effectiveMode,xpRules?.[effectiveMode],item.cycle,noLossWeek)}
           </div>}
           {p.kind==='choice' && effectiveMode==='mtpc'?(p.options??[]).map((o,i)=><button className="choice" key={o} aria-pressed={answer===o} disabled={busy} onClick={()=>change(o)}>
             <b>{'ABCDEF'[i]}</b>{o}</button>):
