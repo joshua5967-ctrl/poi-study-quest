@@ -331,6 +331,50 @@ export async function parentArchive(env:Env,r:Request){
   })
 }
 
+// These five needed their list of choices, but some pupils had to type them until the fix went live. Answers from before
+// then were not a fair test, so they count as done but not as right or wrong.
+const LIST_FIXED_AT=Date.parse('2026-12-26T06:11:00Z')/1000   // 2:11pm in Malaysia
+const HIDDEN_LIST=['j_math_01|pb4','s_math_01|wu2','s_bm_01|pb1','s_bm_01|pb2','s_bm_01|qz3']
+
+/** Per-lesson counts for the overview chart, from every saved answer. "First try" is the first ever answer to a question;
+ *  review-day repeats and the review-day question itself are left out. */
+export async function parentProgress(env:Env,r:Request){
+  await verifyParentCookie(env,r)
+  const db=env.DB, t=now(), DAY='(a.submitted_at+28800)/86400', today=Math.floor((t+28800)/86400)
+  const [studentsRes,lessonsRes,firstRes,totalsRes,daysRes]=await Promise.all([
+    stmt(db,'SELECT student_id,login_name FROM students WHERE active=1').all<Row>(),
+    // The newest version of each lesson. One that was withdrawn still counts for a boy who answered it.
+    stmt(db,`SELECT lesson_id,MAX(version) AS version,retired_at,json_extract(public_json,'$.subject') AS subject,
+      (SELECT COUNT(*) FROM json_each(public_json,'$.questions') q WHERE json_extract(q.value,'$.role')<>'retention') AS questions
+      FROM lesson_versions GROUP BY lesson_id`).all<Row>(),
+    stmt(db,`WITH ranked AS (SELECT a.student_id,i.lesson_id,i.question_id,a.correct,a.submitted_at,
+        ROW_NUMBER() OVER (PARTITION BY a.student_id,i.lesson_id,i.question_id ORDER BY a.submitted_at,i.cycle) AS n
+        FROM attempts a JOIN question_instances i USING(instance_id) WHERE i.review_day IS NULL),
+      firsts AS (SELECT *,NOT (submitted_at<? AND lesson_id||'|'||question_id IN (SELECT value FROM json_each(?))) AS fair FROM ranked WHERE n=1)
+      SELECT student_id,lesson_id,COUNT(*) AS done,SUM(fair) AS marked,SUM(fair AND correct) AS right FROM firsts GROUP BY student_id,lesson_id`,
+      LIST_FIXED_AT,JSON.stringify(HIDDEN_LIST)).all<Row>(),
+    stmt(db,`SELECT json_extract(payload_json,'$[1]') AS student_id,json_extract(payload_json,'$[3]') AS lesson_id,COUNT(*) AS answers,
+      SUM(CASE WHEN json_extract(payload_json,'$[2]')>=? THEN json_extract(payload_json,'$[8]') ELSE 0 END) AS xp
+      FROM sheets_sync_outbox WHERE destination='Attempt Archive 2027' GROUP BY 1,2`,xpSince(t)).all<Row>(),
+    stmt(db,`SELECT a.student_id,${DAY} AS day,COUNT(DISTINCT i.lesson_id||'|'||i.question_id) AS questions
+      FROM attempts a JOIN question_instances i USING(instance_id) WHERE a.submitted_at>=? GROUP BY 1,2`,(today-6)*86400-28800).all<Row>()
+  ])
+  const boys=new Map(studentsRes.results.map(s=>[String(s.student_id),String(s.login_name).toLowerCase()]))
+  const key=(x:Row)=>`${boys.get(String(x.student_id))}|${x.lesson_id}`
+  const firsts=new Map(firstRes.results.map(x=>[key(x),x])), totals=new Map(totalsRes.results.map(x=>[key(x),x]))
+  return json({
+    lessons:lessonsRes.results.map(l=>{
+      const lessonId=String(l.lesson_id), student=lessonId.startsWith('s_')?'joseph':'john', k=`${student}|${lessonId}`
+      const f=firsts.get(k), n=totals.get(k), questions=Number(l.questions)||0
+      return {student,lessonId,subject:String(l.subject??''),lifeQuest:lessonId.includes('_life_'),questions,
+        done:Math.min(Number(f?.done)||0,questions),marked:Number(f?.marked)||0,right:Number(f?.right)||0,
+        answers:Number(n?.answers)||0,xp:Number(n?.xp)||0,withdrawn:l.retired_at!=null}
+    }).filter(l=>!l.withdrawn || l.done>0).map(({withdrawn:_,...l})=>l),
+    days:daysRes.results.filter(d=>boys.has(String(d.student_id))).map(d=>({student:boys.get(String(d.student_id)),day:Number(d.day),questions:Number(d.questions)})),
+    today
+  })
+}
+
 export async function parentSaveRewards(env:Env,r:Request,b:Row){
   await verifyParentCookie(env,r)
   shape(b,'studentId milestones')

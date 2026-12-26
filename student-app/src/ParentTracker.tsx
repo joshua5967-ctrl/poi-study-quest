@@ -1,8 +1,10 @@
-import {useEffect,useMemo,useRef,useState} from 'react'
-import Chart from 'chart.js/auto'
+import {useEffect,useMemo,useState} from 'react'
 import {api,ApiError} from './data'
 import {ArchiveTab} from './ArchiveTab'
 import type {ArchiveRow} from './archive'
+import {ProgressBoard} from './ProgressBoard'
+import {percent} from './subjectProgress'
+import type {ProgressData} from './subjectProgress'
 
 type Unit={student:string,lessonId:string,skillId:string,subject:string,title:string,tier:string,questions:number}
 type Mastery={student:string,skillId:string,state:string,updatedAt:number}
@@ -85,6 +87,8 @@ export function ParentTracker(){
   const [statusFilter,setStatusFilter]=useState('all')
   const [archive,setArchive]=useState<{answers:ArchiveRow[],olderLeftOut:boolean}|null>(null)
   const [archiveFailed,setArchiveFailed]=useState(false)
+  const [progress,setProgress]=useState<ProgressData|null>(null)
+  const [progressFailed,setProgressFailed]=useState(false)
 
   const [rewardBoy,setRewardBoy]=useState<'john'|'joseph'>('john')
   const [rewardDrafts,setRewardDrafts]=useState<Record<string,RewardDraft[]>>({})
@@ -97,10 +101,6 @@ export function ParentTracker(){
   const [adjusting,setAdjusting]=useState(false)
   const [adjustMsg,setAdjustMsg]=useState('')
 
-  const subjectCanvasRef=useRef<HTMLCanvasElement|null>(null)
-  const scheduleCanvasRef=useRef<HTMLCanvasElement|null>(null)
-  const subjectChartRef=useRef<Chart|null>(null)
-  const scheduleChartRef=useRef<Chart|null>(null)
 
   async function loadOverview(silent=false){
     if(!silent) setBusy(true)
@@ -129,15 +129,19 @@ export function ParentTracker(){
   }
 
   useEffect(()=>{void loadOverview()},[])
-  // The archive has its own request, sent when its tab is open and again after each refresh.
+  // The archive and the overview chart have their own requests, sent when their tab is open and again after each refresh.
   const fetchedAt=data?.fetchedAt
   useEffect(()=>{
-    if(!authed){setArchive(null);return}
-    if(tab!=='archive') return
+    if(!authed){setArchive(null);setProgress(null);return}
+    if(tab!=='archive' && tab!=='overview') return
     let stale=false
-    api<{answers:ArchiveRow[],olderLeftOut:boolean}>('parent/archive').then(
-      res=>{if(!stale){setArchive(res);setArchiveFailed(false)}},
-      err=>{if(stale) return;if(err instanceof ApiError && err.status===401){setAuthed(false);setData(null)}else setArchiveFailed(true)}
+    const failed=tab==='archive'?setArchiveFailed:setProgressFailed
+    const load=tab==='archive'
+      ?api<{answers:ArchiveRow[],olderLeftOut:boolean}>('parent/archive').then(res=>{if(!stale) setArchive(res)})
+      :api<ProgressData>('parent/progress').then(res=>{if(!stale) setProgress(res)})
+    load.then(
+      ()=>{if(!stale) failed(false)},
+      err=>{if(stale) return;if(err instanceof ApiError && err.status===401){setAuthed(false);setData(null)}else failed(true)}
     )
     return ()=>{stale=true}
   },[authed,tab,fetchedAt])
@@ -235,22 +239,18 @@ export function ParentTracker(){
     return student==='all'?list:list.filter(a=>a.student===student)
   },[data,student])
 
+  // Every saved answer counts here, not only the newest ones the other tabs load.
   const unitRows=useMemo(()=>{
     return filteredUnits.map(u=>{
-      const atts=filteredAttempts.filter(a=>a.lessonId===u.lessonId)
-      const first=atts.filter(a=>a.cycle===0)
-      const firstOk=first.filter(a=>a.correct).length
-      const acc=first.length?Math.round((firstOk/first.length)*100):null
-      const xp=atts.reduce((s,a)=>s+(a.ts>=(data?.xpCountsFrom??0)?a.xp:0),0)
+      const p=progress?.lessons.find(l=>l.student===u.student && l.lessonId===u.lessonId)
       const state=masteryMap.get(u.student+':'+u.skillId)?.state??'new'
-      return {...u,atts:atts.length,acc,xp,state}
+      return {...u,acc:p && !p.lifeQuest?percent(p.right,p.marked):null,xp:p?.xp??null,state}
     })
-  },[filteredUnits,filteredAttempts,masteryMap,data])
+  },[filteredUnits,progress,masteryMap])
 
   const kpis=useMemo(()=>{
-    const first=filteredAttempts.filter(a=>a.cycle===0)
-    const firstOk=first.filter(a=>a.correct).length
-    const acc=first.length?((firstOk/first.length)*100).toFixed(1)+'%':'0.0%'
+    const mine=(progress?.lessons??[]).filter(l=>student==='all'||l.student===student), sum=(f:(l:typeof mine[number])=>number)=>mine.reduce((n,l)=>n+f(l),0)
+    const p=percent(sum(l=>l.lifeQuest?0:l.right),sum(l=>l.lifeQuest?0:l.marked)), acc=p===null?'—':p+'%'
     const gs=data?.gameStates??{}
     const xp=student==='all'
       ?(Number(gs.john?.xpTotal??0)+Number(gs.joseph?.xpTotal??0))
@@ -260,51 +260,8 @@ export function ParentTracker(){
     const totalQs=filteredUnits.reduce((s,u)=>s+u.questions,0)
     const totalSynced=(data?.outbox??[]).reduce((s,o)=>s+Number(o.sent||0),0)
     const totalOutbox=(data?.outbox??[]).reduce((s,o)=>s+Number(o.total||0),0)
-    return {units:filteredUnits.length,totalQs,activeMastery,acc,xp,attempts:filteredAttempts.length,overdue,totalSynced,totalOutbox}
-  },[filteredAttempts,filteredUnits,unitRows,data,student])
-
-  useEffect(()=>{
-    if(!authed || !data || tab!=='overview') return
-    if(subjectCanvasRef.current){
-      subjectChartRef.current?.destroy()
-      const bySubj=new Map<string,{mapped:number,active:number}>()
-      for(const u of unitRows){
-        const k=u.subject.replace(/ \(Week [AB]\)/,'').replace(/ \(Sat\)| \(Sun\)/,'')
-        const cur=bySubj.get(k)??{mapped:0,active:0}
-        cur.mapped+=1
-        if(u.atts>0) cur.active+=1
-        bySubj.set(k,cur)
-      }
-      const labels=[...bySubj.keys()]
-      subjectChartRef.current=new Chart(subjectCanvasRef.current,{
-        type:'bar',
-        data:{
-          labels,
-          datasets:[
-            {label:'Mapped Live Units',data:labels.map(l=>bySubj.get(l)!.mapped),backgroundColor:'#9bc4b1',borderRadius:6},
-            {label:'Units With Live Attempts',data:labels.map(l=>bySubj.get(l)!.active),backgroundColor:'#165747',borderRadius:6}
-          ]
-        },
-        options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,scales:{x:{beginAtZero:true,ticks:{stepSize:1}}},plugins:{legend:{position:'bottom'}}}
-      })
-    }
-    if(scheduleCanvasRef.current){
-      scheduleChartRef.current?.destroy()
-      scheduleChartRef.current=new Chart(scheduleCanvasRef.current,{
-        type:'bar',
-        data:{
-          labels:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
-          datasets:[
-            {label:'Block 1: Prime (45m)',data:[45,45,45,45,45,0,0],backgroundColor:'#165747',borderRadius:6},
-            {label:'Block 2: Secondary MCQ (45m)',data:[45,45,45,45,45,0,0],backgroundColor:'#d98a2b',borderRadius:6},
-            {label:'Weekend Life Quest (60m)',data:[0,0,0,0,0,60,60],backgroundColor:'#3c7a89',borderRadius:6}
-          ]
-        },
-        options:{responsive:true,maintainAspectRatio:false,scales:{x:{stacked:true},y:{stacked:true,beginAtZero:true,max:100,title:{display:true,text:'Minutes / Day'}}},plugins:{legend:{position:'bottom'}}}
-      })
-    }
-    return ()=>{subjectChartRef.current?.destroy();scheduleChartRef.current?.destroy()}
-  },[authed,data,tab,unitRows])
+    return {units:filteredUnits.length,totalQs,activeMastery,acc,xp,attempts:progress?sum(l=>l.answers).toLocaleString():'…',overdue,totalSynced,totalOutbox}
+  },[progress,filteredUnits,unitRows,data,student])
 
   function downloadCsv(){
     const header='Attempt_ID,Student,Submitted_At_Epoch,Lesson_ID,Lesson_Version,Question_ID,Cycle,Correct,XP_Delta,Reflection_Text'
@@ -701,12 +658,12 @@ export function ParentTracker(){
           <div className="bg-[#fffdf6] border border-[#d6e2d8] rounded-2xl p-4 shadow-sm">
             <div className="text-xs font-bold uppercase text-[#58786c]">1st-Try Accuracy</div>
             <div className="text-3xl font-extrabold text-[#143930] mt-1">{kpis.acc}</div>
-            <div className="text-xs text-[#58786c] mt-1">Cycle 0 diagnostic</div>
+            <div className="text-xs text-[#58786c] mt-1">Right on the first try</div>
           </div>
           <div className="bg-[#fffdf6] border border-[#d6e2d8] rounded-2xl p-4 shadow-sm">
             <div className="text-xs font-bold uppercase text-[#58786c]">Net Total XP</div>
             <div className="text-3xl font-extrabold text-[#d98a2b] mt-1">{kpis.xp.toLocaleString()}</div>
-            <div className="text-xs text-[#58786c] mt-1">{kpis.attempts} live attempts{data?.xpCountsFrom?' · XP counted since 28 Dec':''}</div>
+            <div className="text-xs text-[#58786c] mt-1">{kpis.attempts} answers{data?.xpCountsFrom?' · XP counted since 28 Dec':''}</div>
           </div>
           <div className="bg-[#fffdf6] border border-[#d6e2d8] rounded-2xl p-4 shadow-sm col-span-2 md:col-span-1">
             <div className="text-xs font-bold uppercase text-[#58786c]">Overdue Reviews</div>
@@ -715,16 +672,7 @@ export function ParentTracker(){
           </div>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-6">
-          <div className="bg-[#fffdf6] border border-[#d6e2d8] rounded-2xl p-5 shadow-sm">
-            <h2 className="text-base font-bold text-[#143930] mb-3">Live Unit Activity by Subject</h2>
-            <div className="h-64"><canvas ref={subjectCanvasRef}/></div>
-          </div>
-          <div className="bg-[#fffdf6] border border-[#d6e2d8] rounded-2xl p-5 shadow-sm">
-            <h2 className="text-base font-bold text-[#143930] mb-3">Weekly Study Rhythm (Mon–Sun)</h2>
-            <div className="h-64"><canvas ref={scheduleCanvasRef}/></div>
-          </div>
-        </div>
+        <ProgressBoard data={progress} failed={progressFailed} students={student==='all'?['john','joseph']:[student]}/>
 
         <div className="bg-[#fffdf6] border border-[#d6e2d8] rounded-2xl p-5 shadow-sm space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
@@ -765,7 +713,7 @@ export function ParentTracker(){
                     <td className="py-2.5 px-3 text-xs font-semibold">{u.tier}</td>
                     <td className="py-2.5 px-3"><span className={`inline-flex px-2.5 py-0.5 rounded-full text-xs font-bold border ${BADGE_STYLE[u.state]??BADGE_STYLE.new}`}>{u.state}</span></td>
                     <td className="py-2.5 px-3 text-right font-semibold">{u.acc===null?'—':u.acc+'%'}</td>
-                    <td className="py-2.5 pl-3 text-right font-bold text-[#165747]">{u.xp}</td>
+                    <td className="py-2.5 pl-3 text-right font-bold text-[#165747]">{u.xp??'…'}</td>
                   </tr>
                 ))}
               </tbody>

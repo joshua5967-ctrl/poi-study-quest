@@ -3872,3 +3872,67 @@ test('archive tab: the page puts the question above the answer, opens only the n
   assert.match(list,/Try \{r\.cycle\+1\}/);assert.doesNotMatch(list,/r\.answer/)
   assert.doesNotMatch(src,/questionId|lessonId|Cycle/)
 })
+
+// Parent Overview: progress by subject, from every saved answer.
+const MYT=x=>Math.floor(Date.parse(x+'+08:00')/1000)
+function saved(f){
+  f.sql.exec('PRAGMA foreign_keys=OFF')
+  const ids=Object.fromEntries(['john','joseph'].map(n=>[n,f.get('SELECT student_id i FROM students WHERE login_name=?',n).i])); let n=0
+  return (lesson,question,at,correct,{cycle=0,review=null,xp=10}={})=>{
+    const id='s'+n++, who=ids[lesson.startsWith('s_')?'joseph':'john']
+    f.sql.prepare('INSERT INTO question_instances VALUES(?,?,?,1,?,?,?,?,?,?,?,?,?)').run(id,who,lesson,'skill',question,cycle?'v'+cycle:null,cycle,cycle?'before-'+id:null,review,at,at+86400,at)
+    f.sql.prepare("INSERT INTO attempts VALUES(?,?,?,'h',?,'{}',?)").run(id,who,id,+correct,at)
+    f.sql.prepare("INSERT INTO sheets_sync_outbox(attempt_id,destination,payload_json,available_at) VALUES(?,'Attempt Archive 2027',?,1)").run(id,JSON.stringify([id,who,at,lesson,1,question,cycle,correct,xp]))
+  }
+}
+const core=id=>pairs.find(x=>x.l.lessonId===id).l.questions.filter(q=>q.role!=='retention').map(q=>q.questionId)
+test('progress chart: first try means the first ever answer, over more than 200 answers, without review-day repeats',async t=>{
+  const f=fixture(t), add=saved(f), at=MYT('2026-12-23T10:00:00'), qs=core('j_sci_01'), review=pairs.find(x=>x.l.lessonId==='j_sci_01').l.questions.find(q=>q.role==='retention').questionId
+  // 15 right at once; 8 wrong first, then right on a later try and again on a later day.
+  qs.forEach((q,i)=>{add('j_sci_01',q,at+i*60,i<15);if(i>=15){add('j_sci_01',q,at+i*60+30,true,{cycle:1});add('j_sci_01',q,at+90000+i,true)}})
+  add('j_sci_01',review,at+300000,false,{review:3})
+  for(let i=0;i<250;i++) add('j_eng_01',core('j_eng_01')[i%12],at+400000+i,true)
+  const p=await parentGet(f.env,'parent/progress'), sci=p.lessons.find(l=>l.lessonId==='j_sci_01'), eng=p.lessons.find(l=>l.lessonId==='j_eng_01')
+  assert.deepEqual([sci.student,sci.subject,sci.questions,sci.done,sci.marked,sci.right,sci.answers,sci.xp],['john','Science',23,23,23,15,40,400])
+  assert.deepEqual([eng.done,eng.marked,eng.right,eng.answers],[12,12,12,250])
+  assert.deepEqual(Object.keys(sci).sort(),['answers','done','lessonId','lifeQuest','marked','questions','right','student','subject','xp'])
+})
+test('progress chart: the five hidden-list questions are left out only when first answered before the fix went live',async t=>{
+  const f=fixture(t), add=saved(f)
+  for(const q of ['pb1','pb2','qz3']) add('s_bm_01',q,MYT('2026-12-26T14:10:59'),false)
+  add('s_bm_01','pb3',MYT('2026-12-24T10:00:00'),false)
+  add('s_math_01','wu2',MYT('2026-12-26T14:11:00'),false)
+  add('j_math_01','pb4',MYT('2026-12-23T10:00:00'),true);add('j_math_01','pb4',MYT('2026-12-27T10:00:00'),true)
+  const p=await parentGet(f.env,'parent/progress'), of=id=>{const l=p.lessons.find(x=>x.lessonId===id);return [l.done,l.marked,l.right]}
+  assert.deepEqual([of('s_bm_01'),of('s_math_01'),of('j_math_01')],[[4,1,0],[1,1,0],[1,0,0]])
+})
+test('progress chart: answers per day use Malaysian days, count a question once a day, and cover seven days',async t=>{
+  const f=fixture(t), add=saved(f), {lastSevenDays}=await import('../student-app/src/subjectProgress.ts')
+  t.mock.method(Date,'now',()=>MYT('2026-12-27T00:30:00')*1000)
+  add('j_sci_01','a',MYT('2026-12-26T23:59:00'),false);add('j_sci_01','a',MYT('2026-12-26T23:59:30'),true,{cycle:1});add('j_sci_01','b',MYT('2026-12-27T00:10:00'),true)
+  add('j_sci_01','c',MYT('2026-12-21T00:00:00'),true);add('j_sci_01','d',MYT('2026-12-20T23:59:59'),true)
+  const days=lastSevenDays(await parentGet(f.env,'parent/progress'),'john')
+  assert.deepEqual(days.map(d=>[d.label,d.date,d.questions]),[['Mon','21 Dec',1],['Tue','22 Dec',0],['Wed','23 Dec',0],['Thu','24 Dec',0],['Fri','25 Dec',0],['Sat','26 Dec',1],['Today','27 Dec',1]])
+})
+test('progress chart: status limits, empty subjects, order and the summary line',async t=>{
+  const {statusOf,subjectRows,summaryLine,lifeQuestDone}=await import('../student-app/src/subjectProgress.ts')
+  for(const [right,marked,want] of [[8,10,'strong'],[79,100,'track'],[159,200,'strong'],[5,10,'track'],[49,100,'help'],[0,10,'help'],[9,9,'early'],[0,1,'early']]) assert.equal(statusOf(right,marked),want,`${right}/${marked}`)
+  assert.equal(statusOf(0,0),'none');assert.equal(statusOf(0,0,3),'early')
+  const l=(lessonId,subject,done,marked,right,student='john')=>({student,lessonId,subject,lifeQuest:lessonId.includes('_life_'),questions:23,done,marked,right,answers:done,xp:0})
+  const lessons=[l('a1','Science',23,23,20),l('b1','Moral',0,0,0),l('c1','English',8,8,8),l('d1','Maths',20,17,8),l('d2','Maths',0,0,0),l('e1','Chinese',23,20,12),l('e2','Chinese',5,5,4),l('j_life_1','Life Quest',6,6,6),l('z','RBT',23,23,23,'joseph')]
+  const rows=subjectRows(lessons,'john')
+  assert.deepEqual(rows.map(r=>[r.subject,r.pct,r.status,r.done,r.questions]),[['Maths',47,'help',20,23],['Chinese',64,'track',28,46],['Science',87,'strong',23,23],['English',null,'early',8,23],['Moral',null,'none',0,0]])
+  assert.equal(summaryLine(rows),'1 strong, 1 on track, 1 needs help · 1 too early to say · 1 not started')
+  assert.equal(summaryLine(subjectRows(lessons,'joseph')),'1 strong, 0 on track, 0 need help')
+  assert.deepEqual(lifeQuestDone(lessons,'john'),{done:6,questions:23})
+  // Every subject of a boy who has not started yet is listed, and nothing breaks.
+  const fresh=await parentGet(fixture(t).env,'parent/progress')
+  assert.ok(subjectRows(fresh.lessons,'john').length>=8 && subjectRows(fresh.lessons,'john').every(r=>r.status==='none'))
+})
+test('progress chart: only a signed-in parent can read it, and the old charts are gone',async t=>{
+  const {env}=fixture(t), url=origin+'/api/parent/progress'
+  assert.equal((await worker.fetch(new Request(url),env)).status,401)
+  assert.equal((await worker.fetch(new Request(url,{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:'{}'}),env)).status,405)
+  const src=readFileSync(new URL('../student-app/src/ParentTracker.tsx',import.meta.url),'utf8')
+  assert.match(src,/<ProgressBoard /);assert.doesNotMatch(src,/Live Unit Activity|Weekly Study Rhythm|chart\.js/)
+})
