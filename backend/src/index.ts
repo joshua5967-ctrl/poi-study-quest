@@ -6,7 +6,7 @@ import {daily,demoLessons,summary} from './lessons.ts'
 import {lockMode,lockQuiz,reportFraud,updateLiveState} from './game.ts'
 import {readingExample,submitTeachback,tutorHelp} from './ai.ts'
 import {libraryFor} from './library.ts'
-import {parentAdjustXp,parentArchive,parentLogin,parentLogout,parentOverview,parentSaveRewards,verifyParentCookie} from './parent.ts'
+import {parentAdjustXp,parentArchive,parentLogin,parentLogout,parentOverview,parentProgress,parentSaveRewards,verifyParentCookie} from './parent.ts'
 import {parentResolveTechLog,reportTechIssue,safeSkipQuestion} from './support.ts'
 import {submit} from './grading.ts'
 import {sync} from './sync.ts'
@@ -30,14 +30,14 @@ async function read(r:Request):Promise<Row>{
   }catch {}
   fail(400,'INVALID_REQUEST')
 }
-const routes=['/api/auth/login','/api/session/daily','/api/attempt/submit','/api/dashboard/summary','/api/sync/sheets','/api/auth/logout','/api/demo/lessons','/api/library/reference','/api/parent/login','/api/parent/logout','/api/parent/overview','/api/attempt/mode','/api/attempt/fraud','/api/parent/rewards','/api/parent/penalty','/api/tutor/help','/api/session/live','/api/support/report','/api/support/safe-skip','/api/parent/tech-resolve','/api/session/lock-quiz','/api/tutor/teachback','/api/tutor/reading-example','/api/parent/archive']
+const routes=['/api/auth/login','/api/session/daily','/api/attempt/submit','/api/dashboard/summary','/api/sync/sheets','/api/auth/logout','/api/demo/lessons','/api/library/reference','/api/parent/login','/api/parent/logout','/api/parent/overview','/api/attempt/mode','/api/attempt/fraud','/api/parent/rewards','/api/parent/penalty','/api/tutor/help','/api/session/live','/api/support/report','/api/support/safe-skip','/api/parent/tech-resolve','/api/session/lock-quiz','/api/tutor/teachback','/api/tutor/reading-example','/api/parent/archive','/api/parent/progress']
 async function handle(r:Request,env:Env){
   const url=new URL(r.url), route=routes.indexOf(url.pathname)
   const local=env.LOCAL_DEMO==='true' && ['localhost','127.0.0.1'].includes(url.hostname)
   if(!local && (url.protocol!=='https:' || url.origin!==env.APP_ORIGIN)) fail(403,'FORBIDDEN')
   if(r.url.includes('?')) fail(400,'INVALID_REQUEST')
   if(route<0 || (route===6 && env.ALLOW_DEMO_PREVIEW!=='true')) fail(404,'NOT_FOUND')
-  const Allow=(route===3 || route===6 || route===7 || route===10 || route===23)?'GET':'POST'
+  const Allow=(route===3 || route===6 || route===7 || route===10 || route===23 || route===24)?'GET':'POST'
   if(r.method!==Allow) fail(405,'METHOD_NOT_ALLOWED',{Allow})
   const origin=r.headers.get('Origin')
   if(route===6){
@@ -62,6 +62,7 @@ async function handle(r:Request,env:Env){
   }
   if(route===10) return parentOverview(env,r)
   if(route===23) return parentArchive(env,r)
+  if(route===24) return parentProgress(env,r)
   if(route===13) return parentSaveRewards(env,r,await read(r))
   if(route===14) return parentAdjustXp(env,r,await read(r))
   if(route===19) return parentResolveTechLog(env,r,await read(r))
