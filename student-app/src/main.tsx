@@ -168,6 +168,23 @@ function BrainBreak({completedSubject,nextSubject,onContinue}:{
   </section>
 }
 
+/** The coach's reply, right above the button the pupil just pressed. The box is always there, so screen readers announce
+ *  each reply; every reply is numbered, so the same words coming back still look new, even without motion. */
+export type CoachReply={text:string,id:number,count:number,instanceId:string}
+function CoachNote({note,still}:{note:CoachReply|null,still:boolean}){
+  const box=useRef<HTMLDivElement>(null)
+  useEffect(()=>{
+    if(note) box.current?.scrollIntoView({block:'center',behavior:still?'auto':'smooth'})
+  },[note?.id])
+  return <div ref={box} role="status" aria-live="polite" aria-atomic="true" lang="en">
+    {note && <motion.div key={note.id} className="notice feedback-try coach-note"
+      initial={still?false:{x:-10}} animate={{x:0}} transition={still?{duration:0}:{type:'spring',stiffness:280,damping:14}}>
+      <strong>💬 Coach reply {note.count}:</strong> {note.text}
+      <small>Your answer is still here. Add a little more, then press the button again. No XP lost.</small>
+    </motion.div>}
+  </div>
+}
+
 function GameRulesBar({summary}:{summary?:Summary}){
   const streak=summary?.streak??0
   const nextBonus=summary?.nextStreakBonusPct??0
@@ -229,6 +246,7 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
   const [summary,setSummary]=useState<Summary>(),[history,setHistory]=useState<Summary[]>([])
   const [item,setItem]=useState<Item|null>(),[blocks,setBlocks]=useState<BlockProgress[]>([]),[schedule,setSchedule]=useState<ScheduleSummary>(),[answer,setAnswer]=useState('')
   const [feedback,setFeedback]=useState<{text:string,ok:boolean,id:number,reduced:boolean}|null>(null),[status,setStatus]=useState('Loading your lesson…')
+  const [coachReply,setCoachReply]=useState<CoachReply|null>(null)
   const [fraudBanner,setFraudBanner]=useState<{message:string,severe:boolean}|null>(null)
   const [modeLocks,setModeLocks]=useState<Record<string,'fitb'|'mtpc'>>({})
   const [quizLockedByInst,setQuizLockedByInst]=useState<Record<string,boolean>>({})
@@ -360,12 +378,11 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
         }
         if(receipt.reflectionCoaching){
           keptForTypo=true
-          setFeedback({
-            ok:false,
-            id:Date.now(),
-            reduced:lessonReduced.current,
-            text:'💬 Gemini Coach: '+(receipt.next.text??'Tell me a bit more and explain why!')+' (0 XP lost — revise your answer to earn XP!)'
-          })
+          setFeedback(null)
+          setCoachReply(prev=>({
+            text:receipt.next.text??'Tell me a bit more and explain why!',id:Date.now(),instanceId:a.instanceId,
+            count:prev?.instanceId===a.instanceId?prev.count+1:1
+          }))
           continue
         }
         setItem(undefined)
@@ -568,6 +585,8 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
             teachbackPassedServer={!!teachbackByLesson[item.lesson.lessonId]}
             noLossWeek={!!summary?.softLaunchNoLoss}
             xpRules={summary?.xpRules}
+            coachReply={coachReply?.instanceId===item.instanceId?coachReply:null}
+            still={!!(reducedMotion || item.lesson.ui.motion==='reduced')}
             isSecondaryBlock={isSecondaryBlock}
             mtpcUsed={mtpcByLesson[item.lesson.lessonId]??0}
             mtpcCapServer={mtpcCapByLesson[item.lesson.lessonId]}
@@ -591,9 +610,9 @@ function Study({user:{id,name},leave}:{user:Profile,leave:(msg:string)=>void}){
   </main>
 }
 
-function Lesson({item,answer,change,send,busy,lockedMode,quizLockedServer,teachbackPassedServer,noLossWeek,xpRules,isSecondaryBlock,mtpcUsed,mtpcCapServer,tutorUsedServer,blockTotal,onLockMode,onLockQuiz,onStageLockChange,onFraudSignal,onAskTutor,onTeachback,onReadingExample,onLiveSync,onOpenLibrary}:{
+function Lesson({item,answer,change,send,busy,lockedMode,quizLockedServer,teachbackPassedServer,noLossWeek,xpRules,coachReply,still,isSecondaryBlock,mtpcUsed,mtpcCapServer,tutorUsedServer,blockTotal,onLockMode,onLockQuiz,onStageLockChange,onFraudSignal,onAskTutor,onTeachback,onReadingExample,onLiveSync,onOpenLibrary}:{
   item:Item,answer:string,change:(s:string)=>void,send:()=>void,busy:boolean,
-  lockedMode:'fitb'|'mtpc'|null,quizLockedServer:boolean,teachbackPassedServer:boolean,noLossWeek:boolean,xpRules?:XpRules,isSecondaryBlock:boolean,mtpcUsed:number,mtpcCapServer?:number,tutorUsedServer:number,blockTotal:number,
+  lockedMode:'fitb'|'mtpc'|null,quizLockedServer:boolean,teachbackPassedServer:boolean,noLossWeek:boolean,xpRules?:XpRules,coachReply:CoachReply|null,still:boolean,isSecondaryBlock:boolean,mtpcUsed:number,mtpcCapServer?:number,tutorUsedServer:number,blockTotal:number,
   onLockMode:(mode:'fitb'|'mtpc')=>Promise<'fitb'|'mtpc'|null>,
   onLockQuiz:()=>Promise<{ok:boolean,error?:string}>,
   onStageLockChange:(locked:boolean)=>void,
@@ -918,10 +937,11 @@ function Lesson({item,answer,change,send,busy,lockedMode,quizLockedServer,teachb
       {!tbUnlocked && <small className="text-[#5a370a]">Complete the 1-sentence check above to unlock the quiz.</small>}
       {lockQuizError && <small className="text-[#9b1c1c] font-bold" role="alert">{lockQuizError}</small>}
     </div>}
+    {isReflection && onQuestionStep && <CoachNote note={coachReply} still={still}/>}
     {!showingRescue && <div className="flex gap-3 justify-end">
       {step>0 && !onQuestionStep && !quizLocked && <button disabled={busy} onClick={()=>{setConfirmStart(false);setStep(step-1)}}>Back</button>}
       {step<total?(!confirmStart && <button className="primary" onClick={()=>{if(step+1===total) setConfirmStart(true); else setStep(step+1)}}>{step+1===total?(needsTeachback?'I understand — Try Book-Closed Teach-Back':'I understand — Ready for Quiz'):'Continue'} →</button>):
-        <button className="primary" disabled={busy || waitingForModeChoice || !zhReady || !answerReady} onClick={handleCheck}>{isReflection?'Share my thoughts →':'Check answer'}</button>}
+        <button className="primary" disabled={busy || waitingForModeChoice || !zhReady || !answerReady} onClick={handleCheck}>{isReflection?(busy?'Sending…':'Share my thoughts →'):'Check answer'}</button>}
     </div>}
   </section>
 }
