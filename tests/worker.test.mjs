@@ -3794,3 +3794,81 @@ test('reflection review: the harm check does not trip over the words in the less
   const start=Date.now(); for(const x of ['don\u2019t '.repeat(200),'not to '.repeat(120),'不'.repeat(500),'a'.repeat(500),'or '.repeat(160)+'steal']) isHarmful(x)
   assert.ok(Date.now()-start<300,'a strange long answer is checked quickly')
 })
+
+// Parent page, archive tab: the question above each own-words answer, and a tidy list.
+async function parentGet(env,path){
+  env.PARENT_PASSCODE='445566'
+  const log=await worker.fetch(new Request(origin+'/api/parent/login',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify({passcode:'445566'})}),env)
+  const res=await worker.fetch(new Request(origin+'/api/'+path,{headers:{Cookie:log.headers.get('Set-Cookie').split(';')[0]}}),env)
+  assert.equal(res.status,200,path)
+  return res.json()
+}
+test('archive tab: each Life Quest answer comes with the question he saw, also after that lesson version is retired',async t=>{
+  const f=reflection(t), said='I would save half in a jar because I want a book, for example one about planes'
+  const asked=pairs.find(x=>x.l.lessonId==='j_life_sat_01').l
+  assert.equal((await f.say(said)).correct,true)
+  // A newer version with other wording replaces the lesson he answered.
+  f.sql.exec("UPDATE lesson_versions SET retired_at=1 WHERE lesson_id='j_life_sat_01'")
+  f.sql.exec(`INSERT INTO lesson_versions SELECT lesson_id,version+1,skill_id,json_set(public_json,'$.questions',json('[]'),'$.title','New title'),private_json,published_at,NULL FROM lesson_versions WHERE lesson_id='j_life_sat_01'`)
+  const {answers,olderLeftOut}=await parentGet(f.env,'parent/archive')
+  assert.equal(answers.length,1); assert.equal(olderLeftOut,false)
+  assert.deepEqual([answers[0].student,answers[0].ownWords,answers[0].answer,answers[0].questionText,answers[0].lessonTitle],
+    ['john',true,said,asked.questions.find(q=>q.questionId==='q2_prac').prompt.text,asked.title])
+})
+test('archive tab: a second or third try shows its own question, and nothing private is sent',async t=>{
+  const f=fixture(t), {l,p}=pairs.find(x=>x.l.lessonId==='j_math_01')
+  const put=f.sql.prepare("INSERT INTO sheets_sync_outbox(attempt_id,destination,payload_json,available_at) VALUES(?,'Attempt Archive 2027',?,1)")
+  f.sql.exec('PRAGMA foreign_keys=OFF')
+  const john=f.get("SELECT * FROM students WHERE login_name='john'").student_id
+  let n=0
+  for(const q of p.questions) for(const cycle of [0,1,2]) if(!cycle||q.retryVariants[cycle-1]) put.run('a'+n++,JSON.stringify(['a'+n,john,SATURDAY+n,l.lessonId,l.version,q.questionId,cycle,cycle===2,5]))
+  put.run('gone',JSON.stringify(['gone',john,SATURDAY,'j_old_99',3,'q1',0,true,10]))
+  const {answers}=await parentGet(f.env,'parent/archive')
+  assert.equal(answers.length,n+1)
+  const want=[]
+  for(const q of p.questions) want.push([1,l.questions.find(x=>x.questionId===q.questionId).prompt.text],...q.retryVariants.map((v,i)=>[i+2,v.prompt.text]))
+  assert.deepEqual(answers.filter(a=>a.lessonId===l.lessonId).map(a=>[a.cycle+1,a.questionText]).sort(),want.sort())
+  assert.equal(answers.find(a=>a.lessonId==='j_old_99').questionText,'','a lesson that is gone does not break the page')
+  // Exactly these fields, for every answer: no accepted answers, notes, hints or options.
+  for(const a of answers) assert.deepEqual(Object.keys(a).sort(),['answer','attemptId','correct','cycle','lessonId','lessonTitle','ownWords','questionText','student','subject','ts','xp'])
+  assert.doesNotMatch(JSON.stringify(answers),/acceptedAnswers|tutorNote|misconception|rescueCards|rationale|"options"/)
+})
+test('archive tab: Life Quest answers stay however many other answers follow, and a part-loaded day is left out',async t=>{
+  const f=reflection(t), {ARCHIVE_ANSWERS}=await import('../backend/src/parent.ts')
+  await f.say('I would save half in a jar because I want a book, for example one about planes')
+  f.sql.exec('PRAGMA foreign_keys=OFF')
+  const put=f.sql.prepare("INSERT INTO sheets_sync_outbox(attempt_id,destination,payload_json,available_at) VALUES(?,'Attempt Archive 2027',?,1)"), john=f.me().student_id
+  const add=(day,count)=>{for(let i=0;i<count;i++) put.run(`d${day}-${i}`,JSON.stringify([`d${day}-${i}`,john,SATURDAY+day*86400+i,'j_math_01',1,'q1_diag',0,true,10]))}
+  add(1,250)
+  assert.equal((await parentGet(f.env,'parent/archive')).answers.filter(a=>a.ownWords).length,1)
+  add(2,ARCHIVE_ANSWERS-100)
+  const {answers,olderLeftOut}=await parentGet(f.env,'parent/archive')
+  assert.equal(olderLeftOut,true)
+  assert.equal(answers.filter(a=>a.ownWords).length,1)
+  assert.equal(answers.filter(a=>!a.ownWords).length,ARCHIVE_ANSWERS-100,'only whole days are listed')
+})
+test('archive tab: only a signed-in parent can read it, and only by GET',async t=>{
+  const {env}=fixture(t), url=origin+'/api/parent/archive'
+  assert.equal((await worker.fetch(new Request(url),env)).status,401)
+  assert.equal((await worker.fetch(new Request(url,{headers:{Cookie:'__Host-poi-parent=9999999999.'+'a'.repeat(16)+'.'+'b'.repeat(64)}}),env)).status,401)
+  assert.equal((await worker.fetch(new Request(url,{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:'{}'}),env)).status,405)
+})
+test('archive tab: answers are grouped by Malaysian day, then boy and lesson, with plain counts and a search that reads the question',async()=>{
+  const {groupByDay,groupSummary,matchesSearch}=await import('../student-app/src/archive.ts')
+  const at=x=>Date.parse(x)/1000, row=(ts,extra={})=>({attemptId:String(ts),student:'john',ts:at(ts),lessonId:'j_math_01',subject:'Mathematics',lessonTitle:'Big numbers',questionText:'What is 5 + 7?',cycle:0,correct:true,xp:10,ownWords:false,answer:'',...extra})
+  const rows=[row('2026-12-25T15:59:00Z'),row('2026-12-25T16:01:00Z',{correct:false}),row('2026-12-25T16:02:00Z',{cycle:1}),row('2026-12-25T16:03:00Z',{ownWords:true,answer:'I added the ones first'}),
+    row('2026-12-26T02:00:00Z',{student:'joseph',lessonId:'s_life_sat_01',subject:'Life Quest',lessonTitle:'Money',ownWords:true,answer:'Save it',questionText:'What would you do with RM50?'})]
+  const days=groupByDay(rows)
+  assert.deepEqual(days.map(d=>[d.label.replace(',',''),d.answers,d.groups.length]),[['Saturday 26 December 2026',4,2],['Friday 25 December 2026',1,1]])
+  assert.deepEqual(days[0].groups.map(g=>[g.student,g.lifeQuest,groupSummary(g)]),[['joseph',true,'1 in own words'],['john',false,'3 answers · 0 right first try · 1 in own words']])
+  assert.deepEqual(days[0].groups[1].rows.map(r=>r.ts),rows.slice(1,4).map(r=>r.ts),'in the order he answered')
+  for(const [q,n] of [['',5],['rm50',1],['joseph money',1],['5 + 7',4],['ones first',1],['zebra',0]]) assert.equal(rows.filter(r=>matchesSearch(r,q)).length,n,q)
+})
+test('archive tab: the page puts the question above the answer, opens only the newest day, and shows no codes',()=>{
+  const src=readFileSync(new URL('../student-app/src/ArchiveTab.tsx',import.meta.url),'utf8')
+  const own=src.slice(src.indexOf('ownDays.map'),src.indexOf('All answers (')), list=src.slice(src.indexOf('listDays.map'))
+  assert.ok(own.indexOf('r.questionText')>0 && own.indexOf('r.questionText')<own.indexOf('{r.answer}'))
+  assert.match(own,/open=\{searching\|\|i===0\}/);assert.match(list,/open=\{searching\|\|i===0\}/);assert.match(list,/open=\{searching\} className="archive-lesson"/)
+  assert.match(list,/Try \{r\.cycle\+1\}/);assert.doesNotMatch(list,/r\.answer/)
+  assert.doesNotMatch(src,/questionId|lessonId|Cycle/)
+})

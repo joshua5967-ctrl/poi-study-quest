@@ -1,6 +1,8 @@
 import {useEffect,useMemo,useRef,useState} from 'react'
 import Chart from 'chart.js/auto'
 import {api,ApiError} from './data'
+import {ArchiveTab} from './ArchiveTab'
+import type {ArchiveRow} from './archive'
 
 type Unit={student:string,lessonId:string,skillId:string,subject:string,title:string,tier:string,questions:number}
 type Mastery={student:string,skillId:string,state:string,updatedAt:number}
@@ -81,8 +83,8 @@ export function ParentTracker(){
   const [weekMode,setWeekMode]=useState<'A'|'B'>('A')
   const [skillSearch,setSkillSearch]=useState('')
   const [statusFilter,setStatusFilter]=useState('all')
-  const [archiveSearch,setArchiveSearch]=useState('')
-  const [reflectionsOnly,setReflectionsOnly]=useState(false)
+  const [archive,setArchive]=useState<{answers:ArchiveRow[],olderLeftOut:boolean}|null>(null)
+  const [archiveFailed,setArchiveFailed]=useState(false)
 
   const [rewardBoy,setRewardBoy]=useState<'john'|'joseph'>('john')
   const [rewardDrafts,setRewardDrafts]=useState<Record<string,RewardDraft[]>>({})
@@ -127,6 +129,18 @@ export function ParentTracker(){
   }
 
   useEffect(()=>{void loadOverview()},[])
+  // The archive has its own request, sent when its tab is open and again after each refresh.
+  const fetchedAt=data?.fetchedAt
+  useEffect(()=>{
+    if(!authed){setArchive(null);return}
+    if(tab!=='archive') return
+    let stale=false
+    api<{answers:ArchiveRow[],olderLeftOut:boolean}>('parent/archive').then(
+      res=>{if(!stale){setArchive(res);setArchiveFailed(false)}},
+      err=>{if(stale) return;if(err instanceof ApiError && err.status===401){setAuthed(false);setData(null)}else setArchiveFailed(true)}
+    )
+    return ()=>{stale=true}
+  },[authed,tab,fetchedAt])
   useEffect(()=>{
     if(!authed || tab!=='live' || !autoRefresh) return
     const id=window.setInterval(()=>{void loadOverview(true)},4000)
@@ -350,14 +364,6 @@ export function ParentTracker(){
     return [u.student,u.subject,u.lessonId,u.title,u.tier,u.state].join(' ').toLowerCase().includes(q)
   })
 
-  const visibleAttempts=filteredAttempts.filter(a=>{
-    if(reflectionsOnly && !a.reflection) return false
-    if(!archiveSearch.trim()) return true
-    const q=archiveSearch.trim().toLowerCase()
-    return [a.student,a.lessonId,a.questionId,a.reflection].join(' ').toLowerCase().includes(q)
-  })
-
-  const reflections=filteredAttempts.filter(a=>a.reflection)
   const wedTech=weekMode==='A'?'RBT (Week A)':'ASK (Week B)'
   const scheduleDays=[
     {day:'Monday',j1:'Mathematics (DLP)',j2:'English (MCQ)',s1:'Mathematics (DLP)',s2:'Geografi (MCQ)',mins:'2 × 45m'},
@@ -920,81 +926,8 @@ export function ParentTracker(){
         </div>
       </section>}
 
-      {tab==='archive' && <section className="space-y-6">
-        <div className="bg-[#fffdf6] border border-[#d6e2d8] rounded-2xl p-5 shadow-sm space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h2 className="text-base font-bold text-[#143930]">Weekend Life Quest — Own-Words Character Reflections</h2>
-              <p className="text-xs text-[#58786c]">Verbatim reflections from Sat–Sun sessions saved for personality &amp; interest insight</p>
-            </div>
-            <div className="flex gap-2">
-              <button type="button" onClick={()=>setReflectionsOnly(false)}
-                className={`pt-btn text-xs ${!reflectionsOnly?'pt-active':''}`}>All Attempts</button>
-              <button type="button" onClick={()=>setReflectionsOnly(true)}
-                className={`pt-btn text-xs ${reflectionsOnly?'pt-active':''}`}>Reflections Only</button>
-            </div>
-          </div>
-          {reflections.length===0?(
-            <div className="p-4 rounded-2xl bg-[#f7fbf8] border border-dashed border-[#9bc4b1] text-sm text-[#4a6b5f]">
-              No Weekend Life Quest reflections submitted yet. As soon as John or Joseph completes a Saturday or Sunday Life Quest, their verbatim words will appear here automatically.
-            </div>
-          ):(
-            <div className="grid md:grid-cols-2 gap-4">
-              {reflections.map(r=>(
-                <article key={r.attemptId} className="p-4 rounded-2xl bg-[#f4fbfc] border border-[#9dcad4] space-y-2">
-                  <div className="flex justify-between text-xs">
-                    <span className="font-bold uppercase text-[#1d5e6d]">{r.student==='john'?'John · Std 4':'Joseph · Form 1'} · {r.lessonId}</span>
-                    <span className="text-[#4a6b5f]">{fmtDate(r.ts)}</span>
-                  </div>
-                  <p className="text-sm text-[#143930] italic leading-relaxed">“{r.reflection}”</p>
-                </article>
-              ))}
-            </div>
-          )}
-        </div>
-
-        <div className="bg-[#fffdf6] border border-[#d6e2d8] rounded-2xl p-5 shadow-sm space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-            <h2 className="text-base font-bold text-[#143930]">Live Attempt Archive ({visibleAttempts.length} rows)</h2>
-            <input value={archiveSearch} onChange={e=>setArchiveSearch(e.target.value)} placeholder="Search lesson, question, or reflection…"
-              className="px-3 py-1.5 rounded-xl border border-[#bcd2c5] bg-white text-sm"/>
-          </div>
-          <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse text-sm">
-              <thead>
-                <tr className="border-b border-[#d5e3db] text-xs uppercase text-[#4a6b5f]">
-                  <th className="py-2 pr-3">Time (MYT)</th>
-                  <th className="py-2 px-3">Student</th>
-                  <th className="py-2 px-3">Lesson</th>
-                  <th className="py-2 px-3">Question</th>
-                  <th className="py-2 px-3">Cycle</th>
-                  <th className="py-2 px-3">Result</th>
-                  <th className="py-2 px-3 text-right">XP</th>
-                  <th className="py-2 pl-3">Reflection</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#ebf2ee]">
-                {visibleAttempts.map(a=>(
-                  <tr key={a.attemptId} className="hover:bg-[#f7fbf8]">
-                    <td className="py-2 pr-3 text-xs text-[#4a6b5f] whitespace-nowrap">{fmtDate(a.ts)}</td>
-                    <td className="py-2 px-3 font-semibold">{a.student==='john'?'John':'Joseph'}</td>
-                    <td className="py-2 px-3 font-mono text-xs">{a.lessonId}</td>
-                    <td className="py-2 px-3 font-mono text-xs">{a.questionId}</td>
-                    <td className="py-2 px-3 text-xs">{a.cycle}</td>
-                    <td className="py-2 px-3">
-                      {a.reflection?<span className="text-xs font-bold text-[#1d5e6d]">Reflection ✓</span>
-                        :a.correct?<span className="text-xs font-bold text-[#165747]">Correct ✓</span>
-                        :<span className="text-xs font-bold text-[#b45309]">Retry</span>}
-                    </td>
-                    <td className="py-2 px-3 text-right font-bold">{a.xp}</td>
-                    <td className="py-2 pl-3 text-xs max-w-xs">{a.reflection||'—'}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>}
+      {tab==='archive' && <ArchiveTab rows={archive?.answers.filter(a=>student==='all'||a.student===student)??null}
+        failed={archiveFailed} olderLeftOut={archive?.olderLeftOut??false}/>}
 
       {tab==='syllabus' && <section className="space-y-6">
         <div className="bg-[#fffdf6] border border-[#d6e2d8] rounded-2xl p-5 shadow-sm space-y-4">

@@ -286,6 +286,51 @@ export async function parentOverview(env:Env,r:Request){
   })
 }
 
+// The archive tab lists this many of the newest answers. Own-words answers are read separately, so they never drop off.
+export const ARCHIVE_ANSWERS=1000
+
+/** Saved answers for the archive tab, each with the question as it was worded in the lesson version and try he answered.
+ *  Only question wording is read from the private half of a lesson: SQL picks it out, so no answer key is ever loaded. */
+export async function parentArchive(env:Env,r:Request){
+  await verifyParentCookie(env,r)
+  const db=env.DB, FROM="SELECT payload_json FROM sheets_sync_outbox WHERE destination='Attempt Archive 2027' AND json_array_length(payload_json)"
+  const [studentsRes,markedRes,ownRes]=await Promise.all([
+    stmt(db,'SELECT student_id,login_name FROM students').all<Row>(),
+    stmt(db,`${FROM}<=9 ORDER BY row_id DESC LIMIT ?`,ARCHIVE_ANSWERS).all<Row>(),
+    stmt(db,`${FROM}>9 ORDER BY row_id DESC`).all<Row>()
+  ])
+  const boys=new Map(studentsRes.results.map(s=>[String(s.student_id),String(s.login_name).toLowerCase()]))
+  const all=[...markedRes.results.map(x=>({x,ownWords:false})),...ownRes.results.map(x=>({x,ownWords:true}))].map(({x,ownWords})=>{
+    const v=JSON.parse(String(x.payload_json)) as unknown[]
+    return {attemptId:String(v[0]),student:boys.get(String(v[1]))??(String(v[3]).startsWith('s_')?'joseph':'john'),ts:Number(v[2])||0,
+      lessonId:String(v[3]),version:Number(v[4])||1,questionId:String(v[5]),cycle:Number(v[6])||0,correct:Boolean(v[7]),xp:Number(v[8])||0,
+      ownWords,answer:ownWords?String(v[9]):''}
+  })
+  // A full list may stop in the middle of its oldest day (Malaysia time). That day is left out, so no day shows a part count.
+  const full=markedRes.results.length===ARCHIVE_ANSWERS, day=(ts:number)=>Math.floor((ts+28800)/86400)
+  const oldest=full?Math.min(...all.filter(a=>!a.ownWords).map(a=>day(a.ts))):-1
+  const rows=all.filter(a=>a.ownWords || day(a.ts)>oldest)
+  const used=JSON.stringify([...new Set(rows.map(a=>JSON.stringify([a.lessonId,a.version])))].map(x=>JSON.parse(x)))
+  const USED='(v.lesson_id,v.version) IN (SELECT json_extract(value,\'$[0]\'),json_extract(value,\'$[1]\') FROM json_each(?))'
+  const [lessonsRes,textsRes]=await Promise.all([
+    stmt(db,`SELECT v.lesson_id,v.version,json_extract(v.public_json,'$.subject') AS subject,json_extract(v.public_json,'$.title') AS title
+      FROM lesson_versions v WHERE ${USED}`,used).all<Row>(),
+    stmt(db,`SELECT v.lesson_id,v.version,json_extract(q.value,'$.questionId') AS question_id,0 AS cycle,json_extract(q.value,'$.prompt.text') AS text
+      FROM lesson_versions v,json_each(v.public_json,'$.questions') q WHERE ${USED}
+      UNION ALL SELECT v.lesson_id,v.version,json_extract(q.value,'$.questionId'),n.key+1,json_extract(n.value,'$.prompt.text')
+      FROM lesson_versions v,json_each(v.private_json,'$.questions') q,json_each(q.value,'$.retryVariants') n WHERE ${USED}`,used,used).all<Row>()
+  ])
+  const lessons=new Map(lessonsRes.results.map(l=>[`${l.lesson_id}|${l.version}`,l]))
+  const texts=new Map(textsRes.results.map(q=>[`${q.lesson_id}|${q.version}|${q.question_id}|${q.cycle}`,String(q.text??'')]))
+  return json({
+    answers:rows.map(({version,questionId,...a})=>{
+      const l=lessons.get(`${a.lessonId}|${version}`)
+      return {...a,subject:String(l?.subject??''),lessonTitle:String(l?.title??a.lessonId),questionText:texts.get(`${a.lessonId}|${version}|${questionId}|${a.cycle}`)??''}
+    }),
+    olderLeftOut:full
+  })
+}
+
 export async function parentSaveRewards(env:Env,r:Request,b:Row){
   await verifyParentCookie(env,r)
   shape(b,'studentId milestones')
