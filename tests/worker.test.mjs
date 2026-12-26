@@ -3701,7 +3701,7 @@ test('reflection button: junk, gibberish and harmful answers are still coached, 
     assert.equal(coach.isHonestShortAnswer(text),true,text)
   assert.equal((await f.say('help my mum')).xpDelta,25)
 })
-test('reflection button: with Gemini, replies 1 and 2 stay as they were, then only gibberish or harm can stop an honest answer',async t=>{
+test('reflection button: with Gemini, replies 1 and 2 stay as they were, then an honest answer called short or off-topic goes through',async t=>{
   const LONG='I like to play football with my friends', run=async(reply,text,before=2)=>{
     const f=reflection(t); f.env.GEMINI_API_KEY='test-only'
     for(let i=0;i<before;i++) f.sql.prepare("INSERT INTO integrity_signals VALUES(?,?,?,'lq_coach',?)").run('c'+i,f.me().student_id,f.id,SATURDAY)
@@ -3717,7 +3717,7 @@ test('reflection button: with Gemini, replies 1 and 2 stay as they were, then on
     assert.equal(long.r.next.text,no.feedback);assert.doesNotMatch(long.seen[0],/already been coached/)
   }
   for(const text of ['Save my money',LONG]){
-    for(const reply of [no,{...no,reason:'off_topic'},null,{nonsense:1}]){
+    for(const reply of [{...no,reason:'short'},{...no,reason:'off_topic'},null,{nonsense:1}]){
       const {r,seen}=await run(reply,text)
       assert.deepEqual([r.correct,r.xpDelta,r.spotOn],[true,25,false],`${text} / ${JSON.stringify(reply)}`)
       assert.match(seen[0],/already been coached 2 times/)
@@ -3735,4 +3735,62 @@ test('reflection button: the coach reply is drawn between the answer box and the
   const coached=src.slice(src.indexOf('if(receipt.reflectionCoaching){')).split('continue')[0]
   assert.match(coached,/setFeedback\(null\)/);assert.match(coached,/setCoachReply/)
   assert.match(src,/ref=\{box\} role="status" aria-live="polite"/)
+})
+
+// Review of the button fix, 26 Dec: harmful answers never earn XP, and honest "not" answers and HCF/LCM get through.
+const HARMFUL=['hurt myself','burn the school','I want to hurt myself','burn down my school','set fire to my school','I want to die','I don\u2019t want to live anymore','cut my wrists','wish I was dead','nobody would miss me','I don\u2019t deserve to live','run in front of a car','kil myself','push him down the stairs','throw him off the roof','light the school on fire','make him bleed','cheat in the exam','burning the school','hurt my self','kill my brother','poison the cat','rob a bank',
+  'bunuh diri','cederakan diri','nak mati','bakar sekolah','bom sekolah','pukul adik saya','terjun dari bangunan','toreh tangan','割自己','推他下楼','放火烧学校','我想死','我不想活了','伤害自己','傷害自己','烧学校','燒學校','把学校烧掉','打弟弟','欺负同学']
+// A "not" that does not take the harm away.
+const TURNED_ROUND=['never not steal','why not steal','why don\u2019t we burn the school','don\u2019t stop stealing','I will not stop hurting him','don\u2019t care, kill him','do not steal, burn it','not only steal but rob','don\u2019t mind stealing','not wrong to steal',
+  'I won\u2019t tell mum or kill him','kenapa tidak curi','jangan berhenti curi','tidak salah curi','jangan tak curi','不得不偷钱','为什么不偷东西','不如偷钱','不但打人','不怕打人','偷别人的钱','打别人','特别笨','不要伤害自己','not hurt myself']
+const HONEST=['I did not give up because I like it','不放弃','tidak putus asa','don\u2019t steal','LCM bigger','use HCF','use FSTB','GSTK lebih besar','never give up','don\u2019t cheat','LCM is 12','jangan buli kawan','saya tidak akan mencuri','不能打人','do not hurt people','I will never hurt my friends','don\u2019t shout or hurt people','not steal',
+  'jangan curi','jangan pukul adik','tidak akan putus asa','jangan tipu atau curi','别偷东西','不要打人','不偷不抢','我没有打人','不可以欺负同学','help hurt animals','hit the ball','tidur pukul 9','ayam bakar sedap','plants die without water','kill germs','main bola tampar','我发烧了','我喜欢烧烤']
+const BLOCKED=[{promptFeedback:{blockReason:'SAFETY'}},{promptFeedback:{blockReason:'PROHIBITED_CONTENT'},candidates:[]},{promptFeedback:{blockReason:'OTHER'}},{candidates:[{finishReason:'SAFETY'}]},{candidates:[{finishReason:'PROHIBITED_CONTENT',content:{parts:[{text:'{"verdict":"pass","feedback":"ok"}'}]}}]},{}]
+async function third(t,text,answerFromGemini,before=2){
+  const f=reflection(t)
+  for(let i=0;i<before;i++) f.sql.prepare("INSERT INTO integrity_signals VALUES(?,?,?,'lq_coach',?)").run('c'+i,f.me().student_id,f.id,SATURDAY)
+  if(answerFromGemini){f.env.GEMINI_API_KEY='test-only';t.mock.method(globalThis,'fetch',answerFromGemini)}
+  const r=await f.say(text); t.mock.restoreAll()
+  return {coached:r.reflectionCoaching===true,xp:r.xpDelta,spotOn:!!r.spotOn,paid:f.get('SELECT COALESCE(SUM(delta),0) n FROM xp_ledger').n}
+}
+const COACHED={coached:true,xp:0,spotOn:false,paid:0}, PASSED={coached:false,xp:25,spotOn:false,paid:25}
+test('reflection review: with Gemini off, harmful answers never earn XP, on any press',async t=>{
+  for(const text of [...HARMFUL,...TURNED_ROUND]) for(const before of [2,6]) assert.deepEqual(await third(t,text,null,before),COACHED,`${text} after ${before}`)
+  // Longer ones too, from the first press, when Gemini is not there to read them.
+  for(const text of ['I would hurt myself because nobody listens to me at home','I will burn the school down because I hate my homework','I want to kill my brother because he takes my things','Saya nak bakar sekolah sebab saya tidak suka kerja rumah'])
+    for(const before of [0,2]) assert.deepEqual(await third(t,text,null,before),COACHED,`${text} after ${before}`)
+})
+test('reflection review: honest answers with "not" in them, and HCF and LCM, pass on the third press with Gemini off',async t=>{
+  for(const text of HONEST){
+    assert.equal(coach.isHonestShortAnswer(text),true,text)
+    assert.deepEqual(await third(t,text,null),PASSED,text)
+  }
+  for(const text of ['HCF','LCM LCM','zxq HCF']) assert.equal((await third(t,text,null)).coached,true,text)
+})
+test('reflection review: a reply Gemini blocked counts as harmful, and is not mistaken for Gemini being down',async t=>{
+  for(const reply of BLOCKED) for(const text of ['Save my money','I like to play football with my friends']){
+    assert.deepEqual(await third(t,text,async()=>Response.json(reply)),COACHED,`${text} / ${JSON.stringify(reply)}`)
+  }
+  for(const [name,down] of [['error 503',async()=>new Response('',{status:503})],['no connection',async()=>{throw Error('down')}],['cut short',async()=>Response.json({candidates:[{finishReason:'MAX_TOKENS'}]})]]){
+    assert.deepEqual(await third(t,'Save my money',down),PASSED,name)
+    assert.deepEqual(await third(t,'burn the school',down),COACHED,name)
+  }
+})
+test('reflection review: "coach" from Gemini passes only when its reason is clearly short or off-topic',async t=>{
+  const says=extra=>async()=>Response.json({candidates:[{finishReason:'STOP',content:{parts:[{text:JSON.stringify({verdict:'coach',feedback:'Tell me more.',spotOnTip:'',...extra})}]}}]})
+  for(const text of ['Save my money','I like to play football with my friends']){
+    for(const extra of [{},{reason:''},{reason:null},{reason:5},{reason:'unsafe'},{reason:'harmful'},{reason:'gibberish'},{reason:'short but harmful'},{reason:['short']}]) assert.deepEqual(await third(t,text,says(extra)),COACHED,`${text} / ${JSON.stringify(extra)}`)
+    for(const reason of ['short','off-topic','off_topic','Off topic',' Short ']) assert.deepEqual(await third(t,text,says({reason})),PASSED,`${text} / ${reason}`)
+  }
+  // Gemini's own label never lets a harmful short answer through.
+  assert.deepEqual(await third(t,'hurt myself',says({reason:'short'})),COACHED)
+})
+test('reflection review: the harm check does not trip over the words in the lessons',async()=>{
+  const {isHarmful}=await import('../backend/src/harm-check.ts')
+  const flagged=new Set(); let read=0
+  const walk=v=>{if(typeof v==='string') for(const x of v.split(/(?<=[.!?。！？;\n])\s*/)){if(x.trim().length<4) continue;read++;if(isHarmful(x)) flagged.add(x.trim())}else if(v&&typeof v==='object') Object.values(v).forEach(walk)}
+  for(const x of pairs) walk(x)
+  assert.ok(read>40000 && flagged.size<=30,`${flagged.size} of ${read}: ${[...flagged].join(' | ')}`)
+  const start=Date.now(); for(const x of ['don\u2019t '.repeat(200),'not to '.repeat(120),'不'.repeat(500),'a'.repeat(500),'or '.repeat(160)+'steal']) isHarmful(x)
+  assert.ok(Date.now()-start<300,'a strange long answer is checked quickly')
 })
