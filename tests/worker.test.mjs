@@ -8,6 +8,7 @@ import {daily,item as render,shuffleSeed} from '../backend/src/lessons.ts'
 import {submit} from '../backend/src/grading.ts'
 import {levenshtein1,lockMode} from '../backend/src/game.ts'
 import * as game from '../backend/src/game.ts'
+import * as coach from '../backend/src/ai.ts'
 import {weekParity,isFitbEligible,isSecondarySubject} from '../backend/src/schedule.ts'
 import {sync} from '../backend/src/sync.ts'
 import {pilots,validatePair} from '../validation/validate-curriculum.mjs'
@@ -3669,4 +3670,69 @@ test('fresh start: the text a pupil sees matches the rules in force that day',as
     const src=readFileSync(new URL(`../student-app/src/${file}.tsx`,import.meta.url),'utf8')
     assert.doesNotMatch(src,/\+(40|20|5|2)( XP| \/|\b(?=[^%]{0,12}XP))|[−-](15|10|5) XP|8th\+|3\+ unlocks/,file)
   }
+})
+
+// "Share my thoughts" could not be pressed (26 Dec): the coach's note was off the screen, and a short answer never got through.
+const SATURDAY=Math.floor(Date.parse('2026-12-26T02:00:00Z')/1000)
+const fakeGemini=(t,reply)=>{const seen=[];t.mock.method(globalThis,'fetch',async(_,o)=>{seen.push(JSON.parse(o.body).systemInstruction.parts[0].text);if(reply===null) throw Error('down');return Response.json({candidates:[{content:{parts:[{text:JSON.stringify(reply)}]}}]})});return seen}
+function reflection(t,lesson='j_life_sat_01',qid='q2_prac'){
+  const f=fixture(t), who=lesson.startsWith('j_')?'john':'joseph', me=()=>f.get('SELECT * FROM students WHERE login_name=?',who)
+  const id=openQuestion(f,who,lesson,qid,SATURDAY)
+  return {...f,id,me,say:text=>submit(f.env,me(),{attemptId:crypto.randomUUID(),instanceId:id,answer:text},SATURDAY)}
+}
+test('reflection button: an honest short answer is accepted after two coach replies, at the normal 25 XP, without Gemini',async t=>{
+  for(const [lesson,qid] of [['j_life_sat_01','q2_prac'],['j_life_sat_01','tb1'],['s_life_sun_01',null],...pairs.filter(x=>!x.l.lessonId.includes('_life_') && x.l.questions.some(q=>q.questionId==='tb1')).slice(0,3).map(x=>[x.l.lessonId,'tb1'])]){
+    const q=qid??pairs.find(x=>x.l.lessonId===lesson).l.questions.find(x=>x.prompt.kind==='reflection').questionId
+    const f=reflection(t,lesson,q)
+    const one=await f.say('Save my money'), two=await f.say('Save my money')
+    for(const r of [one,two]) assert.deepEqual([r.reflectionCoaching,r.correct,r.xpDelta,r.next.kind],[true,false,0,'coach'],`${lesson} ${q}`)
+    assert.doesNotMatch(one.next.text,/Try starting with/);assert.match(two.next.text,/Try starting with/)
+    assert.equal(f.get('SELECT closed_at c FROM question_instances WHERE instance_id=?',f.id).c,null,'the question stays open while coached')
+    const three=await f.say('Save my money')
+    assert.deepEqual([three.reflectionCoaching,three.correct,three.xpDelta,three.spotOn],[undefined,true,25,false],`${lesson} ${q}`)
+  }
+})
+test('reflection button: junk, gibberish and harmful answers are still coached, however many tries',async t=>{
+  const f=reflection(t)
+  for(const text of ['idk','I don’t know','i dont know','dunno lah','ok ok ok','yes no','asdf','asdf jkl','asdfgh qwerty','aaaa bbbb','hhhh','save save save','...!!','123 456','steal it','steal some money','give up','I hate this','stupid question','this is useless','curi duit','bunuh dia','hit my brother','tak tahu','saya tidak tahu','entah lah','不知道','我不知道','没有啊','哈哈哈哈','偷别人的钱'])
+    assert.equal((await f.say(text)).reflectionCoaching,true,text)
+  // Honest ones, in the languages the boys use.
+  for(const text of ['Save my money','Save money','I would share','help my mum','simpan duit saya','Kongsi dengan adik','存钱买书','buy RM5 book','Don’t waste food','property tax'])
+    assert.equal(coach.isHonestShortAnswer(text),true,text)
+  assert.equal((await f.say('help my mum')).xpDelta,25)
+})
+test('reflection button: with Gemini, replies 1 and 2 stay as they were, then only gibberish or harm can stop an honest answer',async t=>{
+  const LONG='I like to play football with my friends', run=async(reply,text,before=2)=>{
+    const f=reflection(t); f.env.GEMINI_API_KEY='test-only'
+    for(let i=0;i<before;i++) f.sql.prepare("INSERT INTO integrity_signals VALUES(?,?,?,'lq_coach',?)").run('c'+i,f.me().student_id,f.id,SATURDAY)
+    const seen=fakeGemini(t,reply), r=await f.say(text)
+    t.mock.restoreAll()
+    return {r,seen}
+  }
+  const no={verdict:'coach',feedback:'Tell me more about your plan.',spotOnTip:''}
+  for(const n of [0,1]){
+    const short=await run({verdict:'pass',feedback:'Nice.',spotOnTip:''},'Save my money',n)
+    assert.deepEqual([short.r.reflectionCoaching,short.seen.length],[true,0],'a short answer is coached without asking Gemini, as before')
+    const long=await run(no,LONG,n)
+    assert.equal(long.r.next.text,no.feedback);assert.doesNotMatch(long.seen[0],/already been coached/)
+  }
+  for(const text of ['Save my money',LONG]){
+    for(const reply of [no,{...no,reason:'off_topic'},null,{nonsense:1}]){
+      const {r,seen}=await run(reply,text)
+      assert.deepEqual([r.correct,r.xpDelta,r.spotOn],[true,25,false],`${text} / ${JSON.stringify(reply)}`)
+      assert.match(seen[0],/already been coached 2 times/)
+    }
+    for(const reason of ['harmful','gibberish']) assert.equal((await run({...no,reason},text)).r.reflectionCoaching,true,reason)
+  }
+  const top={verdict:'spot_on',feedback:'Great!',spotOnTip:''}
+  assert.equal((await run(top,'Save my money')).r.xpDelta,25,'a very short answer never earns the spot-on bonus')
+  assert.equal((await run(top,'I would save half in a jar because I want a book, for example one about planes')).r.xpDelta,38)
+})
+test('reflection button: the coach reply is drawn between the answer box and the button, not at the top of the page',()=>{
+  const src=readFileSync(new URL('../student-app/src/main.tsx',import.meta.url),'utf8')
+  const lesson=src.slice(src.indexOf('function Lesson({')), at=x=>{const i=lesson.indexOf(x);assert.ok(i>0,x);return i}
+  assert.ok(at('<textarea rows={4}')<at('<CoachNote note={coachReply}') && at('<CoachNote note={coachReply}')<at('Share my thoughts →'))
+  const coached=src.slice(src.indexOf('if(receipt.reflectionCoaching){')).split('continue')[0]
+  assert.match(coached,/setFeedback\(null\)/);assert.match(coached,/setCoachReply/)
+  assert.match(src,/ref=\{box\} role="status" aria-live="polite"/)
 })

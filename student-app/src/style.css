@@ -76,6 +76,8 @@ article p,.question,.widget strong{font-size:1.35rem;line-height:1.6;font-weight
 .glossary-pill.active{background:#165747;color:#fffefa;border-color:#165747}
 .glossary-card{padding:10px 14px;border-radius:12px;background:#fffefa;border:1.5px solid #165747;font-size:1.05rem}
 .feedback-ok{background:#d7f2e3;border:2px solid #288264;color:#124535;font-weight:750;font-size:1.1rem}
+.coach-note{margin:0 0 14px;padding:14px 18px;scroll-margin:90px}
+.coach-note small{display:block;margin-top:6px;font-weight:650}
 .feedback-try{background:#fff2cc;border:2px solid #d98a2b;color:#5a370a;font-weight:700;font-size:1.05rem}
 .plan-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
 .plan-block{padding:12px 14px;border-radius:16px;background:#fffefa;border:1.5px solid #cde0d3;display:grid;gap:4px}
